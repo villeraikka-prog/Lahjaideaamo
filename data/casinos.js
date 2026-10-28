@@ -3,6 +3,7 @@
 window.CASINO_DATA = {
   siteConfig: {
     brandName: "Kasinotarjoukset",
+    canonicalUrl: "https://ilmaiskierrokset.pages.dev/",
     privatePreview: true,
     commercialLinksEnabled: true,
     dataVersion: "mvp-2026-10-27"

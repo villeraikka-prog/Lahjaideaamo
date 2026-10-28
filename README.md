@@ -17,9 +17,9 @@ Then open <http://127.0.0.1:4173/>.
 - Offer records live in `data/casinos.js`; missing facts are kept as `null`.
 - Referral URLs are stored exactly as supplied, and `commercialLinksEnabled` is enabled in the current local/GitHub preview.
 - Supplied logo assets are included under `assets/logos/` using the paths in the data file. The UI shows a neutral fallback if an asset is ever missing.
-- `robots.txt` allows crawling for the Pages proof-of-concept; the canonical URL and sitemap entry are intentionally pending until the public Pages URL is known.
+- `robots.txt`, the canonical URL and the sitemap entry point to the Cloudflare Pages proof-of-concept URL.
 - No analytics, cookies, tracking, deployment, or production publishing is configured.
 
 ## Release gate
 
-Before final launch, set the real canonical host and sitemap URL and complete the legal, licensing, offer-term, responsible-gambling, privacy, cookie, and advertising-disclosure review.
+Before final launch, complete the legal, licensing, offer-term, responsible-gambling, privacy, cookie, and advertising-disclosure review.

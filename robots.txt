@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Add the final Pages sitemap URL after the public project URL is known.
+Sitemap: https://ilmaiskierrokset.pages.dev/sitemap.xml
