@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Pre-launch private MVP: indexing stays disabled until explicitly approved.
-# Sitemap: set a real canonical host and re-enable only after launch review.
+# Add the final Pages sitemap URL after the public project URL is known.

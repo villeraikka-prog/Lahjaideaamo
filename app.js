@@ -189,10 +189,12 @@
 
   function renderConfig() {
     document.documentElement.lang = "fi";
-    const canonical = $("link[rel=canonical]");
-    if (canonical) canonical.href = config.canonicalUrl;
-    const openGraphUrl = $("meta[property='og:url']");
-    if (openGraphUrl) openGraphUrl.content = config.canonicalUrl;
+    if (config.canonicalUrl) {
+      const canonical = $("link[rel=canonical]");
+      if (canonical) canonical.href = config.canonicalUrl;
+      const openGraphUrl = $("meta[property='og:url']");
+      if (openGraphUrl) openGraphUrl.content = config.canonicalUrl;
+    }
     $$('[data-brand-name]').forEach((element) => {
       element.textContent = config.brandName;
     });

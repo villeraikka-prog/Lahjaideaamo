@@ -3,7 +3,6 @@
 window.CASINO_DATA = {
   siteConfig: {
     brandName: "Kasinotarjoukset",
-    canonicalUrl: "https://example.invalid/",
     privatePreview: true,
     commercialLinksEnabled: true,
     dataVersion: "mvp-2026-10-27"
