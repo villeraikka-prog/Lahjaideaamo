@@ -10,4 +10,4 @@ Place the supplied files here with these exact names so the comparison cards can
 - `olybet.png`
 - `spinfever.jpg`
 
-The current workspace did not contain these assets, so the private preview shows a neutral initials fallback and labels the missing asset explicitly.
+All seven supplied logo assets are included in this directory and referenced by `data/casinos.js`.
