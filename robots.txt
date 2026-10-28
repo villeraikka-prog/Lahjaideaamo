@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Pre-launch private MVP: indexing stays disabled until explicitly approved.
+# Sitemap: set a real canonical host and re-enable only after launch review.
