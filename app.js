@@ -2,8 +2,11 @@
   "use strict";
 
   const data = window.CASINO_DATA;
-  const casinos = data.casinos.filter((casino) => casino.displayEnabled);
+  const pageType = document.documentElement.dataset.pageType || "home";
+  const casinos = data.casinos.filter((casino) => casino.displayEnabled
+    && (!casino.pageTypes || casino.pageTypes.includes(pageType)));
   const config = data.siteConfig;
+  const assetPrefix = document.documentElement.dataset.assetPrefix || "";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -33,10 +36,20 @@
     }).format(amount);
   }
 
+  function assetUrl(path) {
+    return `${assetPrefix}${path}`;
+  }
+
   function categoryCopy(casino) {
     if (casino.category === "deposit-bonus") return "Talletusbonus";
     if (casino.category === "free-spins-review") return "Ilmaiskierrostarjous";
     return "Ilmaiskierrokset ilman talletusta";
+  }
+
+  function categoryBadge(casino) {
+    if (casino.category === "deposit-bonus") return "TALLETUSBONUS";
+    if (casino.category === "free-spins-review") return "MUU ILMAISKIERROSTARJOUS";
+    return "EI TALLETUSTA";
   }
 
   function isWageringFree(casino) {
@@ -45,22 +58,39 @@
   }
 
   function renderLogo(casino) {
+    const logoClass = casino.logo ? "brand-logo" : "brand-logo missing-image";
+    const image = casino.logo
+      ? `<img src="${escapeHtml(assetUrl(casino.logo))}" alt="${escapeHtml(casino.logoAlt)}" data-logo-image>`
+      : "";
     return `
-      <div class="brand-logo" data-logo-wrap>
-        <img src="${escapeHtml(casino.logo)}" alt="${escapeHtml(casino.logoAlt)}" data-logo-image>
+      <div class="${logoClass}" data-logo-wrap>
+        ${image}
         <span class="brand-fallback" aria-hidden="true">${escapeHtml(initials(casino.name))}</span>
       </div>
     `;
   }
 
-  function renderReferralAction(casino) {
-    if (config.commercialLinksEnabled) {
+  function renderOfferAction(offer, label) {
+    if (config.commercialLinksEnabled && offer.referralUrl) {
       return `
-        <a class="card-cta" href="${escapeHtml(casino.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">
-          <span>Lunasta tarjous</span>
+        <a class="card-cta" href="${escapeHtml(offer.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span>${escapeHtml(label)}</span>
           <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>
       `;
+    }
+    return `
+      <button class="card-cta card-cta-disabled" type="button" disabled aria-disabled="true">
+        <span>${escapeHtml(label)}</span>
+        <span class="cta-arrow" aria-hidden="true">↗</span>
+      </button>
+    `;
+  }
+
+  function renderReferralAction(casino) {
+    if (Array.isArray(casino.depositOffers)) return "";
+    if (config.commercialLinksEnabled) {
+      return renderOfferAction(casino, "Lunasta tarjous");
     }
     return `
       <button class="card-cta card-cta-disabled" type="button" disabled aria-disabled="true">
@@ -90,13 +120,48 @@
   }
 
   function renderDepositOffer(casino) {
+    if (casino.category === "deposit-bonus" && Array.isArray(casino.depositOffers)) {
+      return `
+        <div class="secondary-offer secondary-offer-deposit secondary-offer-options">
+          <div class="deposit-choice-heading">
+            <div class="offer-kicker">Talletusbonukset</div>
+            <strong>Valitse yksi vaihtoehto</strong>
+          </div>
+          <div class="deposit-option-list">
+            ${casino.depositOffers.map((offer, index) => `
+              <div class="deposit-option">
+                <div class="deposit-option-label">Vaihtoehto ${index + 1}</div>
+                <strong>${escapeHtml(offer.display || offer.raw)}</strong>
+                ${renderOfferAction(offer, `Lunasta vaihtoehto ${index + 1}`)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
     const offer = casino.depositOffer;
     if (!offer) return "";
     if (casino.category === "deposit-bonus") {
+      const rawOffer = offer.display || offer.raw || "";
+      const parts = rawOffer.split(/\s+plus\s+/i);
+      const offerMarkup = parts.length === 2
+        ? `
+          <div class="deposit-offer-breakdown">
+            <div>
+              <span>Pääbonus</span>
+              <strong>${escapeHtml(parts[0])}</strong>
+            </div>
+            <div>
+              <span>Ilmaiskierrokset</span>
+              <strong>${escapeHtml(parts[1])}</strong>
+            </div>
+          </div>
+        `
+        : `<strong>${escapeHtml(rawOffer)}</strong>`;
       return `
         <div class="secondary-offer secondary-offer-deposit">
           <div class="offer-kicker">Talletusbonus</div>
-          <strong>${escapeHtml(offer.display || offer.raw)}</strong>
+          ${offerMarkup}
         </div>
       `;
     }
@@ -129,6 +194,7 @@
   }
 
   function renderCard(casino) {
+    const referralAction = renderReferralAction(casino);
     return `
       <article class="casino-card" data-casino-id="${escapeHtml(casino.id)}">
         <div class="brand-row">
@@ -138,12 +204,11 @@
             <p class="card-category">${escapeHtml(categoryCopy(casino))}</p>
           </div>
         </div>
+        <span class="card-type-badge">${escapeHtml(categoryBadge(casino))}</span>
         ${renderRegistrationOffer(casino)}
         ${renderDepositOffer(casino)}
         ${renderConditions(casino)}
-        <div class="card-action">
-          ${renderReferralAction(casino)}
-        </div>
+        ${referralAction ? `<div class="card-action">${referralAction}</div>` : ""}
       </article>
     `;
   }
@@ -189,11 +254,12 @@
 
   function renderConfig() {
     document.documentElement.lang = "fi";
-    if (config.canonicalUrl) {
+    const pageCanonical = document.documentElement.dataset.pageCanonical || config.canonicalUrl;
+    if (pageCanonical) {
       const canonical = $("link[rel=canonical]");
-      if (canonical) canonical.href = config.canonicalUrl;
+      if (canonical) canonical.href = pageCanonical;
       const openGraphUrl = $("meta[property='og:url']");
-      if (openGraphUrl) openGraphUrl.content = config.canonicalUrl;
+      if (openGraphUrl) openGraphUrl.content = pageCanonical;
     }
     $$('[data-brand-name]').forEach((element) => {
       element.textContent = config.brandName;

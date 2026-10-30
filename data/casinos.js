@@ -196,6 +196,41 @@ window.CASINO_DATA = {
       verificationStatus: "needs-verification",
       eligibleForFinnishUsers: null,
       displayEnabled: true
+    },
+    {
+      id: "coolbet",
+      name: "Coolbet",
+      logo: null,
+      logoAlt: "Coolbetin logo",
+      category: "deposit-bonus",
+      registrationOffer: null,
+      depositOffer: null,
+      depositOffers: [
+        {
+          display: "100 % talletusbonus jopa 200 € + 50 ilmaiskierrosta",
+          raw: "100 % talletusbonus jopa 200 € + 50 ilmaiskierrosta",
+          precise: true,
+          referralUrl: "https://coolbet.com/fi/refer?code=bjlMEC-L"
+        },
+        {
+          display: "30 € pelirahaa 10 € talletuksella",
+          raw: "30 € pelirahaa 10 € talletuksella",
+          precise: true,
+          referralUrl: "https://coolbet.com/fi/refer?code=bjlMEC-L"
+        }
+      ],
+      minimumDeposit: null,
+      wageringTerms: null,
+      withdrawalMethods: null,
+      withdrawalTime: null,
+      referralUrl: null,
+      officialTermsUrl: null,
+      source: "Käyttäjän toimittama tieto",
+      lastChecked: null,
+      verificationStatus: "user-supplied-unverified",
+      eligibleForFinnishUsers: null,
+      pageTypes: ["bonus-landing"],
+      displayEnabled: true
     }
   ]
 };
