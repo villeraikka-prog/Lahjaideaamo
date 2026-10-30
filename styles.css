@@ -583,51 +583,174 @@ body { background: var(--paper); }
   .deposit-offer-breakdown strong { font-size: 15px; }
 }
 
-/* Homepage: put the five main no-deposit offers first */
-body:not(.bonus-landing) .hero { padding: 14px 0 15px; }
-body:not(.bonus-landing) .hero-copy h1 { max-width: 1000px; margin-bottom: 5px; font-size: clamp(38px, 4.7vw, 58px); }
-body:not(.bonus-landing) .hero-lede { margin-bottom: 0; font-size: 14px; line-height: 1.4; }
-body:not(.bonus-landing) .hero .affiliate-disclosure { margin-top: 6px; font-size: 10px; }
-body:not(.bonus-landing) .offer-section { padding: 12px 0 54px; }
-body:not(.bonus-landing) .comparison-section .section-heading { margin-bottom: 13px; }
-body:not(.bonus-landing) .comparison-section .section-heading h2 { font-size: clamp(29px, 3.4vw, 42px); }
-body:not(.bonus-landing) #no-deposit-grid.card-grid { gap: 14px; margin-top: 11px; }
-
-@media (min-width: 1200px) {
-  body:not(.bonus-landing) #no-deposit-grid.card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  body:not(.bonus-landing) #no-deposit-grid .casino-card { padding: 16px; border-radius: 19px; }
-  body:not(.bonus-landing) #no-deposit-grid .brand-row { min-height: 64px; gap: 10px; margin-bottom: 13px; }
-  body:not(.bonus-landing) #no-deposit-grid .brand-visual,
-  body:not(.bonus-landing) #no-deposit-grid .brand-logo { width: 64px; height: 64px; }
-  body:not(.bonus-landing) #no-deposit-grid .brand-visual { flex-basis: 64px; }
-  body:not(.bonus-landing) #no-deposit-grid .brand-logo { border-radius: 16px; }
-  body:not(.bonus-landing) #no-deposit-grid .brand-row h3 { font-size: 19px; }
-  body:not(.bonus-landing) #no-deposit-grid .card-category { display: none; }
-  body:not(.bonus-landing) #no-deposit-grid .card-type-badge { margin-bottom: 10px; padding: 6px 8px; font-size: 8px; }
-  body:not(.bonus-landing) #no-deposit-grid .offer-block { min-height: 104px; padding: 15px; margin-bottom: 10px; }
-  body:not(.bonus-landing) #no-deposit-grid .offer-kicker { margin-bottom: 7px; font-size: 9px; }
-  body:not(.bonus-landing) #no-deposit-grid .offer-main { font-size: 22px; line-height: 1.08; }
-  body:not(.bonus-landing) #no-deposit-grid .secondary-offer { min-height: 0; padding: 12px; margin-bottom: 9px; }
-  body:not(.bonus-landing) #no-deposit-grid .secondary-offer strong { font-size: 15px; }
-  body:not(.bonus-landing) #no-deposit-grid .secondary-offer-conditions { gap: 5px; margin-top: 9px; }
-  body:not(.bonus-landing) #no-deposit-grid .secondary-offer-conditions span { padding: 4px 6px; font-size: 9px; }
-  body:not(.bonus-landing) #no-deposit-grid .card-conditions { gap: 6px; margin: 7px 0 11px; }
-  body:not(.bonus-landing) #no-deposit-grid .card-conditions > div { padding: 8px 9px; }
-  body:not(.bonus-landing) #no-deposit-grid .card-conditions dt { font-size: 8px; }
-  body:not(.bonus-landing) #no-deposit-grid .card-conditions dd { font-size: 11px; }
-  body:not(.bonus-landing) #no-deposit-grid .card-cta { min-height: 48px; padding: 0 12px; font-size: 12px; }
+/* Homepage landing-page styling, inspired by the selected reference layout */
+.home-page {
+  --ink: #12253f;
+  --ink-soft: #4c5d74;
+  --muted: #718197;
+  --paper: #f4f7fb;
+  --paper-deep: #e8eff8;
+  --line: #e2eaf3;
+  --line-strong: #cbd7e5;
+  --lime: #16b96a;
+  --lime-dark: #633acb;
+  --orange: #f2784d;
+  --orange-soft: #fff0e8;
+  color: var(--ink);
+  background: var(--paper);
 }
+.home-page .site-header { background: rgba(255,255,255,.96); border-bottom-color: #e4ebf3; }
+.home-page .header-inner { min-height: 64px; gap: 18px; }
+.home-page .wordmark-mark { background: #633acb; color: #fff; }
+.home-page .nav-link { color: #344861; }
+.home-page .nav-link:hover, .home-page .nav-link:focus-visible { background: #f0ebff; color: #5730b5; }
+.home-page .nav-link-active { color: #fff; background: #633acb; }
+.home-page .nav-link-active:hover, .home-page .nav-link-active:focus-visible { color: #fff; background: #512bac; }
+.home-page .hero {
+  padding: 16px 0 14px;
+  background: linear-gradient(112deg, #fff 0%, #f5f9ff 54%, #eaf3fc 100%);
+  border-bottom: 0;
+}
+.home-page .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 25px; align-items: center; }
+.home-page .hero-copy h1 { max-width: 650px; margin-bottom: 10px; color: var(--ink); font-size: clamp(40px, 4.8vw, 64px); line-height: .98; }
+.home-page h1 em, .home-page h2 em { color: inherit; font-family: inherit; font-weight: inherit; font-style: normal; letter-spacing: inherit; }
+.home-page .hero-lede { max-width: 550px; margin-bottom: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
+.home-page .hero .affiliate-disclosure { margin-top: 10px; color: var(--muted); font-size: 10px; }
+.home-page .hero-visual { min-height: 205px; display: grid; place-items: center; position: relative; }
+.home-page .hero-visual::before { content: ""; position: absolute; width: min(88%, 280px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #e5dbff 0%, #e9f2ff 62%, rgba(233,242,255,0) 70%); }
+.home-page .hero-visual img { position: relative; z-index: 1; display: block; width: min(100%, 370px); max-height: 230px; object-fit: contain; filter: drop-shadow(0 15px 16px rgba(38,54,79,.12)); }
+.home-page .home-highlights { padding: 0 0 10px; }
+.home-page .home-highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; background: #fff; border: 1px solid #e8eef5; border-radius: 15px; box-shadow: 0 7px 18px rgba(34,55,82,.05); }
+.home-page .home-highlight { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 13px 18px; }
+.home-page .home-highlight + .home-highlight { border-left: 1px solid #edf1f6; }
+.home-page .home-highlight-icon { width: 36px; height: 36px; display: grid; place-items: center; flex: 0 0 36px; color: #087f45; background: #e7f8ee; border-radius: 50%; font-size: 11px; font-weight: 900; }
+.home-page .home-highlight:nth-child(2) .home-highlight-icon { color: #6038c3; background: #f0ebff; }
+.home-page .home-highlight:nth-child(3) .home-highlight-icon { color: #c65b32; background: #fff0e8; }
+.home-page .home-highlight p { min-width: 0; margin: 0; line-height: 1.25; }
+.home-page .home-highlight strong, .home-page .home-highlight small { display: block; }
+.home-page .home-highlight strong { color: #1b2e47; font-size: 12px; }
+.home-page .home-highlight small { margin-top: 3px; color: #718197; font-size: 10px; }
+.home-page .offer-section { padding: 17px 0 38px; }
+.home-page .comparison-section .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .75fr); align-items: end; gap: 24px; margin-bottom: 17px; }
+.home-page .comparison-section .section-heading h2 { max-width: 760px; color: #12253f; font-size: clamp(30px, 3.5vw, 42px); }
+.home-page .section-heading .eyebrow { margin-bottom: 9px; color: #75859a; }
+.home-page .section-intro { max-width: 380px; margin: 0 0 3px; color: #607087; font-size: 12px; line-height: 1.5; }
+.home-page .offer-group-heading { margin-bottom: 1px; }
+.home-page .offer-group-label { color: #243b56; font-size: 13px; }
+.home-page .offer-group-count { color: #65768e; letter-spacing: .04em; }
+.home-page #no-deposit-grid.card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; margin-top: 9px; }
+.home-page .casino-card { min-width: 0; padding: 17px; border: 1px solid #e5ebf3; border-top: 3px solid var(--card-accent, #633acb); border-radius: 17px; background: #fff; box-shadow: 0 8px 20px rgba(34,55,82,.06); }
+.home-page .casino-card:hover { transform: translateY(-3px); box-shadow: 0 13px 25px rgba(34,55,82,.1); }
+.home-page .casino-card:nth-child(3n + 2) { --card-accent: #f2784d; }
+.home-page .casino-card:nth-child(3n + 3) { --card-accent: #16a862; }
+.home-page .brand-row { min-height: 67px; gap: 11px; margin-bottom: 13px; }
+.home-page .brand-visual, .home-page .brand-logo { width: 64px; height: 64px; }
+.home-page .brand-visual { flex-basis: 64px; }
+.home-page .brand-logo { border: 2px solid #edf1f6; border-radius: 15px; background: #fff; box-shadow: none; }
+.home-page .brand-logo img { padding: 2px; }
+.home-page .brand-row h3 { margin-bottom: 2px; color: #12253f; font-size: 19px; }
+.home-page .card-category { display: none; }
+.home-page .card-type-badge { margin: -1px 0 10px; padding: 6px 8px; color: #6038c3; background: #f0ebff; font-size: 8px; letter-spacing: .07em; }
+.home-page .offer-block { min-height: 101px; padding: 14px; margin-bottom: 10px; border: 0; border-radius: 12px; background: #f2f9e8; box-shadow: inset 0 0 0 1px #e7f0d7; }
+.home-page .offer-kicker { margin-bottom: 7px; color: #688b21; font-size: 9px; }
+.home-page .offer-main { color: #172b43; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.08; }
+.home-page .secondary-offer { min-height: 0; padding: 12px; margin-bottom: 10px; border: 0; border-radius: 12px; background: #fff3ec; box-shadow: inset 0 0 0 1px #f8e0d4; }
+.home-page .secondary-offer strong { color: #223851; font-size: 15px; }
+.home-page .secondary-offer .offer-kicker { color: #b65b3a; }
+.home-page .secondary-offer-conditions { gap: 5px; margin-top: 9px; }
+.home-page .secondary-offer-conditions span { padding: 4px 6px; color: #40536b; background: #fff; font-size: 9px; }
+.home-page .card-conditions { gap: 6px; margin: 8px 0 12px; }
+.home-page .card-conditions > div { padding: 8px 9px; background: #f3f7fc; border: 1px solid #e8eef5; }
+.home-page .card-conditions dt { color: #75859a; font-size: 8px; }
+.home-page .card-conditions dd { color: #263b54; font-size: 11px; }
+.home-page .card-cta { min-height: 46px; padding: 0 12px; color: #fff; background: #0ba85a; border-radius: 11px; box-shadow: 0 7px 14px rgba(11,168,90,.16); font-size: 12px; }
+.home-page .card-cta:hover, .home-page .card-cta:focus-visible { color: #fff; background: #07894a; transform: translateY(-1px); }
+.home-page .cta-arrow { color: #d7ff77; }
+.home-page .offer-group + .offer-group { margin-top: 27px; }
+.home-page .offer-group-secondary { padding-top: 20px; border-color: #e4eaf2; }
+.home-page .deposit-section { padding: 39px 0 45px; background: linear-gradient(120deg, #edf4fc, #f2f0ff); border-top: 1px solid #e6ecf4; }
+.home-page .deposit-section .section-heading { margin-bottom: 17px; }
+.home-page .home-section-aside { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.home-page .home-section-link { flex: 0 0 auto; color: #633acb; font-size: 11px; font-weight: 800; text-decoration: none; }
+.home-page .home-section-link:hover, .home-page .home-section-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.home-page #deposit-grid.home-deposit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 0; }
+.home-page #deposit-grid .casino-card { padding: 21px; border-top-width: 4px; }
+.home-page #deposit-grid .deposit-option-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.home-page #deposit-grid .deposit-option { display: flex; flex-direction: column; padding: 13px; background: #fff; }
+.home-page #deposit-grid .deposit-option .card-cta { margin-top: auto; }
+.home-page .deposit-choice-heading strong { color: #252344; }
+.home-page .deposit-offer-breakdown > div { background: #fff; }
+.home-page #review-grid.card-grid { grid-template-columns: minmax(0, 1fr); }
+.home-page .faq-section { padding: 48px 0 52px; background: #fff; }
+.home-page .faq-section h2 { color: #12253f; font-size: clamp(32px, 4vw, 46px); }
+.home-page .good-to-know-section { padding: 44px 0 48px; background: #f4f7fb; border-top: 1px solid #e5ebf3; }
+.home-page .trust-card { border-color: #e4eaf2; box-shadow: 0 7px 20px rgba(34,55,82,.05); }
+.home-page .home-responsible { padding: 38px 0 34px; color: #fff; background: linear-gradient(125deg, #14253d, #223956); }
+.home-page .home-responsible .eyebrow { margin-bottom: 10px; color: #c1d0e1; }
+.home-page .home-responsible .eyebrow-line { background: #77dda5; }
+.home-page .home-responsible h2 { margin-bottom: 12px; color: #fff; font-size: clamp(29px, 3.4vw, 40px); }
+.home-page .home-responsible h2 em { color: #b8f176; }
+.home-page .home-responsible > .container > p:not(.eyebrow) { max-width: 720px; margin: 0; color: #d1dceb; font-size: 12px; line-height: 1.6; }
+.home-page .responsible-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.home-page .responsible-points span { display: flex; align-items: center; gap: 10px; color: #e2eaf4; font-size: 11px; }
+.home-page .responsible-points strong { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 30px; color: #b8f176; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; font-size: 11px; }
+.home-page .site-footer { padding: 20px 0; background: #101f34; }
 
 @media (min-width: 921px) and (max-width: 1199px) {
-  body:not(.bonus-landing) #no-deposit-grid.card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-page #no-deposit-grid.card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 721px) and (max-width: 920px) {
+  .home-page #no-deposit-grid.card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page #deposit-grid.home-deposit-grid { grid-template-columns: 1fr; }
+  .home-page #deposit-grid .deposit-option-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1080px) {
+  .home-page #deposit-grid.home-deposit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page #deposit-grid .deposit-option-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .home-page .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr); gap: 15px; }
+  .home-page .hero-visual { min-height: 175px; }
+  .home-page .hero-visual img { max-height: 190px; }
+  .home-page .home-highlight { gap: 8px; padding: 12px; }
+  .home-page .comparison-section .section-heading { gap: 15px; }
+  .home-page .home-section-aside { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
 
 @media (max-width: 720px) {
-  body:not(.bonus-landing) .hero { padding: 12px 0 14px; }
-  body:not(.bonus-landing) .hero-copy h1 { font-size: clamp(37px, 11vw, 52px); }
-  body:not(.bonus-landing) .hero-lede { font-size: 13px; }
-  body:not(.bonus-landing) .offer-section { padding-top: 16px; }
-  body:not(.bonus-landing) .comparison-section .section-heading { margin-bottom: 10px; }
-  body:not(.bonus-landing) .comparison-section .section-heading h2 { font-size: 32px; }
-  body:not(.bonus-landing) #no-deposit-grid.card-grid { grid-template-columns: 1fr; }
+  .home-page .hero { padding: 10px 0 8px; }
+  .home-page .hero-grid { grid-template-columns: minmax(0, 1fr) 108px; gap: 6px; }
+  .home-page .hero-copy h1 { margin-bottom: 7px; font-size: clamp(27px, 7.8vw, 36px); }
+  .home-page .hero-lede { font-size: 11px; }
+  .home-page .hero .affiliate-disclosure { margin-top: 7px; font-size: 9px; }
+  .home-page .hero-visual { min-height: 100px; }
+  .home-page .hero-visual img { width: 122px; max-height: 118px; }
+  .home-page .home-highlight-grid { border-radius: 12px; }
+  .home-page .home-highlight { align-items: flex-start; flex-direction: column; gap: 6px; padding: 9px 8px; }
+  .home-page .home-highlight-icon { width: 29px; height: 29px; flex-basis: 29px; font-size: 9px; }
+  .home-page .home-highlight strong { font-size: 9px; }
+  .home-page .home-highlight small { font-size: 8px; }
+  .home-page .offer-section { padding: 15px 0 30px; }
+  .home-page .comparison-section .section-heading { grid-template-columns: 1fr; gap: 7px; margin-bottom: 13px; }
+  .home-page .comparison-section .section-heading h2 { font-size: 31px; }
+  .home-page .section-intro { font-size: 11px; }
+  .home-page #no-deposit-grid.card-grid { grid-template-columns: 1fr; gap: 12px; }
+  .home-page #no-deposit-grid .casino-card { padding: 17px; }
+  .home-page .brand-row { min-height: 68px; }
+  .home-page .deposit-section { padding: 30px 0 34px; }
+  .home-page #deposit-grid.home-deposit-grid { grid-template-columns: 1fr; gap: 12px; }
+  .home-page #deposit-grid .deposit-option-list { grid-template-columns: 1fr; }
+  .home-page .faq-section, .home-page .good-to-know-section { padding: 34px 0; }
+  .home-page .good-to-know-grid { grid-template-columns: 1fr; }
+  .home-page .home-responsible { padding: 31px 0 28px; }
+  .home-page .responsible-points { grid-template-columns: 1fr; gap: 8px; margin-top: 17px; }
+}
+
+@media (max-width: 380px) {
+  .home-page .hero-grid { grid-template-columns: minmax(0, 1fr) 84px; gap: 4px; }
+  .home-page .hero-copy h1 { font-size: 26px; }
+  .home-page .hero-visual img { width: 96px; }
 }

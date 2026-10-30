@@ -229,7 +229,7 @@ window.CASINO_DATA = {
       lastChecked: null,
       verificationStatus: "user-supplied-unverified",
       eligibleForFinnishUsers: null,
-      pageTypes: ["bonus-landing"],
+      pageTypes: ["bonus-landing", "home"],
       displayEnabled: true
     }
   ]

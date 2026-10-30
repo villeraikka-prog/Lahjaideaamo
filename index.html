@@ -36,7 +36,7 @@
     </script>
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main-content">Siirry sisältöön</a>
 
     <header class="site-header">
@@ -51,9 +51,9 @@
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Päävalikko" data-nav>
           <a href="#ilmaiskierrokset" class="nav-link nav-link-active">Ilmaiskierrokset</a>
-          <a href="kasinobonukset/" class="nav-link">Kasinobonukset</a>
-          <a href="kasinobonukset/#deposit-bonuses" class="nav-link">Talletusbonukset</a>
-          <a href="#faq" class="nav-link nav-link-muted">UKK <span aria-hidden="true">↗</span></a>
+          <a href="#talletusbonukset" class="nav-link">Talletusbonukset</a>
+          <a href="#faq" class="nav-link">UKK</a>
+          <a href="#good-to-know" class="nav-link">Hyvä tietää</a>
         </nav>
       </div>
     </header>
@@ -66,6 +66,26 @@
             <p class="hero-lede">Viidessä kasinossa saat 20 ilmaiskierrosta ilman talletusta.</p>
             <p class="affiliate-disclosure" id="affiliate-disclosure">Sivustolla on kumppanuuslinkkejä, joista voimme saada korvauksen.</p>
           </div>
+          <div class="hero-visual">
+            <img src="assets/hero-slot-machine.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <section class="home-highlights" aria-label="Ilmaiskierrostarjousten yhteenveto">
+        <div class="container home-highlight-grid">
+          <div class="home-highlight">
+            <span class="home-highlight-icon" aria-hidden="true">20</span>
+            <p><strong>20 ilmaiskierrosta</strong><small>jokaisessa pääedussa</small></p>
+          </div>
+          <div class="home-highlight">
+            <span class="home-highlight-icon" aria-hidden="true">0 €</span>
+            <p><strong>Ilman talletusta</strong><small>viiden pääkasinon etu</small></p>
+          </div>
+          <div class="home-highlight">
+            <span class="home-highlight-icon" aria-hidden="true">+</span>
+            <p><strong>Lisäetu erikseen</strong><small>50 kierrosta 10 € talletuksella</small></p>
+          </div>
         </div>
       </section>
 
@@ -73,10 +93,10 @@
         <div class="container">
           <div class="section-heading section-heading-split">
             <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span>Viisi pääkasinoa</p>
-              <h2>Vertaa tarjouksia</h2>
+              <p class="eyebrow"><span class="eyebrow-line"></span>Ilmaiskierrokset ilman talletusta</p>
+              <h2>Viisi tarjousta</h2>
             </div>
-            <p class="section-intro offer-comparison-intro">Jokaisessa pääedussa on 20 ilmaiskierrosta ilman talletusta. Mahdollinen talletuksella saatava lisäetu näkyy erikseen.</p>
+            <p class="section-intro offer-comparison-intro">Valitse kasino ja katso sen talletukseton etu. Talletukseen sidotut lisäkierrokset on merkitty erikseen.</p>
           </div>
           <div class="offer-group">
             <div class="offer-group-heading">
@@ -337,44 +357,19 @@
         </div>
       </section>
 
-      <section class="decision-strip" aria-labelledby="decision-title">
-        <div class="container">
-          <div class="decision-strip-heading">
-            <p class="eyebrow"><span class="eyebrow-line"></span>Valitse tarjousryhmä</p>
-            <h2 id="decision-title">Mitä etsit?</h2>
-          </div>
-          <div class="decision-grid">
-            <a class="decision-card decision-card-active" href="#ilmaiskierrokset">
-              <span class="decision-card-label">01</span>
-              <strong>Ilmaiskierrokset ilman talletusta</strong>
-              <span>Viisi pääetua näkyvät ensin.</span>
-              <span class="decision-card-arrow" aria-hidden="true">↘</span>
-            </a>
-            <a class="decision-card" href="kasinobonukset/#deposit-bonuses">
-              <span class="decision-card-label">02</span>
-              <strong>Talletusbonukset</strong>
-              <span>Siirry Coolbetin ja OlyBetin tarjouksiin.</span>
-              <span class="decision-card-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="decision-card" href="#muut-ilmaiskierrokset">
-              <span class="decision-card-label">03</span>
-              <strong>Muut ilmaiskierrokset</strong>
-              <span>Katso erillinen SpinFever-tarjous.</span>
-              <span class="decision-card-arrow" aria-hidden="true">↘</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section class="comparison-section deposit-section section-space" id="talletusbonukset">
         <div class="container">
           <div class="section-heading section-heading-split">
             <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span>Talletukseen sidotut edut</p>
-              <h2>Talletusbonus <em>omassa osiossaan</em></h2>
+              <p class="eyebrow"><span class="eyebrow-line"></span>Talletukseen sidotut tarjoukset</p>
+              <h2>Kasinobonukset</h2>
+            </div>
+            <div class="home-section-aside">
+              <p class="section-intro">Coolbetin kaksi vaihtoehtoa ja OlyBetin talletusbonus.</p>
+              <a class="home-section-link" href="kasinobonukset/">Katso bonuksen tiedot <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="card-grid card-grid-single" id="deposit-grid"><!-- OFFER-CARDS:deposit:START -->
+          <div class="card-grid home-deposit-grid" id="deposit-grid"><!-- OFFER-CARDS:deposit:START -->
 
       <article class="casino-card" data-casino-id="olybet">
         <div class="brand-row">
@@ -421,6 +416,63 @@
       </div>
       </article>
 
+
+      <article class="casino-card" data-casino-id="coolbet">
+        <div class="brand-row">
+          <div class="brand-visual">
+      <div class="brand-logo missing-image" data-logo-wrap>
+
+        <span class="brand-fallback" aria-hidden="true">C</span>
+      </div>
+    </div>
+          <div>
+            <h3>Coolbet</h3>
+            <p class="card-category">Talletusbonus</p>
+          </div>
+        </div>
+        <span class="card-type-badge">TALLETUSBONUS</span>
+
+
+        <div class="secondary-offer secondary-offer-deposit secondary-offer-options">
+          <div class="deposit-choice-heading">
+            <div class="offer-kicker">Talletusbonukset</div>
+            <strong>Valitse yksi vaihtoehto</strong>
+          </div>
+          <div class="deposit-option-list">
+
+              <div class="deposit-option">
+                <div class="deposit-option-label">Vaihtoehto 1</div>
+                <strong>100 % talletusbonus jopa 200 € + 50 ilmaiskierrosta</strong>
+
+        <a class="card-cta" href="https://coolbet.com/fi/refer?code=bjlMEC-L" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span>Lunasta vaihtoehto 1</span>
+          <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>
+
+              </div>
+
+              <div class="deposit-option">
+                <div class="deposit-option-label">Vaihtoehto 2</div>
+                <strong>30 € pelirahaa 10 € talletuksella</strong>
+
+        <a class="card-cta" href="https://coolbet.com/fi/refer?code=bjlMEC-L" target="_blank" rel="nofollow sponsored noopener noreferrer">
+          <span>Lunasta vaihtoehto 2</span>
+          <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>
+
+              </div>
+
+          </div>
+        </div>
+
+
+      <dl class="card-conditions">
+        <div><dt>Talletusvaatimus</dt><dd>Kyllä</dd></div>
+      </dl>
+
+
+      </article>
+
 <!-- OFFER-CARDS:deposit:END --></div>
         </div>
       </section>
@@ -441,6 +493,44 @@
           </div>
         </div>
       </section>
+
+      <section class="good-to-know-section section-space" id="good-to-know" aria-labelledby="good-to-know-title">
+        <div class="container">
+          <div class="section-heading trust-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Lisätietoa</p>
+            <h2 id="good-to-know-title">Hyvä tietää</h2>
+            <p class="section-intro">Lisenssi, verotus ja palautusprosentti kertovat eri asioista.</p>
+          </div>
+          <div class="trust-grid good-to-know-grid">
+            <article class="trust-card good-to-know-card">
+              <span class="trust-card-label">Lisenssit ja verotus</span>
+              <h3>MGA vai Curaçao?</h3>
+              <p><strong>MGA</strong> on Maltan rahapeliviranomainen. Sen lisenssinhaltijoita voi etsiä <a href="https://www.mga.org.mt/licensee-hub/licensee-register/" target="_blank" rel="noopener noreferrer">MGA:n rekisteristä</a>.</p>
+              <p><strong>CGA</strong> myöntää ja valvoo Curaçaon verkkopelilisenssejä. Lisenssijärjestelmä perustuu Curaçaon LOK-lakiin, joka tuli voimaan 24.12.2024. Lue lisää <a href="https://portal.gamingcontrolcuracao.org/page/info" target="_blank" rel="noopener noreferrer">CGA:n lisenssiportaalista</a>.</p>
+              <p>Suomessa verotus ei ratkea pelkän lisenssimerkin perusteella: Verohallinnon mukaan arvioon vaikuttavat muun muassa pelin järjestäjän kotipaikka ja lisenssi. Verohallinto kertoo verotusohjeensa päivittyvän vuoden 2026 oikeusratkaisujen vuoksi. Tuloverolain muutos tulee voimaan 1.7.2027. Tarkista ajantasainen tilanne <a href="https://www.vero.fi/syventavat-vero-ohjeet/kannanotot/209399/muualla-kuin-suomessa-tai-eueta-alueella-jarjestetyista-vedonlyonti-veikkaus--ja-raha-automaattipeleista-saatavien-tulojen-verotus-tuloverolain-mukaan/" target="_blank" rel="noopener noreferrer">Verohallinnolta</a> ja <a href="https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/15" target="_blank" rel="noopener noreferrer">Finlexistä</a>.</p>
+            </article>
+            <article class="trust-card good-to-know-card">
+              <span class="trust-card-label">Palautusprosentti</span>
+              <h3>Mitä 96 % RTP tarkoittaa?</h3>
+              <p>Esimerkki: 100 kierrosta × 0,20 € tarkoittaa yhteensä 20 € panoksia. Jos pelin teoreettinen RTP on 96 %, pitkän aikavälin laskennallinen palautus tästä panosmäärästä olisi 19,20 €.</p>
+              <p>Se ei ennusta 100 kierroksen tulosta eikä takaa palautusta. RTP on keskiarvo suuresta pelimäärästä, ja yksittäisen session tulos voi poiketa siitä paljon. Tämä on yleinen laskuesimerkki, ei minkään listatun pelin RTP-tieto. Lue myös <a href="https://www.gamblingcommission.gov.uk/public-and-players/guide/return-to-player-how-much-gaming-machines-payout" target="_blank" rel="noopener noreferrer">Gambling Commissionin RTP-selitys</a>.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-responsible" id="responsible-play" aria-labelledby="responsible-title">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-line"></span>18+ · Pelaa vastuullisesti</p>
+          <h2 id="responsible-title">Pidä pelaaminen <em>hallinnassa.</em></h2>
+          <p>Pelaa vain täysi-ikäisenä ja rahalla, jonka voit hävitä. Aseta itsellesi rajat, pidä taukoja äläkä yritä voittaa tappioita takaisin. Jos pelaaminen huolestuttaa, hae apua terveydenhuollosta tai oman alueesi tukipalveluista.</p>
+          <div class="responsible-points" aria-label="Vastuullisen pelaamisen muistutukset">
+            <span><strong>18+</strong> Vain täysi-ikäisille</span>
+            <span><strong>◷</strong> Aseta omat rajat</span>
+            <span><strong>♡</strong> Pidä taukoja</span>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -450,9 +540,10 @@
           <p class="footer-age">18+ · Pelaa vastuullisesti.</p>
         </div>
         <nav class="footer-links" aria-label="Lisätietoa">
+          <a href="kasinobonukset/">Kasinobonukset</a>
           <a href="kasinobonukset/#site-info">Tietoa sivustosta</a>
-          <a href="kasinobonukset/#responsible-play">Vastuullinen pelaaminen</a>
-          <a href="kasinobonukset/#good-to-know">Lisenssit ja palautusprosentti</a>
+          <a href="#responsible-play">Vastuullinen pelaaminen</a>
+          <a href="#good-to-know">Lisenssit ja palautusprosentti</a>
         </nav>
       </div>
     </footer>
