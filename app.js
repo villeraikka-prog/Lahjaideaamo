@@ -217,9 +217,16 @@
     const noDeposit = casinos.filter((casino) => casino.category === "free-spins-no-deposit");
     const review = casinos.filter((casino) => casino.category === "free-spins-review");
     const deposit = casinos.filter((casino) => casino.category === "deposit-bonus");
-    $("#no-deposit-grid").innerHTML = noDeposit.map(renderCard).join("");
-    $("#review-grid").innerHTML = review.map(renderCard).join("");
-    $("#deposit-grid").innerHTML = deposit.map(renderCard).join("");
+    [
+      ["#no-deposit-grid", noDeposit],
+      ["#review-grid", review],
+      ["#deposit-grid", deposit]
+    ].forEach(([selector, offers]) => {
+      const grid = $(selector);
+      if (grid && !grid.querySelector(".casino-card")) {
+        grid.innerHTML = offers.map(renderCard).join("");
+      }
+    });
 
     $$('[data-logo-image]').forEach((image) => {
       const wrap = image.closest("[data-logo-wrap]");

@@ -1,6 +1,6 @@
-# Kasinotarjoukset — private MVP
+# Kasinotarjoukset
 
-Buildless, local-only Finnish comparison page for user-supplied casino referral offers.
+Buildless Finnish casino-offer comparison site hosted on Cloudflare Pages.
 
 ## Local preview
 
@@ -15,10 +15,11 @@ Then open <http://127.0.0.1:4173/>.
 ## Data and safety
 
 - Offer records live in `data/casinos.js`; missing facts are kept as `null`.
-- Referral URLs are stored exactly as supplied, and `commercialLinksEnabled` is enabled in the current local/GitHub preview.
+- The visible offer cards are pre-rendered from that data into both HTML pages. After changing offer data, run `node scripts/render-offers.mjs` and commit the generated HTML with the data change.
+- Referral URLs are stored exactly as supplied, and `commercialLinksEnabled` is enabled in the current site configuration.
 - Supplied logo assets are included under `assets/logos/` using the paths in the data file. The UI shows a neutral fallback if an asset is ever missing.
 - `robots.txt`, the canonical URL and the sitemap entry point to the Cloudflare Pages proof-of-concept URL.
-- No analytics, cookies, tracking, deployment, or production publishing is configured.
+- No analytics, cookies, or tracking libraries are used.
 
 ## Release gate
 

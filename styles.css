@@ -537,11 +537,14 @@ body { background: var(--paper); }
 .trust-heading { max-width: 780px; margin-bottom: 30px; }
 .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .trust-card { min-height: 100%; padding: 23px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 24px rgba(62,25,94,.05); }
-.trust-card-contact { grid-column: span 2; }
 .trust-card-label { display: block; margin-bottom: 18px; color: var(--lime-dark); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .trust-card h3 { margin-bottom: 10px; font-size: 20px; letter-spacing: -.04em; line-height: 1.1; }
 .trust-card p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.65; }
-.trust-card-note { margin-top: 12px !important; color: var(--muted) !important; font-size: 10px !important; }
+.good-to-know-section { background: #fff; border-top: 1px solid var(--line); }
+.good-to-know-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.good-to-know-card p + p { margin-top: 10px; }
+.good-to-know-card a { color: var(--lime-dark); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.good-to-know-card a:hover, .good-to-know-card a:focus-visible { color: var(--ink); }
 .footer-age { margin: 12px 0 0; color: rgba(255,255,255,.56); font-size: 10px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 19px; }
 .footer-links a { color: rgba(255,255,255,.7); font-size: 11px; font-weight: 700; text-decoration: none; }
@@ -552,7 +555,7 @@ body { background: var(--paper); }
   .bonus-home-link { width: 100%; justify-content: space-between; }
   .bonus-compact-offers .casino-card { padding: 19px; }
   .trust-grid { grid-template-columns: 1fr; }
-  .trust-card-contact { grid-column: auto; }
+  .good-to-know-grid { grid-template-columns: 1fr; }
   .trust-card { padding: 20px; }
   .footer-links { display: grid; gap: 11px; }
 }
@@ -578,4 +581,53 @@ body { background: var(--paper); }
   .card-type-badge { margin-bottom: 13px; }
   .deposit-choice-heading strong { font-size: 18px; }
   .deposit-offer-breakdown strong { font-size: 15px; }
+}
+
+/* Homepage: put the five main no-deposit offers first */
+body:not(.bonus-landing) .hero { padding: 14px 0 15px; }
+body:not(.bonus-landing) .hero-copy h1 { max-width: 1000px; margin-bottom: 5px; font-size: clamp(38px, 4.7vw, 58px); }
+body:not(.bonus-landing) .hero-lede { margin-bottom: 0; font-size: 14px; line-height: 1.4; }
+body:not(.bonus-landing) .hero .affiliate-disclosure { margin-top: 6px; font-size: 10px; }
+body:not(.bonus-landing) .offer-section { padding: 12px 0 54px; }
+body:not(.bonus-landing) .comparison-section .section-heading { margin-bottom: 13px; }
+body:not(.bonus-landing) .comparison-section .section-heading h2 { font-size: clamp(29px, 3.4vw, 42px); }
+body:not(.bonus-landing) #no-deposit-grid.card-grid { gap: 14px; margin-top: 11px; }
+
+@media (min-width: 1200px) {
+  body:not(.bonus-landing) #no-deposit-grid.card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  body:not(.bonus-landing) #no-deposit-grid .casino-card { padding: 16px; border-radius: 19px; }
+  body:not(.bonus-landing) #no-deposit-grid .brand-row { min-height: 64px; gap: 10px; margin-bottom: 13px; }
+  body:not(.bonus-landing) #no-deposit-grid .brand-visual,
+  body:not(.bonus-landing) #no-deposit-grid .brand-logo { width: 64px; height: 64px; }
+  body:not(.bonus-landing) #no-deposit-grid .brand-visual { flex-basis: 64px; }
+  body:not(.bonus-landing) #no-deposit-grid .brand-logo { border-radius: 16px; }
+  body:not(.bonus-landing) #no-deposit-grid .brand-row h3 { font-size: 19px; }
+  body:not(.bonus-landing) #no-deposit-grid .card-category { display: none; }
+  body:not(.bonus-landing) #no-deposit-grid .card-type-badge { margin-bottom: 10px; padding: 6px 8px; font-size: 8px; }
+  body:not(.bonus-landing) #no-deposit-grid .offer-block { min-height: 104px; padding: 15px; margin-bottom: 10px; }
+  body:not(.bonus-landing) #no-deposit-grid .offer-kicker { margin-bottom: 7px; font-size: 9px; }
+  body:not(.bonus-landing) #no-deposit-grid .offer-main { font-size: 22px; line-height: 1.08; }
+  body:not(.bonus-landing) #no-deposit-grid .secondary-offer { min-height: 0; padding: 12px; margin-bottom: 9px; }
+  body:not(.bonus-landing) #no-deposit-grid .secondary-offer strong { font-size: 15px; }
+  body:not(.bonus-landing) #no-deposit-grid .secondary-offer-conditions { gap: 5px; margin-top: 9px; }
+  body:not(.bonus-landing) #no-deposit-grid .secondary-offer-conditions span { padding: 4px 6px; font-size: 9px; }
+  body:not(.bonus-landing) #no-deposit-grid .card-conditions { gap: 6px; margin: 7px 0 11px; }
+  body:not(.bonus-landing) #no-deposit-grid .card-conditions > div { padding: 8px 9px; }
+  body:not(.bonus-landing) #no-deposit-grid .card-conditions dt { font-size: 8px; }
+  body:not(.bonus-landing) #no-deposit-grid .card-conditions dd { font-size: 11px; }
+  body:not(.bonus-landing) #no-deposit-grid .card-cta { min-height: 48px; padding: 0 12px; font-size: 12px; }
+}
+
+@media (min-width: 921px) and (max-width: 1199px) {
+  body:not(.bonus-landing) #no-deposit-grid.card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  body:not(.bonus-landing) .hero { padding: 12px 0 14px; }
+  body:not(.bonus-landing) .hero-copy h1 { font-size: clamp(37px, 11vw, 52px); }
+  body:not(.bonus-landing) .hero-lede { font-size: 13px; }
+  body:not(.bonus-landing) .offer-section { padding-top: 16px; }
+  body:not(.bonus-landing) .comparison-section .section-heading { margin-bottom: 10px; }
+  body:not(.bonus-landing) .comparison-section .section-heading h2 { font-size: 32px; }
+  body:not(.bonus-landing) #no-deposit-grid.card-grid { grid-template-columns: 1fr; }
 }
