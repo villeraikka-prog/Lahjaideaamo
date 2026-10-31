@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">Kierrosten määrä kertaa panos</title>
+  <desc id="desc">Sata kierrosta kertaa 0,10 euroa on 10 euroa. Kaksikymmentä kierrosta kertaa 0,50 euroa on myös 10 euroa.</desc>
+  <rect width="1200" height="570" rx="30" fill="#f6f2ff"/>
+  <text x="60" y="78" fill="#6038bd" font-family="Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="2">NIMELLISARVON LASKU</text>
+  <text x="60" y="136" fill="#172b46" font-family="Arial,sans-serif" font-size="37" font-weight="800">Kierrokset × panos = yhteensä</text>
+  <rect x="60" y="180" width="1080" height="145" rx="22" fill="#fff"/>
+  <rect x="60" y="347" width="1080" height="145" rx="22" fill="#fff"/>
+  <rect x="60" y="180" width="13" height="145" rx="6" fill="#7046d1"/>
+  <rect x="60" y="347" width="13" height="145" rx="6" fill="#ff765e"/>
+  <text x="100" y="224" fill="#6b5a8f" font-family="Arial,sans-serif" font-size="17" font-weight="800">TARJOUS A</text>
+  <text x="100" y="282" fill="#172b46" font-family="Arial,sans-serif" font-size="34" font-weight="800">100 × 0,10 €</text>
+  <text x="530" y="282" fill="#8d7db3" font-family="Arial,sans-serif" font-size="31" font-weight="700">=</text>
+  <rect x="590" y="226" width="250" height="63" rx="18" fill="#eee7ff"/>
+  <text x="715" y="268" text-anchor="middle" fill="#5633af" font-family="Arial,sans-serif" font-size="34" font-weight="900">10 €</text>
+  <text x="100" y="391" fill="#9a584e" font-family="Arial,sans-serif" font-size="17" font-weight="800">TARJOUS B</text>
+  <text x="100" y="449" fill="#172b46" font-family="Arial,sans-serif" font-size="34" font-weight="800">20 × 0,50 €</text>
+  <text x="530" y="449" fill="#8d7db3" font-family="Arial,sans-serif" font-size="31" font-weight="700">=</text>
+  <rect x="590" y="393" width="250" height="63" rx="18" fill="#fff0eb"/>
+  <text x="715" y="435" text-anchor="middle" fill="#bd513e" font-family="Arial,sans-serif" font-size="34" font-weight="900">10 €</text>
+  <text x="890" y="270" fill="#52647a" font-family="Arial,sans-serif" font-size="17">100 kierrosta</text>
+  <text x="890" y="298" fill="#52647a" font-family="Arial,sans-serif" font-size="17">ei yksin ratkaise</text>
+  <text x="890" y="435" fill="#52647a" font-family="Arial,sans-serif" font-size="17">20 kierrosta</text>
+  <text x="890" y="463" fill="#52647a" font-family="Arial,sans-serif" font-size="17">voi vastata samaa summaa</text>
+</svg>

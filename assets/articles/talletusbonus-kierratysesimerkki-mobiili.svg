@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="1040" viewBox="0 0 620 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Kierrätysvaatimuksen laskentaperuste muuttaa esimerkkiä</title>
+  <desc id="desc">20 euron bonuksen 20-kertainen kierrätys on 400 euroa. Jos laskentaperuste on 40 euron talletuksen ja bonuksen yhteissumma, 20-kertainen kierrätys on 800 euroa.</desc>
+  <rect width="620" height="1040" rx="30" fill="#f6f2ff"/>
+  <text x="34" y="68" fill="#6038bd" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">HAVAINNOLLISTAVA ESIMERKKI</text>
+  <text x="34" y="127" fill="#172b46" font-family="Arial,sans-serif" font-size="30" font-weight="850">Sama 20x</text>
+  <text x="34" y="168" fill="#172b46" font-family="Arial,sans-serif" font-size="24" font-weight="700">eri laskentaperuste</text>
+  <rect x="34" y="215" width="552" height="300" rx="24" fill="#fff"/>
+  <rect x="34" y="215" width="12" height="300" rx="6" fill="#7046d1"/>
+  <text x="66" y="272" fill="#6b5a8f" font-family="Arial,sans-serif" font-size="17" font-weight="800">KIERRÄTYS BONUSRAHASTA</text>
+  <text x="66" y="337" fill="#172b46" font-family="Arial,sans-serif" font-size="27" font-weight="700">20 € × 20</text>
+  <text x="66" y="409" fill="#5633af" font-family="Arial,sans-serif" font-size="48" font-weight="900">= 400 €</text>
+  <text x="66" y="461" fill="#52647a" font-family="Arial,sans-serif" font-size="17">pelattavaa kokonaispanosta</text>
+  <rect x="34" y="550" width="552" height="310" rx="24" fill="#fff"/>
+  <rect x="34" y="550" width="12" height="310" rx="6" fill="#ff765e"/>
+  <text x="66" y="607" fill="#9a584e" font-family="Arial,sans-serif" font-size="16" font-weight="800">TALLETUS + BONUS</text>
+  <text x="66" y="670" fill="#172b46" font-family="Arial,sans-serif" font-size="25" font-weight="700">(20 € + 20 €) × 20</text>
+  <text x="66" y="746" fill="#bd513e" font-family="Arial,sans-serif" font-size="48" font-weight="900">= 800 €</text>
+  <text x="66" y="798" fill="#52647a" font-family="Arial,sans-serif" font-size="17">pelattavaa kokonaispanosta</text>
+  <text x="34" y="925" fill="#52647a" font-family="Arial,sans-serif" font-size="16">Esimerkki ei kuvaa tietyn tarjouksen ehtoja.</text>
+</svg>

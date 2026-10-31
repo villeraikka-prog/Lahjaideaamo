@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Oikea raha, bonusraha ja ilmaiskierrokset</title>
+  <desc id="desc">Toisistaan erillään kuvitetut seteli ja eurokolikko, bonusmerkinnällä varustettu violetti kolikko sekä kolme peliautomaatin symbolia.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#eee7ff"/></linearGradient>
+    <linearGradient id="note" x1="0" x2="1"><stop stop-color="#b9e6c4"/><stop offset="1" stop-color="#77c694"/></linearGradient>
+    <linearGradient id="bonus" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8758e8"/><stop offset="1" stop-color="#5b32b1"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feDropShadow dx="0" dy="15" stdDeviation="17" flood-color="#30244c" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="34" fill="url(#bg)"/>
+  <circle cx="100" cy="100" r="48" fill="#ff725c" opacity=".13"/>
+  <circle cx="1100" cy="535" r="85" fill="#b9ee72" opacity=".35"/>
+  <path d="M0 505c164-56 282-25 424 30s308 69 478 14 234-82 298-49v130H0Z" fill="#fff" opacity=".65"/>
+  <g transform="translate(118 154) rotate(-8 145 135)" filter="url(#shadow)">
+    <rect x="0" y="0" width="270" height="170" rx="22" fill="url(#note)" stroke="#397953" stroke-width="5"/>
+    <rect x="15" y="15" width="240" height="140" rx="15" fill="none" stroke="#eaffeb" stroke-width="4"/>
+    <circle cx="135" cy="84" r="49" fill="#e9f8e8" stroke="#397953" stroke-width="4"/>
+    <text x="135" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="46" fill="#36734e">€</text>
+    <text x="31" y="43" font-family="Arial,sans-serif" font-weight="800" font-size="17" fill="#36734e">OMA SALDO</text>
+    <text x="225" y="139" text-anchor="end" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#36734e">EURO</text>
+    <circle cx="246" cy="159" r="42" fill="#f4bf54" stroke="#fff1ae" stroke-width="8"/>
+    <text x="246" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="36" fill="#8a5a14">€</text>
+  </g>
+  <g transform="translate(477 179) rotate(6 112 112)" filter="url(#shadow)">
+    <circle cx="112" cy="112" r="105" fill="url(#bonus)" stroke="#fff" stroke-width="9"/>
+    <circle cx="112" cy="112" r="82" fill="none" stroke="#d9fb65" stroke-width="5" stroke-dasharray="4 10"/>
+    <path d="m112 47 18 38 42 5-31 28 8 41-37-21-37 21 8-41-31-28 42-5Z" fill="#d9fb65"/>
+    <text x="112" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#fff">BONUS</text>
+  </g>
+  <g transform="translate(804 150) rotate(5 142 157)" filter="url(#shadow)">
+    <rect x="0" y="0" width="286" height="318" rx="34" fill="#202d49"/>
+    <rect x="20" y="20" width="246" height="228" rx="22" fill="#fffaf3"/>
+    <rect x="37" y="41" width="63" height="176" rx="14" fill="#f0e8ff"/>
+    <rect x="111" y="41" width="63" height="176" rx="14" fill="#f0e8ff"/>
+    <rect x="185" y="41" width="63" height="176" rx="14" fill="#f0e8ff"/>
+    <path d="m68 89 9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3Z" fill="#ff725c"/>
+    <circle cx="143" cy="132" r="23" fill="#f2bd4e"/><text x="143" y="141" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="26" fill="#fff">€</text>
+    <path d="m217 91 19 39h-38Z" fill="#54bb79"/><circle cx="217" cy="148" r="7" fill="#54bb79"/>
+    <path d="M82 270v26m122-26v26" stroke="#b9ee72" stroke-width="12" stroke-linecap="round"/>
+    <text x="143" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#fff">ILMAISKIERROKSIA</text>
+  </g>
+  <g fill="#ff725c"><path d="m404 78 8 17 19 2-14 13 4 19-17-9-17 9 4-19-14-13 19-2Z"/><circle cx="733" cy="492" r="10"/><circle cx="1107" cy="117" r="8"/></g>
+  <g fill="#633acb"><circle cx="76" cy="394" r="9"/><path d="m756 93 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z"/></g>
+</svg>

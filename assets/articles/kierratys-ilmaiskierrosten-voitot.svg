@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Kuvitteellinen esimerkki kierrätysvaatimuksesta</title>
+  <desc id="desc">Jos molemmista tarjouksista syntyy 10 euroa bonusvoittoja, 20-kertainen kierrätys tarkoittaa 200 euroa ja viisinkertainen 50 euroa pelattavaa summaa.</desc>
+  <rect width="1200" height="600" rx="30" fill="#fff8f3"/>
+  <text x="60" y="80" fill="#bd513e" font-family="Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="2">KUVITTEELLINEN ESIMERKKI</text>
+  <text x="60" y="137" fill="#172b46" font-family="Arial,sans-serif" font-size="36" font-weight="800">Sama 10 € bonusvoitto, eri kierrätys</text>
+  <rect x="60" y="185" width="520" height="275" rx="24" fill="#fff" stroke="#eee6e0" stroke-width="2"/>
+  <rect x="620" y="185" width="520" height="275" rx="24" fill="#fff" stroke="#eee6e0" stroke-width="2"/>
+  <text x="95" y="235" fill="#6b5a8f" font-family="Arial,sans-serif" font-size="18" font-weight="800">TARJOUS A</text>
+  <text x="95" y="295" fill="#172b46" font-family="Arial,sans-serif" font-size="27" font-weight="700">10 € × 20</text>
+  <text x="95" y="369" fill="#5633af" font-family="Arial,sans-serif" font-size="51" font-weight="900">= 200 €</text>
+  <text x="95" y="417" fill="#52647a" font-family="Arial,sans-serif" font-size="18">pelattavaa ehtojen mukaan</text>
+  <text x="655" y="235" fill="#9a584e" font-family="Arial,sans-serif" font-size="18" font-weight="800">TARJOUS B</text>
+  <text x="655" y="295" fill="#172b46" font-family="Arial,sans-serif" font-size="27" font-weight="700">10 € × 5</text>
+  <text x="655" y="369" fill="#bd513e" font-family="Arial,sans-serif" font-size="51" font-weight="900">= 50 €</text>
+  <text x="655" y="417" fill="#52647a" font-family="Arial,sans-serif" font-size="18">pelattavaa ehtojen mukaan</text>
+  <text x="60" y="520" fill="#52647a" font-family="Arial,sans-serif" font-size="18">Esimerkki ei kuvaa minkään tietyn kasinon tarjousta eikä takaa voittoja.</text>
+</svg>

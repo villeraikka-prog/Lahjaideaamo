@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+  <title id="title">Pelin kierrätysosuuden esimerkit</title>
+  <desc id="desc">Havainnollistus kolmesta esimerkistä: 100 prosentin kierrätysosuus, 10 prosentin osuus ja peli, joka on rajattu kierrätyksen ulkopuolelle.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#f0eaff"/></linearGradient>
+  </defs>
+  <rect width="1100" height="470" rx="30" fill="url(#panel)"/>
+  <text x="550" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="900" letter-spacing="3" fill="#756b83">HAVAINNOLLISTAVAT ESIMERKIT</text>
+  <g font-family="Arial,sans-serif">
+    <text x="65" y="128" font-size="21" font-weight="800" fill="#213653">Esimerkkiosuus 100 %</text>
+    <rect x="65" y="150" width="970" height="48" rx="24" fill="#e4eaf2"/>
+    <rect x="65" y="150" width="970" height="48" rx="24" fill="#65c587"/>
+    <text x="65" y="232" font-size="15" fill="#59677b">100 € pelattua → 100 € kertyy kierrätykseen</text>
+
+    <text x="65" y="292" font-size="21" font-weight="800" fill="#213653">Esimerkkiosuus 10 %</text>
+    <rect x="65" y="314" width="970" height="48" rx="24" fill="#e4eaf2"/>
+    <rect x="65" y="314" width="97" height="48" rx="24" fill="#8054dc"/>
+    <text x="65" y="396" font-size="15" fill="#59677b">100 € pelattua → 10 € kertyy kierrätykseen</text>
+    <text x="1035" y="396" text-anchor="end" font-size="14" font-weight="800" fill="#6038bd">Osa peleistä voi olla poissuljettu</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">Kierrätysvaatimuksen laskentaperuste muuttaa esimerkkiä</title>
+  <desc id="desc">20 euron bonuksen 20-kertainen kierrätys on 400 euroa. Jos laskentaperuste on 40 euron talletuksen ja bonuksen yhteissumma, 20-kertainen kierrätys on 800 euroa.</desc>
+  <rect width="1200" height="570" rx="30" fill="#f6f2ff"/>
+  <text x="60" y="76" fill="#6038bd" font-family="Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="2">HAVAINNOLLISTAVA ESIMERKKI</text>
+  <text x="60" y="132" fill="#172b46" font-family="Arial,sans-serif" font-size="36" font-weight="850">Sama 20x, eri laskentaperuste</text>
+  <rect x="60" y="180" width="520" height="276" rx="24" fill="#fff"/>
+  <rect x="620" y="180" width="520" height="276" rx="24" fill="#fff"/>
+  <rect x="60" y="180" width="12" height="276" rx="6" fill="#7046d1"/>
+  <rect x="620" y="180" width="12" height="276" rx="6" fill="#ff765e"/>
+  <text x="96" y="230" fill="#6b5a8f" font-family="Arial,sans-serif" font-size="17" font-weight="800">KIERRÄTYS BONUSRAHASTA</text>
+  <text x="96" y="290" fill="#172b46" font-family="Arial,sans-serif" font-size="26" font-weight="700">20 € × 20</text>
+  <text x="96" y="370" fill="#5633af" font-family="Arial,sans-serif" font-size="51" font-weight="900">= 400 €</text>
+  <text x="96" y="419" fill="#52647a" font-family="Arial,sans-serif" font-size="17">pelattavaa kokonaispanosta</text>
+  <text x="656" y="230" fill="#9a584e" font-family="Arial,sans-serif" font-size="17" font-weight="800">KIERRÄTYS TALLETUKSESTA + BONUKSESTA</text>
+  <text x="656" y="290" fill="#172b46" font-family="Arial,sans-serif" font-size="26" font-weight="700">(20 € + 20 €) × 20</text>
+  <text x="656" y="370" fill="#bd513e" font-family="Arial,sans-serif" font-size="51" font-weight="900">= 800 €</text>
+  <text x="656" y="419" fill="#52647a" font-family="Arial,sans-serif" font-size="17">pelattavaa kokonaispanosta</text>
+  <text x="60" y="510" fill="#52647a" font-family="Arial,sans-serif" font-size="17">Esimerkki kuvaa kahta mahdollista laskentatapaa, ei tietyn tarjouksen ehtoja.</text>
+</svg>

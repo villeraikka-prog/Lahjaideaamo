@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="1040" viewBox="0 0 620 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Kuvitteellinen esimerkki kierrätysvaatimuksesta</title>
+  <desc id="desc">Jos molemmista tarjouksista syntyy 10 euroa bonusvoittoja, 20-kertainen kierrätys tarkoittaa 200 euroa ja viisinkertainen 50 euroa pelattavaa summaa.</desc>
+  <rect width="620" height="1040" rx="30" fill="#fff8f3"/>
+  <text x="34" y="65" fill="#bd513e" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.5">KUVITTEELLINEN ESIMERKKI</text>
+  <text x="34" y="126" fill="#172b46" font-family="Arial,sans-serif" font-size="31" font-weight="800">Sama 10 € bonusvoitto</text>
+  <text x="34" y="169" fill="#172b46" font-family="Arial,sans-serif" font-size="24" font-weight="700">eri kierrätysvaatimus</text>
+  <rect x="34" y="215" width="552" height="285" rx="24" fill="#fff" stroke="#eee6e0" stroke-width="2"/>
+  <text x="66" y="266" fill="#6b5a8f" font-family="Arial,sans-serif" font-size="18" font-weight="800">TARJOUS A</text>
+  <text x="66" y="324" fill="#172b46" font-family="Arial,sans-serif" font-size="27" font-weight="700">10 € × 20</text>
+  <text x="66" y="397" fill="#5633af" font-family="Arial,sans-serif" font-size="49" font-weight="900">= 200 €</text>
+  <text x="66" y="450" fill="#52647a" font-family="Arial,sans-serif" font-size="18">pelattavaa ehtojen mukaan</text>
+  <rect x="34" y="530" width="552" height="285" rx="24" fill="#fff" stroke="#eee6e0" stroke-width="2"/>
+  <text x="66" y="581" fill="#9a584e" font-family="Arial,sans-serif" font-size="18" font-weight="800">TARJOUS B</text>
+  <text x="66" y="639" fill="#172b46" font-family="Arial,sans-serif" font-size="27" font-weight="700">10 € × 5</text>
+  <text x="66" y="712" fill="#bd513e" font-family="Arial,sans-serif" font-size="49" font-weight="900">= 50 €</text>
+  <text x="66" y="765" fill="#52647a" font-family="Arial,sans-serif" font-size="18">pelattavaa ehtojen mukaan</text>
+  <text x="34" y="875" fill="#52647a" font-family="Arial,sans-serif" font-size="17">Esimerkki ei kuvaa tietyn kasinon tarjousta</text>
+  <text x="34" y="904" fill="#52647a" font-family="Arial,sans-serif" font-size="17">eikä takaa voittoja.</text>
+</svg>

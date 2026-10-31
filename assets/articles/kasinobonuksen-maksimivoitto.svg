@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Kasinobonuksen maksimivoitto</title>
+  <desc id="desc">Esimerkkikuva näyttää 150 euron bonukseen liittyvän voiton ja 100 euron esimerkkikaton.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ef"/><stop offset="1" stop-color="#eee8ff"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8a70"/><stop offset="1" stop-color="#ee5d63"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#30244c" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="36" fill="url(#bg)"/>
+  <circle cx="1080" cy="85" r="130" fill="#d9fb65" opacity=".38"/><circle cx="75" cy="560" r="150" fill="#7651d4" opacity=".11"/>
+  <text x="72" y="100" fill="#6038bd" font-family="Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="3">BONUSEHTO SELKOKIELELLÄ</text>
+  <text x="72" y="179" fill="#172b46" font-family="Arial,sans-serif" font-size="49" font-weight="850">Maksimivoitto</text>
+  <text x="72" y="225" fill="#52647a" font-family="Arial,sans-serif" font-size="24">Ehtojen mukainen yläraja bonuksen voitoille</text>
+  <g filter="url(#shadow)">
+    <rect x="110" y="294" width="980" height="218" rx="32" fill="#fff"/>
+    <rect x="171" y="354" width="858" height="39" rx="19" fill="#e8e1f7"/>
+    <rect x="171" y="354" width="571" height="39" rx="19" fill="url(#cap)"/>
+    <circle cx="742" cy="373" r="15" fill="#fff" stroke="#c84a55" stroke-width="6"/>
+  </g>
+  <text x="171" y="337" fill="#52647a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Esimerkkivoitto</text>
+  <text x="1029" y="337" text-anchor="end" fill="#52647a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Esimerkkiraja</text>
+  <text x="171" y="455" fill="#172b46" font-family="Arial,sans-serif" font-size="43" font-weight="900">150 €</text>
+  <text x="1029" y="455" text-anchor="end" fill="#b54747" font-family="Arial,sans-serif" font-size="43" font-weight="900">100 €</text>
+  <text x="600" y="563" text-anchor="middle" fill="#52647a" font-family="Arial,sans-serif" font-size="19">Kuvitteellinen esimerkki · tarkka käsittely määräytyy tarjousehdoista</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="1040" viewBox="0 0 620 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Ilmaiskierrosten nimellisarvo</title>
+  <desc id="desc">Sata kertaa 0,10 euroa ja kaksikymmentä kertaa 0,50 euroa ovat kumpikin 10 euroa.</desc>
+  <rect width="620" height="1040" rx="30" fill="#f6f2ff"/>
+  <text x="34" y="67" fill="#6038bd" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.5">NIMELLISARVON LASKU</text>
+  <text x="34" y="127" fill="#172b46" font-family="Arial,sans-serif" font-size="29" font-weight="800">Kierrokset × panos</text>
+  <text x="34" y="168" fill="#172b46" font-family="Arial,sans-serif" font-size="25" font-weight="700">= yhteensä</text>
+  <rect x="34" y="215" width="552" height="300" rx="24" fill="#fff"/>
+  <rect x="34" y="215" width="13" height="300" rx="6" fill="#7046d1"/>
+  <text x="66" y="272" fill="#6b5a8f" font-family="Arial,sans-serif" font-size="18" font-weight="800">TARJOUS A</text>
+  <text x="66" y="337" fill="#172b46" font-family="Arial,sans-serif" font-size="33" font-weight="800">100 × 0,10 €</text>
+  <text x="66" y="413" fill="#8d7db3" font-family="Arial,sans-serif" font-size="30" font-weight="700">=</text>
+  <rect x="66" y="441" width="240" height="58" rx="16" fill="#eee7ff"/>
+  <text x="186" y="480" text-anchor="middle" fill="#5633af" font-family="Arial,sans-serif" font-size="32" font-weight="900">10 €</text>
+  <rect x="34" y="550" width="552" height="300" rx="24" fill="#fff"/>
+  <rect x="34" y="550" width="13" height="300" rx="6" fill="#ff765e"/>
+  <text x="66" y="607" fill="#9a584e" font-family="Arial,sans-serif" font-size="18" font-weight="800">TARJOUS B</text>
+  <text x="66" y="672" fill="#172b46" font-family="Arial,sans-serif" font-size="33" font-weight="800">20 × 0,50 €</text>
+  <text x="66" y="748" fill="#8d7db3" font-family="Arial,sans-serif" font-size="30" font-weight="700">=</text>
+  <rect x="66" y="776" width="240" height="58" rx="16" fill="#fff0eb"/>
+  <text x="186" y="815" text-anchor="middle" fill="#bd513e" font-family="Arial,sans-serif" font-size="32" font-weight="900">10 €</text>
+  <text x="34" y="915" fill="#52647a" font-family="Arial,sans-serif" font-size="18">Molempien kierrosten nimellisarvo on</text>
+  <text x="34" y="946" fill="#52647a" font-family="Arial,sans-serif" font-size="18">sama, vaikka kierrosmäärä eroaa.</text>
+</svg>

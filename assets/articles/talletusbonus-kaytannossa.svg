@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Talletusbonus käytännössä</title>
+  <desc id="desc">Esimerkki 20 euron talletuksesta ja 20 euron bonuksesta, joiden yhteissumma pelitilillä on 40 euroa.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f1ff"/><stop offset="1" stop-color="#fff6ef"/></linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7046d1"/><stop offset="1" stop-color="#4927a0"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dafa69"/><stop offset="1" stop-color="#afe643"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#292046" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="36" fill="url(#bg)"/>
+  <circle cx="1100" cy="90" r="125" fill="#ff765e" opacity=".12"/>
+  <circle cx="72" cy="570" r="150" fill="#b8ef53" opacity=".17"/>
+  <text x="72" y="101" fill="#6038bd" font-family="Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="3">TALLETUSBONUS KÄYTÄNNÖSSÄ</text>
+  <text x="72" y="177" fill="#172b46" font-family="Arial,sans-serif" font-size="49" font-weight="850">Talletus + bonus</text>
+  <text x="72" y="233" fill="#52647a" font-family="Arial,sans-serif" font-size="25">Esimerkki: 100 % talletusbonus</text>
+  <g filter="url(#shadow)">
+    <rect x="72" y="288" width="310" height="210" rx="26" fill="#fff"/>
+    <rect x="445" y="288" width="310" height="210" rx="26" fill="#fff"/>
+    <rect x="818" y="288" width="310" height="210" rx="26" fill="#fff"/>
+  </g>
+  <rect x="101" y="318" width="104" height="33" rx="16" fill="#eee7ff"/>
+  <text x="153" y="341" fill="#5633af" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="800">OMA RAHA</text>
+  <text x="101" y="425" fill="#172b46" font-family="Arial,sans-serif" font-size="57" font-weight="900">20 €</text>
+  <text x="101" y="466" fill="#52647a" font-family="Arial,sans-serif" font-size="18">Talletat pelitilille</text>
+  <text x="407" y="407" fill="#8c7bb4" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700">+</text>
+  <rect x="474" y="318" width="104" height="33" rx="16" fill="#fff0eb"/>
+  <text x="526" y="341" fill="#bd513e" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="800">BONUS</text>
+  <text x="474" y="425" fill="#172b46" font-family="Arial,sans-serif" font-size="57" font-weight="900">20 €</text>
+  <text x="474" y="466" fill="#52647a" font-family="Arial,sans-serif" font-size="18">Bonus 100 %</text>
+  <text x="780" y="407" fill="#8c7bb4" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700">=</text>
+  <rect x="847" y="318" width="152" height="33" rx="16" fill="#eff9dc"/>
+  <text x="923" y="341" fill="#456b20" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="800">YHTEENSÄ</text>
+  <text x="847" y="425" fill="#172b46" font-family="Arial,sans-serif" font-size="57" font-weight="900">40 €</text>
+  <text x="847" y="466" fill="#52647a" font-family="Arial,sans-serif" font-size="18">Pelitilillä esimerkissä</text>
+  <rect x="345" y="540" width="510" height="48" rx="24" fill="url(#lime)"/>
+  <text x="600" y="571" fill="#263a1d" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="800">Bonusehdot vaikuttavat käyttöön ja voittoihin</text>
+</svg>

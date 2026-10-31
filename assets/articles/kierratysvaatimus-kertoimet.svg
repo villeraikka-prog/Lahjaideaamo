@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Kierrätyskertoimet 10x, 20x ja 35x</title>
+  <desc id="desc">Kolme erillistä kerroinmerkkiä 10x, 20x ja 35x sekä esimerkkilaskelma 20 euroa kertaa 10 on 200 euroa.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#eee7ff"/></linearGradient>
+    <linearGradient id="purple" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8054dc"/><stop offset="1" stop-color="#5530aa"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#30244c" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="34" fill="url(#background)"/>
+  <circle cx="82" cy="115" r="62" fill="#ff725c" opacity=".14"/>
+  <circle cx="1110" cy="518" r="100" fill="#d9fb65" opacity=".38"/>
+  <path d="M0 503c205-58 348-13 481 30s292 57 436 12 206-76 283-40v125H0Z" fill="#fff" opacity=".68"/>
+  <g filter="url(#shadow)" font-family="Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(122 118)">
+      <rect width="260" height="230" rx="28" fill="#fff"/>
+      <circle cx="130" cy="101" r="72" fill="#d9fb65"/>
+      <circle cx="130" cy="101" r="57" fill="none" stroke="#6f9221" stroke-width="4" stroke-dasharray="5 9"/>
+      <text x="130" y="118" font-size="53" font-weight="900" fill="#334d21">10x</text>
+      <text x="130" y="195" font-size="18" font-weight="800" letter-spacing="2" fill="#5c6c80">KERROIN</text>
+    </g>
+    <g transform="translate(470 118)">
+      <rect width="260" height="230" rx="28" fill="#fff"/>
+      <circle cx="130" cy="101" r="72" fill="url(#purple)"/>
+      <circle cx="130" cy="101" r="57" fill="none" stroke="#d9fb65" stroke-width="4" stroke-dasharray="5 9"/>
+      <text x="130" y="118" font-size="53" font-weight="900" fill="#fff">20x</text>
+      <text x="130" y="195" font-size="18" font-weight="800" letter-spacing="2" fill="#5c6c80">KERROIN</text>
+    </g>
+    <g transform="translate(818 118)">
+      <rect width="260" height="230" rx="28" fill="#fff"/>
+      <circle cx="130" cy="101" r="72" fill="#ff8a70"/>
+      <circle cx="130" cy="101" r="57" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="5 9"/>
+      <text x="130" y="118" font-size="53" font-weight="900" fill="#582c48">35x</text>
+      <text x="130" y="195" font-size="18" font-weight="800" letter-spacing="2" fill="#5c6c80">KERROIN</text>
+    </g>
+  </g>
+  <g transform="translate(227 408)" filter="url(#shadow)">
+    <rect width="746" height="126" rx="25" fill="#202d49"/>
+    <text x="373" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#d9fb65">ESIMERKKILASKELMA</text>
+    <text x="373" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" font-weight="900" fill="#fff">20 € × 10 = 200 € pelattavaa</text>
+  </g>
+  <g fill="#633acb"><path d="m415 77 7 15 17 2-12 11 3 17-15-8-15 8 3-17-12-11 17-2Z"/><circle cx="1105" cy="107" r="9"/></g>
+  <g fill="#ff725c"><circle cx="89" cy="427" r="10"/><path d="m1093 355 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z"/></g>
+</svg>

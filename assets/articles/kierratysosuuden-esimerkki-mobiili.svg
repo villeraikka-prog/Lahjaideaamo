@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 680" role="img" aria-labelledby="title desc">
+  <title id="title">Pelin kierrätysosuuden esimerkit</title>
+  <desc id="desc">Pystymallinen esitys 100 prosentin ja 10 prosentin kierrätysosuuden laskuesimerkeistä sekä siitä, että peli voi olla kierrätyksen ulkopuolella.</desc>
+  <rect width="360" height="680" rx="24" fill="#f7f3ff"/>
+  <text x="180" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="900" letter-spacing="1.5" fill="#756b83">HAVAINNOLLISTAVAT ESIMERKIT</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="12" y="62" width="336" height="180" rx="19" fill="#fff"/>
+    <text x="29" y="101" font-size="18" font-weight="900" fill="#213653">Esimerkkiosuus 100 %</text>
+    <rect x="29" y="119" width="302" height="25" rx="12" fill="#e4eaf2"/>
+    <rect x="29" y="119" width="302" height="25" rx="12" fill="#65c587"/>
+    <text x="29" y="179" font-size="14" fill="#59677b">100 € pelattua → 100 € kertyy</text>
+
+    <rect x="12" y="254" width="336" height="180" rx="19" fill="#fff"/>
+    <text x="29" y="293" font-size="18" font-weight="900" fill="#213653">Esimerkkiosuus 10 %</text>
+    <rect x="29" y="311" width="302" height="25" rx="12" fill="#e4eaf2"/>
+    <rect x="29" y="311" width="30" height="25" rx="12" fill="#8054dc"/>
+    <text x="29" y="371" font-size="14" fill="#59677b">100 € pelattua → 10 € kertyy</text>
+
+    <rect x="12" y="446" width="336" height="180" rx="19" fill="#fff"/>
+    <text x="29" y="485" font-size="18" font-weight="900" fill="#213653">Peli voi olla poissuljettu</text>
+    <rect x="29" y="503" width="302" height="25" rx="12" fill="#e4eaf2"/>
+    <text x="29" y="563" font-size="14" fill="#59677b">Tarkat osuudet riippuvat kasinosta</text>
+    <text x="29" y="585" font-size="14" fill="#59677b">ja bonuksesta.</text>
+  </g>
+</svg>

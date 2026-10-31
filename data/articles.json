@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "bonusraha-ilmaiskierrokset-ja-kateinen",
+    "category": "Bonukset ja ehdot",
+    "title": "Bonusraha, ilmaiskierrokset ja käteinen – kolme eri asiaa",
+    "description": "Mitä eroa on oikealla rahalla, bonusrahalla ja ilmaiskierroksilla? Selkeä opas bonuksen kierrätykseen ja ilmaiskierrosten voittoihin.",
+    "published": "2026-10-31",
+    "image": "assets/articles/bonusraha-ja-ilmaiskierrokset.svg",
+    "imageAlt": "Kuvituskuva, jossa seteli ja eurokolikko, bonusmerkinnällä varustettu kolikko sekä peliautomaatin symbolit on esitetty erillään."
+  },
+  {
+    "slug": "mita-tarkoittaa-kierratysvaatimus",
+    "category": "Bonukset ja ehdot",
+    "title": "Mitä tarkoittaa kierrätysvaatimus kasinolla? 10x, 20x ja 35x selitettynä",
+    "description": "Mitä 10x, 20x ja 35x tarkoittavat? Selitämme kierrätysvaatimuksen, sen laskentatavan ja muut bonusehdot konkreettisilla esimerkeillä.",
+    "published": "2026-10-31",
+    "image": "assets/articles/kierratysvaatimus-kertoimet.svg",
+    "imageAlt": "Kuvitus, jossa 10x-, 20x- ja 35x-kierrätyskertoimet sekä esimerkkilaskelma 20 euroa kertaa 10 on 200 euroa."
+  },
+  {
+    "slug": "miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20",
+    "category": "Ilmaiskierrokset",
+    "title": "Miksi 100 ilmaiskierrosta ei välttämättä ole parempi kuin 20?",
+    "description": "100 ilmaiskierrosta kuulostaa paremmalta kuin 20. Mutta kierrosten määrä ei yksin kerro tarjouksen arvosta. Selitämme panoksen, nimellisarvon, kierrätyksen ja muut tärkeät erot konkreettisilla esimerkeillä.",
+    "published": "2026-10-31",
+    "image": "assets/articles/100-vai-20-ilmaiskierrosta.svg",
+    "imageAlt": "Kuvitus vertailee 100 ilmaiskierrosta 0,10 euron panoksella ja 20 kierrosta 0,50 euron panoksella; molempien nimellisarvo on 10 euroa."
+  },
+  {
+    "slug": "talletusbonus-miten-se-toimii-kaytannossa",
+    "category": "Bonukset ja ehdot",
+    "title": "Talletusbonus – miten se toimii käytännössä?",
+    "description": "Talletusbonus on yksi kasinomaailman tavallisimmista bonustyypeistä. Tarjous saattaa kuulostaa yksinkertaiselta: talleta 20 euroa, niin saat 20 euroa lisää pelitilillesi.",
+    "published": "2026-10-31",
+    "image": "assets/articles/talletusbonus-kaytannossa.svg",
+    "imageAlt": "Kuvitus havainnollistaa 20 euron talletusta, 20 euron bonusta ja 40 euron yhteissummaa pelitilillä."
+  },
+  {
+    "slug": "kasinobonuksen-maksimivoitto",
+    "category": "Bonukset ja ehdot",
+    "title": "Mitä tarkoittaa kasinobonuksen maksimivoitto?",
+    "description": "Mitä kasinobonuksen maksimivoitto tarkoittaa? Lue, miten bonusvoittojen katto toimii ja miten se eroaa bonuksen enimmäismäärästä.",
+    "published": "2026-10-31",
+    "image": "assets/articles/kasinobonuksen-maksimivoitto.svg",
+    "imageAlt": "Kuvitus näyttää bonukseen liittyvän voittosumman ja sitä rajaavan 100 euron katon."
+  },
+  {
+    "slug": "ilmaiskierrosten-voitot",
+    "category": "Ilmaiskierrokset",
+    "title": "Mitä tapahtuu ilmaiskierrosten voitoille?",
+    "description": "Voititko ilmaiskierroksilla? Lue, miksi voitot voivat päätyä bonusrahaksi, mitä kierrätys tarkoittaa ja milloin voitot voi kotiuttaa.",
+    "published": "2026-10-31",
+    "image": "assets/articles/ilmaiskierrosten-voitot.svg",
+    "imageAlt": "Kuvitus havainnollistaa, että ilmaiskierrosten voitot voidaan hyvittää käteissaldolle tai bonusrahaksi."
+  },
+  {
+    "slug": "mita-rtp-palautusprosentti-tarkoittaa",
+    "category": "Pelit ja ominaisuudet",
+    "title": "Mitä RTP eli palautusprosentti tarkoittaa?",
+    "description": "Mitä kolikkopelin RTP tarkoittaa? Lue, miten palautusprosentti lasketaan, mitä 96 % RTP kertoo ja miksi se ei ennusta yksittäisen pelikerran tulosta.",
+    "published": "2026-10-31",
+    "image": "assets/articles/rtp-palautusprosentti.svg",
+    "imageAlt": "Kuvitus esittää 96 prosentin teoreettisen palautuksen pitkän aikavälin esimerkkinä, ei yksittäisen pelikerran tuloksena."
+  },
+  {
+    "slug": "mita-volatiliteetti-tarkoittaa-kolikkopeleissa",
+    "category": "Pelit ja ominaisuudet",
+    "title": "Mitä volatiliteetti tarkoittaa kolikkopeleissä?",
+    "description": "Mitä kolikkopelin volatiliteetti tarkoittaa? Lue, miten matala, keskitasoinen ja korkea volatiliteetti vaikuttavat voittojen kokoon ja esiintymiseen.",
+    "published": "2026-10-31",
+    "image": "assets/articles/kolikkopelin-volatiliteetti.svg",
+    "imageAlt": "Kuvitus vertaa kolikkopelien tulosten maltillista ja suurta vaihtelua ilman voittoennustetta."
+  }
+]

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">100 ilmaiskierrosta vai 20?</title>
+  <desc id="desc">Kaksi kierrostarjousta: sata 0,10 euron kierrosta ja kaksikymmentä 0,50 euron kierrosta. Molempien nimellisarvo on 10 euroa.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f3ff"/><stop offset="1" stop-color="#fff6ed"/></linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#673bd0"/><stop offset="1" stop-color="#43228f"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fb65"/><stop offset="1" stop-color="#a9e63f"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#292046" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1200" height="630" rx="36" fill="url(#bg)"/>
+  <circle cx="1110" cy="85" r="120" fill="#ff765e" opacity=".13"/>
+  <circle cx="90" cy="555" r="155" fill="#b8ef53" opacity=".17"/>
+  <text x="72" y="103" fill="#6038bd" font-family="Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="3">ILMAISKIERROSTEN VERTAILU</text>
+  <text x="72" y="176" fill="#172b46" font-family="Arial,sans-serif" font-size="52" font-weight="800">100 kierrosta ei aina</text>
+  <text x="72" y="235" fill="#172b46" font-family="Arial,sans-serif" font-size="52" font-weight="800">tarkoita isompaa etua</text>
+  <g filter="url(#shadow)">
+    <rect x="72" y="282" width="490" height="248" rx="26" fill="#fff"/>
+    <rect x="638" y="282" width="490" height="248" rx="26" fill="#fff"/>
+  </g>
+  <rect x="99" y="309" width="132" height="39" rx="19" fill="#eee7ff"/>
+  <text x="165" y="335" fill="#5633af" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="800">TARJOUS A</text>
+  <text x="99" y="423" fill="#172b46" font-family="Arial,sans-serif" font-size="65" font-weight="900">100</text>
+  <text x="274" y="420" fill="#52647a" font-family="Arial,sans-serif" font-size="25" font-weight="700">kierrosta</text>
+  <text x="99" y="474" fill="#52647a" font-family="Arial,sans-serif" font-size="24">0,10 € / kierros</text>
+  <rect x="99" y="489" width="435" height="3" rx="2" fill="#e9e5f2"/>
+  <text x="99" y="520" fill="#482a9b" font-family="Arial,sans-serif" font-size="22" font-weight="800">Nimellisarvo 10 €</text>
+  <rect x="665" y="309" width="132" height="39" rx="19" fill="#fff0eb"/>
+  <text x="731" y="335" fill="#bb503d" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="800">TARJOUS B</text>
+  <text x="665" y="423" fill="#172b46" font-family="Arial,sans-serif" font-size="65" font-weight="900">20</text>
+  <text x="777" y="420" fill="#52647a" font-family="Arial,sans-serif" font-size="25" font-weight="700">kierrosta</text>
+  <text x="665" y="474" fill="#52647a" font-family="Arial,sans-serif" font-size="24">0,50 € / kierros</text>
+  <rect x="665" y="489" width="435" height="3" rx="2" fill="#e9e5f2"/>
+  <text x="665" y="520" fill="#482a9b" font-family="Arial,sans-serif" font-size="22" font-weight="800">Nimellisarvo 10 €</text>
+  <rect x="448" y="551" width="304" height="48" rx="24" fill="url(#lime)"/>
+  <text x="600" y="582" text-anchor="middle" fill="#263a1d" font-family="Arial,sans-serif" font-size="18" font-weight="800">Vertaile myös ehtoja</text>
+</svg>
