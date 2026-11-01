@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9f2">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Big Bamboo 2 – Push Gaming | Demopeli</title>
-  <meta name="description" content="Kokeile Push Gamingin Big Bamboo 2 -kolikkopelin ilmaista demoversiota. Demopeli ei ole oikean rahan pelaamista.">
+  <title>Money Train 5 – Relax Gaming | Demopeli</title>
+  <meta name="description" content="Kokeile Relax Gamingin Money Train 5 -kolikkopelin ilmaista demoversiota. Demopeli ei ole oikean rahan pelaamista.">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <style>
@@ -46,16 +46,16 @@
       <a class="demo-test-back" href="/">← Kasinotarjoukset</a>
       <section class="demo-test-panel" aria-labelledby="demo-title">
         <p class="demo-test-eyebrow">Ilmainen demopeli</p>
-        <h1 id="demo-title">Big Bamboo 2 – Push Gaming</h1>
+        <h1 id="demo-title">Money Train 5 – Relax Gaming</h1>
         <p class="demo-test-description">Demopeli, ei oikean rahan pelaamista.</p>
         <div class="demo-test-actions">
           <button class="button button-primary demo-test-play" type="button" id="play-demo">Play Demo</button>
           <button class="button button-secondary" type="button" id="fullscreen" disabled>Fullscreen</button>
         </div>
         <p class="demo-test-status" id="demo-status" role="status" aria-live="polite">Peli latautuu vasta Play Demo -painikkeesta.</p>
-        <div class="demo-test-stage" id="game-stage" aria-label="Big Bamboo 2 -demopelin alue">
+        <div class="demo-test-stage" id="game-stage" aria-label="Money Train 5 -demopelin alue">
           <div class="demo-test-placeholder" id="placeholder">
-            <strong>Big Bamboo 2</strong>
+            <strong>Money Train 5</strong>
             Käynnistä ilmainen demoversio painikkeesta.
           </div>
         </div>
@@ -76,13 +76,13 @@
       playButton.addEventListener("click", () => {
         window.clearTimeout(loadTimer);
         status.dataset.state = "loading";
-        status.textContent = "Ladataan Big Bamboo 2 -demopeliä…";
+        status.textContent = "Ladataan Money Train 5 -demopeliä…";
         playButton.disabled = true;
 
         if (!frame) {
           frame = document.createElement("iframe");
           frame.className = "demo-test-frame";
-          frame.title = "Big Bamboo 2 – Push Gaming, SlotsReach-demopeli";
+          frame.title = "Money Train 5 – Relax Gaming, SlotsReach-demopeli";
           frame.setAttribute("allowfullscreen", "");
           frame.setAttribute("allow", "fullscreen; autoplay");
           frame.setAttribute("referrerpolicy", "no-referrer");
@@ -102,7 +102,7 @@
           fullscreenButton.disabled = false;
         }
 
-        frame.src = "https://slotsreach.com/api/embed/big-bamboo-2-push-gaming?token=" + encodeURIComponent(embedToken);
+        frame.src = "https://slotsreach.com/api/embed/money-train-5-relax-gaming?token=" + encodeURIComponent(embedToken);
         loadTimer = window.setTimeout(() => {
           status.dataset.state = "error";
           status.textContent = "Peli ei vastannut 30 sekunnissa. Upotus ei välttämättä ole käytettävissä.";
