@@ -5,26 +5,33 @@
   const gameId = document.documentElement.dataset.demoGameId;
   const game = config?.games?.[gameId];
   const playButton = document.querySelector("[data-play-demo]");
+  const centeredPlayButton = document.querySelector("[data-play-demo-center]");
   const fullscreenButton = document.querySelector("[data-fullscreen]");
   const stage = document.querySelector("[data-game-stage]");
   const status = document.querySelector("[data-game-status]");
+  const playGuide = document.querySelector("[data-play-guide]");
+  const playerPanel = document.querySelector("[data-demo-player]");
   if (!playButton || !fullscreenButton || !stage || !status) return;
 
   if (!game || !config.embedToken) {
     status.dataset.state = "error";
     status.textContent = "Pelin demoa ei voitu valmistella.";
     playButton.disabled = true;
+    if (centeredPlayButton) centeredPlayButton.disabled = true;
     return;
   }
 
   let frame;
   let loadTimer;
 
-  playButton.addEventListener("click", () => {
+  const startDemo = () => {
+    if (playButton.disabled) return;
     window.clearTimeout(loadTimer);
     status.dataset.state = "loading";
     status.textContent = `Ladataan ${game.name} -demopeliä…`;
     playButton.disabled = true;
+    if (playerPanel) playerPanel.dataset.started = "true";
+    if (playGuide) playGuide.hidden = true;
 
     if (!frame) {
       frame = document.createElement("iframe");
@@ -56,7 +63,10 @@
       status.textContent = "Peli ei vastannut määräajassa. Upotus ei välttämättä ole käytettävissä.";
       playButton.disabled = false;
     }, 45000);
-  });
+  };
+
+  playButton.addEventListener("click", startDemo);
+  centeredPlayButton?.addEventListener("click", startDemo);
 
   fullscreenButton.addEventListener("click", async () => {
     if (!frame) return;

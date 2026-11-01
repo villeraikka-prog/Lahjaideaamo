@@ -26,6 +26,7 @@ assert.match(config.embedToken, /^sr_live_[A-Za-z0-9]+$/);
 assert.deepEqual(Object.keys(config.games).sort(), expectedGames.map(({ id }) => id).sort());
 
 const gameScript = readFileSync(path.join(root, "demopelit/game.js"), "utf8");
+const demoStyles = readFileSync(path.join(root, "demopelit/demo-games.css"), "utf8");
 const listingPath = path.join(root, "demopelit/index.html");
 const listing = readFileSync(listingPath, "utf8");
 assert.match(listing, /<h1>Kokeile kolikkopelejä ilmaiseksi<\/h1>/);
@@ -34,7 +35,9 @@ assert.doesNotMatch(listing, /<iframe\b/i, "The listing must not load game embed
 assert.match(listing, /href="\/kasinobonukset\/"/);
 assert.match(listing, /href="\/artikkelit\/mita-rtp-palautusprosentti-tarkoittaa\/"/);
 assert.match(listing, /href="\/artikkelit\/mita-volatiliteetti-tarkoittaa-kolikkopeleissa\/"/);
+assert.equal((listing.match(/width="1200" height="630" loading="lazy" decoding="async"/g) || []).length, 6, "All six card illustrations reserve their aspect ratio and lazy-load");
 assertLocalResources(listing, "Demo listing");
+assert.match(demoStyles, /@media \(max-width: 720px\)[\s\S]*\.demo-player-guide-arrow \{ transform: rotate\(90deg\); \}[\s\S]*\.demo-player-actions \{ display: grid; width: 100%; grid-template-columns: 1fr; \}/, "Mobile guide points down to the stacked Play Demo control");
 
 function routeFile(route) {
   const relative = decodeURIComponent(route.replace(/^\//, ""));
@@ -57,23 +60,28 @@ function assertLocalResources(html, label) {
   }
 }
 
-function createHarness(gameId) {
-  const handlers = { play: {}, fullscreen: {}, frame: {} };
+function createHarness(gameId, activateWith) {
+  const handlers = { play: {}, center: {}, fullscreen: {}, frame: {} };
+  let fullscreenRequested = false;
   const playButton = { disabled: false, textContent: "Play Demo", addEventListener: (name, fn) => { handlers.play[name] = fn; } };
+  const centeredPlayButton = { disabled: false, addEventListener: (name, fn) => { handlers.center[name] = fn; } };
   const fullscreenButton = { disabled: true, addEventListener: (name, fn) => { handlers.fullscreen[name] = fn; } };
   const status = { dataset: {}, textContent: "" };
+  const playGuide = { hidden: false };
+  const playerPanel = { dataset: {} };
   const stage = { child: null, replaceChildren: (child) => { stage.child = child; } };
   const document = {
     documentElement: { dataset: { demoGameId: gameId } },
     querySelector(selector) {
-      return ({ "[data-play-demo]": playButton, "[data-fullscreen]": fullscreenButton, "[data-game-stage]": stage, "[data-game-status]": status })[selector] || null;
+      return ({ "[data-play-demo]": playButton, "[data-play-demo-center]": centeredPlayButton, "[data-fullscreen]": fullscreenButton, "[data-game-stage]": stage, "[data-game-status]": status, "[data-play-guide]": playGuide, "[data-demo-player]": playerPanel })[selector] || null;
     },
     createElement(tag) {
       assert.equal(tag, "iframe");
       return {
-        attributes: {}, listeners: {}, className: "", title: "", src: "",
+        tagName: tag, attributes: {}, listeners: {}, className: "", title: "", src: "",
         setAttribute(name, value) { this.attributes[name] = value; },
-        addEventListener(name, fn) { this.listeners[name] = fn; }
+        addEventListener(name, fn) { this.listeners[name] = fn; },
+        requestFullscreen() { fullscreenRequested = true; return Promise.resolve(); }
       };
     }
   };
@@ -84,8 +92,12 @@ function createHarness(gameId) {
   };
   vm.runInNewContext(gameScript, { document, window }, { filename: "demopelit/game.js" });
   assert.equal(stage.child, null, `${gameId} iframe is not created before the button is pressed`);
-  handlers.play.click();
-  return { frame: stage.child, playButton, fullscreenButton, status };
+  handlers[activateWith].click();
+  assert.equal(stage.child?.tagName, "iframe");
+  assert.equal(playGuide.hidden, true, "The instruction disappears after the game starts loading");
+  assert.equal(playerPanel.dataset.started, "true");
+  assert.equal(playButton.disabled, true);
+  return { frame: stage.child, playButton, centeredPlayButton, fullscreenButton, status, stage, handlers, fullscreenRequested: () => fullscreenRequested };
 }
 
 for (const expected of expectedGames) {
@@ -103,21 +115,30 @@ for (const expected of expectedGames) {
   assert.doesNotMatch(html, /<meta\s+name="robots"[^>]*\bnoindex\b/i, `${expected.title} remains indexable`);
   assert.match(html, /class="nav-link nav-link-active" aria-current="page">Kokeile pelejä<\/a>/);
   assert.match(html, /data-play-demo/);
+  assert.match(html, /data-play-demo-center/);
+  assert.match(html, /data-play-guide/);
+  assert.match(html, /KLIKKAA PLAY DEMO -PAINETTA ALOITTAAKSESI/);
   assert.match(html, /data-fullscreen disabled/);
   assert.match(html, /aria-live="polite"/);
+  assert.match(html, /width="1200" height="630"/);
   assertLocalResources(html, expected.title);
 
   const game = config.games[expected.id];
   assert.equal(game.slug, expected.slug, `${expected.title} uses the supplied SlotsReach slug`);
-  const harness = createHarness(expected.id);
-  const iframeUrl = new URL(harness.frame.src);
-  assert.equal(iframeUrl.origin, config.embedBaseUrl.split("/api/")[0]);
-  assert.equal(iframeUrl.pathname, `/api/embed/${expected.slug}`);
-  assert.equal(iframeUrl.searchParams.get("token"), config.embedToken);
-  assert.equal(harness.frame.attributes.allowfullscreen, "");
-  assert.equal(harness.frame.attributes.allow, "fullscreen; autoplay");
-  assert.equal(harness.frame.attributes.referrerpolicy, "no-referrer");
-  assert.equal(harness.fullscreenButton.disabled, false);
+  for (const activation of ["play", "center"]) {
+    const harness = createHarness(expected.id, activation);
+    const iframeUrl = new URL(harness.frame.src);
+    assert.equal(iframeUrl.origin, config.embedBaseUrl.split("/api/")[0]);
+    assert.equal(iframeUrl.pathname, `/api/embed/${expected.slug}`);
+    assert.equal(iframeUrl.searchParams.get("token"), config.embedToken);
+    assert.equal(harness.frame.attributes.allowfullscreen, "");
+    assert.equal(harness.frame.attributes.allow, "fullscreen; autoplay");
+    assert.equal(harness.frame.attributes.referrerpolicy, "no-referrer");
+    assert.equal(harness.fullscreenButton.disabled, false);
+    assert.equal(harness.stage.child, harness.frame, `${expected.title}: ${activation} activation uses the shared iframe`);
+    await harness.handlers.fullscreen.click();
+    assert.equal(harness.fullscreenRequested(), true, `${expected.title}: fullscreen still targets the loaded iframe`);
+  }
 }
 
 const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
