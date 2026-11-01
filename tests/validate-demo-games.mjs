@@ -1,0 +1,158 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const origin = "https://ilmaiskierrokset.pages.dev";
+const expectedGames = [
+  { id: "book-of-dead", route: "/demopelit/book-of-dead/", slug: "book-of-dead-playn-go", title: "Book of Dead" },
+  { id: "gonzos-quest", route: "/demopelit/gonzos-quest/", slug: "gonzos-quest-netent", title: "Gonzo’s Quest" },
+  { id: "sweet-bonanza", route: "/demopelit/sweet-bonanza/", slug: "sweet-bonanza-pragmatic-play", title: "Sweet Bonanza" },
+  { id: "gates-of-olympus-2500", route: "/demopelit/gates-of-olympus-2500/", slug: "gates-of-olympus-2500-pragmatic-play", title: "Gates of Olympus 2500" },
+  { id: "big-bamboo-2", route: "/demopelit/big-bamboo-2/", slug: "big-bamboo-2-push-gaming", title: "Big Bamboo 2" },
+  { id: "money-train-5", route: "/demopelit/money-train-5/", slug: "money-train-5-relax-gaming", title: "Money Train 5" }
+];
+
+const configPath = path.join(root, "data/demo-games.js");
+const configSource = readFileSync(configPath, "utf8");
+assert.equal((configSource.match(/sr_live_[A-Za-z0-9]+/g) || []).length, 1, "Keep the existing embed token in one central location");
+const configContext = { window: {} };
+vm.runInNewContext(configSource, configContext, { filename: "data/demo-games.js" });
+const config = configContext.window.DEMO_GAME_CONFIG;
+assert.equal(config.embedBaseUrl, "https://slotsreach.com/api/embed");
+assert.match(config.embedToken, /^sr_live_[A-Za-z0-9]+$/);
+assert.deepEqual(Object.keys(config.games).sort(), expectedGames.map(({ id }) => id).sort());
+
+const gameScript = readFileSync(path.join(root, "demopelit/game.js"), "utf8");
+const listingPath = path.join(root, "demopelit/index.html");
+const listing = readFileSync(listingPath, "utf8");
+assert.match(listing, /<h1>Kokeile kolikkopelejä ilmaiseksi<\/h1>/);
+assert.equal((listing.match(/class="demo-game-card"/g) || []).length, 6, "Render six game cards");
+assert.doesNotMatch(listing, /<iframe\b/i, "The listing must not load game embeds");
+assert.match(listing, /href="\/kasinobonukset\/"/);
+assert.match(listing, /href="\/artikkelit\/mita-rtp-palautusprosentti-tarkoittaa\/"/);
+assert.match(listing, /href="\/artikkelit\/mita-volatiliteetti-tarkoittaa-kolikkopeleissa\/"/);
+assertLocalResources(listing, "Demo listing");
+
+function routeFile(route) {
+  const relative = decodeURIComponent(route.replace(/^\//, ""));
+  return path.join(root, relative, "index.html");
+}
+
+function localTarget(reference) {
+  const url = new URL(reference, origin);
+  assert.equal(url.origin, origin, `Unexpected external local asset: ${reference}`);
+  const pathname = decodeURIComponent(url.pathname);
+  return pathname.endsWith("/")
+    ? path.join(root, pathname.replace(/^\//, ""), "index.html")
+    : path.join(root, pathname.replace(/^\//, ""));
+}
+
+function assertLocalResources(html, label) {
+  for (const match of html.matchAll(/\b(?:src|href)="(\/[^"#?]*)/g)) {
+    const reference = match[1];
+    assert.ok(existsSync(localTarget(reference)), `${label} has a missing local resource or route: ${reference}`);
+  }
+}
+
+function createHarness(gameId) {
+  const handlers = { play: {}, fullscreen: {}, frame: {} };
+  const playButton = { disabled: false, textContent: "Play Demo", addEventListener: (name, fn) => { handlers.play[name] = fn; } };
+  const fullscreenButton = { disabled: true, addEventListener: (name, fn) => { handlers.fullscreen[name] = fn; } };
+  const status = { dataset: {}, textContent: "" };
+  const stage = { child: null, replaceChildren: (child) => { stage.child = child; } };
+  const document = {
+    documentElement: { dataset: { demoGameId: gameId } },
+    querySelector(selector) {
+      return ({ "[data-play-demo]": playButton, "[data-fullscreen]": fullscreenButton, "[data-game-stage]": stage, "[data-game-status]": status })[selector] || null;
+    },
+    createElement(tag) {
+      assert.equal(tag, "iframe");
+      return {
+        attributes: {}, listeners: {}, className: "", title: "", src: "",
+        setAttribute(name, value) { this.attributes[name] = value; },
+        addEventListener(name, fn) { this.listeners[name] = fn; }
+      };
+    }
+  };
+  const window = {
+    DEMO_GAME_CONFIG: config,
+    clearTimeout() {},
+    setTimeout() { return 1; }
+  };
+  vm.runInNewContext(gameScript, { document, window }, { filename: "demopelit/game.js" });
+  assert.equal(stage.child, null, `${gameId} iframe is not created before the button is pressed`);
+  handlers.play.click();
+  return { frame: stage.child, playButton, fullscreenButton, status };
+}
+
+for (const expected of expectedGames) {
+  const htmlPath = routeFile(expected.route);
+  assert.ok(existsSync(htmlPath), `Missing page: ${expected.route}`);
+  const html = readFileSync(htmlPath, "utf8");
+  const canonical = `${origin}${expected.route}`;
+  assert.match(html, new RegExp(`<html lang="fi"[^>]*data-page-canonical="${canonical.replaceAll("/", "\\/")}"`));
+  assert.match(html, new RegExp(`<link rel="canonical" href="${canonical.replaceAll("/", "\\/")}">`));
+  assert.match(html, new RegExp(`<meta property="og:url" content="${canonical.replaceAll("/", "\\/")}">`));
+  assert.match(html, new RegExp(`data-demo-game-id="${expected.id}"`));
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${expected.title} has one H1`);
+  assert.match(html, new RegExp(`<h1>${expected.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\/h1>`));
+  assert.doesNotMatch(html, /<iframe\b/i, `${expected.title} embed is lazy-loaded`);
+  assert.doesNotMatch(html, /<meta\s+name="robots"[^>]*\bnoindex\b/i, `${expected.title} remains indexable`);
+  assert.match(html, /class="nav-link nav-link-active" aria-current="page">Kokeile pelejä<\/a>/);
+  assert.match(html, /data-play-demo/);
+  assert.match(html, /data-fullscreen disabled/);
+  assert.match(html, /aria-live="polite"/);
+  assertLocalResources(html, expected.title);
+
+  const game = config.games[expected.id];
+  assert.equal(game.slug, expected.slug, `${expected.title} uses the supplied SlotsReach slug`);
+  const harness = createHarness(expected.id);
+  const iframeUrl = new URL(harness.frame.src);
+  assert.equal(iframeUrl.origin, config.embedBaseUrl.split("/api/")[0]);
+  assert.equal(iframeUrl.pathname, `/api/embed/${expected.slug}`);
+  assert.equal(iframeUrl.searchParams.get("token"), config.embedToken);
+  assert.equal(harness.frame.attributes.allowfullscreen, "");
+  assert.equal(harness.frame.attributes.allow, "fullscreen; autoplay");
+  assert.equal(harness.frame.attributes.referrerpolicy, "no-referrer");
+  assert.equal(harness.fullscreenButton.disabled, false);
+}
+
+const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap has no duplicate URLs");
+assert.equal(sitemapUrls.length, 18, "Sitemap contains the existing 11 pages and seven demo URLs");
+for (const route of ["/demopelit/", ...expectedGames.map(({ route }) => route)]) {
+  assert.ok(sitemapUrls.includes(`${origin}${route}`), `Missing sitemap URL: ${route}`);
+}
+
+const redirects = readFileSync(path.join(root, "_redirects"), "utf8");
+assert.match(redirects, /^\/demo-test\/?\s+\/demopelit\/\s+301/m);
+assert.ok(!existsSync(path.join(root, "demo-test/index.html")), "Temporary test page is removed");
+
+for (const article of ["mita-rtp-palautusprosentti-tarkoittaa", "mita-volatiliteetti-tarkoittaa-kolikkopeleissa"]) {
+  assert.match(readFileSync(path.join(root, `artikkelit/${article}/index.html`), "utf8"), /href="\/demopelit\/"/);
+}
+assert.match(readFileSync(path.join(root, "index.html"), "utf8"), /href="\/demopelit\/"/);
+assert.match(readFileSync(path.join(root, "kasinobonukset/index.html"), "utf8"), /href="\/demopelit\/"/);
+
+function listFiles(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name === ".git" || entry.name === "node_modules") return [];
+    const fullPath = path.join(directory, entry.name);
+    return entry.isDirectory() ? listFiles(fullPath) : [fullPath];
+  });
+}
+
+const activeFiles = listFiles(root);
+const credentialOccurrences = activeFiles.reduce((count, file) => {
+  const content = readFileSync(file, "utf8");
+  return count + (content.match(/sr_live_[A-Za-z0-9]+/g) || []).length;
+}, 0);
+assert.equal(credentialOccurrences, 1, "Keep the current embed token in the central configuration only");
+const activeText = activeFiles.filter((file) => /\.(html|js|json|xml|txt|md|css)$/i.test(file)).map((file) => readFileSync(file, "utf8")).join("\n");
+assert.doesNotMatch(activeText, /starburst/i, "Starburst is absent from active site files");
+
+console.log(`Validated demo listing, ${expectedGames.length} pages, lazy iframe URLs, navigation, internal links and sitemap entries.`);
