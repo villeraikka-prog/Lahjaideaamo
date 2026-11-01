@@ -31,13 +31,18 @@ const listingPath = path.join(root, "demopelit/index.html");
 const listing = readFileSync(listingPath, "utf8");
 assert.match(listing, /<h1>Kokeile kolikkopelejä ilmaiseksi<\/h1>/);
 assert.equal((listing.match(/class="demo-game-card"/g) || []).length, 6, "Render six game cards");
+assert.equal((listing.match(/<img\b/g) || []).length, 0, "The listing has no decorative game images");
+assert.equal((listing.match(/class="demo-game-cta"/g) || []).length, 6, "Each compact game card has a demo link");
+assert.doesNotMatch(listing, /assets\/demo-games\/|demo-game-card-image|demo-games-hero-visual/);
 assert.doesNotMatch(listing, /<iframe\b/i, "The listing must not load game embeds");
 assert.match(listing, /href="\/kasinobonukset\/"/);
 assert.match(listing, /href="\/artikkelit\/mita-rtp-palautusprosentti-tarkoittaa\/"/);
 assert.match(listing, /href="\/artikkelit\/mita-volatiliteetti-tarkoittaa-kolikkopeleissa\/"/);
-assert.equal((listing.match(/width="1200" height="630" loading="lazy" decoding="async"/g) || []).length, 6, "All six card illustrations reserve their aspect ratio and lazy-load");
 assertLocalResources(listing, "Demo listing");
-assert.match(demoStyles, /@media \(max-width: 720px\)[\s\S]*\.demo-player-guide-arrow \{ transform: rotate\(90deg\); \}[\s\S]*\.demo-player-actions \{ display: grid; width: 100%; grid-template-columns: 1fr; \}/, "Mobile guide points down to the stacked Play Demo control");
+assert.match(demoStyles, /\.demo-games-hero-inner \{ display: block; \}/, "The listing hero is a single column");
+assert.doesNotMatch(demoStyles, /demo-games-hero-visual|demo-game-card-image|demo-game-intro-visual/);
+assert.match(demoStyles, /@media \(max-width: 720px\)[\s\S]*\.demo-player-launch \{ display: grid; width: 100%; grid-template-columns: 1fr;[\s\S]*\.demo-player-guide-arrow \{[^}]*transform: rotate\(90deg\); \}/, "Mobile guide stacks above Play Demo with a downward arrow");
+assert.ok(!existsSync(path.join(root, "assets/demo-games")), "The removed custom game illustrations are no longer present");
 
 function routeFile(route) {
   const relative = decodeURIComponent(route.replace(/^\//, ""));
@@ -118,9 +123,13 @@ for (const expected of expectedGames) {
   assert.match(html, /data-play-demo-center/);
   assert.match(html, /data-play-guide/);
   assert.match(html, /KLIKKAA PLAY DEMO -PAINETTA ALOITTAAKSESI/);
+  assert.match(html, /<svg class="demo-player-guide-arrow"[^>]+><path d="M2 14H42M33 5L42 14L33 23"\/><\/svg>/);
+  assert.ok(html.indexOf('class="demo-player-guide"') < html.indexOf('class="demo-player-guide-arrow"'));
+  assert.ok(html.indexOf('class="demo-player-guide-arrow"') < html.indexOf('data-play-demo>'));
   assert.match(html, /data-fullscreen disabled/);
   assert.match(html, /aria-live="polite"/);
-  assert.match(html, /width="1200" height="630"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/ilmaiskierrokset\.pages\.dev\/assets\/og-kasinotarjoukset\.svg">/);
+  assert.doesNotMatch(html, /<img\b|assets\/demo-games\/|demo-game-intro-visual/);
   assertLocalResources(html, expected.title);
 
   const game = config.games[expected.id];
