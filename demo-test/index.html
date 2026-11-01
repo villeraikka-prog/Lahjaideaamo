@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9f2">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Gates of Olympus 2500 – Pragmatic Play | Demopeli</title>
-  <meta name="description" content="Kokeile Pragmatic Playn Gates of Olympus 2500 -kolikkopelin ilmaista demoversiota. Demopeli ei ole oikean rahan pelaamista.">
+  <title>Big Bass Splash – Pragmatic Play | Demopeli</title>
+  <meta name="description" content="Kokeile Pragmatic Playn Big Bass Splash -kolikkopelin ilmaista demoversiota. Demopeli ei ole oikean rahan pelaamista.">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <style>
@@ -46,16 +46,16 @@
       <a class="demo-test-back" href="/">← Kasinotarjoukset</a>
       <section class="demo-test-panel" aria-labelledby="demo-title">
         <p class="demo-test-eyebrow">Ilmainen demopeli</p>
-        <h1 id="demo-title">Gates of Olympus 2500 – Pragmatic Play</h1>
+        <h1 id="demo-title">Big Bass Splash – Pragmatic Play</h1>
         <p class="demo-test-description">Demopeli, ei oikean rahan pelaamista.</p>
         <div class="demo-test-actions">
           <button class="button button-primary demo-test-play" type="button" id="play-demo">Play Demo</button>
           <button class="button button-secondary" type="button" id="fullscreen" disabled>Fullscreen</button>
         </div>
         <p class="demo-test-status" id="demo-status" role="status" aria-live="polite">Peli latautuu vasta Play Demo -painikkeesta.</p>
-        <div class="demo-test-stage" id="game-stage" aria-label="Gates of Olympus 2500 -demopelin alue">
+        <div class="demo-test-stage" id="game-stage" aria-label="Big Bass Splash -demopelin alue">
           <div class="demo-test-placeholder" id="placeholder">
-            <strong>Gates of Olympus 2500</strong>
+            <strong>Big Bass Splash</strong>
             Käynnistä ilmainen demoversio painikkeesta.
           </div>
         </div>
@@ -76,13 +76,13 @@
       playButton.addEventListener("click", () => {
         window.clearTimeout(loadTimer);
         status.dataset.state = "loading";
-        status.textContent = "Ladataan Gates of Olympus 2500 -demopeliä…";
+        status.textContent = "Ladataan Big Bass Splash -demopeliä…";
         playButton.disabled = true;
 
         if (!frame) {
           frame = document.createElement("iframe");
           frame.className = "demo-test-frame";
-          frame.title = "Gates of Olympus 2500 – Pragmatic Play, SlotsReach-demopeli";
+          frame.title = "Big Bass Splash – Pragmatic Play, SlotsReach-demopeli";
           frame.setAttribute("allowfullscreen", "");
           frame.setAttribute("allow", "fullscreen; autoplay");
           frame.setAttribute("referrerpolicy", "no-referrer");
@@ -102,7 +102,7 @@
           fullscreenButton.disabled = false;
         }
 
-        frame.src = "https://slotsreach.com/api/embed/gates-of-olympus-2500-pragmatic-play?token=" + encodeURIComponent(embedToken);
+        frame.src = "https://slotsreach.com/api/embed/big-bass-splash-pragmatic-play?token=" + encodeURIComponent(embedToken);
         loadTimer = window.setTimeout(() => {
           status.dataset.state = "error";
           status.textContent = "Peli ei vastannut 30 sekunnissa. Upotus ei välttämättä ole käytettävissä.";
