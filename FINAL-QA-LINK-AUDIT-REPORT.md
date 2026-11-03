@@ -2,19 +2,20 @@
 
 **Tarkistettu:** 3.11.2026
 
-**Tarkistustapa:** paikallinen HTTP-palvelin, staattisen HTML/CSS/JS:n jäsennys ja projektitestit. Selainta ei ohjattu eikä visuaalista QA:ta tehty.
+**Nykyinen QA-luokitus: READY FOR RELEASE BRANCH PUSH** — tämä ei ole tuotantojulkaisun hyväksyntä.
+
+**Nykyinen tarkistus:** release candidate -haara perustuu paikalliseen `origin/main`-viitteeseen ja on siitä kaksi commitia edellä; `origin/main` on nykyisen HEADin kanta. Käyttäjä on tarkistanut paikallisen sivuston visuaalisen toiminnan. Selainpohjaista QA:ta ei tehty tässä työssä.
 
 ## Yhteenveto
 
-- Kaikki `tests/validate-sitemap.mjs`-tiedostossa luetellut 18 julkaistua reittiä palauttavat paikallisesti HTTP 200 ja oman sivunsa HTML:n. Canonical, title ja H1 vastaavat reittiä.
-- 18 sivulta löytyi yhteensä 486 staattista ankkuria: 456 sisäistä ja 30 ulkoista linkkiesiintymää. Kaikki 456 sisäistä linkkiä palauttivat HTTP 200, kohteen sisältö ja canonical vastasivat odotettua sivua/resurssia, eikä fragmenttikohteita puuttunut.
-- **Avoin löydös:** 36 näkyvää sisäistä linkkiä (kaksi kullakin 18 sivulla) vie `/pikakasinot/`-reitille. Ne tulevat jaetusta navigaatiosta/footerista. Reitti toimii paikallisesti ja sisältää oman sivunsa, joten kyse ei ole SPA-fallbackista tai rikkinäisestä linkistä. Se on kuitenkin keskeneräinen kokonaisuus, jota ei lasketa julkaistuihin reitteihin. Linkkien näkyvyys pitää ratkaista ennen kuin sivuston voi katsoa tältä osin valmiiksi.
-- 13 uniikista ei-affiliate-ulkoisesta osoitteesta 12 vastasi HTTP 200 ilman uudelleenohjausta. Curacaon rekisterisivu aikakatkaistiin; sitä ei luokiteltu rikkinäiseksi.
-- Neljän affiliate-linkin GET-tarkistukset tehtiin kerran kuten pyydettiin, mutta työkalun tuloste katosi ennen kuin vastaukset saatiin talteen. Niitä ei pyydetty uudelleen, joten redirect-ketjuja ja statuksia ei voida luotettavasti raportoida.
-- Kaikki kuusi SlotsReachin iframe-dokumenttiosoitetta vastasivat HTTP 200. Tämä tarkisti vain embed-dokumentin HTTP-vastauksen; sivun JavaScriptiä ei ajettu eikä pelejä käynnistetty tai pelattu.
-- Kaikki alla luetellut projektitestit läpäisivät. `git diff --check` ei löytänyt whitespace-virheitä; Git antoi vain LF/CRLF-rivinvaihtohuomautuksia.
+- Kaikki 18 julkaistua reittiä ja niiden sisältö on tarkistettu; julkaistujen sivujen 420/420 sisäistä linkkiä toimivat. Pikakasinot-linkit on poistettu julkaistujen sivujen navigaatiosta ja footerista.
+- 13 muusta ulkoisesta URL:sta 12 vastasi aiemmassa GET-tarkistuksessa HTTP 200; Curaçaon rekisterisivun tarkistus aikakatkaistiin. Aiemmat vastaukset eivät ole tässä tehtävässä uudelleen tarkistettuja.
+- Automaattisessa affiliate-GET-tarkistuksessa Ninja ja Boost palauttivat kohdesivulta HTTP 403, BitKingzin redirect-kohde aikakatkaistiin ja Lucky Wins ohjasi HTTP 200 -sivulle. Käyttäjä on tämän jälkeen avannut ja vahvistanut kaikkien neljän kohdesivun toimivuuden; manuaalinen näyttö on eritelty automaattisista tuloksista jäljempänä.
+- Kuuden SlotsReach-upotuksen dokumenttivastaukset palauttivat HTTP 200. Pelattavuutta ei vahvistettu automaattisesti.
+- Kaikki kahdeksan projektitestiä, 16 JavaScript/MJS-syntaksitarkistusta ja `git diff --check` läpäisivät. Käyttäjä on lisäksi vahvistanut paikallisen sivuston visuaalisen toiminnan.
+- Julkaisuaihio on valmis **release branchin pushia varten**, ei tuotantodeployn hyväksynnäksi. Curacaon rekisterisivun aikakatkaisu on vähäinen avoin havainto, joka ei estä affiliate-kumppanikorttien toimintaa.
 
-## Sisäiset linkit
+## Alkuperäisen auditoinnin sisäiset linkit (ennen navigaation siivousta)
 
 | Tarkistus | Tulos |
 |---|---:|
@@ -29,13 +30,13 @@
 
 18 julkaistua reittiä testattiin paikallisesti. Kaikki sivupolut palauttivat oman sisältönsä; resurssipoluissa ei havaittu etusivun HTML-fallbackia.
 
-### Keskeneräisiin Pikakasinot-reitteihin osoittavat linkit
+### Historiallinen havainto: Pikakasinot-reitit ennen navigaation siivousta
 
 Jokaisella julkaistulla sivulla on kaksi linkkiä `/pikakasinot/`-sivulle, yhteensä 36. Linkit ovat näkyviä ja tulevat jaetusta navigaatiosta/footerista. `/pikakasinot/` vastaa paikallisesti HTTP 200 omalla sisällöllään ja canonicalillaan. Reitti ei kuitenkaan kuulu julkaistujen 18 reitin joukkoon. Testi `validate-pikakasinot.mjs` läpäisee ja vahvistaa, että tämä osio on toteutettu nykyiseen työpuuhun, mutta linkkien tarkoitettu julkaisutila jää ratkaistavaksi.
 
 Julkaistuista sivuista ei löytynyt linkkejä `/kasinot/ninjacasino/`- tai `/kasinot/boostcasino/`-profiilireiteille.
 
-## Affiliate-linkit
+## Aiempi affiliate-linkkitarkistus (tulokset eivät tuolloin tallentuneet)
 
 Kukin alla oleva URL sai yhden GET-tarkistusyrityksen. Tuloste ei ollut jälkikäteen noudettavissa. Koska tehtävä rajasi tarkistuksen yhteen pyyntöön per linkki, pyyntöjä ei toistettu.
 
@@ -104,7 +105,7 @@ Pyyntö tarkisti embed-endpointin dokumenttivastauksen. Se ei ajanut iframe-sivu
 
 Nu HTML Checker -komentoa ei löytynyt paikallisesti. Julkiseen validaattoriin ei lähetetty projektin sivuja. Näin ollen raportti ei väitä Nu-validatorin hyväksyneen HTML:ää.
 
-## Ajetut testit
+## Aiemmin ajetut testit (kehitystyöpuun aiempi tila)
 
 | Komento | Tulos |
 |---|---|
@@ -206,3 +207,174 @@ Lisäksi muutettiin tai lisättiin:
 - Kaikki vaaditut navigaatio-, sitemap-, demopeli-, affiliate-, partneri-, tarjousmalli-, tarjousdata-, Beta- ja Pikakasinot-testit läpäisivät. `git diff --check` on puhdas.
 
 Pikakasinot-sivua tai kahta kasinoprofiilia ei muokattu. Ninja-, Boost-, BitKingz- tai Lucky Wins -affiliate-linkkejä ei muutettu. Työtä ei stageattu, commitoitu, pushettu tai deployattu.
+
+## Affiliate-linkkien lopullinen tarkistus – 3.11.2026
+
+Tarkistus tehtiin worktreessä `sidehustle2-release-candidate`, haarassa `release/affiliate-beta-candidate`, lähtöcommitin `e8fb128` päälle rakennetussa paikallisessa kandidaatissa. Käyttäjä on ilmoittanut hyväksyneensä sivuston visuaalisen toiminnan; tämä on käyttäjän tekemä hyväksyntä, eikä tässä tarkistuksessa tehty selainpohjaista visuaalista QA:ta.
+
+Edellisessä auditoinnissa neljän affiliate-linkin GET-tulosteet eivät tallentuneet, joten niiden tuloksia ei toisteta raportissa faktana. Tässä tarkistuksessa tehdään yksi hallittu GET navigaatio kutakin affiliate-URL:ia kohti. Jokaisen pyynnön tulos kirjataan tähän raporttiin ennen seuraavan aloittamista. Vastauksen HTML:ää käytetään vain lopullisen sivun/esto- tai fallback-näkymän luokitteluun; kampanjan ehtoja ei päätellä URL:sta.
+
+#### Ninja Casino
+
+- Lähtö-URL: https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1
+- Ensimmäinen HTTP-status: 301
+- Redirectit: 1
+- Lopullinen URL: https://www.ninjacasino.com/fi/?utm_source=affiliate&utm_medium=affiliate&utm_campaign=3227767&affiliate_id=3227767&campaign_id=3227767_1&Btag=aDPAqeNOu5zq64WAMh5uwWNd7ZgqdRLk&&
+- Lopullinen domain: www.ninjacasino.com
+- Lopullinen HTTP-status: 403
+- Content-Type: text/html; charset=UTF-8
+- Sivun otsikko / sisältöhavainto: Ninja Casino
+- Sivuesto-/fallback-indikaattori: ei havaittu yleisillä merkeillä
+- Odotettu kasinobrändi tunnistui lopullisesta URL:sta tai sivun sisällöstä: kyllä
+- curl exit: 0
+- Luokitus: **ESTETTY**
+
+Redirect-vaiheet:
+- Vaihe 1: HTTP 301; Location: https://www.ninjacasino.com/fi/?utm_source=affiliate&utm_medium=affiliate&utm_campaign=3227767&affiliate_id=3227767&campaign_id=3227767_1&Btag=aDPAqeNOu5zq64WAMh5uwWNd7ZgqdRLk&&
+- Vaihe 2: HTTP 403; lopullinen vastaus
+#### Boost Casino
+
+- Lähtö-URL: https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1
+- Ensimmäinen HTTP-status: 301
+- Redirectit: 1
+- Lopullinen URL: https://www.boostcasino.com/fi/?utm_source=affiliate&utm_medium=affiliate&utm_campaign=3227767&affiliate_id=3227767&campaign_id=3227767_1&Btag=4kSQCoXHztJLXKqfKb5jy2Nd7ZgqdRLk&&
+- Lopullinen domain: www.boostcasino.com
+- Lopullinen HTTP-status: 403
+- Content-Type: text/html; charset=UTF-8
+- Sivun otsikko / sisältöhavainto: Boost Casino
+- Sivuesto-/fallback-indikaattori: ei havaittu yleisillä merkeillä
+- Odotettu kasinobrändi tunnistui lopullisesta URL:sta tai sivun sisällöstä: kyllä
+- curl exit: 0
+- Luokitus: **ESTETTY**
+
+Redirect-vaiheet:
+- Vaihe 1: HTTP 301; Location: https://www.boostcasino.com/fi/?utm_source=affiliate&utm_medium=affiliate&utm_campaign=3227767&affiliate_id=3227767&campaign_id=3227767_1&Btag=4kSQCoXHztJLXKqfKb5jy2Nd7ZgqdRLk&&
+- Vaihe 2: HTTP 403; lopullinen vastaus
+#### BitKingz
+
+- Lähtö-URL: https://www.bitkingzmedia.com/amsnnfgzk
+- Ensimmäinen HTTP-status: 302
+- Redirectit: 1
+- Lopullinen URL: ei saatu; viimeisin Location-osoite, johon pyynnön havaittiin etenevän: https://www.bitkingzredirect.com/?stag=251377_6aea224d9d7dc3419f997c65&sign-up=modal
+- Viimeisin pyydetty domain: www.bitkingzredirect.com
+- Lopullinen HTTP-status: ei saatu (viimeisin saatu vastaus lähtö-URL:sta oli 302)
+- Viimeisimmän saadun 302-vastauksen Content-Type: text/html; charset=utf-8
+- Sivun otsikko / sisältöhavainto: lopullista response bodya ei saatu
+- Sivuesto-/fallback-sisältö: ei arvioitavissa ilman response bodya
+- Kasinobrändin kohdesivua ei voitu vahvistaa; väli-URL:n domain sisältää BitKingz-nimen
+- curl exit: 28
+- Luokitus: **OHJAUTUU MUTTA KOHDE VAHVISTAMATTA**
+
+Redirect-vaiheet:
+- Vaihe 1: HTTP 302; Location: https://www.bitkingzredirect.com/?stag=251377_6aea224d9d7dc3419f997c65&sign-up=modal
+- Virhe / rajoitus: curl exit 28 aikakatkaisun vuoksi; viimeiseksi saatiin HTTP 302 ja ohjaus bitkingzredirect.com-domainille, mutta lopullista vastausta tai sivun sisältöä ei saatu. Uusintapyyntöä ei tehty.
+
+#### Lucky Wins!
+
+- Lähtö-URL: https://playluckywins.com/jba908bb9
+- Ensimmäinen HTTP-status: 302
+- Redirectit: 1
+- Lopullinen URL: https://luckywinsnow.com/?stag=4048_6aea229b9d7dc3419f99858f&sign-up=modal&tr_src=seo&tracking_link=http%3A%2F%2Fplayluckywins.com%2Fjba908bb9
+- Lopullinen domain: luckywinsnow.com
+- Lopullinen HTTP-status: 200
+- Content-Type: text/html;charset=UTF-8
+- Sivun otsikko / sisältöhavainto: LuckyWins Casino | Your Casino with the Best Winning
+- Sivuesto-/fallback-indikaattori: ei havaittu yleisillä merkeillä
+- Odotettu kasinobrändi tunnistui lopullisesta URL:sta tai sivun sisällöstä: kyllä
+- curl exit: 0
+- Luokitus: **TOIMIVA**
+
+Redirect-vaiheet:
+- Vaihe 1: HTTP 302; Location: https://luckywinsnow.com/?stag=4048_6aea229b9d7dc3419f99858f&sign-up=modal&tr_src=seo&tracking_link=http%3A%2F%2Fplayluckywins.com%2Fjba908bb9
+- Vaihe 2: HTTP 200; lopullinen vastaus
+### Curaçaon Gaming Control Board – uusi tarkistus
+
+- Lähtö-URL: https://portal.gamingcontrolcuracao.org/page/info
+- Ensimmäinen HTTP-status: ei HTTP-vastausta
+- Redirectit: 0
+- Lopullinen URL: https://portal.gamingcontrolcuracao.org/page/info
+- Lopullinen domain: portal.gamingcontrolcuracao.org
+- Lopullinen HTTP-status: 000
+- Content-Type: ei saatu
+- curl exit: 28
+- Luokitus: **AIKAKATKAISU / VERKKOYHTEYSVIRHE**
+- Virhe: curl exit 28, aikakatkaisu 15 sekunnin kokonaisrajalla
+
+Redirect-vaiheet:
+
+### Neljän affiliate-linkin yhteenveto
+
+| Kumppani | Lähtö-URL | Ensimmäinen status | Redirectit | Lopullinen URL | Lopullinen status | Luokitus |
+|---|---|---:|---:|---|---:|---|
+| Ninja Casino | https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1 | 301 | 1 | https://www.ninjacasino.com/fi/?utm_source=affiliate&utm_medium=affiliate&utm_campaign=3227767&affiliate_id=3227767&campaign_id=3227767_1&Btag=aDPAqeNOu5zq64WAMh5uwWNd7ZgqdRLk&& | 403 | ESTETTY |
+| Boost Casino | https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1 | 301 | 1 | https://www.boostcasino.com/fi/?utm_source=affiliate&utm_medium=affiliate&utm_campaign=3227767&affiliate_id=3227767&campaign_id=3227767_1&Btag=4kSQCoXHztJLXKqfKb5jy2Nd7ZgqdRLk&& | 403 | ESTETTY |
+| BitKingz | https://www.bitkingzmedia.com/amsnnfgzk | 302 | 1 | Ei lopullista vastausta; viimeisin Location https://www.bitkingzredirect.com/?stag=251377_6aea224d9d7dc3419f997c65&sign-up=modal | Ei saatu; aikakatkaisu | OHJAUTUU MUTTA KOHDE VAHVISTAMATTA |
+| Lucky Wins! | https://playluckywins.com/jba908bb9 | 302 | 1 | https://luckywinsnow.com/?stag=4048_6aea229b9d7dc3419f99858f&sign-up=modal&tr_src=seo&tracking_link=http%3A%2F%2Fplayluckywins.com%2Fjba908bb9 | 200 | TOIMIVA |
+
+Ninja- ja Boost-ohjaus päätyi odotetun kasinon domainiin, mutta lopullinen HTML-vastaus oli HTTP 403; näitä ei luokitella rikkinäisiksi. BitKingz ei edennyt viimeisestä 302-ohjauksesta vastaavaan lopulliseen sivuun. Lucky Wins ohjautui LuckyWins-brändillä vastaavaan sivuun eri domainissa; yksittäisen kampanjan sisältöä ei tästä päätellä. Mitään näistä linkeistä ei pyydetty uudelleen.
+
+### Muut ulkoiset informaatio- ja lähdelinkit
+
+Edellinen raportti dokumentoi 12 HTTP 200 -vastausta ilman redirectiä ja yhden Curacaon portaalin aikakatkaisun. Nykyisen julkaisuaihion ulkoisten ei-affiliate-linkkien inventaario vastaa näitä 13 kohdetta; 12 onnistunutta pyyntöä jätettiin pyytämättä uudelleen. Curacao-linkille tehtiin yksi uusi GET, joka aikakatkaistiin 15 sekunnissa ennen HTTP-vastausta.
+
+| Kohde | URL | Tulos | Lähde / huomio |
+|---|---|---|---|
+| Curaçao Gaming Control Board | https://portal.gamingcontrolcuracao.org/page/info | Ei HTTP-vastausta; curl exit 28, timeout 15 s | Uusi yksi GET; ei redirectiä voitu todeta |
+| Finlex | https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/15 | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| UK Gambling Commission, RTP-opas | https://www.gamblingcommission.gov.uk/public-and-players/guide/return-to-player-how-much-gaming-machines-payout | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Malta Gaming Authority, rekisteri | https://www.mga.org.mt/licensee-hub/licensee-register/ | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Play’n GO, Book of Dead -opas | https://www.playngo.com/post/a-complete-guide-on-how-to-play-book-of-dead | HTTP 200, ei redirectiä | Aiempi tallennettu tulos; demopelisivuilta ei löytynyt uusia valmistajalinkkejä |
+| Verohallinto | https://www.vero.fi/syventavat-vero-ohjeet/kannanotot/209399/muualla-kuin-suomessa-tai-eueta-alueella-jarjestetyista-vedonlyonti-veikkaus--ja-raha-automaattipeleista-saatavien-tulojen-verotus-tuloverolain-mukaan/ | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Boost Casino, Razor Ways | https://www.boostcasino.com/slots/razor-ways | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Boost Casino, yleiset ehdot | https://www.boostcasino.com/terms | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Spinokkio, bonus-ehdot | https://spinokkio.com/fi/legality/bonus-terms | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Pottila, bonus-ehdot | https://pottila.com/en/legality/bonus-terms | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| BigWin, bonus-ehdot | https://bigwin.com/fi/legality/bonus-terms | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Pelikaani, bonus-ehdot | https://pelikaani.com/fi/legality/bonus-terms | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+| Pelikioski, bonus-ehdot | https://pelikioski.com/fi/legal/bonus-terms | HTTP 200, ei redirectiä | Aiempi tallennettu tulos |
+
+Ninja Casinon yleistä ehtolinkkiä ei löytynyt nykyisten 18 sivun näkyvistä ulkoisista linkeistä tai kumppanikorttien lähteistä; sitä ei voitu HTTP-testata. Boostin ehtosivu ja Razor Ways -sivu olivat jo aiemmin tarkistettuja. 12 aiempaa 200-tulosta vahvistavat vain, että URL vastasi tuolloin; eivät sisällön tai ehtojen ajantasaisuutta.
+
+Muut valmiiksi olemassa olevat kaupalliset affiliate-CTA:t kuuluvat 18 vanhan CTA:n regressiotarkistukseen; niiden live-GETejä ei tehty tämän neljän kumppanin redirect-testin yhteydessä. Demopelien kuuden SlotsReach-embed-dokumentin aiempi HTTP 200 -tulos säilyy raportin iframe-osiossa; pelattavuutta ei tässä tehtävässä testattu.
+
+## Paikallinen CTA- ja regressio-QA – 3.11.2026
+
+- `node tests/validate-sitemap.mjs` — PASS: täsmälleen 18 julkaistua reittiä; ei keskeneräisiä Pikakasinot-reittejä tai duplikaatteja.
+- `node tests/validate-demo-games.mjs` — PASS: demopelilistaus ja kuusi pelisivua, lazy iframe -osoitteet, navigaatio, sisäiset linkit ja paikalliset resurssit.
+- `node tests/validate-published-navigation.mjs` — PASS: 18 sivua / 450 näkyvää ankkuria; keskeneräisiin reitteihin ei linkkejä, navigaatio/footer vastaavat baselinea.
+- `node tests/validate-affiliate-rendering.mjs` — PASS: 18 vanhaa CTA-kohdetta, labelia ja attribuuttia säilyvät; renderöidyt CTA:t pysyvät toimivina ankkureina, vaikka testissä on lisätty pois-asetus.
+- `node tests/validate-partners.mjs` — PASS: 5 partneritietuetta, 5 tarjousriviä ja neljän kumppanin täsmälliset referral-URL:t; staattinen ja ajonaikainen renderöinti täsmäävät.
+- `node tests/validate-offer-model.mjs` — PASS: 19 tarjousriviä ja 18 vanhaa CTA-ankkuria.
+- `node tests/validate-offers.mjs` — PASS: tarjousdata.
+- `node tests/validate-beta-product.mjs` — PASS: beta-inventaario, demopelipilotti, ehtojen UI, CTA-renderöinti ja kaksi artikkelilinkkiä.
+- `node --check` — PASS: kaikki 16 projektin `.js`- ja `.mjs`-tiedostoa.
+- `git diff --check` — PASS.
+
+Neljä kumppanikortin CTA:ta ovat tavallisia `<a href>`-linkkejä, eikä href ole tyhjä tai disabled. Lucky Winsillä on yksi yhteinen CTA kahdelle vaihtoehdolle. Partneritestit vahvistavat CTA-hrefien täsmällisen vastaavuuden kumppanidataan ja staattisen sekä `app.js`-renderöinnin yhtenevyyden. Datalähteissä ei ole sivustotason `commercialLinksEnabled`-kytkintä; testissä pois-asetuksen simulointi ei poista CTA:ita. Julkisten sivujen 18 vanhaa CTA:ta pysyvät regressiotestin mukaan ennallaan.
+
+### Päätelmä
+
+Automaattisen HTTP-tarkistuksen perusteella Lucky Wins vastasi kohdesivulla HTTP 200. Ninja ja Boost palauttivat HTTP 403, ja BitKingzin lopullinen vastaus aikakatkaistiin. Automaattisessa tarkistuksessa yhtäkään affiliate-URL:ia ei todettu rikkinäiseksi.
+
+Ninja Casinon yleistä ehtolinkkiä ei löytynyt julkaisuaihion näkyvistä ulkoisista linkeistä, joten sitä ei testattu. Boostin yleiset ehdot ja Razor Ways -sivu on aiemmin testattu HTTP 200:lla. Muiden informatiivisten ulkoisten linkkien vanhat onnistuneet tulokset säilytettiin, eikä niitä pyydetty uudelleen. Curaçaon sivu aikakatkaistiin yhdellä sallitulla uudella pyynnöllä. Selainpohjaista visuaalista QA:ta ei tehty tässä tehtävässä.
+
+Työpuussa muutettiin vain tätä QA-raporttia. Affiliate-URL:eja, tarjoustietoja, HTML/CSS-rakennetta tai sitemapia ei muutettu. Alkuperäistä työtilaa ei käytetty eikä muutettu. Mitään ei stageattu, commitoitu, pushettu tai deployattu.
+
+## Manuaaliset vahvistukset ja lopullinen QA-luokitus – 3.11.2026
+
+Käyttäjä avasi ja tarkisti itse kaikkien neljän affiliate-linkin kohdesivut ja vahvisti niiden avautuvan. Tämä on erillinen manuaalinen havainto; se ei muuta eikä korvaa yllä raportoituja automaattisia HTTP-statuksia. Manuaalisille tarkistuksille ei ole toimitettu HTTP-statuksia, redirect-ketjuja tai lopullisia URL-osoitteita, joten niitä ei raportoida.
+
+| Kumppani | Automaattinen tarkistus | Manuaalinen tarkistus |
+|---|---|---|
+| Ninja Casino | HTTP 403 affiliate-ohjauksen jälkeen; loppuvastaus Ninja-domainista | Käyttäjä avannut ja vahvistanut kohdesivun |
+| Boost Casino | HTTP 403 affiliate-ohjauksen jälkeen; loppuvastaus Boost-domainista | Käyttäjä avannut ja vahvistanut kohdesivun |
+| BitKingz | 302-ohjaus; kohdevastaus aikakatkaistiin | Käyttäjä avannut ja vahvistanut kohdesivun |
+| Lucky Wins! | 302 → HTTP 200 LuckyWins-brändin sivulta | Käyttäjä avannut ja vahvistanut kohdesivun |
+
+### Lopullinen luokitus: READY FOR RELEASE BRANCH PUSH
+
+Luokitus koskee release candidate -haaran pushia. Se ei ole tuotantodeployn hyväksyntä. Perusteet: release candidate on paikallisen tarkistuksen mukaan nykyisen `origin/main`-viitteen päällä; kaikki kahdeksan projektitestiä ja 16 JavaScript/MJS-syntaksitarkistusta läpäisivät; 18 julkaistua reittiä ja 420 sisäistä linkkiä on tarkistettu; julkaistujen sivujen Pikakasinot-linkit on poistettu; partnerikorttien ja kaikkien neljän referral-CTA:n data/renderöinti on varmennettu; käyttäjä vahvisti affiliate-kohdesivut ja paikallisen visuaalisen toiminnan.
+
+Muut ulkoiset linkit pidetään erillään affiliate-kohteiden manuaalisesta tarkistuksesta: aiempi 12/13 HTTP 200 -tulos säilyy, ja Curaçaon rekisterisivun aikakatkaisu on vähäinen, kumppanikorttien toimintaan vaikuttamaton avoin havainto. Demopelien embed-endpointtien HTTP 200 ei ole pelattavuuden todiste.
+
+Tuotantodeploy tehdään erillisen päätöksen jälkeen. Tässä työssä päivitettiin vain tämä QA-raportti; mitään ei stageattu, commitoitu, pushettu tai deployattu.
