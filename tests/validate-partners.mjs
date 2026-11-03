@@ -1,0 +1,242 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (relative) => readFileSync(path.join(root, relative), "utf8");
+const baseline = JSON.parse(read("tests/fixtures/affiliate-url-baseline.json"));
+const dataContext = { window: {} };
+vm.runInNewContext(read("data/casinos.js"), dataContext);
+const data = dataContext.window.CASINO_DATA;
+
+const expected = {
+  ninjacasino: {
+    name: "Ninja Casino",
+    group: "pikakasinot",
+    href: "https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1",
+    source: "partner-assets/incoming/ninja-casino/logo-transparent.png",
+    width: 607,
+    height: 181
+  },
+  boostcasino: {
+    name: "Boost Casino",
+    group: "pikakasinot",
+    href: "https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1",
+    source: "partner-assets/incoming/boost-casino/logo-black.png",
+    width: 1044,
+    height: 371
+  },
+  bitkingz: {
+    name: "BitKingz",
+    group: "muut-nettikasinot",
+    href: "https://www.bitkingzmedia.com/amsnnfgzk",
+    source: "partner-assets/incoming/bitkingz/logo-on-light-background.png",
+    width: 470,
+    height: 163
+  },
+  luckywins: {
+    name: "Lucky Wins!",
+    group: "muut-nettikasinot",
+    href: "https://playluckywins.com/jba908bb9",
+    source: "partner-assets/incoming/lucky-wins/logo-black-on-white.png",
+    width: 423,
+    height: 300
+  },
+  luckyspins: {
+    name: "Lucky Spins",
+    group: "muut-nettikasinot",
+    href: null,
+    source: "partner-assets/incoming/lucky-spins/logo-dark-gray.png",
+    width: 600,
+    height: 101
+  }
+};
+
+function extractPartnerCards(html) {
+  return [...html.matchAll(/<article class="([^"]*partner-card[^"]*)" data-partner-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+    .map((match) => ({ className: match[1], id: match[2], html: match[0], content: match[3] }));
+}
+
+function extractLegacyCtas(html, route) {
+  const ctas = [];
+  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)">([\s\S]*?)<\/article>/g)) {
+    for (const match of card[2].matchAll(/<a class="card-cta" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const attrs = match[2];
+      ctas.push({
+        route,
+        casinoId: card[1],
+        href: match[1],
+        label: match[3].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
+        target: /\btarget="([^"]*)"/.exec(attrs)?.[1] ?? null,
+        rel: /\brel="([^"]*)"/.exec(attrs)?.[1] ?? null,
+        markup: match[0]
+      });
+    }
+  }
+  return ctas;
+}
+
+function assertOldCtasUnchanged(actual, route) {
+  const sort = (ctas) => ctas.slice().sort((a, b) => `${a.casinoId}|${a.label}`.localeCompare(`${b.casinoId}|${b.label}`));
+  const expectedCtas = sort(baseline.ctas.filter((cta) => cta.route === route));
+  const generated = sort(actual);
+  assert.equal(generated.length, expectedCtas.length, `${route}: old CTA count changed`);
+  for (let index = 0; index < generated.length; index += 1) {
+    for (const field of ["casinoId", "href", "label", "target", "rel", "markup"]) {
+      assert.equal(generated[index][field], expectedCtas[index][field], `${route}: old CTA ${index + 1} ${field} changed`);
+    }
+  }
+}
+
+const partners = data.casinos.filter((record) => record.partnerGroup);
+const campaignOffers = data.offerRecords.filter((record) => record.placement === "partner-card");
+assert.equal(partners.length, 5, "Expected five partner profiles in the canonical casino records");
+assert.equal(campaignOffers.length, 5, "Expected Ninja, Boost, BitKingz, and both Lucky Wins offers on partner cards");
+assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "bitkingz").length, 1, "BitKingz has one structured campaign offer");
+assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "luckywins").length, 2, "Lucky Wins has two structured alternative packages");
+assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "luckyspins").length, 0, "Lucky Spins has no supplied offer");
+assert.equal(new Set(partners.map((record) => record.id)).size, 5, "Partner IDs must be unique");
+assert.equal(Object.hasOwn(data.siteConfig, "commercialLinksEnabled"), false, "No site-level affiliate switch may exist");
+for (const [id, values] of Object.entries(expected)) {
+  const partner = partners.find((record) => record.id === id);
+  assert.ok(partner, `${id}: partner record is missing`);
+  assert.equal(partner.name, values.name);
+  assert.equal(partner.partnerGroup, values.group);
+  assert.equal(partner.referralUrl ?? null, values.href, `${id}: affiliate URL differs from supplied value`);
+  assert.equal(partner.displayEnabled, false, `${id}: partner must not enter offer-card rendering`);
+  for (const key of ["registrationOffer", "depositOffer", "depositOffers", "minimumDeposit"]) {
+    assert.equal(Object.hasOwn(partner, key), false, `${id}: no unprovided offer field may be added`);
+  }
+  assert.ok(partner.logo && existsSync(path.join(root, partner.logo)), `${id}: selected logo file is missing`);
+  assert.equal(partner.logoWidth, values.width, `${id}: source image width mismatch`);
+  assert.equal(partner.logoHeight, values.height, `${id}: source image height mismatch`);
+  const source = readFileSync(path.join(root, values.source));
+  const copy = readFileSync(path.join(root, partner.logo));
+  assert.deepEqual(copy, source, `${id}: selected usage logo must be an unchanged copy of its supplied source`);
+  assert.equal(source.subarray(1, 4).toString("ascii"), "PNG", `${id}: supplied logo is not a PNG file`);
+  assert.equal(source.readUInt32BE(16), values.width, `${id}: actual PNG width mismatch`);
+  assert.equal(source.readUInt32BE(20), values.height, `${id}: actual PNG height mismatch`);
+  if (["ninjacasino", "boostcasino", "bitkingz"].includes(id)) {
+    assert.ok(partner.campaignOfferCopy?.display && partner.campaignOfferCopy?.raw, `${id}: supplied campaign copy is missing`);
+    assert.equal(data.offerRecords.filter((offer) => offer.casinoId === id).length, 1, `${id}: expected exactly one structured offer`);
+  } else if (id === "luckywins") {
+    assert.equal(partner.campaignOfferCopy.length, 2, "Lucky Wins must retain two source offer descriptions");
+    assert.equal(data.offerRecords.filter((offer) => offer.casinoId === id).length, 2, `${id}: expected two structured alternative offers`);
+  } else {
+    assert.equal(data.offerRecords.some((offer) => offer.casinoId === id), false, `${id}: no campaign offer was supplied in this task`);
+  }
+}
+
+for (const [relative, route] of [["index.html", "/"], ["kasinobonukset/index.html", "/kasinobonukset/"]]) {
+  assertOldCtasUnchanged(extractLegacyCtas(read(relative), route), route);
+}
+
+const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-partner-render-"));
+try {
+  for (const relative of ["index.html", "kasinobonukset/index.html", "scripts/render-offers.mjs", "data/casinos.js"]) {
+    const destination = path.join(tempRoot, relative);
+    mkdirSync(path.dirname(destination), { recursive: true });
+    cpSync(path.join(root, relative), destination);
+  }
+  execFileSync(process.execPath, [path.join(tempRoot, "scripts/render-offers.mjs")], { cwd: tempRoot, stdio: "ignore" });
+  for (const [relative, route] of [["index.html", "/"], ["kasinobonukset/index.html", "/kasinobonukset/"]]) {
+    assertOldCtasUnchanged(extractLegacyCtas(readFileSync(path.join(tempRoot, relative), "utf8"), route), route);
+  }
+  const bonusHtml = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
+  const cards = extractPartnerCards(bonusHtml);
+  assert.equal(cards.length, 4, "Only the four partners with supplied affiliate links are public cards");
+  assert.equal(cards.some(({ id }) => id === "luckyspins"), false, "Lucky Spins must remain hidden until a link is supplied");
+  for (const card of cards) {
+    const cardText = card.html.replace(/\u00a0/g, " ");
+    const partner = partners.find((record) => record.id === card.id);
+    const source = expected[card.id];
+    assert.ok(partner && source, `${card.id}: generated card has no matching source record`);
+    assert.match(card.html, new RegExp(`href="${source.href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    assert.match(card.html, /target="_blank" rel="nofollow sponsored noopener noreferrer"/);
+    assert.match(card.html, /class="card-cta partner-card-cta"/);
+    assert.match(card.html, /loading="lazy" decoding="async"/);
+    assert.match(card.html, new RegExp(`alt="${partner.logoAlt}"`));
+    assert.match(card.html, new RegExp(`width="${source.width}" height="${source.height}"`));
+    assert.match(card.html, new RegExp(`<h4>${source.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h4>`));
+    if (card.id === "ninjacasino") {
+      assert.match(card.html, /PIKAKASINO/);
+      assert.match(card.html, /VEDONLYÖNTIBONUS/);
+      assert.match(card.html, /Tervetuliaisbonus – jopa 200 %/);
+      for (const exact of ["10 € bonus · 100 %", "30 € bonus · 150 %", "60 € bonus · 200 %", "Kierrätys 1x · yhteensä 20 €", "Kierrätys 5x · yhteensä 250 €", "Kierrätys 10x · yhteensä 900 €"]) {
+        assert.ok(cardText.includes(exact), `Ninja card must show ${exact}`);
+      }
+      assert.match(card.html, /Vedonlyöntibonus – ei käytettävissä kasinopeleissä\./);
+      assert.match(card.html, /Tarjouksen ehdot/);
+      assert.match(card.html, /10\.1\.2027 klo 23:59/);
+      assert.match(card.html, /30 päivän kuluessa/);
+    } else if (card.id === "boostcasino") {
+      for (const required of ["100 ilmaiskierrosta", "Razor Ways", "Minimitalletus", "30x voitoista", "Enimmäisnosto", "Nimellisarvo 20 €", "ei kiinteä voitto", "Pelit, jotka eivät kerrytä kierrätystä"]) {
+        assert.ok(cardText.includes(required), `Boost card or terms must show ${required}`);
+      }
+      assert.match(card.html, /30x kierrätys koskee ilmaiskierroksilla syntyneitä voittoja/);
+      assert.doesNotMatch(card.html, /30\s*[×x]\s*20\s*€|600\s*€/);
+      assert.match(card.html, /enimmäispanos/i);
+      assert.match(card.html, /Razor Ways -pelin sivu/);
+      assert.match(card.html, /Boost Casinon yleiset ehdot/);
+      const excluded = [...card.html.matchAll(/<ul class="partner-excluded-games">([\s\S]*?)<\/ul>/g)];
+      assert.equal(excluded.length, 1, "Boost terms must include the full excluded-games disclosure");
+      assert.equal((excluded[0][1].match(/<li>/g) || []).length, 203, "Boost excluded-games disclosure must render the complete supplied list");
+    } else if (card.id === "bitkingz") {
+      assert.match(card.html, /TALLETUSBONUS \+ ILMAISKIERROKSET/);
+      assert.match(card.html, /150 % bonus \+ 100 ilmaiskierrosta/);
+      for (const required of ["Minimitalletus", "20 €", "Maksimibonus", "1 000 €", "150 %", "100 ilmaiskierrosta", "Bonuskoodi", "BK1", "45x", "50 päivässä 2 päivän ajan", "John Hunter and the Mayan Gods", "Pragmatic Play"]) {
+        assert.ok(cardText.includes(required), `BitKingz card or terms must show ${required}`);
+      }
+      for (const required of ["koskee vain ensimmäistä talletusta", "24 tunnin kuluessa", "voimassaoloaika on 7 päivää", "1 kuukausi", "toisessa tuetussa pelissä", "tuplauksen jälkeiset panokset"]) {
+        assert.ok(cardText.includes(required), `BitKingz terms must show ${required}`);
+      }
+      assert.match(card.html, /<summary>Tarjouksen ehdot<\/summary>/);
+      assert.equal((card.html.match(/class="card-cta partner-card-cta"/g) || []).length, 1, "BitKingz has one CTA");
+    } else if (card.id === "luckywins") {
+      assert.match(card.html, /Valitse palkintosi/);
+      assert.equal((card.html.match(/class="partner-package-option"/g) || []).length, 2, "Lucky Wins shows two options inside one partner card");
+      assert.equal((card.html.match(/class="card-cta partner-card-cta"/g) || []).length, 1, "Both packages share one Lucky Wins CTA");
+      for (const required of ["Vaihtoehto A", "Vaihtoehto B", "100 % talletusbonus + 100 ilmaiskierrosta", "150 % talletusbonus + 100 ilmaiskierrosta + cashback", "20 €", "100 €", "100 %", "150 %", "1 000 €", "1 500 €", "100 × 0,10 €", "5 % päivässä", "7 päivää", "Bonuksen kierrätysvaatimus: 40x", "Voittokatto: 5x bonus", "bonus lisätään automaattisesti", "bonuskoodia tarvita", "Gold Rush with Johnny Cash", "Big Bass Splash", "peli määräytyy sijainnin mukaan"]) {
+        assert.ok(cardText.includes(required), `Lucky Wins card must show ${required}`);
+      }
+      assert.doesNotMatch(card.html, /kierrätyksen laskentapohjaa ei ole ilmoitettu|erillisiä kierrätysehtoja ei ole ilmoitettu/i, "Do not expose missing-term placeholders");
+      assert.match(card.html, /<summary>Tarjouksen ehdot<\/summary>/);
+    } else {
+      assert.doesNotMatch(card.content, /\d+\s*€|ilmaiskierro|talletusbonus|kierrätys|RTP|kampanja/i, `${card.id}: no unsupported offer claim should appear`);
+    }
+  }
+  const stylesheet = read("styles.css");
+  assert.match(stylesheet, /\.partner-card-logo img\s*\{[^}]*object-fit:\s*contain/s, "Partner logos must preserve aspect ratio");
+  assert.match(stylesheet, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.partner-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Partner grid must collapse to one mobile column");
+  assert.doesNotMatch(bonusHtml, /commercialLinksEnabled/);
+
+  const runtimeHtml = renderPartnersWithApp(data, read("app.js"));
+  const normalize = (value) => value.replace(/\s+/g, " ").trim();
+  const staticCards = new Map(cards.map(({ id, html }) => [id, normalize(html)]));
+  const runtimeCards = new Map(extractPartnerCards(runtimeHtml).map(({ id, html }) => [id, normalize(html)]));
+  assert.deepEqual([...runtimeCards.keys()].sort(), [...staticCards.keys()].sort(), "Static and runtime partner card sets must match");
+  for (const [id, html] of staticCards) assert.equal(runtimeCards.get(id), html, `${id}: static generator and app.js markup differ`);
+} finally {
+  rmSync(tempRoot, { recursive: true, force: true });
+}
+
+function renderPartnersWithApp(casinoData, appSource) {
+  const grids = ["pikakasinot", "muut-nettikasinot"].map((partnerGroup) => ({
+    dataset: { partnerGroup },
+    innerHTML: "",
+    querySelector: () => null
+  }));
+  const document = {
+    documentElement: { dataset: { pageType: "bonus-landing", assetPrefix: "../" }, lang: "" },
+    querySelector: () => null,
+    querySelectorAll: (selector) => selector === "[data-partner-group]" ? grids : []
+  };
+  vm.runInNewContext(appSource, { window: { CASINO_DATA: casinoData }, document });
+  return grids.map((grid) => grid.innerHTML).join("\n");
+}
+
+console.log("Partner validation passed: five profiles, five structured partner offers, BitKingz and both Lucky Wins packages, exact affiliate anchors, the complete Boost exclusions list, runtime/static rendering parity, and all 18 legacy CTAs preserved.");

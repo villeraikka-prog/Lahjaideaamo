@@ -1,0 +1,1412 @@
+{
+  "/": {
+    "site-nav": [
+      {
+        "href": "#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": null
+      },
+      {
+        "href": "#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "kasinobonukset/",
+        "text": "Kasinobonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "kasinobonukset/#site-info",
+        "text": "Tietoa sivustosta",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "#responsible-play",
+        "text": "Vastuullinen pelaaminen",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "#good-to-know",
+        "text": "Lisenssit ja palautusprosentti",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/kasinobonukset/": {
+    "site-nav": [
+      {
+        "href": "../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "#deposit-bonuses",
+        "text": "Talletusbonukset",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "#site-info",
+        "text": "Tietoa sivustosta",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "#affiliate-info",
+        "text": "Kumppanuuslinkit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "#responsible-play",
+        "text": "Vastuullinen pelaaminen",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../#good-to-know",
+        "text": "Lisenssit ja palautusprosentti",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/artikkelit/": {
+    "site-nav": [
+      {
+        "href": "../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "./",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "./",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/bonusraha-ilmaiskierrokset-ja-kateinen/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/mita-tarkoittaa-kierratysvaatimus/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/talletusbonus-miten-se-toimii-kaytannossa/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/kasinobonuksen-maksimivoitto/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/ilmaiskierrosten-voitot/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/mita-rtp-palautusprosentti-tarkoittaa/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/artikkelit/mita-volatiliteetti-tarkoittaa-kolikkopeleissa/": {
+    "site-nav": [
+      {
+        "href": "../../#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "../../",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../../#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "../",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/demopelit/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": "page"
+      }
+    ]
+  },
+  "/demopelit/book-of-dead/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/demopelit/gonzos-quest/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/demopelit/sweet-bonanza/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/demopelit/gates-of-olympus-2500/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/demopelit/big-bamboo-2/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/demopelit/money-train-5/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#talletusbonukset",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": "nav-link nav-link-active",
+        "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/pikakasinot/",
+        "text": "Pikakasinot",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  }
+}

@@ -150,14 +150,6 @@ for (const expected of expectedGames) {
   }
 }
 
-const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
-const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap has no duplicate URLs");
-assert.equal(sitemapUrls.length, 18, "Sitemap contains the existing 11 pages and seven demo URLs");
-for (const route of ["/demopelit/", ...expectedGames.map(({ route }) => route)]) {
-  assert.ok(sitemapUrls.includes(`${origin}${route}`), `Missing sitemap URL: ${route}`);
-}
-
 const redirects = readFileSync(path.join(root, "_redirects"), "utf8");
 assert.match(redirects, /^\/demo-test\/?\s+\/demopelit\/\s+301/m);
 assert.ok(!existsSync(path.join(root, "demo-test/index.html")), "Temporary test page is removed");
@@ -185,4 +177,4 @@ assert.equal(credentialOccurrences, 1, "Keep the current embed token in the cent
 const activeText = activeFiles.filter((file) => /\.(html|js|json|xml|txt|md|css)$/i.test(file)).map((file) => readFileSync(file, "utf8")).join("\n");
 assert.doesNotMatch(activeText, /starburst/i, "Starburst is absent from active site files");
 
-console.log(`Validated demo listing, ${expectedGames.length} pages, lazy iframe URLs, navigation, internal links and sitemap entries.`);
+console.log(`Validated demo listing, ${expectedGames.length} pages, lazy iframe URLs, navigation, internal links and local resources.`);

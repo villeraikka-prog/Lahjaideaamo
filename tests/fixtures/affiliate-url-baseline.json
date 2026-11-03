@@ -1,0 +1,208 @@
+{
+  "capturedFrom": "local working tree before Beta Product Development Package 01 changes",
+  "pages": [
+    "/",
+    "/kasinobonukset/"
+  ],
+  "sourceTargets": {
+    "spinokkio": {
+      "referralUrl": "https://4pk.me/s?ref=nrvgkh9",
+      "depositOffers": null
+    },
+    "pottila": {
+      "referralUrl": "https://4pk.me/o?ref=zxrbx2b",
+      "depositOffers": null
+    },
+    "bigwin": {
+      "referralUrl": "https://4pk.me/b?ref=58a5dde",
+      "depositOffers": null
+    },
+    "pelikaani": {
+      "referralUrl": "https://4pk.me/e?ref=5rmy4cj",
+      "depositOffers": null
+    },
+    "pelikioski": {
+      "referralUrl": "https://4pk.me/p?ref=m0m0gjw",
+      "depositOffers": null
+    },
+    "spinfever": {
+      "referralUrl": "https://spinfever.live?ref_code=WGrcu890Ke",
+      "depositOffers": null
+    },
+    "olybet": {
+      "referralUrl": "https://www.olybet.eu/register?ref=48d587c28a947467a47e69b28370fbadd6c10364",
+      "depositOffers": null
+    },
+    "coolbet": {
+      "referralUrl": null,
+      "depositOffers": [
+        "https://coolbet.com/fi/refer?code=bjlMEC-L",
+        "https://coolbet.com/fi/refer?code=bjlMEC-L"
+      ]
+    }
+  },
+  "ctas": [
+    {
+      "route": "/",
+      "casinoId": "spinokkio",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/s?ref=nrvgkh9",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/s?ref=nrvgkh9\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "pottila",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/o?ref=zxrbx2b",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/o?ref=zxrbx2b\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "bigwin",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/b?ref=58a5dde",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/b?ref=58a5dde\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "pelikaani",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/e?ref=5rmy4cj",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/e?ref=5rmy4cj\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "pelikioski",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/p?ref=m0m0gjw",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/p?ref=m0m0gjw\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "spinfever",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://spinfever.live?ref_code=WGrcu890Ke",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://spinfever.live?ref_code=WGrcu890Ke\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "olybet",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://www.olybet.eu/register?ref=48d587c28a947467a47e69b28370fbadd6c10364",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://www.olybet.eu/register?ref=48d587c28a947467a47e69b28370fbadd6c10364\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "coolbet",
+      "label": "Lunasta vaihtoehto 1 ↗",
+      "href": "https://coolbet.com/fi/refer?code=bjlMEC-L",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://coolbet.com/fi/refer?code=bjlMEC-L\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta vaihtoehto 1</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/",
+      "casinoId": "coolbet",
+      "label": "Lunasta vaihtoehto 2 ↗",
+      "href": "https://coolbet.com/fi/refer?code=bjlMEC-L",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://coolbet.com/fi/refer?code=bjlMEC-L\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta vaihtoehto 2</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "olybet",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://www.olybet.eu/register?ref=48d587c28a947467a47e69b28370fbadd6c10364",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://www.olybet.eu/register?ref=48d587c28a947467a47e69b28370fbadd6c10364\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "coolbet",
+      "label": "Lunasta vaihtoehto 1 ↗",
+      "href": "https://coolbet.com/fi/refer?code=bjlMEC-L",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://coolbet.com/fi/refer?code=bjlMEC-L\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta vaihtoehto 1</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "coolbet",
+      "label": "Lunasta vaihtoehto 2 ↗",
+      "href": "https://coolbet.com/fi/refer?code=bjlMEC-L",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://coolbet.com/fi/refer?code=bjlMEC-L\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta vaihtoehto 2</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "spinfever",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://spinfever.live?ref_code=WGrcu890Ke",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://spinfever.live?ref_code=WGrcu890Ke\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "spinokkio",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/s?ref=nrvgkh9",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/s?ref=nrvgkh9\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "pottila",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/o?ref=zxrbx2b",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/o?ref=zxrbx2b\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "bigwin",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/b?ref=58a5dde",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/b?ref=58a5dde\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "pelikaani",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/e?ref=5rmy4cj",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/e?ref=5rmy4cj\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    },
+    {
+      "route": "/kasinobonukset/",
+      "casinoId": "pelikioski",
+      "label": "Lunasta tarjous ↗",
+      "href": "https://4pk.me/p?ref=m0m0gjw",
+      "target": "_blank",
+      "rel": "nofollow sponsored noopener noreferrer",
+      "markup": "<a class=\"card-cta\" href=\"https://4pk.me/p?ref=m0m0gjw\" target=\"_blank\" rel=\"nofollow sponsored noopener noreferrer\">\n          <span>Lunasta tarjous</span>\n          <span class=\"cta-arrow\" aria-hidden=\"true\">↗</span>\n        </a>"
+    }
+  ]
+}

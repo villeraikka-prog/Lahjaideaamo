@@ -14,10 +14,10 @@ Then open <http://127.0.0.1:4173/>.
 
 ## Data and safety
 
-- Offer records live in `data/casinos.js`; missing facts are kept as `null`.
+- Visible offer copy and exact CTA destinations live in the casino records in `data/casinos.js`. The normalized `offerRecords` rows reference those fields and support inventory and source-aware condition display; keep the referenced values aligned. Missing facts remain `null`.
 - The visible offer cards are pre-rendered from that data into both HTML pages. After changing offer data, run `node scripts/render-offers.mjs` and commit the generated HTML with the data change.
 - Article listing metadata lives in `data/articles.json`; after adding or editing an article entry, run `node scripts/render-articles.mjs` to update the static `/artikkelit/` listing. Keep each article's full content in its own `artikkelit/<slug>/index.html` file so it is available without JavaScript.
-- Referral URLs are stored exactly as supplied, and `commercialLinksEnabled` is enabled in the current site configuration.
+- Referral URLs are rendered as ordinary links using the stored destinations and are not disabled by a page-level setting. Any campaign pause is handled in the affiliate service; do not change or copy referral URLs into the normalized offer rows.
 - Supplied logo assets are included under `assets/logos/` using the paths in the data file. The UI shows a neutral fallback if an asset is ever missing.
 - `robots.txt`, the canonical URL and the sitemap entry point to the Cloudflare Pages proof-of-concept URL.
 - No analytics, cookies, or tracking libraries are used.

@@ -1,0 +1,164 @@
+.pikakasino-page {
+  --fast-purple: #6037bf;
+  --fast-purple-dark: #43217f;
+  --fast-purple-soft: #efe9ff;
+  --fast-coral: #ff755e;
+  --fast-lime: #d9fb65;
+}
+
+.pikakasino-page .site-header { background: rgba(255,255,255,.96); }
+.pikakasino-page .wordmark-mark { color: #fff; background: var(--fast-purple); }
+.pikakasino-page .nav-link { color: #344861; }
+.pikakasino-page .nav-link:hover, .pikakasino-page .nav-link:focus-visible { color: var(--fast-purple-dark); background: var(--fast-purple-soft); }
+.pikakasino-page .nav-link-active { color: #fff; background: var(--fast-purple); }
+.pikakasino-page .nav-link-active:hover, .pikakasino-page .nav-link-active:focus-visible { color: #fff; background: var(--fast-purple-dark); }
+.pikakasino-page .eyebrow { color: #6f7e91; }
+.pikakasino-page .eyebrow-line { background: var(--fast-purple); }
+
+.pikakasino-hero { padding: 53px 0 48px; background: linear-gradient(115deg, #fff 0%, #f2edff 58%, #fff0e9 100%); border-bottom: 1px solid #e4eaf2; }
+.pikakasino-hero-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.pikakasino-hero h1 { max-width: 820px; margin: 0 0 15px; color: #182d48; font-size: clamp(42px, 6vw, 72px); }
+.pikakasino-hero h1 em { color: var(--fast-purple); }
+.pikakasino-lede { max-width: 650px; margin: 0; color: #53657b; font-size: 17px; line-height: 1.55; }
+.pikakasino-status { display: flex; align-items: flex-start; gap: 10px; max-width: 630px; margin-top: 19px; padding: 10px 13px; color: #513878; background: rgba(255,255,255,.78); border: 1px solid #e0d6f5; border-radius: 11px; }
+.pikakasino-status > span { display: grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; color: #fff; background: var(--fast-purple); border-radius: 50%; font-size: 12px; font-weight: 800; }
+.pikakasino-status p { margin: 0; font-size: 12px; font-weight: 700; line-height: 1.5; }
+.pikakasino-hero-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; min-height: 45px; padding: 0 17px; color: #fff; background: var(--fast-purple); border-radius: 10px; font-size: 13px; font-weight: 800; text-decoration: none; }
+.pikakasino-hero-link span { color: var(--fast-lime); font-size: 18px; }
+.pikakasino-hero-link:hover, .pikakasino-hero-link:focus-visible { background: var(--fast-purple-dark); }
+
+.pikakasino-section { padding: 55px 0 70px; }
+.pikakasino-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 25px; }
+.pikakasino-section-heading .eyebrow { margin-bottom: 9px; }
+.pikakasino-section-heading h2 { margin: 0; color: #182d48; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; }
+.pikakasino-section-heading > p { max-width: 410px; margin: 0; color: #53657b; font-size: 13px; line-height: 1.55; }
+.pikakasino-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 20px; }
+.pikakasino-card { display: flex; min-width: 0; flex-direction: column; padding: clamp(20px, 2.5vw, 30px); background: #fff; border: 1px solid #e1e6ef; border-radius: 20px; box-shadow: 0 15px 36px rgba(34,55,82,.07); }
+.pikakasino-card-top { display: block; min-height: 0; margin-bottom: 12px; }
+.pikakasino-provider { margin: 0 0 7px; color: #5630a8; font-size: 15px; font-weight: 850; }
+.pikakasino-card h3 { margin: 0; color: #182d48; font-size: clamp(19px, 2.2vw, 25px); line-height: 1.18; letter-spacing: -.035em; }
+.pikakasino-card-lede { margin: 0 0 16px; color: #53657b; font-size: 14px; line-height: 1.55; }
+.pikakasino-card-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0; margin: 0 0 12px; }
+.pikakasino-card-facts > div { display: flex; min-width: 0; flex-direction: column; gap: 5px; padding: 12px; background: #f7f4fc; border: 1px solid #ebe4f4; border-radius: 12px; }
+.pikakasino-card-facts dt { color: #68788e; font-size: 10px; font-weight: 750; }
+.pikakasino-card-facts dd { margin: 0; color: #30204e; font-size: 14px; font-weight: 850; line-height: 1.35; overflow-wrap: anywhere; }
+.ninja-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.ninja-tier { display: grid; grid-template-columns: 1fr; align-content: start; gap: 3px; min-width: 0; padding: 12px; background: #f5f1ff; border: 1px solid #e8dfff; border-radius: 13px; }
+.ninja-tier span { margin-top: 7px; color: #65577a; font-size: 10px; font-weight: 750; }
+.ninja-tier span:first-child { margin-top: 0; }
+.ninja-tier strong { overflow-wrap: anywhere; color: #2b2140; font-size: 16px; line-height: 1.25; }
+.ninja-tier strong:last-child { font-size: 12px; }
+.pikakasino-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 13px; margin-top: auto; padding-top: 17px; border-top: 1px solid #edf0f5; }
+.text-link { color: #5630a8; font-size: 12px; font-weight: 850; text-decoration: none; }
+.text-link:hover, .text-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.affiliate-cta { min-height: 44px; justify-content: center; padding-inline: 14px; text-align: center; }
+.affiliate-cta-disabled { cursor: not-allowed; color: #615a6b; background: #eeeaf2; box-shadow: none; font-size: 11px; }
+.affiliate-cta-disabled:hover, .affiliate-cta-disabled:focus-visible { color: #615a6b; background: #eeeaf2; transform: none; }
+
+.pikakasino-process { padding: 57px 0 65px; background: #fff; border-block: 1px solid #e5e9f0; }
+.pikakasino-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.pikakasino-process-grid article { padding: 21px; background: #f7f5fb; border: 1px solid #eae5f2; border-radius: 16px; }
+.pikakasino-process-grid article > span { display: grid; width: 31px; height: 31px; place-items: center; margin-bottom: 15px; color: #fff; background: var(--fast-purple); border-radius: 10px; font-size: 11px; font-weight: 850; }
+.pikakasino-process-grid h3 { margin: 0 0 7px; color: #182d48; font-size: 18px; }
+.pikakasino-process-grid p { margin: 0; color: #53657b; font-size: 13px; line-height: 1.6; }
+.pikakasino-related { padding: 38px 0; background: linear-gradient(110deg, #f0eaff, #fff4ee); }
+.pikakasino-related-panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 25px; align-items: center; padding: 26px 29px; background: rgba(255,255,255,.82); border: 1px solid #e7ddf1; border-radius: 19px; }
+.pikakasino-related-panel .eyebrow { margin-bottom: 8px; }
+.pikakasino-related-panel h2 { margin: 0 0 8px; color: #182d48; font-size: clamp(22px, 3vw, 30px); line-height: 1.12; }
+.pikakasino-related-panel p:not(.eyebrow) { margin: 0; color: #53657b; font-size: 13px; }
+.pikakasino-related-links { display: grid; gap: 7px; }
+.pikakasino-related-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; color: #4b2a91; background: #f7f4fc; border: 1px solid #ebe4f4; border-radius: 10px; font-size: 12px; font-weight: 800; text-decoration: none; }
+.pikakasino-related-links a:hover, .pikakasino-related-links a:focus-visible { background: #efe9ff; }
+.pikakasino-related-links span { color: #6b43bd; font-size: 16px; }
+.pikakasino-trust { padding: 43px 0 50px; background: #182d48; }
+.pikakasino-trust-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 17px; }
+.pikakasino-trust-grid article { display: flex; align-items: flex-start; gap: 15px; padding: 19px; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.11); border-radius: 15px; }
+.pikakasino-trust-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; color: #382066; background: var(--fast-lime); border-radius: 12px; font-size: 12px; font-weight: 900; }
+.pikakasino-trust h2 { margin: 0 0 7px; color: #fff; font-size: 17px; line-height: 1.2; }
+.pikakasino-trust p { margin: 0; color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.55; }
+.pikakasino-affiliate-note { display: block !important; }
+
+.pikakasino-profile-main { padding: 25px 0 68px; background: #f5f7fb; }
+.pikakasino-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0 0 24px; color: #718096; font-size: 11px; }
+.pikakasino-breadcrumbs a { color: #5630a8; font-weight: 750; text-decoration: none; }
+.pikakasino-breadcrumbs a:hover { text-decoration: underline; }
+.pikakasino-profile-hero { max-width: 850px; padding: 25px 0 30px; }
+.pikakasino-profile-hero .eyebrow { margin-bottom: 10px; }
+.pikakasino-profile-hero h1 { margin: 0 0 13px; color: #182d48; font-size: clamp(40px, 6vw, 62px); line-height: 1.02; }
+.pikakasino-profile-hero > p:not(.eyebrow) { max-width: 740px; margin: 0; color: #53657b; font-size: 16px; line-height: 1.65; }
+.pikakasino-profile-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 17px; }
+.pikakasino-profile-links a { color: #5630a8; font-size: 12px; font-weight: 850; text-decoration: none; }
+.pikakasino-profile-links a:hover, .pikakasino-profile-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pikakasino-profile-card { padding: clamp(20px, 4vw, 35px); background: #fff; border: 1px solid #e1e6ef; border-radius: 20px; box-shadow: 0 15px 36px rgba(34,55,82,.07); }
+.pikakasino-profile-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 17px; margin-bottom: 10px; }
+.pikakasino-profile-card-heading .eyebrow { margin: 0 0 7px; }
+.pikakasino-profile-card h2 { margin: 0; color: #182d48; font-size: clamp(24px, 4vw, 34px); line-height: 1.1; }
+.offer-type-pill { flex: 0 0 auto; padding: 7px 10px; color: #4e2d90; background: #efe9ff; border-radius: 999px; font-size: 10px; font-weight: 850; }
+.pikakasino-profile-intro { margin: 0 0 19px; color: #53657b; font-size: 14px; line-height: 1.55; }
+.ninja-tiers-profile { margin-bottom: 17px; }
+.ninja-tiers-profile .ninja-tier { padding: 16px; }
+.ninja-tiers-profile .ninja-tier strong { font-size: 19px; }
+.ninja-tiers-profile .ninja-tier strong:last-child { font-size: 14px; }
+.pikakasino-detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 17px 0 20px; }
+.boost-detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pikakasino-detail-grid > div { display: flex; min-width: 0; flex-direction: column; gap: 5px; padding: 13px; background: #f7f5fb; border-radius: 12px; }
+.pikakasino-detail-grid span { color: #68788e; font-size: 10px; font-weight: 750; line-height: 1.4; }
+.pikakasino-detail-grid strong { color: #263750; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.pikakasino-profile-card > .affiliate-cta { min-width: 220px; }
+.pikakasino-official-terms { margin: 14px 0 0; font-size: 12px; font-weight: 750; }
+.pikakasino-official-terms a { color: #5630a8; text-decoration: underline; text-underline-offset: 3px; }
+.profile-trust { margin-top: 27px; border-radius: 16px; }
+
+@media (max-width: 840px) {
+  .header-inner { min-height: 66px; }
+  .menu-button { display: block; }
+  .site-nav { position: absolute; display: none; top: calc(100% + 1px); left: 0; right: 0; padding: 10px 14px 16px; flex-direction: column; align-items: stretch; background: rgba(255,255,255,.98); border-bottom: 1px solid #e4eaf2; box-shadow: 0 20px 30px rgba(16,27,36,.08); }
+  .site-nav.is-open { display: flex; }
+  .pikakasino-page .nav-link { padding: 12px 10px; }
+}
+
+@media (max-width: 720px) {
+  .pikakasino-hero { padding: 39px 0 35px; }
+  .pikakasino-hero-inner { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .pikakasino-hero h1 { font-size: clamp(37px, 11vw, 52px); }
+  .pikakasino-lede { font-size: 15px; }
+  .pikakasino-section { padding: 37px 0 47px; }
+  .pikakasino-section-heading { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 17px; }
+  .pikakasino-section-heading h2 { font-size: 29px; }
+  .pikakasino-card-grid { grid-template-columns: 1fr; gap: 13px; }
+  .pikakasino-card { padding: 19px; border-radius: 16px; }
+  .pikakasino-card h3 { font-size: 21px; }
+  .pikakasino-card-facts { gap: 7px; }
+  .pikakasino-card-facts > div { padding: 10px; }
+  .pikakasino-process { padding: 40px 0 45px; }
+  .pikakasino-process-grid { grid-template-columns: 1fr; gap: 9px; }
+  .pikakasino-process-grid article { padding: 16px; }
+  .pikakasino-process-grid article > span { margin-bottom: 10px; }
+  .pikakasino-related { padding: 25px 0; }
+  .pikakasino-related-panel { grid-template-columns: 1fr; gap: 14px; padding: 19px; }
+  .pikakasino-trust { padding: 30px 0; }
+  .pikakasino-trust-grid { grid-template-columns: 1fr; gap: 9px; }
+  .pikakasino-profile-main { padding: 18px 0 42px; }
+  .pikakasino-breadcrumbs { margin-bottom: 14px; }
+  .pikakasino-profile-hero { padding: 17px 0 21px; }
+  .pikakasino-profile-hero h1 { font-size: clamp(38px, 11vw, 50px); }
+  .pikakasino-profile-hero > p:not(.eyebrow) { font-size: 14px; }
+  .pikakasino-profile-card { padding: 18px; border-radius: 16px; }
+  .pikakasino-profile-card-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .pikakasino-profile-card h2 { font-size: 26px; }
+  .ninja-tiers { grid-template-columns: 1fr; gap: 7px; }
+  .ninja-tier { grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; }
+  .ninja-tier span, .ninja-tier span:first-child { margin: 0; }
+  .ninja-tier strong, .ninja-tier strong:last-child { font-size: 13px; text-align: right; }
+  .pikakasino-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pikakasino-profile-card > .affiliate-cta { width: 100%; }
+  .profile-trust { margin-top: 17px; }
+  .article-footer-inner { align-items: flex-start; flex-direction: column; }
+  .article-footer .footer-links { display: flex; flex-wrap: wrap; gap: 9px 16px; }
+}
+
+@media (max-width: 380px) {
+  .ninja-tier { padding: 10px; }
+  .pikakasino-card-facts { grid-template-columns: 1fr; }
+  .pikakasino-card-actions { align-items: flex-start; flex-direction: column; }
+}
