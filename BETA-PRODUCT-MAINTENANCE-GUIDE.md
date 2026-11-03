@@ -88,7 +88,7 @@ node scripts/export-offer-inventory.mjs
 git diff --check
 ```
 
-`tests/validate-demo-games.mjs` currently expects 18 sitemap URLs. The local sitemap also contains three Pikakasinot-related routes, so that count check fails until those routes are handled in a separately approved release scope. Do not edit the sitemap to hide the difference; check the 18 intended production paths separately.
+For this release candidate, tests/published-routes.mjs defines the 18 published routes. tests/validate-sitemap.mjs checks that the sitemap contains exactly those routes and explicitly rejects the three unfinished Pikakasinot routes. The original development worktree retains its separate Pikakasinot pages and sitemap entries.
 
 ## Casino partner profiles
 
@@ -124,7 +124,7 @@ The archive also contains dark/background variants and the Boost compact mark. K
 4. Run `node scripts/render-offers.mjs`, then review the complete generated diff. It rewrites existing offer-card markers too; the 18-CTA fixture test must still pass exactly.
 5. Add or update validation in `tests/validate-partners.mjs`. Confirm that every rendered logo path exists, each CTA has the exact supplied URL, and a missing URL (such as Lucky Spins) creates no card or empty link.
 
-The existing `data/affiliate-destinations.js` for the unfinished Pikakasinot pages is intentionally separate and unchanged in this phase. Its Ninja/Boost records remain inactive with null URLs; the new supplied destinations are stored in the shared casino records for the new partner cards. Do not change the unfinished Pikakasinot routes, pages, navigation, or destination data as part of this workflow.
+The separate Pikakasinot landing/profile routes and their data/affiliate-destinations.js configuration are excluded from this release candidate and remain in the original development worktree. Ninja and Boost partner cards use the supplied destinations on their shared casino records in data/casinos.js; the card renderer and exact URLs remain part of this candidate.
 
 ## Link partners to future offer data
 

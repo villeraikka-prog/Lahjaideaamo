@@ -277,7 +277,7 @@ function extractCtas(file, route) {
         href: match[1],
         target: /\btarget="([^"]*)"/.exec(attributes)?.[1] ?? null,
         rel: /\brel="([^"]*)"/.exec(attributes)?.[1] ?? null,
-        markup: match[0]
+        markup: match[0].replace(/\r\n/g, "\n")
       });
     }
   }

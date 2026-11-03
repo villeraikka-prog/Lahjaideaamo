@@ -24,9 +24,10 @@ for (const value of urls) {
   assert.equal(parsed.protocol, "https:", `Sitemap URL must use HTTPS: ${value}`);
 }
 
-const expectedUrls = new Set([...publishedUrls, ...unfinishedUrls]);
-assert.equal(urls.length, expectedUrls.size, "Sitemap must contain exactly the 18 published and three known unfinished routes");
-for (const value of expectedUrls) assert.ok(urls.includes(value), `Sitemap is missing an expected URL: ${value}`);
-for (const value of urls) assert.ok(expectedUrls.has(value), `Unexpected sitemap URL: ${value}`);
+const expectedUrls = new Set(publishedUrls);
+assert.equal(urls.length, expectedUrls.size, "Sitemap must contain exactly the 18 published routes");
+for (const value of expectedUrls) assert.ok(urls.includes(value), "Sitemap is missing an expected URL: " + value);
+for (const value of urls) assert.ok(expectedUrls.has(value), "Unexpected sitemap URL: " + value);
+for (const value of unfinishedUrls) assert.ok(!urls.includes(value), "Sitemap must not publish an unfinished Pikakasinot route: " + value);
 
-console.log("Sitemap validation passed: 18 published routes and the three known unfinished Pikakasinot routes, with no duplicates or unexpected URLs.");
+console.log("Sitemap validation passed: exactly 18 published routes; no unfinished Pikakasinot routes, duplicates, or unexpected URLs.");

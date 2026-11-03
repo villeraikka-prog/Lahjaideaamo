@@ -73,7 +73,7 @@ function extractLegacyCtas(html, route) {
         label: match[3].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
         target: /\btarget="([^"]*)"/.exec(attrs)?.[1] ?? null,
         rel: /\brel="([^"]*)"/.exec(attrs)?.[1] ?? null,
-        markup: match[0]
+        markup: match[0].replace(/\r\n/g, "\n")
       });
     }
   }
