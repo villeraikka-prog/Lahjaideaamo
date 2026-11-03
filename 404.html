@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9f2">
+    <title>Sivua ei löytynyt | Kasinotarjoukset</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+      .not-found-main {
+        min-height: min(720px, calc(100svh - 132px));
+        display: grid;
+        place-items: center;
+        padding: clamp(28px, 7vw, 84px) 0;
+        background: radial-gradient(circle at 82% 20%, rgba(217, 251, 101, .48), transparent 27%), linear-gradient(135deg, #fff9f2, #fff1e8 58%, #eee6ff);
+      }
+      .not-found-card {
+        width: min(calc(100% - 32px), 920px);
+        margin-inline: auto;
+        padding: clamp(26px, 5vw, 58px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(150px, 280px);
+        align-items: center;
+        gap: clamp(20px, 5vw, 62px);
+        background: rgba(255, 255, 255, .88);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+      .not-found-label {
+        display: inline-flex;
+        padding: 6px 10px;
+        margin: 0 0 16px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+        color: #5d2e9d;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+      .not-found-copy h1 {
+        max-width: 620px;
+        margin: 0 0 14px;
+        font-size: clamp(38px, 6vw, 64px);
+        letter-spacing: -.065em;
+        line-height: 1.02;
+      }
+      .not-found-copy p:not(.not-found-label) {
+        max-width: 510px;
+        margin: 0 0 24px;
+        color: var(--ink-soft);
+        font-size: clamp(15px, 2vw, 18px);
+      }
+      .not-found-home {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 19px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #ff725c, #e84f85);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 10px 18px rgba(232, 79, 133, .2);
+      }
+      .not-found-home:hover, .not-found-home:focus-visible {
+        background: linear-gradient(135deg, #7137b8, #5d2e9d);
+        color: #fff;
+      }
+      .not-found-art { width: 100%; height: auto; display: block; }
+      .not-found-footer { padding: 18px 0; color: rgba(255, 255, 255, .72); background: var(--ink); font-size: 12px; }
+      .not-found-footer p { margin: 0; }
+      @media (max-width: 640px) {
+        .not-found-main { min-height: calc(100svh - 132px); padding: 28px 0; }
+        .not-found-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 26px 22px; }
+        .not-found-copy h1 { font-size: clamp(38px, 11vw, 52px); }
+        .not-found-art { width: min(100%, 170px); margin: 0 auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Siirry sisältöön</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="/" aria-label="Kasinotarjoukset etusivu">
+          <span class="wordmark-mark" aria-hidden="true">K</span>
+          <span class="wordmark-text">Kasinotarjoukset</span>
+        </a>
+      </div>
+    </header>
+    <main class="not-found-main" id="main-content">
+      <section class="not-found-card" aria-labelledby="not-found-title">
+        <div class="not-found-copy">
+          <p class="not-found-label">404 · Sivua ei löytynyt</p>
+          <h1 id="not-found-title">Tätä sivua ei löytynyt.</h1>
+          <p>Osoite on ehkä muuttunut tai linkki ei enää toimi. Palaa etusivulle ja etsi sieltä sopiva tarjous tai artikkeli.</p>
+          <a class="not-found-home" href="/">Siirry etusivulle <span aria-hidden="true">→</span></a>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="/assets/hero-slot-machine-384.webp">
+          <img class="not-found-art" src="/assets/hero-slot-machine.png" width="384" height="256" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+        </picture>
+      </section>
+    </main>
+    <footer class="not-found-footer">
+      <div class="container"><p>18+ · Pelaa vastuullisesti.</p></div>
+    </footer>
+  </body>
+</html>

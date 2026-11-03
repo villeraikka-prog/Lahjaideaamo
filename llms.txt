@@ -1,0 +1,32 @@
+# Ilmaiskierrokset.fi – Kasinotarjoukset
+
+> Suomalaisille suunnattu sivusto ilmaiskierrosten, kasinobonusten ja ilmaisten demopelien löytämiseen.
+
+Sivustolla on tarjousvertailuja ja kasinopelaamiseen liittyviä suomenkielisiä artikkeleita. Sivustolla voi olla affiliate-linkkejä. Tarjoukset ja niiden ehdot voivat muuttua; tarkista voimassa olevat ehdot operaattorin omilta sivuilta ennen käyttöä.
+
+## Sivuston osiot
+
+- [Etusivu – ilmaiskierrokset](https://ilmaiskierrokset.pages.dev/)
+- [Kasinobonukset](https://ilmaiskierrokset.pages.dev/kasinobonukset/)
+- [Artikkelit](https://ilmaiskierrokset.pages.dev/artikkelit/)
+- [Demopelit](https://ilmaiskierrokset.pages.dev/demopelit/)
+
+## Artikkelit
+
+- [Bonusraha, ilmaiskierrokset ja käteinen – kolme eri asiaa](https://ilmaiskierrokset.pages.dev/artikkelit/bonusraha-ilmaiskierrokset-ja-kateinen/)
+- [Mitä tarkoittaa kierrätysvaatimus kasinolla?](https://ilmaiskierrokset.pages.dev/artikkelit/mita-tarkoittaa-kierratysvaatimus/)
+- [Miksi 100 ilmaiskierrosta ei välttämättä ole parempi kuin 20?](https://ilmaiskierrokset.pages.dev/artikkelit/miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20/)
+- [Talletusbonus – miten se toimii käytännössä?](https://ilmaiskierrokset.pages.dev/artikkelit/talletusbonus-miten-se-toimii-kaytannossa/)
+- [Mitä tarkoittaa kasinobonuksen maksimivoitto?](https://ilmaiskierrokset.pages.dev/artikkelit/kasinobonuksen-maksimivoitto/)
+- [Mitä tapahtuu ilmaiskierrosten voitoille?](https://ilmaiskierrokset.pages.dev/artikkelit/ilmaiskierrosten-voitot/)
+- [Mitä RTP eli palautusprosentti tarkoittaa?](https://ilmaiskierrokset.pages.dev/artikkelit/mita-rtp-palautusprosentti-tarkoittaa/)
+- [Mitä volatiliteetti tarkoittaa kolikkopeleissä?](https://ilmaiskierrokset.pages.dev/artikkelit/mita-volatiliteetti-tarkoittaa-kolikkopeleissa/)
+
+## Demopelit
+
+- [Book of Dead](https://ilmaiskierrokset.pages.dev/demopelit/book-of-dead/)
+- [Gonzo’s Quest](https://ilmaiskierrokset.pages.dev/demopelit/gonzos-quest/)
+- [Sweet Bonanza](https://ilmaiskierrokset.pages.dev/demopelit/sweet-bonanza/)
+- [Gates of Olympus 2500](https://ilmaiskierrokset.pages.dev/demopelit/gates-of-olympus-2500/)
+- [Big Bamboo 2](https://ilmaiskierrokset.pages.dev/demopelit/big-bamboo-2/)
+- [Money Train 5](https://ilmaiskierrokset.pages.dev/demopelit/money-train-5/)
