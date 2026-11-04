@@ -284,6 +284,27 @@ function extractCtas(file, route) {
   return ctas;
 }
 
+function extractPartnerCtas(file) {
+  const html = readFileSync(file, "utf8");
+  const ctas = [];
+  for (const card of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)) {
+    if (!/\bclass="[^"]*\bpartner-card\b/.test(card[1])) continue;
+    const casinoId = /\bdata-partner-id="([^"]+)"/.exec(card[1])?.[1];
+    for (const match of card[2].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/g)) {
+      if (!/partner-card-cta/.test(match[1])) continue;
+      ctas.push({
+        casinoId,
+        href: /\bhref="([^"]+)"/.exec(match[1])?.[1] ?? null,
+        label: match[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
+        target: /\btarget="([^"]*)"/.exec(match[1])?.[1] ?? null,
+        rel: /\brel="([^"]*)"/.exec(match[1])?.[1] ?? null,
+        markup: match[0].replace(/\r\n/g, "\n")
+      });
+    }
+  }
+  return ctas;
+}
+
 function validateAffiliateBaseline() {
   const baselineCasinoIds = new Set(Object.keys(baseline.sourceTargets));
   const sourceTargets = Object.fromEntries(data.casinos.filter((casino) => baselineCasinoIds.has(casino.id)).map((casino) => [casino.id, {
@@ -291,11 +312,20 @@ function validateAffiliateBaseline() {
     depositOffers: Array.isArray(casino.depositOffers) ? casino.depositOffers.map((offer) => offer.referralUrl ?? null) : null
   }]));
   assert.equal(JSON.stringify(sourceTargets), JSON.stringify(baseline.sourceTargets), "A central affiliate URL or its offer mapping changed");
-  const ctas = [
-    ...extractCtas(path.join(root, "index.html"), "/"),
-    ...extractCtas(path.join(root, "kasinobonukset/index.html"), "/kasinobonukset/")
-  ];
-  assert.equal(JSON.stringify(ctas), JSON.stringify(baseline.ctas), "Affiliate CTA href, label, attributes, or anchor markup changed");
+  const preservedHomepageIds = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
+  const homepageCtas = extractCtas(path.join(root, "index.html"), "/").filter(({ casinoId }) => preservedHomepageIds.has(casinoId));
+  const expectedHomepageCtas = baseline.ctas.filter((cta) => cta.route === "/" && preservedHomepageIds.has(cta.casinoId));
+  assert.equal(JSON.stringify(homepageCtas), JSON.stringify(expectedHomepageCtas), "Homepage legacy CTA href, label, attributes, or anchor markup changed");
+  assert.equal(extractCtas(path.join(root, "kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus landing must not show legacy category offer CTAs");
+  const partnerCtas = extractPartnerCtas(path.join(root, "kasinobonukset/index.html"));
+  assert.equal(partnerCtas.length, 4, "Bonus landing must show one CTA for each of the four active partners");
+  for (const cta of partnerCtas) {
+    const partner = data.casinos.find(({ id }) => id === cta.casinoId);
+    assert.ok(partner && partner.referralUrl, `${cta.casinoId}: missing central referral destination`);
+    assert.equal(cta.href, partner.referralUrl, `${cta.casinoId}: partner CTA must use the central referral URL`);
+    assert.equal(cta.target, "_blank", `${cta.casinoId}: partner CTA should open a new tab`);
+    assert.equal(cta.rel, "nofollow sponsored noopener noreferrer", `${cta.casinoId}: partner CTA security/affiliate rel changed`);
+  }
 
   for (const offer of data.offerRecords) {
     const casino = data.casinos.find(({ id }) => id === offer.casinoId);
@@ -331,4 +361,4 @@ changed = clone();
 changed[1].offerType = "no-deposit-free-spins";
 mustReject(changed, "Reject a deposit add-on that contradicts the no-deposit offer classification");
 
-console.log(`Offer model passed: ${data.offerRecords.length} offer records, including BitKingz and both Lucky Wins packages; ${baseline.ctas.length} legacy CTA anchors are unchanged.`);
+console.log(`Offer model passed: ${data.offerRecords.length} offer records; the six homepage legacy CTAs and four central deposit-partner CTAs are preserved and validated.`);

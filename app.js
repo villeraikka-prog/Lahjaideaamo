@@ -81,7 +81,16 @@
   function renderLogo(casino) {
     const logoClass = casino.logo ? "brand-logo" : "brand-logo missing-image";
     const image = casino.logo
-      ? `<img src="${escapeHtml(assetUrl(casino.logo))}" alt="${escapeHtml(casino.logoAlt)}" data-logo-image>`
+      ? (() => {
+        const dimensions = Number.isInteger(casino.logoWidth) && Number.isInteger(casino.logoHeight)
+          ? ` width="${casino.logoWidth}" height="${casino.logoHeight}"`
+          : "";
+        const loading = casino.logoLoading === "lazy" ? ' loading="lazy"' : "";
+        const img = `<img src="${escapeHtml(assetUrl(casino.logo))}"${dimensions} alt="${escapeHtml(casino.logoAlt)}"${loading} data-logo-image>`;
+        return casino.logoWebp
+          ? `<picture><source type="image/webp" srcset="${escapeHtml(assetUrl(casino.logoWebp))}">${img}</picture>`
+          : img;
+      })()
       : "";
     return `
       <div class="${logoClass}" data-logo-wrap>
@@ -223,8 +232,7 @@
     if (!partner.referralUrl) return "";
     const offers = data.offerRecords?.filter((record) => record.casinoId === partner.id && record.placement === "partner-card") || [];
     const offer = offers[0];
-    const typeLabel = partner.partnerGroup === "pikakasinot" ? "Pikakasino" : "Tavallinen nettikasino";
-    const brandTypeLabel = offer ? typeLabel.toLocaleUpperCase("fi-FI") : typeLabel;
+    const brandTypeLabel = offer ? "KUMPPANITARJOUS" : "Kumppani";
     const brandMarkup = `
         <div class="partner-card-brand">
           <div class="partner-card-logo">
@@ -269,7 +277,7 @@
           </details>
         </div>`;
       return `
-      <article class="partner-card partner-offer-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
@@ -311,7 +319,7 @@
           </details>
         </div>`;
       return `
-      <article class="partner-card partner-offer-card partner-package-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-group="${escapeHtml(offers[0].presentationGroupId)}">
+      <article class="partner-card partner-offer-card partner-package-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-group="${escapeHtml(offers[0].presentationGroupId)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
@@ -350,7 +358,7 @@
           </details>
         </div>`;
       return `
-      <article class="partner-card partner-offer-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
@@ -395,7 +403,7 @@
           </details>
         </div>`;
       return `
-      <article class="partner-card partner-offer-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
@@ -403,17 +411,68 @@
     }
 
     return `
-      <article class="partner-card" data-partner-id="${escapeHtml(partner.id)}">
+      <article class="partner-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}">
         ${brandMarkup}
         ${ctaMarkup}
       </article>`;
+  }
+
+  function rankedDepositPartners() {
+    return data.casinos
+      .filter((casino) => casino.referralUrl
+        && Number.isInteger(casino.depositOfferPriority)
+        && data.offerRecords?.some((offer) => offer.casinoId === casino.id && offer.placement === "partner-card"))
+      .sort((a, b) => a.depositOfferPriority - b.depositOfferPriority);
+  }
+
+  function renderHomeDepositFeature(partner) {
+    const offer = data.offerRecords?.find((record) => record.casinoId === partner.id && record.placement === "partner-card");
+    if (!offer) return "";
+    const logo = `<a class="home-deposit-feature-brand" href="/kasinobonukset/#partner-${escapeHtml(partner.id)}" aria-label="Katso ${escapeHtml(partner.name)} -tarjous talletusbonussivulla"><span class="home-deposit-feature-logo"><img src="${escapeHtml(assetUrl(partner.logo))}" alt="${escapeHtml(partner.logoAlt)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async"></span><strong>${escapeHtml(partner.name)}</strong></a>`;
+    let detail = "";
+    if (offer.offerType === "sportsbook-deposit-bonus") {
+      const options = offer.exactDepositOptions.map((item) => `<li>${formatMoney(item.depositAmount)} talletus <span aria-hidden="true">→</span> ${formatMoney(item.bonusAmount)} bonus</li>`).join("");
+      detail = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS</span><strong class="home-deposit-feature-main">Jopa ${offer.bonusPercentage} % vedonlyöntibonus</strong><ul class="home-deposit-feature-options">${options}</ul><p class="home-deposit-feature-note">Bonus on tarkoitettu urheiluvedonlyöntiin.</p>`;
+    } else if (offer.offerType === "deposit-required-free-spins") {
+      detail = `<span class="home-deposit-feature-tag">ILMAISKIERROKSET TALLETUKSELLA</span><strong class="home-deposit-feature-main">${offer.freeSpins} ilmaiskierrosta ensitalletuksella</strong><p class="home-deposit-feature-game">${escapeHtml(offer.gameName)}</p><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)}</p>`;
+    } else {
+      return "";
+    }
+    return `<article class="home-deposit-feature" data-partner-id="${escapeHtml(partner.id)}">${logo}<div class="home-deposit-feature-copy">${detail}</div></article>`;
+  }
+
+  function renderHomeDepositFeatures() {
+    const grid = $(`[data-home-partners="deposit-primary"]`);
+    if (!grid || grid.querySelector(".home-deposit-feature")) return;
+    grid.innerHTML = rankedDepositPartners()
+      .filter((partner) => partner.depositOfferPriority <= 2)
+      .map(renderHomeDepositFeature)
+      .join("\n");
+  }
+
+  function renderHomeNoDepositOffers() {
+    const list = $(`[data-home-no-deposit-offers]`);
+    if (!list || list.querySelector(".home-quick-offer")) return;
+    const offers = (data.offerRecords || []).filter((offer) => offer.placement === "main"
+      && offer.offerType === "no-deposit-free-spins"
+      && offer.depositRequiredForMainOffer === false);
+    list.innerHTML = offers.map((offer) => {
+      const casino = casinos.find((item) => item.id === offer.casinoId);
+      if (!casino) return "";
+      return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><span class="home-quick-offer-mark">${renderLogo(casino)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span><span class="home-quick-offer-badge">EI TALLETUSTA</span></li>`;
+    }).join("\n");
   }
 
   function renderPartnerCards() {
     $$('[data-partner-group]').forEach((grid) => {
       if (grid.querySelector(".partner-card")) return;
       const group = grid.dataset.partnerGroup;
-      const partners = data.casinos.filter((casino) => casino.partnerGroup === group && casino.referralUrl);
+      const orderedPartners = rankedDepositPartners();
+      const partners = group === "deposit-primary"
+        ? orderedPartners.filter((casino) => casino.depositOfferPriority <= 2)
+        : group === "deposit-secondary"
+          ? orderedPartners.filter((casino) => casino.depositOfferPriority > 2)
+          : group === "deposit-all" ? orderedPartners : [];
       grid.innerHTML = partners.map(renderPartnerCard).join("\n");
     });
   }
@@ -456,12 +515,20 @@
   }
 
   function renderCounts() {
-    const noDepositCount = casinos.filter((casino) => casino.category === "free-spins-no-deposit").length;
+    const noDepositOffers = data.offerRecords?.filter((offer) => offer.placement === "main"
+      && offer.offerType === "no-deposit-free-spins" && offer.depositRequiredForMainOffer === false) || [];
+    const noDepositCount = new Set(noDepositOffers.map((offer) => offer.casinoId)).size;
+    const spinCounts = [...new Set(noDepositOffers.map((offer) => offer.freeSpins).filter(Number.isFinite))];
+    const spinText = spinCounts.length === 1 ? `${spinCounts[0]} ilmaiskierrosta` : "ilmaiskierroksia";
     const reviewCount = casinos.filter((casino) => casino.category === "free-spins-review").length;
     const noDepositCountElement = $("[data-no-deposit-count]");
+    const noDepositSpinCountElement = $("[data-no-deposit-spin-count]");
     const reviewCountElement = $("[data-review-count]");
     if (noDepositCountElement) noDepositCountElement.textContent = `${String(noDepositCount).padStart(2, "0")} tarjousta`;
+    if (noDepositSpinCountElement) noDepositSpinCountElement.textContent = spinText;
     if (reviewCountElement) reviewCountElement.textContent = `${String(reviewCount).padStart(2, "0")} tarjous`;
+    const depositPartnerCount = $(`[data-deposit-partner-count]`);
+    if (depositPartnerCount) depositPartnerCount.textContent = `${rankedDepositPartners().length} kumppania`;
   }
 
   function renderOfferTermsDisclosures() {
@@ -530,7 +597,9 @@
 
   renderConfig();
   renderCounts();
+  renderHomeNoDepositOffers();
   renderCards();
+  renderHomeDepositFeatures();
   renderPartnerCards();
   renderOfferTermsDisclosures();
   setupNavigation();

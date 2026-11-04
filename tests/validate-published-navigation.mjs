@@ -78,6 +78,31 @@ for (const route of publishedRoutes) {
   }
 
   const current = extractNavigation(html);
+  const primaryLinks = current["site-nav"] ?? [];
+  const depositLink = primaryLinks.find((link) => link.text === "Talletusbonukset");
+  const freeLink = primaryLinks.find((link) => link.text === "Ilmaiskierrokset");
+  assert.ok(depositLink, `${route}: Talletusbonukset navigation link is missing`);
+  assert.equal(new URL(depositLink.href, `${siteOrigin}${route}`).pathname, "/kasinobonukset/", `${route}: Talletusbonukset must route to the deposit landing page`);
+  assert.ok(freeLink, `${route}: Ilmaiskierrokset navigation link is missing`);
+  assert.equal(new URL(freeLink.href, `${siteOrigin}${route}`).hash, "#ilmaiskierrokset", `${route}: Ilmaiskierrokset must route to the homepage listing`);
+  if (route === "/kasinobonukset/") {
+    assert.equal(depositLink.class, "nav-link nav-link-active", "Bonus page must show its navigation item as active");
+    assert.equal(depositLink.ariaCurrent, "page", "Bonus page navigation must expose the current page semantically");
+    assert.notEqual(freeLink.class, "nav-link nav-link-active", "Bonus page must not mark Ilmaiskierrokset as active");
+  }
+  const footer = current["footer-links"] ?? [];
+  const requiredFooterLinks = new Map([
+    ["Ilmaiskierrokset", "/#ilmaiskierrokset"],
+    ["Talletusbonukset", "/kasinobonukset/"],
+    ["UKK", "/#faq"],
+    ["Hyvä tietää", "/#good-to-know"],
+    ["Artikkelit", "/artikkelit/"]
+  ]);
+  for (const [label, target] of requiredFooterLinks) {
+    const link = footer.find((item) => item.text === label);
+    assert.ok(link, `${route}: footer link ${label} is missing`);
+    assert.equal(link.href, target, `${route}: footer ${label} target is incorrect`);
+  }
   const expected = Object.fromEntries(Object.entries(baseline[route]).map(([group, links]) => [
     group,
     links.filter((link) => !unfinishedTargetForHref(link.href, route))
@@ -103,15 +128,17 @@ for (const external of [
 }
 
 const bonusHtml = read("kasinobonukset/index.html");
-const partnerCards = [...bonusHtml.matchAll(/<article class="([^"]*partner-card[^"]*)" data-partner-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+const partnerCards = [...bonusHtml.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
+  .filter((match) => /\bclass="[^"]*\bpartner-card\b/.test(match[1]))
+  .map((match) => ({ attrs: match[1], content: match[2], id: /\bdata-partner-id="([^"]+)"/.exec(match[1])?.[1] ?? "" }));
 const expectedPartnerCtas = new Map([
   ["ninjacasino", "https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1"],
   ["boostcasino", "https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1"]
 ]);
 for (const [casinoId, expectedHref] of expectedPartnerCtas) {
-  const card = partnerCards.find((match) => match[2] === casinoId);
+  const card = partnerCards.find((match) => match.id === casinoId);
   assert.ok(card, `Missing ${casinoId} partner card`);
-  const cta = [...card[3].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)]
+  const cta = [...card.content.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)]
     .find((match) => attribute(match[1], "class")?.split(/\s+/).includes("partner-card-cta"));
   assert.ok(cta, `${casinoId} CTA must remain a normal anchor element`);
   assert.equal(href(cta[1]), expectedHref, `${casinoId} affiliate CTA href changed`);

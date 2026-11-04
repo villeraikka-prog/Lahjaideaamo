@@ -17,6 +17,7 @@ const expected = {
   ninjacasino: {
     name: "Ninja Casino",
     group: "pikakasinot",
+    priority: 1,
     href: "https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1",
     source: "partner-assets/incoming/ninja-casino/logo-transparent.png",
     width: 607,
@@ -25,6 +26,7 @@ const expected = {
   boostcasino: {
     name: "Boost Casino",
     group: "pikakasinot",
+    priority: 2,
     href: "https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1",
     source: "partner-assets/incoming/boost-casino/logo-black.png",
     width: 1044,
@@ -33,6 +35,7 @@ const expected = {
   bitkingz: {
     name: "BitKingz",
     group: "muut-nettikasinot",
+    priority: 3,
     href: "https://www.bitkingzmedia.com/amsnnfgzk",
     source: "partner-assets/incoming/bitkingz/logo-on-light-background.png",
     width: 470,
@@ -41,6 +44,7 @@ const expected = {
   luckywins: {
     name: "Lucky Wins!",
     group: "muut-nettikasinot",
+    priority: 4,
     href: "https://playluckywins.com/jba908bb9",
     source: "partner-assets/incoming/lucky-wins/logo-black-on-white.png",
     width: 423,
@@ -57,8 +61,14 @@ const expected = {
 };
 
 function extractPartnerCards(html) {
-  return [...html.matchAll(/<article class="([^"]*partner-card[^"]*)" data-partner-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
-    .map((match) => ({ className: match[1], id: match[2], html: match[0], content: match[3] }));
+  return [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
+    .filter((match) => /\bclass="[^"]*\bpartner-card\b/.test(match[1]))
+    .map((match) => ({
+      className: /\bclass="([^"]*)"/.exec(match[1])?.[1] ?? "",
+      id: /\bdata-partner-id="([^"]+)"/.exec(match[1])?.[1] ?? "",
+      html: match[0],
+      content: match[2]
+    }));
 }
 
 function extractLegacyCtas(html, route) {
@@ -80,9 +90,9 @@ function extractLegacyCtas(html, route) {
   return ctas;
 }
 
-function assertOldCtasUnchanged(actual, route) {
+function assertOldCtasUnchanged(actual, route, allowedIds = null) {
   const sort = (ctas) => ctas.slice().sort((a, b) => `${a.casinoId}|${a.label}`.localeCompare(`${b.casinoId}|${b.label}`));
-  const expectedCtas = sort(baseline.ctas.filter((cta) => cta.route === route));
+  const expectedCtas = sort(baseline.ctas.filter((cta) => cta.route === route && (!allowedIds || allowedIds.has(cta.casinoId))));
   const generated = sort(actual);
   assert.equal(generated.length, expectedCtas.length, `${route}: old CTA count changed`);
   for (let index = 0; index < generated.length; index += 1) {
@@ -106,6 +116,7 @@ for (const [id, values] of Object.entries(expected)) {
   assert.ok(partner, `${id}: partner record is missing`);
   assert.equal(partner.name, values.name);
   assert.equal(partner.partnerGroup, values.group);
+  assert.equal(partner.depositOfferPriority, values.priority, `${id}: central deposit offer priority changed`);
   assert.equal(partner.referralUrl ?? null, values.href, `${id}: affiliate URL differs from supplied value`);
   assert.equal(partner.displayEnabled, false, `${id}: partner must not enter offer-card rendering`);
   for (const key of ["registrationOffer", "depositOffer", "depositOffers", "minimumDeposit"]) {
@@ -131,9 +142,9 @@ for (const [id, values] of Object.entries(expected)) {
   }
 }
 
-for (const [relative, route] of [["index.html", "/"], ["kasinobonukset/index.html", "/kasinobonukset/"]]) {
-  assertOldCtasUnchanged(extractLegacyCtas(read(relative), route), route);
-}
+const homepageLegacyCtaIds = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
+assertOldCtasUnchanged(extractLegacyCtas(read("index.html"), "/"), "/", homepageLegacyCtaIds);
+assert.equal(extractLegacyCtas(read("kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus page must not render the legacy category casino cards");
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-partner-render-"));
 try {
@@ -143,12 +154,12 @@ try {
     cpSync(path.join(root, relative), destination);
   }
   execFileSync(process.execPath, [path.join(tempRoot, "scripts/render-offers.mjs")], { cwd: tempRoot, stdio: "ignore" });
-  for (const [relative, route] of [["index.html", "/"], ["kasinobonukset/index.html", "/kasinobonukset/"]]) {
-    assertOldCtasUnchanged(extractLegacyCtas(readFileSync(path.join(tempRoot, relative), "utf8"), route), route);
-  }
+  assertOldCtasUnchanged(extractLegacyCtas(readFileSync(path.join(tempRoot, "index.html"), "utf8"), "/"), "/", homepageLegacyCtaIds);
+  assert.equal(extractLegacyCtas(readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8"), "/kasinobonukset/").length, 0, "Generated bonus page must not restore legacy category cards");
   const bonusHtml = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
   const cards = extractPartnerCards(bonusHtml);
   assert.equal(cards.length, 4, "Only the four partners with supplied affiliate links are public cards");
+  assert.deepEqual(cards.map(({ id }) => id), ["ninjacasino", "boostcasino", "bitkingz", "luckywins"], "Deposit partner groups must render in priority order");
   assert.equal(cards.some(({ id }) => id === "luckyspins"), false, "Lucky Spins must remain hidden until a link is supplied");
   for (const card of cards) {
     const cardText = card.html.replace(/\u00a0/g, " ");
@@ -163,7 +174,7 @@ try {
     assert.match(card.html, new RegExp(`width="${source.width}" height="${source.height}"`));
     assert.match(card.html, new RegExp(`<h4>${source.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h4>`));
     if (card.id === "ninjacasino") {
-      assert.match(card.html, /PIKAKASINO/);
+    assert.match(card.html, /KUMPPANITARJOUS/);
       assert.match(card.html, /VEDONLYÖNTIBONUS/);
       assert.match(card.html, /Tervetuliaisbonus – jopa 200 %/);
       for (const exact of ["10 € bonus · 100 %", "30 € bonus · 150 %", "60 € bonus · 200 %", "Kierrätys 1x · yhteensä 20 €", "Kierrätys 5x · yhteensä 250 €", "Kierrätys 10x · yhteensä 900 €"]) {
@@ -209,6 +220,21 @@ try {
       assert.doesNotMatch(card.content, /\d+\s*€|ilmaiskierro|talletusbonus|kierrätys|RTP|kampanja/i, `${card.id}: no unsupported offer claim should appear`);
     }
   }
+  assert.doesNotMatch(bonusHtml, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, "Bonus landing must exclude legacy and no-deposit offers");
+  const homepageHtml = readFileSync(path.join(tempRoot, "index.html"), "utf8");
+  const homepageFeatures = [...homepageHtml.matchAll(/<article class="home-deposit-feature" data-partner-id="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(homepageFeatures.map((match) => match[1]), ["ninjacasino", "boostcasino"], "Homepage must feature Ninja and Boost in priority order");
+  assert.match(homepageFeatures[0][2], /Jopa 200 % vedonlyöntibonus[\s\S]*10\s*€ talletus[\s\S]*10\s*€ bonus[\s\S]*20\s*€ talletus[\s\S]*30\s*€ bonus[\s\S]*30\s*€ talletus[\s\S]*60\s*€ bonus[\s\S]*urheiluvedonlyöntiin/i);
+  assert.match(homepageFeatures[1][2], /100 ilmaiskierrosta ensitalletuksella[\s\S]*Razor Ways[\s\S]*Minimitalletus 30\s*€/i);
+  assert.match(homepageHtml, /data-no-deposit-count>05 tarjousta/);
+  assert.deepEqual(
+    [...homepageHtml.matchAll(/<li class="home-quick-offer" data-home-offer-id="([^"]+)">/g)].map((match) => match[1]),
+    ["spinokkio-no-deposit-spins", "pottila-no-deposit-spins", "bigwin-no-deposit-spins", "pelikaani-no-deposit-spins", "pelikioski-no-deposit-spins"],
+    "Homepage discovery card must render the five central no-deposit offers"
+  );
+  assert.equal([...homepageHtml.matchAll(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g)].length, 5, "Homepage must retain all five no-deposit casino cards");
+  assert.match(homepageHtml, /href="\/#ilmaiskierrokset"[^>]*>Katso kaikki ilmaiskierrokset/);
+  assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso kaikki talletusbonukset/);
   const stylesheet = read("styles.css");
   assert.match(stylesheet, /\.partner-card-logo img\s*\{[^}]*object-fit:\s*contain/s, "Partner logos must preserve aspect ratio");
   assert.match(stylesheet, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.partner-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Partner grid must collapse to one mobile column");
@@ -225,7 +251,7 @@ try {
 }
 
 function renderPartnersWithApp(casinoData, appSource) {
-  const grids = ["pikakasinot", "muut-nettikasinot"].map((partnerGroup) => ({
+  const grids = ["deposit-primary", "deposit-secondary"].map((partnerGroup) => ({
     dataset: { partnerGroup },
     innerHTML: "",
     querySelector: () => null
@@ -239,4 +265,4 @@ function renderPartnersWithApp(casinoData, appSource) {
   return grids.map((grid) => grid.innerHTML).join("\n");
 }
 
-console.log("Partner validation passed: five profiles, five structured partner offers, BitKingz and both Lucky Wins packages, exact affiliate anchors, the complete Boost exclusions list, runtime/static rendering parity, and all 18 legacy CTAs preserved.");
+console.log("Partner validation passed: four ordered deposit cards, the two homepage partner features, all five no-deposit cards, exact affiliate anchors, offer details, full Boost exclusions, runtime/static rendering parity, and preserved homepage CTAs.");
