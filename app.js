@@ -423,8 +423,9 @@
 
   function renderHomeDepositFeature(partner) {
     const offer = data.offerRecords?.find((record) => record.casinoId === partner.id && record.placement === "partner-card");
-    if (!offer) return "";
+    if (!offer || !partner.referralUrl) return "";
     const logo = `<a class="home-deposit-feature-brand" href="/kasinobonukset/#partner-${escapeHtml(partner.id)}" aria-label="Katso ${escapeHtml(partner.name)} -tarjous talletusbonussivulla"><span class="home-deposit-feature-logo"><img src="${escapeHtml(assetUrl(partner.logo))}" alt="${escapeHtml(partner.logoAlt)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async"></span><strong>${escapeHtml(partner.name)}</strong></a>`;
+    const referralLink = `<a class="home-deposit-feature-ref" href="${escapeHtml(partner.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(partner.name)} – avaa kumppanuuslinkki">REF ↗</a>`;
     let detail = "";
     if (offer.offerType === "sportsbook-deposit-bonus") {
       const options = offer.exactDepositOptions.map((item) => `<li>${formatMoney(item.depositAmount)} talletus <span aria-hidden="true">→</span> ${formatMoney(item.bonusAmount)} bonus</li>`).join("");
@@ -434,7 +435,7 @@
     } else {
       return "";
     }
-    return `<article class="home-deposit-feature" data-partner-id="${escapeHtml(partner.id)}">${logo}<div class="home-deposit-feature-copy">${detail}</div></article>`;
+    return `<article class="home-deposit-feature" data-partner-id="${escapeHtml(partner.id)}">${logo}<div class="home-deposit-feature-copy">${detail}</div>${referralLink}</article>`;
   }
 
   function renderHomeDepositFeatures() {
@@ -455,7 +456,8 @@
     list.innerHTML = offers.map((offer) => {
       const casino = casinos.find((item) => item.id === offer.casinoId);
       if (!casino) return "";
-      return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><a class="home-quick-offer-link" href="#offer-${escapeHtml(casino.id)}"><span class="home-quick-offer-mark">${renderLogo(casino)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span><span class="home-quick-offer-badge">EI TALLETUSTA</span></a></li>`;
+      if (!casino.referralUrl) return "";
+      return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><a class="home-quick-offer-link" href="#offer-${escapeHtml(casino.id)}"><span class="home-quick-offer-mark">${renderLogo(casino)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span></a><a class="home-quick-offer-ref" href="${escapeHtml(casino.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(casino.name)} – avaa kumppanuuslinkki">REF ↗</a><span class="home-quick-offer-badge">EI TALLETUSTA</span></li>`;
     }).join("\n");
   }
 

@@ -982,7 +982,7 @@ body { background: var(--paper); }
 .home-discovery-cta-free:hover, .home-discovery-cta-free:focus-visible { background: #402381; }
 .home-discovery-cta-deposit { background: #087a40; }
 .home-discovery-cta-deposit:hover, .home-discovery-cta-deposit:focus-visible { background: #066d38; }
-.home-discovery-cta:focus-visible, .home-deposit-feature-brand:focus-visible { outline: 3px solid #b3e34d; outline-offset: 3px; }
+.home-discovery-cta:focus-visible, .home-deposit-feature-brand:focus-visible, .home-deposit-feature-ref:focus-visible { outline: 3px solid #b3e34d; outline-offset: 3px; }
 .home-deposit-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 15px; }
 .home-deposit-feature { display: flex; min-width: 0; flex-direction: column; gap: 9px; padding: 11px; background: rgba(255,255,255,.88); border: 1px solid #f0dfd3; border-radius: 13px; }
 .home-deposit-feature-brand { display: flex; min-width: 0; align-items: center; gap: 9px; color: #1b2e47; text-decoration: none; }
@@ -996,6 +996,8 @@ body { background: var(--paper); }
 .home-deposit-feature-options span { color: #5630a8; }
 .home-deposit-feature-game { margin: -3px 0 0; color: #6340a5; font-size: 11px; font-weight: 850; }
 .home-deposit-feature-note { margin: 0; color: #52627a; font-size: 10px; line-height: 1.4; }
+.home-deposit-feature-ref { display: inline-flex; min-height: 44px; align-items: center; align-self: flex-start; justify-content: center; padding: 0 10px; margin-top: auto; border: 1px solid #d8ccfa; border-radius: 9px; color: #5630a8; background: #f6f2ff; font-size: 11px; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+.home-deposit-feature-ref:hover, .home-deposit-feature-ref:focus-visible { color: #402381; background: #eee7ff; }
 .bonus-landing .bonus-hero-inner { grid-template-columns: minmax(0, 1fr); }
 .bonus-landing .bonus-hero-panel { display: none; }
 .bonus-landing .bonus-hero h1 { max-width: 800px; }
@@ -1024,11 +1026,14 @@ body { background: var(--paper); }
 
 /* Compact no-deposit summary and shared home/bonus page system */
 .home-quick-offers { display: grid; gap: 7px; margin: 0 0 15px; padding: 0; list-style: none; }
-.home-quick-offer { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 9px; min-width: 0; padding: 7px 9px; background: rgba(255,255,255,.9); border: 1px solid #e5eaf2; border-radius: 11px; }
-.home-quick-offer-link { display: grid; grid-column: 1 / -1; grid-template-columns: inherit; align-items: center; gap: inherit; width: 100%; min-width: 0; color: inherit; text-decoration: none; border-radius: 7px; }
+.home-quick-offer { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto; align-items: center; gap: 7px; min-width: 0; padding: 7px 9px; background: rgba(255,255,255,.9); border: 1px solid #e5eaf2; border-radius: 11px; }
+.home-quick-offer-link { display: grid; grid-column: 1 / 3; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 9px; width: 100%; min-width: 0; color: inherit; text-decoration: none; border-radius: 7px; }
 .home-quick-offer-link:hover .home-quick-offer-copy strong { color: #5630a8; text-decoration: underline; text-underline-offset: 2px; }
 .home-quick-offer:focus-within { border-color: #5630a8; box-shadow: 0 0 0 3px rgba(86,48,168,.18); }
 .home-quick-offer-link:focus-visible { outline: 3px solid #5630a8; outline-offset: 3px; }
+.home-quick-offer-ref { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 0 7px; border-radius: 8px; color: #5630a8; font-size: 11px; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.home-quick-offer-ref:hover, .home-quick-offer-ref:focus-visible { color: #402381; background: #f0ebff; }
+.home-quick-offer-ref:focus-visible { outline: 3px solid #5630a8; outline-offset: 1px; }
 .home-quick-offer-mark { display: block; width: 38px; height: 38px; }
 .home-quick-offer-mark .brand-logo { width: 38px; height: 38px; border: 1px solid #e6ebf2; border-radius: 9px; background: #fff; }
 .home-quick-offer-mark .brand-logo img { padding: 2px; }
@@ -1089,9 +1094,13 @@ body { background: var(--paper); }
 }
 
 @media (max-width: 720px) {
-  .home-quick-offer { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 7px; padding: 7px; }
+  .home-quick-offer { grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 5px; padding: 6px 7px; }
+  .home-quick-offer-link { grid-template-columns: 34px minmax(0, 1fr); gap: 7px; }
   .home-quick-offer-mark, .home-quick-offer-mark .brand-logo { width: 34px; height: 34px; }
+  .home-quick-offer-ref { min-width: 44px; padding: 0 5px; font-size: 10px; }
   .home-quick-offer-badge { padding: 5px 6px; font-size: 7px; }
+  .home-deposit-feature-copy { grid-column: 2; }
+  .home-deposit-feature-ref { grid-column: 2; justify-self: start; }
   .bonus-landing .bonus-hero { padding: 13px 0 12px; }
   .bonus-landing .bonus-hero h1 { font-size: clamp(31px, 8.8vw, 42px); }
   .bonus-landing .bonus-hero-lede { font-size: 13px; }
