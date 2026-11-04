@@ -20,13 +20,13 @@ const articleListing = read("artikkelit/index.html");
 const expectedNoDepositIds = ["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski"];
 const expectedPartnerIds = ["ninjacasino", "boostcasino", "bitkingz", "luckywins"];
 const expectedHomepageRefNames = {
-  spinokkio: "Katso Spinokkion tarjous kumppanin sivustolla",
-  pottila: "Katso Pottilan tarjous kumppanin sivustolla",
-  bigwin: "Katso BigWinin tarjous kumppanin sivustolla",
-  pelikaani: "Katso Pelikaanin tarjous kumppanin sivustolla",
-  pelikioski: "Katso Pelikioskin tarjous kumppanin sivustolla",
-  ninjacasino: "Katso Ninja Casinon tarjous kumppanin sivustolla",
-  boostcasino: "Katso Boost Casinon tarjous kumppanin sivustolla"
+  spinokkio: "Hyödynnä Spinokkion tarjous kumppanin sivustolla",
+  pottila: "Hyödynnä Pottilan tarjous kumppanin sivustolla",
+  bigwin: "Hyödynnä BigWinin tarjous kumppanin sivustolla",
+  pelikaani: "Hyödynnä Pelikaanin tarjous kumppanin sivustolla",
+  pelikioski: "Hyödynnä Pelikioskin tarjous kumppanin sivustolla",
+  ninjacasino: "Hyödynnä Ninja Casinon tarjous kumppanin sivustolla",
+  boostcasino: "Hyödynnä Boost Casinon tarjous kumppanin sivustolla"
 };
 assert.equal(new Set(Object.values(expectedHomepageRefNames)).size, 7, "Every homepage REF link must have a casino-specific accessible name");
 const homePartnerOfferContentSha256 = "c946c8b5803eb7d69c5169209fe24dfc53b45be9040deea21a8ae582fb108320";
@@ -88,7 +88,7 @@ function assertRefLink(markup, className, casino, context) {
   assert.equal(/\btarget="([^"]+)"/.exec(attrs)?.[1], "_blank", `${context}: ${casino.name} REF link must preserve new-tab behavior`);
   assert.equal(/\brel="([^"]+)"/.exec(attrs)?.[1], "nofollow sponsored noopener noreferrer", `${context}: ${casino.name} REF link must use commercial and safe rel values`);
   assert.equal(/\baria-label="([^"]+)"/.exec(attrs)?.[1], expectedHomepageRefNames[casino.id], `${context}: ${casino.name} link needs its casino-specific accessible name`);
-  assert.equal(label.trim(), "Katso tarjous ↗", `${context}: ${casino.name} link must show the consumer-facing CTA`);
+  assert.equal(label.trim(), "Hyödynnä tarjous ↗", `${context}: ${casino.name} link must show the consumer-facing CTA`);
 }
 
 function assertHomepagePartnerFeatures(html, context) {
@@ -118,7 +118,7 @@ function assertQuickOffers(html, context) {
     assert.match(row.html, new RegExp(`<a class="home-quick-offer-link" href="#offer-${casino.id}">`), `${context}: ${casino.name} quick offer must link to its detailed card`);
     assertNoNestedAnchors(row.html, `${context}: ${casino.name} quick offer row`);
     assert.equal((row.html.match(/<a\b/g) || []).length, 2, `${context}: ${casino.name} row must have separate internal and affiliate links`);
-    assert.match(row.html, /<\/a><a class="home-quick-offer-ref"[^>]*>Katso tarjous ↗<\/a><span class="home-quick-offer-badge">EI TALLETUSTA<\/span>/, `${context}: ${casino.name} offer link must sit between its internal link and no-deposit badge`);
+    assert.match(row.html, /<\/a><a class="home-quick-offer-ref"[^>]*>Hyödynnä tarjous ↗<\/a><span class="home-quick-offer-badge">EI TALLETUSTA<\/span>/, `${context}: ${casino.name} offer link must sit between its internal link and no-deposit badge`);
     assertRefLink(row.html, "home-quick-offer-ref", casino, context);
     assert.equal(offer.placement, "main");
     assert.equal(offer.offerType, "no-deposit-free-spins");
@@ -153,6 +153,7 @@ function assertOfferCardTargets(html, context) {
 }
 
 assertQuickOffers(home, "static homepage");
+assert.equal([...home.matchAll(/<a\b[^>]*class="(?:home-quick-offer-ref|home-deposit-feature-ref)"/g)].length, 7, "Static homepage must render exactly seven external offer CTAs");
 assertOfferCardTargets(home, "static homepage");
 assertHomeDepositHeading(home, "static homepage");
 assert.ok(home.indexOf('class="affiliate-disclosure"') < home.indexOf("<!-- OFFER-CARDS:no-deposit:START -->"), "Homepage affiliate disclosure stays before its offer list");
@@ -237,8 +238,11 @@ assert.match(css, /\.home-page \.hero \.affiliate-disclosure\s*\{[^}]*font-size:
 assert.match(css, /\.bonus-landing \.bonus-hero \.affiliate-disclosure\s*\{[^}]*font-size:\s*12px/s, "Bonus-page affiliate disclosure must remain readable on mobile");
 assert.match(css, /\.home-quick-offer-link:focus-visible\s*\{[^}]*outline:\s*3px/s, "Quick offer links need a visible keyboard focus style");
 assert.match(css, /\.home-quick-offer-link\s*\{[^}]*grid-column:\s*1\s*\/\s*3;[^}]*width:\s*100%/s, "The internal offer link must span only the logo and offer-summary columns");
-assert.match(css, /\.home-quick-offer-ref\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px/s, "Quick REF links need a tap-sized target");
-assert.match(css, /\.home-deposit-feature-ref\s*\{[^}]*min-height:\s*44px/s, "Partner REF links need a tap-sized target");
+assert.match(css, /\.home-quick-offer-ref\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;[^}]*color:\s*#fff;[^}]*background:\s*#087a40/s, "Quick offer buttons need a tap-sized green fill and white text");
+assert.match(css, /\.home-quick-offer-ref:hover[^}]*background:\s*#066d38/s, "Quick offer buttons need a green hover state");
+assert.match(css, /\.home-quick-offer-ref:focus-visible\s*\{[^}]*outline:\s*3px/s, "Quick offer buttons need a visible keyboard focus style");
+assert.match(css, /\.home-deposit-feature-ref\s*\{[^}]*min-height:\s*44px;[^}]*color:\s*#fff;[^}]*background:\s*#087a40/s, "Partner offer buttons need a 44px target and matching green fill");
+assert.match(css, /\.home-deposit-feature-ref:hover[^}]*background:\s*#066d38/s, "Partner offer buttons need a matching hover state");
 const mobileLayoutCss = css.slice(css.lastIndexOf("@media (max-width: 720px)"));
 assert.match(mobileLayoutCss, /\.home-quick-offer\s*\{[^}]*grid-template-columns:\s*34px minmax\(0, 1fr\) auto auto/s, "Mobile quick offer rows must reserve separate columns for REF and the badge");
 assert.match(mobileLayoutCss, /\.home-deposit-feature-ref\s*\{[^}]*grid-column:\s*2;[^}]*justify-self:\s*start/s, "Mobile partner REF links must stay within and under their own card content");
@@ -269,6 +273,7 @@ const runtimeHome = runtimeHomeResult.homeQuick.innerHTML;
 const runtimeHomeEnvelope = `<!-- HOME-OFFERS:no-deposit:START -->${runtimeHome}<!-- HOME-OFFERS:no-deposit:END -->`;
 assertQuickOffers(runtimeHomeEnvelope, "runtime homepage");
 assertHomepagePartnerFeatures(runtimeHomeResult.homeFeatures.innerHTML, "runtime homepage");
+assert.equal((runtimeHome.match(/class="home-quick-offer-ref"/g) || []).length + (runtimeHomeResult.homeFeatures.innerHTML.match(/class="home-deposit-feature-ref"/g) || []).length, 7, "Runtime homepage must render exactly seven external offer CTAs");
 const runtimeBonus = runApp("bonus-landing").partnerGrid.innerHTML;
 assert.deepEqual(partnerCards(runtimeBonus).map((card) => card.id), expectedPartnerIds, "Runtime bonus grid must render all four partners in order");
 
@@ -283,6 +288,7 @@ try {
   const generatedHome = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const generatedBonus = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
   assertQuickOffers(generatedHome, "static generator homepage");
+  assert.equal([...generatedHome.matchAll(/<a\b[^>]*class="(?:home-quick-offer-ref|home-deposit-feature-ref)"/g)].length, 7, "Generated homepage must render exactly seven external offer CTAs");
   assertOfferCardTargets(generatedHome, "static generator homepage");
   assertHomeDepositHeading(generatedHome, "static generator homepage");
   const generatedPartnerBlock = betweenMarkers(generatedHome, "HOME-PARTNERS", "deposit-primary");
