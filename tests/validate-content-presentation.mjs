@@ -19,6 +19,16 @@ const articleData = JSON.parse(read("data/articles.json"));
 const articleListing = read("artikkelit/index.html");
 const expectedNoDepositIds = ["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski"];
 const expectedPartnerIds = ["ninjacasino", "boostcasino", "bitkingz", "luckywins"];
+const expectedHomepageRefNames = {
+  spinokkio: "Katso Spinokkion tarjous kumppanin sivustolla",
+  pottila: "Katso Pottilan tarjous kumppanin sivustolla",
+  bigwin: "Katso BigWinin tarjous kumppanin sivustolla",
+  pelikaani: "Katso Pelikaanin tarjous kumppanin sivustolla",
+  pelikioski: "Katso Pelikioskin tarjous kumppanin sivustolla",
+  ninjacasino: "Katso Ninja Casinon tarjous kumppanin sivustolla",
+  boostcasino: "Katso Boost Casinon tarjous kumppanin sivustolla"
+};
+assert.equal(new Set(Object.values(expectedHomepageRefNames)).size, 7, "Every homepage REF link must have a casino-specific accessible name");
 const homePartnerOfferContentSha256 = "c946c8b5803eb7d69c5169209fe24dfc53b45be9040deea21a8ae582fb108320";
 const expectedArticleGroups = [
   { title: "Bonukset ja bonusehdot", slugs: ["bonusraha-ilmaiskierrokset-ja-kateinen", "mita-tarkoittaa-kierratysvaatimus", "talletusbonus-miten-se-toimii-kaytannossa", "kasinobonuksen-maksimivoitto"] },
@@ -77,8 +87,8 @@ function assertRefLink(markup, className, casino, context) {
   assert.equal(/\bhref="([^"]+)"/.exec(attrs)?.[1], casino.referralUrl, `${context}: ${casino.name} affiliate URL must match central casino data`);
   assert.equal(/\btarget="([^"]+)"/.exec(attrs)?.[1], "_blank", `${context}: ${casino.name} REF link must preserve new-tab behavior`);
   assert.equal(/\brel="([^"]+)"/.exec(attrs)?.[1], "nofollow sponsored noopener noreferrer", `${context}: ${casino.name} REF link must use commercial and safe rel values`);
-  assert.equal(/\baria-label="([^"]+)"/.exec(attrs)?.[1], `${casino.name} – avaa kumppanuuslinkki`, `${context}: ${casino.name} REF link needs a descriptive accessible name`);
-  assert.equal(label.trim(), "REF ↗", `${context}: ${casino.name} REF link text must stay concise and visible`);
+  assert.equal(/\baria-label="([^"]+)"/.exec(attrs)?.[1], expectedHomepageRefNames[casino.id], `${context}: ${casino.name} link needs its casino-specific accessible name`);
+  assert.equal(label.trim(), "Katso tarjous ↗", `${context}: ${casino.name} link must show the consumer-facing CTA`);
 }
 
 function assertHomepagePartnerFeatures(html, context) {
@@ -108,7 +118,7 @@ function assertQuickOffers(html, context) {
     assert.match(row.html, new RegExp(`<a class="home-quick-offer-link" href="#offer-${casino.id}">`), `${context}: ${casino.name} quick offer must link to its detailed card`);
     assertNoNestedAnchors(row.html, `${context}: ${casino.name} quick offer row`);
     assert.equal((row.html.match(/<a\b/g) || []).length, 2, `${context}: ${casino.name} row must have separate internal and affiliate links`);
-    assert.match(row.html, /<\/a><a class="home-quick-offer-ref"[^>]*>REF ↗<\/a><span class="home-quick-offer-badge">EI TALLETUSTA<\/span>/, `${context}: ${casino.name} REF link must sit between its internal link and no-deposit badge`);
+    assert.match(row.html, /<\/a><a class="home-quick-offer-ref"[^>]*>Katso tarjous ↗<\/a><span class="home-quick-offer-badge">EI TALLETUSTA<\/span>/, `${context}: ${casino.name} offer link must sit between its internal link and no-deposit badge`);
     assertRefLink(row.html, "home-quick-offer-ref", casino, context);
     assert.equal(offer.placement, "main");
     assert.equal(offer.offerType, "no-deposit-free-spins");
@@ -158,7 +168,7 @@ assert.equal(data.offerRecords.filter((offer) => offer.placement === "main"
 assert.equal((home.match(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g) || []).length, 5, "Full detailed no-deposit cards must remain below the quick summary");
 assert.match(home, /href="\/#ilmaiskierrokset"[^>]*>Katso kaikki ilmaiskierrokset/);
 const homePartnerBlock = betweenMarkers(home, "HOME-PARTNERS", "deposit-primary");
-const homePartnerBlockWithoutRefLinks = homePartnerBlock.replace(/<a class="home-deposit-feature-ref"[^>]*>REF ↗<\/a>/g, "");
+const homePartnerBlockWithoutRefLinks = homePartnerBlock.replace(/<a class="home-deposit-feature-ref"[^>]*>[\s\S]*?<\/a>/g, "");
 assert.equal(createHash("sha256").update(homePartnerBlockWithoutRefLinks).digest("hex"), homePartnerOfferContentSha256, "Ninja/Boost offer content and markup must remain unchanged apart from the new REF links");
 
 assertHomepagePartnerFeatures(home, "static homepage");
@@ -277,7 +287,7 @@ try {
   assertHomeDepositHeading(generatedHome, "static generator homepage");
   const generatedPartnerBlock = betweenMarkers(generatedHome, "HOME-PARTNERS", "deposit-primary");
   assertHomepagePartnerFeatures(generatedHome, "static generator homepage");
-  const generatedPartnerBlockWithoutRefLinks = generatedPartnerBlock.replace(/<a class="home-deposit-feature-ref"[^>]*>REF ↗<\/a>/g, "");
+  const generatedPartnerBlockWithoutRefLinks = generatedPartnerBlock.replace(/<a class="home-deposit-feature-ref"[^>]*>[\s\S]*?<\/a>/g, "");
   assert.equal(createHash("sha256").update(generatedPartnerBlockWithoutRefLinks).digest("hex"), homePartnerOfferContentSha256, "Static generator must preserve Ninja/Boost offer content apart from the new REF links");
   assert.deepEqual(partnerCards(generatedBonus).map((card) => card.id), expectedPartnerIds, "Static generator must render the four unified bonus cards in order");
 } finally {
