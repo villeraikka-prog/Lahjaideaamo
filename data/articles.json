@@ -1,7 +1,7 @@
 [
   {
     "slug": "bonusraha-ilmaiskierrokset-ja-kateinen",
-    "category": "Bonukset ja ehdot",
+    "category": "Bonukset ja bonusehdot",
     "title": "Bonusraha, ilmaiskierrokset ja käteinen – kolme eri asiaa",
     "description": "Mitä eroa on oikealla rahalla, bonusrahalla ja ilmaiskierroksilla? Selkeä opas bonuksen kierrätykseen ja ilmaiskierrosten voittoihin.",
     "published": "2026-10-31",
@@ -10,7 +10,7 @@
   },
   {
     "slug": "mita-tarkoittaa-kierratysvaatimus",
-    "category": "Bonukset ja ehdot",
+    "category": "Bonukset ja bonusehdot",
     "title": "Mitä tarkoittaa kierrätysvaatimus kasinolla? 10x, 20x ja 35x selitettynä",
     "description": "Mitä 10x, 20x ja 35x tarkoittavat? Selitämme kierrätysvaatimuksen, sen laskentatavan ja muut bonusehdot konkreettisilla esimerkeillä.",
     "published": "2026-10-31",
@@ -28,7 +28,7 @@
   },
   {
     "slug": "talletusbonus-miten-se-toimii-kaytannossa",
-    "category": "Bonukset ja ehdot",
+    "category": "Bonukset ja bonusehdot",
     "title": "Talletusbonus – miten se toimii käytännössä?",
     "description": "Talletusbonus on yksi kasinomaailman tavallisimmista bonustyypeistä. Tarjous saattaa kuulostaa yksinkertaiselta: talleta 20 euroa, niin saat 20 euroa lisää pelitilillesi.",
     "published": "2026-10-31",
@@ -37,7 +37,7 @@
   },
   {
     "slug": "kasinobonuksen-maksimivoitto",
-    "category": "Bonukset ja ehdot",
+    "category": "Bonukset ja bonusehdot",
     "title": "Mitä tarkoittaa kasinobonuksen maksimivoitto?",
     "description": "Mitä kasinobonuksen maksimivoitto tarkoittaa? Lue, miten bonusvoittojen katto toimii ja miten se eroaa bonuksen enimmäismäärästä.",
     "published": "2026-10-31",
@@ -55,7 +55,7 @@
   },
   {
     "slug": "mita-rtp-palautusprosentti-tarkoittaa",
-    "category": "Pelit ja ominaisuudet",
+    "category": "Kolikkopelien ominaisuudet",
     "title": "Mitä RTP eli palautusprosentti tarkoittaa?",
     "description": "Mitä kolikkopelin RTP tarkoittaa? Lue, miten palautusprosentti lasketaan, mitä 96 % RTP kertoo ja miksi se ei ennusta yksittäisen pelikerran tulosta.",
     "published": "2026-10-31",
@@ -64,7 +64,7 @@
   },
   {
     "slug": "mita-volatiliteetti-tarkoittaa-kolikkopeleissa",
-    "category": "Pelit ja ominaisuudet",
+    "category": "Kolikkopelien ominaisuudet",
     "title": "Mitä volatiliteetti tarkoittaa kolikkopeleissä?",
     "description": "Mitä kolikkopelin volatiliteetti tarkoittaa? Lue, miten matala, keskitasoinen ja korkea volatiliteetti vaikuttavat voittojen kokoon ja esiintymiseen.",
     "published": "2026-10-31",

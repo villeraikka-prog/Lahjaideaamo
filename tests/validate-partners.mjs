@@ -73,7 +73,7 @@ function extractPartnerCards(html) {
 
 function extractLegacyCtas(html, route) {
   const ctas = [];
-  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)">([\s\S]*?)<\/article>/g)) {
+  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
     for (const match of card[2].matchAll(/<a class="card-cta" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
       const attrs = match[2];
       ctas.push({
@@ -91,14 +91,16 @@ function extractLegacyCtas(html, route) {
 }
 
 function assertOldCtasUnchanged(actual, route, allowedIds = null) {
-  const sort = (ctas) => ctas.slice().sort((a, b) => `${a.casinoId}|${a.label}`.localeCompare(`${b.casinoId}|${b.label}`));
-  const expectedCtas = sort(baseline.ctas.filter((cta) => cta.route === route && (!allowedIds || allowedIds.has(cta.casinoId))));
-  const generated = sort(actual);
-  assert.equal(generated.length, expectedCtas.length, `${route}: old CTA count changed`);
-  for (let index = 0; index < generated.length; index += 1) {
-    for (const field of ["casinoId", "href", "label", "target", "rel", "markup"]) {
-      assert.equal(generated[index][field], expectedCtas[index][field], `${route}: old CTA ${index + 1} ${field} changed`);
+  const expectedCtas = baseline.ctas.filter((cta) => cta.route === route && (!allowedIds || allowedIds.has(cta.casinoId)));
+  assert.equal(actual.length, expectedCtas.length, `${route}: old CTA count changed`);
+  for (const expectedCta of expectedCtas) {
+    const rendered = actual.find((cta) => cta.casinoId === expectedCta.casinoId);
+    assert.ok(rendered, `${route}: ${expectedCta.casinoId} CTA is missing`);
+    for (const field of ["href", "target", "rel"]) {
+      assert.equal(rendered[field], expectedCta[field], `${route}: ${expectedCta.casinoId} CTA ${field} changed`);
     }
+    const casino = data.casinos.find(({ id }) => id === expectedCta.casinoId);
+    assert.equal(rendered.label, `Katso tarjous: ${casino.name} ↗`, `${route}: ${expectedCta.casinoId} CTA must name its destination`);
   }
 }
 
@@ -173,11 +175,11 @@ try {
     assert.match(card.html, new RegExp(`alt="${partner.logoAlt}"`));
     assert.match(card.html, new RegExp(`width="${source.width}" height="${source.height}"`));
     assert.match(card.html, new RegExp(`<h4>${source.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h4>`));
+    assert.ok(card.html.includes(`<span>Katso tarjous: ${partner.name}</span>`), `${card.id} CTA must name the casino offer`);
     if (card.id === "ninjacasino") {
-    assert.match(card.html, /KUMPPANITARJOUS/);
       assert.match(card.html, /VEDONLYÖNTIBONUS/);
       assert.match(card.html, /Tervetuliaisbonus – jopa 200 %/);
-      for (const exact of ["10 € bonus · 100 %", "30 € bonus · 150 %", "60 € bonus · 200 %", "Kierrätys 1x · yhteensä 20 €", "Kierrätys 5x · yhteensä 250 €", "Kierrätys 10x · yhteensä 900 €"]) {
+      for (const exact of ["10 € bonus · 100 %", "30 € bonus · 150 %", "60 € bonus · 200 %", "Kierrätys 1x · kierrätettävä summa 20 €", "Kierrätys 5x · kierrätettävä summa 250 €", "Kierrätys 10x · kierrätettävä summa 900 €"]) {
         assert.ok(cardText.includes(exact), `Ninja card must show ${exact}`);
       }
       assert.match(card.html, /Vedonlyöntibonus – ei käytettävissä kasinopeleissä\./);
@@ -185,7 +187,7 @@ try {
       assert.match(card.html, /10\.1\.2027 klo 23:59/);
       assert.match(card.html, /30 päivän kuluessa/);
     } else if (card.id === "boostcasino") {
-      for (const required of ["100 ilmaiskierrosta", "Razor Ways", "Minimitalletus", "30x voitoista", "Enimmäisnosto", "Nimellisarvo 20 €", "ei kiinteä voitto", "Pelit, jotka eivät kerrytä kierrätystä"]) {
+      for (const required of ["100 ilmaiskierrosta", "Razor Ways", "Minimitalletus", "30x voitoista", "Enimmäisnosto", "100 kierroksen laskennallinen yhteisarvo on 20 €", "Se ei ole taattu voitto", "Pelit, jotka eivät kerrytä kierrätystä"]) {
         assert.ok(cardText.includes(required), `Boost card or terms must show ${required}`);
       }
       assert.match(card.html, /30x kierrätys koskee ilmaiskierroksilla syntyneitä voittoja/);
@@ -234,7 +236,7 @@ try {
   );
   assert.equal([...homepageHtml.matchAll(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g)].length, 5, "Homepage must retain all five no-deposit casino cards");
   assert.match(homepageHtml, /href="\/#ilmaiskierrokset"[^>]*>Katso kaikki ilmaiskierrokset/);
-  assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso kaikki talletusbonukset/);
+  assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso talletukseen liittyvät tarjoukset/);
   const stylesheet = read("styles.css");
   assert.match(stylesheet, /\.partner-card-logo img\s*\{[^}]*object-fit:\s*contain/s, "Partner logos must preserve aspect ratio");
   assert.match(stylesheet, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.partner-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Partner grid must collapse to one mobile column");

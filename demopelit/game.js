@@ -45,7 +45,7 @@
         status.dataset.state = "loaded";
         status.textContent = "Peliupotus latautui. Pelin käynnistyminen voi vielä kestää hetken.";
         playButton.disabled = false;
-        playButton.textContent = "Lataa peli uudelleen";
+        playButton.textContent = "Lataa demo uudelleen";
       });
       frame.addEventListener("error", () => {
         window.clearTimeout(loadTimer);

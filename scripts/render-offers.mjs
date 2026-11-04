@@ -112,7 +112,7 @@ function renderOfferAction(offer, label) {
 
 function renderReferralAction(casino) {
   if (Array.isArray(casino.depositOffers)) return "";
-  return renderOfferAction(casino, "Lunasta tarjous");
+  return renderOfferAction(casino, `Katso tarjous: ${casino.name}`);
 }
 
 function renderRegistrationOffer(casino) {
@@ -147,7 +147,7 @@ function renderDepositOffer(casino) {
               <div class="deposit-option">
                 <div class="deposit-option-label">Vaihtoehto ${index + 1}</div>
                 <strong>${escapeHtml(offer.display || offer.raw)}</strong>
-              ${renderOfferAction(offer, `Lunasta vaihtoehto ${index + 1}`)}
+              ${renderOfferAction(offer, `Katso vaihtoehto ${index + 1}: ${casino.name}`)}
               </div>
             `).join("")}
           </div>
@@ -197,7 +197,7 @@ function renderDepositOffer(casino) {
 function renderConditions(casino) {
   const conditions = [];
   if (casino.category === "free-spins-no-deposit") {
-    conditions.push(["Talletusvaatimus", "Ei talletusta"]);
+    // The visible EI TALLETUSTA badge already states this requirement.
   } else if (casino.category === "deposit-bonus") {
     conditions.push(["Talletusvaatimus", "Kyllä"]);
   }
@@ -212,7 +212,7 @@ function renderConditions(casino) {
 function renderCard(casino, prefix) {
   const referralAction = renderReferralAction(casino);
   return `
-      <article class="casino-card" data-casino-id="${escapeHtml(casino.id)}">
+      <article class="casino-card" data-casino-id="${escapeHtml(casino.id)}" id="offer-${escapeHtml(casino.id)}">
         <div class="brand-row">
           <div class="brand-visual">${renderLogo(casino, prefix)}</div>
           <div>
@@ -233,7 +233,6 @@ function renderPartnerCard(partner, prefix) {
   if (!partner.referralUrl) return "";
   const offers = offerRecords.filter((record) => record.casinoId === partner.id && record.placement === "partner-card");
   const offer = offers[0];
-  const brandTypeLabel = offer ? "KUMPPANITARJOUS" : "Kumppani";
   const brandMarkup = `
         <div class="partner-card-brand">
           <div class="partner-card-logo">
@@ -241,12 +240,11 @@ function renderPartnerCard(partner, prefix) {
           </div>
           <div class="partner-card-copy">
             <h4>${escapeHtml(partner.name)}</h4>
-            <span class="partner-card-type">${brandTypeLabel}</span>
           </div>
         </div>`;
   const ctaMarkup = `
         <a class="card-cta partner-card-cta" href="${escapeHtml(partner.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">
-          <span>Tutustu kasinoon</span>
+          <span>Katso tarjous: ${escapeHtml(partner.name)}</span>
           <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>`;
 
@@ -332,7 +330,7 @@ function renderPartnerCard(partner, prefix) {
           <li class="partner-deposit-option">
             <span class="partner-deposit-entry">Ensitalletus täsmälleen ${formatMoney(option.depositAmount)}</span>
             <strong>${formatMoney(option.bonusAmount)} bonus · ${option.bonusPercentage} %</strong>
-            <small>Kierrätys ${option.wageringMultiplier}x · yhteensä ${formatMoney(option.wageringRequirementAmount)}</small>
+            <small>Kierrätys ${option.wageringMultiplier}x · kierrätettävä summa ${formatMoney(option.wageringRequirementAmount)}</small>
           </li>`).join("");
     const offerMarkup = `
         <div class="partner-offer-content">
@@ -379,7 +377,7 @@ function renderPartnerCard(partner, prefix) {
             <div><dt>Kierrätys</dt><dd>${offer.wageringMultiplier}x voitoista</dd></div>
             <div><dt>Enimmäisnosto</dt><dd>${formatMoney(offer.maximumWithdrawableWinnings)}</dd></div>
           </dl>
-          <p class="partner-offer-note">Nimellisarvo ${formatMoney(offer.freeSpinsNominalValue)} (100 × ${formatPreciseMoney(offer.spinValue)}); ei kiinteä voitto eikä automaattisesti nostettava summa.</p>
+          <p class="partner-offer-note">${offer.freeSpins} kierroksen laskennallinen yhteisarvo on ${formatMoney(offer.freeSpinsNominalValue)}. Se ei ole taattu voitto.</p>
           <p class="partner-offer-note">Tietyt pelit eivät kerrytä kierrätystä.</p>
           <details class="partner-offer-terms">
             <summary>Tarjouksen ehdot</summary>
@@ -444,7 +442,7 @@ function renderHomeDepositFeature(partner, prefix) {
 }
 
 function renderHomeNoDepositOffer(casino, offer, prefix) {
-  return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><span class="home-quick-offer-mark">${renderLogo(casino, prefix)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span><span class="home-quick-offer-badge">EI TALLETUSTA</span></li>`;
+  return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><a class="home-quick-offer-link" href="#offer-${escapeHtml(casino.id)}"><span class="home-quick-offer-mark">${renderLogo(casino, prefix)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span><span class="home-quick-offer-badge">EI TALLETUSTA</span></a></li>`;
 }
 
 function replaceGeneratedCards(html, group, cards, markerPrefix = "OFFER-CARDS") {

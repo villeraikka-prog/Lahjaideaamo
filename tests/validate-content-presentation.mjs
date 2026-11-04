@@ -15,9 +15,16 @@ const data = casinoContext.window.CASINO_DATA;
 const home = read("index.html");
 const bonus = read("kasinobonukset/index.html");
 const css = read("styles.css");
+const articleData = JSON.parse(read("data/articles.json"));
+const articleListing = read("artikkelit/index.html");
 const expectedNoDepositIds = ["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski"];
 const expectedPartnerIds = ["ninjacasino", "boostcasino", "bitkingz", "luckywins"];
 const unchangedHomePartnerBlockSha256 = "d8eea46d1f8aac3b5b11a1b4b8aab25ca6612af8382b005d3e2c6537febf26ee";
+const expectedArticleGroups = [
+  { title: "Bonukset ja bonusehdot", slugs: ["bonusraha-ilmaiskierrokset-ja-kateinen", "mita-tarkoittaa-kierratysvaatimus", "talletusbonus-miten-se-toimii-kaytannossa", "kasinobonuksen-maksimivoitto"] },
+  { title: "Ilmaiskierrokset", slugs: ["miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20", "ilmaiskierrosten-voitot"] },
+  { title: "Kolikkopelien ominaisuudet", slugs: ["mita-rtp-palautusprosentti-tarkoittaa", "mita-volatiliteetti-tarkoittaa-kolikkopeleissa"] }
+];
 
 function betweenMarkers(html, markerPrefix, group) {
   const startMarker = `<!-- ${markerPrefix}:${group}:START -->`;
@@ -52,6 +59,7 @@ function markedBlockHash(html, markerPrefix, group) {
 
 function assertHomeDepositHeading(html, context) {
   assert.match(html, /<h2 id="home-deposit-title">Talletukseen liittyvät tarjoukset<\/h2>/, `${context}: deposit feature heading must describe both offer types`);
+  assert.match(html, /<p class="eyebrow"><span class="eyebrow-line"><\/span>Talletusedut<\/p>/, `${context}: deposit eyebrow should not repeat the heading`);
   assert.doesNotMatch(html, /Parhaat talletusbonukset/, `${context}: the unsupported "best" claim must not appear`);
 }
 
@@ -62,6 +70,7 @@ function assertQuickOffers(html, context) {
     const offer = data.offerRecords.find((item) => item.id === row.id);
     const casino = data.casinos.find((item) => item.id === offer?.casinoId);
     assert.ok(offer && casino, `${context}: ${row.id} must resolve from central offer data`);
+    assert.match(row.html, new RegExp(`<a class="home-quick-offer-link" href="#offer-${casino.id}">`), `${context}: ${casino.name} quick offer must link to its detailed card`);
     assert.equal(offer.placement, "main");
     assert.equal(offer.offerType, "no-deposit-free-spins");
     assert.equal(offer.depositRequiredForMainOffer, false);
@@ -75,8 +84,35 @@ function assertQuickOffers(html, context) {
   }
 }
 
+function assertOfferCardTargets(html, context) {
+  const ids = [...html.matchAll(/<article\b([^>]*)>/g)]
+    .map((match) => ({ attrs: match[1], id: /(?:^|\s)id="([^"]+)"/.exec(match[1])?.[1] }))
+    .filter(({ attrs }) => /\bclass="[^"]*\bcasino-card\b/.test(attrs))
+    .filter(({ attrs }) => /\bdata-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/.test(attrs));
+  assert.equal(ids.length, expectedNoDepositIds.length, `${context}: all five detailed no-deposit cards must exist`);
+  for (const { attrs, id } of ids) {
+    const casinoId = /\bdata-casino-id="([^"]+)"/.exec(attrs)?.[1];
+    assert.equal(id, `offer-${casinoId}`, `${context}: ${casinoId} card must have its stable quick-link target`);
+    assert.equal((html.match(new RegExp(`\\bid="offer-${casinoId}"`, "g")) || []).length, 1, `${context}: ${casinoId} target must be unique`);
+    const card = new RegExp(`<article\\b[^>]*data-casino-id="${casinoId}"[^>]*>([\\s\\S]*?)<\\/article>`).exec(html)?.[1] ?? "";
+    assert.match(card, /EI TALLETUSTA/);
+    assert.doesNotMatch(card, /Talletusvaatimus/, `${context}: the no-deposit condition should not repeat the visible badge`);
+  }
+  for (const casinoId of expectedNoDepositIds) {
+    assert.ok(html.includes(`href="#offer-${casinoId}"`), `${context}: quick link for ${casinoId} must have a destination`);
+  }
+}
+
 assertQuickOffers(home, "static homepage");
+assertOfferCardTargets(home, "static homepage");
 assertHomeDepositHeading(home, "static homepage");
+assert.ok(home.indexOf('class="affiliate-disclosure"') < home.indexOf("<!-- OFFER-CARDS:no-deposit:START -->"), "Homepage affiliate disclosure stays before its offer list");
+assert.ok(bonus.indexOf('class="affiliate-disclosure"') < bonus.indexOf("<!-- PARTNER-CARDS:deposit-all:START -->"), "Bonus-page affiliate disclosure stays before its offer list");
+assert.match(css, /\.home-page \.hero \.affiliate-disclosure, \.bonus-landing \.bonus-hero \.affiliate-disclosure\s*\{[^}]*color:\s*#56677e;[^}]*font-size:\s*12px/s, "Affiliate disclosures use readable contrast and type size");
+assert.match(home, /Valitse kasino ja katso, mitä saat ilman talletusta\. Talletukseen sidotut lisäkierrokset on merkitty erikseen\./);
+assert.match(home, /<h2>Usein kysyttyä<br><em>ilmaiskierroksista\.<\/em><\/h2>/);
+assert.match(home, /Saanko 70 ilmaiskierrosta ilman talletusta\?/);
+assert.match(home, /Talletuksettomassa tarjouksessa ilmoitetut 20 ilmaiskierrosta saa ilman talletusta\./);
 assert.equal(data.offerRecords.filter((offer) => offer.placement === "main"
   && offer.offerType === "no-deposit-free-spins"
   && offer.depositRequiredForMainOffer === false).length, 5, "Central offer data must contain five qualifying main offers");
@@ -89,10 +125,17 @@ assert.match(homePartnerBlock, /data-partner-id="ninjacasino"[\s\S]*?VEDONLYÖNT
 assert.match(homePartnerBlock, /data-partner-id="boostcasino"[\s\S]*?100 ilmaiskierrosta ensitalletuksella[\s\S]*?Minimitalletus 30/);
 
 assert.equal(partnerCards(bonus).length, 4, "Bonus page must have four partner cards");
+assert.match(bonus, /Vertaa neljän kumppanin talletukseen liittyviä etuja ja ilmoitettuja vähimmäistalletuksia\./);
 assert.deepEqual(partnerCards(bonus).map((card) => card.id), expectedPartnerIds, "Bonus page partners must retain their current order");
+for (const card of partnerCards(bonus)) {
+  const partner = data.casinos.find((item) => item.id === card.id);
+  assert.ok(partner && card.html.includes(`<span>Katso tarjous: ${partner.name}</span>`), `${partner?.name ?? card.id}: CTA must name its destination`);
+  assert.doesNotMatch(card.html, /KUMPPANITARJOUS/);
+}
 assert.equal((bonus.match(/data-partner-group="deposit-all"/g) || []).length, 1, "The four partner cards must be rendered in one grid");
 assert.doesNotMatch(bonus, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, "Bonus page must exclude legacy and no-deposit offers");
 assert.match(bonus, /<h1>Kasinobonukset ja talletusedut<\/h1>/);
+assert.match(bonus, /<h2 id="deposit-primary-title">Talletusedut<\/h2>/);
 assert.match(bonus, /<link rel="canonical" href="https:\/\/ilmaiskierrokset\.pages\.dev\/kasinobonukset\/">/);
 assert.doesNotMatch(bonus, /Suositellut talletusedut|Ensisijaiset tarjoukset/);
 assert.doesNotMatch(bonus, /class="hero-actions"|bonus-hero-panel/);
@@ -107,6 +150,21 @@ const bonusFaqStart = bonus.indexOf('<section class="faq-section bonus-faq');
 const bonusFaqEnd = bonus.indexOf("</section>", bonusFaqStart);
 assert.equal((bonus.slice(bonusFaqStart, bonusFaqEnd).match(/<details\b/g) || []).length, 2, "Bonus FAQ should keep the useful deposit definition and no-deposit cross-link");
 assert.match(home, /href="artikkelit\/mita-rtp-palautusprosentti-tarkoittaa\/">RTP:stä ja palautusprosentista/);
+
+assert.deepEqual([...articleListing.matchAll(/<h2 class="article-group-heading">([^<]+)<\/h2>/g)].map((match) => match[1]), expectedArticleGroups.map(({ title }) => title), "Article listing groups retain the intended order and names");
+assert.equal(articleData.length, 8, "Article category cleanup must retain all eight articles");
+for (const group of expectedArticleGroups) {
+  for (const slug of group.slugs) {
+    const article = articleData.find((item) => item.slug === slug);
+    assert.ok(article, `${slug}: article metadata remains present`);
+    assert.equal(article.category, group.title, `${slug}: card category must match its listing group`);
+    const card = [...articleListing.matchAll(/<article class="article-card">([\s\S]*?)<\/article>/g)]
+      .find((match) => match[1].includes(`href="${slug}/"`));
+    assert.ok(card, `${slug}: article card remains in the listing`);
+    assert.ok(card[1].includes(`<p class="article-card-category">${group.title}</p>`), `${slug}: rendered card category must match its group`);
+  }
+}
+assert.doesNotMatch(home, /talletusvapaa/i, "Use natural no-deposit wording on the homepage FAQ");
 
 function declarationBlock(selector, occurrence = -1) {
   const blocks = [...css.matchAll(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`, "g"))];
@@ -124,6 +182,10 @@ assert.match(css, /\.home-quick-offer\s*\{[^}]*grid-template-columns:\s*42px min
 assert.match(css, /\.bonus-landing \.bonus-partner-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/s);
 assert.match(css, /@media\s*\(max-width:\s*920px\)\s*\{[^}]*\.bonus-landing \.bonus-partner-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/s);
 assert.match(css, /\.bonus-landing \.bonus-partner-grid \.partner-card \.card-cta\s*\{[^}]*background:\s*#087a40/s);
+assert.match(css, /\.home-page \.hero \.affiliate-disclosure\s*\{[^}]*font-size:\s*12px/s, "Homepage affiliate disclosure must remain readable on mobile");
+assert.match(css, /\.bonus-landing \.bonus-hero \.affiliate-disclosure\s*\{[^}]*font-size:\s*12px/s, "Bonus-page affiliate disclosure must remain readable on mobile");
+assert.match(css, /\.home-quick-offer-link:focus-visible\s*\{[^}]*outline:\s*3px/s, "Quick offer links need a visible keyboard focus style");
+assert.match(css, /\.home-quick-offer-link\s*\{[^}]*grid-column:\s*1\s*\/\s*-1;[^}]*width:\s*100%/s, "The quick offer link must span the full clickable row");
 
 function runApp(pageType) {
   const homeQuick = { innerHTML: "", querySelector: () => null };
@@ -162,6 +224,7 @@ try {
   const generatedHome = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const generatedBonus = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
   assertQuickOffers(generatedHome, "static generator homepage");
+assertOfferCardTargets(generatedHome, "static generator homepage");
   assertHomeDepositHeading(generatedHome, "static generator homepage");
   assert.equal(markedBlockHash(generatedHome, "HOME-PARTNERS", "deposit-primary"), unchangedHomePartnerBlockSha256, "Static generator must preserve the approved Ninja/Boost feature block");
   assert.deepEqual(partnerCards(generatedBonus).map((card) => card.id), expectedPartnerIds, "Static generator must render the four unified bonus cards in order");

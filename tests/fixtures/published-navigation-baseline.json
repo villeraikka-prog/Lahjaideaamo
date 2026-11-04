@@ -53,7 +53,7 @@
       },
       {
         "href": "/#affiliate-disclosure",
-        "text": "Tietoa sivustosta",
+        "text": "Kumppanuuslinkit",
         "class": null,
         "ariaCurrent": null
       },
@@ -132,12 +132,6 @@
       {
         "href": "/artikkelit/",
         "text": "Artikkelit",
-        "class": null,
-        "ariaCurrent": null
-      },
-      {
-        "href": "/#affiliate-disclosure",
-        "text": "Tietoa sivustosta",
         "class": null,
         "ariaCurrent": null
       },

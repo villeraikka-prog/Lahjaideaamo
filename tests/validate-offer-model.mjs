@@ -267,7 +267,7 @@ assert.equal(records.filter(({ offerType }) => offerType === "deposit-bonus-with
 function extractCtas(file, route) {
   const html = readFileSync(file, "utf8");
   const ctas = [];
-  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)">([\s\S]*?)<\/article>/g)) {
+  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
     for (const match of card[2].matchAll(/<a class="card-cta" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
       const attributes = match[2];
       ctas.push({
@@ -315,7 +315,14 @@ function validateAffiliateBaseline() {
   const preservedHomepageIds = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
   const homepageCtas = extractCtas(path.join(root, "index.html"), "/").filter(({ casinoId }) => preservedHomepageIds.has(casinoId));
   const expectedHomepageCtas = baseline.ctas.filter((cta) => cta.route === "/" && preservedHomepageIds.has(cta.casinoId));
-  assert.equal(JSON.stringify(homepageCtas), JSON.stringify(expectedHomepageCtas), "Homepage legacy CTA href, label, attributes, or anchor markup changed");
+  assert.equal(homepageCtas.length, expectedHomepageCtas.length, "Homepage offer CTA count changed");
+  for (const expected of expectedHomepageCtas) {
+    const actual = homepageCtas.find((cta) => cta.casinoId === expected.casinoId);
+    assert.ok(actual, `${expected.casinoId}: homepage CTA is missing`);
+    for (const field of ["href", "target", "rel"]) assert.equal(actual[field], expected[field], `${expected.casinoId}: homepage CTA ${field} changed`);
+    const casino = data.casinos.find(({ id }) => id === expected.casinoId);
+    assert.equal(actual.label, `Katso tarjous: ${casino.name} ↗`, `${expected.casinoId}: homepage CTA should name its destination`);
+  }
   assert.equal(extractCtas(path.join(root, "kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus landing must not show legacy category offer CTAs");
   const partnerCtas = extractPartnerCtas(path.join(root, "kasinobonukset/index.html"));
   assert.equal(partnerCtas.length, 4, "Bonus landing must show one CTA for each of the four active partners");

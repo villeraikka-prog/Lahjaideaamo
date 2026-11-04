@@ -91,6 +91,11 @@ for (const route of publishedRoutes) {
     assert.notEqual(freeLink.class, "nav-link nav-link-active", "Bonus page must not mark Ilmaiskierrokset as active");
   }
   const footer = current["footer-links"] ?? [];
+  const affiliateDisclosureLinks = footer.filter((link) => link.href === "/#affiliate-disclosure");
+  assert.ok(affiliateDisclosureLinks.length <= 1, `${route}: footer must not duplicate the affiliate disclosure destination`);
+  if (affiliateDisclosureLinks.length === 1) {
+    assert.equal(affiliateDisclosureLinks[0].text, "Kumppanuuslinkit", `${route}: affiliate disclosure link must be named for its destination`);
+  }
   const requiredFooterLinks = new Map([
     ["Ilmaiskierrokset", "/#ilmaiskierrokset"],
     ["Talletusbonukset", "/kasinobonukset/"],

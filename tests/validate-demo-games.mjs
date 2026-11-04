@@ -30,6 +30,7 @@ const demoStyles = readFileSync(path.join(root, "demopelit/demo-games.css"), "ut
 const listingPath = path.join(root, "demopelit/index.html");
 const listing = readFileSync(listingPath, "utf8");
 assert.match(listing, /<h1>Kokeile kolikkopelejä ilmaiseksi<\/h1>/);
+assert.match(listing, /Kuusi demopeliä/);
 assert.equal((listing.match(/class="demo-game-card"/g) || []).length, 6, "Render six game cards");
 assert.equal((listing.match(/<img\b/g) || []).length, 0, "The listing has no decorative game images");
 assert.equal((listing.match(/class="demo-game-cta"/g) || []).length, 6, "Each compact game card has a demo link");
@@ -68,7 +69,7 @@ function assertLocalResources(html, label) {
 function createHarness(gameId, activateWith) {
   const handlers = { play: {}, center: {}, fullscreen: {}, frame: {} };
   let fullscreenRequested = false;
-  const playButton = { disabled: false, textContent: "Play Demo", addEventListener: (name, fn) => { handlers.play[name] = fn; } };
+  const playButton = { disabled: false, textContent: "Pelaa demoa", addEventListener: (name, fn) => { handlers.play[name] = fn; } };
   const centeredPlayButton = { disabled: false, addEventListener: (name, fn) => { handlers.center[name] = fn; } };
   const fullscreenButton = { disabled: true, addEventListener: (name, fn) => { handlers.fullscreen[name] = fn; } };
   const status = { dataset: {}, textContent: "" };
@@ -99,6 +100,8 @@ function createHarness(gameId, activateWith) {
   assert.equal(stage.child, null, `${gameId} iframe is not created before the button is pressed`);
   handlers[activateWith].click();
   assert.equal(stage.child?.tagName, "iframe");
+  assert.equal(status.dataset.state, "loading");
+  assert.equal(status.textContent, `Ladataan ${config.games[gameId].name} -demopeliä…`);
   assert.equal(playGuide.hidden, true, "The instruction disappears after the game starts loading");
   assert.equal(playerPanel.dataset.started, "true");
   assert.equal(playButton.disabled, true);
@@ -122,7 +125,15 @@ for (const expected of expectedGames) {
   assert.match(html, /data-play-demo/);
   assert.match(html, /data-play-demo-center/);
   assert.match(html, /data-play-guide/);
-  assert.match(html, /KLIKKAA PLAY DEMO -PAINETTA ALOITTAAKSESI/);
+  assert.match(html, /<p class="eyebrow">Demopeli<\/p>/);
+  assert.equal((html.match(/data-play-guide/g) || []).length, 1, `${expected.title}: keep one persistent launch instruction`);
+  assert.match(html, /data-play-guide>Käynnistä peli painikkeesta<\/p>/);
+  assert.match(html, /data-play-demo>Pelaa demoa<\/button>/);
+  assert.match(html, /data-fullscreen disabled>Koko näyttö<\/button>/);
+  assert.doesNotMatch(html, />\s*(?:Play Demo|Fullscreen|KLIKKAA PLAY DEMO[^<]*)\s*</i, `${expected.title}: visible project-owned controls must be Finnish without repeated launch instructions`);
+  assert.match(html, /class="demo-player-status" data-game-status role="status" aria-live="polite"><\/p>/, `${expected.title}: status starts empty and is only populated dynamically`);
+  assert.match(html, /Demotilassa käytetään virtuaalisia krediittejä/);
+  assert.match(html, /Kyseessä on demoversio, ei oikean rahan pelaamista/);
   assert.match(html, /<svg class="demo-player-guide-arrow"[^>]+><path d="M2 14H42M33 5L42 14L33 23"\/><\/svg>/);
   assert.ok(html.indexOf('class="demo-player-guide"') < html.indexOf('class="demo-player-guide-arrow"'));
   assert.ok(html.indexOf('class="demo-player-guide-arrow"') < html.indexOf('data-play-demo>'));
@@ -145,6 +156,10 @@ for (const expected of expectedGames) {
     assert.equal(harness.frame.attributes.referrerpolicy, "no-referrer");
     assert.equal(harness.fullscreenButton.disabled, false);
     assert.equal(harness.stage.child, harness.frame, `${expected.title}: ${activation} activation uses the shared iframe`);
+    harness.frame.listeners.load();
+    assert.equal(harness.status.dataset.state, "loaded");
+    assert.equal(harness.playButton.textContent, "Lataa demo uudelleen");
+    assert.equal(harness.playButton.disabled, false);
     await harness.handlers.fullscreen.click();
     assert.equal(harness.fullscreenRequested(), true, `${expected.title}: fullscreen still targets the loaded iframe`);
   }

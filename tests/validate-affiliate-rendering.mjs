@@ -24,7 +24,7 @@ const partnerAttrs = (html) => [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\
 
 function extractLegacyCtas(html, route) {
   const ctas = [];
-  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)">([\s\S]*?)<\/article>/g)) {
+  for (const card of html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
     for (const match of card[2].matchAll(/<a class="card-cta" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)) {
       const attrs = match[2];
       ctas.push({ route, casinoId: card[1], href: match[1], label: match[3].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), target: /\btarget="([^"]*)"/.exec(attrs)?.[1] ?? null, rel: /\brel="([^"]*)"/.exec(attrs)?.[1] ?? null, markup: match[0] });
@@ -34,12 +34,14 @@ function extractLegacyCtas(html, route) {
 }
 
 function assertHomepageCtas(actual, context) {
-  const sort = (items) => items.slice().sort((a, b) => `${a.casinoId}|${a.label}`.localeCompare(`${b.casinoId}|${b.label}`));
-  const expected = sort(baseline.ctas.filter((cta) => cta.route === "/" && preservedHomepageCtas.has(cta.casinoId)));
-  const rendered = sort(actual);
-  assert.equal(rendered.length, expected.length, `${context}: preserved homepage CTA count changed`);
-  for (let i = 0; i < expected.length; i += 1) {
-    for (const field of ["casinoId", "href", "label", "target", "rel"]) assert.equal(rendered[i][field], expected[i][field], `${context}: homepage CTA ${i + 1} ${field} changed`);
+  const expected = baseline.ctas.filter((cta) => cta.route === "/" && preservedHomepageCtas.has(cta.casinoId));
+  assert.equal(actual.length, expected.length, `${context}: preserved homepage CTA count changed`);
+  for (const source of expected) {
+    const rendered = actual.find(({ casinoId }) => casinoId === source.casinoId);
+    assert.ok(rendered, `${context}: ${source.casinoId} homepage CTA is missing`);
+    for (const field of ["href", "target", "rel"]) assert.equal(rendered[field], source[field], `${context}: ${source.casinoId} CTA ${field} changed`);
+    const casino = sourceData.casinos.find(({ id }) => id === source.casinoId);
+    assert.equal(rendered.label, `Katso tarjous: ${casino.name} ↗`, `${context}: CTA must name the offer destination`);
   }
 }
 
@@ -54,6 +56,7 @@ function assertPartnerCtas(html, context) {
     assert.equal(/\bhref="([^"]+)"/.exec(links[0][1])?.[1], expectedPartnerHrefs.get(id), `${context}: ${id} referral URL changed`);
     assert.match(links[0][1], /target="_blank"/);
     assert.match(links[0][1], /rel="nofollow sponsored noopener noreferrer"/);
+    assert.ok(links[0][2].includes(`Katso tarjous: ${sourceData.casinos.find((partner) => partner.id === id)?.name}`), `${context}: ${id} CTA must name its offer destination`);
   }
   assert.doesNotMatch(html, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, `${context}: old or no-deposit offers leaked onto the bonus page`);
 }
