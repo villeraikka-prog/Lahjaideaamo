@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
@@ -32,10 +33,21 @@ const expected = {
     width: 1044,
     height: 371
   },
+  ibet: {
+    name: "iBet",
+    group: "muut-nettikasinot",
+    priority: 3,
+    href: "https://record.ibetaffiliates.com/_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk/1/",
+    sportsbookHref: "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/",
+    source: "assets/logos/partners/ibet.png",
+    width: 399,
+    height: 300,
+    sha256: "DF957F4A3E1CCC276BE06CC83F692766A9CACEEC8AA54B1CA770180D919211FA"
+  },
   bitkingz: {
     name: "BitKingz",
     group: "muut-nettikasinot",
-    priority: 3,
+    priority: 4,
     href: "https://www.bitkingzmedia.com/amsnnfgzk",
     source: "partner-assets/incoming/bitkingz/logo-on-light-background.png",
     width: 470,
@@ -44,7 +56,7 @@ const expected = {
   luckywins: {
     name: "Lucky Wins!",
     group: "muut-nettikasinot",
-    priority: 4,
+    priority: 5,
     href: "https://playluckywins.com/jba908bb9",
     source: "partner-assets/incoming/lucky-wins/logo-black-on-white.png",
     width: 423,
@@ -106,12 +118,13 @@ function assertOldCtasUnchanged(actual, route, allowedIds = null) {
 
 const partners = data.casinos.filter((record) => record.partnerGroup);
 const campaignOffers = data.offerRecords.filter((record) => record.placement === "partner-card");
-assert.equal(partners.length, 5, "Expected five partner profiles in the canonical casino records");
-assert.equal(campaignOffers.length, 5, "Expected Ninja, Boost, BitKingz, and both Lucky Wins offers on partner cards");
+assert.equal(partners.length, 6, "Expected six partner profiles in the canonical casino records");
+assert.equal(campaignOffers.length, 6, "Expected Ninja, Boost, iBet, BitKingz, and both Lucky Wins offers on partner cards");
 assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "bitkingz").length, 1, "BitKingz has one structured campaign offer");
 assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "luckywins").length, 2, "Lucky Wins has two structured alternative packages");
 assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "luckyspins").length, 0, "Lucky Spins has no supplied offer");
-assert.equal(new Set(partners.map((record) => record.id)).size, 5, "Partner IDs must be unique");
+assert.equal(campaignOffers.filter(({ casinoId }) => casinoId === "ibet").length, 1, "iBet casino offer is separate from its homepage sportsbook offer");
+assert.equal(new Set(partners.map((record) => record.id)).size, 6, "Partner IDs must be unique");
 assert.equal(Object.hasOwn(data.siteConfig, "commercialLinksEnabled"), false, "No site-level affiliate switch may exist");
 for (const [id, values] of Object.entries(expected)) {
   const partner = partners.find((record) => record.id === id);
@@ -133,12 +146,18 @@ for (const [id, values] of Object.entries(expected)) {
   assert.equal(source.subarray(1, 4).toString("ascii"), "PNG", `${id}: supplied logo is not a PNG file`);
   assert.equal(source.readUInt32BE(16), values.width, `${id}: actual PNG width mismatch`);
   assert.equal(source.readUInt32BE(20), values.height, `${id}: actual PNG height mismatch`);
+  if (values.sha256) assert.equal(createHash("sha256").update(source).digest("hex").toUpperCase(), values.sha256, `${id}: supplied logo bytes changed`);
   if (["ninjacasino", "boostcasino", "bitkingz"].includes(id)) {
     assert.ok(partner.campaignOfferCopy?.display && partner.campaignOfferCopy?.raw, `${id}: supplied campaign copy is missing`);
     assert.equal(data.offerRecords.filter((offer) => offer.casinoId === id).length, 1, `${id}: expected exactly one structured offer`);
   } else if (id === "luckywins") {
     assert.equal(partner.campaignOfferCopy.length, 2, "Lucky Wins must retain two source offer descriptions");
     assert.equal(data.offerRecords.filter((offer) => offer.casinoId === id).length, 2, `${id}: expected two structured alternative offers`);
+  } else if (id === "ibet") {
+    assert.ok(partner.campaignOfferCopy?.display && partner.campaignOfferCopy?.raw, "iBet casino campaign copy is missing");
+    assert.ok(partner.sportsbookOfferCopy?.display && partner.sportsbookOfferCopy?.raw, "iBet sportsbook copy is missing");
+    assert.equal(partner.sportsbookReferralUrl, values.sportsbookHref, "iBet sportsbook affiliate URL differs from supplied value");
+    assert.equal(data.offerRecords.filter((offer) => offer.casinoId === id).length, 2, "iBet has separate casino and sportsbook offer records");
   } else {
     assert.equal(data.offerRecords.some((offer) => offer.casinoId === id), false, `${id}: no campaign offer was supplied in this task`);
   }
@@ -160,8 +179,8 @@ try {
   assert.equal(extractLegacyCtas(readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8"), "/kasinobonukset/").length, 0, "Generated bonus page must not restore legacy category cards");
   const bonusHtml = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
   const cards = extractPartnerCards(bonusHtml);
-  assert.equal(cards.length, 4, "Only the four partners with supplied affiliate links are public cards");
-  assert.deepEqual(cards.map(({ id }) => id), ["ninjacasino", "boostcasino", "bitkingz", "luckywins"], "Deposit partner groups must render in priority order");
+  assert.equal(cards.length, 5, "Only the five partners with supplied casino affiliate links are public bonus cards");
+  assert.deepEqual(cards.map(({ id }) => id), ["ninjacasino", "boostcasino", "ibet", "bitkingz", "luckywins"], "Deposit partner groups must render in priority order");
   assert.equal(cards.some(({ id }) => id === "luckyspins"), false, "Lucky Spins must remain hidden until a link is supplied");
   for (const card of cards) {
     const cardText = card.html.replace(/\u00a0/g, " ");
@@ -175,7 +194,7 @@ try {
     assert.match(card.html, new RegExp(`alt="${partner.logoAlt}"`));
     assert.match(card.html, new RegExp(`width="${source.width}" height="${source.height}"`));
     assert.match(card.html, new RegExp(`<h4>${source.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h4>`));
-    assert.ok(card.html.includes(`<span>Katso tarjous: ${partner.name}</span>`), `${card.id} CTA must name the casino offer`);
+    assert.ok(card.html.includes(card.id === "ibet" ? `<span>Hyödynnä tarjous</span>` : `<span>Katso tarjous: ${partner.name}</span>`), `${card.id} CTA must name the casino offer`);
     if (card.id === "ninjacasino") {
       assert.match(card.html, /VEDONLYÖNTIBONUS/);
       assert.match(card.html, /Tervetuliaisbonus – jopa 200 %/);
@@ -198,6 +217,13 @@ try {
       const excluded = [...card.html.matchAll(/<ul class="partner-excluded-games">([\s\S]*?)<\/ul>/g)];
       assert.equal(excluded.length, 1, "Boost terms must include the full excluded-games disclosure");
       assert.equal((excluded[0][1].match(/<li>/g) || []).length, 203, "Boost excluded-games disclosure must render the complete supplied list");
+    } else if (card.id === "ibet") {
+      for (const required of ["10 Superkierrosta", "100 % bonus jopa 200 €", "Ensimmäinen talletus · vähintään 10 €", "Toinen talletus · vähintään 20 €", "Gates of Olympus", "100 € talletus + 100 € bonus = 200 € pelattavaa", "40x kierrätystä", "2 000 €", "Neteller ja Skrill"]) {
+        assert.ok(cardText.includes(required), `iBet casino card must show ${required}`);
+      }
+      assert.equal((card.html.match(/class="card-cta partner-card-cta"/g) || []).length, 1, "iBet casino card has one casino-only CTA");
+      assert.match(card.html, /aria-label="Hyödynnä iBetin kasinotarjous kumppanin sivustolla"/);
+      assert.doesNotMatch(card.html, /50 € ilmaisveto|ensimmäiselle 1 000 pelaajalle/, "iBet sportsbook offer must not appear on the casino bonus card");
     } else if (card.id === "bitkingz") {
       assert.match(card.html, /TALLETUSBONUS \+ ILMAISKIERROKSET/);
       assert.match(card.html, /150 % bonus \+ 100 ilmaiskierrosta/);
@@ -225,9 +251,18 @@ try {
   assert.doesNotMatch(bonusHtml, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, "Bonus landing must exclude legacy and no-deposit offers");
   const homepageHtml = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const homepageFeatures = [...homepageHtml.matchAll(/<article class="home-deposit-feature" data-partner-id="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(homepageFeatures.map((match) => match[1]), ["ninjacasino", "boostcasino"], "Homepage must feature Ninja and Boost in priority order");
+  assert.deepEqual(homepageFeatures.map((match) => match[1]), ["ninjacasino", "boostcasino", "ibet"], "Homepage must feature Ninja, Boost, and iBet casino offers in priority order");
   assert.match(homepageFeatures[0][2], /Jopa 200 % vedonlyöntibonus[\s\S]*10\s*€ talletus[\s\S]*10\s*€ bonus[\s\S]*20\s*€ talletus[\s\S]*30\s*€ bonus[\s\S]*30\s*€ talletus[\s\S]*60\s*€ bonus[\s\S]*urheiluvedonlyöntiin/i);
   assert.match(homepageFeatures[1][2], /100 ilmaiskierrosta ensitalletuksella[\s\S]*Razor Ways[\s\S]*Minimitalletus 30\s*€/i);
+  assert.match(homepageFeatures[2][2], /10 Superkierrosta[\s\S]*100 % bonus jopa 200\s*€[\s\S]*Ensimmäinen talletus 10\s*€ talletus[\s\S]*Toinen talletus 20\s*€ talletus/);
+  const sportsbookCard = /<article class="home-deposit-feature home-sportsbook-feature" data-sportsbook-offer-id="ibet-sportsbook-50-free-bet">[\s\S]*?<\/article>/.exec(homepageHtml)?.[0] ?? "";
+  assert.ok(sportsbookCard, "Homepage must render the sportsbook offer as a fourth feature card");
+  const primaryBlockStart = homepageHtml.indexOf("<!-- HOME-PARTNERS:deposit-primary:START -->");
+  const primaryBlockEnd = homepageHtml.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->");
+  assert.ok(homepageHtml.indexOf(sportsbookCard) > primaryBlockStart && homepageHtml.indexOf(sportsbookCard) < primaryBlockEnd, "Sportsbook card must be inside the first homepage deposit feature grid");
+  assert.match(sportsbookCard, /VEDONLYÖNTIBONUS – ILMAISVETO[\s\S]*50\s*€ ilmaisveto[\s\S]*Uusille asiakkaille 50\s*€ ilmaisveto vedonlyöntiin\.[\s\S]*Vähintään 25\s*€ talletus ja vähintään yksi vedonlyöntiveto\./);
+  assert.match(sportsbookCard, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"[\s\S]*rel="nofollow sponsored noopener noreferrer"[\s\S]*aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
+  assert.doesNotMatch(homepageHtml, /home-sportsbook-section|home-sportsbook-grid|Vedonlyöntibonukset/);
   assert.match(homepageHtml, /data-no-deposit-count>05 tarjousta/);
   assert.deepEqual(
     [...homepageHtml.matchAll(/<li class="home-quick-offer" data-home-offer-id="([^"]+)">/g)].map((match) => match[1]),
@@ -267,4 +302,4 @@ function renderPartnersWithApp(casinoData, appSource) {
   return grids.map((grid) => grid.innerHTML).join("\n");
 }
 
-console.log("Partner validation passed: four ordered deposit cards, the two homepage partner features, all five no-deposit cards, exact affiliate anchors, offer details, full Boost exclusions, runtime/static rendering parity, and preserved homepage CTAs.");
+console.log("Partner validation passed: five ordered casino bonus cards, four homepage deposit/sportsbook feature cards, all five no-deposit cards, exact affiliate anchors, offer details, full Boost exclusions, runtime/static rendering parity, and preserved homepage CTAs.");

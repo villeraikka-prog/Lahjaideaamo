@@ -33,10 +33,10 @@ function parseSemicolonCsv(text) {
 }
 
 const offerCsv = parseSemicolonCsv(read("OFFER-DATA-INVENTORY.csv"));
-assert.equal(offerCsv.length, 20, "Offer inventory has a header and 19 offers");
+assert.equal(offerCsv.length, 22, "Offer inventory has a header and 21 offers");
 assert.ok(offerCsv.every((row) => row.length === offerCsv[0].length), "Offer inventory rows have a consistent field count");
 assert.equal(offerCsv[0][0], "Tarjous-ID");
-assert.equal(new Set(offerCsv.slice(1).map((row) => row[0])).size, 19, "Offer inventory IDs are unique");
+assert.equal(new Set(offerCsv.slice(1).map((row) => row[0])).size, 21, "Offer inventory IDs are unique");
 
 const casinoContext = { window: {} };
 vm.runInNewContext(read("data/casinos.js"), casinoContext);
@@ -55,7 +55,7 @@ for (const [index, offer] of casinoData.offerRecords.entries()) {
   assert.equal(row[2], sourceCopy.display || sourceCopy.raw, `${offer.id}: inventory copy differs from its referenced source`);
   assert.equal(row[3], offer.offerType, `${offer.id}: inventory type is stale`);
   assert.equal(row[4], offer.depositRequired === null ? "Tuntematon" : String(offer.depositRequired), `${offer.id}: inventory deposit flag is stale`);
-  assert.equal(row[5], offer.freeSpins === null ? "Tuntematon" : String(offer.freeSpins), `${offer.id}: inventory spin count is stale`);
+  assert.equal(row[5], offer.freeSpins == null ? "Tuntematon" : String(offer.freeSpins), `${offer.id}: inventory spin count is stale`);
 }
 
 const gameCsv = parseSemicolonCsv(read("DEMO-GAME-CONTENT-MATRIX.csv"));

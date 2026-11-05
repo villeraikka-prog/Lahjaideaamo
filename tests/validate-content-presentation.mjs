@@ -18,7 +18,9 @@ const css = read("styles.css");
 const articleData = JSON.parse(read("data/articles.json"));
 const articleListing = read("artikkelit/index.html");
 const expectedNoDepositIds = ["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski"];
-const expectedPartnerIds = ["ninjacasino", "boostcasino", "bitkingz", "luckywins"];
+const expectedPartnerIds = ["ninjacasino", "boostcasino", "ibet", "bitkingz", "luckywins"];
+const expectedIbetCasinoHref = "https://record.ibetaffiliates.com/_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk/1/";
+const expectedIbetSportsbookHref = "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/";
 const expectedHomepageRefNames = {
   spinokkio: "Hyödynnä Spinokkion tarjous kumppanin sivustolla",
   pottila: "Hyödynnä Pottilan tarjous kumppanin sivustolla",
@@ -26,9 +28,13 @@ const expectedHomepageRefNames = {
   pelikaani: "Hyödynnä Pelikaanin tarjous kumppanin sivustolla",
   pelikioski: "Hyödynnä Pelikioskin tarjous kumppanin sivustolla",
   ninjacasino: "Hyödynnä Ninja Casinon tarjous kumppanin sivustolla",
-  boostcasino: "Hyödynnä Boost Casinon tarjous kumppanin sivustolla"
+  boostcasino: "Hyödynnä Boost Casinon tarjous kumppanin sivustolla",
+  ibet: "Hyödynnä iBetin tarjous kumppanin sivustolla"
 };
-assert.equal(new Set(Object.values(expectedHomepageRefNames)).size, 7, "Every homepage REF link must have a casino-specific accessible name");
+assert.equal(new Set(Object.values(expectedHomepageRefNames)).size, 8, "Every homepage casino CTA must have a casino-specific accessible name");
+const ibetPartner = data.casinos.find((casino) => casino.id === "ibet");
+assert.equal(ibetPartner?.referralUrl, expectedIbetCasinoHref, "Central iBet casino offer must use its designated casino affiliate URL");
+assert.equal(ibetPartner?.sportsbookReferralUrl, expectedIbetSportsbookHref, "Central iBet free-bet offer must use its designated sportsbook affiliate URL");
 const homePartnerOfferContentSha256 = "c946c8b5803eb7d69c5169209fe24dfc53b45be9040deea21a8ae582fb108320";
 const expectedArticleGroups = [
   { title: "Bonukset ja bonusehdot", slugs: ["bonusraha-ilmaiskierrokset-ja-kateinen", "mita-tarkoittaa-kierratysvaatimus", "talletusbonus-miten-se-toimii-kaytannossa", "kasinobonuksen-maksimivoitto"] },
@@ -60,8 +66,14 @@ function partnerCards(html) {
     }));
 }
 
+function sportsbookCards(html) {
+  return [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
+    .filter((match) => /\bdata-sportsbook-offer-id=/.test(match[1]))
+    .map((match) => ({ attrs: match[1], html: match[0] }));
+}
+
 function assertHomeDepositHeading(html, context) {
-  assert.match(html, /<h2 id="home-deposit-title">Talletukseen liittyvät tarjoukset<\/h2>/, `${context}: deposit feature heading must describe both offer types`);
+  assert.match(html, /<h2 id="home-deposit-title">Kasino- ja vedonlyöntitarjoukset<\/h2>/, `${context}: feature heading must cover casino and sportsbook offers`);
   assert.match(html, /<p class="eyebrow"><span class="eyebrow-line"><\/span>Talletusedut<\/p>/, `${context}: deposit eyebrow should not repeat the heading`);
   assert.doesNotMatch(html, /Parhaat talletusbonukset/, `${context}: the unsupported "best" claim must not appear`);
 }
@@ -93,7 +105,7 @@ function assertRefLink(markup, className, casino, context) {
 
 function assertHomepagePartnerFeatures(html, context) {
   const cards = [...html.matchAll(/<article class="home-deposit-feature" data-partner-id="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(cards.map((match) => match[1]), ["ninjacasino", "boostcasino"], `${context}: homepage must retain its Ninja and Boost cards in order`);
+  assert.deepEqual(cards.map((match) => match[1]), ["ninjacasino", "boostcasino", "ibet"], `${context}: homepage must show Ninja, Boost, and iBet casino cards in order`);
   for (const match of cards) {
     const partner = data.casinos.find((casino) => casino.id === match[1]);
     const card = match[0];
@@ -103,6 +115,16 @@ function assertHomepagePartnerFeatures(html, context) {
     assert.match(card, new RegExp(`<a class="home-deposit-feature-brand" href="/kasinobonukset/#partner-${partner.id}"`), `${context}: ${partner.name} brand must still link to its detailed offer`);
     assertRefLink(card, "home-deposit-feature-ref", partner, context);
   }
+  const sportsbook = sportsbookCards(html);
+  assert.equal(sportsbook.length, 1, `${context}: homepage feature area must include one distinct iBet sportsbook card`);
+  assert.match(sportsbook[0].attrs, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"/);
+  assert.match(sportsbook[0].html, /VEDONLYÖNTIBONUS – ILMAISVETO[\s\S]*50\s*€ ilmaisveto[\s\S]*Uusille asiakkaille 50\s*€ ilmaisveto vedonlyöntiin\.[\s\S]*Vähintään 25\s*€ talletus ja vähintään yksi vedonlyöntiveto\./);
+  assert.ok(sportsbook[0].html.includes('src="assets/logos/partners/ibet.png"') || sportsbook[0].html.includes('src="../assets/logos/partners/ibet.png"'), `${context}: sportsbook card must use the supplied iBet logo`);
+  assert.ok(sportsbook[0].html.includes(`href="${expectedIbetSportsbookHref}"`), `${context}: sportsbook card must use the separate free-bet URL`);
+  assert.match(sportsbook[0].html, /rel="nofollow sponsored noopener noreferrer"/);
+  assert.match(sportsbook[0].html, /aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
+  assert.ok(html.indexOf('data-partner-id="ibet"') < html.indexOf('data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"'), `${context}: sportsbook card follows the casino deposit card`);
+  assert.doesNotMatch(html, /home-sportsbook-section|home-sportsbook-grid/, `${context}: separate lower sportsbook section must not remain`);
   if (html.includes("Katso talletukseen liittyvät tarjoukset")) {
     assert.match(html, /href="\/kasinobonukset\/"[^>]*>Katso talletukseen liittyvät tarjoukset/, `${context}: shared CTA must continue to link to the bonus page`);
   }
@@ -153,7 +175,7 @@ function assertOfferCardTargets(html, context) {
 }
 
 assertQuickOffers(home, "static homepage");
-assert.equal([...home.matchAll(/<a\b[^>]*class="(?:home-quick-offer-ref|home-deposit-feature-ref)"/g)].length, 7, "Static homepage must render exactly seven external offer CTAs");
+assert.equal([...home.matchAll(/<a\b[^>]*class="(?:home-quick-offer-ref|home-deposit-feature-ref)"/g)].length, 9, "Static homepage must render five quick-offer CTAs and four feature-card CTAs");
 assertOfferCardTargets(home, "static homepage");
 assertHomeDepositHeading(home, "static homepage");
 assert.ok(home.indexOf('class="affiliate-disclosure"') < home.indexOf("<!-- OFFER-CARDS:no-deposit:START -->"), "Homepage affiliate disclosure stays before its offer list");
@@ -169,23 +191,38 @@ assert.equal(data.offerRecords.filter((offer) => offer.placement === "main"
 assert.equal((home.match(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g) || []).length, 5, "Full detailed no-deposit cards must remain below the quick summary");
 assert.match(home, /href="\/#ilmaiskierrokset"[^>]*>Katso kaikki ilmaiskierrokset/);
 const homePartnerBlock = betweenMarkers(home, "HOME-PARTNERS", "deposit-primary");
-const homePartnerBlockWithoutRefLinks = homePartnerBlock.replace(/<a class="home-deposit-feature-ref"[^>]*>[\s\S]*?<\/a>/g, "");
-assert.equal(createHash("sha256").update(homePartnerBlockWithoutRefLinks).digest("hex"), homePartnerOfferContentSha256, "Ninja/Boost offer content and markup must remain unchanged apart from the new REF links");
+const homePartnerBlockWithoutIbet = homePartnerBlock
+  .replace(/<article class="home-deposit-feature" data-partner-id="ibet">[\s\S]*?<\/article>/, "")
+  .replace(/<article class="home-deposit-feature home-sportsbook-feature" data-sportsbook-offer-id="ibet-sportsbook-50-free-bet">[\s\S]*?<\/article>/, "")
+  .replace(/\n{2,}$/, "\n");
+const legacyHomePartnerBlockWithoutRefLinks = homePartnerBlockWithoutIbet.replace(/<a class="home-deposit-feature-ref"[^>]*>[\s\S]*?<\/a>/g, "");
+assert.equal(createHash("sha256").update(legacyHomePartnerBlockWithoutRefLinks).digest("hex"), homePartnerOfferContentSha256, "Existing Ninja/Boost offer content and markup must remain unchanged apart from their CTAs");
 
 assertHomepagePartnerFeatures(home, "static homepage");
 assert.match(homePartnerBlock, /data-partner-id="ninjacasino"[\s\S]*?VEDONLYÖNTIBONUS[\s\S]*?Jopa 200 % vedonlyöntibonus/);
 assert.match(homePartnerBlock, /data-partner-id="boostcasino"[\s\S]*?100 ilmaiskierrosta ensitalletuksella[\s\S]*?Minimitalletus 30/);
+assert.match(homePartnerBlock, /data-partner-id="ibet"[\s\S]*?10 Superkierrosta[\s\S]*?100 % bonus jopa 200/);
+const staticSportsbook = sportsbookCards(home);
+assert.equal(staticSportsbook.length, 1, "Homepage must show exactly one sportsbook offer");
+assert.ok(homePartnerBlock.includes(staticSportsbook[0].html), "Sportsbook card must be inside the first deposit feature grid");
+assert.match(staticSportsbook[0].attrs, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"/);
+assert.match(staticSportsbook[0].html, /50\s*€ ilmaisveto[\s\S]*ensimmäiselle 1\s*000 pelaajalle[\s\S]*25/);
+assert.ok(staticSportsbook[0].html.includes(`href="${expectedIbetSportsbookHref}"`));
+assert.match(staticSportsbook[0].html, /aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
+assert.match(staticSportsbook[0].html, /rel="nofollow sponsored noopener noreferrer"/);
+assert.doesNotMatch(staticSportsbook[0].html, /_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk/, "Sportsbook CTA must not use the casino destination");
 
-assert.equal(partnerCards(bonus).length, 4, "Bonus page must have four partner cards");
-assert.match(bonus, /Vertaa neljän kumppanin talletukseen liittyviä etuja ja ilmoitettuja vähimmäistalletuksia\./);
+assert.equal(partnerCards(bonus).length, 5, "Bonus page must have five casino partner cards");
+assert.match(bonus, /Vertaa viiden kumppanin talletukseen liittyviä etuja ja ilmoitettuja vähimmäistalletuksia\./);
 assert.deepEqual(partnerCards(bonus).map((card) => card.id), expectedPartnerIds, "Bonus page partners must retain their current order");
 for (const card of partnerCards(bonus)) {
   const partner = data.casinos.find((item) => item.id === card.id);
-  assert.ok(partner && card.html.includes(`<span>Katso tarjous: ${partner.name}</span>`), `${partner?.name ?? card.id}: CTA must name its destination`);
+  assert.ok(partner && card.html.includes(card.id === "ibet" ? "<span>Hyödynnä tarjous</span>" : `<span>Katso tarjous: ${partner.name}</span>`), `${partner?.name ?? card.id}: CTA must name its destination`);
   assert.doesNotMatch(card.html, /KUMPPANITARJOUS/);
 }
-assert.equal((bonus.match(/data-partner-group="deposit-all"/g) || []).length, 1, "The four partner cards must be rendered in one grid");
+assert.equal((bonus.match(/data-partner-group="deposit-all"/g) || []).length, 1, "The five partner cards must be rendered in one grid");
 assert.doesNotMatch(bonus, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, "Bonus page must exclude legacy and no-deposit offers");
+assert.doesNotMatch(bonus, /ibet-sportsbook-50-free-bet|record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/, "Bonus page must not include iBet's sportsbook free bet");
 assert.match(bonus, /<h1>Kasinobonukset ja talletusedut<\/h1>/);
 assert.match(bonus, /<h2 id="deposit-primary-title">Talletusedut<\/h2>/);
 assert.match(bonus, /<link rel="canonical" href="https:\/\/ilmaiskierrokset\.pages\.dev\/kasinobonukset\/">/);
@@ -250,11 +287,13 @@ assert.match(mobileLayoutCss, /\.home-deposit-feature-ref\s*\{[^}]*grid-column:\
 function runApp(pageType) {
   const homeQuick = { innerHTML: "", querySelector: () => null };
   const homeFeatures = { innerHTML: "", querySelector: () => null };
+  const homeSportsbook = { innerHTML: "", querySelector: () => null };
   const homeDepositTitle = { textContent: /<h2 id="home-deposit-title">([^<]*)<\/h2>/.exec(home)?.[1] ?? "" };
   const partnerGrid = { dataset: { partnerGroup: "deposit-all" }, innerHTML: "", querySelector: () => null };
   const nodes = new Map([
     ["[data-home-no-deposit-offers]", homeQuick],
     ['[data-home-partners="deposit-primary"]', homeFeatures],
+    ["[data-home-sportsbook-offers]", homeSportsbook],
     ["#home-deposit-title", homeDepositTitle],
     ["[data-brand-name]", null]
   ]);
@@ -264,18 +303,19 @@ function runApp(pageType) {
     querySelectorAll: (selector) => selector === "[data-partner-group]" && pageType === "bonus-landing" ? [partnerGrid] : []
   };
   vm.runInNewContext(read("app.js"), { window: { CASINO_DATA: JSON.parse(JSON.stringify(data)) }, document, Intl, Event });
-  return { homeQuick, homeFeatures, partnerGrid, homeDepositTitle };
+  return { homeQuick, homeFeatures, homeSportsbook, partnerGrid, homeDepositTitle };
 }
 
 const runtimeHomeResult = runApp("home");
-assert.equal(runtimeHomeResult.homeDepositTitle.textContent, "Talletukseen liittyvät tarjoukset", "Runtime must retain the descriptive heading from the homepage template");
+assert.equal(runtimeHomeResult.homeDepositTitle.textContent, "Kasino- ja vedonlyöntitarjoukset", "Runtime must retain the combined offer heading from the homepage template");
 const runtimeHome = runtimeHomeResult.homeQuick.innerHTML;
 const runtimeHomeEnvelope = `<!-- HOME-OFFERS:no-deposit:START -->${runtimeHome}<!-- HOME-OFFERS:no-deposit:END -->`;
 assertQuickOffers(runtimeHomeEnvelope, "runtime homepage");
 assertHomepagePartnerFeatures(runtimeHomeResult.homeFeatures.innerHTML, "runtime homepage");
-assert.equal((runtimeHome.match(/class="home-quick-offer-ref"/g) || []).length + (runtimeHomeResult.homeFeatures.innerHTML.match(/class="home-deposit-feature-ref"/g) || []).length, 7, "Runtime homepage must render exactly seven external offer CTAs");
+assert.equal((runtimeHome.match(/class="home-quick-offer-ref"/g) || []).length + (runtimeHomeResult.homeFeatures.innerHTML.match(/class="home-deposit-feature-ref"/g) || []).length, 9, "Runtime homepage must render five quick-offer CTAs and four feature-card CTAs");
+assert.equal(runtimeHomeResult.homeSportsbook.innerHTML, "", "Runtime must not render a duplicate sportsbook section");
 const runtimeBonus = runApp("bonus-landing").partnerGrid.innerHTML;
-assert.deepEqual(partnerCards(runtimeBonus).map((card) => card.id), expectedPartnerIds, "Runtime bonus grid must render all four partners in order");
+assert.deepEqual(partnerCards(runtimeBonus).map((card) => card.id), expectedPartnerIds, "Runtime bonus grid must render all five casino partners in order");
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-presentation-"));
 try {
@@ -288,14 +328,22 @@ try {
   const generatedHome = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const generatedBonus = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
   assertQuickOffers(generatedHome, "static generator homepage");
-  assert.equal([...generatedHome.matchAll(/<a\b[^>]*class="(?:home-quick-offer-ref|home-deposit-feature-ref)"/g)].length, 7, "Generated homepage must render exactly seven external offer CTAs");
+  assert.equal([...generatedHome.matchAll(/<a\b[^>]*class="(?:home-quick-offer-ref|home-deposit-feature-ref)"/g)].length, 9, "Generated homepage must render five quick-offer CTAs and four feature-card CTAs");
   assertOfferCardTargets(generatedHome, "static generator homepage");
   assertHomeDepositHeading(generatedHome, "static generator homepage");
   const generatedPartnerBlock = betweenMarkers(generatedHome, "HOME-PARTNERS", "deposit-primary");
   assertHomepagePartnerFeatures(generatedHome, "static generator homepage");
-  const generatedPartnerBlockWithoutRefLinks = generatedPartnerBlock.replace(/<a class="home-deposit-feature-ref"[^>]*>[\s\S]*?<\/a>/g, "");
-  assert.equal(createHash("sha256").update(generatedPartnerBlockWithoutRefLinks).digest("hex"), homePartnerOfferContentSha256, "Static generator must preserve Ninja/Boost offer content apart from the new REF links");
-  assert.deepEqual(partnerCards(generatedBonus).map((card) => card.id), expectedPartnerIds, "Static generator must render the four unified bonus cards in order");
+  const generatedPartnerBlockWithoutIbet = generatedPartnerBlock
+    .replace(/<article class="home-deposit-feature" data-partner-id="ibet">[\s\S]*?<\/article>/, "")
+    .replace(/<article class="home-deposit-feature home-sportsbook-feature" data-sportsbook-offer-id="ibet-sportsbook-50-free-bet">[\s\S]*?<\/article>/, "")
+    .replace(/\n{2,}$/, "\n");
+  const generatedLegacyPartnerBlockWithoutRefLinks = generatedPartnerBlockWithoutIbet.replace(/<a class="home-deposit-feature-ref"[^>]*>[\s\S]*?<\/a>/g, "");
+  assert.equal(createHash("sha256").update(generatedLegacyPartnerBlockWithoutRefLinks).digest("hex"), homePartnerOfferContentSha256, "Static generator must preserve existing Ninja/Boost content apart from their CTAs");
+  assert.deepEqual(partnerCards(generatedBonus).map((card) => card.id), expectedPartnerIds, "Static generator must render the five unified casino bonus cards in order");
+  assert.equal(sportsbookCards(generatedHome).length, 1, "Static generator must render the distinct sportsbook card");
+  assert.ok(generatedPartnerBlock.includes(sportsbookCards(generatedHome)[0].html), "Static generator must put sportsbook inside the primary feature grid");
+  assert.ok(sportsbookCards(generatedHome)[0].html.includes(`href="${expectedIbetSportsbookHref}"`));
+  assert.doesNotMatch(generatedBonus, /_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/, "Sportsbook destination must remain absent from the bonus page");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }

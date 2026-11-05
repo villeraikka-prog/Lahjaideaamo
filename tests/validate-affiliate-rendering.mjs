@@ -15,9 +15,11 @@ const sourceData = dataContext.window.CASINO_DATA;
 const expectedPartnerHrefs = new Map([
   ["ninjacasino", "https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1"],
   ["boostcasino", "https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1"],
+  ["ibet", "https://record.ibetaffiliates.com/_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk/1/"],
   ["bitkingz", "https://www.bitkingzmedia.com/amsnnfgzk"],
   ["luckywins", "https://playluckywins.com/jba908bb9"]
 ]);
+const expectedSportsbookHref = "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/";
 const preservedHomepageCtas = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
 const partnerAttrs = (html) => [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
   .filter((match) => /\bclass="[^"]*\bpartner-card\b/.test(match[1]));
@@ -47,8 +49,8 @@ function assertHomepageCtas(actual, context) {
 
 function assertPartnerCtas(html, context) {
   const cards = partnerAttrs(html);
-  assert.equal(cards.length, 4, `${context}: expected exactly four deposit partner cards`);
-  assert.deepEqual(cards.map((match) => /\bdata-partner-id="([^"]+)"/.exec(match[1])?.[1]), ["ninjacasino", "boostcasino", "bitkingz", "luckywins"], `${context}: partner card priority/order changed`);
+  assert.equal(cards.length, 5, `${context}: expected exactly five casino deposit partner cards`);
+  assert.deepEqual(cards.map((match) => /\bdata-partner-id="([^"]+)"/.exec(match[1])?.[1]), ["ninjacasino", "boostcasino", "ibet", "bitkingz", "luckywins"], `${context}: partner card priority/order changed`);
   for (const card of cards) {
     const id = /\bdata-partner-id="([^"]+)"/.exec(card[1])?.[1];
     const links = [...card[2].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)].filter((match) => /partner-card-cta/.test(match[1]));
@@ -56,9 +58,11 @@ function assertPartnerCtas(html, context) {
     assert.equal(/\bhref="([^"]+)"/.exec(links[0][1])?.[1], expectedPartnerHrefs.get(id), `${context}: ${id} referral URL changed`);
     assert.match(links[0][1], /target="_blank"/);
     assert.match(links[0][1], /rel="nofollow sponsored noopener noreferrer"/);
-    assert.ok(links[0][2].includes(`Katso tarjous: ${sourceData.casinos.find((partner) => partner.id === id)?.name}`), `${context}: ${id} CTA must name its offer destination`);
+    assert.ok(links[0][2].includes(id === "ibet" ? "Hyödynnä tarjous" : `Katso tarjous: ${sourceData.casinos.find((partner) => partner.id === id)?.name}`), `${context}: ${id} CTA must name its offer destination`);
   }
   assert.doesNotMatch(html, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, `${context}: old or no-deposit offers leaked onto the bonus page`);
+  assert.doesNotMatch(html, /ibet-sportsbook-50-free-bet/, `${context}: sportsbook offer record must stay off the casino bonus page`);
+  assert.ok(!html.includes(expectedSportsbookHref), `${context}: sportsbook affiliate URL must stay off the casino bonus page`);
 }
 
 function renderApp(pageType) {
@@ -68,16 +72,17 @@ function renderApp(pageType) {
   ]) : new Map();
   const partnerGrids = ["deposit-primary", "deposit-secondary"].map((partnerGroup) => ({ dataset: { partnerGroup }, innerHTML: "", querySelector: () => null }));
   const homeFeatures = { innerHTML: "", querySelector: () => null };
-  const nodes = new Map([...legacyGrids, ["[data-no-deposit-count]", { textContent: "" }], ["[data-no-deposit-spin-count]", { textContent: "" }], ["[data-review-count]", { textContent: "" }]]);
+  const sportsbookOffers = { innerHTML: "", querySelector: () => null };
+  const nodes = new Map([...legacyGrids, ["[data-no-deposit-count]", { textContent: "" }], ["[data-no-deposit-spin-count]", { textContent: "" }], ["[data-review-count]", { textContent: "" }], ...(pageType === "home" ? [['[data-home-partners="deposit-primary"]', homeFeatures], ["[data-home-sportsbook-offers]", sportsbookOffers]] : [])]);
   const document = {
     documentElement: { dataset: { pageType, assetPrefix: pageType === "bonus-landing" ? "../" : "" }, lang: "" },
-    querySelector: (selector) => nodes.get(selector) ?? (selector === '[data-home-partners="deposit-primary"]' ? homeFeatures : null),
+    querySelector: (selector) => nodes.get(selector) ?? null,
     querySelectorAll: (selector) => selector === "[data-partner-group]" ? partnerGrids : []
   };
   const data = JSON.parse(JSON.stringify(sourceData));
   data.siteConfig.commercialLinksEnabled = false;
   vm.runInNewContext(read("app.js"), { window: { CASINO_DATA: data }, document, Intl, Event });
-  return [...legacyGrids.values(), ...partnerGrids, homeFeatures].map((element) => element.innerHTML).join("\n");
+  return [...legacyGrids.values(), ...partnerGrids, homeFeatures, sportsbookOffers].map((element) => element.innerHTML).join("\n");
 }
 
 const staticHome = read("index.html");
@@ -86,10 +91,23 @@ assert.equal(extractLegacyCtas(read("kasinobonukset/index.html"), "/kasinobonuks
 assertPartnerCtas(read("kasinobonukset/index.html"), "current static HTML");
 assert.match(staticHome, /data-no-deposit-count>05 tarjousta/);
 assert.equal([...staticHome.matchAll(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g)].length, 5, "All five no-deposit cards must remain on the homepage");
+assert.match(staticHome, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"[\s\S]*?href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"/);
+const staticSportsbookCard = [...staticHome.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].find((match) => match[1].includes('data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"'));
+assert.ok(staticSportsbookCard?.[2].includes(expectedSportsbookHref), "Static sportsbook card must use its distinct central affiliate URL");
+const staticPrimaryStart = staticHome.indexOf("<!-- HOME-PARTNERS:deposit-primary:START -->");
+const staticPrimaryEnd = staticHome.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->");
+assert.ok(staticHome.indexOf(staticSportsbookCard[0]) > staticPrimaryStart && staticHome.indexOf(staticSportsbookCard[0]) < staticPrimaryEnd, "Static sportsbook card must be in the primary deposit feature grid");
+assert.match(staticSportsbookCard[2], /rel="nofollow sponsored noopener noreferrer"/);
+assert.match(staticSportsbookCard[2], /aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
+assert.doesNotMatch(staticHome, /home-sportsbook-section|home-sportsbook-grid/, "Static homepage must not retain the duplicate sportsbook section");
 
 const homeRuntime = renderApp("home");
 assertHomepageCtas(extractLegacyCtas(homeRuntime, "/"), "app.js with a simulated commercialLinksEnabled=false flag");
 assert.match(homeRuntime, /home-deposit-feature[\s\S]*ninjacasino[\s\S]*VEDONLYÖNTIBONUS[\s\S]*boostcasino[\s\S]*100 ilmaiskierrosta ensitalletuksella/);
+assert.match(homeRuntime, /10 Superkierrosta[\s\S]*100 % bonus jopa 200/);
+assert.match(homeRuntime, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"[\s\S]*50 € ilmaisveto/);
+assert.ok(homeRuntime.includes(expectedSportsbookHref), "Runtime sportsbook card must use its distinct central affiliate URL");
+assert.doesNotMatch(homeRuntime, /home-sportsbook-section|home-sportsbook-grid/, "Runtime must not render a duplicate sportsbook section");
 const bonusRuntime = renderApp("bonus-landing");
 assertPartnerCtas(bonusRuntime, "app.js runtime");
 
@@ -122,4 +140,4 @@ const runtimePartners = new Map(partnerAttrs(bonusRuntime).map((match) => [
 assert.deepEqual([...runtimePartners.keys()], [...staticPartners.keys()], "Static and runtime partner sets must match");
 for (const [id, card] of staticPartners) assert.equal(runtimePartners.get(id), card, `${id}: static and runtime partner render differ`);
 
-console.log("Affiliate rendering passed: five no-deposit offers and SpinFever remain unchanged on the homepage; four deposit partner CTAs use exact central referral URLs; legacy OlyBet/Coolbet offers and repeated no-deposit cards are absent from the bonus page; static/runtime renderers match.");
+console.log("Affiliate rendering passed: five no-deposit offers and SpinFever remain unchanged; iBet casino and sportsbook cards use their distinct central URLs in the homepage feature grid; five casino bonus cards exclude the sportsbook free bet; static/runtime renderers match.");

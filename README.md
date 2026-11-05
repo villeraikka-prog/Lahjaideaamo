@@ -20,7 +20,8 @@ Then open <http://127.0.0.1:4173/>.
 - Referral URLs are rendered as ordinary links using the stored destinations and are not disabled by a page-level setting. Any campaign pause is handled in the affiliate service; do not change or copy referral URLs into the normalized offer rows.
 - Supplied logo assets are included under `assets/logos/` using the paths in the data file. The UI shows a neutral fallback if an asset is ever missing.
 - `robots.txt`, the canonical URL and the sitemap entry point to the Cloudflare Pages proof-of-concept URL.
-- No analytics, cookies, or tracking libraries are used.
+- Google Tag Manager (`GTM-PG48JM95`) is loaded only after the visitor accepts analytics. Consent is stored in first-party local storage; rejecting or withdrawing consent keeps analytics blocked and clears visible GA4 `_ga` cookies.
+- The site code does not contain a GA4 Measurement ID. Before measurement can work, configure and publish a Google tag in the GTM container with the correct `G-...` ID, an all-pages trigger, the `analytics_storage` consent requirement, and outbound-click Enhanced Measurement in the GA4 web stream.
 
 ## Release gate
 

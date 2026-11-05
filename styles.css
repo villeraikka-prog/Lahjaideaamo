@@ -998,6 +998,12 @@ body { background: var(--paper); }
 .home-deposit-feature-note { margin: 0; color: #52627a; font-size: 10px; line-height: 1.4; }
 .home-deposit-feature-ref { display: inline-flex; min-height: 44px; align-items: center; align-self: flex-start; justify-content: center; padding: 0 10px; margin-top: auto; border: 0; border-radius: 9px; color: #fff; background: #087a40; box-shadow: 0 5px 12px rgba(8,122,64,.14); font-size: 11px; font-weight: 900; text-decoration: none; white-space: nowrap; }
 .home-deposit-feature-ref:hover, .home-deposit-feature-ref:focus-visible { color: #fff; background: #066d38; }
+.home-sportsbook-feature { background: #fff; border-color: #e1e6ef; }
+.home-sportsbook-feature .home-deposit-feature-brand { cursor: default; }
+.home-sportsbook-terms { color: #52627a; font-size: 11px; line-height: 1.45; }
+.home-sportsbook-terms summary { width: fit-content; color: #5630a8; cursor: pointer; font-size: 11px; font-weight: 800; }
+.home-sportsbook-terms ul { display: grid; gap: 5px; padding-left: 18px; margin: 8px 0 0; }
+.home-sportsbook-terms:focus-within summary { outline: 2px solid #5630a8; outline-offset: 3px; }
 .bonus-landing .bonus-hero-inner { grid-template-columns: minmax(0, 1fr); }
 .bonus-landing .bonus-hero-panel { display: none; }
 .bonus-landing .bonus-hero h1 { max-width: 800px; }
@@ -1109,4 +1115,92 @@ body { background: var(--paper); }
   .bonus-landing .bonus-partner-grid { gap: 12px; }
   .bonus-landing .bonus-partner-grid .partner-card { padding: 18px; }
   .bonus-landing .bonus-faq { padding: 30px 0 38px; }
+}
+
+/* Compact, non-modal analytics choice panel shared by all published routes. */
+.site-analytics-consent[hidden] { display: none !important; }
+.site-analytics-consent {
+  position: fixed;
+  z-index: 40;
+  right: 20px;
+  bottom: 20px;
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(76vh, 560px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line, #e7ded1);
+  border-radius: 14px;
+  background: var(--paper, #fff9f2);
+  color: var(--ink, #27143f);
+  box-shadow: 0 8px 24px rgba(39, 20, 63, .12);
+}
+.site-analytics-consent h2 {
+  margin: 0 0 5px;
+  color: var(--ink, #27143f);
+  font-size: 16px;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+.site-analytics-consent p {
+  margin: 0;
+  color: var(--ink-soft, #5f5275);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.site-analytics-consent-details { margin-top: 10px; }
+.site-analytics-consent-details summary {
+  width: fit-content;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--lime-dark, #7137b8);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.site-analytics-consent-details-copy { padding: 3px 0 2px; }
+.site-analytics-consent-details-copy p,
+.site-analytics-consent-details-copy li { color: var(--ink-soft, #5f5275); font-size: 12px; }
+.site-analytics-consent-details-copy p { margin-bottom: 8px; }
+.site-analytics-consent-details-copy ul { margin: 0 0 8px; padding-left: 20px; }
+.site-analytics-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.site-analytics-consent-actions button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong, rgba(61, 28, 94, .24));
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--ink, #27143f);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+.site-analytics-consent-actions button:hover { background: var(--paper-deep, #ffefe6); }
+.site-analytics-consent-actions button:focus-visible {
+  outline: 3px solid var(--lime-dark, #7137b8);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .site-analytics-consent {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    max-height: min(76vh, 560px);
+    padding: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-analytics-consent-actions { grid-template-columns: minmax(0, 1fr); gap: 7px; }
 }

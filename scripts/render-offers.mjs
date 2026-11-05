@@ -248,6 +248,50 @@ function renderPartnerCard(partner, prefix) {
           <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>`;
 
+  if (offer?.presentationType === "ibet-casino-two-stage") {
+    const stages = offer.depositStages.map((stage) => `
+          <li class="partner-deposit-option">
+            <span class="partner-deposit-entry">${escapeHtml(stage.label)} · vähintään ${formatMoney(stage.minimumDeposit)}</span>
+            <strong>${stage.freeSpins ? `${stage.freeSpins} Superkierrosta · ${formatPreciseMoney(stage.spinValue)}/kierros · ${escapeHtml(stage.gameName)}` : `${stage.bonusPercentage} % bonus · enintään ${formatMoney(stage.maxBonusAmount)}`}</strong>
+          </li>`).join("");
+    const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">TALLETUSBONUS + ILMAISKIERROKSET</span>
+          <h5>10 Superkierrosta + 100 % bonus jopa ${formatMoney(offer.maxBonusAmount)}</h5>
+          <ul class="partner-deposit-options">${stages}
+          </ul>
+          <p class="partner-offer-note">Esimerkki: ${formatMoney(offer.bonusExample.depositAmount)} talletus + ${formatMoney(offer.bonusExample.bonusAmount)} bonus = ${formatMoney(offer.bonusExample.totalPlayableAmount)} pelattavaa.</p>
+          <p class="partner-offer-note">Superkierrosten ja talletusbonuksen voitot käsitellään bonusrahana. Niihin sovelletaan 40x kierrätystä.</p>
+          <p class="partner-offer-note">Kierrätyksen jälkeen oikeaksi rahaksi muutettava enimmäissumma on ${formatMoney(offer.maximumWithdrawableWinnings)}.</p>
+          <details class="partner-offer-terms">
+            <summary>Tarjouksen ehdot</summary>
+            <ul>
+              <li>Tarjous on uusille pelaajille. Ensimmäisen talletuksen yksityiskohtaisessa ehdossa vähimmäistalletus on ${formatMoney(offer.depositStages[0].minimumDeposit)}; toisen talletuksen vähimmäismäärä on ${formatMoney(offer.depositStages[1].minimumDeposit)}.</li>
+              <li>Ensimmäisestä talletuksesta saa ${offer.freeSpins} Superkierrosta ${escapeHtml(offer.gameName)}-pelissä. Kierroksen arvo on ${formatPreciseMoney(offer.spinValue)}.</li>
+              <li>Toisen talletuksen bonus on ${offer.bonusPercentage} %, enintään ${formatMoney(offer.maxBonusAmount)}.</li>
+              <li>Superkierrosten voitot ja talletusbonuksen voitot maksetaan bonusrahana, johon sovelletaan ${offer.wageringMultiplier}x kierrätysvaatimusta.</li>
+              <li>Kierrätyksen jälkeen oikeaksi rahaksi muutettava enimmäissumma on ${formatMoney(offer.maximumWithdrawableWinnings)}.</li>
+              <li>Maksimipanos kierrätyksen aikana on ${formatMoney(offer.maximumBet)} kierrokselta.</li>
+              <li>Tarjousta ei voi yhdistää muihin kampanjoihin tai bonuksiin.</li>
+              <li>Tarjous on lunastettava ${offer.claimWithinDays} päivän kuluessa rekisteröitymisestä.</li>
+              <li>Neteller ja Skrill eivät kelpaa talletusbonukseen.</li>
+              <li>Bonusvaroilla pelattaessa sovelletaan operaattorin poissuljettujen pelien listaa.</li>
+            </ul>
+          </details>
+        </div>`;
+    const ibetCtaMarkup = `
+        <a class="card-cta partner-card-cta" href="${escapeHtml(partner.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä iBetin kasinotarjous kumppanin sivustolla">
+          <span>Hyödynnä tarjous</span>
+          <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>`;
+    return `
+      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+        ${brandMarkup}
+        ${offerMarkup}
+        ${ibetCtaMarkup}
+      </article>`;
+  }
+
   if (offer?.presentationType === "single-bonus-free-spins") {
     const offerMarkup = `
         <div class="partner-offer-content">
@@ -432,8 +476,9 @@ function homepageOfferLinkLabel(casino) {
     bigwin: "BigWinin",
     pelikaani: "Pelikaanin",
     pelikioski: "Pelikioskin",
-    ninjacasino: "Ninja Casinon",
-    boostcasino: "Boost Casinon"
+      ninjacasino: "Ninja Casinon",
+      boostcasino: "Boost Casinon",
+      ibet: "iBetin"
   };
   return `Hyödynnä ${genitiveNames[casino.id] || casino.name} tarjous kumppanin sivustolla`;
 }
@@ -449,10 +494,40 @@ function renderHomeDepositFeature(partner, prefix) {
     detail = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS</span><strong class="home-deposit-feature-main">Jopa ${offer.bonusPercentage} % vedonlyöntibonus</strong><ul class="home-deposit-feature-options">${options}</ul><p class="home-deposit-feature-note">Bonus on tarkoitettu urheiluvedonlyöntiin.</p>`;
   } else if (offer.offerType === "deposit-required-free-spins") {
     detail = `<span class="home-deposit-feature-tag">ILMAISKIERROKSET TALLETUKSELLA</span><strong class="home-deposit-feature-main">${offer.freeSpins} ilmaiskierrosta ensitalletuksella</strong><p class="home-deposit-feature-game">${escapeHtml(offer.gameName)}</p><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)}</p>`;
+  } else if (offer.presentationType === "ibet-casino-two-stage") {
+    const stages = offer.depositStages.map((stage) => `<li>${escapeHtml(stage.label)} ${formatMoney(stage.minimumDeposit)} talletus <span aria-hidden="true">→</span> ${stage.freeSpins ? `${stage.freeSpins} Superkierrosta · ${formatPreciseMoney(stage.spinValue)}/kierros` : `${stage.bonusPercentage} % bonus, enintään ${formatMoney(stage.maxBonusAmount)}`}</li>`).join("");
+    detail = `<span class="home-deposit-feature-tag">TALLETUSBONUS + SUPERKIERROKSET</span><strong class="home-deposit-feature-main">10 Superkierrosta + ${offer.bonusPercentage} % bonus jopa ${formatMoney(offer.maxBonusAmount)}</strong><ul class="home-deposit-feature-options">${stages}</ul>`;
   } else {
     return "";
   }
   return `<article class="home-deposit-feature" data-partner-id="${escapeHtml(partner.id)}">${logo}<div class="home-deposit-feature-copy">${detail}</div>${referralLink}</article>`;
+}
+
+function renderHomeSportsbookOffer(partner, offer, prefix) {
+  if (!partner.sportsbookReferralUrl) return "";
+  const brand = `<div class="home-deposit-feature-brand"><span class="home-deposit-feature-logo"><img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="${escapeHtml(partner.logoAlt)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async"></span><strong>${escapeHtml(partner.name)}</strong></div>`;
+  const terms = `
+      <details class="home-sportsbook-terms">
+        <summary>Tarjouksen ehdot</summary>
+        <ul>
+          <li>Uusille asiakkaille, jotka luovat iBet-pelitilin. Tarjous on rajoitettu ensimmäiselle ${offer.firstCustomerLimit.toLocaleString("fi-FI")} pelaajalle.</li>
+          <li>Ilmaisvedossa ei ole kierrätysvaatimusta. Sen voi aktivoida vetokupongista.</li>
+          <li>Tilille pitää tehdä vähintään yksi vedonlyöntiveto.</li>
+          <li>${offer.freeBetAmount} € ilmaisveto lisätään ${offer.issueWithinBusinessDays} arkipäivän sisällä rekisteröitymisestä ja vähintään ${formatMoney(offer.minimumDeposit)} talletuksesta.</li>
+          <li>Tarjouksen voi yhdistää tervetuliaisbonukseen. Ilmaisvedolla asetetut vedot eivät kerrytä tervetuliaisbonuksen kierrätystä.</li>
+        </ul>
+      </details>`;
+  const detail = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS – ILMAISVETO</span><strong class="home-deposit-feature-main">${formatMoney(offer.freeBetAmount)} ilmaisveto</strong><p class="home-deposit-feature-note">Uusille asiakkaille ${formatMoney(offer.freeBetAmount)} ilmaisveto vedonlyöntiin.</p><p class="home-deposit-feature-note">Ensimmäiselle ${offer.firstCustomerLimit.toLocaleString("fi-FI")} pelaajalle · Vähintään ${formatMoney(offer.minimumDeposit)} talletus ja vähintään yksi vedonlyöntiveto.</p>${terms}`;
+  const cta = `<a class="home-deposit-feature-ref" href="${escapeHtml(partner.sportsbookReferralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla">Hyödynnä tarjous ↗</a>`;
+  return `<article class="home-deposit-feature home-sportsbook-feature" data-sportsbook-offer-id="${escapeHtml(offer.id)}">${brand}<div class="home-deposit-feature-copy">${detail}</div>${cta}</article>`;
+}
+
+function renderHomeSportsbookOffers(prefix) {
+  const offers = offerRecords.filter((offer) => offer.placement === "homepage-sportsbook");
+  return offers.map((offer) => {
+    const partner = casinos.find((casino) => casino.id === offer.casinoId);
+    return partner ? renderHomeSportsbookOffer(partner, offer, prefix) : "";
+  }).join("\n");
 }
 
 function renderHomeNoDepositOffer(casino, offer, prefix) {
@@ -500,8 +575,11 @@ async function renderPage(relativePath, pageType) {
     const spinText = spinCounts.length === 1 ? `${spinCounts[0]} ilmaiskierrosta` : "ilmaiskierroksia";
     html = html.replace(/(<(?:span|strong)\b[^>]*data-no-deposit-count[^>]*>)[\s\S]*?(<\/(?:span|strong)>)/, `$1${String(noDepositCount).padStart(2, "0")} tarjousta$2`);
     html = html.replace(/(<(?:span|strong)\b[^>]*data-no-deposit-spin-count[^>]*>)[\s\S]*?(<\/(?:span|strong)>)/, `$1${escapeHtml(spinText)}$2`);
-    const primary = rankedDepositPartners().filter((partner) => partner.depositOfferPriority <= 2)
-      .map((partner) => renderHomeDepositFeature(partner, prefix)).join("\n");
+    const primary = [
+      ...rankedDepositPartners().filter((partner) => partner.depositOfferPriority <= 3)
+        .map((partner) => renderHomeDepositFeature(partner, prefix)),
+      renderHomeSportsbookOffers(prefix)
+    ].filter(Boolean).join("\n");
     html = replaceGeneratedCards(html, "deposit-primary", primary, "HOME-PARTNERS");
   }
 

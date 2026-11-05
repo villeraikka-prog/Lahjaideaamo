@@ -101,7 +101,8 @@ for (const route of publishedRoutes) {
     ["Talletusbonukset", "/kasinobonukset/"],
     ["UKK", "/#faq"],
     ["Hyvä tietää", "/#good-to-know"],
-    ["Artikkelit", "/artikkelit/"]
+    ["Artikkelit", "/artikkelit/"],
+    ["Evästeasetukset", "#cookie-settings"]
   ]);
   for (const [label, target] of requiredFooterLinks) {
     const link = footer.find((item) => item.text === label);
