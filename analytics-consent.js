@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const GTM_CONTAINER_ID = "GTM-PG48JM95";
+  const GOOGLE_TAG_ID = "GTM-PG48JM95";
   const CONSENT_STORAGE_KEY = "siteAnalyticsConsent";
   const deniedConsent = Object.freeze({
     analytics_storage: "denied",
@@ -17,14 +17,15 @@
   });
 
   window.dataLayer = Array.isArray(window.dataLayer) ? window.dataLayer : [];
-  window.gtag = window.gtag || function () {
+  function gtag() {
     window.dataLayer.push(arguments);
-  };
+  }
+  window.gtag = gtag;
 
   // The default is queued locally. No Google script or request is made until consent is granted.
   window.gtag("consent", "default", deniedConsent);
 
-  let gtmStarted = false;
+  let googleTagStarted = false;
   let consentPanel;
   let settingsTrigger = null;
   let currentChoice = readStoredChoice();
@@ -53,21 +54,22 @@
     window.gtag("consent", "update", consent);
   }
 
-  function hasGtmScript() {
-    return Boolean(document.querySelector(`script[data-site-gtm-container-id="${GTM_CONTAINER_ID}"]`));
+  function hasGoogleTagScript() {
+    return Boolean(document.querySelector(`script[data-site-google-tag-id="${GOOGLE_TAG_ID}"]`));
   }
 
-  function loadGtm() {
-    if (gtmStarted) return;
-    gtmStarted = true;
+  function loadGoogleTag() {
+    if (googleTagStarted) return;
+    googleTagStarted = true;
 
     window.gtag("js", new Date());
-    if (hasGtmScript()) return;
+    window.gtag("config", GOOGLE_TAG_ID);
+    if (hasGoogleTagScript()) return;
 
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`;
-    script.setAttribute("data-site-gtm-container-id", GTM_CONTAINER_ID);
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`;
+    script.setAttribute("data-site-google-tag-id", GOOGLE_TAG_ID);
     (document.head || document.documentElement).appendChild(script);
   }
 
@@ -102,7 +104,7 @@
 
     if (accepted) {
       if (!choiceSaved) {
-        if (gtmStarted) updateConsent("rejected");
+        if (googleTagStarted) updateConsent("rejected");
         clearAnalyticsCookies();
         closePanel();
         return;
@@ -114,7 +116,7 @@
     }
 
     // An already loaded Google tag receives revocation before this document reloads.
-    if (gtmStarted) updateConsent("rejected");
+    if (googleTagStarted) updateConsent("rejected");
     clearAnalyticsCookies();
     closePanel();
     if (choiceSaved) window.location.reload();
@@ -177,7 +179,7 @@
 
     if (currentChoice === "accepted") {
       updateConsent("accepted");
-      loadGtm();
+      loadGoogleTag();
     } else if (currentChoice === "rejected") {
       clearAnalyticsCookies();
     } else {

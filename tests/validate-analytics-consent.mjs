@@ -8,26 +8,27 @@ import { publishedRoutes } from "./published-routes.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => readFileSync(path.join(root, relativePath), "utf8");
 const source = read("analytics-consent.js");
-const containerId = "GTM-PG48JM95";
+const googleTagId = "GTM-PG48JM95";
 
-assert.equal((source.match(/GTM-PG48JM95/g) ?? []).length, 1, "The verified GTM container ID must be configured once");
+assert.equal((source.match(/GTM-PG48JM95/g) ?? []).length, 1, "The verified Google tag ID must be configured once");
 assert.equal((source.match(/window\.dataLayer\s*=\s*/g) ?? []).length, 1, "Use one global dataLayer initialization");
 assert.equal((source.match(/window\.gtag\s*=\s*/g) ?? []).length, 1, "Define the global gtag function once");
 assert.match(source, /window\.dataLayer\s*=\s*Array\.isArray\(window\.dataLayer\)\s*\?\s*window\.dataLayer\s*:\s*\[\]/, "Preserve an existing global dataLayer array");
 assert.match(source, /window\.dataLayer\.push\(arguments\)/, "Queue the native arguments object for every gtag call");
 assert.doesNotMatch(source, /window\.dataLayer\.push\(\s*(?:args|\.\.\.args|\[)/, "Do not queue a normal argument array");
-assert.doesNotMatch(source, /G-TPTMFMGYHQ|googletagmanager\.com\/gtag\/js|window\.gtag\("config"/i, "Do not load or configure GA4 directly outside GTM");
-assert.match(source, /https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=\$\{GTM_CONTAINER_ID\}/);
+assert.doesNotMatch(source, /G-TPTMFMGYHQ|googletagmanager\.com\/gtm\.js|gtm\.start/i, "Do not use a GTM bootstrap or hard-code the GA4 destination ID");
+assert.match(source, /function gtag\(\)\s*\{\s*window\.dataLayer\.push\(arguments\);\s*\}/, "Use Google's native arguments-based gtag queue");
+assert.match(source, /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=\$\{GOOGLE_TAG_ID\}/);
 assert.match(source, /analytics_storage:\s*["']denied["']/);
 assert.match(source, /ad_storage:\s*["']denied["']/);
 assert.match(source, /ad_user_data:\s*["']denied["']/);
 assert.match(source, /ad_personalization:\s*["']denied["']/);
 assert.match(source, /window\.gtag\("consent", "default", deniedConsent\)/);
 assert.match(source, /window\.gtag\("consent", "update", consent\)/);
-assert.match(source, /function loadGtm\(\)[\s\S]*?if \(gtmStarted\) return/);
-assert.match(source, /window\.gtag\("js", new Date\(\)\);[\s\S]*?hasGtmScript\(\)[\s\S]*?googletagmanager\.com\/gtm\.js\?id=\$\{GTM_CONTAINER_ID\}/);
-assert.match(source, /if \(currentChoice === "accepted"\)\s*\{\s*updateConsent\("accepted"\);\s*loadGtm\(\);/);
-assert.match(source, /function hasGtmScript\(\)[\s\S]*?data-site-gtm-container-id/);
+assert.match(source, /function loadGoogleTag\(\)[\s\S]*?if \(googleTagStarted\) return/);
+assert.match(source, /window\.gtag\("js", new Date\(\)\);\s*window\.gtag\("config", GOOGLE_TAG_ID\);[\s\S]*?googletagmanager\.com\/gtag\/js\?id=\$\{GOOGLE_TAG_ID\}/);
+assert.match(source, /if \(currentChoice === "accepted"\)\s*\{\s*updateConsent\("accepted"\);\s*loadGoogleTag\(\);/);
+assert.match(source, /function hasGoogleTagScript\(\)[\s\S]*?data-site-google-tag-id/);
 assert.match(source, /function clearAnalyticsCookies\(\)[\s\S]*?name === "_ga" \|\| name\.startsWith\("_ga_"\)/);
 assert.match(source, /siteAnalyticsConsent/);
 
@@ -89,6 +90,7 @@ function createEnvironment({ storage = new Map(), storageFailure = false, initia
   const footerLink = new MockElement("a");
   const head = new MockElement("head");
   const body = new MockElement("body");
+  let scriptLoadQueueSnapshot = null;
   const document = {
     readyState: "complete",
     head,
@@ -97,8 +99,8 @@ function createEnvironment({ storage = new Map(), storageFailure = false, initia
     createElement: (tagName) => new MockElement(tagName),
     querySelectorAll: (selector) => selector === "[data-cookie-settings]" ? [footerLink] : [],
     querySelector(selector) {
-      const id = /data-site-gtm-container-id="([^"]+)"/.exec(selector)?.[1];
-      return id ? head.children.find((element) => element.getAttribute("data-site-gtm-container-id") === id) ?? null : null;
+      const id = /data-site-google-tag-id="([^"]+)"/.exec(selector)?.[1];
+      return id ? head.children.find((element) => element.getAttribute("data-site-google-tag-id") === id) ?? null : null;
     },
     addEventListener() {}
   };
@@ -129,6 +131,13 @@ function createEnvironment({ storage = new Map(), storageFailure = false, initia
     location: { hostname: "127.0.0.1", protocol: "http:", reload: () => { reloadCount += 1; } },
     addEventListener() {}
   };
+  const appendHeadChild = head.appendChild.bind(head);
+  head.appendChild = (child) => {
+    if (child.tagName === "script" && child.src.includes("googletagmanager.com/gtag/js")) {
+      scriptLoadQueueSnapshot = window.dataLayer.map((entry) => Array.from(entry));
+    }
+    return appendHeadChild(child);
+  };
   vm.runInNewContext(source, { window, document }, { filename: "analytics-consent.js" });
   const initialGtag = window.gtag;
   const panel = body.children.find((element) => element.id === "cookie-settings");
@@ -140,7 +149,7 @@ function createEnvironment({ storage = new Map(), storageFailure = false, initia
     };
     panel.listeners.click[0]({ target: button });
   };
-  return { window, document, storage, footerLink, panel, head, cookieWrites, initialDataLayer, initialGtag, clickChoice, setCookieJar: (value) => { cookieJar = value; }, get cookieJar() { return cookieJar; }, get reloadCount() { return reloadCount; } };
+  return { window, document, storage, footerLink, panel, head, cookieWrites, initialDataLayer, initialGtag, clickChoice, scriptLoadQueueSnapshot, setCookieJar: (value) => { cookieJar = value; }, get cookieJar() { return cookieJar; }, get reloadCount() { return reloadCount; } };
 }
 
 function queuedEntries(environment) {
@@ -201,21 +210,25 @@ assert.equal(rejectedReload.head.children.length, 0, "Acceptance must wait for a
 assert.equal(rejectedReload.reloadCount, 1, "A saved acceptance should reload the document");
 
 const acceptedReload = createEnvironment({ storage: rejectedReload.storage });
-assert.equal(acceptedReload.head.children.length, 1, "Saved acceptance should load one GTM script on the next document");
-assert.equal(acceptedReload.head.children[0].src, "https://www.googletagmanager.com/gtm.js?id=GTM-PG48JM95");
-assert.equal(acceptedReload.head.children[0].async, true, "The GTM script should load asynchronously");
-assert.equal(acceptedReload.head.children[0].getAttribute("data-site-gtm-container-id"), containerId);
+assert.equal(acceptedReload.head.children.length, 1, "Saved acceptance should load one Google tag script on the next document");
+assert.equal(acceptedReload.head.children[0].src, "https://www.googletagmanager.com/gtag/js?id=GTM-PG48JM95");
+assert.equal(acceptedReload.head.children[0].async, true, "The Google tag script should load asynchronously");
+assert.equal(acceptedReload.head.children[0].getAttribute("data-site-google-tag-id"), googleTagId);
 const acceptCommands = queuedCommands(acceptedReload);
-assert.deepEqual(acceptCommands.map((command) => command[0]), ["consent", "consent", "js"]);
+assert.deepEqual(acceptCommands.map((command) => command[0]), ["consent", "consent", "js", "config"]);
 const acceptUpdateIndex = acceptCommands.findIndex((command) => command[0] === "consent" && command[1] === "update");
 const jsIndex = acceptCommands.findIndex((command) => command[0] === "js");
-assert.ok(acceptUpdateIndex >= 0 && jsIndex > acceptUpdateIndex, "Consent grant must be queued before GTM initialization");
+const configIndex = acceptCommands.findIndex((command) => command[0] === "config");
+assert.ok(acceptUpdateIndex >= 0 && jsIndex > acceptUpdateIndex && configIndex > jsIndex, "Consent update, js, and config commands must be queued in order before library loading");
 assert.equal(acceptCommands[0][0], "consent");
 assert.equal(acceptCommands[0][1], "default");
 assert.equal(acceptCommands[acceptUpdateIndex][2].analytics_storage, "granted");
 assert.equal(acceptCommands[acceptUpdateIndex][2].ad_storage, "denied");
 assert.equal(acceptCommands[acceptUpdateIndex][2].ad_user_data, "denied");
 assert.equal(acceptCommands[acceptUpdateIndex][2].ad_personalization, "denied");
+assert.equal(acceptCommands[configIndex][1], googleTagId, "Configure the verified Google tag ID, not the GA4 destination ID");
+assert.deepEqual(acceptedReload.scriptLoadQueueSnapshot.map((command) => command[0]), ["consent", "consent", "js", "config"], "Queue every required command before appending the external script");
+assert.equal(acceptedReload.scriptLoadQueueSnapshot[3][1], googleTagId);
 acceptedReload.setCookieJar("_ga=again; _ga_G-TEST=again; other=keep");
 let revokeDefaultPrevented = false;
 acceptedReload.footerLink.listeners.click[0]({ preventDefault: () => { revokeDefaultPrevented = true; } });
@@ -250,4 +263,4 @@ assert.equal(unavailableStorage.panel.hidden, true, "The site remains usable aft
 assert.equal(unavailableStorage.reloadCount, 0, "Do not reload if consent could not be saved");
 assert.equal(queuedCommands(unavailableStorage).some((command) => command[0] === "consent" && command[1] === "update" && command[2].analytics_storage === "granted"), false, "Storage failure must not be treated as a grant");
 
-console.log(`Analytics consent validation passed: ${publishedRoutes.length} routes, consent-gated GTM loading, accept/reject/revoke, persistence, cookie settings, and GA4 cookie cleanup.`);
+console.log(`Analytics consent validation passed: ${publishedRoutes.length} routes, consent-gated Google tag loading, command order, accept/reject/revoke, persistence, cookie settings, and GA4 cookie cleanup.`);
