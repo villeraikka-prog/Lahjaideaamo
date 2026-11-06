@@ -78,16 +78,16 @@ for (const [gameId, game] of Object.entries(demoGames)) {
 const book = read("demopelit/book-of-dead/index.html");
 assert.equal((book.match(/<h1\b/g) || []).length, 1);
 assert.match(book, /<link rel="canonical" href="https:\/\/ilmaiskierrokset\.pages\.dev\/demopelit\/book-of-dead\/">/);
-assert.match(book, /<title>Book of Dead -demo \| Kasinotarjoukset<\/title>/);
-assert.match(book, /<meta name="description" content="Kokeile Play’n GO:n Book of Deadia ilmaisessa demossa\./);
+assert.match(book, /<title>Book of Dead demo – pelaa ilmaiseksi \| Kasinotarjoukset<\/title>/);
+assert.match(book, /<meta name="description" content="Kokeile Book of Deadia ilmaiseksi demotilassa\./);
 assert.doesNotMatch(book, /<iframe\b/i, "Book of Dead iframe remains user-initiated");
 assert.match(book, /data-play-demo/);
 assert.match(book, /id="book-of-dead-guide-title"/);
-assert.match(book, /viiden kelan, kolmen rivin ja kymmenen voittolinjan/);
-assert.match(book, /kolme Tomb-scatteria käynnistää valmistajan ohjeen mukaan 10 ilmaiskierrosta/i);
-assert.match(book, /rel="noopener noreferrer">Play’n GO:n Book of Dead -oppaaseen/);
+assert.match(book, /5 kelaa, 3 riviä ja 10 voittolinjaa/);
+assert.match(book, /kolme Tomb-Scatter-symbolia käynnistää 10 ilmaiskierrosta/i);
+assert.match(book, /rel="noopener noreferrer">Play’n GO:n Book of Dead -peliohje/);
 assert.match(book, /href="\/artikkelit\/mita-rtp-palautusprosentti-tarkoittaa\/"/);
-assert.match(book, /tarkkaa peliversiota ei ilmoiteta/);
+assert.match(book, /Upotetun demoversion yksityiskohdat voivat poiketa valmistajan kuvauksesta/);
 
 const app = read("app.js");
 assert.match(app, /function renderOfferTermsDisclosures\(\)/);

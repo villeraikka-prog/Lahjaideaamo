@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://ilmaiskierrokset.pages.dev";
 const expectedGames = [
-  { id: "book-of-dead", route: "/demopelit/book-of-dead/", slug: "book-of-dead-playn-go", title: "Book of Dead" },
-  { id: "gonzos-quest", route: "/demopelit/gonzos-quest/", slug: "gonzos-quest-netent", title: "Gonzo’s Quest" },
-  { id: "sweet-bonanza", route: "/demopelit/sweet-bonanza/", slug: "sweet-bonanza-pragmatic-play", title: "Sweet Bonanza" },
-  { id: "gates-of-olympus-2500", route: "/demopelit/gates-of-olympus-2500/", slug: "gates-of-olympus-2500-pragmatic-play", title: "Gates of Olympus 2500" },
-  { id: "big-bamboo-2", route: "/demopelit/big-bamboo-2/", slug: "big-bamboo-2-push-gaming", title: "Big Bamboo 2" },
-  { id: "money-train-5", route: "/demopelit/money-train-5/", slug: "money-train-5-relax-gaming", title: "Money Train 5" }
+  { id: "book-of-dead", route: "/demopelit/book-of-dead/", slug: "book-of-dead-playn-go", title: "Book of Dead", h1: "Book of Dead demo – pelaa ilmaiseksi", provider: "Play’n GO", sourceHost: "playngo.com", marker: "Tomb toimii Wild- ja Scatter-symbolina" },
+  { id: "gonzos-quest", route: "/demopelit/gonzos-quest/", slug: "gonzos-quest-netent", title: "Gonzo’s Quest", h1: "Gonzo’s Quest demo – kokeile Avalanchea", provider: "NetEnt", sourceHost: "games.evolution.com", marker: "Avalanche: yksi kierros voi jatkua" },
+  { id: "sweet-bonanza", route: "/demopelit/sweet-bonanza/", slug: "sweet-bonanza-pragmatic-play", title: "Sweet Bonanza", h1: "Sweet Bonanza demo – kokeile peliä ilmaiseksi", provider: "Pragmatic Play", sourceHost: "pragmaticplay.com", marker: "Symbolit eivät vaadi tavallista voittolinjaa" },
+  { id: "gates-of-olympus-2500", route: "/demopelit/gates-of-olympus-2500/", slug: "gates-of-olympus-2500-pragmatic-play", title: "Gates of Olympus 2500", h1: "Gates of Olympus 2500 demo – kokeile ilmaiseksi", provider: "Pragmatic Play", sourceHost: "pragmaticplay.com", marker: "Putoavat symbolit rakentavat kierroksen" },
+  { id: "big-bamboo-2", route: "/demopelit/big-bamboo-2/", slug: "big-bamboo-2-push-gaming", title: "Big Bamboo 2", h1: "Big Bamboo 2 demo – tutustu pelin mekaniikkaan", provider: "Push Gaming", sourceHost: "pushgaming.com", marker: "Paljastuminen on mekaniikan ydin" },
+  { id: "money-train-5", route: "/demopelit/money-train-5/", slug: "money-train-5-relax-gaming", title: "Money Train 5", h1: "Money Train 5 demo – kokeile virtuaalikrediiteillä", provider: "Relax Gaming", sourceHost: "relax-gaming.com", marker: "Hahmot tekevät ominaisuuksista tunnistettavia" }
 ];
 
 const configPath = path.join(root, "data/demo-games.js");
@@ -29,11 +29,21 @@ const gameScript = readFileSync(path.join(root, "demopelit/game.js"), "utf8");
 const demoStyles = readFileSync(path.join(root, "demopelit/demo-games.css"), "utf8");
 const listingPath = path.join(root, "demopelit/index.html");
 const listing = readFileSync(listingPath, "utf8");
-assert.match(listing, /<h1>Kokeile kolikkopelejä ilmaiseksi<\/h1>/);
+assert.match(listing, new RegExp(`<link rel="canonical" href="${origin.replaceAll(".", "\\.")}\/demopelit\/">`));
+assert.match(listing, /<title>Ilmaiset kolikkopelit demotilassa – 6 peliä \| Kasinotarjoukset<\/title>/);
+assert.match(listing, /<meta name="description" content="[^"]+">/);
+assert.match(listing, /<h1>Ilmaiset kolikkopelit – kokeile kuutta demoa<\/h1>/);
 assert.match(listing, /Kuusi demopeliä/);
-assert.equal((listing.match(/class="demo-game-card"/g) || []).length, 6, "Render six game cards");
+assert.equal((listing.match(/data-demo-game-card\b/g) || []).length, 6, "Render six searchable game cards");
 assert.equal((listing.match(/<img\b/g) || []).length, 0, "The listing has no decorative game images");
 assert.equal((listing.match(/class="demo-game-cta"/g) || []).length, 6, "Each compact game card has a demo link");
+for (const game of expectedGames) assert.match(listing, new RegExp(`href="${game.route.replaceAll("/", "\\/")}"`), `${game.title} is linked from the static catalogue`);
+assert.match(listing, /type="search"[^>]*data-demo-search/);
+assert.match(listing, /data-demo-provider/);
+assert.match(listing, /data-demo-results role="status" aria-live="polite"/);
+assert.match(listing, /Mitä kolikkopelien demotilassa voi kokeilla\?/);
+assert.match(listing, /class="demo-faq-list"[\s\S]*?<details>/);
+assert.match(listing, /href="\/artikkelit\/ilmaiskierrosten-voitot\/"/);
 assert.doesNotMatch(listing, /assets\/demo-games\/|demo-game-card-image|demo-games-hero-visual/);
 assert.doesNotMatch(listing, /<iframe\b/i, "The listing must not load game embeds");
 assert.match(listing, /href="\/kasinobonukset\/"/);
@@ -43,6 +53,7 @@ assertLocalResources(listing, "Demo listing");
 assert.match(demoStyles, /\.demo-games-hero-inner \{ display: block; \}/, "The listing hero is a single column");
 assert.doesNotMatch(demoStyles, /demo-games-hero-visual|demo-game-card-image|demo-game-intro-visual/);
 assert.match(demoStyles, /@media \(max-width: 720px\)[\s\S]*\.demo-player-launch \{ display: grid; width: 100%; grid-template-columns: 1fr;[\s\S]*\.demo-player-guide-arrow \{[^}]*transform: rotate\(90deg\); \}/, "Mobile guide stacks above Play Demo with a downward arrow");
+assert.match(demoStyles, /@media \(max-width: 920px\)[\s\S]*\.demo-catalog-controls \{ grid-template-columns: 1fr;/, "Catalogue controls stack responsively");
 assert.ok(!existsSync(path.join(root, "assets/demo-games")), "The removed custom game illustrations are no longer present");
 
 function routeFile(route) {
@@ -108,6 +119,8 @@ function createHarness(gameId, activateWith) {
   return { frame: stage.child, playButton, centeredPlayButton, fullscreenButton, status, stage, handlers, fullscreenRequested: () => fullscreenRequested };
 }
 
+const uniqueTitles = new Set();
+const uniqueDescriptions = new Set();
 for (const expected of expectedGames) {
   const htmlPath = routeFile(expected.route);
   assert.ok(existsSync(htmlPath), `Missing page: ${expected.route}`);
@@ -116,9 +129,18 @@ for (const expected of expectedGames) {
   assert.match(html, new RegExp(`<html lang="fi"[^>]*data-page-canonical="${canonical.replaceAll("/", "\\/")}"`));
   assert.match(html, new RegExp(`<link rel="canonical" href="${canonical.replaceAll("/", "\\/")}">`));
   assert.match(html, new RegExp(`<meta property="og:url" content="${canonical.replaceAll("/", "\\/")}">`));
+  const pageTitle = html.match(/<title>([^<]*)<\/title>/i)?.[1];
+  const pageDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1];
+  assert.ok(pageTitle?.toLowerCase().includes("demo"), `${expected.title}: title targets demo intent`);
+  assert.ok(pageDescription, `${expected.title}: meta description exists`);
+  assert.ok(!uniqueTitles.has(pageTitle), `${expected.title}: title is unique`);
+  assert.ok(!uniqueDescriptions.has(pageDescription), `${expected.title}: description is unique`);
+  uniqueTitles.add(pageTitle);
+  uniqueDescriptions.add(pageDescription);
+  assert.match(html, /<meta property="og:title" content="[^"]+">/);
   assert.match(html, new RegExp(`data-demo-game-id="${expected.id}"`));
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${expected.title} has one H1`);
-  assert.match(html, new RegExp(`<h1>${expected.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\/h1>`));
+  assert.match(html, new RegExp(`<h1>${expected.h1.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\/h1>`));
   assert.doesNotMatch(html, /<iframe\b/i, `${expected.title} embed is lazy-loaded`);
   assert.doesNotMatch(html, /<meta\s+name="robots"[^>]*\bnoindex\b/i, `${expected.title} remains indexable`);
   assert.match(html, /class="nav-link nav-link-active" aria-current="page">Kokeile pelejä<\/a>/);
@@ -134,6 +156,13 @@ for (const expected of expectedGames) {
   assert.match(html, /class="demo-player-status" data-game-status role="status" aria-live="polite"><\/p>/, `${expected.title}: status starts empty and is only populated dynamically`);
   assert.match(html, /Demotilassa käytetään virtuaalisia krediittejä/);
   assert.match(html, /Kyseessä on demoversio, ei oikean rahan pelaamista/);
+  assert.match(html, /<table class="demo-game-facts">[\s\S]*?<caption>/, `${expected.title}: facts table`);
+  assert.match(html, new RegExp(`<td>${expected.provider.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+  assert.match(html, /class="demo-game-faq"[\s\S]*?<details>/, `${expected.title}: game-specific FAQ`);
+  assert.match(html, new RegExp(expected.marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `${expected.title}: unique game-specific content`);
+  assert.match(html, /href="\/artikkelit\/mita-rtp-palautusprosentti-tarkoittaa\/"/);
+  assert.match(html, /href="\/artikkelit\/mita-volatiliteetti-tarkoittaa-kolikkopeleissa\/"/);
+  assert.match(html, new RegExp(`href="https://[^\"]*${expected.sourceHost.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`), `${expected.title}: official provider source link`);
   assert.match(html, /<svg class="demo-player-guide-arrow"[^>]+><path d="M2 14H42M33 5L42 14L33 23"\/><\/svg>/);
   assert.ok(html.indexOf('class="demo-player-guide"') < html.indexOf('class="demo-player-guide-arrow"'));
   assert.ok(html.indexOf('class="demo-player-guide-arrow"') < html.indexOf('data-play-demo>'));
@@ -174,6 +203,49 @@ for (const article of ["mita-rtp-palautusprosentti-tarkoittaa", "mita-volatilite
 }
 assert.match(readFileSync(path.join(root, "index.html"), "utf8"), /href="\/demopelit\/"/);
 assert.match(readFileSync(path.join(root, "kasinobonukset/index.html"), "utf8"), /href="\/demopelit\/"/);
+
+assert.match(readFileSync(path.join(root, "artikkelit/ilmaiskierrosten-voitot/index.html"), "utf8"), /href="\/demopelit\/book-of-dead\/"[\s\S]*href="\/demopelit\/sweet-bonanza\/"/);
+assert.match(readFileSync(path.join(root, "artikkelit/miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20/index.html"), "utf8"), /href="\/demopelit\/book-of-dead\/"[\s\S]*href="\/demopelit\/sweet-bonanza\/"/);
+for (const article of ["ilmaiskierrosten-voitot", "miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20", "mita-rtp-palautusprosentti-tarkoittaa", "mita-volatiliteetti-tarkoittaa-kolikkopeleissa"]) {
+  assertLocalResources(readFileSync(path.join(root, `artikkelit/${article}/index.html`), "utf8"), `Article ${article}`);
+}
+
+// Exercise the real catalogue filter logic using the static card metadata.
+const catalogScript = readFileSync(path.join(root, "demopelit/catalog.js"), "utf8");
+const fixtures = [...listing.matchAll(/<article class="demo-game-card"([^>]*)>([\s\S]*?)<\/article>/g)].map(([, attributes, body]) => {
+  const demoProvider = attributes.match(/data-demo-provider="([^"]+)"/)?.[1];
+  const demoSearch = attributes.match(/data-demo-search="([^"]+)"/)?.[1];
+  assert.ok(demoProvider && demoSearch, "Every card has searchable metadata");
+  return { dataset: { demoProvider, demoSearch }, textContent: body, hidden: false };
+});
+assert.equal(fixtures.length, 6);
+const handlers = { search: {}, provider: {}, controls: {} };
+const searchInput = { value: "", addEventListener: (name, fn) => { handlers.search[name] = fn; } };
+const providerSelect = { value: "all", addEventListener: (name, fn) => { handlers.provider[name] = fn; } };
+const countStatus = { textContent: "" };
+const emptyStatus = { hidden: true };
+const form = { addEventListener: (name, fn) => { handlers.controls[name] = fn; } };
+const catalogDocument = {
+  querySelector: (selector) => ({
+    "[data-demo-search]": searchInput,
+    "[data-demo-provider]": providerSelect,
+    "[data-demo-catalog-controls]": form,
+    "[data-demo-results]": countStatus,
+    "[data-demo-empty]": emptyStatus
+  })[selector] || null,
+  querySelectorAll: (selector) => selector === "[data-demo-game-card]" ? fixtures : []
+};
+vm.runInNewContext(catalogScript, { document: catalogDocument }, { filename: "demopelit/catalog.js" });
+searchInput.value = "gonzo’s quest";
+handlers.search.input();
+assert.equal(fixtures.filter((card) => !card.hidden).length, 1, "Search returns a matching card");
+providerSelect.value = "pragmatic";
+handlers.provider.change();
+assert.equal(fixtures.filter((card) => !card.hidden).length, 0, "Search and provider filter combine");
+assert.equal(emptyStatus.hidden, false, "Empty state appears when nothing matches");
+let prevented = false;
+handlers.controls.submit({ preventDefault() { prevented = true; } });
+assert.equal(prevented, true, "Search form does not navigate/reload on submit");
 
 function listFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
