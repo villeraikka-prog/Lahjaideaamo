@@ -1,36 +1,24 @@
 (() => {
   "use strict";
 
-  const GOOGLE_TAG_ID = "GTM-PG48JM95";
+  const MEASUREMENT_ID = "G-TPTMFMGYHQ";
   const CONSENT_STORAGE_KEY = "siteAnalyticsConsent";
-  const deniedConsent = Object.freeze({
-    analytics_storage: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied"
-  });
-  const acceptedConsent = Object.freeze({
-    analytics_storage: "granted",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied"
-  });
+  const SESSION_REJECTION_KEY = "siteAnalyticsConsentSessionRejection";
+  const ANALYTICS_DISABLE_FLAG = `ga-disable-${MEASUREMENT_ID}`;
+  window[ANALYTICS_DISABLE_FLAG] = true;
 
-  window.dataLayer = Array.isArray(window.dataLayer) ? window.dataLayer : [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
-  window.gtag = gtag;
-
-  // The default is queued locally. No Google script or request is made until consent is granted.
-  window.gtag("consent", "default", deniedConsent);
-
-  let googleTagStarted = false;
+  let analyticsStarted = false;
   let consentPanel;
   let settingsTrigger = null;
   let currentChoice = readStoredChoice();
 
   function readStoredChoice() {
+    try {
+      if (window.sessionStorage.getItem(SESSION_REJECTION_KEY) === "rejected") return "rejected";
+    } catch {
+      // Continue to the persistent preference when session storage is unavailable.
+    }
+
     try {
       const choice = window.localStorage.getItem(CONSENT_STORAGE_KEY);
       return choice === "accepted" || choice === "rejected" ? choice : null;
@@ -42,34 +30,51 @@
   function saveChoice(choice) {
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
-      return true;
     } catch {
-      // Keep the current page usable when browser storage is unavailable.
+      if (choice === "rejected") {
+        try {
+          window.sessionStorage.setItem(SESSION_REJECTION_KEY, "rejected");
+          return true;
+        } catch {
+          try {
+            window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+            return true;
+          } catch {
+            // Keep analytics disabled on this document if no storage can retain rejection.
+          }
+        }
+      }
       return false;
     }
+
+    try {
+      window.sessionStorage.removeItem(SESSION_REJECTION_KEY);
+    } catch {
+      // A stale session rejection is fail-closed and takes precedence over acceptance.
+    }
+    return true;
   }
 
-  function updateConsent(choice) {
-    const consent = choice === "accepted" ? acceptedConsent : deniedConsent;
-    window.gtag("consent", "update", consent);
-  }
+  function loadAnalytics() {
+    if (analyticsStarted) return;
+    analyticsStarted = true;
+    window[ANALYTICS_DISABLE_FLAG] = false;
 
-  function hasGoogleTagScript() {
-    return Boolean(document.querySelector(`script[data-site-google-tag-id="${GOOGLE_TAG_ID}"]`));
-  }
-
-  function loadGoogleTag() {
-    if (googleTagStarted) return;
-    googleTagStarted = true;
-
+    window.dataLayer = Array.isArray(window.dataLayer) ? window.dataLayer : [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
     window.gtag("js", new Date());
-    window.gtag("config", GOOGLE_TAG_ID);
-    if (hasGoogleTagScript()) return;
+    window.gtag("config", MEASUREMENT_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
 
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`;
-    script.setAttribute("data-site-google-tag-id", GOOGLE_TAG_ID);
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+    script.setAttribute("data-site-ga4-measurement-id", MEASUREMENT_ID);
     (document.head || document.documentElement).appendChild(script);
   }
 
@@ -104,7 +109,7 @@
 
     if (accepted) {
       if (!choiceSaved) {
-        if (googleTagStarted) updateConsent("rejected");
+        window[ANALYTICS_DISABLE_FLAG] = true;
         clearAnalyticsCookies();
         closePanel();
         return;
@@ -115,8 +120,8 @@
       return;
     }
 
-    // An already loaded Google tag receives revocation before this document reloads.
-    if (googleTagStarted) updateConsent("rejected");
+    // The Google tag checks this flag before sending any further GA4 data.
+    window[ANALYTICS_DISABLE_FLAG] = true;
     clearAnalyticsCookies();
     closePanel();
     if (choiceSaved) window.location.reload();
@@ -178,8 +183,7 @@
     });
 
     if (currentChoice === "accepted") {
-      updateConsent("accepted");
-      loadGoogleTag();
+      loadAnalytics();
     } else if (currentChoice === "rejected") {
       clearAnalyticsCookies();
     } else {
