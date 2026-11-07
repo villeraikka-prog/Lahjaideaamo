@@ -1218,15 +1218,6 @@ body { background: var(--paper); }
 .home-page .hero-actions .button-primary:hover,.home-page .hero-actions .button-primary:focus-visible { background:#066d38; }
 .home-page .hero-actions .button-secondary { color:#344861; background:#fff; }
 .home-page .hero .affiliate-disclosure { margin-bottom:0; }
-.home-page .offer-comparison-toolbar { display:grid; grid-template-columns:minmax(180px,1.3fr) minmax(180px,1fr) minmax(160px,.85fr) minmax(200px,1fr); gap:12px; align-items:end; padding:15px; margin:0 0 16px; border:1px solid #e1e7f0; border-radius:14px; background:#fff; box-shadow:0 5px 16px rgba(34,55,82,.04); }
-.home-page .offer-comparison-control { display:grid; gap:6px; min-width:0; }
-.home-page .offer-comparison-control label { color:#3e5068; font-size:11px; font-weight:800; }
-.home-page .offer-comparison-control input,.home-page .offer-comparison-control select { width:100%; min-width:0; min-height:42px; padding:8px 10px; border:1px solid #d4ddea; border-radius:8px; background:#fff; color:#1d3049; font:inherit; font-size:12px; }
-.home-page .offer-comparison-control :focus-visible { outline:3px solid #b99bf3; outline-offset:2px; border-color:#7046bd; }
-.home-page .offer-compare-action { display:grid; gap:7px; justify-items:start; min-width:0; }
-.home-page .offer-compare-action .button { min-height:42px; gap:8px; padding:0 12px; background:#5630a8; }
-.home-page .offer-compare-action .button:disabled { cursor:not-allowed; opacity:.58; transform:none; }
-.home-page .offer-compare-action [role="status"] { margin:0; color:#626e80; font-size:10px; line-height:1.35; }
 .home-page .offer-comparison-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:stretch; }
 .home-page .offer-comparison-card { display:flex; min-width:0; flex-direction:column; padding:14px; border:1px solid #e3e9f2; border-top:3px solid #633acb; border-radius:14px; background:#fff; box-shadow:0 7px 18px rgba(34,55,82,.055); }
 .home-page .offer-comparison-card:nth-child(3n + 2) { border-top-color:#f2784d; }
@@ -1238,8 +1229,6 @@ body { background: var(--paper); }
 .home-page .offer-comparison-brand .brand-logo img { padding:2px; }
 .home-page .offer-comparison-kind { margin:0 0 3px; color:#69559b; font-size:8px; font-weight:850; letter-spacing:.04em; line-height:1.25; text-transform:uppercase; }
 .home-page .offer-comparison-brand h3 { margin:0; color:#192e47; font-size:14px; line-height:1.15; overflow-wrap:anywhere; }
-.home-page .offer-compare-select { display:flex; flex:0 0 auto; align-items:center; gap:4px; color:#514765; font-size:9px; font-weight:750; cursor:pointer; }
-.home-page .offer-compare-select input { width:16px; height:16px; accent-color:#633acb; }
 .home-page .offer-comparison-main { display:grid; gap:6px; margin:14px 0 9px; }
 .home-page .offer-comparison-main > span:first-child { color:#68778a; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
 .home-page .offer-comparison-main strong { color:#172b43; font-size:18px; line-height:1.13; letter-spacing:-.025em; }
@@ -1255,22 +1244,10 @@ body { background: var(--paper); }
 .home-page .offer-comparison-terms a { color:#5931a6; font-weight:750; }
 .home-page .offer-comparison-cta { display:flex; min-height:43px; align-items:center; justify-content:center; gap:6px; margin-top:auto; padding:8px 9px; border-radius:9px; background:#087a40; color:#fff; font-size:11px; font-weight:850; text-align:center; text-decoration:none; }
 .home-page .offer-comparison-cta:hover,.home-page .offer-comparison-cta:focus-visible { background:#066d38; }
-.home-page .offer-comparison-cta:focus-visible,.home-page .offer-compare-select input:focus-visible { outline:3px solid #b3e34d; outline-offset:2px; }
+.home-page .offer-comparison-cta:focus-visible { outline:3px solid #b3e34d; outline-offset:2px; }
 .home-page .offer-addons-disclosure { margin-top:14px; padding:12px 14px; border:1px solid #e5e9f0; border-radius:12px; background:#fff; }
 .home-page .offer-addons-disclosure summary { color:#4d2a91; font-size:12px; font-weight:850; cursor:pointer; }
 .home-page .offer-addons-disclosure > p { margin:8px 0 10px; color:#657286; font-size:11px; line-height:1.5; }
-.home-page .offer-compare-results { margin-top:19px; padding:16px; border:1px solid #d9ceea; border-radius:14px; background:#f8f5ff; }
-.home-page .offer-compare-results[hidden] { display:none !important; }
-.home-page .offer-compare-results > h3 { margin:0 0 12px; color:#352052; font-size:20px; }
-.home-page .offer-compare-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.home-page .offer-compare-result-card { min-width:0; padding:12px; border:1px solid #e4ddef; border-radius:10px; background:#fff; }
-.home-page .offer-compare-result-card h4 { margin:0 0 5px; color:#2f2148; font-size:16px; }
-.home-page .offer-compare-result-kind { margin:0 0 6px; color:#69559b; font-size:9px; font-weight:800; }
-.home-page .offer-compare-result-benefit { display:block; margin-bottom:9px; color:#182d46; font-size:13px; line-height:1.3; }
-.home-page .offer-compare-result-card dl { display:grid; margin:0; }
-.home-page .offer-compare-result-card dl > div { display:flex; justify-content:space-between; gap:9px; padding:6px 0; border-top:1px solid #eeeaf4; font-size:10px; }
-.home-page .offer-compare-result-card dt { color:#6b6177; }
-.home-page .offer-compare-result-card dd { margin:0; color:#332a3e; font-weight:750; text-align:right; }
 .home-page .offer-methodology-panel { margin-top:17px; padding:18px; border-radius:13px; background:#f0ebfa; }
 .home-page .offer-methodology-panel h3 { margin:0 0 7px; color:#342052; font-size:18px; }
 .home-page .offer-methodology-panel p,.home-page .offer-methodology-panel li { color:#514864; font-size:11px; line-height:1.5; }
@@ -1279,15 +1256,43 @@ body { background: var(--paper); }
 .home-page .offer-tool-link,.home-page .offer-learning-links a,.home-page .home-secondary-offers-link { color:#5630a8; font-size:11px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
 .home-page .offer-learning-links { display:flex; flex-wrap:wrap; gap:8px 17px; margin-top:12px; }
 .home-page .offer-learning-links a { line-height:1.45; }
-.home-page .home-secondary-offers-section { padding:27px 0 34px; background:linear-gradient(120deg,#eef4fc,#f5f2ff); border-top:1px solid #e5ebf2; }
-.home-page .home-secondary-offers-section .section-heading { margin-bottom:14px; }
-.home-page .home-secondary-offers-section .section-heading h2 { margin-bottom:7px; color:#21354e; font-size:clamp(23px,3vw,33px); }
-.home-page .home-secondary-offers-section .section-intro { max-width:690px; }
 .home-page .home-secondary-partner-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0 0 12px; }
-.home-page .home-secondary-partner-grid .home-deposit-feature { display:grid; grid-template-columns:minmax(120px,.55fr) minmax(0,1.45fr); align-items:center; gap:8px 12px; padding:13px; border-color:#e3e8f1; }
-.home-page .home-secondary-partner-grid .home-deposit-feature-brand { grid-row:1 / span 2; flex-direction:column; align-items:flex-start; }
-.home-page .home-secondary-partner-grid .home-deposit-feature-ref { grid-column:2; justify-self:start; }
+.home-page .home-secondary-partner-grid .home-deposit-feature { display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:8px; padding:13px; border-color:#e3e8f1; }
+.home-page .home-secondary-partner-grid .home-deposit-feature-brand { grid-row:auto; flex-direction:row; align-items:center; }
+.home-page .home-secondary-partner-grid .home-deposit-feature-copy,.home-page .home-secondary-partner-grid .home-deposit-feature-ref { grid-column:1; }
 .home-page .home-secondary-offers-link { display:inline-flex; min-height:42px; align-items:center; gap:8px; padding:0 13px; border-radius:8px; background:#fff; text-decoration:none; }
-@media (max-width:1100px) { .home-page .offer-comparison-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-page .offer-comparison-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-@media (max-width:760px) { .home-page .offer-comparison-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-page .home-secondary-partner-grid { grid-template-columns:1fr; } .home-page .home-secondary-partner-grid .home-deposit-feature { grid-template-columns:minmax(90px,.65fr) minmax(0,1.35fr); } .home-page .offer-compare-grid { grid-template-columns:1fr; } }
-@media (max-width:560px) { .home-page .hero-offer-summary { font-size:11px; } .home-page .hero-actions { align-items:stretch; } .home-page .hero-actions .button { justify-content:center; min-width:0; } .home-page .offer-comparison-toolbar { grid-template-columns:1fr; gap:10px; padding:12px; } .home-page .offer-compare-action { justify-items:stretch; } .home-page .offer-comparison-grid { grid-template-columns:1fr; gap:10px; } .home-page .offer-comparison-card { padding:14px; } .home-page .offer-comparison-main strong { font-size:20px; } .home-page .offer-addons-disclosure { padding:11px; } .home-page .offer-learning-links { display:grid; gap:9px; } .home-page .offer-methodology-panel { padding:14px; } .home-page .home-other-free-spins-section .section-heading h2 { font-size:clamp(24px,8vw,32px); } .home-page .home-secondary-partner-grid .home-deposit-feature { grid-template-columns:1fr; } .home-page .home-secondary-partner-grid .home-deposit-feature-brand { grid-row:auto; flex-direction:row; align-items:center; } .home-page .home-secondary-partner-grid .home-deposit-feature-copy { grid-column:1; } .home-page .home-secondary-partner-grid .home-deposit-feature-ref { grid-column:1; } }
+@media (max-width:1100px) { .home-page .offer-comparison-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px) { .home-page .offer-comparison-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-page .home-secondary-partner-grid { grid-template-columns:1fr; } }
+@media (max-width:560px) { .home-page .hero-offer-summary { font-size:11px; } .home-page .hero-actions { align-items:stretch; } .home-page .hero-actions .button { justify-content:center; min-width:0; } .home-page .offer-comparison-grid { grid-template-columns:1fr; gap:10px; } .home-page .offer-comparison-card { padding:14px; } .home-page .offer-comparison-main strong { font-size:20px; } .home-page .offer-addons-disclosure { padding:11px; } .home-page .offer-learning-links { display:grid; gap:9px; } .home-page .offer-methodology-panel { padding:14px; } .home-page .home-other-free-spins-section .section-heading h2 { font-size:clamp(24px,8vw,32px); } }
+
+/* Homepage: two aligned primary offer groups. */
+.home-page .home-offer-groups { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(0,1fr); align-items:start; gap:22px; }
+.home-page .home-offer-group { min-width:0; }
+.home-page .home-offer-group-heading { display:block; margin:0 0 12px; }
+.home-page .home-offer-group-heading h2 { max-width:100%; margin:0 0 7px; color:#12253f; font-size:clamp(23px,2.25vw,31px); line-height:1.12; }
+.home-page .home-offer-group-heading .eyebrow { margin-bottom:8px; }
+.home-page .home-offer-group-heading .section-intro { max-width:unset; margin:0; }
+.home-page .home-no-deposit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.home-page .home-no-deposit-grid .offer-comparison-card { padding:12px; }
+.home-page .home-primary-partner-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 10px; }
+.home-page .home-primary-partner-grid .home-deposit-feature { grid-template-columns:minmax(0,1fr); }
+.home-page .home-primary-partner-grid .home-deposit-feature-brand { grid-row:auto; flex-direction:row; align-items:center; }
+.home-page .home-primary-partner-grid .home-deposit-feature-copy,.home-page .home-primary-partner-grid .home-deposit-feature-ref { grid-column:1; }
+.home-page .home-partner-offer-group .home-secondary-offers-link { margin-top:2px; }
+@media (max-width:980px) { .home-page .home-offer-groups { grid-template-columns:minmax(0,1fr); gap:26px; } .home-page .home-no-deposit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px) { .home-page .home-primary-partner-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .home-page .home-no-deposit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .home-page .home-no-deposit-grid .offer-comparison-card { padding:12px; } .home-page .home-primary-partner-grid { grid-template-columns:minmax(0,1fr); } .home-page .home-primary-partner-grid .home-deposit-feature { grid-template-columns:minmax(0,1fr); } .home-page .home-primary-partner-grid .home-deposit-feature-brand { grid-row:auto; flex-direction:row; align-items:center; } }
+
+/* The base homepage comparison heading has a two-column heading layout;
+   the paired offer groups need a compact, stacked heading in each column. */
+.home-page .comparison-section .home-offer-group-heading { display:block; grid-template-columns:minmax(0,1fr); gap:0; margin:0 0 12px; }
+.home-page .comparison-section .home-offer-group-heading h2 { max-width:100%; margin:0 0 7px; color:#12253f; font-size:clamp(23px,2.25vw,31px); line-height:1.12; }
+.home-page .comparison-section .home-offer-group-heading .section-intro { max-width:unset; margin:0; }
+.home-page .comparison-section .home-no-deposit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.home-page .comparison-section .home-offer-groups,
+.home-page .comparison-section .home-offer-group,
+.home-page .comparison-section .home-no-deposit-grid,
+.home-page .comparison-section .home-primary-partner-grid { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+@media (max-width:560px) {
+  .home-page .comparison-section .home-no-deposit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

@@ -262,10 +262,11 @@ try {
   assert.match(homepageFeatures[1][2], /100 ilmaiskierrosta ensitalletuksella[\s\S]*Razor Ways[\s\S]*Minimitalletus 30\s*€/i);
   assert.match(homepageFeatures[2][2], /10 Superkierrosta[\s\S]*100 % bonus jopa 200\s*€[\s\S]*Ensimmäinen talletus 10\s*€ talletus[\s\S]*Toinen talletus 20\s*€ talletus/);
   const sportsbookCard = /<article class="home-deposit-feature home-sportsbook-feature" data-sportsbook-offer-id="ibet-sportsbook-50-free-bet">[\s\S]*?<\/article>/.exec(homepageHtml)?.[0] ?? "";
-  assert.ok(sportsbookCard, "Homepage must render the sportsbook offer as a fourth feature card");
+  assert.ok(sportsbookCard, "Homepage must render the iBet sportsbook offer as a separate feature card");
   const primaryBlockStart = homepageHtml.indexOf("<!-- HOME-PARTNERS:deposit-primary:START -->");
   const primaryBlockEnd = homepageHtml.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->");
-  assert.ok(homepageHtml.indexOf(sportsbookCard) > primaryBlockStart && homepageHtml.indexOf(sportsbookCard) < primaryBlockEnd, "Sportsbook card must remain inside the secondary homepage feature section");
+  assert.ok(homepageHtml.indexOf(sportsbookCard) > primaryBlockStart && homepageHtml.indexOf(sportsbookCard) < primaryBlockEnd, "Sportsbook card must be inside the first-view right-hand offer group");
+  assert.ok(homepageHtml.indexOf('<section class="home-offer-group home-partner-offer-group"') < primaryBlockStart, "Right-hand offer group must begin alongside the no-deposit group");
   assert.match(sportsbookCard, /VEDONLYÖNTIBONUS – ILMAISVETO[\s\S]*50\s*€ ilmaisveto[\s\S]*Uusille asiakkaille 50\s*€ ilmaisveto vedonlyöntiin\.[\s\S]*Vähintään 25\s*€ talletus ja vähintään yksi vedonlyöntiveto\./);
   assert.match(sportsbookCard, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"[\s\S]*rel="nofollow sponsored noopener noreferrer"[\s\S]*aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
   assert.doesNotMatch(homepageHtml, /home-sportsbook-section|home-sportsbook-grid|Vedonlyöntibonukset/);
@@ -286,7 +287,7 @@ try {
   assert.match(homepageHtml, /href="#ilmaiskierrokset"[^>]*>Vertaile tarjouksia/);
   assert.match(homepageHtml, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Avaa kierroslaskuri/);
   assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso talletusbonukset ja kumppanitarjoukset/);
-  assert.ok(homepageHtml.indexOf('<section class="comparison-section') < homepageHtml.indexOf('<section class="home-secondary-offers-section"'), "Secondary casino/sportsbook offers must follow the main comparison");
+  assert.doesNotMatch(homepageHtml, /home-secondary-offers-section/, "Homepage must not repeat the same partner offers in a lower section");
   const stylesheet = read("styles.css");
   assert.match(stylesheet, /\.partner-card-logo img\s*\{[^}]*object-fit:\s*contain/s, "Partner logos must preserve aspect ratio");
   assert.match(stylesheet, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.partner-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Partner grid must collapse to one mobile column");
@@ -317,4 +318,4 @@ function renderPartnersWithApp(casinoData, appSource) {
   return grids.map((grid) => grid.innerHTML).join("\n");
 }
 
-console.log("Partner validation passed: five ordered bonus cards, secondary partner/sportsbook offers, all 10 central homepage comparison records, exact affiliate anchors, offer details, full Boost exclusions, runtime/static rendering parity, and preserved SpinFever CTA.");
+console.log("Partner validation passed: five ordered bonus cards, aligned homepage partner offers, all 10 central homepage free-spin records, exact affiliate anchors, offer details, runtime/static parity, and preserved SpinFever CTA.");

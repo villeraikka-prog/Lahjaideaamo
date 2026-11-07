@@ -126,8 +126,9 @@ const staticSportsbookCard = [...staticHome.matchAll(/<article\b([^>]*)>([\s\S]*
 assert.ok(staticSportsbookCard?.[2].includes(expectedSportsbookHref), "Static sportsbook card must use its distinct central affiliate URL");
 const staticPrimaryStart = staticHome.indexOf("<!-- HOME-PARTNERS:deposit-primary:START -->");
 const staticPrimaryEnd = staticHome.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->");
-assert.ok(staticHome.indexOf(staticSportsbookCard[0]) > staticPrimaryStart && staticHome.indexOf(staticSportsbookCard[0]) < staticPrimaryEnd, "Static sportsbook card must remain in the secondary homepage feature section");
-assert.ok(staticHome.indexOf(staticHome.match(/<section class="home-secondary-offers-section"/)[0]) < staticHome.indexOf(staticSportsbookCard[0]), "Secondary offers must follow the primary comparison");
+assert.ok(staticHome.indexOf(staticSportsbookCard[0]) > staticPrimaryStart && staticHome.indexOf(staticSportsbookCard[0]) < staticPrimaryEnd, "Static sportsbook card must be inside the aligned first-view partner group");
+assert.ok(staticHome.indexOf('<section class="home-offer-group home-partner-offer-group"') < staticPrimaryStart, "Partner group must start alongside the primary no-deposit group");
+assert.ok(staticHome.indexOf(staticHome.match(/<details class="offer-addons-disclosure"/)[0]) > staticHome.indexOf(staticSportsbookCard[0]), "All partner offers must precede the secondary add-on details");
 assert.match(staticSportsbookCard[2], /rel="nofollow sponsored noopener noreferrer"/);
 assert.match(staticSportsbookCard[2], /aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
 assert.doesNotMatch(staticHome, /home-sportsbook-section|home-sportsbook-grid/, "Static homepage must not retain the duplicate sportsbook section");
@@ -172,4 +173,4 @@ const runtimePartners = new Map(partnerAttrs(bonusRuntime).map((match) => [
 assert.deepEqual([...runtimePartners.keys()], [...staticPartners.keys()], "Static and runtime partner sets must match");
 for (const [id, card] of staticPartners) assert.equal(runtimePartners.get(id), card, `${id}: static and runtime partner render differ`);
 
-console.log("Affiliate rendering passed: all 10 comparison offers use central destinations; SpinFever remains unchanged; iBet casino and sportsbook links remain distinct in the secondary homepage section; five casino bonus cards exclude the sportsbook free bet; static/runtime partner renderers match.");
+console.log("Affiliate rendering passed: all 10 central free-spin offers retain their destinations; Ninja, Boost and both iBet offers render in the aligned homepage group; five bonus-page cards exclude the sportsbook free bet; static/runtime partner renderers match.");

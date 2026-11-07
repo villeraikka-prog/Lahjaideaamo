@@ -54,20 +54,23 @@ assert.equal(addOnOffers.length, 5, "The separate add-on comparison must use the
 assert.equal(homepageCards.length, 10, "Homepage must render ten central comparison records across the two groups");
 assert.match(homepage, /<h1[^>]*>Ilmaiskierrokset\s*<em>ilman talletusta<\/em><\/h1>/);
 assert.match(homepage, /id="ilmaiskierrokset"[^>]*aria-labelledby="offer-comparison-title"/);
-assert.match(homepage, /<h2 id="offer-comparison-title">Vertaa viittä tarjousta<\/h2>/);
+assert.match(homepage, /<h2 id="offer-comparison-title">20 ilmaiskierrosta ilman talletusta<\/h2>/);
+assert.match(homepage, /<h2 id="home-partner-offers-title">Kasino- ja vedonlyöntitarjoukset<\/h2>/);
 assert.match(homepage, /id="offer-comparison-title"/);
 assert.match(homepage, /data-offer-group="no-deposit-free-spins"/);
 assert.match(homepage, /data-offer-group="deposit-linked-free-spins"/);
+assert.match(homepage, /<div class="home-offer-groups">[\s\S]*?<section class="home-offer-group home-no-deposit-group"[\s\S]*?<section class="home-offer-group home-partner-offer-group"/);
 assert.match(homepage, /Pääetu/);
 assert.match(homepage, /Erillinen lisäetu/);
 assert.match(homepage, /EI TALLETUSTA/);
+assert.doesNotMatch(homepage, /data-compare-offer|data-compare-selected|offer-comparison-controls|homepage-comparison\.js/);
+assert.doesNotMatch(homepage, /home-secondary-offers-section/);
 assert.match(homepage, /href="#ilmaiskierrokset"[^>]*>Vertaile tarjouksia/);
 assert.match(homepage, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Avaa kierroslaskuri/);
 assert.match(homepage, /href="\/kasinobonukset\/"[^>]*>Katso talletusbonukset ja kumppanitarjoukset/);
 assert.match(homepage, /Miten vertailemme ilmaiskierroksia/);
-assert.match(homepage, /Kierroksen arvoa ja kohdepeliä ei ole ilmoitettu kaikille tarjouksille/);
 assert.match(homepage, /Sivustolla on kumppanuuslinkkejä/);
-assert.match(homepage, /<script src="\/?homepage-comparison\.js" defer><\/script>/);
+assert.doesNotMatch(homepage, /<input[^>]+type="checkbox"[^>]*data-compare-offer/);
 assert.match(generator, /function renderHomepageComparisonOffer\(/);
 assert.match(generator, /offer\.affiliateDestinationPath/);
 
@@ -91,11 +94,12 @@ for (const offer of [...mainOffers, ...addOnOffers]) {
   }
 }
 
-assert.match(homepage, /<section class="home-secondary-offers-section"[\s\S]*?data-partner-id="ninjacasino"[\s\S]*?data-partner-id="boostcasino"[\s\S]*?data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"/);
+assert.match(homepage, /<section class="home-offer-group home-partner-offer-group"[\s\S]*?data-partner-id="ninjacasino"[\s\S]*?data-partner-id="boostcasino"[\s\S]*?data-partner-id="ibet"[\s\S]*?data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"/);
 assert.match(homepage, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk\/1\/"/);
 assert.match(homepage, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"/);
 assert.match(homepage, /data-casino-id="spinfever"/);
-assert.ok(homepage.indexOf('<section class="comparison-section') < homepage.indexOf('<section class="home-secondary-offers-section"'), "Secondary offers must not precede the main comparison");
+const primaryGroups = homepage.slice(homepage.indexOf('<div class="home-offer-groups">'), homepage.indexOf('<details class="offer-addons-disclosure"'));
+assert.ok(primaryGroups.includes('data-partner-id="ninjacasino"') && primaryGroups.includes('data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"'), "Partner offers must be inside the first aligned offer group");
 
 const bonusMeta = metadata(bonusPage, "/kasinobonukset/");
 assert.equal(bonusMeta.canonical, `${production}/kasinobonukset/`);
@@ -140,9 +144,11 @@ assert.match(calculator, /ei ole ennuste voitoista/);
 assert.match(calculator, /kuvitteellisia/);
 assert.match(calculator, /<script src="\/tyokalut\/ilmaiskierroslaskuri\/calculator\.js" defer><\/script>/);
 assert.match(css, /\.offer-comparison-grid/);
-assert.match(css, /\.offer-compare-grid/);
+assert.match(css, /\.home-offer-groups\s*\{[^}]*grid-template-columns:minmax\(0,1\.58fr\) minmax\(0,1fr\)/);
+assert.match(css, /\.home-no-deposit-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+assert.match(css, /\.home-primary-partner-grid\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(css, /@media\s*\(max-width:\s*760px\)/);
 assert.match(css, /@media\s*\(max-width:\s*560px\)/);
 assert.doesNotMatch(homepage, /data-offer-headline="[^"]*odotettu voitto/i);
 
-console.log("Content presentation passed: 5 main and 5 separate add-on records, central CTA mapping, secondary partner offers, distinct page metadata/canonicals, article-tool links, and calculator caveats.");
+console.log("Content presentation passed: aligned homepage offer groups, 5 main and 5 separate add-on records, central CTA mapping, distinct page metadata/canonicals, article-tool links, and calculator caveats.");
