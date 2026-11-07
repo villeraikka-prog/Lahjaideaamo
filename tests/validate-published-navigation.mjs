@@ -63,7 +63,7 @@ function pagePath(route) {
   return route === "/" ? "index.html" : path.join(route.slice(1), "index.html");
 }
 
-assert.equal(publishedRoutes.length, 18, "The shared route source must define all 18 published pages");
+assert.equal(publishedRoutes.length, 19, "The shared route source must define all 19 published pages");
 assert.equal(Object.keys(baseline).length, publishedRoutes.length, "Navigation baseline must cover every published page");
 
 let scannedLinks = 0;

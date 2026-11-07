@@ -535,6 +535,42 @@ function renderHomeNoDepositOffer(casino, offer, prefix) {
   return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><a class="home-quick-offer-link" href="#offer-${escapeHtml(casino.id)}"><span class="home-quick-offer-mark">${renderLogo(casino, prefix)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span></a><a class="home-quick-offer-ref" href="${escapeHtml(casino.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(homepageOfferLinkLabel(casino))}">Hyödynnä tarjous ↗</a><span class="home-quick-offer-badge">EI TALLETUSTA</span></li>`;
 }
 
+function renderHomepageComparisonOffer(casino, offer, prefix) {
+  const affiliateDestination = String(offer.affiliateDestinationPath || "").split(".")
+    .reduce((value, key) => value?.[key], casino);
+  if (!affiliateDestination) throw new Error(`No affiliate URL found for homepage offer ${offer.id}.`);
+  const noDeposit = offer.depositRequiredForMainOffer === false;
+  const relatedDepositOffer = noDeposit ? offerRecords.find((item) => item.casinoId === casino.id && item.placement === "deposit-add-on") : null;
+  const offerLabel = noDeposit ? "Ilmaiskierrokset ilman talletusta" : "Talletukseen sidotut ilmaiskierrokset";
+  const offerHeadline = noDeposit
+    ? `${offer.freeSpins} ilmaiskierrosta ilman talletusta`
+    : `${offer.freeSpins} ilmaiskierrosta talletuksen yhteydessä`;
+  const minimumDeposit = offer.minimumDeposit === null ? "Ei ilmoitettu" : formatPreciseMoney(offer.minimumDeposit);
+  const wagering = offer.officialCampaignTermsVerified === true && Number.isFinite(offer.wageringMultiplier)
+    ? `${offer.wageringMultiplier}x`
+    : "Ei ilmoitettu kampanjakohtaisesti";
+  const winCap = offer.maxWin === null ? "Ei ilmoitettu" : formatPreciseMoney(offer.maxWin);
+  const expires = Number.isFinite(offer.expirationDays) ? `${offer.expirationDays} päivää` : "Ei ilmoitettu";
+  const eligible = offer.newCustomersOnly === true ? "Vain uusille asiakkaille" : offer.newCustomersOnly === false ? "Ei rajattu tässä tiedossa" : "Ei ilmoitettu";
+  const spinValue = offer.spinValue === null ? "" : formatSpinValue(offer.spinValue);
+  const game = offer.gameName || "";
+  const depositLabel = noDeposit ? "Ei vaadita" : "Kyllä";
+  const terms = offer.termsSource?.url
+    ? `<p class="offer-comparison-terms"><a href="${escapeHtml(offer.termsSource.url)}" target="_blank" rel="noopener noreferrer">Operaattorin yleiset ehdot</a><span> eivät ole tämän kampanjan omat ehdot.</span></p>`
+    : "";
+  const refLabel = `Katso ${casino.name} -tarjouksen saatavuus ja ehdot operaattorin sivulla`;
+  const fact = (label, value) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+  const searchable = `${casino.name} ${offerLabel} ${offerHeadline} ${offer.gameName || ""}`.toLocaleLowerCase("fi-FI");
+  return `
+      <article class="offer-comparison-card" id="offer-${escapeHtml(offer.id)}" data-offer-comparison-card data-offer-id="${escapeHtml(offer.id)}" data-offer-kind="${escapeHtml(offer.offerType)}" data-offer-search="${escapeHtml(searchable)}" data-offer-name="${escapeHtml(casino.name)}" data-offer-spins="${escapeHtml(offer.freeSpins)}" data-offer-group="${noDeposit ? "no-deposit-free-spins" : "deposit-linked-free-spins"}" data-offer-label="${escapeHtml(offerLabel)}" data-offer-headline="${escapeHtml(offerHeadline)}" data-offer-spin-value="${escapeHtml(spinValue)}" data-offer-game="${escapeHtml(game)}" data-offer-deposit="${escapeHtml(depositLabel)}" data-offer-minimum-deposit="${escapeHtml(noDeposit ? "Ei vaadita" : minimumDeposit)}" data-offer-wagering="${escapeHtml(wagering)}" data-offer-win-cap="${escapeHtml(winCap)}" data-offer-expiration="${escapeHtml(expires)}">
+        <div class="offer-comparison-card-top"><div class="offer-comparison-brand">${renderLogo(casino, prefix)}<div><p class="offer-comparison-kind">${escapeHtml(offerLabel)}</p><h3>${escapeHtml(casino.name)}</h3></div></div><label class="offer-compare-select"><input type="checkbox" value="${escapeHtml(offer.id)}" data-compare-offer aria-label="Valitse ${escapeHtml(casino.name)} vertailuun"><span>Vertaa</span></label></div>
+        <div class="offer-comparison-main"><span>${noDeposit ? "Pääetu" : "Erillinen lisäetu"}</span><strong>${escapeHtml(offerHeadline)}</strong><span class="offer-comparison-deposit-badge">${noDeposit ? "EI TALLETUSTA" : `Vähintään ${escapeHtml(minimumDeposit)} talletus`}</span></div>
+${noDeposit ? `        <p class="offer-comparison-secondary"><strong>Erillinen lisäetu:</strong> ${relatedDepositOffer ? `${relatedDepositOffer.freeSpins} ilmaiskierrosta` : "Talletukseen sidottua lisäetua ei ole ilmoitettu."}${relatedDepositOffer?.minimumDeposit !== null && relatedDepositOffer?.minimumDeposit !== undefined ? ` · Minimitalletus ${formatPreciseMoney(relatedDepositOffer.minimumDeposit)}` : ""}</p>\n` : ""}
+        <details class="offer-comparison-details"><summary>Tarjouksen tiedot</summary><dl>${fact("Kierrosmäärä", `${offer.freeSpins} kierrosta`)}${fact("Kierroksen arvo", offer.spinValue === null ? "Ei ilmoitettu" : formatSpinValue(offer.spinValue))}${fact("Kohdepeli", offer.gameName || "Ei ilmoitettu")}${fact("Minimitalletus", noDeposit ? "Ei vaadita" : minimumDeposit)}${fact("Kierrätysvaatimus", wagering)}${fact("Voittokatto", winCap)}${fact("Voimassaoloaika", expires)}${fact("Kenelle", eligible)}</dl>${terms}</details>
+        <a class="offer-comparison-cta" href="${escapeHtml(affiliateDestination)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(refLabel)}">Katso tarjous <span aria-hidden="true">↗</span></a>
+      </article>`;
+}
+
 function replaceGeneratedCards(html, group, cards, markerPrefix = "OFFER-CARDS") {
   const startMarker = `<!-- ${markerPrefix}:${group}:START -->`;
   const endMarker = `<!-- ${markerPrefix}:${group}:END -->`;
@@ -554,27 +590,23 @@ async function renderPage(relativePath, pageType) {
   const pageCasinos = casinos.filter((casino) => casino.displayEnabled
     && (!casino.pageTypes || casino.pageTypes.includes(pageType)));
   if (relativePath === "index.html") {
-    for (const group of ["no-deposit", "review"]) {
-      const offers = group === "no-deposit"
-        ? pageCasinos.filter((casino) => casino.category === "free-spins-no-deposit")
-        : pageCasinos.filter((casino) => casino.category === "free-spins-review");
-      const cards = offers.map((casino) => renderCard(casino, prefix)).join("\n").replace(/^[\t ]+$/gm, "");
-      html = replaceGeneratedCards(html, group, cards);
-    }
-    const mainNoDepositOffers = offerRecords.filter((offer) => offer.placement === "main"
-      && offer.offerType === "no-deposit-free-spins" && offer.depositRequiredForMainOffer === false);
-    const quickOffers = mainNoDepositOffers.map((offer) => {
+    const comparisonOffers = offerRecords.filter((offer) => ["main", "deposit-add-on"].includes(offer.placement)
+      && ["no-deposit-free-spins", "deposit-linked-free-spins"].includes(offer.offerType)
+      && offer.displayEnabled !== false);
+    const mainOffers = comparisonOffers.filter((offer) => offer.depositRequiredForMainOffer === false).map((offer) => {
       const casino = pageCasinos.find((item) => item.id === offer.casinoId);
       if (!casino) throw new Error(`No home casino record found for ${offer.id}.`);
-      return renderHomeNoDepositOffer(casino, offer, prefix);
+      return renderHomepageComparisonOffer(casino, offer, prefix);
     }).join("\n");
-    html = replaceGeneratedCards(html, "no-deposit", quickOffers, "HOME-OFFERS");
-    const noDepositCasinoIds = new Set(mainNoDepositOffers.map((offer) => offer.casinoId));
-    const noDepositCount = noDepositCasinoIds.size;
-    const spinCounts = [...new Set(mainNoDepositOffers.map((offer) => offer.freeSpins).filter(Number.isFinite))];
-    const spinText = spinCounts.length === 1 ? `${spinCounts[0]} ilmaiskierrosta` : "ilmaiskierroksia";
-    html = html.replace(/(<(?:span|strong)\b[^>]*data-no-deposit-count[^>]*>)[\s\S]*?(<\/(?:span|strong)>)/, `$1${String(noDepositCount).padStart(2, "0")} tarjousta$2`);
-    html = html.replace(/(<(?:span|strong)\b[^>]*data-no-deposit-spin-count[^>]*>)[\s\S]*?(<\/(?:span|strong)>)/, `$1${escapeHtml(spinText)}$2`);
+    const addOnOffers = comparisonOffers.filter((offer) => offer.depositRequiredForMainOffer === true).map((offer) => {
+      const casino = pageCasinos.find((item) => item.id === offer.casinoId);
+      if (!casino) throw new Error(`No home casino record found for ${offer.id}.`);
+      return renderHomepageComparisonOffer(casino, offer, prefix);
+    }).join("\n");
+    html = replaceGeneratedCards(html, "no-deposit", mainOffers, "OFFER-COMPARISON");
+    html = replaceGeneratedCards(html, "deposit-add-on", addOnOffers, "OFFER-COMPARISON");
+    const review = pageCasinos.filter((casino) => casino.category === "free-spins-review");
+    html = replaceGeneratedCards(html, "review", review.map((casino) => renderCard(casino, prefix)).join("\n").replace(/^[\t ]+$/gm, ""));
     const primary = [
       ...rankedDepositPartners().filter((partner) => partner.depositOfferPriority <= 3)
         .map((partner) => renderHomeDepositFeature(partner, prefix)),

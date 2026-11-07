@@ -143,7 +143,7 @@ for (const expected of expectedGames) {
   assert.match(html, new RegExp(`<h1>${expected.h1.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\/h1>`));
   assert.doesNotMatch(html, /<iframe\b/i, `${expected.title} embed is lazy-loaded`);
   assert.doesNotMatch(html, /<meta\s+name="robots"[^>]*\bnoindex\b/i, `${expected.title} remains indexable`);
-  assert.match(html, /class="nav-link nav-link-active" aria-current="page">Kokeile pelejä<\/a>/);
+  assert.match(html, /class="nav-link nav-link-active" aria-current="page">Demopelit<\/a>/);
   assert.match(html, /data-play-demo/);
   assert.match(html, /data-play-demo-center/);
   assert.match(html, /data-play-guide/);

@@ -350,16 +350,32 @@ function validateAffiliateBaseline() {
     depositOffers: Array.isArray(casino.depositOffers) ? casino.depositOffers.map((offer) => offer.referralUrl ?? null) : null
   }]));
   assert.equal(JSON.stringify(sourceTargets), JSON.stringify(baseline.sourceTargets), "A central affiliate URL or its offer mapping changed");
-  const preservedHomepageIds = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
+  const preservedHomepageIds = new Set(["spinfever"]);
   const homepageCtas = extractCtas(path.join(root, "index.html"), "/").filter(({ casinoId }) => preservedHomepageIds.has(casinoId));
   const expectedHomepageCtas = baseline.ctas.filter((cta) => cta.route === "/" && preservedHomepageIds.has(cta.casinoId));
-  assert.equal(homepageCtas.length, expectedHomepageCtas.length, "Homepage offer CTA count changed");
+  assert.equal(homepageCtas.length, expectedHomepageCtas.length, "SpinFever homepage CTA count changed");
   for (const expected of expectedHomepageCtas) {
     const actual = homepageCtas.find((cta) => cta.casinoId === expected.casinoId);
     assert.ok(actual, `${expected.casinoId}: homepage CTA is missing`);
     for (const field of ["href", "target", "rel"]) assert.equal(actual[field], expected[field], `${expected.casinoId}: homepage CTA ${field} changed`);
     const casino = data.casinos.find(({ id }) => id === expected.casinoId);
-    assert.equal(actual.label, `Katso tarjous: ${casino.name} ↗`, `${expected.casinoId}: homepage CTA should name its destination`);
+    assert.equal(actual.label, `Katso tarjous: ${casino.name} ↗`, `${expected.casinoId}: secondary homepage CTA should name its destination`);
+  }
+  const homepage = readFileSync(path.join(root, "index.html"), "utf8");
+  const comparisonCards = [...homepage.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
+    .filter((match) => /\bclass="[^"]*\boffer-comparison-card\b/.test(match[1]));
+  const comparisonOffers = data.offerRecords.filter((offer) => ["main", "deposit-add-on"].includes(offer.placement)
+    && ["no-deposit-free-spins", "deposit-linked-free-spins"].includes(offer.offerType));
+  assert.equal(comparisonCards.length, comparisonOffers.length, "Homepage comparison cards must represent all central main/add-on offer records");
+  for (const offer of comparisonOffers) {
+    const casino = data.casinos.find(({ id }) => id === offer.casinoId);
+    const card = comparisonCards.find((match) => /\bdata-offer-id="([^"]+)"/.exec(match[1])?.[1] === offer.id);
+    assert.ok(card, `${offer.id}: homepage comparison card is missing`);
+    const cta = /<a\b([^>]*\bclass="[^"]*\boffer-comparison-cta[^"]*"[^>]*)>([\s\S]*?)<\/a>/.exec(card[2]);
+    assert.ok(cta, `${offer.id}: homepage comparison CTA is missing`);
+    assert.equal(/\bhref="([^"]+)"/.exec(cta[1])?.[1], resolvePath(casino, offer.affiliateDestinationPath), `${offer.id}: comparison CTA must use its central destination mapping`);
+    assert.equal(/\btarget="([^"]+)"/.exec(cta[1])?.[1], "_blank");
+    assert.equal(/\brel="([^"]+)"/.exec(cta[1])?.[1], "nofollow sponsored noopener noreferrer");
   }
   assert.equal(extractCtas(path.join(root, "kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus landing must not show legacy category offer CTAs");
   const partnerCtas = extractPartnerCtas(path.join(root, "kasinobonukset/index.html"));
@@ -406,4 +422,4 @@ changed = clone();
 changed[1].offerType = "no-deposit-free-spins";
 mustReject(changed, "Reject a deposit add-on that contradicts the no-deposit offer classification");
 
-console.log(`Offer model passed: ${data.offerRecords.length} offer records; the six homepage legacy CTAs and five central casino-partner CTAs are preserved and validated.`);
+console.log(`Offer model passed: ${data.offerRecords.length} offer records; 10 central homepage comparison destinations, SpinFever's legacy CTA, and five central casino-partner CTAs are validated.`);

@@ -27,13 +27,13 @@
       },
       {
         "href": "artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -123,13 +123,13 @@
       },
       {
         "href": "../artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -219,13 +219,13 @@
       },
       {
         "href": "./",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -303,13 +303,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -387,13 +387,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -471,13 +471,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -555,13 +555,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -639,13 +639,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -723,13 +723,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -807,13 +807,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -891,13 +891,13 @@
       },
       {
         "href": "../",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link",
         "ariaCurrent": null
       }
@@ -975,13 +975,13 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       }
@@ -1065,13 +1065,13 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       }
@@ -1155,13 +1155,13 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       }
@@ -1245,13 +1245,13 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       }
@@ -1335,13 +1335,13 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       }
@@ -1425,13 +1425,13 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
       }
@@ -1515,15 +1515,105 @@
       },
       {
         "href": "/artikkelit/",
-        "text": "Artikkelit",
+        "text": "Oppaat",
         "class": "nav-link",
         "ariaCurrent": null
       },
       {
         "href": "/demopelit/",
-        "text": "Kokeile pelejä",
+        "text": "Demopelit",
         "class": "nav-link nav-link-active",
         "ariaCurrent": "page"
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "#cookie-settings",
+        "text": "Evästeasetukset",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/tyokalut/ilmaiskierroslaskuri/": {
+    "site-nav": [
+      {
+        "href": "/#ilmaiskierrokset",
+        "text": "Ilmaiskierrokset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Oppaat",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Demopelit",
+        "class": "nav-link",
+        "ariaCurrent": null
       }
     ],
     "footer-links": [

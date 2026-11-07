@@ -23,8 +23,11 @@ const expectedLogos = {
 
 function cardMarkup(html, id) {
   const card = [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
-    .find((match) => /\bclass="[^"]*\bcasino-card\b/.test(match[1])
-      && new RegExp(`\\bdata-casino-id="${id}"`).test(match[1]));
+    .find((match) => {
+      if (id === "spinfever") return /\bclass="[^"]*\bcasino-card\b/.test(match[1]) && /\bdata-casino-id="spinfever"/.test(match[1]);
+      const record = { spinokkio: "spinokkio-no-deposit-spins", pottila: "pottila-no-deposit-spins", bigwin: "bigwin-no-deposit-spins", pelikaani: "pelikaani-no-deposit-spins", pelikioski: "pelikioski-no-deposit-spins" }[id];
+      return /\bclass="[^"]*\boffer-comparison-card\b/.test(match[1]) && new RegExp(`\\bdata-offer-id="${record}"`).test(match[1]);
+    });
   assert.ok(card, `${id}: homepage casino card is missing`);
   return card[0];
 }
@@ -120,7 +123,7 @@ assertHomepageImagePathsExist(staticHome, "static homepage");
 assertLocalImageFiles();
 
 const runtimeHome = renderAtRuntime();
-for (const id of Object.keys(expectedLogos)) assertLogo(runtimeHome, id, "app.js runtime");
+assertLogo(runtimeHome, "spinfever", "app.js fallback runtime");
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "homepage-image-render-"));
 try {

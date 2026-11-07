@@ -102,6 +102,12 @@ function extractLegacyCtas(html, route) {
   return ctas;
 }
 
+function extractComparisonCards(html) {
+  return [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
+    .filter((match) => /\bclass="[^"]*\boffer-comparison-card\b/.test(match[1]))
+    .map((match) => ({ id: /\bdata-offer-id="([^"]+)"/.exec(match[1])?.[1] ?? "", html: match[0] }));
+}
+
 function assertOldCtasUnchanged(actual, route, allowedIds = null) {
   const expectedCtas = baseline.ctas.filter((cta) => cta.route === route && (!allowedIds || allowedIds.has(cta.casinoId)));
   assert.equal(actual.length, expectedCtas.length, `${route}: old CTA count changed`);
@@ -163,7 +169,7 @@ for (const [id, values] of Object.entries(expected)) {
   }
 }
 
-const homepageLegacyCtaIds = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
+const homepageLegacyCtaIds = new Set(["spinfever"]);
 assertOldCtasUnchanged(extractLegacyCtas(read("index.html"), "/"), "/", homepageLegacyCtaIds);
 assert.equal(extractLegacyCtas(read("kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus page must not render the legacy category casino cards");
 
@@ -259,19 +265,28 @@ try {
   assert.ok(sportsbookCard, "Homepage must render the sportsbook offer as a fourth feature card");
   const primaryBlockStart = homepageHtml.indexOf("<!-- HOME-PARTNERS:deposit-primary:START -->");
   const primaryBlockEnd = homepageHtml.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->");
-  assert.ok(homepageHtml.indexOf(sportsbookCard) > primaryBlockStart && homepageHtml.indexOf(sportsbookCard) < primaryBlockEnd, "Sportsbook card must be inside the first homepage deposit feature grid");
+  assert.ok(homepageHtml.indexOf(sportsbookCard) > primaryBlockStart && homepageHtml.indexOf(sportsbookCard) < primaryBlockEnd, "Sportsbook card must remain inside the secondary homepage feature section");
   assert.match(sportsbookCard, /VEDONLYÖNTIBONUS – ILMAISVETO[\s\S]*50\s*€ ilmaisveto[\s\S]*Uusille asiakkaille 50\s*€ ilmaisveto vedonlyöntiin\.[\s\S]*Vähintään 25\s*€ talletus ja vähintään yksi vedonlyöntiveto\./);
   assert.match(sportsbookCard, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"[\s\S]*rel="nofollow sponsored noopener noreferrer"[\s\S]*aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
   assert.doesNotMatch(homepageHtml, /home-sportsbook-section|home-sportsbook-grid|Vedonlyöntibonukset/);
-  assert.match(homepageHtml, /data-no-deposit-count>05 tarjousta/);
+  const expectedHomepageOffers = data.offerRecords.filter((offer) => ["main", "deposit-add-on"].includes(offer.placement)
+    && ["no-deposit-free-spins", "deposit-linked-free-spins"].includes(offer.offerType));
+  const homepageComparisonCards = extractComparisonCards(homepageHtml);
+  assert.equal(homepageComparisonCards.length, expectedHomepageOffers.length, "Homepage comparison must render every central main/add-on offer");
   assert.deepEqual(
-    [...homepageHtml.matchAll(/<li class="home-quick-offer" data-home-offer-id="([^"]+)">/g)].map((match) => match[1]),
+    homepageComparisonCards.filter(({ id }) => data.offerRecords.find((offer) => offer.id === id)?.placement === "main").map(({ id }) => id),
     ["spinokkio-no-deposit-spins", "pottila-no-deposit-spins", "bigwin-no-deposit-spins", "pelikaani-no-deposit-spins", "pelikioski-no-deposit-spins"],
-    "Homepage discovery card must render the five central no-deposit offers"
+    "Homepage comparison must retain the five main no-deposit offers"
   );
-  assert.equal([...homepageHtml.matchAll(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g)].length, 5, "Homepage must retain all five no-deposit casino cards");
-  assert.match(homepageHtml, /href="\/#ilmaiskierrokset"[^>]*>Katso kaikki ilmaiskierrokset/);
-  assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso talletukseen liittyvät tarjoukset/);
+  for (const offer of expectedHomepageOffers) {
+    const card = homepageComparisonCards.find(({ id }) => id === offer.id);
+    assert.ok(card, `${offer.id}: homepage comparison card missing`);
+    assert.match(card.html, offer.depositRequiredForMainOffer === false ? /EI TALLETUSTA/ : /Erillinen lisäetu/);
+  }
+  assert.match(homepageHtml, /href="#ilmaiskierrokset"[^>]*>Vertaile tarjouksia/);
+  assert.match(homepageHtml, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Avaa kierroslaskuri/);
+  assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso talletusbonukset ja kumppanitarjoukset/);
+  assert.ok(homepageHtml.indexOf('<section class="comparison-section') < homepageHtml.indexOf('<section class="home-secondary-offers-section"'), "Secondary casino/sportsbook offers must follow the main comparison");
   const stylesheet = read("styles.css");
   assert.match(stylesheet, /\.partner-card-logo img\s*\{[^}]*object-fit:\s*contain/s, "Partner logos must preserve aspect ratio");
   assert.match(stylesheet, /@media\s*\(max-width:\s*720px\)[\s\S]*?\.partner-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Partner grid must collapse to one mobile column");
@@ -302,4 +317,4 @@ function renderPartnersWithApp(casinoData, appSource) {
   return grids.map((grid) => grid.innerHTML).join("\n");
 }
 
-console.log("Partner validation passed: five ordered casino bonus cards, four homepage deposit/sportsbook feature cards, all five no-deposit cards, exact affiliate anchors, offer details, full Boost exclusions, runtime/static rendering parity, and preserved homepage CTAs.");
+console.log("Partner validation passed: five ordered bonus cards, secondary partner/sportsbook offers, all 10 central homepage comparison records, exact affiliate anchors, offer details, full Boost exclusions, runtime/static rendering parity, and preserved SpinFever CTA.");

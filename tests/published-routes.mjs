@@ -18,7 +18,8 @@ export const publishedRoutes = Object.freeze([
   "/demopelit/sweet-bonanza/",
   "/demopelit/gates-of-olympus-2500/",
   "/demopelit/big-bamboo-2/",
-  "/demopelit/money-train-5/"
+  "/demopelit/money-train-5/",
+  "/tyokalut/ilmaiskierroslaskuri/"
 ]);
 
 export const unfinishedPikakasinotRoutes = Object.freeze([

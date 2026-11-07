@@ -20,7 +20,7 @@ const expectedPartnerHrefs = new Map([
   ["luckywins", "https://playluckywins.com/jba908bb9"]
 ]);
 const expectedSportsbookHref = "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/";
-const preservedHomepageCtas = new Set(["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski", "spinfever"]);
+const preservedHomepageCtas = new Set(["spinfever"]);
 const partnerAttrs = (html) => [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
   .filter((match) => /\bclass="[^"]*\bpartner-card\b/.test(match[1]));
 
@@ -47,6 +47,37 @@ function assertHomepageCtas(actual, context) {
   }
 }
 
+function comparisonCards(html) {
+  return [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
+    .filter((match) => /\bclass="[^"]*\boffer-comparison-card\b/.test(match[1]))
+    .map((match) => ({
+      id: /\bdata-offer-id="([^"]+)"/.exec(match[1])?.[1],
+      html: match[0],
+      cta: /<a\b([^>]*\bclass="[^"]*\boffer-comparison-cta[^"]*"[^>]*)>([\s\S]*?)<\/a>/.exec(match[2])
+    }));
+}
+
+function assertComparisonOffers(html, context) {
+  const expected = sourceData.offerRecords.filter((offer) => ["main", "deposit-add-on"].includes(offer.placement)
+    && ["no-deposit-free-spins", "deposit-linked-free-spins"].includes(offer.offerType));
+  const cards = comparisonCards(html);
+  assert.equal(cards.length, expected.length, `${context}: central comparison offer count changed`);
+  for (const offer of expected) {
+    const casino = sourceData.casinos.find(({ id }) => id === offer.casinoId);
+    const card = cards.find(({ id }) => id === offer.id);
+    assert.ok(card, `${context}: comparison card ${offer.id} is missing`);
+    const destination = String(offer.affiliateDestinationPath).split(".").reduce((value, key) => value?.[key], casino);
+    assert.ok(destination, `${offer.id}: central affiliate destination is unresolved`);
+    assert.ok(card.cta, `${context}: ${offer.id} CTA is missing`);
+    assert.equal(/\bhref="([^"]+)"/.exec(card.cta[1])?.[1], destination, `${offer.id}: comparison CTA destination changed`);
+    assert.equal(/\btarget="([^"]+)"/.exec(card.cta[1])?.[1], "_blank");
+    assert.equal(/\brel="([^"]+)"/.exec(card.cta[1])?.[1], "nofollow sponsored noopener noreferrer");
+    assert.match(card.cta[1], /aria-label="Katso .+ saatavuus ja ehdot operaattorin sivulla"/);
+    assert.match(card.cta[2], /Katso tarjous/);
+    assert.match(card.html, new RegExp(`data-offer-group="${offer.depositRequiredForMainOffer === false ? "no-deposit-free-spins" : "deposit-linked-free-spins"}"`));
+  }
+}
+
 function assertPartnerCtas(html, context) {
   const cards = partnerAttrs(html);
   assert.equal(cards.length, 5, `${context}: expected exactly five casino deposit partner cards`);
@@ -67,7 +98,6 @@ function assertPartnerCtas(html, context) {
 
 function renderApp(pageType) {
   const legacyGrids = pageType === "home" ? new Map([
-    ["#no-deposit-grid", { innerHTML: "", querySelector: () => null }],
     ["#review-grid", { innerHTML: "", querySelector: () => null }]
   ]) : new Map();
   const partnerGrids = ["deposit-primary", "deposit-secondary"].map((partnerGroup) => ({ dataset: { partnerGroup }, innerHTML: "", querySelector: () => null }));
@@ -87,16 +117,17 @@ function renderApp(pageType) {
 
 const staticHome = read("index.html");
 assertHomepageCtas(extractLegacyCtas(staticHome, "/"), "current static HTML");
+assertComparisonOffers(staticHome, "current static HTML");
 assert.equal(extractLegacyCtas(read("kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Current bonus landing must not render old category CTAs");
 assertPartnerCtas(read("kasinobonukset/index.html"), "current static HTML");
-assert.match(staticHome, /data-no-deposit-count>05 tarjousta/);
-assert.equal([...staticHome.matchAll(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g)].length, 5, "All five no-deposit cards must remain on the homepage");
+assert.equal(comparisonCards(staticHome).filter(({ id }) => sourceData.offerRecords.find((offer) => offer.id === id)?.placement === "main").length, 5, "All five main no-deposit offers must remain in the homepage comparison");
 assert.match(staticHome, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"[\s\S]*?href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"/);
 const staticSportsbookCard = [...staticHome.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].find((match) => match[1].includes('data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"'));
 assert.ok(staticSportsbookCard?.[2].includes(expectedSportsbookHref), "Static sportsbook card must use its distinct central affiliate URL");
 const staticPrimaryStart = staticHome.indexOf("<!-- HOME-PARTNERS:deposit-primary:START -->");
 const staticPrimaryEnd = staticHome.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->");
-assert.ok(staticHome.indexOf(staticSportsbookCard[0]) > staticPrimaryStart && staticHome.indexOf(staticSportsbookCard[0]) < staticPrimaryEnd, "Static sportsbook card must be in the primary deposit feature grid");
+assert.ok(staticHome.indexOf(staticSportsbookCard[0]) > staticPrimaryStart && staticHome.indexOf(staticSportsbookCard[0]) < staticPrimaryEnd, "Static sportsbook card must remain in the secondary homepage feature section");
+assert.ok(staticHome.indexOf(staticHome.match(/<section class="home-secondary-offers-section"/)[0]) < staticHome.indexOf(staticSportsbookCard[0]), "Secondary offers must follow the primary comparison");
 assert.match(staticSportsbookCard[2], /rel="nofollow sponsored noopener noreferrer"/);
 assert.match(staticSportsbookCard[2], /aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla"/);
 assert.doesNotMatch(staticHome, /home-sportsbook-section|home-sportsbook-grid/, "Static homepage must not retain the duplicate sportsbook section");
@@ -126,6 +157,7 @@ try {
   const generatedHome = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const generatedBonus = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
   assertHomepageCtas(extractLegacyCtas(generatedHome, "/"), "static renderer with a simulated commercialLinksEnabled=false flag");
+  assertComparisonOffers(generatedHome, "static renderer");
   assertPartnerCtas(generatedBonus, "static renderer");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
@@ -140,4 +172,4 @@ const runtimePartners = new Map(partnerAttrs(bonusRuntime).map((match) => [
 assert.deepEqual([...runtimePartners.keys()], [...staticPartners.keys()], "Static and runtime partner sets must match");
 for (const [id, card] of staticPartners) assert.equal(runtimePartners.get(id), card, `${id}: static and runtime partner render differ`);
 
-console.log("Affiliate rendering passed: five no-deposit offers and SpinFever remain unchanged; iBet casino and sportsbook cards use their distinct central URLs in the homepage feature grid; five casino bonus cards exclude the sportsbook free bet; static/runtime renderers match.");
+console.log("Affiliate rendering passed: all 10 comparison offers use central destinations; SpinFever remains unchanged; iBet casino and sportsbook links remain distinct in the secondary homepage section; five casino bonus cards exclude the sportsbook free bet; static/runtime partner renderers match.");
