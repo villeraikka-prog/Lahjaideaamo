@@ -63,7 +63,7 @@ function pagePath(route) {
   return route === "/" ? "index.html" : path.join(route.slice(1), "index.html");
 }
 
-assert.equal(publishedRoutes.length, 19, "The shared route source must define all 19 published pages");
+assert.equal(publishedRoutes.length, 20, "The shared route source must define all 20 published pages");
 assert.equal(Object.keys(baseline).length, publishedRoutes.length, "Navigation baseline must cover every published page");
 
 let scannedLinks = 0;
@@ -91,6 +91,9 @@ for (const route of publishedRoutes) {
     assert.notEqual(freeLink.class, "nav-link nav-link-active", "Bonus page must not mark Ilmaiskierrokset as active");
   }
   const footer = current["footer-links"] ?? [];
+  const sitemapLink = footer.find((link) => link.text === "Sivukartta");
+  assert.ok(sitemapLink, `${route}: footer must link to the HTML sitemap`);
+  assert.equal(sitemapLink.href, "/sivukartta/", `${route}: HTML sitemap footer target is incorrect`);
   const affiliateDisclosureLinks = footer.filter((link) => link.href === "/#affiliate-disclosure");
   assert.ok(affiliateDisclosureLinks.length <= 1, `${route}: footer must not duplicate the affiliate disclosure destination`);
   if (affiliateDisclosureLinks.length === 1) {

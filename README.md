@@ -20,6 +20,8 @@ Then open <http://127.0.0.1:4173/>.
 - Referral URLs are rendered as ordinary links using the stored destinations and are not disabled by a page-level setting. Any campaign pause is handled in the affiliate service; do not change or copy referral URLs into the normalized offer rows.
 - Supplied logo assets are included under `assets/logos/` using the paths in the data file. The UI shows a neutral fallback if an asset is ever missing.
 - `robots.txt`, the canonical URL and the sitemap entry point to the Cloudflare Pages proof-of-concept URL.
+- The human-readable HTML sitemap is available at `/sivukartta/` and lists every intended canonical page.
+- IndexNow submissions are manual and explicit: after a meaningful publication, run `node scripts/submit-indexnow.mjs`. Use `node scripts/submit-indexnow.mjs --dry-run` to inspect the payload without sending it. The public root key file verifies this host. IndexNow notifies Bing and other participating search engines; it does not notify Google and does not guarantee indexing. It is not run during builds.
 - Google Analytics 4 is loaded directly with `gtag.js` and measurement ID `G-TPTMFMGYHQ`, only after the visitor's saved analytics acceptance. GTM and Consent Mode are not used by this implementation.
 - Consent is stored in first-party local storage. If a rejection cannot overwrite an earlier acceptance, a temporary session-level denial takes precedence. Rejecting or withdrawing consent disables the Google tag, clears visible GA4 `_ga` cookies, and reloads without loading the analytics script. The standard GA4 config sends the page view; site code does not send a separate manual `page_view` event.
 
