@@ -257,7 +257,14 @@ try {
   assert.doesNotMatch(bonusHtml, /Coolbet|OlyBet|data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/i, "Bonus landing must exclude legacy and no-deposit offers");
   const homepageHtml = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const homepageFeatures = [...homepageHtml.matchAll(/<article class="home-deposit-feature" data-partner-id="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(homepageFeatures.map((match) => match[1]), ["ninjacasino", "boostcasino", "ibet"], "Homepage must feature Ninja, Boost, and iBet casino offers in priority order");
+  const featuredHomepageRecords = data.offerRecords.filter((offer) => offer.placement === "partner-card"
+    && (offer.offerType === "sportsbook-deposit-bonus"
+      || offer.offerType === "deposit-required-free-spins"
+      || offer.presentationType === "ibet-casino-two-stage"));
+  const featuredHomepageIds = [...new Set(featuredHomepageRecords.map((offer) => offer.casinoId))]
+    .sort((a, b) => (data.casinos.find((casino) => casino.id === a)?.depositOfferPriority ?? Number.MAX_SAFE_INTEGER)
+      - (data.casinos.find((casino) => casino.id === b)?.depositOfferPriority ?? Number.MAX_SAFE_INTEGER));
+  assert.deepEqual(homepageFeatures.map((match) => match[1]), featuredHomepageIds, "Homepage partner cards must follow supported offer types in central data");
   assert.match(homepageFeatures[0][2], /Jopa 200 % vedonlyöntibonus[\s\S]*10\s*€ talletus[\s\S]*10\s*€ bonus[\s\S]*20\s*€ talletus[\s\S]*30\s*€ bonus[\s\S]*30\s*€ talletus[\s\S]*60\s*€ bonus[\s\S]*urheiluvedonlyöntiin/i);
   assert.match(homepageFeatures[1][2], /100 ilmaiskierrosta ensitalletuksella[\s\S]*Razor Ways[\s\S]*Minimitalletus 30\s*€/i);
   assert.match(homepageFeatures[2][2], /10 Superkierrosta[\s\S]*100 % bonus jopa 200\s*€[\s\S]*Ensimmäinen talletus 10\s*€ talletus[\s\S]*Toinen talletus 20\s*€ talletus/);
@@ -276,16 +283,19 @@ try {
   assert.equal(homepageComparisonCards.length, expectedHomepageOffers.length, "Homepage comparison must render every central main/add-on offer");
   assert.deepEqual(
     homepageComparisonCards.filter(({ id }) => data.offerRecords.find((offer) => offer.id === id)?.placement === "main").map(({ id }) => id),
-    ["spinokkio-no-deposit-spins", "pottila-no-deposit-spins", "bigwin-no-deposit-spins", "pelikaani-no-deposit-spins", "pelikioski-no-deposit-spins"],
-    "Homepage comparison must retain the five main no-deposit offers"
+    [...expectedHomepageOffers].filter((offer) => offer.placement === "main").map((offer) => offer.id),
+    "Homepage main offers must follow central data"
   );
   for (const offer of expectedHomepageOffers) {
     const card = homepageComparisonCards.find(({ id }) => id === offer.id);
     assert.ok(card, `${offer.id}: homepage comparison card missing`);
     assert.match(card.html, offer.depositRequiredForMainOffer === false ? /EI TALLETUSTA/ : /Erillinen lisäetu/);
   }
-  assert.match(homepageHtml, /href="#ilmaiskierrokset"[^>]*>Vertaile tarjouksia/);
-  assert.match(homepageHtml, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Avaa kierroslaskuri/);
+  assert.match(homepageHtml, /href="#ilmaiskierrokset"/);
+  assert.match(homepageHtml, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Laske kierrosten nimellisarvo ja kierrätysvaatimus/);
+  assert.match(homepageHtml, /<h1 id="no-deposit-offers-title">Ilmaiskierrokset ilman talletusta<\/h1>/);
+  assert.match(homepageHtml, /<h2 id="home-partner-offers-title">Muut tarjoukset<\/h2>/);
+  assert.doesNotMatch(homepageHtml, /<section class="hero"|hero-slot-machine|Vertaile tarjouksia|Vertaa viittä tarjousta|Viisi tarjousta samalla pääedulla/);
   assert.match(homepageHtml, /href="\/kasinobonukset\/"[^>]*>Katso talletusbonukset ja kumppanitarjoukset/);
   assert.doesNotMatch(homepageHtml, /home-secondary-offers-section/, "Homepage must not repeat the same partner offers in a lower section");
   const stylesheet = read("styles.css");

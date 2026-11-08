@@ -13,6 +13,7 @@ const { casinos, offerRecords } = dataContext.window.CASINO_DATA;
 const homepage = read("index.html");
 const bonusPage = read("kasinobonukset/index.html");
 const generator = read("scripts/render-offers.mjs");
+const app = read("app.js");
 const css = read("styles.css");
 const resolvePath = (object, reference) => String(reference || "").split(".").reduce((value, key) => value?.[key], object);
 const articles = [
@@ -49,14 +50,15 @@ function metadata(html, route) {
 const mainOffers = offerRecords.filter((offer) => offer.placement === "main" && offer.offerType === "no-deposit-free-spins");
 const addOnOffers = offerRecords.filter((offer) => offer.placement === "deposit-add-on" && offer.offerType === "deposit-linked-free-spins");
 const homepageCards = cardsIn(homepage);
-assert.equal(mainOffers.length, 5, "The main comparison must use the five intended no-deposit offers");
-assert.equal(addOnOffers.length, 5, "The separate add-on comparison must use the five central add-on offers");
-assert.equal(homepageCards.length, 10, "Homepage must render ten central comparison records across the two groups");
-assert.match(homepage, /<h1[^>]*>Ilmaiskierrokset\s*<em>ilman talletusta<\/em><\/h1>/);
-assert.match(homepage, /id="ilmaiskierrokset"[^>]*aria-labelledby="offer-comparison-title"/);
-assert.match(homepage, /<h2 id="offer-comparison-title">20 ilmaiskierrosta ilman talletusta<\/h2>/);
-assert.match(homepage, /<h2 id="home-partner-offers-title">Kasino- ja vedonlyöntitarjoukset<\/h2>/);
-assert.match(homepage, /id="offer-comparison-title"/);
+assert.ok(mainOffers.length > 0, "Central data must contain a main no-deposit offer");
+assert.ok(addOnOffers.length > 0, "Central data must contain a deposit-linked add-on");
+assert.equal(homepageCards.length, mainOffers.length + addOnOffers.length, "Homepage offer cards must match central offer records");
+assert.match(homepage, /<h1 id="no-deposit-offers-title">Ilmaiskierrokset ilman talletusta<\/h1>/);
+assert.match(homepage, /<section class="comparison-section section-space offer-section" id="ilmaiskierrokset" aria-label="Tarjoukset">/);
+assert.match(homepage, /<h2 id="home-partner-offers-title">Muut tarjoukset<\/h2>/);
+assert.doesNotMatch(homepage, /<section class="hero"|hero-slot-machine|hero-offer-summary|hero-actions/);
+assert.doesNotMatch(homepage, /\b(?:viisi|5) tarjousta|\b20 ilmaiskierroksen tarjousta|\b20 ilmaiskierrosta ilman talletusta<\/h[12]>/i);
+assert.doesNotMatch(homepage, /"@type"\s*:\s*"ItemList"/);
 assert.match(homepage, /data-offer-group="no-deposit-free-spins"/);
 assert.match(homepage, /data-offer-group="deposit-linked-free-spins"/);
 assert.match(homepage, /<div class="home-offer-groups">[\s\S]*?<section class="home-offer-group home-no-deposit-group"[\s\S]*?<section class="home-offer-group home-partner-offer-group"/);
@@ -65,14 +67,17 @@ assert.match(homepage, /Erillinen lisäetu/);
 assert.match(homepage, /EI TALLETUSTA/);
 assert.doesNotMatch(homepage, /data-compare-offer|data-compare-selected|offer-comparison-controls|homepage-comparison\.js/);
 assert.doesNotMatch(homepage, /home-secondary-offers-section/);
-assert.match(homepage, /href="#ilmaiskierrokset"[^>]*>Vertaile tarjouksia/);
-assert.match(homepage, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Avaa kierroslaskuri/);
+assert.doesNotMatch(homepage, /Vertaile tarjouksia|Vertaa viittä tarjousta|Viisi tarjousta samalla pääedulla/);
+assert.match(homepage, /href="\/tyokalut\/ilmaiskierroslaskuri\/"[^>]*>Laske kierrosten nimellisarvo ja kierrätysvaatimus/);
 assert.match(homepage, /href="\/kasinobonukset\/"[^>]*>Katso talletusbonukset ja kumppanitarjoukset/);
 assert.match(homepage, /Miten vertailemme ilmaiskierroksia/);
 assert.match(homepage, /Sivustolla on kumppanuuslinkkejä/);
 assert.doesNotMatch(homepage, /<input[^>]+type="checkbox"[^>]*data-compare-offer/);
 assert.match(generator, /function renderHomepageComparisonOffer\(/);
 assert.match(generator, /offer\.affiliateDestinationPath/);
+assert.match(generator, /function homepageDepositPartners\(\)/);
+assert.match(generator, /offer\.placement === "partner-card"[\s\S]*offer\.offerType === "sportsbook-deposit-bonus"[\s\S]*offer\.offerType === "deposit-required-free-spins"[\s\S]*offer\.presentationType === "ibet-casino-two-stage"/);
+assert.match(app, /function homepageDepositPartners\(\)/);
 
 for (const offer of [...mainOffers, ...addOnOffers]) {
   const casino = casinos.find((record) => record.id === offer.casinoId);
@@ -94,7 +99,13 @@ for (const offer of [...mainOffers, ...addOnOffers]) {
   }
 }
 
-assert.match(homepage, /<section class="home-offer-group home-partner-offer-group"[\s\S]*?data-partner-id="ninjacasino"[\s\S]*?data-partner-id="boostcasino"[\s\S]*?data-partner-id="ibet"[\s\S]*?data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"/);
+const featuredPartnerRecords = offerRecords.filter((offer) => offer.placement === "partner-card"
+  && (offer.offerType === "sportsbook-deposit-bonus"
+    || offer.offerType === "deposit-required-free-spins"
+    || offer.presentationType === "ibet-casino-two-stage"));
+const partnerGroup = homepage.slice(homepage.indexOf('<section class="home-offer-group home-partner-offer-group"'), homepage.indexOf("<!-- HOME-PARTNERS:deposit-primary:END -->"));
+for (const offer of featuredPartnerRecords) assert.ok(partnerGroup.includes(`data-partner-id="${offer.casinoId}"`), `${offer.id}: featured partner card must be selected from central offer data`);
+assert.match(partnerGroup, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"/);
 assert.match(homepage, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk\/1\/"/);
 assert.match(homepage, /href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"/);
 assert.match(homepage, /data-casino-id="spinfever"/);
@@ -151,4 +162,4 @@ assert.match(css, /@media\s*\(max-width:\s*760px\)/);
 assert.match(css, /@media\s*\(max-width:\s*560px\)/);
 assert.doesNotMatch(homepage, /data-offer-headline="[^"]*odotettu voitto/i);
 
-console.log("Content presentation passed: aligned homepage offer groups, 5 main and 5 separate add-on records, central CTA mapping, distinct page metadata/canonicals, article-tool links, and calculator caveats.");
+console.log("Content presentation passed: campaign-agnostic homepage headings, data-driven offer groups, central CTA mapping, distinct page metadata/canonicals, article-tool links, and calculator caveats.");

@@ -76,12 +76,8 @@ function assertLocalImageFiles() {
   }
 }
 
-function assertHeroLoadingPolicy(html, context) {
-  const hero = html.match(/<div class="hero-visual">([\s\S]*?)<\/div>/)?.[1];
-  assert.ok(hero, `${context}: hero image wrapper is missing`);
-  assert.match(hero, /<source\b[^>]*srcset="assets\/hero-slot-machine-384\.webp 384w, assets\/hero-slot-machine-768\.webp 768w"/);
-  assert.match(hero, /<img\b[^>]*src="assets\/hero-slot-machine\.png"[^>]*width="1536"[^>]*height="1024"[^>]*fetchpriority="high"[^>]*decoding="async"/);
-  assert.doesNotMatch(hero, /loading="lazy"/, `${context}: LCP hero image must not be lazy-loaded`);
+function assertHomepageHasNoHero(html, context) {
+  assert.doesNotMatch(html, /<section\b[^>]*class="[^"]*\bhero\b|hero-slot-machine|hero-offer-summary|hero-actions/, `${context}: redundant homepage hero must remain removed`);
 }
 
 function assertHomepageImagePathsExist(html, context) {
@@ -100,7 +96,8 @@ function renderAtRuntime() {
   const grids = new Map([
     ["#no-deposit-grid", { innerHTML: "", querySelector: () => null }],
     ["#review-grid", { innerHTML: "", querySelector: () => null }],
-    ["#deposit-grid", { innerHTML: "", querySelector: () => null }]
+    ["#deposit-grid", { innerHTML: "", querySelector: () => null }],
+    ['[data-home-partners="deposit-primary"]', { innerHTML: "", querySelector: () => null }]
   ]);
   const document = {
     documentElement: { dataset: { pageType: "home", assetPrefix: "" }, lang: "" },
@@ -118,7 +115,7 @@ function renderAtRuntime() {
 
 const staticHome = read("index.html");
 for (const id of Object.keys(expectedLogos)) assertLogo(staticHome, id, "static homepage");
-assertHeroLoadingPolicy(staticHome, "static homepage");
+assertHomepageHasNoHero(staticHome, "static homepage");
 assertHomepageImagePathsExist(staticHome, "static homepage");
 assertLocalImageFiles();
 
@@ -135,10 +132,10 @@ try {
   execFileSync(process.execPath, [path.join(tempRoot, "scripts/render-offers.mjs")], { cwd: tempRoot, stdio: "ignore" });
   const generatedHome = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   for (const id of Object.keys(expectedLogos)) assertLogo(generatedHome, id, "static generator");
-  assertHeroLoadingPolicy(generatedHome, "static generator");
+  assertHomepageHasNoHero(generatedHome, "static generator");
   assertHomepageImagePathsExist(generatedHome, "static generator");
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
 }
 
-console.log("Homepage image validation passed: four WebP sources, six historical dimensions, SpinFever lazy loading, eager high-priority hero, existing local assets, static generation, and app.js runtime rendering.");
+console.log("Homepage image validation passed: four WebP logo sources, six historical dimensions, SpinFever lazy loading, no homepage hero imagery, existing local assets, static generation, and app.js runtime rendering.");

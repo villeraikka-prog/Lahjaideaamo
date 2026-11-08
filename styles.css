@@ -608,19 +608,7 @@ body { background: var(--paper); }
 .home-page .nav-link:hover, .home-page .nav-link:focus-visible { background: #f0ebff; color: #5730b5; }
 .home-page .nav-link-active { color: #fff; background: #633acb; }
 .home-page .nav-link-active:hover, .home-page .nav-link-active:focus-visible { color: #fff; background: #512bac; }
-.home-page .hero {
-  padding: 16px 0 14px;
-  background: linear-gradient(112deg, #fff 0%, #f5f9ff 54%, #eaf3fc 100%);
-  border-bottom: 0;
-}
-.home-page .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 25px; align-items: center; }
-.home-page .hero-copy h1 { max-width: 650px; margin-bottom: 10px; color: var(--ink); font-size: clamp(40px, 4.8vw, 64px); line-height: .98; }
-.home-page h1 em, .home-page h2 em { color: inherit; font-family: inherit; font-weight: inherit; font-style: normal; letter-spacing: inherit; }
-.home-page .hero-lede { max-width: 550px; margin-bottom: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
-.home-page .hero .affiliate-disclosure, .bonus-landing .bonus-hero .affiliate-disclosure { margin-top: 10px; color: #56677e; font-size: 12px; line-height: 1.5; }
-.home-page .hero-visual { min-height: 205px; display: grid; place-items: center; position: relative; }
-.home-page .hero-visual::before { content: ""; position: absolute; width: min(88%, 280px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #e5dbff 0%, #e9f2ff 62%, rgba(233,242,255,0) 70%); }
-.home-page .hero-visual img { position: relative; z-index: 1; display: block; width: min(100%, 370px); max-height: 230px; object-fit: contain; filter: drop-shadow(0 15px 16px rgba(38,54,79,.12)); }
+.home-page .affiliate-disclosure, .bonus-landing .bonus-hero .affiliate-disclosure { margin-top: 10px; color: #56677e; font-size: 12px; line-height: 1.5; }
 .home-page .home-highlights { padding: 0 0 10px; }
 .home-page .home-highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; background: #fff; border: 1px solid #e8eef5; border-radius: 15px; box-shadow: 0 7px 18px rgba(34,55,82,.05); }
 .home-page .home-highlight { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 13px 18px; }
@@ -721,22 +709,12 @@ body { background: var(--paper); }
 }
 
 @media (max-width: 900px) {
-  .home-page .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr); gap: 15px; }
-  .home-page .hero-visual { min-height: 175px; }
-  .home-page .hero-visual img { max-height: 190px; }
   .home-page .home-highlight { gap: 8px; padding: 12px; }
   .home-page .comparison-section .section-heading { gap: 15px; }
   .home-page .home-section-aside { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
 
 @media (max-width: 720px) {
-  .home-page .hero { padding: 10px 0 8px; }
-  .home-page .hero-grid { grid-template-columns: minmax(0, 1fr) 108px; gap: 6px; }
-  .home-page .hero-copy h1 { margin-bottom: 7px; font-size: clamp(27px, 7.8vw, 36px); }
-  .home-page .hero-lede { font-size: 11px; }
-  .home-page .hero .affiliate-disclosure { margin-top: 7px; font-size: 12px; }
-  .home-page .hero-visual { min-height: 100px; }
-  .home-page .hero-visual img { width: 122px; max-height: 118px; }
   .home-page .home-highlight-grid { border-radius: 12px; }
   .home-page .home-highlight { align-items: flex-start; flex-direction: column; gap: 6px; padding: 9px 8px; }
   .home-page .home-highlight-icon { width: 29px; height: 29px; flex-basis: 29px; font-size: 9px; }
@@ -756,12 +734,6 @@ body { background: var(--paper); }
   .home-page .good-to-know-grid { grid-template-columns: 1fr; }
   .home-page .home-responsible { padding: 31px 0 28px; }
   .home-page .responsible-points { grid-template-columns: 1fr; gap: 8px; margin-top: 17px; }
-}
-
-@media (max-width: 380px) {
-  .home-page .hero-grid { grid-template-columns: minmax(0, 1fr) 84px; gap: 4px; }
-  .home-page .hero-copy h1 { font-size: 26px; }
-  .home-page .hero-visual img { width: 96px; }
 }
 
 /* Editorial article library */
@@ -1229,14 +1201,7 @@ body { background: var(--paper); }
   .sitemap-group { padding: 19px 18px; }
 }
 
-/* Homepage offer comparison, fed by the central offerRecords renderer. */
-.home-page .hero-offer-summary { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; margin:12px 0 13px; color:#596a80; font-size:12px; }
-.home-page .hero-offer-summary strong { color:#5630a8; font-size:15px; }
-.home-page .hero-actions { gap:9px; margin:0 0 11px; }
-.home-page .hero-actions .button-primary { background:#087a40; box-shadow:0 5px 13px rgba(8,122,64,.13); }
-.home-page .hero-actions .button-primary:hover,.home-page .hero-actions .button-primary:focus-visible { background:#066d38; }
-.home-page .hero-actions .button-secondary { color:#344861; background:#fff; }
-.home-page .hero .affiliate-disclosure { margin-bottom:0; }
+/* Homepage offer cards, fed by the central offerRecords renderer. */
 .home-page .offer-comparison-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:stretch; }
 .home-page .offer-comparison-card { display:flex; min-width:0; flex-direction:column; padding:14px; border:1px solid #e3e9f2; border-top:3px solid #633acb; border-radius:14px; background:#fff; box-shadow:0 7px 18px rgba(34,55,82,.055); }
 .home-page .offer-comparison-card:nth-child(3n + 2) { border-top-color:#f2784d; }
@@ -1282,13 +1247,13 @@ body { background: var(--paper); }
 .home-page .home-secondary-offers-link { display:inline-flex; min-height:42px; align-items:center; gap:8px; padding:0 13px; border-radius:8px; background:#fff; text-decoration:none; }
 @media (max-width:1100px) { .home-page .offer-comparison-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:760px) { .home-page .offer-comparison-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-page .home-secondary-partner-grid { grid-template-columns:1fr; } }
-@media (max-width:560px) { .home-page .hero-offer-summary { font-size:11px; } .home-page .hero-actions { align-items:stretch; } .home-page .hero-actions .button { justify-content:center; min-width:0; } .home-page .offer-comparison-grid { grid-template-columns:1fr; gap:10px; } .home-page .offer-comparison-card { padding:14px; } .home-page .offer-comparison-main strong { font-size:20px; } .home-page .offer-addons-disclosure { padding:11px; } .home-page .offer-learning-links { display:grid; gap:9px; } .home-page .offer-methodology-panel { padding:14px; } .home-page .home-other-free-spins-section .section-heading h2 { font-size:clamp(24px,8vw,32px); } }
+@media (max-width:560px) { .home-page .offer-comparison-grid { grid-template-columns:1fr; gap:10px; } .home-page .offer-comparison-card { padding:14px; } .home-page .offer-comparison-main strong { font-size:20px; } .home-page .offer-addons-disclosure { padding:11px; } .home-page .offer-learning-links { display:grid; gap:9px; } .home-page .offer-methodology-panel { padding:14px; } .home-page .home-other-free-spins-section .section-heading h2 { font-size:clamp(24px,8vw,32px); } }
 
 /* Homepage: two aligned primary offer groups. */
 .home-page .home-offer-groups { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(0,1fr); align-items:start; gap:22px; }
 .home-page .home-offer-group { min-width:0; }
 .home-page .home-offer-group-heading { display:block; margin:0 0 12px; }
-.home-page .home-offer-group-heading h2 { max-width:100%; margin:0 0 7px; color:#12253f; font-size:clamp(23px,2.25vw,31px); line-height:1.12; }
+.home-page .home-offer-group-heading h1,.home-page .home-offer-group-heading h2 { max-width:100%; margin:0 0 7px; color:#12253f; font-size:clamp(23px,2.25vw,31px); line-height:1.12; }
 .home-page .home-offer-group-heading .eyebrow { margin-bottom:8px; }
 .home-page .home-offer-group-heading .section-intro { max-width:unset; margin:0; }
 .home-page .home-no-deposit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
@@ -1305,7 +1270,7 @@ body { background: var(--paper); }
 /* The base homepage comparison heading has a two-column heading layout;
    the paired offer groups need a compact, stacked heading in each column. */
 .home-page .comparison-section .home-offer-group-heading { display:block; grid-template-columns:minmax(0,1fr); gap:0; margin:0 0 12px; }
-.home-page .comparison-section .home-offer-group-heading h2 { max-width:100%; margin:0 0 7px; color:#12253f; font-size:clamp(23px,2.25vw,31px); line-height:1.12; }
+.home-page .comparison-section .home-offer-group-heading h1,.home-page .comparison-section .home-offer-group-heading h2 { max-width:100%; margin:0 0 7px; color:#12253f; font-size:clamp(23px,2.25vw,31px); line-height:1.12; }
 .home-page .comparison-section .home-offer-group-heading .section-intro { max-width:unset; margin:0; }
 .home-page .comparison-section .home-no-deposit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .home-page .comparison-section .home-offer-groups,

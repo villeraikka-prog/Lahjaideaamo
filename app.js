@@ -465,6 +465,16 @@
       .sort((a, b) => a.depositOfferPriority - b.depositOfferPriority);
   }
 
+  function homepageDepositPartners() {
+    const featuredPartnerIds = new Set((data.offerRecords || [])
+      .filter((offer) => offer.placement === "partner-card"
+        && (offer.offerType === "sportsbook-deposit-bonus"
+          || offer.offerType === "deposit-required-free-spins"
+          || offer.presentationType === "ibet-casino-two-stage"))
+      .map((offer) => offer.casinoId));
+    return rankedDepositPartners().filter((partner) => featuredPartnerIds.has(partner.id));
+  }
+
   function homepageOfferLinkLabel(casino) {
     const genitiveNames = {
       spinokkio: "Spinokkion",
@@ -502,9 +512,7 @@
   function renderHomeDepositFeatures() {
     const grid = $(`[data-home-partners="deposit-primary"]`);
     if (!grid || grid.querySelector(".home-deposit-feature")) return;
-    const casinoFeatures = rankedDepositPartners()
-      .filter((partner) => partner.depositOfferPriority <= 3)
-      .map(renderHomeDepositFeature);
+    const casinoFeatures = homepageDepositPartners().map(renderHomeDepositFeature);
     grid.innerHTML = [...casinoFeatures, renderHomeSportsbookOffers()].filter(Boolean).join("\n");
   }
 

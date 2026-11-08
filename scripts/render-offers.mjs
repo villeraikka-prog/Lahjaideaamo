@@ -469,6 +469,16 @@ function rankedDepositPartners() {
     .sort((a, b) => a.depositOfferPriority - b.depositOfferPriority);
 }
 
+function homepageDepositPartners() {
+  const featuredPartnerIds = new Set(offerRecords
+    .filter((offer) => offer.placement === "partner-card"
+      && (offer.offerType === "sportsbook-deposit-bonus"
+        || offer.offerType === "deposit-required-free-spins"
+        || offer.presentationType === "ibet-casino-two-stage"))
+    .map((offer) => offer.casinoId));
+  return rankedDepositPartners().filter((partner) => featuredPartnerIds.has(partner.id));
+}
+
 function homepageOfferLinkLabel(casino) {
   const genitiveNames = {
     spinokkio: "Spinokkion",
@@ -607,8 +617,7 @@ async function renderPage(relativePath, pageType) {
     const review = pageCasinos.filter((casino) => casino.category === "free-spins-review");
     html = replaceGeneratedCards(html, "review", review.map((casino) => renderCard(casino, prefix)).join("\n").replace(/^[\t ]+$/gm, ""));
     const primary = [
-      ...rankedDepositPartners().filter((partner) => partner.depositOfferPriority <= 3)
-        .map((partner) => renderHomeDepositFeature(partner, prefix)),
+      ...homepageDepositPartners().map((partner) => renderHomeDepositFeature(partner, prefix)),
       renderHomeSportsbookOffers(prefix)
     ].filter(Boolean).join("\n");
     html = replaceGeneratedCards(html, "deposit-primary", primary, "HOME-PARTNERS");

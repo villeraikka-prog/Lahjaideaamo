@@ -120,7 +120,10 @@ assertHomepageCtas(extractLegacyCtas(staticHome, "/"), "current static HTML");
 assertComparisonOffers(staticHome, "current static HTML");
 assert.equal(extractLegacyCtas(read("kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Current bonus landing must not render old category CTAs");
 assertPartnerCtas(read("kasinobonukset/index.html"), "current static HTML");
-assert.equal(comparisonCards(staticHome).filter(({ id }) => sourceData.offerRecords.find((offer) => offer.id === id)?.placement === "main").length, 5, "All five main no-deposit offers must remain in the homepage comparison");
+const centralMainNoDepositCount = sourceData.offerRecords.filter((offer) => offer.placement === "main"
+  && offer.offerType === "no-deposit-free-spins"
+  && offer.depositRequiredForMainOffer === false).length;
+assert.equal(comparisonCards(staticHome).filter(({ id }) => sourceData.offerRecords.find((offer) => offer.id === id)?.placement === "main").length, centralMainNoDepositCount, "All central main no-deposit offers must remain in the homepage group");
 assert.match(staticHome, /data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"[\s\S]*?href="https:\/\/record\.ibetaffiliates\.com\/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk\/1\/"/);
 const staticSportsbookCard = [...staticHome.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].find((match) => match[1].includes('data-sportsbook-offer-id="ibet-sportsbook-50-free-bet"'));
 assert.ok(staticSportsbookCard?.[2].includes(expectedSportsbookHref), "Static sportsbook card must use its distinct central affiliate URL");

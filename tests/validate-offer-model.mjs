@@ -422,4 +422,4 @@ changed = clone();
 changed[1].offerType = "no-deposit-free-spins";
 mustReject(changed, "Reject a deposit add-on that contradicts the no-deposit offer classification");
 
-console.log(`Offer model passed: ${data.offerRecords.length} offer records; 10 central homepage comparison destinations, SpinFever's legacy CTA, and five central casino-partner CTAs are validated.`);
+console.log(`Offer model passed: ${data.offerRecords.length} offer records; central homepage offer destinations, SpinFever's legacy CTA, and active casino-partner CTAs are validated.`);
