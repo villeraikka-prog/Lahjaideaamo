@@ -20,6 +20,10 @@ assert.ok(publishedRoutes.includes(sitemapRoute));
 assert.match(robots, /User-agent:\s*\*\s*Allow:\s*\//i, "Robots must allow public crawling");
 assert.match(robots, new RegExp(`Sitemap:\\s*${siteOrigin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\/sitemap\\.xml`, "i"), "Robots must declare the production XML sitemap");
 assert.doesNotMatch(robots, /^Disallow:\s*\/$/im, "Robots must not block the whole site");
+assert.deepEqual(robots.split(/\r?\n/).filter((line) => /^Sitemap:/i.test(line)), [
+  `Sitemap: ${siteOrigin}/sitemap.xml`,
+  "Sitemap: https://tienaanetissa.vercel.app/ilmaiskierrokset-sitemap.xml"
+], "Keep the local sitemap and exactly one isolated external sitemap reference");
 
 const intendedUrls = publishedRoutes.map((route) => `${siteOrigin}${route}`);
 const xmlUrls = parseSitemapUrls(sitemapXml);

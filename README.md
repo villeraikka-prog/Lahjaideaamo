@@ -26,6 +26,14 @@ Then open <http://127.0.0.1:4173/>.
 - Google Analytics 4 is loaded directly with `gtag.js` and measurement ID `G-TPTMFMGYHQ`, only after the visitor's saved analytics acceptance. GTM and Consent Mode are not used by this implementation.
 - Consent is stored in first-party local storage. If a rejection cannot overwrite an earlier acceptance, a temporary session-level denial takes precedence. Rejecting or withdrawing consent disables the Google tag, clears visible GA4 `_ga` cookies, and reloads without loading the analytics script. The standard GA4 config sends the page view; site code does not send a separate manual `page_view` event.
 
+## External sitemap experiment
+
+The canonical site remains `https://ilmaiskierrokset.pages.dev`. Its existing sitemap remains unchanged. An additional robots.txt line points to a separate copy at `https://tienaanetissa.vercel.app/ilmaiskierrokset-sitemap.xml`, containing this site's 21 canonical URLs only. This does not move the site or change its pages, canonicals, analytics or offers.
+
+Merge and deploy the TienaaNetissä host-file PR first. Confirm that the external URL returns HTTP 200 XML and matches this repository's `sitemap.xml` before merging this robots change. The host project's own sitemap and the existing Laukkutarkistin sitemap stay separate. Submit the external filename through the TienaaNetissä Search Console property with both sites' ownership verified; monitor page indexing in the Ilmaiskierrokset property. A successful fetch is not a guarantee of crawling or indexing and does not prove a Cloudflare block.
+
+The host file is a committed snapshot from this repository's main commit `b11abc7`. Refresh it when canonical routes change; it is not fetched dynamically. Remove this external robots reference before retiring the host file. Google documents this arrangement at https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#sitemap-cross-submission.
+
 ## Release gate
 
 Before final launch, complete the legal, licensing, offer-term, responsible-gambling, privacy, cookie, and advertising-disclosure review.
