@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f7fb">
-    <title>Ilmaiskierrosten arvo- ja kierrätyslaskuri | Kasinotarjoukset</title>
-    <meta name="description" content="Laske ilmaiskierrosten nimellisarvo ja bonusehtoihin perustuva kierrätysvaatimus omilla luvuillasi. Vertaa enintään kolmea tarjousta selkeästi.">
+    <title>Kierrätysvaatimuslaskuri – laske bonuksen kierrätys | Kasinotarjoukset</title>
+    <meta name="description" content="Laske bonuksen tai ilmaiskierrosten voittojen kierrätysvaatimus. Valitse laskentapohja ja vertaa enintään kolmea tarjousta rinnakkain.">
     <link rel="canonical" href="https://ilmaiskierrokset.pages.dev/tyokalut/ilmaiskierroslaskuri/">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fi_FI">
-    <meta property="og:title" content="Ilmaiskierrosten arvo- ja kierrätyslaskuri | Kasinotarjoukset">
-    <meta property="og:description" content="Laske ilmaiskierrosten nimellisarvo ja kierrätysvaatimus omilla tarjousluvuillasi. Vertaa enintään kolmea tarjousta.">
+    <meta property="og:title" content="Kierrätysvaatimuslaskuri – laske bonuksen kierrätys | Kasinotarjoukset">
+    <meta property="og:description" content="Laske bonuksen tai ilmaiskierrosten voittojen kierrätysvaatimus. Valitse laskentapohja ja vertaa enintään kolmea tarjousta rinnakkain.">
     <meta property="og:url" content="https://ilmaiskierrokset.pages.dev/tyokalut/ilmaiskierroslaskuri/">
     <meta property="og:site_name" content="Kasinotarjoukset">
     <meta property="og:image" content="https://ilmaiskierrokset.pages.dev/assets/og-kasinotarjoukset.svg">
@@ -20,11 +20,11 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ilmaiskierrosten arvo- ja kierrätyslaskuri | Kasinotarjoukset">
-    <meta name="twitter:description" content="Laske ilmaiskierrosten nimellisarvo ja kierrätysvaatimus omilla tarjousluvuillasi.">
+    <meta name="twitter:title" content="Kierrätysvaatimuslaskuri – laske bonuksen kierrätys | Kasinotarjoukset">
+    <meta name="twitter:description" content="Laske bonuksen tai ilmaiskierrosten voittojen kierrätysvaatimus. Valitse laskentapohja ja vertaa enintään kolmea tarjousta rinnakkain.">
     <meta name="twitter:image" content="https://ilmaiskierrokset.pages.dev/assets/og-kasinotarjoukset.svg">
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://ilmaiskierrokset.pages.dev/"},{"@type":"ListItem","position":2,"name":"Työkalut","item":"https://ilmaiskierrokset.pages.dev/tyokalut/ilmaiskierroslaskuri/"},{"@type":"ListItem","position":3,"name":"Ilmaiskierroslaskuri","item":"https://ilmaiskierrokset.pages.dev/tyokalut/ilmaiskierroslaskuri/"}]}
+      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://ilmaiskierrokset.pages.dev/"},{"@type":"ListItem","position":2,"name":"Työkalut","item":"https://ilmaiskierrokset.pages.dev/tyokalut/ilmaiskierroslaskuri/"},{"@type":"ListItem","position":3,"name":"Kierrätysvaatimuslaskuri","item":"https://ilmaiskierrokset.pages.dev/tyokalut/ilmaiskierroslaskuri/"}]}
     </script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/tyokalut/ilmaiskierroslaskuri/calculator.css">
@@ -48,56 +48,73 @@
       </div>
     </header>
     <main id="main-content" class="calculator-main">
-      <nav class="site-breadcrumbs container" aria-label="Murupolku"><a href="/">Etusivu</a><span aria-hidden="true">›</span><span aria-current="page">Ilmaiskierroslaskuri</span></nav>
+      <nav class="site-breadcrumbs container" aria-label="Murupolku"><a href="/">Etusivu</a><span aria-hidden="true">›</span><span aria-current="page">Kierrätysvaatimuslaskuri</span></nav>
       <section class="calculator-hero">
         <div class="container calculator-hero-inner">
           <p class="eyebrow"><span class="eyebrow-line"></span>Ilmainen vertailutyökalu</p>
-          <h1>Ilmaiskierrosten arvo- ja kierrätyslaskuri</h1>
-          <p class="calculator-lede">Syötä tarjouksen tiedoissa ilmoitetut luvut ja vertaa enintään kolmea vaihtoehtoa. Laskuri näyttää vain nimellisarvon ja antamiesi kierrätysehtojen laskutoimituksen.</p>
+          <h1>Kierrätysvaatimus<wbr>laskuri</h1>
+          <p class="calculator-lede">Laske, kuinka paljon bonusehdot edellyttävät panostamista. Valitse laskentapohjaksi bonus, talletus + bonus tai ilmaiskierrosten voitot ja vertaa enintään kolmea tarjousta. Voit laskea erikseen myös kierrosten nimellisarvon.</p>
           <p class="calculator-caveat">Nimellisarvo ei ole ennuste voitoista, odotusarvo eikä lupaus kotiutettavasta summasta. Tarkista kampanjakohtaiset ehdot operaattorilta.</p>
         </div>
       </section>
       <section class="calculator-tool-section" aria-labelledby="calculator-title">
         <div class="container">
-          <div class="calculator-section-heading"><div><p class="eyebrow">Vertaa tarjouksia</p><h2 id="calculator-title">Lisää omat tarjousluvut</h2></div><p>Jos jokin luku puuttuu ehdoista, jätä kenttä tyhjäksi. Laskuri ei täydennä puuttuvia tietoja.</p></div>
+          <div class="calculator-section-heading"><div><p class="eyebrow">Vertaa tarjouksia</p><h2 id="calculator-title">Lisää omat tarjousluvut</h2></div><p>Valitse laskentapohja kampanjan ehtojen mukaan. Jos ehto ei ole tiedossa, älä arvaa sitä. Pelkän nimellisarvon laskemiseen riittävät kierrosmäärä ja kierroksen arvo.</p></div>
           <form class="calculator-form" data-free-spins-calculator novalidate>
+            <div class="calculator-presets" role="group" aria-labelledby="calculator-presets-title">
+              <p id="calculator-presets-title">Kokeile kuvitteellisia esimerkkejä. Painikkeet täyttävät tarjouspaikat 1 ja 2; voit muuttaa niiden lukuja.</p>
+              <button type="button" data-calculator-example="bonus"><span>Pelkkä bonus: 100 € × 35 = 3 500 €</span><span>Kokeile tarjouksessa 1 →</span></button>
+              <button type="button" data-calculator-example="deposit-bonus"><span>Talletus + bonus: (100 € + 100 €) × 35 = 7 000 €</span><span>Kokeile tarjouksessa 2 →</span></button>
+            </div>
             <div class="calculator-offer-grid">
               <fieldset class="calculator-offer-card">
                 <legend>Tarjous 1</legend>
                 <label>Nimi tai kasino<input name="name" type="text" maxlength="80" placeholder="Esim. Tarjous A" autocomplete="off"></label>
-                <div class="calculator-input-pair"><label>Ilmaiskierroksia<input name="spins" type="number" min="1" step="1" inputmode="numeric" placeholder="Esim. 20"></label><label>Arvo per kierros (€)<input name="spinValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Esim. 0,20"></label></div>
-                <div class="calculator-input-pair"><label>Kierrätyksen laskentapohja (€)<input name="wageringBase" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Vain jos ilmoitettu"></label><label>Kierrätyskerroin (x)<input name="multiplier" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Esim. 20"></label></div>
+                <label>Kierrätyksen laskentapohja<select name="wageringMode"><option value="">Valitse ehtojen mukaan</option><option value="bonus">Pelkkä bonus</option><option value="deposit-bonus">Talletus + bonus</option><option value="spin-winnings">Ilmaiskierrosten voitot</option></select></label>
+                <label data-wagering-fields="bonus deposit-bonus" hidden>Bonusrahan määrä (€)<input name="bonusAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Esim. 100" disabled></label>
+                <label data-wagering-fields="deposit-bonus" hidden>Talletus (€)<input name="depositAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Esim. 100" disabled></label>
+                <label data-wagering-fields="spin-winnings" hidden>Ilmaiskierrosten voitot (€)<input name="spinWinnings" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Toteutunut voittosumma" disabled></label>
+                <label>Kierrätyskerroin (x)<input name="multiplier" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Esim. 35"></label>
+                <div class="calculator-input-pair"><label>Ilmaiskierroksia (valinnainen)<input name="spins" type="number" min="1" step="1" inputmode="numeric" placeholder="Esim. 20"></label><label>Arvo per kierros (€)<input name="spinValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Esim. 0,20"></label></div>
                 <label>Ilmoitettu voittokatto (€), valinnainen<input name="maxWin" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Jätä tyhjäksi, jos ei tiedossa"></label>
               </fieldset>
               <fieldset class="calculator-offer-card">
                 <legend>Tarjous 2</legend>
                 <label>Nimi tai kasino<input name="name" type="text" maxlength="80" placeholder="Esim. Tarjous B" autocomplete="off"></label>
-                <div class="calculator-input-pair"><label>Ilmaiskierroksia<input name="spins" type="number" min="1" step="1" inputmode="numeric" placeholder="Esim. 50"></label><label>Arvo per kierros (€)<input name="spinValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Esim. 0,10"></label></div>
-                <div class="calculator-input-pair"><label>Kierrätyksen laskentapohja (€)<input name="wageringBase" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Vain jos ilmoitettu"></label><label>Kierrätyskerroin (x)<input name="multiplier" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Esim. 20"></label></div>
+                <label>Kierrätyksen laskentapohja<select name="wageringMode"><option value="">Valitse ehtojen mukaan</option><option value="bonus">Pelkkä bonus</option><option value="deposit-bonus">Talletus + bonus</option><option value="spin-winnings">Ilmaiskierrosten voitot</option></select></label>
+                <label data-wagering-fields="bonus deposit-bonus" hidden>Bonusrahan määrä (€)<input name="bonusAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Esim. 100" disabled></label>
+                <label data-wagering-fields="deposit-bonus" hidden>Talletus (€)<input name="depositAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Esim. 100" disabled></label>
+                <label data-wagering-fields="spin-winnings" hidden>Ilmaiskierrosten voitot (€)<input name="spinWinnings" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Toteutunut voittosumma" disabled></label>
+                <label>Kierrätyskerroin (x)<input name="multiplier" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Esim. 35"></label>
+                <div class="calculator-input-pair"><label>Ilmaiskierroksia (valinnainen)<input name="spins" type="number" min="1" step="1" inputmode="numeric" placeholder="Esim. 50"></label><label>Arvo per kierros (€)<input name="spinValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Esim. 0,10"></label></div>
                 <label>Ilmoitettu voittokatto (€), valinnainen<input name="maxWin" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Jätä tyhjäksi, jos ei tiedossa"></label>
               </fieldset>
               <fieldset class="calculator-offer-card">
                 <legend>Tarjous 3</legend>
                 <label>Nimi tai kasino<input name="name" type="text" maxlength="80" placeholder="Esim. Tarjous C" autocomplete="off"></label>
-                <div class="calculator-input-pair"><label>Ilmaiskierroksia<input name="spins" type="number" min="1" step="1" inputmode="numeric" placeholder="Esim. 25"></label><label>Arvo per kierros (€)<input name="spinValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Esim. 0,40"></label></div>
-                <div class="calculator-input-pair"><label>Kierrätyksen laskentapohja (€)<input name="wageringBase" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Vain jos ilmoitettu"></label><label>Kierrätyskerroin (x)<input name="multiplier" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Esim. 20"></label></div>
+                <label>Kierrätyksen laskentapohja<select name="wageringMode"><option value="">Valitse ehtojen mukaan</option><option value="bonus">Pelkkä bonus</option><option value="deposit-bonus">Talletus + bonus</option><option value="spin-winnings">Ilmaiskierrosten voitot</option></select></label>
+                <label data-wagering-fields="bonus deposit-bonus" hidden>Bonusrahan määrä (€)<input name="bonusAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Esim. 100" disabled></label>
+                <label data-wagering-fields="deposit-bonus" hidden>Talletus (€)<input name="depositAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Esim. 100" disabled></label>
+                <label data-wagering-fields="spin-winnings" hidden>Ilmaiskierrosten voitot (€)<input name="spinWinnings" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Toteutunut voittosumma" disabled></label>
+                <label>Kierrätyskerroin (x)<input name="multiplier" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Esim. 35"></label>
+                <div class="calculator-input-pair"><label>Ilmaiskierroksia (valinnainen)<input name="spins" type="number" min="1" step="1" inputmode="numeric" placeholder="Esim. 25"></label><label>Arvo per kierros (€)<input name="spinValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Esim. 0,40"></label></div>
                 <label>Ilmoitettu voittokatto (€), valinnainen<input name="maxWin" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Jätä tyhjäksi, jos ei tiedossa"></label>
               </fieldset>
             </div>
             <div class="calculator-actions"><button class="button button-primary" type="submit">Laske vertailu</button><button class="button button-secondary" type="reset">Tyhjennä luvut</button><p class="calculator-input-note">Laskenta tapahtuu selaimessasi. Syöttämiäsi tietoja ei lähetetä palvelimelle.</p></div>
             <p class="calculator-error" data-calculator-error role="alert" hidden></p>
           </form>
-          <section class="calculator-results" data-calculator-results aria-live="polite" aria-labelledby="calculator-results-title" hidden><h2 id="calculator-results-title">Laskettu vertailu</h2><div class="calculator-result-grid" data-calculator-result-grid></div><p class="calculator-result-disclaimer">Laskelmat kuvaavat syöttämiesi lukujen matemaattista suhdetta. Ne eivät kerro voittamisen todennäköisyydestä tai mahdollisesta kotiutuksesta.</p></section>
+          <section class="calculator-results" data-calculator-results aria-live="polite" aria-labelledby="calculator-results-title" hidden><h2 id="calculator-results-title">Kierrätysvaatimusten vertailu</h2><div class="calculator-result-grid" data-calculator-result-grid></div><p class="calculator-result-disclaimer">Laskelmat kuvaavat syöttämiesi lukujen matemaattista suhdetta. Ne eivät kerro voittamisen todennäköisyydestä tai mahdollisesta kotiutuksesta.</p></section>
         </div>
       </section>
       <section class="calculator-explainer section-space" aria-labelledby="calculator-how-title">
         <div class="container calculator-explainer-grid">
           <div><p class="eyebrow">Näin lasku muodostuu</p><h2 id="calculator-how-title">Kaksi eri laskua, kaksi eri asiaa</h2></div>
-          <div class="calculator-formulas"><article><h3>Kierrosten nimellisarvo</h3><p><code>kierrosten määrä × yhden kierroksen ilmoitettu arvo</code></p><p>Tämä on kierrosten laskennallinen nimellisarvo. Se ei ole käteistä eikä ennuste kierroksilla saatavista voitoista.</p></article><article><h3>Kierrätysvaatimus</h3><p><code>ehdoissa määritelty laskentapohja × kierrätyskerroin</code></p><p>Tulos pätee vain silloin, kun ehdoissa on ilmoitettu juuri tämä laskentapohja ja kerroin. Kierrosten voittoihin voi liittyä erillisiä ehtoja.</p></article><article><h3>Voittokatto</h3><p>Syötetty enimmäisraja näytetään erillisenä ehtotietona. Sitä ei tulkita mahdolliseksi tai todennäköiseksi voitoksi.</p></article></div>
+          <div class="calculator-formulas"><article><h3>Kierrosten nimellisarvo</h3><p><code>kierrosten määrä × yhden kierroksen ilmoitettu arvo</code></p><p>Tämä on kierrosten laskennallinen nimellisarvo. Se ei ole käteistä eikä ennuste kierroksilla saatavista voitoista.</p></article><article><h3>Kierrätysvaatimus</h3><p><code>ehdoissa määritelty laskentapohja × kierrätyskerroin</code></p><p>Pelkkä bonus käyttää bonusrahan määrää. Talletus + bonus laskee molemmat summat yhteen. Ilmaiskierrosten voittoihin perustuva laskenta käyttää toteutunutta voittosummaa, ei kierrosten nimellisarvoa. Valinta ja kerroin on aina tarkistettava kampanjan ehdoista.</p></article><article><h3>Voittokatto</h3><p>Syötetty enimmäisraja näytetään erillisenä ehtotietona. Sitä ei tulkita mahdolliseksi tai todennäköiseksi voitoksi.</p></article></div>
         </div>
       </section>
-      <section class="calculator-example-section" aria-labelledby="calculator-example-title"><div class="container calculator-example"><div><p class="eyebrow">Kuvitteellinen esimerkki</p><h2 id="calculator-example-title">Näin laskutoimitus toimii</h2><p>Oletetaan vain esimerkin vuoksi 20 kierrosta, joiden ilmoitettu arvo on 0,50 € kappaleelta, sekä 20 € kierrätyspohja ja 10x-kerroin.</p></div><dl><div><dt>Nimellisarvo</dt><dd>20 × 0,50 € = 10 €</dd></div><div><dt>Kierrätysvaatimus</dt><dd>20 € × 10 = 200 €</dd></div><div><dt>Mahdollinen voittokatto</dt><dd>Erillinen ehto – ei arvio voitoista</dd></div></dl><p>Esimerkin luvut ovat kuvitteellisia eivätkä kuvaa sivuston tarjouksia.</p></div></section>
-      <section class="calculator-faq section-space" aria-labelledby="calculator-faq-title"><div class="container"><div class="section-heading"><p class="eyebrow">Usein kysyttyä</p><h2 id="calculator-faq-title">Laskurin käyttö</h2></div><div class="calculator-faq-grid"><details><summary>Onko kierrosten nimellisarvo sama kuin voitto?</summary><p>Ei. Nimellisarvo saadaan kertomalla kierrosten määrä ilmoitetulla kierrosarvolla. Se ei ennusta pelitulosta eikä tarkoita kotiutettavaa rahaa.</p></details><details><summary>Mistä kierrätysvaatimus lasketaan?</summary><p>Se riippuu kampanjan ehdoista. Syötä laskentapohja ja kerroin vain, jos ne on ilmoitettu. Voit lukea lisää <a href="/artikkelit/mita-tarkoittaa-kierratysvaatimus/">kierrätysvaatimuksen laskemisesta</a>.</p></details><details><summary>Voiko laskurilla arvioida todennäköisiä voittoja?</summary><p>Ei. Laskuri ei laske RTP:tä, palautusodotusta tai voittotodennäköisyyttä. Se tekee vain annettujen lukujen kertolaskut.</p></details></div></div></section>
+      <section class="calculator-example-section" aria-labelledby="calculator-example-title"><div class="container calculator-example"><div><p class="eyebrow">Tuloksen tulkinta</p><h2 id="calculator-example-title">Panostussumma ei ole talletusvaatimus</h2><p>Esimerkin 3 500 € tai 7 000 € tarkoittaa yhteenlaskettua kierrätykseen hyväksyttävää panostusta. Se ei tarkoita, että sinun pitäisi tallettaa vastaava summa, eikä se kerro, paljonko rahaa pelaamiseen kuluu.</p></div><div><p>Laskuri ei huomioi pelien kierrätysosuuksia, aikarajaa tai enimmäispanosta. Voittokatto näytetään erillisenä ehtona. Tarkista nämä rajoitukset ennen tarjouksen käyttämistä.</p><p>Esimerkit eivät ole sivuston tarjouksia. Kierrosten nimellisarvo ja niiltä saadut voitot ovat eri asioita.</p></div></div></section>
+      <section class="calculator-faq section-space" aria-labelledby="calculator-faq-title"><div class="container"><div class="section-heading"><p class="eyebrow">Usein kysyttyä</p><h2 id="calculator-faq-title">Laskurin käyttö</h2></div><div class="calculator-faq-grid"><details><summary>Onko kierrosten nimellisarvo sama kuin voitto?</summary><p>Ei. Nimellisarvo saadaan kertomalla kierrosten määrä ilmoitetulla kierrosarvolla. Se ei ennusta pelitulosta eikä tarkoita kotiutettavaa rahaa.</p></details><details><summary>Mistä kierrätysvaatimus lasketaan?</summary><p>Se riippuu kampanjan ehdoista: pohjana voi olla pelkkä bonus, talletus ja bonus yhdessä tai ilmaiskierrosten voitot. Valitse laskurista ehdoissa ilmoitettu vaihtoehto ja syötä sen summa sekä kierrätyskerroin. Voit lukea lisää <a href="/artikkelit/mita-tarkoittaa-kierratysvaatimus/">kierrätysvaatimuksen laskemisesta</a>.</p></details><details><summary>Voiko laskurilla arvioida todennäköisiä voittoja?</summary><p>Ei. Laskuri ei laske RTP:tä, palautusodotusta tai voittotodennäköisyyttä. Se tekee vain annettujen lukujen kertolaskut.</p></details></div></div></section>
       <section class="calculator-related section-space" aria-labelledby="calculator-related-title"><div class="container"><div class="section-heading"><p class="eyebrow">Jatka vertailua</p><h2 id="calculator-related-title">Tarjoukset ja aiheeseen liittyvät oppaat</h2></div><div class="calculator-related-links"><a href="/ilmaiskierrokset/">Tutustu ilmaiskierrostarjouksiin ja niiden ehtoihin <span aria-hidden="true">→</span></a><a href="/artikkelit/miksi-100-ilmaiskierrosta-ei-ole-aina-parempi-kuin-20/">Miksi kierrosten määrä ei yksin kerro tarjouksen arvoa?</a><a href="/artikkelit/ilmaiskierrosten-voitot/">Mitä tapahtuu ilmaiskierrosten voitoille?</a><a href="/kasinobonukset/">Katso talletusbonusten vertailu</a></div></div></section>
     </main>
     <footer class="site-footer article-footer"><div class="container article-footer-inner">
