@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ilmaiskierrokset.pages.dev/sitemap.xml
+Sitemap: https://tienaanetissa.vercel.app/ilmaiskierrokset-sitemap.xml
