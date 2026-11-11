@@ -15,7 +15,7 @@ assert.equal(new Set(urls).size, urls.length, "Sitemap must not contain duplicat
 
 const publishedUrls = publishedRoutes.map((route) => `${siteOrigin}${route}`);
 const unfinishedUrls = unfinishedPikakasinotRoutes.map((route) => `${siteOrigin}${route}`);
-assert.equal(publishedUrls.length, 20, "The expected published route set contains 20 URLs");
+assert.equal(publishedUrls.length, 21, "The expected published route set contains 21 URLs");
 assert.equal(unfinishedUrls.length, 3, "The known unfinished Pikakasinot route set contains three URLs");
 
 for (const value of urls) {
@@ -25,9 +25,9 @@ for (const value of urls) {
 }
 
 const expectedUrls = new Set(publishedUrls);
-assert.equal(urls.length, expectedUrls.size, "Sitemap must contain exactly the 20 published routes");
+assert.equal(urls.length, expectedUrls.size, "Sitemap must contain exactly the 21 published routes");
 for (const value of expectedUrls) assert.ok(urls.includes(value), "Sitemap is missing an expected URL: " + value);
 for (const value of urls) assert.ok(expectedUrls.has(value), "Unexpected sitemap URL: " + value);
 for (const value of unfinishedUrls) assert.ok(!urls.includes(value), "Sitemap must not publish an unfinished Pikakasinot route: " + value);
 
-console.log("Sitemap validation passed: exactly 20 published routes; no unfinished Pikakasinot routes, duplicates, or unexpected URLs.");
+console.log("Sitemap validation passed: exactly 21 published routes; no unfinished Pikakasinot routes, duplicates, or unexpected URLs.");

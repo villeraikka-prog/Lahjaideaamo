@@ -702,6 +702,15 @@ function renderHomeFeatureGrid(kind, prefix) {
   return homeFeatureGroups(kind).map(({ partner, offers }) => renderHomeFeature(partner, offers, prefix, kind)).filter(Boolean).join("\n");
 }
 
+function renderFreeSpinsOffers(prefix) {
+  return partnerOfferGroups("casino")
+    .filter(({ offers }) => offers.some((offer) => offer.isFreeSpins && offer.depositRequiredForMainOffer === true))
+    .map(({ partner, offers }) => {
+      const benefit = offers[0].offerType === "deposit-required-free-spins" ? "Kierrokset pääetuna" : "Rahabonus ja kierrokset";
+      return `<div class="free-spins-offer"><p class="free-spins-deposit-note"><strong>Talletus vaaditaan</strong> · ${benefit}</p>${renderPartnerCard(partner, prefix, offers)}</div>`;
+    }).join("\n");
+}
+
 function replaceGeneratedCards(html, group, cards, markerPrefix = "OFFER-CARDS") {
   const startMarker = `<!-- ${markerPrefix}:${group}:START -->`;
   const endMarker = `<!-- ${markerPrefix}:${group}:END -->`;
@@ -746,9 +755,14 @@ async function renderPage(relativePath, pageType) {
     }
   }
 
+  if (relativePath === "ilmaiskierrokset/index.html") {
+    html = replaceGeneratedCards(html, "deposit", renderFreeSpinsOffers(prefix).replace(/^[\t ]+$/gm, ""), "FREE-SPINS");
+  }
+
   await writeFile(fullPath, html, "utf8");
   console.log(`Rendered offer cards into ${relativePath}`);
 }
 
 await renderPage("index.html", "home");
 await renderPage("kasinobonukset/index.html", "bonus-landing");
+await renderPage("ilmaiskierrokset/index.html", "free-spins");

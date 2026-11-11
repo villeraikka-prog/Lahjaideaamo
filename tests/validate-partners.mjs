@@ -101,7 +101,7 @@ assert.match(read("styles.css"), /\.home-deposit-feature-logo \.partner-brand-wo
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-partner-render-"));
 try {
-  for (const relative of ["index.html", "kasinobonukset/index.html", "scripts/render-offers.mjs", "data/casinos.js"]) {
+  for (const relative of ["index.html", "kasinobonukset/index.html", "ilmaiskierrokset/index.html", "scripts/render-offers.mjs", "data/casinos.js"]) {
     const destination = path.join(tempRoot, relative);
     mkdirSync(path.dirname(destination), { recursive: true });
     writeFileSync(destination, read(relative));

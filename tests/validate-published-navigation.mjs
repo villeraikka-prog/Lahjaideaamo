@@ -63,7 +63,7 @@ function pagePath(route) {
   return route === "/" ? "index.html" : path.join(route.slice(1), "index.html");
 }
 
-assert.equal(publishedRoutes.length, 20, "The shared route source must define all 20 published pages");
+assert.equal(publishedRoutes.length, 21, "The shared route source must define all 21 published pages");
 assert.equal(Object.keys(baseline).length, publishedRoutes.length, "Navigation baseline must cover every published page");
 
 let scannedLinks = 0;
@@ -100,7 +100,7 @@ for (const route of publishedRoutes) {
     assert.equal(affiliateDisclosureLinks[0].text, "Kumppanuuslinkit", `${route}: affiliate disclosure link must be named for its destination`);
   }
   const requiredFooterLinks = new Map([
-    ["Ilmaiskierrokset", "/#ilmaiskierrokset"],
+    ["Ilmaiskierrokset", "/ilmaiskierrokset/"],
     ["Talletusbonukset", "/kasinobonukset/"],
     ["UKK", "/#faq"],
     ["Hyvä tietää", "/#good-to-know"],

@@ -70,7 +70,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -166,7 +166,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -268,7 +268,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -358,7 +358,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -448,7 +448,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -538,7 +538,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -628,7 +628,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -718,7 +718,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -808,7 +808,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -898,7 +898,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -988,7 +988,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1078,7 +1078,7 @@
         "ariaCurrent": "page"
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1174,7 +1174,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1270,7 +1270,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1366,7 +1366,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1462,7 +1462,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1558,7 +1558,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1654,7 +1654,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1750,7 +1750,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1846,7 +1846,7 @@
         "ariaCurrent": null
       },
       {
-        "href": "/#ilmaiskierrokset",
+        "href": "/ilmaiskierrokset/",
         "text": "Ilmaiskierrokset",
         "class": null,
         "ariaCurrent": null
@@ -1868,6 +1868,102 @@
         "text": "Sivukartta",
         "class": null,
         "ariaCurrent": "page"
+      },
+      {
+        "href": "#cookie-settings",
+        "text": "Evästeasetukset",
+        "class": null,
+        "ariaCurrent": null
+      }
+    ]
+  },
+  "/ilmaiskierrokset/": {
+    "site-nav": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Oppaat",
+        "class": "nav-link",
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Demopelit",
+        "class": "nav-link",
+        "ariaCurrent": null
+      }
+    ],
+    "footer-links": [
+      {
+        "href": "/",
+        "text": "Etusivu",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/ilmaiskierrokset/",
+        "text": "Ilmaiskierrokset",
+        "class": null,
+        "ariaCurrent": "page"
+      },
+      {
+        "href": "/kasinobonukset/",
+        "text": "Talletusbonukset",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/artikkelit/",
+        "text": "Artikkelit",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/demopelit/",
+        "text": "Kokeile pelejä",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#faq",
+        "text": "UKK",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/#good-to-know",
+        "text": "Hyvä tietää",
+        "class": null,
+        "ariaCurrent": null
+      },
+      {
+        "href": "/sivukartta/",
+        "text": "Sivukartta",
+        "class": null,
+        "ariaCurrent": null
       },
       {
         "href": "#cookie-settings",

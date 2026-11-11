@@ -56,6 +56,7 @@ assert.match(bonus, /data-partner-id="zodiacbet"[\s\S]*?ZB200S/);
 const pages = [
   ["/", "index.html"],
   ["/kasinobonukset/", "kasinobonukset/index.html"],
+  ["/ilmaiskierrokset/", "ilmaiskierrokset/index.html"],
   ["/artikkelit/", "artikkelit/index.html"],
   ...articles.map((file) => [`/${file.replace(/\/index\.html$/, "")}/`, file]),
   ["/demopelit/", "demopelit/index.html"],
@@ -74,6 +75,20 @@ for (const [route, file] of pages) {
 
 for (const article of [articles[1], articles[2], articles[5]]) assert.ok(read(article).includes("/tyokalut/ilmaiskierroslaskuri/"), `${article}: relevant calculator link missing`);
 const calculator = read("tyokalut/ilmaiskierroslaskuri/index.html");
+const freeSpinsHub = read("ilmaiskierrokset/index.html");
+assert.match(freeSpinsHub, /Emme listaa tällä hetkellä vahvistettuja ilmaiskierrostarjouksia ilman talletusta/);
+assert.equal((freeSpinsHub.match(/class="free-spins-deposit-note"/g) || []).length,
+  new Set(offerRecords.filter((offer) => offer.placement === "partner-card" && offer.isFreeSpins && offer.depositRequiredForMainOffer === true).map((offer) => offer.casinoId)).size,
+  "Each relevant casino group needs a visible deposit disclosure");
+assert.doesNotMatch(freeSpinsHub, /data-offer-id="[^"]*sportsbook/);
+const spinFaq = /id="ilmaiskierrokset-ukk"([\s\S]*?)<\/section>/.exec(freeSpinsHub)?.[1] || "";
+assert.equal((spinFaq.match(/<details>/g) || []).length, 4, "The hub provides four concise FAQ answers");
+for (const target of ["/tyokalut/ilmaiskierroslaskuri/", "/artikkelit/ilmaiskierrosten-voitot/", "/demopelit/"]) {
+  assert.ok(freeSpinsHub.includes(`href="${target}"`), `Free-spins hub is missing ${target}`);
+}
+assert.match(read(articles[2]), /href="\/ilmaiskierrokset\/">nykyisiin ilmaiskierrostarjouksiin ja niiden talletusvaatimuksiin/);
+assert.match(calculator, /href="\/ilmaiskierrokset\/">Tutustu ilmaiskierrostarjouksiin ja niiden ehtoihin/);
+assert.doesNotMatch(`${read(articles[2])}\n${calculator}`, /nykyisiin ilmaiskierroksiin ilman talletusta|Vertaa viittä ilmaiskierrostarjousta ilman talletusta/);
 assert.match(calculator, /<form[^>]*data-free-spins-calculator/);
 assert.match(calculator, /ei ole ennuste voitoista/);
 const css = read("styles.css");

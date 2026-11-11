@@ -3,6 +3,7 @@ export const siteOrigin = "https://ilmaiskierrokset.pages.dev";
 export const publishedRoutes = Object.freeze([
   "/",
   "/kasinobonukset/",
+  "/ilmaiskierrokset/",
   "/artikkelit/",
   "/artikkelit/bonusraha-ilmaiskierrokset-ja-kateinen/",
   "/artikkelit/mita-tarkoittaa-kierratysvaatimus/",

@@ -6,7 +6,8 @@ Sivustolla on tarjousvertailuja ja kasinopelaamiseen liittyviä suomenkielisiä 
 
 ## Sivuston osiot
 
-- [Etusivu – ilmaiskierrokset](https://ilmaiskierrokset.pages.dev/)
+- [Etusivu – kasino- ja vedonlyöntitarjoukset](https://ilmaiskierrokset.pages.dev/)
+- [Ilmaiskierrokset – tarjoukset ja tärkeimmät erot](https://ilmaiskierrokset.pages.dev/ilmaiskierrokset/)
 - [Kasinobonukset](https://ilmaiskierrokset.pages.dev/kasinobonukset/)
 - [Artikkelit](https://ilmaiskierrokset.pages.dev/artikkelit/)
 - [Demopelit](https://ilmaiskierrokset.pages.dev/demopelit/)

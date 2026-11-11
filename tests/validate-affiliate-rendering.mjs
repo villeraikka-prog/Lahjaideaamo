@@ -48,13 +48,14 @@ function extractCards(html, cardClass, ctaClass) {
     });
 }
 
-function assertCards(html, { homepage = false, kind, context }) {
+function assertCards(html, { homepage = false, freeSpins = false, kind, context }) {
   const cardClass = homepage ? "home-deposit-feature" : "partner-card";
   const ctaClass = homepage ? "home-deposit-feature-ref" : "partner-card-cta";
   const cards = extractCards(html, cardClass, ctaClass).filter((card) => homepage
     ? card.html.includes("home-sportsbook-feature") === (kind === "sportsbook")
     : card.cardId.endsWith("-sportsbook") === (kind === "sportsbook"));
-  const expectedGroups = groupedOffers(kind, homepage);
+  const expectedGroups = groupedOffers(kind, homepage).filter(({ offers }) => !freeSpins
+    || offers.some((offer) => offer.isFreeSpins && offer.depositRequiredForMainOffer === true));
   assert.equal(cards.length, expectedGroups.length, `${context}: rendered card count differs from the central offer groups`);
   assert.deepEqual(cards.map((card) => card.id), expectedGroups.map((group) => group.casinoId), `${context}: partner order/grouping differs from central data`);
   for (const [index, card] of cards.entries()) {
@@ -99,6 +100,10 @@ function renderRuntime(pageType) {
 
 const home = read("index.html");
 const bonus = read("kasinobonukset/index.html");
+const freeSpins = read("ilmaiskierrokset/index.html");
+assertCards(freeSpins, { freeSpins: true, kind: "casino", context: "static free-spins hub" });
+const staticFreeSpinsCards = /<!-- FREE-SPINS:deposit:START -->([\s\S]*?)<!-- FREE-SPINS:deposit:END -->/.exec(freeSpins)?.[1];
+assert.ok(staticFreeSpinsCards, "The free-spins hub must have pre-rendered cards");
 assertCards(home, { homepage: true, kind: "casino", context: "homepage casino group" });
 assertCards(home, { homepage: true, kind: "sportsbook", context: "homepage sportsbook group" });
 assertCards(bonus, { kind: "casino", context: "bonus casino group" });
@@ -114,7 +119,7 @@ assert.doesNotMatch(`${home}\n${bonus}`, /commercialLinksEnabled/, "No dormant g
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-affiliate-render-"));
 try {
-  for (const relative of ["index.html", "kasinobonukset/index.html", "scripts/render-offers.mjs", "data/casinos.js"]) {
+  for (const relative of ["index.html", "kasinobonukset/index.html", "ilmaiskierrokset/index.html", "scripts/render-offers.mjs", "data/casinos.js"]) {
     const destination = path.join(tempRoot, relative);
     mkdirSync(path.dirname(destination), { recursive: true });
     writeFileSync(destination, read(relative));
@@ -122,6 +127,8 @@ try {
   execFileSync(process.execPath, [path.join(tempRoot, "scripts/render-offers.mjs")], { cwd: tempRoot, stdio: "ignore" });
   const generatedHome = readFileSync(path.join(tempRoot, "index.html"), "utf8");
   const generatedBonus = readFileSync(path.join(tempRoot, "kasinobonukset/index.html"), "utf8");
+  const generatedFreeSpins = readFileSync(path.join(tempRoot, "ilmaiskierrokset/index.html"), "utf8");
+  assert.equal(generatedFreeSpins, freeSpins, "Generating the free-spins hub must preserve its static content and cards");
   for (const [html, page] of [[generatedHome, "generated homepage"], [generatedBonus, "generated bonus page"]]) {
     assertCards(html, { homepage: page === "generated homepage", kind: "casino", context: `${page} casino group` });
     assertCards(html, { homepage: page === "generated homepage", kind: "sportsbook", context: `${page} sportsbook group` });

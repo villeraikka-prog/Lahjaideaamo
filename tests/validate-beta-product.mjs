@@ -112,7 +112,7 @@ const article100 = read("artikkelit/miksi-100-ilmaiskierrosta-ei-ole-aina-paremp
 const articleDeposit = read("artikkelit/talletusbonus-miten-se-toimii-kaytannossa/index.html");
 assert.match(homepage, /href="\/data\/casinos\.js"|src="data\/casinos\.js"/);
 assert.match(bonusPage, /href="\/data\/casinos\.js"|src="\.\.\/data\/casinos\.js"|src="data\/casinos\.js"/);
-assert.equal((article100.match(/href="https:\/\/ilmaiskierrokset\.pages\.dev\/"/g) || []).length, 1, "Homepage comparison link remains singular");
+assert.equal((article100.match(/href="\/ilmaiskierrokset\/"/g) || []).length, 2, "Article context and footer link to the free-spins hub");
 assert.equal((articleDeposit.match(/href="https:\/\/ilmaiskierrokset\.pages\.dev\/kasinobonukset\/"/g) || []).length, 1, "Bonus comparison link remains singular");
 
 console.log("Beta product validation passed: inventories match both data models, Book of Dead pilot, terms UI, CTA renderer, and the two contextual article links.");

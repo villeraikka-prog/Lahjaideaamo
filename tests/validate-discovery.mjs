@@ -15,7 +15,7 @@ const sitemapHtml = await read("sivukartta/index.html");
 const sitemapXml = await read("sitemap.xml");
 const robots = await read("robots.txt");
 
-assert.equal(publishedRoutes.length, 20, "The published inventory includes the new HTML sitemap route");
+assert.equal(publishedRoutes.length, 21, "The published inventory includes the free-spins hub and HTML sitemap routes");
 assert.ok(publishedRoutes.includes(sitemapRoute));
 assert.match(robots, /User-agent:\s*\*\s*Allow:\s*\//i, "Robots must allow public crawling");
 assert.match(robots, new RegExp(`Sitemap:\\s*${siteOrigin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\/sitemap\\.xml`, "i"), "Robots must declare the production XML sitemap");

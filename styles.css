@@ -1340,3 +1340,31 @@ body { background: var(--paper); }
 @media (max-width:560px) { .bonus-landing .home-feature-details-panel { max-height:calc(100% - 76px); } }
 
 @media (max-width:560px) { :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-brand { padding:2px; } }
+
+/* Free-spins hub: existing compact offers with a separate deposit disclosure. */
+.free-spins-page .free-spins-intro { padding:24px 0 12px; }
+.free-spins-page .free-spins-intro h1 { max-width:850px; margin:0 0 12px; font-size:clamp(28px,4vw,42px); line-height:1.15; }
+.free-spins-page .free-spins-intro p { max-width:800px; }
+.free-spins-page .free-spins-status { max-width:850px; margin:16px 0; padding:14px 16px; border:1px solid #d8cee5; border-radius:10px; background:#f2edf7; }
+.free-spins-page .free-spins-status p { margin:0; }
+.free-spins-page .free-spins-status p + p { margin-top:6px; }
+.free-spins-page .free-spins-offers { padding:12px 0 28px; }
+.free-spins-page .free-spins-offers h2 { margin:0 0 10px; }
+.free-spins-page h2 { font-size:clamp(23px,2.2vw,30px); line-height:1.2; overflow-wrap:break-word; }
+.free-spins-page .free-spins-catalogue { margin-top:16px; gap:18px 14px; }
+.free-spins-page .bonus-partner-grid .home-deposit-feature { height:auto; grid-template-rows:minmax(98px,auto) minmax(62px,auto) 44px; }
+.free-spins-page .free-spins-offer { min-width:0; }
+.free-spins-page .free-spins-deposit-note { margin:0 0 7px; color:#514362; font-size:13px; line-height:1.5; }
+.free-spins-page .free-spins-deposit-note strong { color:#422175; }
+.free-spins-page .free-spins-guide { padding:26px 0; border-top:1px solid #eee8f4; }
+.free-spins-page .free-spins-guide h2 { margin:0 0 14px; }
+.free-spins-page .free-spins-guide h3 { margin:0 0 8px; font-size:20px; }
+.free-spins-page .free-spins-guide p,.free-spins-page .free-spins-guide li { max-width:850px; line-height:1.65; }
+.free-spins-page .free-spins-guide a,.free-spins-page .free-spins-intro a,.free-spins-page .free-spins-offers > .container > p a { color:#5730a8; text-decoration:underline; text-underline-offset:3px; }
+.free-spins-page .free-spins-types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.free-spins-page .free-spins-type { padding:16px; border:1px solid #e4dcec; border-radius:10px; background:#f7f5fa; }
+.free-spins-page .free-spins-type p { margin:0; }
+.free-spins-page .free-spins-example { padding:16px; border-left:3px solid #6b45b6; background:#f7f5fa; }
+.free-spins-page .free-spins-guide .faq-list { max-width:900px; }
+@media (max-width:720px) { .free-spins-page .free-spins-types { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:560px) { .free-spins-page .free-spins-intro { padding-top:18px; } .free-spins-page .free-spins-guide { padding:20px 0; } .free-spins-page .bonus-partner-grid .home-deposit-feature { grid-template-rows:minmax(70px,auto) minmax(48px,auto) 44px; } }

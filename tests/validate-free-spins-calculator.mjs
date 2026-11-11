@@ -29,7 +29,7 @@ for (const [label, target] of [
   ["form", "data-free-spins-calculator"],
   ["nominal formula", "kierrosten määrä × yhden kierroksen ilmoitettu arvo"],
   ["wagering formula", "ehdoissa määritelty laskentapohja × kierrätyskerroin"],
-  ["homepage comparison", "/#ilmaiskierrokset"],
+  ["free-spins hub", "/ilmaiskierrokset/"],
   ["wagering guide", "/artikkelit/mita-tarkoittaa-kierratysvaatimus/"]
 ]) {
   assert.ok(html.includes(target), `Calculator page is missing ${label}`);
