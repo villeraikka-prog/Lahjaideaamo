@@ -985,7 +985,7 @@ body { background: var(--paper); }
 .bonus-landing .bonus-secondary-group { margin-top: 42px; }
 .bonus-landing .bonus-secondary-group > h2 { margin: 0 0 17px; color: #33224f; font-size: clamp(22px, 3vw, 29px); letter-spacing: -.035em; }
 .bonus-landing .bonus-partner-grid { align-items: stretch; }
-.bonus-landing .bonus-partner-grid .partner-card { height: 100%; }
+.bonus-landing .bonus-partner-grid .partner-card:not(.home-deposit-feature) { height: 100%; }
 @media (max-width: 920px) {
   .home-discovery-grid { grid-template-columns: minmax(0, 1fr); }
   .home-discovery-card { min-height: 0; }
@@ -1287,44 +1287,56 @@ body { background: var(--paper); }
 .home-page { background: #fff; }
 .home-page .comparison-section { background: #fff; }
 .home-page .home-offer-group-heading { min-height: 74px; }
-.home-page .home-primary-partner-grid { display:grid; grid-template-columns: minmax(0,1fr); gap:10px; }
-.home-page .home-primary-partner-grid .home-deposit-feature {
-  display: grid; grid-template-columns:116px minmax(0,1fr); grid-template-rows:98px 62px 44px;
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) { display:grid; grid-template-columns: minmax(0,1fr); gap:10px; }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature {
+  display: grid; grid-template-columns:128px minmax(0,1fr); grid-template-rows:98px 62px 44px;
   gap:7px; height:240px; padding:10px; position: relative; box-sizing: border-box;
   background:#eeeaf3; border:1px solid #d8cee5; border-radius:12px;
   box-shadow: 0 5px 18px rgba(62,35,111,.07); transition: border-color .18s, box-shadow .18s;
 }
-.home-page .home-primary-partner-grid .home-deposit-feature:hover { border-color:#aa8cdb; box-shadow:0 8px 24px rgba(62,35,111,.12); }
-.home-page .home-primary-partner-grid .home-deposit-feature-brand { grid-row:1; grid-column:1; flex-direction:column; justify-content:center; gap:6px; padding:4px; border:0; cursor:pointer; text-align:center; }
-.home-page .home-deposit-feature-logo { width:80px; height:42px; min-height:0; overflow:hidden; flex:0 0 42px; padding:4px; background:#fff; border-color:#e6def1; }
-.home-page .home-deposit-feature-logo .partner-brand-wordmark { font-size:14px; }
-.home-page .home-deposit-feature-brand strong { font-size:14px; }
-.home-page .home-primary-partner-grid .home-deposit-feature-copy { grid-row:1; grid-column:2; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:5px; padding:9px; background:#e6dfef; border-radius:10px; }
-.home-page .home-deposit-feature-tag { flex-shrink:0; align-self:flex-start; font-size:9px; padding:3px 5px; background:#e9def9; color:#503087; }
-.home-page .home-deposit-feature-main { color:#422175; font-size:17px; line-height:1.22; font-weight:850; overflow-wrap:anywhere; }
-.home-page .home-feature-facts { grid-row:2; grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; padding:7px; margin:0; border-radius:9px; background:#f5f2f8; }
-.home-page .home-feature-facts > div { min-width:0; padding-right:7px; border-right:1px solid #e5ddef; }
-.home-page .home-feature-facts > div:last-child { border:0; padding-right:0; }
-.home-page .home-feature-facts dt { color:#625a70; font-size:10px; margin-bottom:3px; }
-.home-page .home-feature-facts dd { margin:0; color:#322344; font-size:12px; font-weight:750; line-height:1.25; overflow-wrap:anywhere; }
-.home-page .home-feature-facts code { color:#5730a8; font:inherit; user-select:all; cursor:text; }
-.home-page .home-feature-details { grid-row:3; grid-column:1; position:static; min-width:0; align-self:center; }
-.home-page .home-feature-details summary { width:100%; display:flex; align-items:center; gap:5px; min-height:44px; line-height:1.2; cursor:pointer; color:#5730a8; font-size:12px; font-weight:750; }
-.home-page .home-feature-details-panel { position:absolute; z-index:5; bottom:62px; left:10px; right:10px; max-height:230px; overflow:auto; padding:16px; border:1px solid #cdbde5; border-radius:10px; background:#fff; box-shadow:0 6px 25px #34234a26; }
-.home-page .home-feature-details-panel p,.home-page .home-feature-details-panel ul { font-size:13px; line-height:1.5; margin-bottom:10px; }
-.home-page .home-feature-details-panel > a { color:#5730a8; font-size:12px; font-weight:750; }
-.home-page .home-primary-partner-grid .home-deposit-feature-ref { grid-row:3; grid-column:2; align-self:stretch; justify-self:stretch; width:100%; margin:0; font-size:14px; border-radius:10px; box-sizing:border-box; }
-.home-page .home-feature-details summary:focus-visible,.home-page .home-feature-facts code:focus-visible { outline:3px solid #633acb; outline-offset:3px; }
-@media (max-width:980px) { .home-page .home-offer-group-heading { min-height:0; } }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature:hover { border-color:#aa8cdb; box-shadow:0 8px 24px rgba(62,35,111,.12); }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-brand { grid-row:1; grid-column:1; flex-direction:column; justify-content:center; gap:6px; padding:4px; border:0; cursor:pointer; text-align:center; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-logo { width:100px; height:54px; min-height:0; overflow:hidden; flex:0 0 54px; padding:4px; background:#fff; border-color:#e6def1; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-logo .partner-brand-wordmark { font-size:15px; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-brand strong { font-size:15px; }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-copy { grid-row:1; grid-column:2; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:5px; padding:9px; background:#e6dfef; border-radius:10px; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-tag { flex-shrink:0; align-self:flex-start; font-size:9px; padding:3px 5px; background:#e9def9; color:#503087; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-main { color:#422175; font-size:18px; line-height:1.22; font-weight:850; overflow-wrap:anywhere; }
+:is(.home-page,.bonus-landing) .home-feature-facts { grid-row:2; grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; padding:7px; margin:0; border-radius:9px; background:#f5f2f8; }
+:is(.home-page,.bonus-landing) .home-feature-facts > div { min-width:0; padding-right:7px; border-right:1px solid #e5ddef; }
+:is(.home-page,.bonus-landing) .home-feature-facts > div:last-child { border:0; padding-right:0; }
+:is(.home-page,.bonus-landing) .home-feature-facts dt { color:#625a70; font-size:10px; margin-bottom:3px; }
+:is(.home-page,.bonus-landing) .home-feature-facts dd { margin:0; color:#322344; font-size:12px; font-weight:750; line-height:1.25; overflow-wrap:anywhere; }
+:is(.home-page,.bonus-landing) .home-feature-facts code { color:#5730a8; font:inherit; user-select:all; cursor:text; }
+:is(.home-page,.bonus-landing) .home-feature-details { grid-row:3; grid-column:1; position:static; min-width:0; align-self:center; }
+:is(.home-page,.bonus-landing) .home-feature-details summary { width:100%; display:flex; align-items:center; gap:5px; min-height:44px; line-height:1.2; cursor:pointer; color:#5730a8; font-size:12px; font-weight:750; }
+:is(.home-page,.bonus-landing) .home-feature-details-panel { position:absolute; z-index:5; bottom:62px; left:10px; right:10px; max-height:230px; overflow:auto; padding:16px; border:1px solid #cdbde5; border-radius:10px; background:#fff; box-shadow:0 6px 25px #34234a26; }
+:is(.home-page,.bonus-landing) .home-feature-details-panel p,:is(.home-page,.bonus-landing) .home-feature-details-panel ul { font-size:13px; line-height:1.5; margin-bottom:10px; }
+:is(.home-page,.bonus-landing) .home-feature-details-panel > a { color:#5730a8; font-size:12px; font-weight:750; }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-ref { grid-row:3; grid-column:2; align-self:stretch; justify-self:stretch; width:100%; margin:0; font-size:14px; border-radius:10px; box-sizing:border-box; }
+:is(.home-page,.bonus-landing) .home-feature-details summary:focus-visible,:is(.home-page,.bonus-landing) .home-feature-facts code:focus-visible { outline:3px solid #633acb; outline-offset:3px; }
+@media (max-width:980px) { :is(.home-page,.bonus-landing) .home-offer-group-heading { min-height:0; } }
 @media (max-width:560px) {
-  .home-page .home-primary-partner-grid .home-deposit-feature { height:auto; grid-template-columns:88px minmax(0,1fr); grid-template-rows:minmax(70px,auto) minmax(48px,auto) 44px; padding:10px; }
-  .home-page .home-deposit-feature-main { font-size:16px; }
-  .home-page .home-deposit-feature-brand strong { font-size:13px; }
-  .home-page .home-feature-facts dd { font-size:11px; }
-  .home-page .home-feature-details-panel { max-height:calc(100% - 76px); }
+  :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature { height:auto; grid-template-columns:104px minmax(0,1fr); grid-template-rows:minmax(70px,auto) minmax(48px,auto) 44px; padding:10px; }
+  :is(.home-page,.bonus-landing) .home-deposit-feature-main { font-size:17px; }
+  :is(.home-page,.bonus-landing) .home-deposit-feature-brand strong { font-size:14px; }
+  :is(.home-page,.bonus-landing) .home-feature-facts dd { font-size:11px; }
+  :is(.home-page,.bonus-landing) .home-feature-details-panel { max-height:calc(100% - 76px); }
 }
-@media (prefers-reduced-motion:reduce) { .home-page .home-deposit-feature { transition:none !important; } }
+@media (prefers-reduced-motion:reduce) { :is(.home-page,.bonus-landing) .home-deposit-feature { transition:none !important; } }
 
-.home-page .home-deposit-feature-logo img { width:100%; height:100%; max-height:100%; min-height:0; object-fit:contain; }
-.home-page .home-feature-details summary { padding:0; min-height:44px; border:0; }
-.home-page .home-feature-highlight { color:#256240; font-size:13px; font-weight:800; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-logo img { width:100%; height:100%; max-height:100%; min-height:0; object-fit:contain; }
+:is(.home-page,.bonus-landing) .home-feature-details summary { padding:0; min-height:44px; border:0; }
+:is(.home-page,.bonus-landing) .home-feature-highlight { color:#256240; font-size:13px; font-weight:800; }
+
+/* Bonus landing uses the same compact card; complete original terms remain in its disclosure. */
+.bonus-landing .bonus-partner-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+.bonus-landing .home-feature-action { grid-row:3; grid-column:2; min-width:0; }
+.bonus-landing .bonus-partner-grid .home-feature-action .partner-card-cta { display:flex; width:100%; min-height:44px; height:44px; margin:0; padding:0 10px; border-radius:10px; color:#fff; background:#087a40; font-size:14px; text-decoration:none; align-items:center; justify-content:center; gap:8px; }
+.bonus-landing .bonus-partner-grid .home-feature-action .partner-card-cta:hover { background:#066d38; }
+.bonus-landing .home-feature-details-panel { max-height:230px; }
+.bonus-landing .home-feature-details-panel .partner-offer-content { gap:9px; }
+@media (max-width:720px) { .bonus-landing .bonus-partner-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:560px) { .bonus-landing .home-feature-details-panel { max-height:calc(100% - 76px); } }
+
+@media (max-width:560px) { :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-brand { padding:2px; } }

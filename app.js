@@ -233,6 +233,28 @@
   }
 
   function renderPartnerCard(partner, selectedOffers = null) {
+    const offers = selectedOffers || data.offerRecords.filter((entry) => entry.casinoId === partner.id && entry.placement === "partner-card");
+    if (!offers.length) return "";
+    const kind = offers[0].offerType.startsWith("sportsbook-") ? "sportsbook" : "casino";
+    const full = renderPartnerDetailsCard(partner, offers);
+    if (!full) return "";
+    const opening = full.match(/<article\b[^>]*>/)?.[0];
+    const contentStart = full.indexOf('<div class="partner-offer-content');
+    const ctaStart = full.indexOf('<a class="card-cta partner-card-cta"');
+    const ctaEnd = full.indexOf("</a>", ctaStart) + 4;
+    if (!opening || contentStart < 0 || ctaStart < 0) throw new Error(`Incomplete partner card: ${partner.id}`);
+    const completeDetails = full.slice(contentStart, ctaStart);
+    const originalCta = full.slice(ctaStart, ctaEnd);
+    let compact = renderHomeFeature(partner, offers, kind);
+    compact = compact.replace(/<article\b[^>]*>/, opening.replace(/class="([^"]+)"/, 'class="$1 home-deposit-feature"'));
+    compact = compact.replace(/<a class="home-deposit-feature-brand"[^>]*>([\s\S]*?)<\/a>/, '<div class="home-deposit-feature-brand">$1</div>');
+    const panelStart = compact.indexOf('<div class="home-feature-details-panel">');
+    const disclosureEnd = compact.indexOf("</details>", panelStart);
+    compact = compact.slice(0, panelStart) + `<div class="home-feature-details-panel">${completeDetails}</div>` + compact.slice(disclosureEnd);
+    return compact.replace(/<a class="home-deposit-feature-ref"[\s\S]*?<\/a>/, `<div class="home-feature-action">${originalCta}</div>`);
+  }
+
+  function renderPartnerDetailsCard(partner, selectedOffers = null) {
     const offers = selectedOffers || data.offerRecords?.filter((record) => record.casinoId === partner.id && record.placement === "partner-card") || [];
     const offer = offers[0];
     const affiliateDestination = resolveAffiliateDestination(partner, offer);

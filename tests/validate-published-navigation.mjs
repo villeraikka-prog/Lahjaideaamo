@@ -80,15 +80,15 @@ for (const route of publishedRoutes) {
   const current = extractNavigation(html);
   const primaryLinks = current["site-nav"] ?? [];
   const depositLink = primaryLinks.find((link) => link.text === "Talletusbonukset");
-  const freeLink = primaryLinks.find((link) => link.text === "Ilmaiskierrokset");
+  const homeLink = primaryLinks.find((link) => link.text === "Etusivu");
   assert.ok(depositLink, `${route}: Talletusbonukset navigation link is missing`);
   assert.equal(new URL(depositLink.href, `${siteOrigin}${route}`).pathname, "/kasinobonukset/", `${route}: Talletusbonukset must route to the deposit landing page`);
-  assert.ok(freeLink, `${route}: Ilmaiskierrokset navigation link is missing`);
-  assert.equal(new URL(freeLink.href, `${siteOrigin}${route}`).hash, "#ilmaiskierrokset", `${route}: Ilmaiskierrokset must route to the homepage listing`);
+  assert.ok(homeLink, `${route}: Etusivu navigation link is missing`);
+  assert.equal(new URL(homeLink.href, `${siteOrigin}${route}`).pathname, "/", `${route}: Etusivu must route to the homepage`);
   if (route === "/kasinobonukset/") {
     assert.equal(depositLink.class, "nav-link nav-link-active", "Bonus page must show its navigation item as active");
     assert.equal(depositLink.ariaCurrent, "page", "Bonus page navigation must expose the current page semantically");
-    assert.notEqual(freeLink.class, "nav-link nav-link-active", "Bonus page must not mark Ilmaiskierrokset as active");
+    assert.notEqual(homeLink.class, "nav-link nav-link-active", "Bonus page must not mark Etusivu as active");
   }
   const footer = current["footer-links"] ?? [];
   const sitemapLink = footer.find((link) => link.text === "Sivukartta");
