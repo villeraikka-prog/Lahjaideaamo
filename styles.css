@@ -1291,17 +1291,17 @@ body { background: var(--paper); }
 :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature {
   display: grid; grid-template-columns:128px minmax(0,1fr); grid-template-rows:98px 62px 44px;
   gap:7px; height:240px; padding:10px; position: relative; box-sizing: border-box;
-  background:#eeeaf3; border:1px solid #d8cee5; border-radius:12px;
+  background:var(--offer-brand-surface,#eeeaf3); border:1px solid var(--offer-brand-border,#d8cee5); border-radius:12px;
   box-shadow: 0 5px 18px rgba(62,35,111,.07); transition: border-color .18s, box-shadow .18s;
 }
-:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature:hover { border-color:#aa8cdb; box-shadow:0 8px 24px rgba(62,35,111,.12); }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature:hover { border-color:var(--offer-brand-accent,#aa8cdb); box-shadow:0 8px 24px rgba(62,35,111,.12); }
 :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-brand { grid-row:1; grid-column:1; flex-direction:column; justify-content:center; gap:6px; padding:4px; border:0; cursor:pointer; text-align:center; }
 :is(.home-page,.bonus-landing) .home-deposit-feature-logo { width:100px; height:54px; min-height:0; overflow:hidden; flex:0 0 54px; padding:4px; background:#fff; border-color:#e6def1; }
 :is(.home-page,.bonus-landing) .home-deposit-feature-logo .partner-brand-wordmark { font-size:15px; }
 :is(.home-page,.bonus-landing) .home-deposit-feature-brand strong { font-size:15px; }
-:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-copy { grid-row:1; grid-column:2; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:5px; padding:9px; background:#e6dfef; border-radius:10px; }
-:is(.home-page,.bonus-landing) .home-deposit-feature-tag { flex-shrink:0; align-self:flex-start; font-size:9px; padding:3px 5px; background:#e9def9; color:#503087; }
-:is(.home-page,.bonus-landing) .home-deposit-feature-main { color:#422175; font-size:18px; line-height:1.22; font-weight:850; overflow-wrap:anywhere; }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature-copy { grid-row:1; grid-column:2; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:5px; padding:9px; background:var(--offer-brand-panel,#e6dfef); border-radius:10px; }
+:is(.home-page,.bonus-landing) .home-deposit-feature-tag { flex-shrink:0; align-self:flex-start; font-size:9px; padding:3px 5px; background:var(--offer-brand-badge,#e9def9); color:var(--offer-brand-ink,#503087); }
+:is(.home-page,.bonus-landing) .home-deposit-feature-main { color:var(--offer-brand-ink,#422175); font-size:18px; line-height:1.22; font-weight:850; overflow-wrap:anywhere; }
 :is(.home-page,.bonus-landing) .home-feature-facts { grid-row:2; grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; padding:7px; margin:0; border-radius:9px; background:#f5f2f8; }
 :is(.home-page,.bonus-landing) .home-feature-facts > div { min-width:0; padding-right:7px; border-right:1px solid #e5ddef; }
 :is(.home-page,.bonus-landing) .home-feature-facts > div:last-child { border:0; padding-right:0; }
@@ -1368,3 +1368,48 @@ body { background: var(--paper); }
 .free-spins-page .free-spins-guide .faq-list { max-width:900px; }
 @media (max-width:720px) { .free-spins-page .free-spins-types { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:560px) { .free-spins-page .free-spins-intro { padding-top:18px; } .free-spins-page .free-spins-guide { padding:20px 0; } .free-spins-page .bonus-partner-grid .home-deposit-feature { grid-template-rows:minmax(70px,auto) minmax(48px,auto) 44px; } }
+
+/* Muted brand palettes shared by casino and sportsbook offers on every offer page. */
+.home-deposit-feature[data-partner-id="ninjacasino"] {
+  --offer-brand-surface:#f8f2ed; --offer-brand-panel:#f6e1d5; --offer-brand-badge:#efd0bd;
+  --offer-brand-border:#dec6b8; --offer-brand-accent:#bb6c4b; --offer-brand-ink:#793b27;
+}
+.home-deposit-feature[data-partner-id="boostcasino"] {
+  --offer-brand-surface:#f8f4e9; --offer-brand-panel:#f5e8bf; --offer-brand-badge:#ead697;
+  --offer-brand-border:#d8c79c; --offer-brand-accent:#a48337; --offer-brand-ink:#52316e;
+}
+.home-deposit-feature[data-partner-id="ibet"] {
+  --offer-brand-surface:#faf0f1; --offer-brand-panel:#f6dedf; --offer-brand-badge:#efd0d3;
+  --offer-brand-border:#e1bfc2; --offer-brand-accent:#a84c53; --offer-brand-ink:#7e3039;
+}
+.home-deposit-feature[data-partner-id="bitkingz"] {
+  --offer-brand-surface:#f0f4ef; --offer-brand-panel:#e0ebe3; --offer-brand-badge:#eee2b7;
+  --offer-brand-border:#bdd0bf; --offer-brand-accent:#5c8067; --offer-brand-ink:#315945;
+}
+.home-deposit-feature[data-partner-id="luckywins"] {
+  --offer-brand-surface:#eef6f1; --offer-brand-panel:#dcefe4; --offer-brand-badge:#cbe5d7;
+  --offer-brand-border:#b6d5c4; --offer-brand-accent:#4d8c70; --offer-brand-ink:#275e4d;
+}
+.home-deposit-feature[data-partner-id="douppi"] {
+  --offer-brand-surface:#f4f5e9; --offer-brand-panel:#e9edc9; --offer-brand-badge:#dce3ac;
+  --offer-brand-border:#cdd2a6; --offer-brand-accent:#818e3c; --offer-brand-ink:#4f5c24;
+}
+.home-deposit-feature[data-partner-id="pribet"] {
+  --offer-brand-surface:#eff3f9; --offer-brand-panel:#dfe8f6; --offer-brand-badge:#d0ddf1;
+  --offer-brand-border:#bdcce3; --offer-brand-accent:#5a7fb2; --offer-brand-ink:#304d80;
+}
+.home-deposit-feature[data-partner-id="zodiacbet"] {
+  --offer-brand-surface:#f1f5ed; --offer-brand-panel:#e1ebd8; --offer-brand-badge:#d2e2c5;
+  --offer-brand-border:#c1d0b2; --offer-brand-accent:#718e55; --offer-brand-ink:#3e612f;
+}
+/* Override the bonus grid's older positional border accents without changing geometry. */
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature[data-partner-id] { border-color:var(--offer-brand-border,#d8cee5); }
+:is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature[data-partner-id]:hover { border-color:var(--offer-brand-accent,#aa8cdb); }
+
+/* The separate legacy offer follows the pink-violet wordmark in its existing logo. */
+.home-page .casino-card[data-casino-id="spinfever"] { background:#f7eff6; border-color:#ddc4d9; border-top-color:#aa6a9e; }
+.home-page .casino-card[data-casino-id="spinfever"]:hover { border-color:#aa6a9e; }
+.home-page .casino-card[data-casino-id="spinfever"] .offer-review { background:#f0dfee; border-color:#ddc4d9; }
+.home-page .casino-card[data-casino-id="spinfever"] .offer-kicker,
+.home-page .casino-card[data-casino-id="spinfever"] .offer-raw { color:#6b365e; }
+.home-page .casino-card[data-casino-id="spinfever"] .card-type-badge { background:#e8d0e2; color:#6b365e; }

@@ -81,6 +81,16 @@ for (const route of publishedRoutes) {
   const primaryLinks = current["site-nav"] ?? [];
   const depositLink = primaryLinks.find((link) => link.text === "Talletusbonukset");
   const homeLink = primaryLinks.find((link) => link.text === "Etusivu");
+  const freeSpinsLinks = primaryLinks.filter((link) => link.text === "Ilmaiskierrokset");
+  assert.equal(freeSpinsLinks.length, 1, `${route}: header must link to the free-spins hub exactly once`);
+  assert.equal(freeSpinsLinks[0].href, "/ilmaiskierrokset/", `${route}: free-spins navigation must use the dedicated route`);
+  if (route === "/ilmaiskierrokset/") {
+    assert.equal(freeSpinsLinks[0].class, "nav-link nav-link-active", "Free-spins page must mark its own navigation item active");
+    assert.equal(freeSpinsLinks[0].ariaCurrent, "page", "Free-spins page navigation must expose the current page");
+    assert.notEqual(homeLink?.class, "nav-link nav-link-active", "Free-spins page must not mark Etusivu active");
+  } else {
+    assert.notEqual(freeSpinsLinks[0].ariaCurrent, "page", `${route}: free-spins link must not claim to be the current page`);
+  }
   assert.ok(depositLink, `${route}: Talletusbonukset navigation link is missing`);
   assert.equal(new URL(depositLink.href, `${siteOrigin}${route}`).pathname, "/kasinobonukset/", `${route}: Talletusbonukset must route to the deposit landing page`);
   assert.ok(homeLink, `${route}: Etusivu navigation link is missing`);
