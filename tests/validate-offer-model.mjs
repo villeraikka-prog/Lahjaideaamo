@@ -22,7 +22,7 @@ const allowedTypes = new Set([
   "deposit-required-free-spins",
   "unspecified"
 ]);
-const allowedPlacements = new Set(["main", "deposit-add-on", "alternative-1", "alternative-2", "partner-card", "homepage-sportsbook", "other"]);
+const allowedPlacements = new Set(["main", "deposit-add-on", "alternative-1", "alternative-2", "partner-card", "other"]);
 
 function resolvePath(object, reference) {
   const tokens = [...reference.matchAll(/([^.[\]]+)|\[(\d+)\]/g)].map((match) => match[1] ?? Number(match[2]));
@@ -32,7 +32,8 @@ function resolvePath(object, reference) {
 function validateOfferRecords(casinos, records) {
   const casinoById = new Map(casinos.map((casino) => [casino.id, casino]));
   const ids = new Set();
-  assert.ok(Array.isArray(records) && records.length === 21, "Expected 19 existing offer rows plus the two supplied iBet offers");
+  assert.ok(Array.isArray(records) && records.length === 16, "Expected 16 retained and newly supplied offer rows");
+  assert.ok(records.every((offer) => !["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"].includes(offer.casinoId)), "Retired casino offers must not return to the normalized data");
 
   for (const offer of records) {
     assert.match(offer.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `Invalid offer ID: ${offer.id}`);
@@ -59,6 +60,7 @@ function validateOfferRecords(casinos, records) {
       ?.map((value) => Number(value.replace(/[ \u00a0]/g, "").replace(",", "."))) || [];
     for (const key of ["freeSpins", "spinValue", "bonusAmount", "bonusPercentage", "maxBonusAmount", "minimumDeposit", "freeBetAmount", "firstCustomerLimit", "issueWithinBusinessDays"]) {
       if (offer[key] !== null && offer[key] !== undefined) {
+        if (key === "minimumDeposit" && Array.isArray(offer.depositStages)) continue;
         assert.ok(sourceNumbers.includes(offer[key]), `${offer.id}: normalized ${key} does not match referenced source copy`);
       }
     }
@@ -208,25 +210,41 @@ function validateOfferRecords(casinos, records) {
       assert.equal(offer.placement, "partner-card");
       assert.equal(offer.depositRequired, true);
       assert.equal(offer.isFreeSpins, false);
-      assert.equal(offer.casinoId, "ninjacasino");
       assert.equal(offer.wageringBasis, "deposit_plus_bonus");
-      assert.equal(offer.exactDepositOptions.length, 3);
-      for (const option of offer.exactDepositOptions) {
-        assert.equal(option.wageringBaseAmount, option.depositAmount + option.bonusAmount);
-        assert.equal(option.wageringRequirementAmount, option.wageringBaseAmount * option.wageringMultiplier);
+      if (offer.casinoId === "ninjacasino") {
+        assert.equal(offer.exactDepositOptions.length, 3);
+        for (const option of offer.exactDepositOptions) {
+          assert.equal(option.wageringBaseAmount, option.depositAmount + option.bonusAmount);
+          assert.equal(option.wageringRequirementAmount, option.wageringBaseAmount * option.wageringMultiplier);
+        }
+        assert.deepEqual(JSON.parse(JSON.stringify(offer.exactDepositOptions.map(({ depositAmount, bonusAmount, bonusPercentage, wageringMultiplier, wageringRequirementAmount }) => ({ depositAmount, bonusAmount, bonusPercentage, wageringMultiplier, wageringRequirementAmount })))), [
+          { depositAmount: 10, bonusAmount: 10, bonusPercentage: 100, wageringMultiplier: 1, wageringRequirementAmount: 20 },
+          { depositAmount: 20, bonusAmount: 30, bonusPercentage: 150, wageringMultiplier: 5, wageringRequirementAmount: 250 },
+          { depositAmount: 30, bonusAmount: 60, bonusPercentage: 200, wageringMultiplier: 10, wageringRequirementAmount: 900 }
+        ]);
+        assert.equal(offer.validityEnd, "2027-01-10T23:59");
+        assert.equal(offer.expiryDays, 30);
+        assert.equal(offer.eligibleSportsBetTypes[0].minimumOdds, 1.7);
+        assert.equal(offer.eligibleSportsBetTypes[1].minimumOddsPerSelection, 1.5);
+      } else {
+        assert.equal(offer.presentationType, "sportsbook-code-bonus");
+        assert.ok(offer.bonusCode && offer.minimumDeposit > 0 && offer.minimumOdds > 1);
+        assert.ok(offer.termsSource || offer.officialTermsStatus === "user-supplied-only");
+        if (offer.casinoId === "pribet") {
+          assert.equal(offer.bonusCode, "PRIBET100");
+          assert.equal(offer.maximumCountedBetPercentageOfBonus, 50);
+          assert.equal(offer.validityEnd, "2026-12-31");
+          assert.ok(offer.restrictedMarkets.includes("Kaikki NHL-markkinat"));
+        }
+        if (offer.casinoId === "zodiacbet") {
+          assert.equal(offer.bonusCode, "ZB200S");
+          assert.equal(offer.restrictionsProvided, false);
+          assert.ok(offer.missingInfo.some((item) => item.includes("vetokäytännöt")));
+        }
       }
-      assert.deepEqual(JSON.parse(JSON.stringify(offer.exactDepositOptions.map(({ depositAmount, bonusAmount, bonusPercentage, wageringMultiplier, wageringRequirementAmount }) => ({ depositAmount, bonusAmount, bonusPercentage, wageringMultiplier, wageringRequirementAmount })))), [
-        { depositAmount: 10, bonusAmount: 10, bonusPercentage: 100, wageringMultiplier: 1, wageringRequirementAmount: 20 },
-        { depositAmount: 20, bonusAmount: 30, bonusPercentage: 150, wageringMultiplier: 5, wageringRequirementAmount: 250 },
-        { depositAmount: 30, bonusAmount: 60, bonusPercentage: 200, wageringMultiplier: 10, wageringRequirementAmount: 900 }
-      ]);
-      assert.equal(offer.validityEnd, "2027-01-10T23:59");
-      assert.equal(offer.expiryDays, 30);
-      assert.equal(offer.eligibleSportsBetTypes[0].minimumOdds, 1.7);
-      assert.equal(offer.eligibleSportsBetTypes[1].minimumOddsPerSelection, 1.5);
     } else if (offer.offerType === "sportsbook-free-bet") {
       assert.equal(offer.id, "ibet-sportsbook-50-free-bet");
-      assert.equal(offer.placement, "homepage-sportsbook");
+      assert.equal(offer.placement, "partner-card");
       assert.equal(offer.casinoId, "ibet");
       assert.equal(offer.freeBetAmount, 50);
       assert.equal(offer.firstCustomerLimit, 1000);
@@ -242,27 +260,36 @@ function validateOfferRecords(casinos, records) {
       assert.equal(offer.placement, "partner-card");
       assert.equal(offer.depositRequired, true);
       assert.equal(offer.newCustomersOnly, true);
-      assert.equal(offer.casinoId, "boostcasino");
-      assert.equal(offer.minimumDeposit, 30);
-      assert.equal(offer.freeSpins, 100);
-      assert.equal(offer.spinValue, 0.2);
-      assert.equal(offer.gameName, "Razor Ways");
-      assert.equal(offer.wageringMultiplier, 30);
-      assert.equal(offer.wageringBasis, "winnings_generated_from_free_spins");
-      assert.equal(offer.wageringAppliesTo, "winnings_generated_from_free_spins");
-      assert.equal(offer.maximumWithdrawableWinnings, 1000);
-      assert.equal(offer.maximumBet, 5);
-      assert.equal(offer.maximumBetContribution, 1);
-      assert.equal(offer.slotContributionPercentage, 100);
-      assert.equal(offer.freeSpinsNominalValue, 20);
-      assert.ok(Array.isArray(offer.excludedGames) && offer.excludedGames.length === 203, "Preserve the full supplied exclusion list, including duplicate entries");
-      assert.equal(offer.excludedGames.filter((game) => game === "Spaceman").length, 2);
-      assert.equal(offer.excludedGames.filter((game) => game === "Colors").length, 2);
-      assert.equal(offer.excludedGames.filter((game) => game === "Marching Legions").length, 2);
-      assert.ok(offer.excludedGames.includes("Bass Cash Diamond X UP (?)"));
-      assert.ok(offer.excludedGames.includes("The Good, the Bad & the SuperSlice"));
-      assert.equal(offer.gameUrl, "https://www.boostcasino.com/slots/razor-ways");
-      assert.equal(offer.termsUrl, "https://www.boostcasino.com/terms");
+      if (offer.casinoId === "boostcasino") {
+        assert.equal(offer.minimumDeposit, 30);
+        assert.equal(offer.freeSpins, 100);
+        assert.equal(offer.spinValue, 0.2);
+        assert.equal(offer.gameName, "Razor Ways");
+        assert.equal(offer.wageringMultiplier, 30);
+        assert.equal(offer.wageringBasis, "winnings_generated_from_free_spins");
+        assert.equal(offer.wageringAppliesTo, "winnings_generated_from_free_spins");
+        assert.equal(offer.maximumWithdrawableWinnings, 1000);
+        assert.equal(offer.maximumBet, 5);
+        assert.equal(offer.maximumBetContribution, 1);
+        assert.equal(offer.slotContributionPercentage, 100);
+        assert.equal(offer.freeSpinsNominalValue, 20);
+        assert.ok(Array.isArray(offer.excludedGames) && offer.excludedGames.length === 203, "Preserve the full supplied exclusion list, including duplicate entries");
+        assert.equal(offer.excludedGames.filter((game) => game === "Spaceman").length, 2);
+        assert.equal(offer.excludedGames.filter((game) => game === "Colors").length, 2);
+        assert.equal(offer.excludedGames.filter((game) => game === "Marching Legions").length, 2);
+        assert.ok(offer.excludedGames.includes("Bass Cash Diamond X UP (?)"));
+        assert.ok(offer.excludedGames.includes("The Good, the Bad & the SuperSlice"));
+        assert.equal(offer.gameUrl, "https://www.boostcasino.com/slots/razor-ways");
+        assert.equal(offer.termsUrl, "https://www.boostcasino.com/terms");
+      } else {
+        assert.equal(offer.casinoId, "douppi");
+        assert.equal(offer.freeSpins, 120);
+        assert.equal(offer.cashbackPercentage, 10);
+        assert.equal(offer.freeSpinsValidityHours, 24);
+        assert.equal(offer.officialTermsStatus, "campaign-specific");
+        assert.equal(offer.bonusCashWageringMultiplier, 35);
+        assert.ok(offer.missingInfo.some((item) => item.includes("35x")));
+      }
     } else {
       assert.equal(offer.casinoId, "spinfever", "Only the ambiguous supplied SpinFever copy is currently unclassified");
       for (const key of ["depositRequired", "isFreeSpins", "freeSpins", "spinValue", "bonusAmount", "bonusPercentage", "minimumDeposit", "wageringMultiplier"]) {
@@ -287,18 +314,23 @@ function validateOfferRecords(casinos, records) {
       assert.equal(offer.officialCampaignTermsVerified, false, `${offer.id}: supplied copy is not externally verified`);
       assert.equal(offer.sourceType, "user-supplied-campaign-description");
       assert.match(offer.sourceCapturedAt, /^\d{4}-\d{2}-\d{2}$/);
+    } else if (offer.officialTermsStatus === "campaign-specific") {
+      assert.equal(offer.officialCampaignTermsVerified, true, `${offer.id}: campaign-specific status requires verified campaign terms`);
+      assert.equal(offer.termsSource?.type, "official-campaign-terms", `${offer.id}: campaign terms source type is missing`);
+      assert.equal(offer.termsSource?.campaignSpecific, true, `${offer.id}: campaign terms must be explicitly specific`);
+      assert.ok(offer.termsSource?.url && offer.termsSource?.checkedAt, `${offer.id}: campaign source URL and checked date are required`);
     } else {
       assert.fail(`${offer.id}: invalid official terms status`);
     }
   }
 
-  assert.equal(records.filter(({ offerType }) => offerType === "no-deposit-free-spins").length, 5);
-  assert.equal(records.filter(({ offerType }) => offerType === "deposit-linked-free-spins").length, 5);
-  assert.equal(records.filter(({ offerType }) => offerType === "deposit-bonus-with-spins").length, 6);
+  assert.equal(records.filter(({ offerType }) => offerType === "no-deposit-free-spins").length, 0);
+  assert.equal(records.filter(({ offerType }) => offerType === "deposit-linked-free-spins").length, 0);
+  assert.equal(records.filter(({ offerType }) => offerType === "deposit-bonus-with-spins").length, 8);
   assert.equal(records.filter(({ offerType }) => offerType === "deposit-cash-credit").length, 1);
-  assert.equal(records.filter(({ offerType }) => offerType === "sportsbook-deposit-bonus").length, 1);
+  assert.equal(records.filter(({ offerType }) => offerType === "sportsbook-deposit-bonus").length, 3);
   assert.equal(records.filter(({ offerType }) => offerType === "sportsbook-free-bet").length, 1);
-  assert.equal(records.filter(({ offerType }) => offerType === "deposit-required-free-spins").length, 1);
+  assert.equal(records.filter(({ offerType }) => offerType === "deposit-required-free-spins").length, 2);
   assert.equal(records.filter(({ offerType }) => offerType === "unspecified").length, 1);
 }
 
@@ -326,13 +358,13 @@ function extractPartnerCtas(file) {
   const html = readFileSync(file, "utf8");
   const ctas = [];
   for (const card of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)) {
-    if (!/\bclass="[^"]*\bpartner-card\b/.test(card[1])) continue;
+    if (!/\bclass="[^"]*\b(?:partner-card|home-deposit-feature)\b/.test(card[1])) continue;
     const casinoId = /\bdata-partner-id="([^"]+)"/.exec(card[1])?.[1];
     for (const match of card[2].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/g)) {
-      if (!/partner-card-cta/.test(match[1])) continue;
+      if (!/partner-card-cta|home-deposit-feature-ref/.test(match[1])) continue;
       ctas.push({
         casinoId,
-        href: /\bhref="([^"]+)"/.exec(match[1])?.[1] ?? null,
+        href: (/\bhref="([^"]+)"/.exec(match[1])?.[1] ?? "").replace(/&amp;/g, "&"),
         label: match[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
         target: /\btarget="([^"]*)"/.exec(match[1])?.[1] ?? null,
         rel: /\brel="([^"]*)"/.exec(match[1])?.[1] ?? null,
@@ -362,41 +394,37 @@ function validateAffiliateBaseline() {
     assert.equal(actual.label, `Katso tarjous: ${casino.name} ↗`, `${expected.casinoId}: secondary homepage CTA should name its destination`);
   }
   const homepage = readFileSync(path.join(root, "index.html"), "utf8");
-  const comparisonCards = [...homepage.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
-    .filter((match) => /\bclass="[^"]*\boffer-comparison-card\b/.test(match[1]));
-  const comparisonOffers = data.offerRecords.filter((offer) => ["main", "deposit-add-on"].includes(offer.placement)
-    && ["no-deposit-free-spins", "deposit-linked-free-spins"].includes(offer.offerType));
-  assert.equal(comparisonCards.length, comparisonOffers.length, "Homepage comparison cards must represent all central main/add-on offer records");
-  for (const offer of comparisonOffers) {
-    const casino = data.casinos.find(({ id }) => id === offer.casinoId);
-    const card = comparisonCards.find((match) => /\bdata-offer-id="([^"]+)"/.exec(match[1])?.[1] === offer.id);
-    assert.ok(card, `${offer.id}: homepage comparison card is missing`);
-    const cta = /<a\b([^>]*\bclass="[^"]*\boffer-comparison-cta[^"]*"[^>]*)>([\s\S]*?)<\/a>/.exec(card[2]);
-    assert.ok(cta, `${offer.id}: homepage comparison CTA is missing`);
-    assert.equal(/\bhref="([^"]+)"/.exec(cta[1])?.[1], resolvePath(casino, offer.affiliateDestinationPath), `${offer.id}: comparison CTA must use its central destination mapping`);
-    assert.equal(/\btarget="([^"]+)"/.exec(cta[1])?.[1], "_blank");
-    assert.equal(/\brel="([^"]+)"/.exec(cta[1])?.[1], "nofollow sponsored noopener noreferrer");
-  }
+  const bonus = readFileSync(path.join(root, "kasinobonukset/index.html"), "utf8");
+  assert.doesNotMatch(homepage, /offer-comparison-card|offer-addons-disclosure/);
   assert.equal(extractCtas(path.join(root, "kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus landing must not show legacy category offer CTAs");
-  const partnerCtas = extractPartnerCtas(path.join(root, "kasinobonukset/index.html"));
-  assert.equal(partnerCtas.length, 5, "Bonus landing must show one CTA for each of the five active partners");
-  for (const cta of partnerCtas) {
-    const partner = data.casinos.find(({ id }) => id === cta.casinoId);
-    assert.ok(partner && partner.referralUrl, `${cta.casinoId}: missing central referral destination`);
-    assert.equal(cta.href, partner.referralUrl, `${cta.casinoId}: partner CTA must use the central referral URL`);
-    assert.equal(cta.target, "_blank", `${cta.casinoId}: partner CTA should open a new tab`);
-    assert.equal(cta.rel, "nofollow sponsored noopener noreferrer", `${cta.casinoId}: partner CTA security/affiliate rel changed`);
+  const configuredDestinations = new Set(data.offerRecords.filter((offer) => offer.placement === "partner-card").map((offer) => {
+    const casino = data.casinos.find(({ id }) => id === offer.casinoId);
+    return resolvePath(casino, offer.affiliateDestinationPath);
+  }));
+  for (const [page, html] of [["homepage", homepage], ["bonus page", bonus]]) {
+    const partnerCtas = extractPartnerCtas(page === "homepage" ? path.join(root, "index.html") : path.join(root, "kasinobonukset/index.html"));
+    const expectedCount = page === "homepage"
+      ? data.offerRecords.filter((offer) => offer.homepageFeature).length
+      : new Set(data.offerRecords.filter((offer) => offer.placement === "partner-card" && !offer.offerType.startsWith("sportsbook-")).map((offer) => offer.casinoId)).size
+        + data.offerRecords.filter((offer) => offer.placement === "partner-card" && offer.offerType.startsWith("sportsbook-")).length;
+    assert.equal(partnerCtas.length, expectedCount, `${page}: partner CTA count must match configured offer presentation`);
+    for (const cta of partnerCtas) {
+      assert.ok(data.casinos.some(({ id }) => id === cta.casinoId), `${page}: partner profile is missing`);
+      assert.ok(configuredDestinations.has(cta.href), `${page}: CTA must use its central offer destination`);
+      assert.equal(cta.target, "_blank", `${page}: partner CTA should open a new tab`);
+      assert.equal(cta.rel, "nofollow sponsored noopener noreferrer", `${page}: affiliate rel changed`);
+    }
+    assert.doesNotMatch(html, /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i, `${page}: retired offer remains in generated HTML`);
   }
-
   for (const offer of data.offerRecords) {
     const casino = data.casinos.find(({ id }) => id === offer.casinoId);
     const destination = resolvePath(casino, offer.affiliateDestinationPath);
-    assert.ok(destination, `${offer.id}: affiliate destination reference no longer resolves`);
+    assert.ok(destination, "Affiliate destination reference no longer resolves");
   }
 }
 
 validateOfferRecords(data.casinos, data.offerRecords);
-assert.equal(data.offerModelVersion, "1.3", "Offer schema version must reflect the new sportsbook free-bet record");
+assert.equal(data.offerModelVersion, "1.4", "Offer schema version must reflect the expanded partner offer model");
 validateAffiliateBaseline();
 
 const clone = () => JSON.parse(JSON.stringify(data.offerRecords));
@@ -407,16 +435,16 @@ changed[0].id = "BAD ID";
 mustReject(changed, "Reject malformed offer IDs");
 
 changed = clone();
-changed[0].depositRequired = true;
-mustReject(changed, "Reject a no-deposit offer with a deposit requirement");
+changed.find((offer) => offer.id === "boostcasino-razor-ways-free-spins").depositRequired = false;
+mustReject(changed, "Reject a deposit-required offer without a deposit requirement");
 
 changed = clone();
 changed[1].wageringMultiplier = 0;
 mustReject(changed, "Reject a zero multiplier without evidence; unknown is null");
 
 changed = clone();
-changed[0].termsSource = null;
-mustReject(changed, "Reject a missing official general terms link when status claims one exists");
+changed.find((offer) => offer.officialTermsStatus === "campaign-specific").termsSource = null;
+mustReject(changed, "Reject a missing campaign terms source when status claims campaign verification");
 
 changed = clone();
 changed[1].offerType = "no-deposit-free-spins";

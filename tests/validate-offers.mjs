@@ -1,51 +1,92 @@
+import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import path from "node:path";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
-const root = resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const context = { window: {} };
-vm.runInNewContext(readFileSync(resolve(root, "data/casinos.js"), "utf8"), context);
-
+vm.runInNewContext(readFileSync(path.join(root, "data/casinos.js"), "utf8"), context);
 const data = context.window.CASINO_DATA;
-const expectedExistingUrls = new Map([
-  ["Spinokkio", "https://4pk.me/s?ref=nrvgkh9"],
-  ["Pottila", "https://4pk.me/o?ref=zxrbx2b"],
-  ["BigWin", "https://4pk.me/b?ref=58a5dde"],
-  ["Pelikaani", "https://4pk.me/e?ref=5rmy4cj"],
-  ["Pelikioski", "https://4pk.me/p?ref=m0m0gjw"],
-  ["SpinFever", "https://spinfever.live?ref_code=WGrcu890Ke"],
-  ["OlyBet", "https://www.olybet.eu/register?ref=48d587c28a947467a47e69b28370fbadd6c10364"]
-]);
-const coolbetUrl = "https://coolbet.com/fi/refer?code=bjlMEC-L";
-
-const assert = (condition, message) => {
-  if (!condition) throw new Error(message);
+const partnerLinks = {
+  ninjacasino: "https://record.ncepartners.com/_cqXVmqhwaATE2r385jyHGGNd7ZgqdRLk/1",
+  boostcasino: "https://record.ncepartners.com/_cqXVmqhwaASxlgijwzRoUWNd7ZgqdRLk/1",
+  ibet: "https://record.ibetaffiliates.com/_2lE-aFOTHrMYfmGufRNH9WNd7ZgqdRLk/1/",
+  bitkingz: "https://www.bitkingzmedia.com/amsnnfgzk",
+  luckywins: "https://playluckywins.com/jba908bb9",
+  douppi: "https://go.fruitypartners.com/visit/?bta=35540&brand=douppi",
+  pribet: "https://on.pribet100.com/promoRedirect?key=ej0xNDk2Njk4MiZsPTAmcD01NTc4NQ%3D%3D",
+  zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MjU3NyZsPTE0ODUyNTc1JnA9NTU3ODU%3D"
+};
+const sportsbookLinks = {
+  ibet: "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/",
+  pribet: "https://on.pribet100.com/promoRedirect?key=ej0xNTEwMzQxOSZsPTE1MTAxMjE3JnA9NTU3ODU%3D",
+  zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MzUzOCZsPTE0ODUyNDk0JnA9NTU3ODU%3D"
+};
+const removedIds = new Set(["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"]);
+const removedNames = /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i;
+const assertReferral = (casinoId, field, expected) => {
+  assert.equal(data.casinos.find((casino) => casino.id === casinoId)?.[field], expected, `${casinoId} ${field} changed`);
 };
 
-const offerCasinos = data.casinos.filter((casino) => casino.displayEnabled && casino.category);
-assert(offerCasinos.length === 8, "Expected eight existing casino offer records");
-
-for (const casino of offerCasinos.filter(({ id }) => id !== "coolbet")) {
-  assert(casino.referralUrl === expectedExistingUrls.get(casino.name), `Referral URL changed: ${casino.name}`);
-  if (casino.logo) assert(existsSync(resolve(root, casino.logo)), `Logo missing: ${casino.name}`);
+assert.equal(data.offerModelVersion, "1.4");
+assert.equal(data.offerRecords.length, 16);
+assert.ok(data.casinos.every((casino) => !removedIds.has(casino.id)), "Retired casino profiles must be removed from central data");
+assert.ok(data.offerRecords.every((offer) => !removedIds.has(offer.casinoId)), "Retired casino offers must be removed from central data");
+for (const [casinoId, href] of Object.entries(partnerLinks)) assertReferral(casinoId, "referralUrl", href);
+for (const [casinoId, href] of Object.entries(sportsbookLinks)) assertReferral(casinoId, "sportsbookReferralUrl", href);
+for (const casino of data.casinos.filter((item) => item.partnerGroup && partnerLinks[item.id])) {
+  if (casino.logo) assert.ok(existsSync(path.resolve(root, casino.logo)), `${casino.id}: logo path is missing`);
 }
 
-const coolbet = data.casinos.find(({ id }) => id === "coolbet");
-assert(coolbet, "Coolbet is missing");
-assert(coolbet.category === "deposit-bonus", "Coolbet must be in deposit bonuses");
-assert(coolbet.logo === null, "Coolbet must use the supplied-logo fallback");
-assert(coolbet.pageTypes?.includes("bonus-landing"), "Coolbet must be scoped to the landing page");
-assert(coolbet.depositOffers?.length === 2, "Coolbet must have two alternative offers");
-assert(coolbet.depositOffers.every(({ referralUrl }) => referralUrl === coolbetUrl), "Coolbet CTA URLs must match");
-assert(coolbet.depositOffers[0].display === "100 % talletusbonus jopa 200 € + 50 ilmaiskierrosta", "Coolbet option 1 changed");
-assert(coolbet.depositOffers[1].display === "30 € pelirahaa 10 € talletuksella", "Coolbet option 2 changed");
+const douppi = data.offerRecords.find((offer) => offer.id === "douppi-first-deposit-120-spins-cashback");
+assert.equal(douppi.freeSpins, 120);
+assert.equal(douppi.cashbackPercentage, 10);
+assert.equal(douppi.minimumDeposit, 10);
+assert.equal(douppi.freeSpinsWageringFree, true);
+assert.equal(douppi.cashbackWageringFree, true);
+assert.equal(douppi.bonusCashWageringMultiplier, 35);
+assert.equal(douppi.officialCampaignTermsVerified, true);
+assert.ok(douppi.missingInfo.some((item) => item.includes("35x")), "Supplied-only bonus-cash terms must remain disclosed as unverified");
 
-const counts = offerCasinos.reduce((result, casino) => {
-  result[casino.category] = (result[casino.category] || 0) + 1;
-  return result;
-}, {});
-assert(counts["free-spins-no-deposit"] === 5, "No-deposit count changed");
-assert(counts["free-spins-review"] === 1, "Review count changed");
-assert(counts["deposit-bonus"] === 2, "Deposit bonus count changed");
+const pribetCasino = data.offerRecords.find((offer) => offer.id === "pribet-casino-welcome-100-200-25-spins");
+assert.equal(pribetCasino.bonusPercentage, 100);
+assert.equal(pribetCasino.maxBonusAmount, 200);
+assert.equal(pribetCasino.freeSpins, 25);
+assert.equal(pribetCasino.bonusCode, "WELCOME200");
+assert.equal(pribetCasino.minimumDeposit, 20);
+assert.equal(pribetCasino.wageringMultiplier, 40);
+assert.equal(pribetCasino.affiliateDestinationPath, "referralUrl");
 
-console.log("Offer data validation passed.");
+const pribetSports = data.offerRecords.find((offer) => offer.id === "pribet-sportsbook-welcome-100-100");
+assert.equal(pribetSports.bonusCode, "PRIBET100");
+assert.equal(pribetSports.maximumCountedBetPercentageOfBonus, 50);
+assert.deepEqual(JSON.parse(JSON.stringify(pribetSports.restrictedMarkets)), ["Kaikki NHL-markkinat", "NBA: kaksi tulosta ensimmäisenä", "NBA: kaksi tulosta viimeisenä", "NBA: joukkueen eniten pisteitä tehnyt erä", "NBA: kahden vaihtoehdon race to"]);
+
+const zodiacCasino = data.offerRecords.find((offer) => offer.id === "zodiacbet-casino-welcome-package-125-125-25-spins");
+assert.equal(zodiacCasino.depositStages.length, 4);
+assert.deepEqual(JSON.parse(JSON.stringify(zodiacCasino.depositStages.map((stage) => stage.bonusCode))), ["ZBWEL125", "ZBWEL250", "ZBWEL400", "ZBWEL225"]);
+assert.equal(zodiacCasino.wageringMultiplier, 40, "Use the verified operator campaign's 40x value and preserve the supplied 50x discrepancy in source notes");
+assert.ok(zodiacCasino.termsSource.note.includes("50x"));
+
+const zodiacSports = data.offerRecords.find((offer) => offer.id === "zodiacbet-sportsbook-welcome-100-200");
+assert.equal(zodiacSports.bonusCode, "ZB200S");
+assert.equal(zodiacSports.wageringMultiplier, 20);
+assert.equal(zodiacSports.restrictionsProvided, false);
+assert.ok(zodiacSports.missingInfo.some((item) => item.includes("vetokäytännöt")));
+
+const visiblePartners = data.offerRecords.filter((offer) => offer.placement === "partner-card");
+assert.equal(visiblePartners.length, 12);
+for (const offer of visiblePartners) {
+  const casino = data.casinos.find((item) => item.id === offer.casinoId);
+  const destination = offer.affiliateDestinationPath.split(".").reduce((value, key) => value?.[key], casino);
+  assert.ok(destination?.startsWith("https://"), `${offer.id}: affiliate destination is missing`);
+}
+
+const homepage = readFileSync(path.join(root, "index.html"), "utf8");
+const bonusPage = readFileSync(path.join(root, "kasinobonukset/index.html"), "utf8");
+for (const [name, html] of [["homepage", homepage], ["bonus page", bonusPage]]) assert.doesNotMatch(html, removedNames, `${name}: retired casino name remains visible`);
+assert.doesNotMatch(homepage, /offer-addons-disclosure|offer-comparison-card/);
+assert.doesNotMatch(bonusPage, /OlyBet|Coolbet/);
+
+console.log("Offer data validation passed: retired casino records are absent; new casino and sportsbook affiliate destinations and terms are mapped; existing unrelated casino records remain.");

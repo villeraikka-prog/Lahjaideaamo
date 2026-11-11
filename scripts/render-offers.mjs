@@ -229,22 +229,34 @@ function renderCard(casino, prefix) {
     `;
 }
 
-function renderPartnerCard(partner, prefix) {
-  if (!partner.referralUrl) return "";
-  const offers = offerRecords.filter((record) => record.casinoId === partner.id && record.placement === "partner-card");
+function resolveAffiliateDestination(partner, offer) {
+  const tokens = [...String(offer?.affiliateDestinationPath || "").matchAll(/([^.[\]]+)|\[(\d+)\]/g)]
+    .map((match) => match[1] ?? Number(match[2]));
+  return tokens.reduce((value, token) => value?.[token], partner) || "";
+}
+
+function renderPartnerCard(partner, prefix, selectedOffers = null) {
+  const offers = selectedOffers || offerRecords.filter((record) => record.casinoId === partner.id && record.placement === "partner-card");
   const offer = offers[0];
+  const affiliateDestination = resolveAffiliateDestination(partner, offer);
+  if (!offer || !affiliateDestination) return "";
+  const isSportsbook = offer.offerType.startsWith("sportsbook-");
+  const cardId = `partner-${partner.id}${isSportsbook ? "-sportsbook" : ""}`;
+  const brandLabel = partner.logo
+    ? `<img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="${escapeHtml(partner.logoAlt || `${partner.name} logo`)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async">`
+    : `<span class="partner-brand-wordmark" aria-hidden="true">${escapeHtml(partner.name)}</span>`;
   const brandMarkup = `
         <div class="partner-card-brand">
           <div class="partner-card-logo">
-            <img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="${escapeHtml(partner.logoAlt)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async">
+            ${brandLabel}
           </div>
           <div class="partner-card-copy">
             <h4>${escapeHtml(partner.name)}</h4>
           </div>
         </div>`;
   const ctaMarkup = `
-        <a class="card-cta partner-card-cta" href="${escapeHtml(partner.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">
-          <span>Katso tarjous: ${escapeHtml(partner.name)}</span>
+        <a class="card-cta partner-card-cta" href="${escapeHtml(affiliateDestination)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä ${escapeHtml(partner.name)} ${isSportsbook ? "vedonlyönti" : "kasino"}tarjous kumppanin sivustolla">
+          <span>Hyödynnä tarjous</span>
           <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>`;
 
@@ -280,12 +292,12 @@ function renderPartnerCard(partner, prefix) {
           </details>
         </div>`;
     const ibetCtaMarkup = `
-        <a class="card-cta partner-card-cta" href="${escapeHtml(partner.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä iBetin kasinotarjous kumppanin sivustolla">
+        <a class="card-cta partner-card-cta" href="${escapeHtml(affiliateDestination)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä iBetin kasinotarjous kumppanin sivustolla">
           <span>Hyödynnä tarjous</span>
           <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>`;
     return `
-      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ibetCtaMarkup}
@@ -320,7 +332,7 @@ function renderPartnerCard(partner, prefix) {
           </details>
         </div>`;
     return `
-      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
@@ -362,14 +374,14 @@ function renderPartnerCard(partner, prefix) {
           </details>
         </div>`;
     return `
-      <article class="partner-card partner-offer-card partner-package-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-group="${escapeHtml(offers[0].presentationGroupId)}">
+      <article class="partner-card partner-offer-card partner-package-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-group="${escapeHtml(offers[0].presentationGroupId)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
       </article>`;
   }
 
-  if (offer?.offerType === "sportsbook-deposit-bonus") {
+  if (offer?.offerType === "sportsbook-deposit-bonus" && Array.isArray(offer.exactDepositOptions)) {
     const options = offer.exactDepositOptions.map((option) => `
           <li class="partner-deposit-option">
             <span class="partner-deposit-entry">Ensitalletus täsmälleen ${formatMoney(option.depositAmount)}</span>
@@ -401,11 +413,141 @@ function renderPartnerCard(partner, prefix) {
           </details>
         </div>`;
     return `
-      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
       </article>`;
+  }
+
+  if (offer?.presentationType === "douppi-cashback") {
+    const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">ILMAISKIERROKSET + CASHBACK</span>
+          <h5>${offer.freeSpins} ilmaiskierrosta ensitalletuksella</h5>
+          <dl class="partner-offer-facts">
+            <div><dt>Minimitalletus</dt><dd>${formatMoney(offer.minimumDeposit)}</dd></div>
+            <div><dt>Päivittäinen cashback</dt><dd>Jopa ${offer.cashbackPercentage} % nettotappioista</dd></div>
+            <div><dt>Cashbackin minimi</dt><dd>${formatMoney(offer.cashbackMinimum)}</dd></div>
+            <div><dt>Ilmaiskierrosten kierrätys</dt><dd>Ei vaadita</dd></div>
+          </dl>
+          <details class="partner-offer-terms">
+            <summary>Tarjouksen ehdot</summary>
+            <ul>
+              <li>Talleta ${formatMoney(offer.minimumDeposit)} ja saat ${offer.freeSpins} ilmaiskierrosta. Kierroksen arvo määräytyy pelin minimipanoksen mukaan, ellei operaattori ilmoita muuta.</li>
+              <li>Ilmaiskierrokset ovat käyttäjän toimittamien tietojen mukaan voimassa ${offer.freeSpinsValidityHours} tuntia; Douppin sivu ilmoittaa niiden olevan kierrätysvapaita.</li>
+              <li>Cashback on ${offer.cashbackPercentage} % nettotappioista. Laskentakaava: panokset − voitot − bonukset.</li>
+              <li>Laskenta: ${escapeHtml(offer.cashbackCalculationWindow)}. Cashback on lunastettavissa ${escapeHtml(offer.cashbackClaimWindow)}.</li>
+              <li>Cashbackin vähimmäismäärä on ${formatMoney(offer.cashbackMinimum)} ja se on kierrätysvapaa.</li>
+              <li>Crash- ja pöytäpelit eivät kerrytä cashbackia. Jackpot-panokset ja -voitot on rajattu pois.</li>
+              <li>Käyttäjän toimittamissa lisätiedoissa bonusrahalle ilmoitetaan ${offer.bonusCashWageringMultiplier}x kierrätys, enintään ${formatMoney(offer.bonusCashMaximumBet)} panos ja ${offer.bonusCashValidityDays} päivän voimassaolo. Tarkista nämä bonusrahaehdot operaattorilta.</li>
+              <li>Käyttäjän toimittamissa tiedoissa bonusraha menetetään kotiutettaessa.</li>
+            </ul>
+            <p class="partner-offer-links">${offer.termsLinks.map((item) => `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)}</a>`).join(" · ")}</p>
+          </details>
+        </div>`;
+    return `<article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brandMarkup}${offerMarkup}${ctaMarkup}</article>`;
+  }
+
+  if (offer?.presentationType === "deposit-bonus-free-spins-code") {
+    const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">KASINON TERVETULIAISBONUS</span>
+          <h5>${offer.bonusPercentage} % bonus + ${offer.freeSpins} ilmaiskierrosta</h5>
+          <dl class="partner-offer-facts">
+            <div><dt>Bonuskoodi</dt><dd>${escapeHtml(offer.bonusCode)}</dd></div>
+            <div><dt>Maksimibonus</dt><dd>${formatMoney(offer.maxBonusAmount)}</dd></div>
+            <div><dt>Minimitalletus</dt><dd>${formatMoney(offer.minimumDeposit)}</dd></div>
+            <div><dt>Kierrätys</dt><dd>${offer.wageringMultiplier}x talletus + bonus</dd></div>
+          </dl>
+          <p class="partner-offer-note">Ilmaiskierrokset: ${offer.freeSpinsGames.map(escapeHtml).join(", ")}.</p>
+          <details class="partner-offer-terms">
+            <summary>Tarjouksen ehdot</summary>
+            <ul>
+              <li>Ensimmäisen talletuksen bonuskoodi on ${escapeHtml(offer.bonusCode)}; vähimmäistalletus on ${formatMoney(offer.minimumDeposit)}.</li>
+              <li>${offer.wageringMultiplier}x kierrätys lasketaan talletuksesta ja bonuksesta. Kierrätysaika on ${offer.bonusValidityDays} päivää.</li>
+              <li>Bonuksen enimmäismuunnos on ${offer.maximumWinMultiplier}x myönnetty bonus.</li>
+              <li>Ilmaiskierrokset on käytettävä ennen muita vetoja, ja niiden voitot hyvitetään virtuaaliselle saldolle.</li>
+              <li>Pelien kierrätysosuudet: kolikkopelit ${offer.gameContributionPercentages.slots} %, ruletti ${offer.gameContributionPercentages.roulette} %, live casino, blackjack, videopokeri, craps, baccarat ja moninpelit ${offer.gameContributionPercentages.excluded} %.</li>
+              <li>Maksimipanos on enintään ${formatMoney(offer.maximumBet)} tai 5 % bonuksesta sen mukaan, kumpi on pienempi.</li>
+            </ul>
+            <p class="partner-offer-links"><a href="${escapeHtml(offer.termsLinks[0].url)}" target="_blank" rel="noopener noreferrer">Viralliset kampanjaehdot</a></p>
+          </details>
+        </div>`;
+    return `<article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brandMarkup}${offerMarkup}${ctaMarkup}</article>`;
+  }
+
+  if (offer?.presentationType === "zodiacbet-four-deposit-package") {
+    const stages = offer.depositStages.map((stage) => `<li class="partner-deposit-option"><span class="partner-deposit-entry">${stage.stage}. talletus · koodi <strong>${escapeHtml(stage.bonusCode)}</strong></span><strong>${stage.bonusPercentage} % bonus enintään ${formatMoney(stage.maxBonusAmount)} + ${stage.freeSpins} ilmaiskierrosta</strong></li>`).join("");
+    const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">NELJÄN TALLETUKSEN TERVETULIAISPAKETTI</span>
+          <h5>${offer.bonusPercentage} % bonus jopa ${formatMoney(offer.maxBonusAmount)} + ${offer.freeSpins} ilmaiskierrosta</h5>
+          <dl class="partner-offer-facts"><div><dt>Ensimmäisen talletuksen koodi</dt><dd>${escapeHtml(offer.bonusCode)}</dd></div><div><dt>Minimitalletus</dt><dd>${formatMoney(offer.minimumDeposit)}</dd></div><div><dt>Kierrätys</dt><dd>${offer.wageringMultiplier}x talletus + bonus</dd></div><div><dt>Voimassaolo</dt><dd>${offer.bonusValidityDays} päivää</dd></div></dl>
+          <details class="partner-offer-terms"><summary>Kaikki neljä talletusvaihtoehtoa ja ehdot</summary>
+            <ul class="partner-deposit-options">${stages}</ul>
+            <ul>
+              <li>Virallinen kampanjasivu ilmoittaa kierrätykseksi ${offer.wageringMultiplier}x talletus + bonus ja 21 päivän määräajaksi. Käyttäjän toimittamissa tiedoissa kierrätyskertoimeksi oli merkitty 50x, joten tiedoissa on ristiriita; tässä näkyy operaattorin sivun 40x.</li>
+              <li>Bonuksen enimmäismuunnos on ${offer.maximumWinMultiplier}x myönnetty bonus. Aktiivisen bonuksen aikana kotiutusta ei voi pyytää.</li>
+              <li>Pelikertoimet: kolikkopelit ${offer.wageringGameContributions.slots} %, ruletti ${offer.wageringGameContributions.roulette} %, live-ruletti ${offer.wageringGameContributions.liveRoulette} % ja muut listatut pöytä/live-/moninpelit ${offer.wageringGameContributions.liveCasino} %.</li>
+              <li>Maksimipanos on enintään ${formatMoney(offer.maximumBet)} tai 5 % bonuksesta, kumpi on pienempi. Kampanjaehdot rajaavat lisäksi matalan riskin vedot ja kolikkopelien Gamble-toiminnon pois.</li>
+            </ul>
+            <p class="partner-offer-links"><a href="${escapeHtml(offer.termsLinks[0].url)}" target="_blank" rel="noopener noreferrer">Viralliset kampanjaehdot</a></p>
+          </details>
+        </div>`;
+    return `<article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brandMarkup}${offerMarkup}${ctaMarkup}</article>`;
+  }
+
+  if (offer?.presentationType === "sportsbook-code-bonus") {
+    const restrictionCopy = offer.restrictedMarkets?.length
+      ? `<li>Rajoitetut vedot: ${offer.restrictedMarkets.map(escapeHtml).join("; ")}.</li>`
+      : `<li>Tarkkoja kiellettyjä vetokäytäntöjä ja vetotyyppejä ei ollut mukana toimitetuissa tiedoissa; tarkista rajoitukset operaattorin ehdoista.</li>`;
+    const sourceNote = offer.officialTermsStatus === "user-supplied-only"
+      ? `<p class="partner-offer-note">Tarjoustiedot perustuvat toimitettuun kampanjakuvaukseen eikä kampanjan virallista ehtosivua ole vahvistettu.</p>`
+      : "";
+    const termsLink = offer.termsLinks?.[0]
+      ? `<p class="partner-offer-links"><a href="${escapeHtml(offer.termsLinks[0].url)}" target="_blank" rel="noopener noreferrer">Viralliset kampanjaehdot</a></p>`
+      : "";
+    const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">VEDONLYÖNTIBONUS</span>
+          <h5>${escapeHtml(offer.campaignName)}</h5>
+          <dl class="partner-offer-facts">
+            <div><dt>Bonuskoodi</dt><dd>${escapeHtml(offer.bonusCode)}</dd></div>
+            <div><dt>Minimitalletus</dt><dd>${formatMoney(offer.minimumDeposit)}</dd></div>
+            <div><dt>Kierrätys</dt><dd>${offer.wageringMultiplier}x talletus + bonus</dd></div>
+            <div><dt>Vähimmäiskerroin</dt><dd>${Number(offer.minimumOdds).toFixed(2)}</dd></div>
+          </dl>
+          ${sourceNote}
+          <details class="partner-offer-terms"><summary>Tarjouksen ehdot</summary>
+            <ul>
+              <li>Bonus on ${offer.bonusPercentage} %, enintään ${formatMoney(offer.maxBonusAmount)}. Minimitalletus ${formatMoney(offer.minimumDeposit)}.</li>
+              <li>Kierrätysvaatimus on ${offer.wageringMultiplier}x talletus + bonus, ja se pitää täyttää ${offer.bonusValidityDays} päivän kuluessa.</li>
+              <li>Bonusvoittojen enimmäiskotiutus on ${offer.maximumWinMultiplier}x bonuksen määrä.</li>
+              <li>Aktiivisen bonuksen aikana vedon vähimmäiskerroin on ${Number(offer.minimumOdds).toFixed(2)}.</li>
+              ${offer.maximumCountedBetPercentageOfBonus ? `<li>Kierrätykseen hyväksyttävä panos on enintään ${offer.maximumCountedBetPercentageOfBonus} % myönnetystä bonuksesta.</li>` : ""}
+              ${offer.validityEnd ? `<li>Kampanjan ilmoitettu päättymispäivä on ${offer.validityEnd}.</li>` : ""}
+              ${restrictionCopy}
+            </ul>
+            ${termsLink}
+          </details>
+        </div>`;
+    return `<article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brandMarkup}${offerMarkup}${ctaMarkup}</article>`;
+  }
+
+  if (offer?.offerType === "sportsbook-free-bet") {
+    const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">VEDONLYÖNTIBONUS – ILMAISVETO</span>
+          <h5>${formatMoney(offer.freeBetAmount)} ilmaisveto</h5>
+          <p>Uusille asiakkaille; vähintään ${formatMoney(offer.minimumDeposit)} talletus ja vähintään yksi vedonlyöntiveto.</p>
+          <details class="partner-offer-terms"><summary>Tarjouksen ehdot</summary><ul>
+            <li>Ensimmäiselle ${offer.firstCustomerLimit.toLocaleString("fi-FI")} pelaajalle. Ilmaisveto lisätään ${offer.issueWithinBusinessDays} arkipäivän kuluessa ehtojen täytyttyä.</li>
+            <li>Ilmaisvedossa ei ole kierrätysvaatimusta; sen voi aktivoida vetokupongista.</li>
+            <li>Tarjouksen voi yhdistää tervetuliaisbonukseen. Ilmaisvedolla asetetut vedot eivät kerrytä tervetuliaisbonuksen kierrätystä.</li>
+          </ul></details>
+        </div>`;
+    return `<article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brandMarkup}${offerMarkup}${ctaMarkup}</article>`;
   }
 
   if (offer?.offerType === "deposit-required-free-spins") {
@@ -446,7 +588,7 @@ function renderPartnerCard(partner, prefix) {
           </details>
         </div>`;
     return `
-      <article class="partner-card partner-offer-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
         ${brandMarkup}
         ${offerMarkup}
         ${ctaMarkup}
@@ -454,130 +596,73 @@ function renderPartnerCard(partner, prefix) {
   }
 
   return `
-      <article class="partner-card" id="partner-${escapeHtml(partner.id)}" data-partner-id="${escapeHtml(partner.id)}">
+      <article class="partner-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}">
         ${brandMarkup}
         ${ctaMarkup}
       </article>
     `;
 }
 
-function rankedDepositPartners() {
-  return casinos
-    .filter((casino) => casino.referralUrl
-      && Number.isInteger(casino.depositOfferPriority)
-      && offerRecords.some((offer) => offer.casinoId === casino.id && offer.placement === "partner-card"))
-    .sort((a, b) => a.depositOfferPriority - b.depositOfferPriority);
+function partnerOfferGroups(kind) {
+  const selected = offerRecords.filter((offer) => offer.placement === "partner-card"
+    && (kind === "sportsbook" ? offer.offerType.startsWith("sportsbook-") : !offer.offerType.startsWith("sportsbook-")));
+  const groups = new Map();
+  selected.forEach((offer) => {
+    if (!groups.has(offer.casinoId)) groups.set(offer.casinoId, []);
+    groups.get(offer.casinoId).push(offer);
+  });
+  return [...groups.entries()].map(([casinoId, offers]) => ({
+    partner: casinos.find((item) => item.id === casinoId),
+    offers
+  })).filter(({ partner }) => partner)
+    .sort((a, b) => (a.offers[0].partnerDisplayOrder ?? a.partner.depositOfferPriority ?? 999)
+      - (b.offers[0].partnerDisplayOrder ?? b.partner.depositOfferPriority ?? 999));
 }
 
-function homepageDepositPartners() {
-  const featuredPartnerIds = new Set(offerRecords
-    .filter((offer) => offer.placement === "partner-card"
-      && (offer.offerType === "sportsbook-deposit-bonus"
-        || offer.offerType === "deposit-required-free-spins"
-        || offer.presentationType === "ibet-casino-two-stage"))
-    .map((offer) => offer.casinoId));
-  return rankedDepositPartners().filter((partner) => featuredPartnerIds.has(partner.id));
+function homeFeatureGroups(kind) {
+  return partnerOfferGroups(kind).filter(({ offers }) => offers.some((offer) => offer.homepageFeature));
 }
 
-function homepageOfferLinkLabel(casino) {
-  const genitiveNames = {
-    spinokkio: "Spinokkion",
-    pottila: "Pottilan",
-    bigwin: "BigWinin",
-    pelikaani: "Pelikaanin",
-    pelikioski: "Pelikioskin",
-      ninjacasino: "Ninja Casinon",
-      boostcasino: "Boost Casinon",
-      ibet: "iBetin"
-  };
-  return `Hyödynnä ${genitiveNames[casino.id] || casino.name} tarjous kumppanin sivustolla`;
-}
-
-function renderHomeDepositFeature(partner, prefix) {
-  const offer = offerRecords.find((record) => record.casinoId === partner.id && record.placement === "partner-card");
-  if (!offer || !partner.referralUrl) return "";
-  const logo = `<a class="home-deposit-feature-brand" href="/kasinobonukset/#partner-${escapeHtml(partner.id)}" aria-label="Katso ${escapeHtml(partner.name)} -tarjous talletusbonussivulla"><span class="home-deposit-feature-logo"><img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="${escapeHtml(partner.logoAlt)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async"></span><strong>${escapeHtml(partner.name)}</strong></a>`;
-  const referralLink = `<a class="home-deposit-feature-ref" href="${escapeHtml(partner.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(homepageOfferLinkLabel(partner))}">Hyödynnä tarjous ↗</a>`;
-  let detail = "";
-  if (offer.offerType === "sportsbook-deposit-bonus") {
+function renderHomeFeature(partner, offers, prefix, kind) {
+  const offer = offers[0];
+  const destination = resolveAffiliateDestination(partner, offer);
+  if (!destination) return "";
+  const anchor = `partner-${partner.id}${kind === "sportsbook" ? "-sportsbook" : ""}`;
+  const logoContent = partner.logo
+    ? `<img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="${escapeHtml(partner.logoAlt || `${partner.name} logo`)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async">`
+    : `<span class="partner-brand-wordmark" aria-hidden="true">${escapeHtml(partner.name)}</span>`;
+  const brand = `<a class="home-deposit-feature-brand" href="/kasinobonukset/#${escapeHtml(anchor)}" aria-label="Katso ${escapeHtml(partner.name)} -tarjous bonussivulla"><span class="home-deposit-feature-logo">${logoContent}</span><strong>${escapeHtml(partner.name)}</strong></a>`;
+  const cta = `<a class="home-deposit-feature-ref" href="${escapeHtml(destination)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä ${escapeHtml(partner.name)} ${kind === "sportsbook" ? "vedonlyönti" : "kasino"}tarjous kumppanin sivustolla">Hyödynnä tarjous ↗</a>`;
+  let content = "";
+  if (offer.casinoId === "ninjacasino") {
     const options = offer.exactDepositOptions.map((item) => `<li>${formatMoney(item.depositAmount)} talletus <span aria-hidden="true">→</span> ${formatMoney(item.bonusAmount)} bonus</li>`).join("");
-    detail = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS</span><strong class="home-deposit-feature-main">Jopa ${offer.bonusPercentage} % vedonlyöntibonus</strong><ul class="home-deposit-feature-options">${options}</ul><p class="home-deposit-feature-note">Bonus on tarkoitettu urheiluvedonlyöntiin.</p>`;
-  } else if (offer.offerType === "deposit-required-free-spins") {
-    detail = `<span class="home-deposit-feature-tag">ILMAISKIERROKSET TALLETUKSELLA</span><strong class="home-deposit-feature-main">${offer.freeSpins} ilmaiskierrosta ensitalletuksella</strong><p class="home-deposit-feature-game">${escapeHtml(offer.gameName)}</p><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)}</p>`;
+    content = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS</span><strong class="home-deposit-feature-main">${escapeHtml(offer.campaignName)}</strong><ul class="home-deposit-feature-options">${options}</ul>`;
   } else if (offer.presentationType === "ibet-casino-two-stage") {
-    const stages = offer.depositStages.map((stage) => `<li>${escapeHtml(stage.label)} ${formatMoney(stage.minimumDeposit)} talletus <span aria-hidden="true">→</span> ${stage.freeSpins ? `${stage.freeSpins} Superkierrosta · ${formatPreciseMoney(stage.spinValue)}/kierros` : `${stage.bonusPercentage} % bonus, enintään ${formatMoney(stage.maxBonusAmount)}`}</li>`).join("");
-    detail = `<span class="home-deposit-feature-tag">TALLETUSBONUS + SUPERKIERROKSET</span><strong class="home-deposit-feature-main">10 Superkierrosta + ${offer.bonusPercentage} % bonus jopa ${formatMoney(offer.maxBonusAmount)}</strong><ul class="home-deposit-feature-options">${stages}</ul>`;
-  } else {
-    return "";
+    const stages = offer.depositStages.map((stage) => `<li>${escapeHtml(stage.label)} · ${formatMoney(stage.minimumDeposit)} talletus <span aria-hidden="true">→</span> ${stage.freeSpins ? `${stage.freeSpins} Superkierrosta · ${formatPreciseMoney(stage.spinValue)}/kierros` : `${stage.bonusPercentage} % bonus, enintään ${formatMoney(stage.maxBonusAmount)}`}</li>`).join("");
+    content = `<span class="home-deposit-feature-tag">TALLETUSBONUS + SUPERKIERROKSET</span><strong class="home-deposit-feature-main">10 Superkierrosta + 100 % bonus jopa ${formatMoney(offer.maxBonusAmount)}</strong><ul class="home-deposit-feature-options">${stages}</ul>`;
+  } else if (offer.presentationType === "douppi-cashback") {
+    content = `<span class="home-deposit-feature-tag">KASINON TERVETULIAISETU</span><strong class="home-deposit-feature-main">${offer.freeSpins} ilmaiskierrosta ensitalletuksella</strong><p class="home-deposit-feature-note">${formatMoney(offer.minimumDeposit)} talletus · jopa ${offer.cashbackPercentage} % päivittäinen cashback</p>`;
+  } else if (offer.presentationType === "deposit-bonus-free-spins-code") {
+    content = `<span class="home-deposit-feature-tag">TALLETUSBONUS + ILMAISKIERROKSET</span><strong class="home-deposit-feature-main">${offer.bonusPercentage} % bonus jopa ${formatMoney(offer.maxBonusAmount)} + ${offer.freeSpins} ilmaiskierrosta</strong><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)} · koodi ${escapeHtml(offer.bonusCode)}</p>`;
+  } else if (offer.presentationType === "zodiacbet-four-deposit-package") {
+    content = `<span class="home-deposit-feature-tag">KASINON TERVETULIAISPAKETTI</span><strong class="home-deposit-feature-main">${offer.bonusPercentage} % bonus jopa ${formatMoney(offer.maxBonusAmount)} + ${offer.freeSpins} ilmaiskierrosta</strong><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)} · koodi ${escapeHtml(offer.bonusCode)} · virallisella kampanjasivulla 40x kierrätys</p>`;
+  } else if (offer.presentationType === "single-bonus-free-spins") {
+    content = `<span class="home-deposit-feature-tag">TALLETUSBONUS + ILMAISKIERROKSET</span><strong class="home-deposit-feature-main">${offer.bonusPercentage} % bonus + ${offer.freeSpins} ilmaiskierrosta</strong><p class="home-deposit-feature-note">Maksimibonus ${formatMoney(offer.maxBonusAmount)} · minimitalletus ${formatMoney(offer.minimumDeposit)}</p>`;
+  } else if (offer.presentationType === "alternative-welcome-package") {
+    content = `<span class="home-deposit-feature-tag">KAKSI TERVETULIAISVAIHTOEHTOA</span><strong class="home-deposit-feature-main">${escapeHtml(offers[0].campaignName)} tai ${escapeHtml(offers[1]?.campaignName || "")}</strong><p class="home-deposit-feature-note">Katso talletusrajat ja bonusten tiedot tarjoussivulta.</p>`;
+  } else if (offer.offerType === "deposit-required-free-spins") {
+    content = `<span class="home-deposit-feature-tag">ILMAISKIERROKSET TALLETUKSELLA</span><strong class="home-deposit-feature-main">${offer.freeSpins} ilmaiskierrosta ensitalletuksella</strong><p class="home-deposit-feature-game">${escapeHtml(offer.gameName)}</p><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)}</p>`;
+  } else if (offer.presentationType === "sportsbook-code-bonus") {
+    content = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS</span><strong class="home-deposit-feature-main">${escapeHtml(offer.campaignName)}</strong><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)} · koodi ${escapeHtml(offer.bonusCode)} · kierrätys ${offer.wageringMultiplier}x</p>`;
+  } else if (offer.offerType === "sportsbook-free-bet") {
+    content = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS – ILMAISVETO</span><strong class="home-deposit-feature-main">${formatMoney(offer.freeBetAmount)} ilmaisveto</strong><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)} · vähintään yksi vedonlyöntiveto</p>`;
   }
-  return `<article class="home-deposit-feature" data-partner-id="${escapeHtml(partner.id)}">${logo}<div class="home-deposit-feature-copy">${detail}</div>${referralLink}</article>`;
+  if (!content) return "";
+  return `<article class="home-deposit-feature${kind === "sportsbook" ? " home-sportsbook-feature" : ""}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brand}<div class="home-deposit-feature-copy">${content}</div>${cta}</article>`;
 }
 
-function renderHomeSportsbookOffer(partner, offer, prefix) {
-  if (!partner.sportsbookReferralUrl) return "";
-  const brand = `<div class="home-deposit-feature-brand"><span class="home-deposit-feature-logo"><img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="${escapeHtml(partner.logoAlt)}" width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy" decoding="async"></span><strong>${escapeHtml(partner.name)}</strong></div>`;
-  const terms = `
-      <details class="home-sportsbook-terms">
-        <summary>Tarjouksen ehdot</summary>
-        <ul>
-          <li>Uusille asiakkaille, jotka luovat iBet-pelitilin. Tarjous on rajoitettu ensimmäiselle ${offer.firstCustomerLimit.toLocaleString("fi-FI")} pelaajalle.</li>
-          <li>Ilmaisvedossa ei ole kierrätysvaatimusta. Sen voi aktivoida vetokupongista.</li>
-          <li>Tilille pitää tehdä vähintään yksi vedonlyöntiveto.</li>
-          <li>${offer.freeBetAmount} € ilmaisveto lisätään ${offer.issueWithinBusinessDays} arkipäivän sisällä rekisteröitymisestä ja vähintään ${formatMoney(offer.minimumDeposit)} talletuksesta.</li>
-          <li>Tarjouksen voi yhdistää tervetuliaisbonukseen. Ilmaisvedolla asetetut vedot eivät kerrytä tervetuliaisbonuksen kierrätystä.</li>
-        </ul>
-      </details>`;
-  const detail = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS – ILMAISVETO</span><strong class="home-deposit-feature-main">${formatMoney(offer.freeBetAmount)} ilmaisveto</strong><p class="home-deposit-feature-note">Uusille asiakkaille ${formatMoney(offer.freeBetAmount)} ilmaisveto vedonlyöntiin.</p><p class="home-deposit-feature-note">Ensimmäiselle ${offer.firstCustomerLimit.toLocaleString("fi-FI")} pelaajalle · Vähintään ${formatMoney(offer.minimumDeposit)} talletus ja vähintään yksi vedonlyöntiveto.</p>${terms}`;
-  const cta = `<a class="home-deposit-feature-ref" href="${escapeHtml(partner.sportsbookReferralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä iBetin vedonlyöntitarjousta kumppanin sivustolla">Hyödynnä tarjous ↗</a>`;
-  return `<article class="home-deposit-feature home-sportsbook-feature" data-sportsbook-offer-id="${escapeHtml(offer.id)}">${brand}<div class="home-deposit-feature-copy">${detail}</div>${cta}</article>`;
-}
-
-function renderHomeSportsbookOffers(prefix) {
-  const offers = offerRecords.filter((offer) => offer.placement === "homepage-sportsbook");
-  return offers.map((offer) => {
-    const partner = casinos.find((casino) => casino.id === offer.casinoId);
-    return partner ? renderHomeSportsbookOffer(partner, offer, prefix) : "";
-  }).join("\n");
-}
-
-function renderHomeNoDepositOffer(casino, offer, prefix) {
-  if (!casino.referralUrl) throw new Error(`No affiliate URL found for homepage offer ${offer.id}.`);
-  return `<li class="home-quick-offer" data-home-offer-id="${escapeHtml(offer.id)}"><a class="home-quick-offer-link" href="#offer-${escapeHtml(casino.id)}"><span class="home-quick-offer-mark">${renderLogo(casino, prefix)}</span><span class="home-quick-offer-copy"><strong>${escapeHtml(casino.name)}</strong><span>${escapeHtml(offer.freeSpins)} ilmaiskierrosta</span></span></a><a class="home-quick-offer-ref" href="${escapeHtml(casino.referralUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(homepageOfferLinkLabel(casino))}">Hyödynnä tarjous ↗</a><span class="home-quick-offer-badge">EI TALLETUSTA</span></li>`;
-}
-
-function renderHomepageComparisonOffer(casino, offer, prefix) {
-  const affiliateDestination = String(offer.affiliateDestinationPath || "").split(".")
-    .reduce((value, key) => value?.[key], casino);
-  if (!affiliateDestination) throw new Error(`No affiliate URL found for homepage offer ${offer.id}.`);
-  const noDeposit = offer.depositRequiredForMainOffer === false;
-  const relatedDepositOffer = noDeposit ? offerRecords.find((item) => item.casinoId === casino.id && item.placement === "deposit-add-on") : null;
-  const offerLabel = noDeposit ? "Ilmaiskierrokset ilman talletusta" : "Talletukseen sidotut ilmaiskierrokset";
-  const offerHeadline = noDeposit
-    ? `${offer.freeSpins} ilmaiskierrosta ilman talletusta`
-    : `${offer.freeSpins} ilmaiskierrosta talletuksen yhteydessä`;
-  const minimumDeposit = offer.minimumDeposit === null ? "Ei ilmoitettu" : formatPreciseMoney(offer.minimumDeposit);
-  const wagering = offer.officialCampaignTermsVerified === true && Number.isFinite(offer.wageringMultiplier)
-    ? `${offer.wageringMultiplier}x`
-    : "Ei ilmoitettu kampanjakohtaisesti";
-  const winCap = offer.maxWin === null ? "Ei ilmoitettu" : formatPreciseMoney(offer.maxWin);
-  const expires = Number.isFinite(offer.expirationDays) ? `${offer.expirationDays} päivää` : "Ei ilmoitettu";
-  const eligible = offer.newCustomersOnly === true ? "Vain uusille asiakkaille" : offer.newCustomersOnly === false ? "Ei rajattu tässä tiedossa" : "Ei ilmoitettu";
-  const spinValue = offer.spinValue === null ? "" : formatSpinValue(offer.spinValue);
-  const game = offer.gameName || "";
-  const depositLabel = noDeposit ? "Ei vaadita" : "Kyllä";
-  const terms = offer.termsSource?.url
-    ? `<p class="offer-comparison-terms"><a href="${escapeHtml(offer.termsSource.url)}" target="_blank" rel="noopener noreferrer">Operaattorin yleiset ehdot</a><span> eivät ole tämän kampanjan omat ehdot.</span></p>`
-    : "";
-  const refLabel = `Katso ${casino.name} -tarjouksen saatavuus ja ehdot operaattorin sivulla`;
-  const fact = (label, value) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
-  return `
-      <article class="offer-comparison-card" id="offer-${escapeHtml(offer.id)}" data-offer-id="${escapeHtml(offer.id)}" data-offer-group="${noDeposit ? "no-deposit-free-spins" : "deposit-linked-free-spins"}">
-        <div class="offer-comparison-card-top"><div class="offer-comparison-brand">${renderLogo(casino, prefix)}<div><p class="offer-comparison-kind">${escapeHtml(offerLabel)}</p><h3>${escapeHtml(casino.name)}</h3></div></div></div>
-        <div class="offer-comparison-main"><span>${noDeposit ? "Pääetu" : "Erillinen lisäetu"}</span><strong>${escapeHtml(offerHeadline)}</strong><span class="offer-comparison-deposit-badge">${noDeposit ? "EI TALLETUSTA" : `Vähintään ${escapeHtml(minimumDeposit)} talletus`}</span></div>
-${noDeposit ? `        <p class="offer-comparison-secondary"><strong>Erillinen lisäetu:</strong> ${relatedDepositOffer ? `${relatedDepositOffer.freeSpins} ilmaiskierrosta` : "Talletukseen sidottua lisäetua ei ole ilmoitettu."}${relatedDepositOffer?.minimumDeposit !== null && relatedDepositOffer?.minimumDeposit !== undefined ? ` · Minimitalletus ${formatPreciseMoney(relatedDepositOffer.minimumDeposit)}` : ""}</p>\n` : ""}
-        <details class="offer-comparison-details"><summary>Tarjouksen tiedot</summary><dl>${fact("Kierrosmäärä", `${offer.freeSpins} kierrosta`)}${fact("Kierroksen arvo", offer.spinValue === null ? "Ei ilmoitettu" : formatSpinValue(offer.spinValue))}${fact("Kohdepeli", offer.gameName || "Ei ilmoitettu")}${fact("Minimitalletus", noDeposit ? "Ei vaadita" : minimumDeposit)}${fact("Kierrätysvaatimus", wagering)}${fact("Voittokatto", winCap)}${fact("Voimassaoloaika", expires)}${fact("Kenelle", eligible)}</dl>${terms}</details>
-        <a class="offer-comparison-cta" href="${escapeHtml(affiliateDestination)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="${escapeHtml(refLabel)}">Katso tarjous <span aria-hidden="true">↗</span></a>
-      </article>`;
+function renderHomeFeatureGrid(kind, prefix) {
+  return homeFeatureGroups(kind).map(({ partner, offers }) => renderHomeFeature(partner, offers, prefix, kind)).filter(Boolean).join("\n");
 }
 
 function replaceGeneratedCards(html, group, cards, markerPrefix = "OFFER-CARDS") {
@@ -592,6 +677,17 @@ function replaceGeneratedCards(html, group, cards, markerPrefix = "OFFER-CARDS")
   return `${html.slice(0, contentStart)}\n${cards}\n${html.slice(end)}`;
 }
 
+function removeObsoleteHomepageAddons(html) {
+  const start = html.indexOf('<details class="offer-addons-disclosure">');
+  const marker = html.indexOf("<!-- OFFER-COMPARISON:deposit-add-on:END -->");
+  const close = marker === -1 ? -1 : html.indexOf("</details>", marker);
+  if (start === -1 && marker === -1) return html;
+  if (start === -1 || marker === -1 || close === -1 || close < start) {
+    throw new Error("The obsolete homepage add-on block has incomplete markers.");
+  }
+  return `${html.slice(0, start)}${html.slice(close + "</details>".length)}`;
+}
+
 async function renderPage(relativePath, pageType) {
   const fullPath = path.join(projectRoot, relativePath);
   let html = await readFile(fullPath, "utf8");
@@ -599,34 +695,18 @@ async function renderPage(relativePath, pageType) {
   const pageCasinos = casinos.filter((casino) => casino.displayEnabled
     && (!casino.pageTypes || casino.pageTypes.includes(pageType)));
   if (relativePath === "index.html") {
-    const comparisonOffers = offerRecords.filter((offer) => ["main", "deposit-add-on"].includes(offer.placement)
-      && ["no-deposit-free-spins", "deposit-linked-free-spins"].includes(offer.offerType)
-      && offer.displayEnabled !== false);
-    const mainOffers = comparisonOffers.filter((offer) => offer.depositRequiredForMainOffer === false).map((offer) => {
-      const casino = pageCasinos.find((item) => item.id === offer.casinoId);
-      if (!casino) throw new Error(`No home casino record found for ${offer.id}.`);
-      return renderHomepageComparisonOffer(casino, offer, prefix);
-    }).join("\n");
-    const addOnOffers = comparisonOffers.filter((offer) => offer.depositRequiredForMainOffer === true).map((offer) => {
-      const casino = pageCasinos.find((item) => item.id === offer.casinoId);
-      if (!casino) throw new Error(`No home casino record found for ${offer.id}.`);
-      return renderHomepageComparisonOffer(casino, offer, prefix);
-    }).join("\n");
-    html = replaceGeneratedCards(html, "no-deposit", mainOffers, "OFFER-COMPARISON");
-    html = replaceGeneratedCards(html, "deposit-add-on", addOnOffers, "OFFER-COMPARISON");
     const review = pageCasinos.filter((casino) => casino.category === "free-spins-review");
     html = replaceGeneratedCards(html, "review", review.map((casino) => renderCard(casino, prefix)).join("\n").replace(/^[\t ]+$/gm, ""));
-    const primary = [
-      ...homepageDepositPartners().map((partner) => renderHomeDepositFeature(partner, prefix)),
-      renderHomeSportsbookOffers(prefix)
-    ].filter(Boolean).join("\n");
-    html = replaceGeneratedCards(html, "deposit-primary", primary, "HOME-PARTNERS");
+    html = replaceGeneratedCards(html, "casino-offers", renderHomeFeatureGrid("casino", prefix), "HOME-PARTNERS");
+    html = replaceGeneratedCards(html, "sportsbook-offers", renderHomeFeatureGrid("sportsbook", prefix), "HOME-PARTNERS");
+    html = removeObsoleteHomepageAddons(html);
   }
 
   if (relativePath === "kasinobonukset/index.html") {
-    const partners = rankedDepositPartners();
-    const cards = partners.map((partner) => renderPartnerCard(partner, prefix)).join("\n").replace(/^[\t ]+$/gm, "");
-    html = replaceGeneratedCards(html, "deposit-all", cards, "PARTNER-CARDS");
+    for (const group of ["casino", "sportsbook"]) {
+      const cards = partnerOfferGroups(group).map(({ partner, offers }) => renderPartnerCard(partner, prefix, offers)).join("\n").replace(/^[\t ]+$/gm, "");
+      html = replaceGeneratedCards(html, `${group}-offers`, cards, "PARTNER-CARDS");
+    }
   }
 
   await writeFile(fullPath, html, "utf8");
