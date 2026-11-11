@@ -658,7 +658,22 @@ function renderHomeFeature(partner, offers, prefix, kind) {
     content = `<span class="home-deposit-feature-tag">VEDONLYÖNTIBONUS – ILMAISVETO</span><strong class="home-deposit-feature-main">${formatMoney(offer.freeBetAmount)} ilmaisveto</strong><p class="home-deposit-feature-note">Minimitalletus ${formatMoney(offer.minimumDeposit)} · vähintään yksi vedonlyöntiveto</p>`;
   }
   if (!content) return "";
-  return `<article class="home-deposit-feature${kind === "sportsbook" ? " home-sportsbook-feature" : ""}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brand}<div class="home-deposit-feature-copy">${content}</div>${cta}</article>`;
+  const heading = content.match(/<strong class="home-deposit-feature-main">[\s\S]*?<\/strong>/)?.[0] || "";
+  const tag = content.match(/<span class="home-deposit-feature-tag">[\s\S]*?<\/span>/)?.[0] || "";
+  const extra = content.replace(tag, "").replace(heading, "");
+  const deposits = offer.exactDepositOptions?.map((item) => item.depositAmount)
+    || (offer.depositStages?.some((item) => Number.isFinite(item.minimumDeposit)) ? offer.depositStages.map((item) => item.minimumDeposit).filter(Number.isFinite) : null)
+    || offers.map((item) => item.minimumDeposit).filter(Number.isFinite);
+  const depositText = [...new Set(deposits)].map(formatMoney).join(" / ") || "Katso ehdot";
+  const multipliers = offer.exactDepositOptions?.map((item) => item.wageringMultiplier)
+    || offers.map((item) => item.wageringMultiplier).filter(Number.isFinite);
+  const wageringText = offer.freeSpinsWageringFree ? "Kierrokset: ei kierrätystä"
+    : offer.terms?.freeBetHasNoWageringRequirement ? "Ei kierrätystä"
+    : [...new Set(multipliers)].map((value) => `${value}x`).join(" / ") || "Katso ehdot";
+  const code = offer.bonusCode ? `<code tabindex="0" title="Valitse bonuskoodi kopioitavaksi">${escapeHtml(offer.bonusCode)}</code>` : "Ei ilmoitettua koodia";
+  const facts = `<dl class="home-feature-facts"><div><dt>Minimitalletus</dt><dd>${escapeHtml(depositText)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wageringText)}</dd></div><div><dt>Bonuskoodi</dt><dd>${code}</dd></div></dl>`;
+  const details = `<details class="home-feature-details"><summary>Lisätiedot ja ehdot</summary><div class="home-feature-details-panel">${extra}<a href="/kasinobonukset/#${escapeHtml(anchor)}">Kaikki tarjouksen tiedot →</a></div></details>`;
+  return `<article class="home-deposit-feature${kind === "sportsbook" ? " home-sportsbook-feature" : ""}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brand}<div class="home-deposit-feature-copy">${tag}${heading}${offer.cashbackPercentage ? `<span class="home-feature-highlight">Jopa ${offer.cashbackPercentage} % päivittäinen cashback</span>` : ""}</div>${facts}${details}${cta}</article>`;
 }
 
 function renderHomeFeatureGrid(kind, prefix) {

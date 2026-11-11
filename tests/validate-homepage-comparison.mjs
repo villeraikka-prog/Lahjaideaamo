@@ -77,7 +77,7 @@ for (const [kind, block] of [["casino", casinoGroup], ["sportsbook", sportsbookG
 }
 
 assert.equal((bonus.match(/class="partner-card partner-offer-card/g) || []).length, 11, "Bonus page must separate all casino and sportsbook offer groups into cards");
-assert.match(read("styles.css"), /\.home-page \.home-offer-groups\s*\{[^}]*grid-template-columns:minmax\(0,1\.58fr\) minmax\(0,1fr\)/);
+assert.match(read("styles.css"), /\.home-page \.home-offer-groups\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(homepage, /data-home-partners="casino-offers"/);
 assert.match(homepage, /data-home-partners="sportsbook-offers"/);
 assert.match(read("styles.css"), /@media\s*\(max-width:\s*980px\)[\s\S]*?\.home-offer-groups/);

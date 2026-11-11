@@ -77,7 +77,7 @@ const calculator = read("tyokalut/ilmaiskierroslaskuri/index.html");
 assert.match(calculator, /<form[^>]*data-free-spins-calculator/);
 assert.match(calculator, /ei ole ennuste voitoista/);
 const css = read("styles.css");
-assert.match(css, /\.home-offer-groups\s*\{[^}]*grid-template-columns:minmax\(0,1\.58fr\) minmax\(0,1fr\)/);
+assert.match(css, /\.home-offer-groups\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(css, /\.home-primary-partner-grid\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(css, /@media\s*\(max-width:\s*980px\)/);
 assert.match(css, /@media\s*\(max-width:\s*560px\)/);
