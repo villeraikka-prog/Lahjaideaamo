@@ -1,0 +1,36 @@
+.book-start-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding-left: 21px;
+  color: #39265b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.book-start-steps li { min-width: 0; padding-left: 3px; }
+.book-start-steps p { margin: 6px 0 0; color: #615673; }
+.book-start-note { margin: 18px 0 0; color: #615673; font-size: 13px; line-height: 1.6; }
+.book-section-links { margin: 12px 0 0; font-size: 13px; line-height: 1.6; }
+.book-start-guide a, .book-guide a { color: var(--demo-purple); text-decoration: underline; text-underline-offset: 3px; }
+.book-start-guide a:focus-visible, .book-guide a:focus-visible { outline: 3px solid #bca8e5; outline-offset: 3px; }
+.book-guide h3 { font-size: 16px; }
+.book-guide .demo-game-guide-grid p, .book-guide .demo-game-faq details p { font-size: 14px; }
+.book-guide .demo-game-faq summary { font-size: 14px; line-height: 1.5; }
+.book-guide .demo-game-faq h3 { font-size: 20px; }
+.book-expansion-example { margin-top: 24px; }
+.book-expansion-figure { margin: 12px 0 22px; padding: 16px; border: 1px solid #e5dff0; border-radius: 12px; background: #f8f6fc; }
+.book-expansion-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.book-expansion-panels > div { min-width: 0; }
+.book-expansion-panels p { margin: 0 0 10px; color: #39265b; font-size: 14px; }
+.book-reels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; max-width: 380px; }
+.book-reels span { display: grid; min-width: 0; min-height: 38px; place-items: center; border: 1px solid #e1dae9; border-radius: 5px; background: #fff; color: #746887; font-size: 18px; line-height: 1; }
+.book-reels .book-symbol { border-color: #a18ac8; background: #e9dff9; color: #45258e; font-weight: 800; }
+.book-expansion-figure figcaption { max-width: 850px; margin-top: 13px; color: #615673; font-size: 13px; line-height: 1.6; }
+.book-start-guide, #book-of-dead-guide-title, #book-start-title, #book-expansion-title { scroll-margin-top: 90px; }
+html[data-demo-game-id="book-of-dead"] #demo-player-title { scroll-margin-top: 90px; }
+@media (max-width: 720px) {
+  .book-start-steps { grid-template-columns: 1fr; gap: 14px; }
+  .book-expansion-panels { grid-template-columns: 1fr; gap: 18px; }
+  .book-expansion-figure { padding: 13px; }
+}
