@@ -683,7 +683,7 @@ function partnerOfferGroups(kind) {
       - (b.offers[0].partnerDisplayOrder ?? b.partner.depositOfferPriority ?? 999));
 }
 
-function renderBonusQuickCompare() {
+function renderBonusQuickCompare(prefix) {
   const groups = [
     ...partnerOfferGroups("casino").map((group) => ({ ...group, kind: "casino" })),
     ...partnerOfferGroups("sportsbook").map((group) => ({ ...group, kind: "sportsbook" }))
@@ -720,8 +720,11 @@ function renderBonusQuickCompare() {
         ? `${offer.bonusPercentage} % bonus${offer.maxBonusAmount ? ` jopa ${formatMoney(offer.maxBonusAmount)}` : ""}`
         : `${offer.freeSpins || offer.maxFreeSpins || ""} ilmaiskierrosta`);
     const profile = offer.newCustomersOnly === true ? "Uusille asiakkaille" : "Tarjouksen ehdot kortissa";
+    const logo = partner.logo
+      ? `<span class="bonus-quick-card-logo"><img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="" width="${Number.isInteger(partner.logoWidth) ? partner.logoWidth : 120}" height="${Number.isInteger(partner.logoHeight) ? partner.logoHeight : 60}" loading="lazy" decoding="async"></span>`
+      : "";
     return `<article class="bonus-quick-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
-      <div class="bonus-quick-card-heading"><span>${kind === "sportsbook" ? "VEDONLYÖNTI" : "KASINO"}</span><h3>${escapeHtml(partner.name)}</h3></div>
+      <div class="bonus-quick-card-heading">${logo}<div class="bonus-quick-card-identity"><span>${kind === "sportsbook" ? "VEDONLYÖNTI" : "KASINO"}</span><h3>${escapeHtml(partner.name)}</h3></div></div>
       <p class="bonus-quick-benefit">${escapeHtml(benefit)}</p>
       <p class="bonus-quick-profile">${profile}</p>
       <dl><div><dt>Minimitalletus</dt><dd>${escapeHtml(deposit)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wagering)}</dd></div></dl>
@@ -862,7 +865,7 @@ async function renderPage(relativePath, pageType) {
   }
 
   if (relativePath === "kasinobonukset/index.html") {
-    html = replaceGeneratedCards(html, "quick-compare", renderBonusQuickCompare(), "BONUS-QUICK-COMPARE");
+    html = replaceGeneratedCards(html, "quick-compare", renderBonusQuickCompare(prefix), "BONUS-QUICK-COMPARE");
     for (const group of ["casino", "sportsbook"]) {
       const cards = partnerOfferGroups(group).map(({ partner, offers }) => renderPartnerCard(partner, prefix, offers)).join("\n").replace(/^[\t ]+$/gm, "");
       html = replaceGeneratedCards(html, `${group}-offers`, cards, "PARTNER-CARDS");

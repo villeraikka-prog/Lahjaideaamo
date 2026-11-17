@@ -9,7 +9,7 @@ const read = (relative) => readFileSync(path.join(root, relative), "utf8");
 const origin = "https://ilmaiskierrokset.pages.dev";
 const context = { window: {} };
 vm.runInNewContext(read("data/casinos.js"), context);
-const { offerRecords } = context.window.CASINO_DATA;
+const { offerRecords, casinos } = context.window.CASINO_DATA;
 const homepage = read("index.html");
 const bonus = read("kasinobonukset/index.html");
 const articles = [
@@ -60,9 +60,17 @@ const expectedQuickCompareKeys = new Set(offerRecords
 assert.equal(quickCompareCards.length, expectedQuickCompareKeys.size, "Quick comparison includes each central casino and sportsbook offer group once");
 const bonusIds = new Set([...bonus.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
 for (const [, partnerId, offerId, cardHtml] of quickCompareCards) {
+  const partner = casinos.find((item) => item.id === partnerId);
   const kind = cardHtml.includes(">VEDONLYÖNTI</span>") ? "sportsbook" : "casino";
   assert.ok(expectedQuickCompareKeys.has(`${partnerId}:${kind}`), `${partnerId}: quick comparison uses the expected offer category`);
   assert.ok(offerRecords.some((offer) => offer.id === offerId && offer.casinoId === partnerId), `${partnerId}: quick comparison points to a central offer record`);
+  if (partner?.logo) {
+    assert.ok(cardHtml.includes(`src="../${partner.logo}"`), `${partnerId}: quick comparison uses its configured logo asset`);
+    assert.ok(cardHtml.includes('class="bonus-quick-card-logo"><img') && cardHtml.includes('alt=""'), `${partnerId}: logo stays decorative beside the visible partner name`);
+    assert.ok(cardHtml.includes(`width="${partner.logoWidth}" height="${partner.logoHeight}" loading="lazy"`), `${partnerId}: logo dimensions and deferred loading are present`);
+  } else {
+    assert.doesNotMatch(cardHtml, /class="bonus-quick-card-logo"/, `${partnerId}: do not fabricate a logo when no asset is configured`);
+  }
   const targetId = /href="#([^"]+)"/.exec(cardHtml)?.[1];
   assert.ok(targetId && bonusIds.has(targetId), `${partnerId}: quick comparison link resolves to its full offer card`);
 }
@@ -130,4 +138,4 @@ assert.match(app, /aria-pressed/);
 assert.match(css, /@media\s*\(max-width:\s*980px\)/);
 assert.match(css, /@media\s*\(max-width:\s*560px\)/);
 
-console.log("Content presentation validation passed: homepage/bonus intent, campaign separation, unique metadata/canonicals, and existing article/calculator content.");
+console.log("Content presentation validation passed: homepage/bonus intent, partner logo assets, campaign separation, unique metadata/canonicals, and existing article/calculator content.");

@@ -1792,3 +1792,27 @@ body { background: var(--paper); }
   .bonus-landing .bonus-quick-card,
   .bonus-landing .bonus-quick-card:hover { transform:none; transition:none; }
 }
+
+/* Partner marks sit beside the existing card identity without changing its content flow. */
+.bonus-landing .bonus-quick-card-heading { gap:8px; }
+.bonus-landing .bonus-quick-card-logo {
+  display:grid;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  box-sizing:border-box;
+  place-items:center;
+  padding:4px;
+  overflow:hidden;
+  background:rgba(255,255,255,.84);
+  border:1px solid var(--quick-border);
+  border-radius:10px;
+}
+.bonus-landing .bonus-quick-card-logo img { display:block; width:100%; height:100%; object-fit:contain; }
+.bonus-landing .bonus-quick-card-identity { display:grid; min-width:0; justify-items:start; gap:4px; }
+@media (max-width:560px) {
+  .bonus-landing .bonus-quick-card-heading { align-items:center; flex-direction:row; gap:6px; }
+  .bonus-landing .bonus-quick-card-logo { flex-basis:36px; width:36px; height:36px; padding:3px; border-radius:8px; }
+  .bonus-landing .bonus-quick-card-identity { gap:3px; }
+  .bonus-landing .bonus-quick-card-heading h3 { font-size:14px; }
+}
