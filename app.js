@@ -753,6 +753,139 @@
     });
   }
 
+  function setupOfferExplorer() {
+    const isFreeSpinsPage = document.body.classList.contains("free-spins-page");
+    const isBonusPage = document.body.classList.contains("bonus-landing") && !isFreeSpinsPage;
+    if (!isBonusPage && !isFreeSpinsPage) return;
+
+    const cardSelector = isBonusPage
+      ? ".bonus-offers-section .partner-grid .partner-card[data-partner-id]"
+      : "#no-deposit-grid .casino-card[data-casino-id], [data-free-spins-offers] .partner-card[data-partner-id]";
+    const cards = $$(cardSelector);
+    if (!cards.length || !Array.isArray(data.offerRecords)) return;
+
+    const explorer = document.createElement("div");
+    explorer.className = "offer-explorer";
+    explorer.setAttribute("role", "search");
+    explorer.setAttribute("aria-label", "Tarjousten haku ja rajaus");
+    const filterOptions = isBonusPage
+      ? '<option value="all">Kaikki tarjoukset</option><option value="casino">Kasinotarjoukset</option><option value="sportsbook">Vedonlyöntibonukset</option><option value="spin-zero">Kierrosvoitot 0x</option>'
+      : '<option value="all">Kaikki tarjoukset</option><option value="no-deposit">Ilman talletusta</option><option value="deposit">Talletuksella</option><option value="spin-zero">Kierrosvoitot 0x</option>';
+    explorer.innerHTML =
+      '<label class="offer-explorer-field offer-explorer-search"><span>Hae tarjousta tai kasinoa</span><input type="search" data-offer-search autocomplete="off" placeholder="Esim. ilmaiskierrokset"></label>'
+      + '<label class="offer-explorer-field"><span>Rajaa tarjouksia</span><select data-offer-filter>' + filterOptions + '</select></label>'
+      + '<label class="offer-explorer-field"><span>Järjestä</span><select data-offer-sort><option value="page">Sivun järjestys</option><option value="deposit">Pienin minimitalletus</option><option value="name">Kasino A–Ö</option></select></label>'
+      + '<p class="offer-explorer-count" data-offer-count role="status" aria-live="polite"></p>';
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "offer-explorer-empty is-filtered-out";
+    emptyMessage.textContent = "Ei tällä rajauksella löytyviä tarjouksia. Muuta hakua tai rajausta.";
+
+    const intro = $(isBonusPage ? ".bonus-hero" : ".free-spins-intro");
+    if (!intro) return;
+    intro.after(explorer, emptyMessage);
+
+    const partnerById = new Map(casinos.map((partner) => [partner.id, partner]));
+    const metadata = cards.map((card) => {
+      const partnerId = card.dataset.partnerId || card.dataset.casinoId;
+      const partner = partnerById.get(partnerId);
+      const offerId = card.dataset.offerId;
+      const offerGroup = card.dataset.offerGroup;
+      let offers = data.offerRecords.filter((offer) => offer.casinoId === partnerId);
+      if (offerId) offers = offers.filter((offer) => offer.id === offerId);
+      else if (offerGroup) offers = offers.filter((offer) => offer.presentationGroupId === offerGroup);
+      else if (isFreeSpinsPage) offers = offers.filter((offer) => offer.placement === "main");
+
+      const depositAmounts = offers.flatMap((offer) => [
+        offer.minimumDeposit,
+        ...(offer.exactDepositOptions || []).map((option) => option.depositAmount),
+        ...(offer.depositStages || []).map((stage) => stage.minimumDeposit)
+      ]).filter((amount) => Number.isFinite(amount) && amount >= 0);
+      const noDeposit = offers.some((offer) => offer.offerType === "no-deposit-free-spins"
+        && offer.depositRequiredForMainOffer === false);
+      if (noDeposit) depositAmounts.push(0);
+
+      return {
+        card,
+        unit: card.closest(".free-spins-offer") || card,
+        section: card.closest(isBonusPage ? ".bonus-offers-section" : ".free-spins-offers"),
+        partnerName: partner?.name || partnerId,
+        offers,
+        searchText: ((partner?.name || partnerId) + " " + (card.textContent || "")).toLocaleLowerCase("fi-FI"),
+        minimumDeposit: depositAmounts.length ? Math.min(...depositAmounts) : null,
+        noDeposit,
+        hasDeposit: offers.some((offer) => offer.depositRequiredForMainOffer === true
+          || (Number.isFinite(offer.minimumDeposit) && offer.minimumDeposit > 0)),
+        sportsbook: offers.some((offer) => offer.offerType?.startsWith("sportsbook-")),
+        spinWinningsZero: offers.some((offer) => offer.freeSpinsWageringFree === true)
+      };
+    });
+
+    const filter = $("[data-offer-filter]", explorer);
+    const sort = $("[data-offer-sort]", explorer);
+    const search = $("[data-offer-search]", explorer);
+    const count = $("[data-offer-count]", explorer);
+    const sections = [...new Set(metadata.map((item) => item.section).filter(Boolean))];
+    const gridByUnit = new Map(metadata.map((item) => [item.unit, item.unit.parentElement]));
+    const originalOrderByGrid = new Map();
+    metadata.forEach((item) => {
+      const grid = gridByUnit.get(item.unit);
+      if (!grid) return;
+      if (!originalOrderByGrid.has(grid)) originalOrderByGrid.set(grid, []);
+      if (!originalOrderByGrid.get(grid).includes(item.unit)) originalOrderByGrid.get(grid).push(item.unit);
+    });
+
+    function update() {
+      const query = search.value.toLocaleLowerCase("fi-FI").trim();
+      const selectedFilter = filter.value;
+      const visible = metadata.filter((item) => {
+        if (query && !item.searchText.toLocaleLowerCase("fi-FI").includes(query)) return false;
+        if (selectedFilter === "casino" && item.sportsbook) return false;
+        if (selectedFilter === "sportsbook" && !item.sportsbook) return false;
+        if (selectedFilter === "no-deposit" && !item.noDeposit) return false;
+        if (selectedFilter === "deposit" && !item.hasDeposit) return false;
+        if (selectedFilter === "spin-zero" && !item.spinWinningsZero) return false;
+        return true;
+      });
+      const visibleUnits = new Set(visible.map((item) => item.unit));
+      metadata.forEach((item) => item.unit.classList.toggle("is-filtered-out", !visibleUnits.has(item.unit)));
+
+      if (sort.value !== "page") {
+        const groups = new Map();
+        metadata.forEach((item) => {
+          const grid = gridByUnit.get(item.unit);
+          if (!grid) return;
+          if (!groups.has(grid)) groups.set(grid, new Map());
+          groups.get(grid).set(item.unit, item);
+        });
+        groups.forEach((unitMap, grid) => {
+          const ordered = [...unitMap.entries()].sort(([, first], [, second]) => {
+            if (sort.value === "name") return first.partnerName.localeCompare(second.partnerName, "fi");
+            const a = first.minimumDeposit;
+            const b = second.minimumDeposit;
+            if (a === null && b === null) return 0;
+            if (a === null) return 1;
+            if (b === null) return -1;
+            return a - b;
+          });
+          ordered.forEach(([unit]) => grid.append(unit));
+        });
+      } else {
+        originalOrderByGrid.forEach((units, grid) => units.forEach((unit) => grid.append(unit)));
+      }
+
+      sections.forEach((section) => {
+        const sectionItems = metadata.filter((item) => item.section === section);
+        section.classList.toggle("is-filtered-out", sectionItems.length > 0 && !sectionItems.some((item) => visibleUnits.has(item.unit)));
+      });
+      count.textContent = "Näytetään " + visible.length + " / " + metadata.length + " tarjousta";
+      emptyMessage.classList.toggle("is-filtered-out", visible.length > 0);
+    }
+
+    explorer.addEventListener("input", update);
+    explorer.addEventListener("change", update);
+    update();
+  }
+
   function renderConfig() {
     document.documentElement.lang = "fi";
     const pageCanonical = document.documentElement.dataset.pageCanonical || config.canonicalUrl;
@@ -790,5 +923,6 @@
   renderHomeFeatures();
   renderPartnerCards();
   renderOfferTermsDisclosures();
+  setupOfferExplorer();
   setupNavigation();
 })();

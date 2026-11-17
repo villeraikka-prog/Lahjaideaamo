@@ -1498,3 +1498,91 @@ body { background: var(--paper); }
 .home-page .casino-card[data-casino-id="spinfever"] .offer-kicker,
 .home-page .casino-card[data-casino-id="spinfever"] .offer-raw { color:#6b365e; }
 .home-page .casino-card[data-casino-id="spinfever"] .card-type-badge { background:#e8d0e2; color:#6b365e; }
+/* Compact offer search and filters, added progressively by app.js. */
+.offer-explorer {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.5fr) repeat(2, minmax(155px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  margin: 14px 0 20px;
+  padding: 12px;
+  border: 1px solid #e2dced;
+  border-radius: 14px;
+  background: #f5f2f9;
+}
+.offer-explorer-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #46536a;
+  font-size: 12px;
+  font-weight: 700;
+}
+.offer-explorer-field input,
+.offer-explorer-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid #d8d1e2;
+  border-radius: 9px;
+  background: #fff;
+  color: #1d2c45;
+  font: inherit;
+  font-size: 14px;
+}
+.offer-explorer-field input:focus-visible,
+.offer-explorer-field select:focus-visible {
+  outline: 3px solid rgba(104, 68, 184, .35);
+  outline-offset: 2px;
+}
+.offer-explorer-count {
+  align-self: center;
+  margin: 0;
+  color: #526078;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.offer-explorer-empty {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #e2dced;
+  border-radius: 10px;
+  background: #f5f2f9;
+  color: #46536a;
+}
+.offer-explorer-empty.is-filtered-out,
+.bonus-offers-section.is-filtered-out,
+.free-spins-offers.is-filtered-out,
+.bonus-offers-section .partner-card.is-filtered-out,
+.free-spins-offer.is-filtered-out,
+.free-spins-no-deposit-grid .casino-card.is-filtered-out,
+.free-spins-catalogue .partner-card.is-filtered-out {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  .offer-explorer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .offer-explorer-search {
+    grid-column: 1 / -1;
+  }
+  .offer-explorer-count {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .offer-explorer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 12px 0 16px;
+    padding: 10px;
+  }
+  .offer-explorer-search {
+    grid-column: 1 / -1;
+  }
+  .offer-explorer-count {
+    grid-column: 1 / -1;
+  }
+}
