@@ -1402,6 +1402,79 @@ body { background: var(--paper); }
   --offer-brand-surface:#f1f5ed; --offer-brand-panel:#e1ebd8; --offer-brand-badge:#d2e2c5;
   --offer-brand-border:#c1d0b2; --offer-brand-accent:#718e55; --offer-brand-ink:#3e612f;
 }
+/* Muted colors sampled from the supplied partner logos. */
+:is(.home-deposit-feature,.partner-card)[data-partner-id="casinofriday"] {
+  --offer-brand-surface:#f0f2f8; --offer-brand-panel:#e1e6f1; --offer-brand-badge:#d3dcec;
+  --offer-brand-border:#c1cbe0; --offer-brand-accent:#526990; --offer-brand-ink:#263454;
+}
+:is(.home-deposit-feature,.partner-card)[data-partner-id="shotz"] {
+  --offer-brand-surface:#f8f5ed; --offer-brand-panel:#f0e6d1; --offer-brand-badge:#e8d6b3;
+  --offer-brand-border:#ddcaa4; --offer-brand-accent:#987540; --offer-brand-ink:#51402a;
+}
+:is(.home-deposit-feature,.partner-card)[data-partner-id="pelipeto"] {
+  --offer-brand-surface:#f1f4ef; --offer-brand-panel:#e2ebde; --offer-brand-badge:#d3e4ce;
+  --offer-brand-border:#c3d1bd; --offer-brand-accent:#5e8055; --offer-brand-ink:#382650;
+}
+:is(.partner-card,.home-deposit-feature)[data-partner-id="casinofriday"],
+:is(.partner-card,.home-deposit-feature)[data-partner-id="shotz"],
+:is(.partner-card,.home-deposit-feature)[data-partner-id="pelipeto"] {
+  border-color:var(--offer-brand-border);
+}
+.partner-card[data-partner-id="casinofriday"],
+.partner-card[data-partner-id="shotz"],
+.partner-card[data-partner-id="pelipeto"] {
+  background:var(--offer-brand-surface);
+  border-top-color:var(--offer-brand-accent);
+}
+.bonus-landing .bonus-partner-grid .partner-card[data-partner-id="casinofriday"],
+.bonus-landing .bonus-partner-grid .partner-card[data-partner-id="shotz"],
+.bonus-landing .bonus-partner-grid .partner-card[data-partner-id="pelipeto"] {
+  background:var(--offer-brand-surface);
+  border-color:var(--offer-brand-border);
+  border-top-color:var(--offer-brand-accent);
+}
+.partner-card[data-partner-id="casinofriday"] .partner-card-type,
+.partner-card[data-partner-id="shotz"] .partner-card-type,
+.partner-card[data-partner-id="pelipeto"] .partner-card-type,
+.partner-card[data-partner-id="casinofriday"] .partner-offer-kind,
+.partner-card[data-partner-id="shotz"] .partner-offer-kind,
+.partner-card[data-partner-id="pelipeto"] .partner-offer-kind {
+  color:var(--offer-brand-ink);
+  background:var(--offer-brand-badge);
+}
+.partner-card[data-partner-id="casinofriday"] .partner-offer-content h5,
+.partner-card[data-partner-id="shotz"] .partner-offer-content h5,
+.partner-card[data-partner-id="pelipeto"] .partner-offer-content h5,
+.partner-card[data-partner-id="casinofriday"] .partner-deposit-option strong,
+.partner-card[data-partner-id="shotz"] .partner-deposit-option strong,
+.partner-card[data-partner-id="pelipeto"] .partner-deposit-option strong,
+.partner-card[data-partner-id="casinofriday"] .partner-offer-facts dd,
+.partner-card[data-partner-id="shotz"] .partner-offer-facts dd,
+.partner-card[data-partner-id="pelipeto"] .partner-offer-facts dd {
+  color:var(--offer-brand-ink);
+}
+.partner-card[data-partner-id="casinofriday"] .partner-deposit-option,
+.partner-card[data-partner-id="shotz"] .partner-deposit-option,
+.partner-card[data-partner-id="pelipeto"] .partner-deposit-option,
+.partner-card[data-partner-id="casinofriday"] .partner-offer-facts > div,
+.partner-card[data-partner-id="shotz"] .partner-offer-facts > div,
+.partner-card[data-partner-id="pelipeto"] .partner-offer-facts > div {
+  background:var(--offer-brand-panel);
+  border-color:var(--offer-brand-border);
+}
+.partner-card[data-partner-id="casinofriday"] .partner-offer-notice,
+.partner-card[data-partner-id="shotz"] .partner-offer-notice,
+.partner-card[data-partner-id="pelipeto"] .partner-offer-notice {
+  color:var(--offer-brand-ink);
+  background:var(--offer-brand-panel);
+  border-color:var(--offer-brand-border);
+}
+:is(.home-page,.bonus-landing) .home-deposit-feature[data-partner-id="casinofriday"] .home-feature-facts,
+:is(.home-page,.bonus-landing) .home-deposit-feature[data-partner-id="shotz"] .home-feature-facts,
+:is(.home-page,.bonus-landing) .home-deposit-feature[data-partner-id="pelipeto"] .home-feature-facts {
+  background:var(--offer-brand-panel);
+  border:1px solid var(--offer-brand-border);
+}
 /* Override the bonus grid's older positional border accents without changing geometry. */
 :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature[data-partner-id] { border-color:var(--offer-brand-border,#d8cee5); }
 :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature[data-partner-id]:hover { border-color:var(--offer-brand-accent,#aa8cdb); }

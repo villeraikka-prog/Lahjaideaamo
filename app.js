@@ -323,6 +323,46 @@
       </article>`;
     }
 
+    if (offer?.presentationType === "tiered-wager-free-spins") {
+      const stages = offer.depositStages.map((stage) => `
+          <li class="partner-deposit-option">
+            <span class="partner-deposit-entry">${escapeHtml(stage.label)}</span>
+            <strong>${stage.freeSpins} ilmaiskierrosta · ${formatSpinValue(stage.spinValue)}/kierros</strong>
+            <small>${escapeHtml(stage.gameName)} · kierrosten nimellisarvo ${formatPreciseMoney(stage.freeSpins * stage.spinValue)}</small>
+          </li>`).join("");
+      const secondDeposit = offer.secondDepositOffer
+        ? `<li>${offer.secondDepositOffer.freeSpins} lisäkierrosta toiseen vähintään ${formatMoney(offer.secondDepositOffer.minimumDeposit)} talletukseen, kun ensitalletus on vähintään ${formatMoney(offer.secondDepositOffer.firstDepositMinimum)}. Pelinä ${escapeHtml(offer.secondDepositOffer.gameName)}, arvo ${formatSpinValue(offer.secondDepositOffer.spinValue)}/kierros.</li>`
+        : "";
+      const offerMarkup = `
+        <div class="partner-offer-content">
+          <span class="partner-offer-kind">TALLETUKSELLA SAATAVAT ILMAISKIERROKSET</span>
+          <h5>${escapeHtml(offer.campaignName)}</h5>
+          <p class="partner-offer-game">${offer.freeSpins} ilmaiskierrosta ensitalletuksella · ${escapeHtml(offer.gameName)}${offer.gameProvider ? ` (${escapeHtml(offer.gameProvider)})` : ""}</p>
+          <ul class="partner-deposit-options partner-tiered-spins">${stages}</ul>
+          ${offer.secondDepositOffer ? `<p class="partner-offer-note">Lisäksi ${offer.secondDepositOffer.freeSpins} kierrosta toisella talletuksella.</p>` : ""}
+          <dl class="partner-offer-facts">
+            <div><dt>Minimitalletus</dt><dd>${formatMoney(offer.minimumDeposit)}</dd></div>
+            <div><dt>Talletuksen kierrätys</dt><dd>1x</dd></div>
+            <div><dt>Kierrosvoittojen kierrätys</dt><dd>0x</dd></div>
+            <div><dt>Kierrosten voimassaolo</dt><dd>${offer.freeSpinsValidityHours} h</dd></div>
+          </dl>
+          <p class="partner-offer-note">Nimellisarvo enintään ${formatMoney(offer.freeSpinsNominalValue)}. Nimellisarvo ei ole käteispalkinto tai taattu voitto.</p>
+          <p class="partner-offer-notice">Tiedot perustuvat meille toimitettuun kampanjakuvaukseen. Tarkista ajantasaiset ehdot operaattorilta ennen talletusta.</p>
+          <details class="partner-offer-terms">
+            <summary>Tarjouksen ehdot</summary>
+            <ul>
+              <li>Vain uusille pelaajille. Valitse yksi tervetuliaisvaihtoehto ensitalletuksen määrän mukaan.</li>
+              <li>Ilmaiskierrokset tulee lunastaa Palkkiot-osiossa välittömästi talletuksen jälkeen. Kierrokset ovat voimassa ${offer.freeSpinsValidityHours} tuntia.</li>
+              <li>Ilmaiskierroksilta saatuja voittoja ei tarvitse kierrättää. Talletettu saldo on pelattava kerran ennen kotiutuspyyntöä.</li>
+              <li>Minimikotiutus on ${formatMoney(offer.minimumWithdrawal)}. Kampanjakuvauksessa ei ilmoitettu voitto- tai kotiutuskattoa.</li>
+              ${secondDeposit}
+              <li>Matalan riskin tai suojaavat panostukset eivät kampanjakuvauksen mukaan kerrytä soveltuvia kierrätysvaatimuksia. Operaattorin yleiset ehdot ovat voimassa.</li>
+            </ul>
+          </details>
+        </div>`;
+      return `<article class="partner-card partner-offer-card" id="${escapeHtml(cardId)}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brandMarkup}${offerMarkup}${ctaMarkup}</article>`;
+    }
+
     if (offer?.presentationType === "single-bonus-free-spins") {
       const offerMarkup = `
         <div class="partner-offer-content">
@@ -557,6 +597,13 @@
     } else if (offer.presentationType === "ibet-casino-two-stage") {
       const stages = offer.depositStages.map((stage) => `<li>${escapeHtml(stage.label)} · ${formatMoney(stage.minimumDeposit)} talletus <span aria-hidden="true">→</span> ${stage.freeSpins ? `${stage.freeSpins} Superkierrosta · ${formatPreciseMoney(stage.spinValue)}/kierros` : `${stage.bonusPercentage} % bonus, enintään ${formatMoney(stage.maxBonusAmount)}`}</li>`).join("");
       content = `<span class="home-deposit-feature-tag">TALLETUSBONUS + SUPERKIERROKSET</span><strong class="home-deposit-feature-main">10 Superkierrosta + 100 % bonus jopa ${formatMoney(offer.maxBonusAmount)}</strong><ul class="home-deposit-feature-options">${stages}</ul>`;
+    } else if (offer.presentationType === "tiered-wager-free-spins") {
+      const stages = offer.depositStages.map((stage) => `<li>${escapeHtml(stage.label)} · ${stage.freeSpins} kierrosta, ${formatSpinValue(stage.spinValue)}/kierros · ${escapeHtml(stage.gameName)}</li>`).join("");
+      const secondDeposit = offer.secondDepositOffer
+        ? `<li>Lisäksi ${offer.secondDepositOffer.freeSpins} kierrosta toisella vähintään ${formatMoney(offer.secondDepositOffer.minimumDeposit)} talletuksella, kun ensitalletus on vähintään ${formatMoney(offer.secondDepositOffer.firstDepositMinimum)}.</li>`
+        : "";
+      const spinsHeadline = offer.maxFreeSpins > offer.freeSpins ? `Jopa ${offer.maxFreeSpins}` : `${offer.maxFreeSpins}`;
+      content = `<span class="home-deposit-feature-tag">TALLETUKSELLA SAATAVAT ILMAISKIERROKSET</span><strong class="home-deposit-feature-main">${spinsHeadline} ilmaiskierrosta · kierrosvoitot 0x</strong><ul class="home-deposit-feature-options">${stages}${secondDeposit}</ul><p class="home-deposit-feature-note">Talletus pelattava 1x · kierrosten nimellisarvo enintään ${formatMoney(offer.freeSpinsNominalValue)}.</p><p class="home-deposit-feature-note">Kampanjakuvaus on toimitettu; ehtoja ei ole varmennettu erikseen.</p>`;
     } else if (offer.presentationType === "douppi-cashback") {
       content = `<span class="home-deposit-feature-tag">KASINON TERVETULIAISETU</span><strong class="home-deposit-feature-main">${offer.freeSpins} ilmaiskierrosta ensitalletuksella</strong><p class="home-deposit-feature-note">${formatMoney(offer.minimumDeposit)} talletus · jopa ${offer.cashbackPercentage} % päivittäinen cashback</p>`;
     } else if (offer.presentationType === "deposit-bonus-free-spins-code") {
@@ -581,10 +628,13 @@
     const deposits = offer.exactDepositOptions?.map((item) => item.depositAmount)
       || (offer.depositStages?.some((item) => Number.isFinite(item.minimumDeposit)) ? offer.depositStages.map((item) => item.minimumDeposit).filter(Number.isFinite) : null)
       || offers.map((item) => item.minimumDeposit).filter(Number.isFinite);
-    const depositText = [...new Set(deposits)].map(formatMoney).join(" / ") || "Katso ehdot";
+    const depositText = offer.presentationType === "tiered-wager-free-spins"
+      ? `${formatMoney(offer.minimumDeposit)} alkaen`
+      : [...new Set(deposits)].map(formatMoney).join(" / ") || "Katso ehdot";
     const multipliers = offer.exactDepositOptions?.map((item) => item.wageringMultiplier)
       || offers.map((item) => item.wageringMultiplier).filter(Number.isFinite);
-    const wageringText = offer.freeSpinsWageringFree ? "Kierrokset: ei kierrätystä"
+    const wageringText = offer.presentationType === "tiered-wager-free-spins" ? "Talletus 1x · voitot 0x"
+      : offer.freeSpinsWageringFree ? "Kierrokset: ei kierrätystä"
       : offer.terms?.freeBetHasNoWageringRequirement ? "Ei kierrätystä"
       : [...new Set(multipliers)].map((value) => `${value}x`).join(" / ") || "Katso ehdot";
     const code = offer.bonusCode ? `<code tabindex="0" title="Valitse bonuskoodi kopioitavaksi">${escapeHtml(offer.bonusCode)}</code>` : "Ei ilmoitettua koodia";

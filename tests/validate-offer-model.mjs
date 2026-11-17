@@ -32,7 +32,7 @@ function resolvePath(object, reference) {
 function validateOfferRecords(casinos, records) {
   const casinoById = new Map(casinos.map((casino) => [casino.id, casino]));
   const ids = new Set();
-  assert.ok(Array.isArray(records) && records.length === 16, "Expected 16 retained and newly supplied offer rows");
+  assert.ok(Array.isArray(records) && records.length === 19, "Expected 16 retained and three newly supplied offer rows");
   assert.ok(records.every((offer) => !["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"].includes(offer.casinoId)), "Retired casino offers must not return to the normalized data");
 
   for (const offer of records) {
@@ -260,7 +260,59 @@ function validateOfferRecords(casinos, records) {
       assert.equal(offer.placement, "partner-card");
       assert.equal(offer.depositRequired, true);
       assert.equal(offer.newCustomersOnly, true);
-      if (offer.casinoId === "boostcasino") {
+      if (offer.presentationType === "tiered-wager-free-spins") {
+        const expected = {
+          casinofriday: {
+            referralUrl: "https://go.funnz.partners/visit/?bta=38600&brand=casinofriday",
+            freeSpins: 100,
+            maxFreeSpins: 200,
+            freeSpinsNominalValue: 70,
+            thresholds: [[20, 99, 0.1], [100, 249, 0.2], [250, null, 0.5]],
+            secondDepositMinimum: 20,
+            qualifyingFirstDeposit: 250
+          },
+          shotz: {
+            referralUrl: "https://go.funnz.partners/visit/?bta=38600&brand=shotz",
+            freeSpins: 100,
+            maxFreeSpins: 200,
+            freeSpinsNominalValue: 70,
+            thresholds: [[20, 149, 0.1], [150, 299, 0.2], [300, null, 0.5]],
+            secondDepositMinimum: 20,
+            qualifyingFirstDeposit: 300
+          },
+          pelipeto: {
+            referralUrl: "https://go.funnz.partners/visit/?bta=38600&brand=pelipeto",
+            freeSpins: 50,
+            maxFreeSpins: 50,
+            freeSpinsNominalValue: 25,
+            thresholds: [[20, 49, 0.1], [50, 99, 0.2], [100, null, 0.5]],
+            secondDepositMinimum: null,
+            qualifyingFirstDeposit: null
+          }
+        }[offer.casinoId];
+        assert.ok(expected, `${offer.id}: unexpected tiered free-spin partner`);
+        const partner = casinoById.get(offer.casinoId);
+        assert.equal(partner.referralUrl, expected.referralUrl);
+        assert.equal(offer.id, `${offer.casinoId}-tiered-wager-free-spins`);
+        assert.equal(offer.freeSpins, expected.freeSpins);
+        assert.equal(offer.maxFreeSpins, expected.maxFreeSpins);
+        assert.equal(offer.freeSpinsNominalValue, expected.freeSpinsNominalValue);
+        assert.deepEqual(JSON.parse(JSON.stringify(offer.depositStages.map(({ minimumDeposit, maximumDeposit, spinValue }) => [minimumDeposit, maximumDeposit, spinValue]))), expected.thresholds);
+        assert.equal(offer.secondDepositOffer?.minimumDeposit ?? null, expected.secondDepositMinimum);
+        assert.equal(offer.secondDepositOffer?.firstDepositMinimum ?? null, expected.qualifyingFirstDeposit);
+        assert.equal(offer.minimumDeposit, 20);
+        assert.equal(offer.wageringMultiplier, 1);
+        assert.equal(offer.wageringBasis, "deposit");
+        assert.equal(offer.wageringAppliesTo, "deposit");
+        assert.equal(offer.freeSpinsWageringFree, true);
+        assert.equal(offer.freeSpinsWageringMultiplier, 0);
+        assert.equal(offer.freeSpinsValidityHours, 24);
+        assert.equal(offer.minimumWithdrawal, 20);
+        assert.equal(offer.officialTermsStatus, "user-supplied-only");
+        assert.equal(offer.officialCampaignTermsVerified, false);
+        assert.equal(offer.sourceType, "user-supplied-campaign-description");
+        assert.ok(offer.missingInfo.some((item) => item.includes("Suomen markkinan saatavuutta ei vahvistettu")));
+      } else if (offer.casinoId === "boostcasino") {
         assert.equal(offer.minimumDeposit, 30);
         assert.equal(offer.freeSpins, 100);
         assert.equal(offer.spinValue, 0.2);
@@ -330,7 +382,7 @@ function validateOfferRecords(casinos, records) {
   assert.equal(records.filter(({ offerType }) => offerType === "deposit-cash-credit").length, 1);
   assert.equal(records.filter(({ offerType }) => offerType === "sportsbook-deposit-bonus").length, 3);
   assert.equal(records.filter(({ offerType }) => offerType === "sportsbook-free-bet").length, 1);
-  assert.equal(records.filter(({ offerType }) => offerType === "deposit-required-free-spins").length, 2);
+  assert.equal(records.filter(({ offerType }) => offerType === "deposit-required-free-spins").length, 5);
   assert.equal(records.filter(({ offerType }) => offerType === "unspecified").length, 1);
 }
 
@@ -450,4 +502,4 @@ changed = clone();
 changed[1].offerType = "no-deposit-free-spins";
 mustReject(changed, "Reject a deposit add-on that contradicts the no-deposit offer classification");
 
-console.log(`Offer model passed: ${data.offerRecords.length} offer records; central homepage offer destinations, SpinFever's legacy CTA, and active casino-partner CTAs are validated.`);
+console.log(`Offer model passed: ${data.offerRecords.length} offer records; central homepage destinations, tiered deposit offers, SpinFever's legacy CTA, and partner CTAs are validated.`);

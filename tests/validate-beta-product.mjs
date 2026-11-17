@@ -33,10 +33,10 @@ function parseSemicolonCsv(text) {
 }
 
 const offerCsv = parseSemicolonCsv(read("OFFER-DATA-INVENTORY.csv"));
-assert.equal(offerCsv.length, 17, "Offer inventory has a header and 16 active offers");
+assert.equal(offerCsv.length, 20, "Offer inventory has a header and 19 active offers");
 assert.ok(offerCsv.every((row) => row.length === offerCsv[0].length), "Offer inventory rows have a consistent field count");
 assert.equal(offerCsv[0][0], "Tarjous-ID");
-assert.equal(new Set(offerCsv.slice(1).map((row) => row[0])).size, 16, "Offer inventory IDs are unique");
+assert.equal(new Set(offerCsv.slice(1).map((row) => row[0])).size, 19, "Offer inventory IDs are unique");
 
 const casinoContext = { window: {} };
 vm.runInNewContext(read("data/casinos.js"), casinoContext);

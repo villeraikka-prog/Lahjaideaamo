@@ -16,7 +16,10 @@ const partnerLinks = {
   luckywins: "https://playluckywins.com/jba908bb9",
   douppi: "https://go.fruitypartners.com/visit/?bta=35540&brand=douppi",
   pribet: "https://on.pribet100.com/promoRedirect?key=ej0xNDk2Njk4MiZsPTAmcD01NTc4NQ%3D%3D",
-  zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MjU3NyZsPTE0ODUyNTc1JnA9NTU3ODU%3D"
+  zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MjU3NyZsPTE0ODUyNTc1JnA9NTU3ODU%3D",
+  casinofriday: "https://go.funnz.partners/visit/?bta=38600&brand=casinofriday",
+  shotz: "https://go.funnz.partners/visit/?bta=38600&brand=shotz",
+  pelipeto: "https://go.funnz.partners/visit/?bta=38600&brand=pelipeto"
 };
 const sportsbookLinks = {
   ibet: "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/",
@@ -30,7 +33,7 @@ const assertReferral = (casinoId, field, expected) => {
 };
 
 assert.equal(data.offerModelVersion, "1.4");
-assert.equal(data.offerRecords.length, 16);
+assert.equal(data.offerRecords.length, 19);
 assert.ok(data.casinos.every((casino) => !removedIds.has(casino.id)), "Retired casino profiles must be removed from central data");
 assert.ok(data.offerRecords.every((offer) => !removedIds.has(offer.casinoId)), "Retired casino offers must be removed from central data");
 for (const [casinoId, href] of Object.entries(partnerLinks)) assertReferral(casinoId, "referralUrl", href);
@@ -76,7 +79,7 @@ assert.equal(zodiacSports.restrictionsProvided, false);
 assert.ok(zodiacSports.missingInfo.some((item) => item.includes("vetokäytännöt")));
 
 const visiblePartners = data.offerRecords.filter((offer) => offer.placement === "partner-card");
-assert.equal(visiblePartners.length, 12);
+assert.equal(visiblePartners.length, 15);
 for (const offer of visiblePartners) {
   const casino = data.casinos.find((item) => item.id === offer.casinoId);
   const destination = offer.affiliateDestinationPath.split(".").reduce((value, key) => value?.[key], casino);

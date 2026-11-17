@@ -42,7 +42,7 @@ const casinoGroup = markedGroup(homepage, "casino-offers");
 const sportsbookGroup = markedGroup(homepage, "sportsbook-offers");
 assert.deepEqual(partnerIds(casinoGroup), expectedFeatured("casino"));
 assert.deepEqual(partnerIds(sportsbookGroup), expectedFeatured("sportsbook"));
-assert.deepEqual(partnerIds(casinoGroup), ["boostcasino", "ibet", "bitkingz", "luckywins", "douppi", "pribet", "zodiacbet"]);
+assert.deepEqual(partnerIds(casinoGroup), ["casinofriday", "shotz", "pelipeto", "boostcasino", "ibet", "bitkingz", "luckywins", "douppi", "pribet", "zodiacbet"]);
 assert.deepEqual(partnerIds(sportsbookGroup), ["ninjacasino", "ibet", "pribet", "zodiacbet"]);
 assert.match(homepage, /id="casino-offers"[\s\S]*?<h1[^>]*>Kasinobonukset<\/h1>[\s\S]*?id="sportsbook-offers"[\s\S]*?<h2[^>]*>Vedonlyöntibonukset<\/h2>/);
 assert.ok(homepage.indexOf('id="casino-offers"') < homepage.indexOf('id="sportsbook-offers"'), "Both offer groups should start in the same primary section");
@@ -76,7 +76,7 @@ for (const [kind, block] of [["casino", casinoGroup], ["sportsbook", sportsbookG
   }
 }
 
-assert.equal((bonus.match(/class="partner-card partner-offer-card/g) || []).length, 11, "Bonus page must separate all casino and sportsbook offer groups into cards");
+assert.equal((bonus.match(/class="partner-card partner-offer-card/g) || []).length, 14, "Bonus page must separate all casino and sportsbook offer groups into cards");
 assert.match(read("styles.css"), /\.home-page \.home-offer-groups\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(homepage, /data-home-partners="casino-offers"/);
 assert.match(homepage, /data-home-partners="sportsbook-offers"/);

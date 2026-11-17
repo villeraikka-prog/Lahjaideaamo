@@ -19,7 +19,10 @@ const destinations = {
   luckywins: ["referralUrl", "https://playluckywins.com/jba908bb9"],
   douppi: ["referralUrl", "https://go.fruitypartners.com/visit/?bta=35540&brand=douppi"],
   pribet: ["referralUrl", "https://on.pribet100.com/promoRedirect?key=ej0xNDk2Njk4MiZsPTAmcD01NTc4NQ%3D%3D"],
-  zodiacbet: ["referralUrl", "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MjU3NyZsPTE0ODUyNTc1JnA9NTU3ODU%3D"]
+  zodiacbet: ["referralUrl", "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MjU3NyZsPTE0ODUyNTc1JnA9NTU3ODU%3D"],
+  casinofriday: ["referralUrl", "https://go.funnz.partners/visit/?bta=38600&brand=casinofriday"],
+  shotz: ["referralUrl", "https://go.funnz.partners/visit/?bta=38600&brand=shotz"],
+  pelipeto: ["referralUrl", "https://go.funnz.partners/visit/?bta=38600&brand=pelipeto"]
 };
 const sportsDestinations = {
   ibet: "https://record.ibetaffiliates.com/_2lE-aFOTHrN8F8NfJ-N_DWNd7ZgqdRLk/1/",
@@ -27,9 +30,14 @@ const sportsDestinations = {
   zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MzUzOCZsPTE0ODUyNDk0JnA9NTU3ODU%3D"
 };
 const removedIds = ["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"];
+const newPartnerAssets = {
+  casinofriday: ["assets/logos/partners/casino-friday.avif", 500, 313, -3],
+  shotz: ["assets/logos/partners/shotz.avif", 300, 241, -2],
+  pelipeto: ["assets/logos/partners/pelipeto.jpg", 783, 391, -1]
+};
 assert.equal(data.offerModelVersion, "1.4");
-assert.equal(data.casinos.length, 12, "Retain existing operators and add three new partner records");
-assert.equal(data.offerRecords.length, 16, "Offer model should contain 16 active and retained records");
+assert.equal(data.casinos.length, 15, "Retain existing operators and add three new partner records");
+assert.equal(data.offerRecords.length, 19, "Offer model should contain 19 active and retained records");
 for (const id of removedIds) {
   assert.equal(data.casinos.some((casino) => casino.id === id), false, `${id}: removed profile remains in central data`);
   assert.equal(data.offerRecords.some((offer) => offer.casinoId === id), false, `${id}: removed offers remain in central data`);
@@ -37,12 +45,21 @@ for (const id of removedIds) {
 assert.equal(Object.hasOwn(data.siteConfig, "commercialLinksEnabled"), false, "No site-wide affiliate toggle should be introduced");
 
 const partners = data.casinos.filter((casino) => casino.partnerGroup);
-assert.equal(partners.length, 9, "Eight active casino/sports partners plus the retained unlinked Lucky Spins profile are configured");
+assert.equal(partners.length, 12, "Eleven active casino/sports partners plus the retained unlinked Lucky Spins profile are configured");
 for (const [id, [field, url]] of Object.entries(destinations)) {
   const partner = partners.find((casino) => casino.id === id);
   assert.ok(partner, `${id}: partner profile is missing`);
   assert.equal(partner[field], url, `${id}: casino affiliate destination changed`);
   assert.equal(partner.displayEnabled, false, `${id}: legacy renderer should not duplicate partner cards`);
+}
+assert.equal(data.casinos.some((casino) => casino.id === "betfriday"), false, "BetFriday must remain out until its campaign data and destination are supplied");
+for (const [id, [logo, width, height, priority]] of Object.entries(newPartnerAssets)) {
+  const partner = partners.find((casino) => casino.id === id);
+  assert.equal(partner.logo, logo, `${id}: supplied logo path is expected`);
+  assert.deepEqual([partner.logoWidth, partner.logoHeight, partner.depositOfferPriority], [width, height, priority]);
+  const offer = data.offerRecords.find((entry) => entry.casinoId === id);
+  assert.equal(offer.presentationType, "tiered-wager-free-spins");
+  assert.equal(offer.officialTermsStatus, "user-supplied-only");
 }
 for (const [id, url] of Object.entries(sportsDestinations)) {
   assert.equal(partners.find((casino) => casino.id === id)?.sportsbookReferralUrl, url, `${id}: sportsbook destination changed`);
@@ -62,8 +79,8 @@ const partnerCards = (html) => [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\
 const decode = (text) => text.replace(/&amp;/g, "&");
 function verifyBonusPage(html, contextName) {
   const cards = partnerCards(html);
-  assert.equal(cards.length, 11, `${contextName}: casino and sportsbook cards should be rendered separately`);
-  const expectedIds = ["boostcasino", "ibet", "bitkingz", "luckywins", "douppi", "pribet", "zodiacbet", "ninjacasino", "ibet", "pribet", "zodiacbet"];
+  assert.equal(cards.length, 14, `${contextName}: casino and sportsbook cards should be rendered separately`);
+  const expectedIds = ["casinofriday", "shotz", "pelipeto", "boostcasino", "ibet", "bitkingz", "luckywins", "douppi", "pribet", "zodiacbet", "ninjacasino", "ibet", "pribet", "zodiacbet"];
   assert.deepEqual(cards.map((card) => card.id), expectedIds, `${contextName}: cards have unexpected partners or order`);
   for (const card of cards) {
     const links = [...card.html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/g)].filter((link) => /\bpartner-card-cta\b/.test(link[1]));
@@ -95,9 +112,30 @@ verifyBonusPage(staticBonus, "static bonus page");
 assert.equal(partnerCards(read("index.html")).length, 0, "Homepage uses compact feature cards, not bonus-page cards");
 const homepageFeatures = [...read("index.html").matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)]
   .filter((match) => /\bclass="[^"]*\bhome-deposit-feature\b/.test(match[1]));
-assert.equal(homepageFeatures.length, 11, "Homepage has the ten partner casino/sportsbook feature presentations");
+assert.equal(homepageFeatures.length, 14, "Homepage has the casino and sportsbook feature presentations");
+const expectedCompactHeadlines = {
+  casinofriday: "Jopa 200 ilmaiskierrosta",
+  shotz: "Jopa 200 ilmaiskierrosta",
+  pelipeto: "50 ilmaiskierrosta"
+};
+for (const [id, headline] of Object.entries(expectedCompactHeadlines)) {
+  const feature = homepageFeatures.find((match) => new RegExp(`data-partner-id="${id}"`).test(match[1]))?.[0] ?? "";
+  const detailCard = partnerCards(staticBonus).find((card) => card.id === id)?.html ?? "";
+  const offer = data.offerRecords.find((entry) => entry.casinoId === id);
+  const partner = partners.find((entry) => entry.id === id);
+  assert.ok(feature, `${id}: homepage offer card is missing`);
+  assert.ok(feature.includes(`class="home-deposit-feature-main">${headline}`), `${id}: homepage headline must not overstate the initial spin amount`);
+  assert.ok(feature.includes(`src="${partner.logo}"`), `${id}: supplied logo should appear on homepage`);
+  assert.ok(decode(feature).includes(`href="${partner.referralUrl}"`), `${id}: homepage CTA must retain the supplied affiliate URL`);
+  assert.ok(detailCard.includes(`class="home-deposit-feature-main">${headline}`), `${id}: bonus page headline must match homepage wording`);
+  assert.ok(offer, `${id}: central campaign record is missing`);
+}
 assert.match(read("styles.css"), /\.partner-brand-wordmark\s*\{/);
 assert.match(read("styles.css"), /\.home-deposit-feature-logo \.partner-brand-wordmark/);
+for (const id of Object.keys(newPartnerAssets)) {
+  assert.match(read("styles.css"), new RegExp(`data-partner-id=\\"${id}\\"`), `${id}: partner-specific muted palette is missing`);
+}
+assert.match(read("styles.css"), /\.bonus-landing \.bonus-partner-grid \.partner-card\[data-partner-id=/, "New palettes should override the bonus page's positional accents");
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-partner-render-"));
 try {
