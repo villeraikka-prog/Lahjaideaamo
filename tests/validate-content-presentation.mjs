@@ -52,6 +52,20 @@ assert.match(bonus, /<h1>Kasinobonukset ja vedonlyöntibonukset<\/h1>/);
 assert.match(bonus, /data-partner-id="douppi"[\s\S]*?cashback/);
 assert.match(bonus, /data-partner-id="pribet"[\s\S]*?PRIBET100/);
 assert.match(bonus, /data-partner-id="zodiacbet"[\s\S]*?ZB200S/);
+assert.match(bonus, /<h2 id="bonus-quick-compare-title">Vertaa bonuksia nopeasti<\/h2>/);
+const quickCompareCards = [...bonus.matchAll(/<article class="bonus-quick-card" data-partner-id="([^"]+)" data-offer-id="([^"]+)">([\s\S]*?)<\/article>/g)];
+const expectedQuickCompareKeys = new Set(offerRecords
+  .filter((offer) => offer.placement === "partner-card")
+  .map((offer) => `${offer.casinoId}:${offer.offerType.startsWith("sportsbook-") ? "sportsbook" : "casino"}`));
+assert.equal(quickCompareCards.length, expectedQuickCompareKeys.size, "Quick comparison includes each central casino and sportsbook offer group once");
+const bonusIds = new Set([...bonus.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+for (const [, partnerId, offerId, cardHtml] of quickCompareCards) {
+  const kind = cardHtml.includes(">VEDONLYÖNTI</span>") ? "sportsbook" : "casino";
+  assert.ok(expectedQuickCompareKeys.has(`${partnerId}:${kind}`), `${partnerId}: quick comparison uses the expected offer category`);
+  assert.ok(offerRecords.some((offer) => offer.id === offerId && offer.casinoId === partnerId), `${partnerId}: quick comparison points to a central offer record`);
+  const targetId = /href="#([^"]+)"/.exec(cardHtml)?.[1];
+  assert.ok(targetId && bonusIds.has(targetId), `${partnerId}: quick comparison link resolves to its full offer card`);
+}
 
 const pages = [
   ["/", "index.html"],
@@ -80,6 +94,9 @@ assert.match(freeSpinsHub, /Nämä viisi aiemmin koottua tarjoustietoa ovat 20 i
 assert.equal((freeSpinsHub.match(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g) || []).length, 5,
   "The five historical no-deposit offers are listed on the free-spins hub");
 assert.match(freeSpinsHub, /Kampanjakohtaisia ehtoja tai tarjousten tämänhetkistä saatavuutta ei ole vahvistettu/);
+assert.match(freeSpinsHub, /<title>Ilmaiskierrokset ilman talletusta – tarjoukset ja ehdot \| Kasinotarjoukset<\/title>/);
+assert.match(freeSpinsHub, /name="description" content="Etsitkö ilmaiskierroksia ilman talletusta\?/);
+assert.match(freeSpinsHub, /<h1 id="free-spins-title">Ilmaiskierrokset ilman talletusta – tarjoukset ja erot<\/h1>/);
 assert.equal((freeSpinsHub.match(/class="free-spins-deposit-note"/g) || []).length,
   new Set(offerRecords.filter((offer) => offer.placement === "partner-card" && offer.isFreeSpins && offer.depositRequiredForMainOffer === true).map((offer) => offer.casinoId)).size,
   "Each relevant casino group needs a visible deposit disclosure");
@@ -106,6 +123,9 @@ assert.match(css, /grid-template-rows:82px 52px 44px/);
 assert.match(css, /\.offer-explorer-quick-filters button:focus-visible/);
 assert.match(app, /data-quick-filter="no-deposit"/);
 assert.match(app, /data-quick-filter="sportsbook"/);
+assert.match(app, /data-max-wager/);
+assert.match(app, /max-wager/);
+assert.match(app, /maxWager && maxWager\.value !== "all" \? Number\(maxWager\.value\) : null/);
 assert.match(app, /aria-pressed/);
 assert.match(css, /@media\s*\(max-width:\s*980px\)/);
 assert.match(css, /@media\s*\(max-width:\s*560px\)/);

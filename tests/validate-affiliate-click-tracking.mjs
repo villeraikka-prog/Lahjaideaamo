@@ -14,7 +14,7 @@ function createStorage(initial = {}) {
   };
 }
 
-function runWithChoice(choice) {
+function runWithChoice(choice, placement = "homepage_casino") {
   const documentListeners = new Map();
   const panel = { setAttribute() {}, addEventListener() {} };
   const appendedScripts = [];
@@ -37,9 +37,18 @@ function runWithChoice(choice) {
   vm.runInNewContext(source, context, { filename: "analytics-consent.js" });
 
   const card = { dataset: { partnerId: "shotz", offerId: "shotz-tiered-wager-free-spins" } };
+  const sectionSelectorByPlacement = {
+    homepage_casino: ".home-casino-offer-group",
+    homepage_sportsbook: ".home-partner-offer-group",
+    bonus_page_casino: "#casino-bonuses",
+    bonus_page_sportsbook: "#sportsbook-bonuses",
+    free_spins_no_deposit: "#no-deposit-grid",
+    free_spins_deposit: "#kierrostarjoukset"
+  };
   const link = {
     closest: (selector) => {
       if (selector === "[data-partner-id], [data-casino-id]") return card;
+      if (selector === sectionSelectorByPlacement[placement]) return { id: placement };
       if (selector === ".home-deposit-feature") return card;
       return null;
     }
@@ -69,11 +78,24 @@ assert.equal(queued[1][1], measurementId, "GA config uses the current measuremen
 assert.equal(queued[2][1], "affiliate_cta_click", "Affiliate CTA clicks use the intended event name");
 assert.equal(queued[2][2].partner_id, "shotz");
 assert.equal(queued[2][2].offer_id, "shotz-tiered-wager-free-spins");
-assert.equal(queued[2][2].link_placement, "offer_feature");
+assert.equal(queued[2][2].link_placement, "homepage_casino");
 assert.equal(queued[2][2].page_path, "/ilmaiskierrokset/");
 assert.equal("link_url" in queued[2][2], false, "Affiliate destination URL is not sent to analytics");
 accepted.window["ga-disable-" + measurementId] = true;
 accepted.clickAffiliate();
 assert.equal(accepted.window.dataLayer.length, 3, "The click listener must stop recording affiliate clicks after consent withdrawal");
+
+for (const [placement, selector] of Object.entries({
+  homepage_casino: ".home-casino-offer-group",
+  homepage_sportsbook: ".home-partner-offer-group",
+  bonus_page_casino: "#casino-bonuses",
+  bonus_page_sportsbook: "#sportsbook-bonuses",
+  free_spins_no_deposit: "#no-deposit-grid",
+  free_spins_deposit: "#kierrostarjoukset"
+})) {
+  const tracked = runWithChoice("accepted", placement);
+  const clickEvent = Array.from(tracked.window.dataLayer, (command) => Array.from(command)).find((command) => command[0] === "event");
+  assert.equal(clickEvent[2].link_placement, placement, `Affiliate clicks should be attributed to ${selector}`);
+}
 
 console.log("Affiliate click tracking consent tests passed.");

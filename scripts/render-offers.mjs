@@ -683,6 +683,53 @@ function partnerOfferGroups(kind) {
       - (b.offers[0].partnerDisplayOrder ?? b.partner.depositOfferPriority ?? 999));
 }
 
+function renderBonusQuickCompare() {
+  const groups = [
+    ...partnerOfferGroups("casino").map((group) => ({ ...group, kind: "casino" })),
+    ...partnerOfferGroups("sportsbook").map((group) => ({ ...group, kind: "sportsbook" }))
+  ];
+  return groups.map(({ partner, offers, kind }) => {
+    const offer = offers[0];
+    const anchor = `partner-${partner.id}${kind === "sportsbook" ? "-sportsbook" : ""}`;
+    const amounts = offers.flatMap((item) => [
+      item.minimumDeposit,
+      ...(item.exactDepositOptions || []).map((option) => option.depositAmount),
+      ...(item.depositStages || []).map((stage) => stage.minimumDeposit)
+    ]).filter((amount) => Number.isFinite(amount) && amount >= 0);
+    const deposit = offer.depositRequiredForMainOffer === false
+      ? "Ei talletusta"
+      : amounts.length ? `Väh. ${formatMoney(Math.min(...amounts))}` : "Tarkista ehdot";
+    const multipliers = offers.flatMap((item) => [
+      item.wageringMultiplier,
+      item.bonusCashWageringMultiplier,
+      ...(item.exactDepositOptions || []).map((option) => option.wageringMultiplier),
+      ...(item.depositStages || []).map((stage) => stage.wageringMultiplier)
+    ]).filter(Number.isFinite);
+    const uniqueMultipliers = [...new Set(multipliers)].sort((a, b) => a - b);
+    let wagering = uniqueMultipliers.length ? uniqueMultipliers.map((value) => `${value}x`).join(" / ") : "Ei ilmoitettua kerrointa";
+    if (offer.presentationType === "tiered-wager-free-spins" && offer.freeSpinsWageringFree) {
+      wagering = `Talletus ${offer.wageringMultiplier}x · voitot 0x`;
+    } else if (offer.terms?.freeBetHasNoWageringRequirement) {
+      wagering = "Ei kierrätysvaatimusta";
+    } else if (offer.bonusCashWageringMultiplier && offer.freeSpinsWageringFree) {
+      wagering = `Kierrokset 0x · bonusraha ${offer.bonusCashWageringMultiplier}x`;
+    }
+    const benefit = offer.campaignName || (offer.freeBetAmount
+      ? `${formatMoney(offer.freeBetAmount)} ilmaisveto`
+      : offer.bonusPercentage
+        ? `${offer.bonusPercentage} % bonus${offer.maxBonusAmount ? ` jopa ${formatMoney(offer.maxBonusAmount)}` : ""}`
+        : `${offer.freeSpins || offer.maxFreeSpins || ""} ilmaiskierrosta`);
+    const profile = offer.newCustomersOnly === true ? "Uusille asiakkaille" : "Tarjouksen ehdot kortissa";
+    return `<article class="bonus-quick-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+      <div class="bonus-quick-card-heading"><span>${kind === "sportsbook" ? "VEDONLYÖNTI" : "KASINO"}</span><h3>${escapeHtml(partner.name)}</h3></div>
+      <p class="bonus-quick-benefit">${escapeHtml(benefit)}</p>
+      <p class="bonus-quick-profile">${profile}</p>
+      <dl><div><dt>Minimitalletus</dt><dd>${escapeHtml(deposit)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wagering)}</dd></div></dl>
+      <a href="#${escapeHtml(anchor)}" aria-label="Näytä ${escapeHtml(partner.name)}-tarjouksen tiedot">Näytä tiedot ↓</a>
+    </article>`;
+  }).join("\n");
+}
+
 function homeFeatureGroups(kind) {
   return partnerOfferGroups(kind).filter(({ offers }) => offers.some((offer) => offer.homepageFeature));
 }
@@ -815,6 +862,7 @@ async function renderPage(relativePath, pageType) {
   }
 
   if (relativePath === "kasinobonukset/index.html") {
+    html = replaceGeneratedCards(html, "quick-compare", renderBonusQuickCompare(), "BONUS-QUICK-COMPARE");
     for (const group of ["casino", "sportsbook"]) {
       const cards = partnerOfferGroups(group).map(({ partner, offers }) => renderPartnerCard(partner, prefix, offers)).join("\n").replace(/^[\t ]+$/gm, "");
       html = replaceGeneratedCards(html, `${group}-offers`, cards, "PARTNER-CARDS");

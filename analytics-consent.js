@@ -85,7 +85,13 @@
     const card = link.closest?.("[data-partner-id], [data-casino-id]");
     if (!card) return;
 
-    const placement = link.closest?.(".home-deposit-feature") ? "offer_feature"
+    const placement = link.closest?.(".home-casino-offer-group") ? "homepage_casino"
+      : link.closest?.(".home-partner-offer-group") ? "homepage_sportsbook"
+      : link.closest?.("#casino-bonuses") ? "bonus_page_casino"
+      : link.closest?.("#sportsbook-bonuses") ? "bonus_page_sportsbook"
+      : link.closest?.("#no-deposit-grid") ? "free_spins_no_deposit"
+      : link.closest?.("#kierrostarjoukset") ? "free_spins_deposit"
+      : link.closest?.(".home-deposit-feature") ? "offer_feature"
       : link.closest?.(".partner-card") ? "partner_card"
       : link.closest?.(".casino-card") ? "no_deposit_card" : "other_sponsored";
     window.gtag("event", "affiliate_cta_click", {
