@@ -1709,3 +1709,86 @@ body { background: var(--paper); }
 @media (max-width:360px) {
   .bonus-quick-compare-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Bonus page: give the compact comparison cards brand character without
+   changing their data, order, dimensions or the main green offer CTAs. */
+.bonus-landing .bonus-quick-card {
+  --quick-surface:#f5f2f8;
+  --quick-panel:#ece6f3;
+  --quick-border:#d9cfe5;
+  --quick-accent:#6844b8;
+  --quick-ink:#493176;
+  gap:9px;
+  padding:14px;
+  border:1px solid var(--quick-border);
+  border-top:4px solid var(--quick-accent);
+  border-radius:15px;
+  background:linear-gradient(145deg,var(--quick-surface),#fff 92%);
+  box-shadow:0 7px 17px rgba(40,31,57,.06);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.bonus-landing .bonus-quick-card:hover {
+  transform:translateY(-2px);
+  border-color:var(--quick-accent);
+  box-shadow:0 11px 22px rgba(40,31,57,.1);
+}
+.bonus-landing .bonus-quick-card-heading > span {
+  color:var(--quick-ink);
+  background:var(--quick-panel);
+}
+.bonus-landing .bonus-quick-card-heading h3 { color:var(--quick-ink); font-size:16px; }
+.bonus-landing .bonus-quick-benefit {
+  display:flex;
+  min-height:58px;
+  box-sizing:border-box;
+  align-items:center;
+  padding:9px 11px;
+  color:var(--quick-ink);
+  background:var(--quick-panel);
+  border:1px solid var(--quick-border);
+  border-left:3px solid var(--quick-accent);
+  border-radius:10px;
+}
+.bonus-landing .bonus-quick-card dl > div {
+  padding:7px 8px;
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--quick-border);
+  border-radius:9px;
+}
+.bonus-landing .bonus-quick-card dt { color:#667080; }
+.bonus-landing .bonus-quick-card dd { color:#26344c; }
+.bonus-landing .bonus-quick-card > a {
+  padding:6px 10px;
+  color:var(--quick-ink);
+  background:var(--quick-panel);
+  border:1px solid var(--quick-border);
+  border-radius:999px;
+  text-decoration:none;
+}
+.bonus-landing .bonus-quick-card > a:hover {
+  color:#fff;
+  background:var(--quick-accent);
+  border-color:var(--quick-accent);
+}
+.bonus-landing .bonus-quick-card:focus-within { outline:2px solid var(--quick-accent); outline-offset:2px; }
+.bonus-landing .bonus-quick-card[data-partner-id="casinofriday"] { --quick-surface:#f0f2f8; --quick-panel:#e1e6f1; --quick-border:#c1cbe0; --quick-accent:#526990; --quick-ink:#263454; }
+.bonus-landing .bonus-quick-card[data-partner-id="shotz"] { --quick-surface:#f8f5ed; --quick-panel:#f0e6d1; --quick-border:#ddcaa4; --quick-accent:#987540; --quick-ink:#51402a; }
+.bonus-landing .bonus-quick-card[data-partner-id="pelipeto"] { --quick-surface:#f1f4ef; --quick-panel:#e2ebde; --quick-border:#c3d1bd; --quick-accent:#5e8055; --quick-ink:#382650; }
+.bonus-landing .bonus-quick-card[data-partner-id="boostcasino"] { --quick-surface:#f8f4e9; --quick-panel:#f5e8bf; --quick-border:#d8c79c; --quick-accent:#a48337; --quick-ink:#52316e; }
+.bonus-landing .bonus-quick-card[data-partner-id="ibet"] { --quick-surface:#faf0f1; --quick-panel:#f6dedf; --quick-border:#e1bfc2; --quick-accent:#a84c53; --quick-ink:#7e3039; }
+.bonus-landing .bonus-quick-card[data-partner-id="bitkingz"] { --quick-surface:#f0f4ef; --quick-panel:#e0ebe3; --quick-border:#bdd0bf; --quick-accent:#5c8067; --quick-ink:#315945; }
+.bonus-landing .bonus-quick-card[data-partner-id="luckywins"] { --quick-surface:#eef6f1; --quick-panel:#dcefe4; --quick-border:#b6d5c4; --quick-accent:#4d8c70; --quick-ink:#275e4d; }
+.bonus-landing .bonus-quick-card[data-partner-id="douppi"] { --quick-surface:#f4f5e9; --quick-panel:#e9edc9; --quick-border:#cdd2a6; --quick-accent:#818e3c; --quick-ink:#4f5c24; }
+.bonus-landing .bonus-quick-card[data-partner-id="pribet"] { --quick-surface:#eff3f9; --quick-panel:#dfe8f6; --quick-border:#bdcce3; --quick-accent:#5a7fb2; --quick-ink:#304d80; }
+.bonus-landing .bonus-quick-card[data-partner-id="zodiacbet"] { --quick-surface:#f1f5ed; --quick-panel:#e1ebd8; --quick-border:#c1d0b2; --quick-accent:#718e55; --quick-ink:#3e612f; }
+.bonus-landing .bonus-quick-card[data-partner-id="ninjacasino"] { --quick-surface:#f8f2ed; --quick-panel:#f6e1d5; --quick-border:#dec6b8; --quick-accent:#bb6c4b; --quick-ink:#793b27; }
+@media (max-width:560px) {
+  .bonus-landing .bonus-quick-card { gap:7px; padding:10px; border-radius:13px; }
+  .bonus-landing .bonus-quick-benefit { min-height:62px; padding:8px; }
+  .bonus-landing .bonus-quick-card dl > div { padding:6px 7px; }
+  .bonus-landing .bonus-quick-card > a { padding:6px 9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bonus-landing .bonus-quick-card,
+  .bonus-landing .bonus-quick-card:hover { transform:none; transition:none; }
+}

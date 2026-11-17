@@ -90,12 +90,12 @@ for (const [route, file] of pages) {
 for (const article of [articles[1], articles[2], articles[5]]) assert.ok(read(article).includes("/tyokalut/ilmaiskierroslaskuri/"), `${article}: relevant calculator link missing`);
 const calculator = read("tyokalut/ilmaiskierroslaskuri/index.html");
 const freeSpinsHub = read("ilmaiskierrokset/index.html");
-assert.match(freeSpinsHub, /Nämä viisi aiemmin koottua tarjoustietoa ovat 20 ilmaiskierroksesta ilman talletusta/);
+assert.match(freeSpinsHub, /Sivuston ylläpitäjä on henkilökohtaisesti tarkistanut nämä viisi tarjousta: jokaisessa on 20 ilmaiskierrosta ilman talletusta/);
 assert.equal((freeSpinsHub.match(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g) || []).length, 5,
   "The five historical no-deposit offers are listed on the free-spins hub");
-assert.match(freeSpinsHub, /Kampanjakohtaisia ehtoja tai tarjousten tämänhetkistä saatavuutta ei ole vahvistettu/);
+assert.match(freeSpinsHub, /Sivuston ylläpitäjä on henkilökohtaisesti tarkistanut tällä sivulla esitettyjen tarjousten saatavuuden/);
 assert.match(freeSpinsHub, /<title>Ilmaiskierrokset ilman talletusta – tarjoukset ja ehdot \| Kasinotarjoukset<\/title>/);
-assert.match(freeSpinsHub, /name="description" content="Etsitkö ilmaiskierroksia ilman talletusta\?/);
+assert.match(freeSpinsHub, /name="description" content="Ilmaiskierrokset ilman talletusta: tutustu viiteen ylläpitäjän henkilökohtaisesti tarkistamaan tarjoukseen/);
 assert.match(freeSpinsHub, /<h1 id="free-spins-title">Ilmaiskierrokset ilman talletusta – tarjoukset ja erot<\/h1>/);
 assert.equal((freeSpinsHub.match(/class="free-spins-deposit-note"/g) || []).length,
   new Set(offerRecords.filter((offer) => offer.placement === "partner-card" && offer.isFreeSpins && offer.depositRequiredForMainOffer === true).map((offer) => offer.casinoId)).size,
