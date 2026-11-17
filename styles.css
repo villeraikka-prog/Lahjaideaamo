@@ -1816,3 +1816,21 @@ body { background: var(--paper); }
   .bonus-landing .bonus-quick-card-identity { gap:3px; }
   .bonus-landing .bonus-quick-card-heading h3 { font-size:14px; }
 }
+
+/* Bring the free-spins cards into view sooner while keeping the explanation readable. */
+.free-spins-page .site-breadcrumbs { padding-top:8px; padding-bottom:4px; }
+.free-spins-page .free-spins-intro { padding:8px 0 0; }
+.free-spins-page .free-spins-intro h1 { max-width:1200px; margin-bottom:6px; font-size:clamp(30px,3.2vw,42px); line-height:1.08; }
+.free-spins-page .free-spins-intro p { max-width:1100px; margin:0; font-size:16px; line-height:1.45; }
+.free-spins-page .free-spins-offers { padding-top:8px; }
+.free-spins-page .free-spins-offers h2 { margin-bottom:5px; }
+.free-spins-page .free-spins-offers .free-spins-lead { max-width:900px; margin:0 0 4px; font-size:14px; line-height:1.4; }
+.free-spins-page .free-spins-offers > .container > .affiliate-disclosure { max-width:none; margin:0 0 10px; font-size:11px; line-height:1.35; }
+@media (max-width:560px) {
+  .free-spins-page .free-spins-intro { padding-top:4px; }
+  .free-spins-page .free-spins-intro h1 { font-size:clamp(28px,8vw,34px); }
+  .free-spins-page .free-spins-intro p { font-size:14px; }
+  .free-spins-page .free-spins-offers { padding-top:6px; }
+  .free-spins-page .free-spins-offers .free-spins-lead { font-size:13px; }
+  .free-spins-page .free-spins-offers > .container > .affiliate-disclosure { margin-bottom:8px; font-size:10px; }
+}

@@ -98,13 +98,17 @@ for (const [route, file] of pages) {
 for (const article of [articles[1], articles[2], articles[5]]) assert.ok(read(article).includes("/tyokalut/ilmaiskierroslaskuri/"), `${article}: relevant calculator link missing`);
 const calculator = read("tyokalut/ilmaiskierroslaskuri/index.html");
 const freeSpinsHub = read("ilmaiskierrokset/index.html");
-assert.match(freeSpinsHub, /Sivuston ylläpitäjä on henkilökohtaisesti tarkistanut nämä viisi tarjousta: jokaisessa on 20 ilmaiskierrosta ilman talletusta/);
+assert.doesNotMatch(freeSpinsHub, /free-spins-status|Sivuston ylläpitäjä|ylläpitäjän henkilökohtaisesti tarkist/i,
+  "The free-spins page does not show the removed administrator verification banner or claims");
 assert.equal((freeSpinsHub.match(/<article class="casino-card" data-casino-id="(?:spinokkio|pottila|bigwin|pelikaani|pelikioski)"/g) || []).length, 5,
   "The five historical no-deposit offers are listed on the free-spins hub");
-assert.match(freeSpinsHub, /Sivuston ylläpitäjä on henkilökohtaisesti tarkistanut tällä sivulla esitettyjen tarjousten saatavuuden/);
 assert.match(freeSpinsHub, /<title>Ilmaiskierrokset ilman talletusta – tarjoukset ja ehdot \| Kasinotarjoukset<\/title>/);
-assert.match(freeSpinsHub, /name="description" content="Ilmaiskierrokset ilman talletusta: tutustu viiteen ylläpitäjän henkilökohtaisesti tarkistamaan tarjoukseen/);
-assert.match(freeSpinsHub, /<h1 id="free-spins-title">Ilmaiskierrokset ilman talletusta – tarjoukset ja erot<\/h1>/);
+assert.match(freeSpinsHub, /name="description" content="Tutustu viiteen 20 ilmaiskierroksen tarjoukseen ilman talletusta/);
+assert.match(freeSpinsHub, /<h1 id="free-spins-title">Ilmaiskierrokset ilman talletusta<\/h1>/);
+assert.match(freeSpinsHub, /<section class="free-spins-intro"[\s\S]*?<\/section>\s*<section class="free-spins-offers" id="ilman-talletusta"/,
+  "The offer cards follow immediately after the compact introduction");
+assert.match(freeSpinsHub, /class="free-spins-lead">Kaikissa viidessä tarjouksessa on 20 kierrosta/);
+assert.match(freeSpinsHub, /class="affiliate-disclosure">Sivu sisältää kumppanuuslinkkejä/);
 assert.equal((freeSpinsHub.match(/class="free-spins-deposit-note"/g) || []).length,
   new Set(offerRecords.filter((offer) => offer.placement === "partner-card" && offer.isFreeSpins && offer.depositRequiredForMainOffer === true).map((offer) => offer.casinoId)).size,
   "Each relevant casino group needs a visible deposit disclosure");
