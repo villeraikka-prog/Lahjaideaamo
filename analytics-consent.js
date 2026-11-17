@@ -78,6 +78,24 @@
     (document.head || document.documentElement).appendChild(script);
   }
 
+  function trackAffiliateClick(event) {
+    if (!analyticsStarted || window[ANALYTICS_DISABLE_FLAG] !== false || typeof window.gtag !== "function") return;
+    const link = event.target?.closest?.('a[rel~="sponsored"]');
+    if (!link) return;
+    const card = link.closest?.("[data-partner-id], [data-casino-id]");
+    if (!card) return;
+
+    const placement = link.closest?.(".home-deposit-feature") ? "offer_feature"
+      : link.closest?.(".partner-card") ? "partner_card"
+      : link.closest?.(".casino-card") ? "no_deposit_card" : "other_sponsored";
+    window.gtag("event", "affiliate_cta_click", {
+      partner_id: card.dataset.partnerId || card.dataset.casinoId || "unknown",
+      offer_id: card.dataset.offerId || card.dataset.offerGroup || "unknown",
+      link_placement: placement,
+      page_path: window.location.pathname
+    });
+  }
+
   function clearAnalyticsCookies() {
     const names = document.cookie
       .split(";")
@@ -175,6 +193,7 @@
 
   function initialize() {
     consentPanel = createPanel();
+    document.addEventListener("click", trackAffiliateClick);
     document.querySelectorAll("[data-cookie-settings]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();

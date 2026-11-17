@@ -85,7 +85,10 @@ assert.equal((freeSpinsHub.match(/class="free-spins-deposit-note"/g) || []).leng
   "Each relevant casino group needs a visible deposit disclosure");
 assert.doesNotMatch(freeSpinsHub, /data-offer-id="[^"]*sportsbook/);
 const spinFaq = /id="ilmaiskierrokset-ukk"([\s\S]*?)<\/section>/.exec(freeSpinsHub)?.[1] || "";
-assert.equal((spinFaq.match(/<details>/g) || []).length, 4, "The hub provides four concise FAQ answers");
+assert.equal((spinFaq.match(/<details>/g) || []).length, 6, "The hub provides six concise FAQ answers");
+assert.match(spinFaq, /Voiko talletusbonus olla ilman kierrätystä\?/);
+assert.match(spinFaq, /Mitä käteiskierrokset tarkoittavat\?/);
+assert.match(spinFaq, /href="\/kasinobonukset\/">Katso talletusbonusten vertailu/);
 for (const target of ["/tyokalut/ilmaiskierroslaskuri/", "/artikkelit/ilmaiskierrosten-voitot/", "/demopelit/"]) {
   assert.ok(freeSpinsHub.includes(`href="${target}"`), `Free-spins hub is missing ${target}`);
 }
@@ -95,8 +98,15 @@ assert.doesNotMatch(`${read(articles[2])}\n${calculator}`, /nykyisiin ilmaiskier
 assert.match(calculator, /<form[^>]*data-free-spins-calculator/);
 assert.match(calculator, /ei ole ennuste voitoista/);
 const css = read("styles.css");
+const app = read("app.js");
+assert.match(freeSpinsHub, /<dt>Talletus<\/dt><dd>20 € alkaen<\/dd>/, "Tiered offers show a concise starting-deposit summary");
 assert.match(css, /\.home-offer-groups\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(css, /\.home-primary-partner-grid\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+assert.match(css, /grid-template-rows:82px 52px 44px/);
+assert.match(css, /\.offer-explorer-quick-filters button:focus-visible/);
+assert.match(app, /data-quick-filter="no-deposit"/);
+assert.match(app, /data-quick-filter="sportsbook"/);
+assert.match(app, /aria-pressed/);
 assert.match(css, /@media\s*\(max-width:\s*980px\)/);
 assert.match(css, /@media\s*\(max-width:\s*560px\)/);
 

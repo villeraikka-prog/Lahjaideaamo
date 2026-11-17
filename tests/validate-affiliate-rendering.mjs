@@ -87,7 +87,9 @@ function renderRuntime(pageType) {
     ['[data-home-partners="sportsbook-offers"]', homeSportsbook],
     ["#no-deposit-grid", noDepositGrid]
   ]);
+  const bodyClasses = new Set(pageType === "bonus" ? ["bonus-landing"] : pageType === "free-spins" ? ["free-spins-page", "bonus-landing"] : []);
   const document = {
+    body: { classList: { contains: (className) => bodyClasses.has(className) } },
     documentElement: { dataset: { pageType: pageType === "home" ? "home" : pageType === "bonus" ? "bonus-landing" : "free-spins", assetPrefix: "" }, lang: "" },
     querySelector: (selector) => nodes.get(selector) ?? null,
     querySelectorAll: (selector) => selector === "[data-partner-group]" ? partnerGroups : []

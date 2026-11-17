@@ -211,8 +211,10 @@ function renderConditions(casino) {
 
 function renderCard(casino, prefix) {
   const referralAction = renderReferralAction(casino);
+  const primaryOffer = offerRecords?.find((offer) => offer.casinoId === casino.id
+    && offer.offerType === "no-deposit-free-spins" && offer.placement === "main");
   return `
-      <article class="casino-card" data-casino-id="${escapeHtml(casino.id)}" id="offer-${escapeHtml(casino.id)}">
+      <article class="casino-card" data-casino-id="${escapeHtml(casino.id)}"${primaryOffer ? ` data-offer-id="${escapeHtml(primaryOffer.id)}"` : ""} id="offer-${escapeHtml(casino.id)}">
         <div class="brand-row">
           <div class="brand-visual">${renderLogo(casino, prefix)}</div>
           <div>
@@ -733,9 +735,13 @@ function renderHomeFeature(partner, offers, prefix, kind) {
   const deposits = offer.exactDepositOptions?.map((item) => item.depositAmount)
     || (offer.depositStages?.some((item) => Number.isFinite(item.minimumDeposit)) ? offer.depositStages.map((item) => item.minimumDeposit).filter(Number.isFinite) : null)
     || offers.map((item) => item.minimumDeposit).filter(Number.isFinite);
-  const depositText = offer.presentationType === "tiered-wager-free-spins"
-    ? `${formatMoney(offer.minimumDeposit)} alkaen`
-    : [...new Set(deposits)].map(formatMoney).join(" / ") || "Katso ehdot";
+  const uniqueDeposits = [...new Set(deposits.filter(Number.isFinite))];
+  const depositFactLabel = offer.depositRequiredForMainOffer === false || offer.presentationType === "tiered-wager-free-spins" ? "Talletus"
+    : uniqueDeposits.length > 1 ? "Talletusvaihtoehdot" : "Talletusvaatimus";
+  const depositText = offer.depositRequiredForMainOffer === false ? "Ei talletusta"
+    : offer.presentationType === "tiered-wager-free-spins" ? `${formatMoney(offer.minimumDeposit)} alkaen`
+    : uniqueDeposits.length === 1 ? `Väh. ${formatMoney(uniqueDeposits[0])}`
+    : uniqueDeposits.map(formatMoney).join(" / ") || "Tarkista ehdot";
   const multipliers = offer.exactDepositOptions?.map((item) => item.wageringMultiplier)
     || offers.map((item) => item.wageringMultiplier).filter(Number.isFinite);
   const wageringText = offer.presentationType === "tiered-wager-free-spins" ? "Talletus 1x · voitot 0x"
@@ -743,7 +749,7 @@ function renderHomeFeature(partner, offers, prefix, kind) {
     : offer.terms?.freeBetHasNoWageringRequirement ? "Ei kierrätystä"
     : [...new Set(multipliers)].map((value) => `${value}x`).join(" / ") || "Katso ehdot";
   const code = offer.bonusCode ? `<code tabindex="0" title="Valitse bonuskoodi kopioitavaksi">${escapeHtml(offer.bonusCode)}</code>` : "Ei ilmoitettua koodia";
-  const facts = `<dl class="home-feature-facts"><div><dt>Minimitalletus</dt><dd>${escapeHtml(depositText)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wageringText)}</dd></div><div><dt>Bonuskoodi</dt><dd>${code}</dd></div></dl>`;
+  const facts = `<dl class="home-feature-facts"><div><dt>${depositFactLabel}</dt><dd>${escapeHtml(depositText)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wageringText)}</dd></div><div><dt>Bonuskoodi</dt><dd>${code}</dd></div></dl>`;
   const details = `<details class="home-feature-details"><summary>Lisätiedot ja ehdot</summary><div class="home-feature-details-panel">${extra}<a href="/kasinobonukset/#${escapeHtml(anchor)}">Kaikki tarjouksen tiedot →</a></div></details>`;
   return `<article class="home-deposit-feature${kind === "sportsbook" ? " home-sportsbook-feature" : ""}" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">${brand}<div class="home-deposit-feature-copy">${tag}${heading}${offer.cashbackPercentage ? `<span class="home-feature-highlight">Jopa ${offer.cashbackPercentage} % päivittäinen cashback</span>` : ""}</div>${facts}${details}${cta}</article>`;
 }

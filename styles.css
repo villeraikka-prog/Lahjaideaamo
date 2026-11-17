@@ -1586,3 +1586,47 @@ body { background: var(--paper); }
     grid-column: 1 / -1;
   }
 }
+
+/* Denser offer summaries: preserve readable text while removing excess card height. */
+@media (min-width: 561px) {
+  :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature {
+    grid-template-rows:82px 52px 44px;
+    gap:6px;
+    height:208px;
+    padding:8px;
+  }
+  :is(.home-page,.bonus-landing) .home-deposit-feature-copy { padding:7px; }
+  :is(.home-page,.bonus-landing) .home-feature-facts { gap:5px; padding:6px; }
+}
+@media (max-width:560px) {
+  :is(.home-page,.bonus-landing) :is(.home-primary-partner-grid,.bonus-partner-grid) .home-deposit-feature {
+    grid-template-columns:96px minmax(0,1fr);
+    grid-template-rows:minmax(62px,auto) minmax(48px,auto) 44px;
+    gap:6px;
+    padding:8px;
+  }
+  :is(.home-page,.bonus-landing) .home-deposit-feature-logo { width:84px; height:48px; flex-basis:48px; }
+}
+
+.offer-explorer-quick-filters {
+  display:flex;
+  grid-column:1 / -1;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+}
+.offer-explorer-quick-filters button {
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid #d8d1e2;
+  border-radius:999px;
+  background:#fff;
+  color:#44325f;
+  font:inherit;
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+}
+.offer-explorer-quick-filters button:hover { border-color:#7653be; background:#f7f3fc; }
+.offer-explorer-quick-filters button.is-active { border-color:#5630a8; background:#5630a8; color:#fff; }
+.offer-explorer-quick-filters button:focus-visible { outline:3px solid rgba(104,68,184,.4); outline-offset:2px; }
