@@ -761,6 +761,16 @@ function renderFreeSpinsOffers(prefix) {
     }).join("\n");
 }
 
+function renderFreeSpinsNoDepositOffers(pageCasinos, prefix) {
+  return pageCasinos
+    .filter((casino) => offerRecords.some((offer) => offer.casinoId === casino.id
+      && offer.offerType === "no-deposit-free-spins"
+      && offer.placement === "main"
+      && offer.depositRequiredForMainOffer === false))
+    .map((casino) => renderCard(casino, prefix))
+    .join("\n");
+}
+
 function replaceGeneratedCards(html, group, cards, markerPrefix = "OFFER-CARDS") {
   const startMarker = `<!-- ${markerPrefix}:${group}:START -->`;
   const endMarker = `<!-- ${markerPrefix}:${group}:END -->`;
@@ -806,6 +816,7 @@ async function renderPage(relativePath, pageType) {
   }
 
   if (relativePath === "ilmaiskierrokset/index.html") {
+    html = replaceGeneratedCards(html, "no-deposit", renderFreeSpinsNoDepositOffers(pageCasinos, prefix).replace(/^[\t ]+$/gm, ""), "FREE-SPINS");
     html = replaceGeneratedCards(html, "deposit", renderFreeSpinsOffers(prefix).replace(/^[\t ]+$/gm, ""), "FREE-SPINS");
   }
 

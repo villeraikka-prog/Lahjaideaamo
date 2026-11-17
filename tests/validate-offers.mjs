@@ -26,16 +26,36 @@ const sportsbookLinks = {
   pribet: "https://on.pribet100.com/promoRedirect?key=ej0xNTEwMzQxOSZsPTE1MTAxMjE3JnA9NTU3ODU%3D",
   zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MzUzOCZsPTE0ODUyNDk0JnA9NTU3ODU%3D"
 };
-const removedIds = new Set(["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"]);
 const removedNames = /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i;
+const restoredNoDepositOffers = {
+  spinokkio: ["spinokkio-no-deposit-spins", "https://4pk.me/s?ref=nrvgkh9"],
+  pottila: ["pottila-no-deposit-spins", "https://4pk.me/o?ref=zxrbx2b"],
+  bigwin: ["bigwin-no-deposit-spins", "https://4pk.me/b?ref=58a5dde"],
+  pelikaani: ["pelikaani-no-deposit-spins", "https://4pk.me/e?ref=5rmy4cj"],
+  pelikioski: ["pelikioski-no-deposit-spins", "https://4pk.me/p?ref=m0m0gjw"]
+};
 const assertReferral = (casinoId, field, expected) => {
   assert.equal(data.casinos.find((casino) => casino.id === casinoId)?.[field], expected, `${casinoId} ${field} changed`);
 };
 
 assert.equal(data.offerModelVersion, "1.4");
-assert.equal(data.offerRecords.length, 19);
-assert.ok(data.casinos.every((casino) => !removedIds.has(casino.id)), "Retired casino profiles must be removed from central data");
-assert.ok(data.offerRecords.every((offer) => !removedIds.has(offer.casinoId)), "Retired casino offers must be removed from central data");
+assert.equal(data.offerRecords.length, 24);
+assert.equal(data.casinos.length, 20);
+const noDepositOffers = data.offerRecords.filter((offer) => offer.offerType === "no-deposit-free-spins");
+assert.equal(noDepositOffers.length, 5, "The five historical no-deposit offers belong in the free-spins hub");
+for (const [casinoId, [offerId, referralUrl]] of Object.entries(restoredNoDepositOffers)) {
+  const casino = data.casinos.find((entry) => entry.id === casinoId);
+  const offer = noDepositOffers.find((entry) => entry.casinoId === casinoId);
+  assert.ok(casino && offer, `${casinoId}: restored profile and offer are required`);
+  assert.equal(offer.id, offerId);
+  assert.equal(offer.freeSpins, 20);
+  assert.equal(offer.depositRequired, false);
+  assert.equal(offer.depositRequiredForMainOffer, false);
+  assert.equal(offer.placement, "main");
+  assert.deepEqual(JSON.parse(JSON.stringify(casino.pageTypes)), ["free-spins"]);
+  assert.equal(casino.referralUrl, referralUrl, `${casinoId}: historical REF URL changed`);
+  assert.equal(casino.verificationStatus, "user-supplied-unverified");
+}
 for (const [casinoId, href] of Object.entries(partnerLinks)) assertReferral(casinoId, "referralUrl", href);
 for (const [casinoId, href] of Object.entries(sportsbookLinks)) assertReferral(casinoId, "sportsbookReferralUrl", href);
 for (const casino of data.casinos.filter((item) => item.partnerGroup && partnerLinks[item.id])) {
@@ -92,4 +112,4 @@ for (const [name, html] of [["homepage", homepage], ["bonus page", bonusPage]]) 
 assert.doesNotMatch(homepage, /offer-addons-disclosure|offer-comparison-card/);
 assert.doesNotMatch(bonusPage, /OlyBet|Coolbet/);
 
-console.log("Offer data validation passed: retired casino records are absent; new casino and sportsbook affiliate destinations and terms are mapped; existing unrelated casino records remain.");
+console.log("Offer data validation passed: five free-spins-only records, historical REF destinations, current partner offers, and unrelated offer records are validated.");

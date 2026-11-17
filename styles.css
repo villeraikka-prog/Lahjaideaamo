@@ -1350,6 +1350,17 @@ body { background: var(--paper); }
 .free-spins-page .free-spins-status p + p { margin-top:6px; }
 .free-spins-page .free-spins-offers { padding:12px 0 28px; }
 .free-spins-page .free-spins-offers h2 { margin:0 0 10px; }
+.free-spins-page .free-spins-no-deposit-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch; }
+.free-spins-page .free-spins-no-deposit-grid .casino-card { min-height:0; height:100%; padding:16px; border-width:1px; border-top-width:4px; border-radius:14px; box-shadow:0 8px 20px rgba(62,25,94,.07); }
+.free-spins-page .free-spins-no-deposit-grid .brand-row { min-height:58px; gap:11px; margin-bottom:12px; }
+.free-spins-page .free-spins-no-deposit-grid .brand-visual { width:62px; flex-basis:62px; }
+.free-spins-page .free-spins-no-deposit-grid .brand-row h3 { margin-bottom:3px; font-size:19px; }
+.free-spins-page .free-spins-no-deposit-grid .card-type-badge { margin:0 0 10px; }
+.free-spins-page .free-spins-no-deposit-grid .offer-block { margin:0 0 9px; }
+.free-spins-page .free-spins-no-deposit-grid .offer-block p { margin-bottom:4px; }
+.free-spins-page .free-spins-no-deposit-grid .card-conditions { margin:2px 0 8px; }
+.free-spins-page .free-spins-no-deposit-grid .card-action { padding-top:4px; }
+.free-spins-page .free-spins-no-deposit-grid .card-cta { min-height:44px; height:44px; }
 .free-spins-page h2 { font-size:clamp(23px,2.2vw,30px); line-height:1.2; overflow-wrap:break-word; }
 .free-spins-page .free-spins-catalogue { margin-top:16px; gap:18px 14px; }
 .free-spins-page .bonus-partner-grid .home-deposit-feature { height:auto; grid-template-rows:minmax(98px,auto) minmax(62px,auto) 44px; }
@@ -1367,7 +1378,8 @@ body { background: var(--paper); }
 .free-spins-page .free-spins-example { padding:16px; border-left:3px solid #6b45b6; background:#f7f5fa; }
 .free-spins-page .free-spins-guide .faq-list { max-width:900px; }
 @media (max-width:720px) { .free-spins-page .free-spins-types { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:560px) { .free-spins-page .free-spins-intro { padding-top:18px; } .free-spins-page .free-spins-guide { padding:20px 0; } .free-spins-page .bonus-partner-grid .home-deposit-feature { grid-template-rows:minmax(70px,auto) minmax(48px,auto) 44px; } }
+@media (max-width:720px) { .free-spins-page .free-spins-no-deposit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .free-spins-page .free-spins-intro { padding-top:18px; } .free-spins-page .free-spins-guide { padding:20px 0; } .free-spins-page .bonus-partner-grid .home-deposit-feature { grid-template-rows:minmax(70px,auto) minmax(48px,auto) 44px; } .free-spins-page .free-spins-no-deposit-grid { grid-template-columns:minmax(0,1fr); } }
 
 /* Muted brand palettes shared by casino and sportsbook offers on every offer page. */
 .home-deposit-feature[data-partner-id="ninjacasino"] {

@@ -32,8 +32,7 @@ function resolvePath(object, reference) {
 function validateOfferRecords(casinos, records) {
   const casinoById = new Map(casinos.map((casino) => [casino.id, casino]));
   const ids = new Set();
-  assert.ok(Array.isArray(records) && records.length === 19, "Expected 16 retained and three newly supplied offer rows");
-  assert.ok(records.every((offer) => !["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"].includes(offer.casinoId)), "Retired casino offers must not return to the normalized data");
+  assert.ok(Array.isArray(records) && records.length === 24, "Expected 19 retained and five restored no-deposit offer rows");
 
   for (const offer of records) {
     assert.match(offer.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `Invalid offer ID: ${offer.id}`);
@@ -376,7 +375,9 @@ function validateOfferRecords(casinos, records) {
     }
   }
 
-  assert.equal(records.filter(({ offerType }) => offerType === "no-deposit-free-spins").length, 0);
+  const noDepositOffers = records.filter(({ offerType }) => offerType === "no-deposit-free-spins");
+  assert.equal(noDepositOffers.length, 5);
+  assert.deepEqual(JSON.parse(JSON.stringify(noDepositOffers.map(({ casinoId }) => casinoId).sort())), ["bigwin", "pelikaani", "pelikioski", "pottila", "spinokkio"]);
   assert.equal(records.filter(({ offerType }) => offerType === "deposit-linked-free-spins").length, 0);
   assert.equal(records.filter(({ offerType }) => offerType === "deposit-bonus-with-spins").length, 8);
   assert.equal(records.filter(({ offerType }) => offerType === "deposit-cash-credit").length, 1);
@@ -447,6 +448,7 @@ function validateAffiliateBaseline() {
   }
   const homepage = readFileSync(path.join(root, "index.html"), "utf8");
   const bonus = readFileSync(path.join(root, "kasinobonukset/index.html"), "utf8");
+  const freeSpins = readFileSync(path.join(root, "ilmaiskierrokset/index.html"), "utf8");
   assert.doesNotMatch(homepage, /offer-comparison-card|offer-addons-disclosure/);
   assert.equal(extractCtas(path.join(root, "kasinobonukset/index.html"), "/kasinobonukset/").length, 0, "Bonus landing must not show legacy category offer CTAs");
   const configuredDestinations = new Set(data.offerRecords.filter((offer) => offer.placement === "partner-card").map((offer) => {
@@ -466,7 +468,27 @@ function validateAffiliateBaseline() {
       assert.equal(cta.target, "_blank", `${page}: partner CTA should open a new tab`);
       assert.equal(cta.rel, "nofollow sponsored noopener noreferrer", `${page}: affiliate rel changed`);
     }
-    assert.doesNotMatch(html, /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i, `${page}: retired offer remains in generated HTML`);
+    assert.doesNotMatch(html, /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i, `${page}: free-spins-only casino leaked into this route`);
+  }
+  const expectedLegacyRefs = {
+    spinokkio: "https://4pk.me/s?ref=nrvgkh9",
+    pottila: "https://4pk.me/o?ref=zxrbx2b",
+    bigwin: "https://4pk.me/b?ref=58a5dde",
+    pelikaani: "https://4pk.me/e?ref=5rmy4cj",
+    pelikioski: "https://4pk.me/p?ref=m0m0gjw"
+  };
+  const freeSpinCtas = extractCtas(path.join(root, "ilmaiskierrokset/index.html"), "/ilmaiskierrokset/");
+  for (const [casinoId, href] of Object.entries(expectedLegacyRefs)) {
+    const casino = data.casinos.find(({ id }) => id === casinoId);
+    const offer = data.offerRecords.find((entry) => entry.casinoId === casinoId && entry.offerType === "no-deposit-free-spins");
+    const cta = freeSpinCtas.find((entry) => entry.casinoId === casinoId);
+    assert.ok(casino && offer && cta, `${casinoId}: free-spins profile, offer record, and CTA must be present`);
+    assert.deepEqual(JSON.parse(JSON.stringify(casino.pageTypes)), ["free-spins"]);
+    assert.equal(offer.freeSpins, 20);
+    assert.equal(cta.href, href, `${casinoId}: exact historic REF link must be preserved`);
+    assert.equal(cta.target, "_blank");
+    assert.equal(cta.rel, "nofollow sponsored noopener noreferrer");
+    assert.equal(cta.label, `Katso tarjous: ${casino.name} ↗`);
   }
   for (const offer of data.offerRecords) {
     const casino = data.casinos.find(({ id }) => id === offer.casinoId);
@@ -499,7 +521,7 @@ changed.find((offer) => offer.officialTermsStatus === "campaign-specific").terms
 mustReject(changed, "Reject a missing campaign terms source when status claims campaign verification");
 
 changed = clone();
-changed[1].offerType = "no-deposit-free-spins";
+changed.find((offer) => offer.offerType === "deposit-required-free-spins").offerType = "no-deposit-free-spins";
 mustReject(changed, "Reject a deposit add-on that contradicts the no-deposit offer classification");
 
 console.log(`Offer model passed: ${data.offerRecords.length} offer records; central homepage destinations, tiered deposit offers, SpinFever's legacy CTA, and partner CTAs are validated.`);

@@ -78,30 +78,64 @@ function assertCards(html, { homepage = false, freeSpins = false, kind, context 
 function renderRuntime(pageType) {
   const homeCasino = { innerHTML: "", querySelector: () => null };
   const homeSportsbook = { innerHTML: "", querySelector: () => null };
+  const noDepositGrid = { innerHTML: "", querySelector: () => null };
   const partnerGroups = pageType === "bonus" ? ["casino-offers", "sportsbook-offers"].map((partnerGroup) => ({
     dataset: { partnerGroup }, innerHTML: "", querySelector: () => null
   })) : [];
   const nodes = new Map([
     ['[data-home-partners="casino-offers"]', homeCasino],
-    ['[data-home-partners="sportsbook-offers"]', homeSportsbook]
+    ['[data-home-partners="sportsbook-offers"]', homeSportsbook],
+    ["#no-deposit-grid", noDepositGrid]
   ]);
   const document = {
-    documentElement: { dataset: { pageType: pageType === "home" ? "home" : "bonus-landing", assetPrefix: "" }, lang: "" },
+    documentElement: { dataset: { pageType: pageType === "home" ? "home" : pageType === "bonus" ? "bonus-landing" : "free-spins", assetPrefix: "" }, lang: "" },
     querySelector: (selector) => nodes.get(selector) ?? null,
     querySelectorAll: (selector) => selector === "[data-partner-group]" ? partnerGroups : []
   };
   vm.runInNewContext(read("app.js"), {
     window: { CASINO_DATA: JSON.parse(JSON.stringify(data)) }, document, Intl, Event
   });
-  return pageType === "home"
-    ? `${homeCasino.innerHTML}\n${homeSportsbook.innerHTML}`
-    : partnerGroups.map((group) => group.innerHTML).join("\n");
+  if (pageType === "home") return `${homeCasino.innerHTML}\n${homeSportsbook.innerHTML}`;
+  if (pageType === "free-spins") return noDepositGrid.innerHTML;
+  return partnerGroups.map((group) => group.innerHTML).join("\n");
 }
 
 const home = read("index.html");
 const bonus = read("kasinobonukset/index.html");
 const freeSpins = read("ilmaiskierrokset/index.html");
 assertCards(freeSpins, { freeSpins: true, kind: "casino", context: "static free-spins hub" });
+const noDepositRefs = {
+  spinokkio: "https://4pk.me/s?ref=nrvgkh9",
+  pottila: "https://4pk.me/o?ref=zxrbx2b",
+  bigwin: "https://4pk.me/b?ref=58a5dde",
+  pelikaani: "https://4pk.me/e?ref=5rmy4cj",
+  pelikioski: "https://4pk.me/p?ref=m0m0gjw"
+};
+const extractNoDepositCards = (html) => [...html.matchAll(/<article class="casino-card" data-casino-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+  .filter((match) => Object.hasOwn(noDepositRefs, match[1]))
+  .map((match) => {
+    const cta = /<a class="card-cta" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/.exec(match[2]);
+    return {
+      id: match[1],
+      html: match[0],
+      href: cta?.[1]?.replace(/&amp;/g, "&") ?? null,
+      target: /\btarget="([^"]+)"/.exec(cta?.[2] ?? "")?.[1] ?? null,
+      rel: /\brel="([^"]+)"/.exec(cta?.[2] ?? "")?.[1] ?? null,
+      label: cta?.[3]?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ?? ""
+    };
+  });
+const staticNoDepositCards = extractNoDepositCards(freeSpins);
+assert.deepEqual(staticNoDepositCards.map(({ id }) => id), ["spinokkio", "pottila", "bigwin", "pelikaani", "pelikioski"]);
+for (const card of staticNoDepositCards) {
+  assert.equal(card.href, noDepositRefs[card.id], `${card.id}: exact historic REF destination must be used`);
+  assert.equal(card.target, "_blank", `${card.id}: CTA opens in a new tab`);
+  assert.equal(card.rel, "nofollow sponsored noopener noreferrer", `${card.id}: sponsored-link attributes must be retained`);
+  assert.equal(card.label, `Katso tarjous: ${data.casinos.find(({ id }) => id === card.id).name} ↗`);
+  assert.match(card.html, /20 ilmaiskierrosta ilman talletusta/);
+}
+const runtimeNoDepositCards = extractNoDepositCards(renderRuntime("free-spins"));
+assert.deepEqual(runtimeNoDepositCards.map(({ id }) => id), staticNoDepositCards.map(({ id }) => id), "Runtime should render the same five free-spins-only cards");
+for (const card of runtimeNoDepositCards) assert.equal(card.href, noDepositRefs[card.id], `${card.id}: runtime CTA must retain its historic REF link`);
 const staticFreeSpinsCards = /<!-- FREE-SPINS:deposit:START -->([\s\S]*?)<!-- FREE-SPINS:deposit:END -->/.exec(freeSpins)?.[1];
 assert.ok(staticFreeSpinsCards, "The free-spins hub must have pre-rendered cards");
 assertCards(home, { homepage: true, kind: "casino", context: "homepage casino group" });
@@ -114,7 +148,7 @@ assertCards(runtimeHome, { homepage: true, kind: "sportsbook", context: "runtime
 const runtimeBonus = renderRuntime("bonus");
 assertCards(runtimeBonus, { kind: "casino", context: "runtime bonus casino group" });
 assertCards(runtimeBonus, { kind: "sportsbook", context: "runtime bonus sportsbook group" });
-assert.doesNotMatch(`${home}\n${bonus}`, /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i, "Retired casinos must not be rendered on the two offer pages");
+assert.doesNotMatch(`${home}\n${bonus}`, /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i, "Free-spins-only casinos must not be rendered on the homepage or bonus page");
 assert.doesNotMatch(`${home}\n${bonus}`, /commercialLinksEnabled/, "No dormant global affiliate switch should remain in rendered pages");
 
 const tempRoot = mkdtempSync(path.join(os.tmpdir(), "ilmaiskierrokset-affiliate-render-"));

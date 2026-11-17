@@ -29,18 +29,23 @@ const sportsDestinations = {
   pribet: "https://on.pribet100.com/promoRedirect?key=ej0xNTEwMzQxOSZsPTE1MTAxMjE3JnA9NTU3ODU%3D",
   zodiacbet: "https://on.zodiacbet100.com/promoRedirect?key=ej0xNDg1MzUzOCZsPTE0ODUyNDk0JnA9NTU3ODU%3D"
 };
-const removedIds = ["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"];
+const restoredNoDepositIds = ["pottila", "spinokkio", "pelikioski", "pelikaani", "bigwin"];
 const newPartnerAssets = {
   casinofriday: ["assets/logos/partners/casino-friday.avif", 500, 313, -3],
   shotz: ["assets/logos/partners/shotz.avif", 300, 241, -2],
   pelipeto: ["assets/logos/partners/pelipeto.jpg", 783, 391, -1]
 };
 assert.equal(data.offerModelVersion, "1.4");
-assert.equal(data.casinos.length, 15, "Retain existing operators and add three new partner records");
-assert.equal(data.offerRecords.length, 19, "Offer model should contain 19 active and retained records");
-for (const id of removedIds) {
-  assert.equal(data.casinos.some((casino) => casino.id === id), false, `${id}: removed profile remains in central data`);
-  assert.equal(data.offerRecords.some((offer) => offer.casinoId === id), false, `${id}: removed offers remain in central data`);
+assert.equal(data.casinos.length, 20, "Five free-spins-only profiles accompany the existing operators and partners");
+assert.equal(data.offerRecords.length, 24, "Offer model should contain 24 records including five legacy no-deposit offers");
+for (const id of restoredNoDepositIds) {
+  const profile = data.casinos.find((casino) => casino.id === id);
+  const offer = data.offerRecords.find((entry) => entry.casinoId === id);
+  assert.ok(profile && offer, `${id}: restored no-deposit profile and offer are required`);
+  assert.deepEqual(JSON.parse(JSON.stringify(profile.pageTypes)), ["free-spins"], `${id}: profile must render only on the free-spins page`);
+  assert.equal(profile.partnerGroup, undefined, `${id}: do not add the legacy offer to partner listings`);
+  assert.equal(offer.offerType, "no-deposit-free-spins");
+  assert.equal(offer.freeSpins, 20);
 }
 assert.equal(Object.hasOwn(data.siteConfig, "commercialLinksEnabled"), false, "No site-wide affiliate toggle should be introduced");
 
