@@ -53,13 +53,16 @@ assert.match(bonus, /data-partner-id="douppi"[\s\S]*?cashback/);
 assert.match(bonus, /data-partner-id="pribet"[\s\S]*?PRIBET100/);
 assert.match(bonus, /data-partner-id="zodiacbet"[\s\S]*?ZB200S/);
 assert.match(bonus, /<h2 id="bonus-quick-compare-title">Vertaa bonuksia nopeasti<\/h2>/);
-const quickCompareCards = [...bonus.matchAll(/<article class="bonus-quick-card" data-partner-id="([^"]+)" data-offer-id="([^"]+)">([\s\S]*?)<\/article>/g)];
+const quickCompareCards = [...bonus.matchAll(/<article class="(bonus-quick-card bonus-quick-row)" data-partner-id="([^"]+)" data-offer-id="([^"]+)">([\s\S]*?)<\/article>/g)];
 const expectedQuickCompareKeys = new Set(offerRecords
   .filter((offer) => offer.placement === "partner-card")
   .map((offer) => `${offer.casinoId}:${offer.offerType.startsWith("sportsbook-") ? "sportsbook" : "casino"}`));
 assert.equal(quickCompareCards.length, expectedQuickCompareKeys.size, "Quick comparison includes each central casino and sportsbook offer group once");
 const bonusIds = new Set([...bonus.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
-for (const [, partnerId, offerId, cardHtml] of quickCompareCards) {
+for (const [, cardClass, partnerId, offerId, cardHtml] of quickCompareCards) {
+  assert.equal(cardClass, "bonus-quick-card bonus-quick-row", `${partnerId}: quick comparison uses the compact row layout`);
+  assert.match(cardHtml, /class="bonus-quick-offer-summary"><p class="bonus-quick-benefit">[\s\S]*?<\/p><p class="bonus-quick-profile">[\s\S]*?<\/p><\/div>/,
+    `${partnerId}: keep the offer summary and customer note grouped together`);
   const partner = casinos.find((item) => item.id === partnerId);
   const kind = cardHtml.includes(">VEDONLYÖNTI</span>") ? "sportsbook" : "casino";
   assert.ok(expectedQuickCompareKeys.has(`${partnerId}:${kind}`), `${partnerId}: quick comparison uses the expected offer category`);

@@ -698,7 +698,7 @@ function renderBonusQuickCompare(prefix) {
     ]).filter((amount) => Number.isFinite(amount) && amount >= 0);
     const deposit = offer.depositRequiredForMainOffer === false
       ? "Ei talletusta"
-      : amounts.length ? `Väh. ${formatMoney(Math.min(...amounts))}` : "Tarkista ehdot";
+      : amounts.length ? `Alkaen ${formatMoney(Math.min(...amounts))}` : "Tarkista ehdot";
     const multipliers = offers.flatMap((item) => [
       item.wageringMultiplier,
       item.bonusCashWageringMultiplier,
@@ -719,15 +719,14 @@ function renderBonusQuickCompare(prefix) {
       : offer.bonusPercentage
         ? `${offer.bonusPercentage} % bonus${offer.maxBonusAmount ? ` jopa ${formatMoney(offer.maxBonusAmount)}` : ""}`
         : `${offer.freeSpins || offer.maxFreeSpins || ""} ilmaiskierrosta`);
-    const profile = offer.newCustomersOnly === true ? "Uusille asiakkaille" : "Tarjouksen ehdot kortissa";
+    const profile = offer.newCustomersOnly === true ? "Uusille asiakkaille" : "Tarkista ehdot kortista";
     const logo = partner.logo
       ? `<span class="bonus-quick-card-logo"><img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="" width="${Number.isInteger(partner.logoWidth) ? partner.logoWidth : 120}" height="${Number.isInteger(partner.logoHeight) ? partner.logoHeight : 60}" loading="lazy" decoding="async"></span>`
       : "";
-    return `<article class="bonus-quick-card" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
+    return `<article class="bonus-quick-card bonus-quick-row" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
       <div class="bonus-quick-card-heading">${logo}<div class="bonus-quick-card-identity"><span>${kind === "sportsbook" ? "VEDONLYÖNTI" : "KASINO"}</span><h3>${escapeHtml(partner.name)}</h3></div></div>
-      <p class="bonus-quick-benefit">${escapeHtml(benefit)}</p>
-      <p class="bonus-quick-profile">${profile}</p>
-      <dl><div><dt>Minimitalletus</dt><dd>${escapeHtml(deposit)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wagering)}</dd></div></dl>
+      <div class="bonus-quick-offer-summary"><p class="bonus-quick-benefit">${escapeHtml(benefit)}</p><p class="bonus-quick-profile">${profile}</p></div>
+      <dl><div><dt>Talletus</dt><dd>${escapeHtml(deposit)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wagering)}</dd></div></dl>
       <a href="#${escapeHtml(anchor)}" aria-label="Näytä ${escapeHtml(partner.name)}-tarjouksen tiedot">Näytä tiedot ↓</a>
     </article>`;
   }).join("\n");
