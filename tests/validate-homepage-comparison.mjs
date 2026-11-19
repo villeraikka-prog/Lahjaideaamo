@@ -44,7 +44,7 @@ assert.deepEqual(partnerIds(casinoGroup), expectedFeatured("casino"));
 assert.deepEqual(partnerIds(sportsbookGroup), expectedFeatured("sportsbook"));
 assert.deepEqual(partnerIds(casinoGroup), ["casinofriday", "shotz", "pelipeto", "boostcasino", "ibet", "bitkingz", "luckywins", "douppi", "pribet", "zodiacbet"]);
 assert.deepEqual(partnerIds(sportsbookGroup), ["ninjacasino", "ibet", "pribet", "zodiacbet"]);
-assert.match(homepage, /id="casino-offers"[\s\S]*?<h1[^>]*>Kasinobonukset<\/h1>[\s\S]*?id="sportsbook-offers"[\s\S]*?<h2[^>]*>Vedonlyöntibonukset<\/h2>/);
+assert.match(homepage, /id="casino-offers"[\s\S]*?<h1[^>]*>Kasinotarjoukset<\/h1>[\s\S]*?id="sportsbook-offers"[\s\S]*?<h2[^>]*>Vedonlyöntibonukset<\/h2>/);
 assert.ok(homepage.indexOf('id="casino-offers"') < homepage.indexOf('id="sportsbook-offers"'), "Both offer groups should start in the same primary section");
 assert.match(homepage, /class="home-offer-groups"/);
 assert.match(homepage, /<a[^>]+href="\/kasinobonukset\/"/);

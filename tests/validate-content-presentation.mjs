@@ -39,7 +39,7 @@ function pageMetadata(html, route) {
 assert.equal(new Set(offerRecords.map((offer) => offer.id)).size, offerRecords.length);
 assert.match(homepage, /<section class="home-offer-group home-casino-offer-group" id="casino-offers"/);
 assert.match(homepage, /<section class="home-offer-group home-partner-offer-group" id="sportsbook-offers"/);
-assert.match(homepage, /<h1 id="casino-offers-title">Kasinobonukset<\/h1>/);
+assert.match(homepage, /<h1 id="casino-offers-title">Kasinotarjoukset<\/h1>/);
 assert.match(homepage, /<h2 id="sportsbook-offers-title">Vedonlyöntibonukset<\/h2>/);
 assert.match(homepage, /data-partner-id="douppi"[\s\S]*?120 ilmaiskierrosta/);
 assert.match(homepage, /data-partner-id="pribet"[\s\S]*?WELCOME200/);
