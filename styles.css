@@ -1822,6 +1822,10 @@ body { background: var(--paper); }
 .free-spins-page .free-spins-intro { padding:8px 0 0; }
 .free-spins-page .free-spins-intro h1 { max-width:1200px; margin-bottom:6px; font-size:clamp(30px,3.2vw,42px); line-height:1.08; }
 .free-spins-page .free-spins-intro p { max-width:1100px; margin:0; font-size:16px; line-height:1.45; }
+.free-spins-page .free-spins-quick-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.free-spins-page .free-spins-quick-links a { display:inline-flex; align-items:center; min-height:38px; padding:7px 12px; border:1px solid #d8cee5; border-radius:999px; background:#fff; color:#5730a8; font-size:14px; font-weight:700; line-height:1.25; text-decoration:none; }
+.free-spins-page .free-spins-quick-links a:hover { background:#f2edf7; border-color:#b9a8d6; }
+.free-spins-page .free-spins-quick-links a:focus-visible { outline:3px solid #5730a8; outline-offset:2px; }
 .free-spins-page .free-spins-offers { padding-top:8px; }
 
 /* Bonus overview: compact comparison rows keep all offers scannable above the full terms. */
@@ -1926,6 +1930,8 @@ body { background: var(--paper); }
   .free-spins-page .free-spins-intro { padding-top:4px; }
   .free-spins-page .free-spins-intro h1 { font-size:clamp(28px,8vw,34px); }
   .free-spins-page .free-spins-intro p { font-size:14px; }
+  .free-spins-page .free-spins-quick-links { gap:6px; margin-top:10px; }
+  .free-spins-page .free-spins-quick-links a { min-height:36px; padding:6px 10px; font-size:13px; }
   .free-spins-page .free-spins-offers { padding-top:6px; }
   .free-spins-page .free-spins-offers .free-spins-lead { font-size:13px; }
   .free-spins-page .free-spins-offers > .container > .affiliate-disclosure { margin-bottom:8px; font-size:10px; }
