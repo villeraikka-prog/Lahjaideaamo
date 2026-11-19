@@ -683,13 +683,34 @@ function partnerOfferGroups(kind) {
       - (b.offers[0].partnerDisplayOrder ?? b.partner.depositOfferPriority ?? 999));
 }
 
+function offerGroupWageringRank(offers) {
+  const multipliers = offers.flatMap((item) => [
+    item.wageringMultiplier,
+    item.freeSpinsWageringMultiplier,
+    item.bonusCashWageringMultiplier,
+    ...(item.exactDepositOptions || []).map((option) => option.wageringMultiplier),
+    ...(item.depositStages || []).map((stage) => stage.wageringMultiplier)
+  ]).filter(Number.isFinite);
+  const explicitlyWageringFree = offers.some((item) => item.terms?.freeBetHasNoWageringRequirement
+    || /ei\s+(?:ole\s+)?kierrätysvaatimusta/i.test(item.wageringStatement || ""));
+  return multipliers.length ? Math.max(...multipliers) : explicitlyWageringFree ? 0 : Number.POSITIVE_INFINITY;
+}
+
+function compareOfferGroupsByWagering(first, second) {
+  const rankDifference = offerGroupWageringRank(first.offers) - offerGroupWageringRank(second.offers);
+  if (rankDifference && !Number.isNaN(rankDifference)) return rankDifference;
+  const priority = ({ partner, offers }) => offers[0].partnerDisplayOrder ?? partner.depositOfferPriority ?? 999;
+  return priority(first) - priority(second);
+}
+
 function renderBonusQuickCompare(prefix) {
   const groups = [
     ...partnerOfferGroups("casino").map((group) => ({ ...group, kind: "casino" })),
     ...partnerOfferGroups("sportsbook").map((group) => ({ ...group, kind: "sportsbook" }))
-  ];
+  ].sort(compareOfferGroupsByWagering);
   return groups.map(({ partner, offers, kind }) => {
     const offer = offers[0];
+    const affiliateDestination = resolveAffiliateDestination(partner, offer);
     const anchor = `partner-${partner.id}${kind === "sportsbook" ? "-sportsbook" : ""}`;
     const amounts = offers.flatMap((item) => [
       item.minimumDeposit,
@@ -723,11 +744,14 @@ function renderBonusQuickCompare(prefix) {
     const logo = partner.logo
       ? `<span class="bonus-quick-card-logo"><img src="${escapeHtml(assetUrl(prefix, partner.logo))}" alt="" width="${Number.isInteger(partner.logoWidth) ? partner.logoWidth : 120}" height="${Number.isInteger(partner.logoHeight) ? partner.logoHeight : 60}" loading="lazy" decoding="async"></span>`
       : "";
+    const directAction = affiliateDestination
+      ? `<a class="bonus-quick-cta" href="${escapeHtml(affiliateDestination)}" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Hyödynnä ${escapeHtml(partner.name)} ${kind === "sportsbook" ? "vedonlyönti" : "kasino"}tarjous kumppanin sivustolla">Hyödynnä tarjous <span aria-hidden="true">↗</span></a>`
+      : "";
     return `<article class="bonus-quick-card bonus-quick-row" data-partner-id="${escapeHtml(partner.id)}" data-offer-id="${escapeHtml(offer.id)}">
       <div class="bonus-quick-card-heading">${logo}<div class="bonus-quick-card-identity"><span>${kind === "sportsbook" ? "VEDONLYÖNTI" : "KASINO"}</span><h3>${escapeHtml(partner.name)}</h3></div></div>
       <div class="bonus-quick-offer-summary"><p class="bonus-quick-benefit">${escapeHtml(benefit)}</p><p class="bonus-quick-profile">${profile}</p></div>
       <dl><div><dt>Talletus</dt><dd>${escapeHtml(deposit)}</dd></div><div><dt>Kierrätys</dt><dd>${escapeHtml(wagering)}</dd></div></dl>
-      <a href="#${escapeHtml(anchor)}" aria-label="Näytä ${escapeHtml(partner.name)}-tarjouksen tiedot">Näytä tiedot ↓</a>
+      <div class="bonus-quick-actions">${directAction}<a class="bonus-quick-details" href="#${escapeHtml(anchor)}" aria-label="Näytä ${escapeHtml(partner.name)}-tarjouksen tiedot">Näytä tiedot ↓</a></div>
     </article>`;
   }).join("\n");
 }
@@ -866,7 +890,8 @@ async function renderPage(relativePath, pageType) {
   if (relativePath === "kasinobonukset/index.html") {
     html = replaceGeneratedCards(html, "quick-compare", renderBonusQuickCompare(prefix), "BONUS-QUICK-COMPARE");
     for (const group of ["casino", "sportsbook"]) {
-      const cards = partnerOfferGroups(group).map(({ partner, offers }) => renderPartnerCard(partner, prefix, offers)).join("\n").replace(/^[\t ]+$/gm, "");
+      const cards = partnerOfferGroups(group).sort(compareOfferGroupsByWagering)
+        .map(({ partner, offers }) => renderPartnerCard(partner, prefix, offers)).join("\n").replace(/^[\t ]+$/gm, "");
       html = replaceGeneratedCards(html, `${group}-offers`, cards, "PARTNER-CARDS");
     }
   }

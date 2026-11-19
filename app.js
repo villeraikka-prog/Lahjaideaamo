@@ -570,12 +570,31 @@
       if (!groups.has(offer.casinoId)) groups.set(offer.casinoId, []);
       groups.get(offer.casinoId).push(offer);
     });
+    const bonusPage = document.body.classList.contains("bonus-landing")
+      && !document.body.classList.contains("free-spins-page");
+    const wageringRank = (offers) => {
+      const multipliers = offers.flatMap((offer) => [
+        offer.wageringMultiplier,
+        offer.freeSpinsWageringMultiplier,
+        offer.bonusCashWageringMultiplier,
+        ...(offer.exactDepositOptions || []).map((option) => option.wageringMultiplier),
+        ...(offer.depositStages || []).map((stage) => stage.wageringMultiplier)
+      ]).filter(Number.isFinite);
+      const wageringFree = offers.some((offer) => offer.terms?.freeBetHasNoWageringRequirement
+        || /ei\s+(?:ole\s+)?kierrätysvaatimusta/i.test(offer.wageringStatement || ""));
+      return multipliers.length ? Math.max(...multipliers) : wageringFree ? 0 : Number.POSITIVE_INFINITY;
+    };
     return [...groups.entries()].map(([casinoId, offers]) => ({
       partner: data.casinos.find((casino) => casino.id === casinoId),
       offers
-    })).filter(({ partner }) => partner).sort((a, b) =>
-      (a.offers[0].partnerDisplayOrder ?? a.partner.depositOfferPriority ?? 999)
-      - (b.offers[0].partnerDisplayOrder ?? b.partner.depositOfferPriority ?? 999));
+    })).filter(({ partner }) => partner).sort((a, b) => {
+      if (bonusPage) {
+        const difference = wageringRank(a.offers) - wageringRank(b.offers);
+        if (difference && !Number.isNaN(difference)) return difference;
+      }
+      return (a.offers[0].partnerDisplayOrder ?? a.partner.depositOfferPriority ?? 999)
+        - (b.offers[0].partnerDisplayOrder ?? b.partner.depositOfferPriority ?? 999);
+    });
   }
 
   function rankedDepositPartners() {
@@ -769,6 +788,7 @@
       : "#no-deposit-grid .casino-card[data-casino-id], [data-free-spins-offers] .partner-card[data-partner-id]";
     const cards = $$(cardSelector);
     if (!cards.length || !Array.isArray(data.offerRecords)) return;
+    const quickCards = isBonusPage ? $$(".bonus-quick-list .bonus-quick-row[data-offer-id]") : [];
 
     const explorer = document.createElement("div");
     explorer.className = `offer-explorer${isBonusPage ? " offer-explorer-bonus" : ""}`;
@@ -782,13 +802,13 @@
       ? '<div class="offer-explorer-quick-filters" role="group" aria-label="Pikasuodatus"><button type="button" data-quick-filter="all">Kaikki</button><button type="button" data-quick-filter="casino">Kasinot</button><button type="button" data-quick-filter="sportsbook">Vedonlyönti</button></div>'
       : '<div class="offer-explorer-quick-filters" role="group" aria-label="Pikasuodatus"><button type="button" data-quick-filter="all">Kaikki</button><button type="button" data-quick-filter="no-deposit">Ilman talletusta</button><button type="button" data-quick-filter="deposit">Talletuksella</button></div>';
     const wageringFilter = isBonusPage
-      ? '<label class="offer-explorer-field"><span>Kierrätys enintään</span><select data-max-wager><option value="all">Kaikki kertoimet</option><option value="10">10x</option><option value="20">20x</option><option value="40">40x</option></select></label>'
+      ? '<label class="offer-explorer-field"><span>Kierrätys enintään</span><select data-max-wager><option value="all">Kaikki kertoimet</option><option value="0">0x</option><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="20">20x</option><option value="40">40x</option></select></label>'
       : '';
     explorer.innerHTML =
       quickFilters
       + '<label class="offer-explorer-field offer-explorer-search"><span>Hae tarjousta tai kasinoa</span><input type="search" data-offer-search autocomplete="off" placeholder="Esim. ilmaiskierrokset"></label>'
       + '<label class="offer-explorer-field"><span>Rajaa tarjouksia</span><select data-offer-filter>' + filterOptions + '</select></label>'
-      + '<label class="offer-explorer-field"><span>Järjestä</span><select data-offer-sort><option value="page">Sivun järjestys</option><option value="deposit">Pienin minimitalletus</option><option value="name">Kasino A–Ö</option></select></label>'
+      + '<label class="offer-explorer-field"><span>Järjestä</span><select data-offer-sort><option value="page">Kumppanijärjestys</option><option value="wagering" selected>Pienin kierrätys</option><option value="deposit">Pienin minimitalletus</option><option value="name">Kasino A–Ö</option></select></label>'
       + wageringFilter
       + '<p class="offer-explorer-count" data-offer-count role="status" aria-live="polite"></p>';
     const emptyMessage = document.createElement("p");
@@ -797,20 +817,11 @@
 
     const intro = $(isBonusPage ? ".bonus-hero" : ".free-spins-intro");
     if (!intro) return;
-    const comparison = isBonusPage ? $(".bonus-quick-compare") : null;
-    (comparison || intro).after(explorer, emptyMessage);
+    intro.after(explorer, emptyMessage);
 
     const partnerById = new Map(casinos.map((partner) => [partner.id, partner]));
-    const metadata = cards.map((card) => {
-      const partnerId = card.dataset.partnerId || card.dataset.casinoId;
-      const partner = partnerById.get(partnerId);
-      const offerId = card.dataset.offerId;
-      const offerGroup = card.dataset.offerGroup;
-      let offers = data.offerRecords.filter((offer) => offer.casinoId === partnerId);
-      if (offerId) offers = offers.filter((offer) => offer.id === offerId);
-      else if (offerGroup) offers = offers.filter((offer) => offer.presentationGroupId === offerGroup);
-      else if (isFreeSpinsPage) offers = offers.filter((offer) => offer.placement === "main");
-
+    const offerById = new Map(data.offerRecords.map((offer) => [offer.id, offer]));
+    const getOfferFacts = (offers) => {
       const depositAmounts = offers.flatMap((offer) => [
         offer.minimumDeposit,
         ...(offer.exactDepositOptions || []).map((option) => option.depositAmount),
@@ -826,14 +837,11 @@
         ...(offer.exactDepositOptions || []).map((option) => option.wageringMultiplier),
         ...(offer.depositStages || []).map((stage) => stage.wageringMultiplier)
       ]).filter(Number.isFinite);
-
+      if (offers.some((offer) => offer.terms?.freeBetHasNoWageringRequirement === true
+        || /ei\s+(?:ole\s+)?kierrätysvaatimusta/i.test(offer.wageringStatement || ""))) {
+        wageringMultipliers.push(0);
+      }
       return {
-        card,
-        unit: card.closest(".free-spins-offer") || card,
-        section: card.closest(isBonusPage ? ".bonus-offers-section" : ".free-spins-offers"),
-        partnerName: partner?.name || partnerId,
-        offers,
-        searchText: ((partner?.name || partnerId) + " " + (card.textContent || "")).toLocaleLowerCase("fi-FI"),
         minimumDeposit: depositAmounts.length ? Math.min(...depositAmounts) : null,
         noDeposit,
         hasDeposit: offers.some((offer) => offer.depositRequiredForMainOffer === true
@@ -842,7 +850,46 @@
         spinWinningsZero: offers.some((offer) => offer.freeSpinsWageringFree === true),
         maximumWageringMultiplier: wageringMultipliers.length ? Math.max(...wageringMultipliers) : null
       };
+    };
+    const metadata = cards.map((card) => {
+      const partnerId = card.dataset.partnerId || card.dataset.casinoId;
+      const partner = partnerById.get(partnerId);
+      const offerId = card.dataset.offerId;
+      const offerGroup = card.dataset.offerGroup;
+      let offers = data.offerRecords.filter((offer) => offer.casinoId === partnerId);
+      if (offerId) offers = offers.filter((offer) => offer.id === offerId);
+      else if (offerGroup) offers = offers.filter((offer) => offer.presentationGroupId === offerGroup);
+      else if (isFreeSpinsPage) offers = offers.filter((offer) => offer.placement === "main");
+
+      return {
+        card,
+        unit: card.closest(".free-spins-offer") || card,
+        section: card.closest(isBonusPage ? ".bonus-offers-section" : ".free-spins-offers"),
+        partnerName: partner?.name || partnerId,
+        offers,
+        searchText: ((partner?.name || partnerId) + " " + (card.textContent || "")).toLocaleLowerCase("fi-FI"),
+        ...getOfferFacts(offers)
+      };
     });
+    const quickMetadata = quickCards.map((card) => {
+      const partnerId = card.dataset.partnerId;
+      const partner = partnerById.get(partnerId);
+      const offer = offerById.get(card.dataset.offerId);
+      const detail = metadata.find((item) => item.offers.some((candidate) => candidate.id === offer?.id));
+      const offers = detail?.offers || (offer ? [offer] : []);
+      const quickSearchText = ((partner?.name || partnerId) + " " + (card.textContent || "")).toLocaleLowerCase("fi-FI");
+      const searchText = [quickSearchText, detail?.searchText || ""].filter(Boolean).join(" ");
+      if (detail) detail.searchText = [detail.searchText, quickSearchText].join(" ");
+      return {
+        card,
+        partnerName: partner?.name || partnerId,
+        offers,
+        searchText,
+        ...getOfferFacts(offers)
+      };
+    });
+    const quickGrid = isBonusPage ? $(".bonus-quick-list") : null;
+    const originalQuickOrder = [...quickMetadata];
 
     const filter = $("[data-offer-filter]", explorer);
     const sort = $("[data-offer-sort]", explorer);
@@ -850,9 +897,9 @@
     const maxWager = $("[data-max-wager]", explorer);
     const validFilters = new Set(filterOptions.match(/value="([^"]+)"/g)?.map((value) => value.slice(7, -1)) || []);
     if (validFilters.has(initialParams.get("type"))) filter.value = initialParams.get("type");
-    if (["page", "deposit", "name"].includes(initialParams.get("sort"))) sort.value = initialParams.get("sort");
+    if (["page", "wagering", "deposit", "name"].includes(initialParams.get("sort"))) sort.value = initialParams.get("sort");
     search.value = initialParams.get("q") || "";
-    if (maxWager && ["all", "10", "20", "40"].includes(initialParams.get("max-wager"))) {
+    if (maxWager && ["all", "0", "1", "5", "10", "20", "40"].includes(initialParams.get("max-wager"))) {
       maxWager.value = initialParams.get("max-wager");
     }
     const quickFilterButtons = $$('[data-quick-filter]', explorer);
@@ -867,23 +914,49 @@
       if (!originalOrderByGrid.get(grid).includes(item.unit)) originalOrderByGrid.get(grid).push(item.unit);
     });
 
+    const matches = (item, query, selectedFilter, selectedMaxWager) => {
+      if (query && !item.searchText.includes(query)) return false;
+      if (selectedFilter === "casino" && item.sportsbook) return false;
+      if (selectedFilter === "sportsbook" && !item.sportsbook) return false;
+      if (selectedFilter === "no-deposit" && !item.noDeposit) return false;
+      if (selectedFilter === "deposit" && !item.hasDeposit) return false;
+      if (selectedFilter === "spin-zero" && !item.spinWinningsZero) return false;
+      if (selectedMaxWager !== null && (!Number.isFinite(item.maximumWageringMultiplier)
+        || item.maximumWageringMultiplier > selectedMaxWager)) return false;
+      return true;
+    };
+    const compareOffers = (first, second) => {
+      if (sort.value === "name") return first.partnerName.localeCompare(second.partnerName, "fi");
+      if (sort.value === "wagering") {
+        const firstWager = first.maximumWageringMultiplier;
+        const secondWager = second.maximumWageringMultiplier;
+        if (firstWager === null && secondWager !== null) return 1;
+        if (secondWager === null && firstWager !== null) return -1;
+        if (firstWager !== secondWager) return firstWager - secondWager;
+      }
+      const a = first.minimumDeposit;
+      const b = second.minimumDeposit;
+      if (a === null && b === null) return 0;
+      if (a === null) return 1;
+      if (b === null) return -1;
+      return a - b;
+    };
+
     function update() {
       const query = search.value.toLocaleLowerCase("fi-FI").trim();
       const selectedFilter = filter.value;
       const selectedMaxWager = maxWager && maxWager.value !== "all" ? Number(maxWager.value) : null;
-      const visible = metadata.filter((item) => {
-        if (query && !item.searchText.toLocaleLowerCase("fi-FI").includes(query)) return false;
-        if (selectedFilter === "casino" && item.sportsbook) return false;
-        if (selectedFilter === "sportsbook" && !item.sportsbook) return false;
-        if (selectedFilter === "no-deposit" && !item.noDeposit) return false;
-        if (selectedFilter === "deposit" && !item.hasDeposit) return false;
-        if (selectedFilter === "spin-zero" && !item.spinWinningsZero) return false;
-        if (selectedMaxWager !== null && (!Number.isFinite(item.maximumWageringMultiplier)
-          || item.maximumWageringMultiplier > selectedMaxWager)) return false;
-        return true;
-      });
+      const visible = metadata.filter((item) => matches(item, query, selectedFilter, selectedMaxWager));
+      const visibleQuick = quickMetadata.filter((item) => matches(item, query, selectedFilter, selectedMaxWager));
       const visibleUnits = new Set(visible.map((item) => item.unit));
       metadata.forEach((item) => item.unit.classList.toggle("is-filtered-out", !visibleUnits.has(item.unit)));
+      const visibleQuickSet = new Set(visibleQuick);
+      quickMetadata.forEach((item) => item.card.classList.toggle("is-filtered-out", !visibleQuickSet.has(item)));
+
+      if (quickGrid) {
+        const orderedQuick = sort.value === "page" ? originalQuickOrder : [...quickMetadata].sort(compareOffers);
+        orderedQuick.forEach((item) => quickGrid.append(item.card));
+      }
 
       if (sort.value !== "page") {
         const groups = new Map();
@@ -895,13 +968,7 @@
         });
         groups.forEach((unitMap, grid) => {
           const ordered = [...unitMap.entries()].sort(([, first], [, second]) => {
-            if (sort.value === "name") return first.partnerName.localeCompare(second.partnerName, "fi");
-            const a = first.minimumDeposit;
-            const b = second.minimumDeposit;
-            if (a === null && b === null) return 0;
-            if (a === null) return 1;
-            if (b === null) return -1;
-            return a - b;
+            return compareOffers(first, second);
           });
           ordered.forEach(([unit]) => grid.append(unit));
         });
@@ -913,13 +980,15 @@
         const sectionItems = metadata.filter((item) => item.section === section);
         section.classList.toggle("is-filtered-out", sectionItems.length > 0 && !sectionItems.some((item) => visibleUnits.has(item.unit)));
       });
-      count.textContent = "Näytetään " + visible.length + " / " + metadata.length + " tarjousta";
+      const resultTotal = isBonusPage && quickMetadata.length ? quickMetadata.length : metadata.length;
+      const resultCount = isBonusPage && quickMetadata.length ? visibleQuick.length : visible.length;
+      count.textContent = "Näytetään " + resultCount + " / " + resultTotal + " tarjousta";
       quickFilterButtons.forEach((button) => {
         const active = button.dataset.quickFilter === selectedFilter;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       });
-      emptyMessage.classList.toggle("is-filtered-out", visible.length > 0);
+      emptyMessage.classList.toggle("is-filtered-out", resultCount > 0);
       const params = new URLSearchParams(window.location.search);
       const queryText = search.value.trim();
       if (queryText) params.set("q", queryText); else params.delete("q");

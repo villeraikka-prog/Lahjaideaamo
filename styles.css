@@ -1498,6 +1498,111 @@ body { background: var(--paper); }
 .home-page .casino-card[data-casino-id="spinfever"] .offer-kicker,
 .home-page .casino-card[data-casino-id="spinfever"] .offer-raw { color:#6b365e; }
 .home-page .casino-card[data-casino-id="spinfever"] .card-type-badge { background:#e8d0e2; color:#6b365e; }
+
+/* Free-spins cards: keep logo and copy in separate tracks and use quiet brand tones. */
+.free-spins-page .free-spins-no-deposit-grid .casino-card {
+  min-width:0;
+  padding:14px;
+  background:var(--casino-surface,#f5f3f8);
+  border-color:var(--casino-border,#ded7e8);
+  border-top-color:var(--casino-accent,#6b45b6);
+  box-shadow:0 7px 18px rgba(48,36,65,.06);
+}
+.free-spins-page .free-spins-no-deposit-grid .casino-card[data-casino-id="spinokkio"] {
+  --casino-surface:#f2f3fa; --casino-panel:#e8eaf6; --casino-border:#d1d6ec; --casino-accent:#555aa8; --casino-ink:#32386f;
+}
+.free-spins-page .free-spins-no-deposit-grid .casino-card[data-casino-id="pottila"] {
+  --casino-surface:#faf1ef; --casino-panel:#f3e2de; --casino-border:#e8c9c2; --casino-accent:#bd5b50; --casino-ink:#7b352e;
+}
+.free-spins-page .free-spins-no-deposit-grid .casino-card[data-casino-id="bigwin"] {
+  --casino-surface:#f7f3ef; --casino-panel:#ece2d9; --casino-border:#dfcbb9; --casino-accent:#a86a40; --casino-ink:#69432b;
+}
+.free-spins-page .free-spins-no-deposit-grid .casino-card[data-casino-id="pelikaani"] {
+  --casino-surface:#f3f1f8; --casino-panel:#e8e4f1; --casino-border:#d7cde8; --casino-accent:#725ba2; --casino-ink:#4b3b70;
+}
+.free-spins-page .free-spins-no-deposit-grid .casino-card[data-casino-id="pelikioski"] {
+  --casino-surface:#f8f6eb; --casino-panel:#eee9d1; --casino-border:#e1d7ae; --casino-accent:#a28631; --casino-ink:#66551f;
+}
+.free-spins-page .free-spins-no-deposit-grid .brand-row {
+  display:grid;
+  grid-template-columns:72px minmax(0,1fr);
+  min-width:0;
+  min-height:72px;
+  gap:11px;
+  margin-bottom:10px;
+}
+.free-spins-page .free-spins-no-deposit-grid .brand-visual { width:72px; min-width:0; flex:none; }
+.free-spins-page .free-spins-no-deposit-grid .brand-logo {
+  width:72px;
+  height:72px;
+  box-sizing:border-box;
+  border:2px solid var(--casino-border,#ded7e8);
+  border-radius:16px;
+  box-shadow:none;
+}
+.free-spins-page .free-spins-no-deposit-grid .brand-row > div:last-child { min-width:0; }
+.free-spins-page .free-spins-no-deposit-grid .brand-row h3 {
+  margin:0 0 4px;
+  color:var(--casino-ink,#33224f);
+  font-size:20px;
+  line-height:1.1;
+  overflow-wrap:break-word;
+}
+.free-spins-page .free-spins-no-deposit-grid .card-category { color:var(--casino-accent,#6b45b6); line-height:1.3; overflow-wrap:break-word; }
+.free-spins-page .free-spins-no-deposit-grid .card-type-badge {
+  color:var(--casino-ink,#33224f);
+  background:var(--casino-panel,#e8e4f1);
+}
+.free-spins-page .free-spins-no-deposit-grid .offer-block {
+  min-height:0;
+  padding:14px;
+  background:var(--casino-panel,#e8e4f1);
+  border:1px solid var(--casino-border,#ded7e8);
+  box-shadow:none;
+}
+.free-spins-page .free-spins-no-deposit-grid .offer-kicker { color:var(--casino-accent,#6b45b6); }
+.free-spins-page .free-spins-no-deposit-grid .offer-main {
+  color:var(--casino-ink,#33224f);
+  font-size:clamp(21px,2vw,27px);
+  line-height:1.1;
+  letter-spacing:-.035em;
+  overflow-wrap:anywhere;
+}
+.free-spins-page .free-spins-no-deposit-grid .card-cta {
+  min-height:44px;
+  color:#fff;
+  background:#087a40;
+  box-shadow:0 6px 14px rgba(8,122,64,.14);
+}
+.free-spins-page .free-spins-no-deposit-grid .card-cta:hover,
+.free-spins-page .free-spins-no-deposit-grid .card-cta:focus-visible { color:#fff; background:#066d38; }
+.free-spins-page .free-spins-no-deposit-grid .card-cta:focus-visible { outline:3px solid var(--casino-accent,#6b45b6); outline-offset:3px; }
+@media (max-width:560px) {
+  .free-spins-page .free-spins-no-deposit-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .free-spins-page .free-spins-no-deposit-grid .casino-card { padding:10px; border-radius:13px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-row { grid-template-columns:52px minmax(0,1fr); min-height:52px; gap:8px; margin-bottom:9px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-visual { width:52px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-logo { width:52px; height:52px; border-radius:12px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-logo img { padding:2px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-row h3 { font-size:16px; }
+  .free-spins-page .free-spins-no-deposit-grid .card-category { font-size:10px; letter-spacing:.04em; }
+  .free-spins-page .free-spins-no-deposit-grid .card-type-badge { padding:6px 8px; margin-bottom:8px; font-size:9px; }
+  .free-spins-page .free-spins-no-deposit-grid .offer-block { padding:11px; margin-bottom:8px; }
+  .free-spins-page .free-spins-no-deposit-grid .offer-main { font-size:20px; }
+  .free-spins-page .free-spins-no-deposit-grid .card-action { padding-top:0; }
+  .free-spins-page .free-spins-no-deposit-grid .card-cta { height:auto; min-height:44px; padding:6px 8px; font-size:12px; line-height:1.2; }
+}
+@media (max-width:360px) {
+  .free-spins-page .free-spins-no-deposit-grid { grid-template-columns:minmax(0,1fr); }
+  .free-spins-page .free-spins-no-deposit-grid .brand-row { grid-template-columns:60px minmax(0,1fr); min-height:60px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-visual { width:60px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-logo { width:60px; height:60px; }
+  .free-spins-page .free-spins-no-deposit-grid .brand-row h3 { font-size:18px; }
+  .free-spins-page .free-spins-no-deposit-grid .card-category { font-size:10px; }
+  .free-spins-page .free-spins-no-deposit-grid .offer-main { font-size:24px; }
+  .free-spins-page .free-spins-no-deposit-grid .card-cta { font-size:12px; }
+}
+
 /* Compact offer search and filters, added progressively by app.js. */
 .offer-explorer {
   display: grid;
@@ -1558,6 +1663,7 @@ body { background: var(--paper); }
 .bonus-offers-section.is-filtered-out,
 .free-spins-offers.is-filtered-out,
 .bonus-offers-section .partner-card.is-filtered-out,
+.bonus-quick-list .bonus-quick-row.is-filtered-out,
 .free-spins-offer.is-filtered-out,
 .free-spins-no-deposit-grid .casino-card.is-filtered-out,
 .free-spins-catalogue .partner-card.is-filtered-out {
@@ -1682,15 +1788,32 @@ body { background: var(--paper); }
 .bonus-quick-card dl > div { min-width:0; }
 .bonus-quick-card dt { color:#697386; font-size:10px; }
 .bonus-quick-card dd { margin:2px 0 0; color:#26344c; font-size:12px; font-weight:750; overflow-wrap:anywhere; }
-.bonus-quick-card > a {
-  align-self:flex-start;
-  margin-top:auto;
+.bonus-quick-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:auto; }
+.bonus-quick-card .bonus-quick-details {
   color:#5630a8;
   font-size:12px;
   font-weight:800;
   text-underline-offset:3px;
 }
-.bonus-quick-card > a:focus-visible,
+.bonus-quick-card .bonus-quick-cta {
+  display:inline-flex;
+  min-height:36px;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:6px 9px;
+  border-radius:9px;
+  background:#087a40;
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.15;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.bonus-quick-card .bonus-quick-cta:hover { background:#066d38; }
+.bonus-quick-card .bonus-quick-cta:focus-visible,
+.bonus-quick-card .bonus-quick-details:focus-visible,
 .bonus-quick-compare-heading > a:focus-visible { outline:3px solid rgba(104,68,184,.4); outline-offset:3px; border-radius:3px; }
 @media (max-width:900px) {
   .offer-explorer-bonus { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1757,7 +1880,7 @@ body { background: var(--paper); }
 }
 .bonus-landing .bonus-quick-card dt { color:#667080; }
 .bonus-landing .bonus-quick-card dd { color:#26344c; }
-.bonus-landing .bonus-quick-card > a {
+.bonus-landing .bonus-quick-card .bonus-quick-details {
   padding:6px 10px;
   color:var(--quick-ink);
   background:var(--quick-panel);
@@ -1765,7 +1888,7 @@ body { background: var(--paper); }
   border-radius:999px;
   text-decoration:none;
 }
-.bonus-landing .bonus-quick-card > a:hover {
+.bonus-landing .bonus-quick-card .bonus-quick-details:hover {
   color:#fff;
   background:var(--quick-accent);
   border-color:var(--quick-accent);
@@ -1877,15 +2000,21 @@ body { background: var(--paper); }
 .bonus-landing .bonus-quick-list .bonus-quick-row dl > div { padding:5px 7px; border-radius:7px; }
 .bonus-landing .bonus-quick-list .bonus-quick-row dt { font-size:9px; line-height:1.15; }
 .bonus-landing .bonus-quick-list .bonus-quick-row dd { margin-top:2px; font-size:11px; line-height:1.2; }
-.bonus-landing .bonus-quick-list .bonus-quick-row > a {
+.bonus-landing .bonus-quick-list .bonus-quick-actions {
   grid-area:action;
   align-self:center;
   justify-self:end;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:5px;
   margin:0;
+}
+.bonus-landing .bonus-quick-list .bonus-quick-details {
   padding:6px 9px;
-  white-space:nowrap;
   font-size:11px;
 }
+.bonus-landing .bonus-quick-list .bonus-quick-cta { min-height:34px; padding:5px 8px; font-size:10px; }
 @media (max-width:900px) {
   .bonus-landing .bonus-quick-list .bonus-quick-row {
     grid-template-columns:minmax(135px,.9fr) minmax(160px,1.2fr) minmax(205px,1.4fr) auto;
@@ -1913,7 +2042,8 @@ body { background: var(--paper); }
   .bonus-landing .bonus-quick-list .bonus-quick-row dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
   .bonus-landing .bonus-quick-list .bonus-quick-row dl > div { padding:4px 6px; }
   .bonus-landing .bonus-quick-list .bonus-quick-row dd { font-size:10px; }
-  .bonus-landing .bonus-quick-list .bonus-quick-row > a { padding:5px 7px; font-size:10px; }
+  .bonus-landing .bonus-quick-list .bonus-quick-details { padding:5px 7px; font-size:10px; }
+  .bonus-landing .bonus-quick-list .bonus-quick-cta { min-height:34px; padding:5px 7px; font-size:10px; }
 }
 @media (max-width:380px) {
   .bonus-landing .bonus-quick-list .bonus-quick-row {
@@ -1935,4 +2065,48 @@ body { background: var(--paper); }
   .free-spins-page .free-spins-offers { padding-top:6px; }
   .free-spins-page .free-spins-offers .free-spins-lead { font-size:13px; }
   .free-spins-page .free-spins-offers > .container > .affiliate-disclosure { margin-bottom:8px; font-size:10px; }
+}
+
+/* Direct paths to the main bonus groups, without adding another content block. */
+.bonus-landing .bonus-hero-shortcuts {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  margin-top:12px;
+}
+.bonus-landing .bonus-hero-shortcuts a {
+  display:inline-flex;
+  min-height:36px;
+  align-items:center;
+  gap:7px;
+  padding:7px 12px;
+  color:#493176;
+  background:rgba(255,255,255,.78);
+  border:1px solid #d8cfe8;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.2;
+  text-decoration:none;
+  transition:background-color .16s ease,border-color .16s ease,transform .16s ease;
+}
+.bonus-landing .bonus-hero-shortcuts a:hover {
+  background:#f1ecf8;
+  border-color:#aa94ce;
+  transform:translateY(-1px);
+}
+.bonus-landing .bonus-hero-shortcuts a:focus-visible {
+  outline:3px solid rgba(104,68,184,.42);
+  outline-offset:2px;
+}
+.bonus-landing .bonus-hero-shortcuts a span { color:#6844b8; }
+.bonus-landing .bonus-offers-section[id] { scroll-margin-top:84px; }
+@media (max-width:560px) {
+  .bonus-landing .bonus-hero-shortcuts { gap:6px; margin-top:10px; }
+  .bonus-landing .bonus-hero-shortcuts a { min-height:35px; padding:6px 10px; font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bonus-landing .bonus-hero-shortcuts a { transition:none; }
+  .bonus-landing .bonus-hero-shortcuts a:hover { transform:none; }
 }

@@ -85,7 +85,7 @@ const decode = (text) => text.replace(/&amp;/g, "&");
 function verifyBonusPage(html, contextName) {
   const cards = partnerCards(html);
   assert.equal(cards.length, 14, `${contextName}: casino and sportsbook cards should be rendered separately`);
-  const expectedIds = ["casinofriday", "shotz", "pelipeto", "boostcasino", "ibet", "bitkingz", "luckywins", "douppi", "pribet", "zodiacbet", "ninjacasino", "ibet", "pribet", "zodiacbet"];
+  const expectedIds = ["casinofriday", "shotz", "pelipeto", "boostcasino", "douppi", "ibet", "luckywins", "pribet", "zodiacbet", "bitkingz", "ibet", "ninjacasino", "pribet", "zodiacbet"];
   assert.deepEqual(cards.map((card) => card.id), expectedIds, `${contextName}: cards have unexpected partners or order`);
   for (const card of cards) {
     const links = [...card.html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/g)].filter((link) => /\bpartner-card-cta\b/.test(link[1]));

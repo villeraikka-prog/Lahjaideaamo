@@ -15,7 +15,7 @@ const decode = (value) => value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').r
 const resolve = (casino, reference) => [...String(reference).matchAll(/([^.[\]]+)|\[(\d+)\]/g)]
   .map((match) => match[1] ?? Number(match[2])).reduce((value, key) => value?.[key], casino);
 
-function groupedOffers(kind, homepage = false) {
+function groupedOffers(kind, homepage = false, wageringOrder = false) {
   const selected = data.offerRecords.filter((offer) => offer.placement === "partner-card"
     && (kind === "sportsbook" ? offer.offerType.startsWith("sportsbook-") : !offer.offerType.startsWith("sportsbook-"))
     && (!homepage || offer.homepageFeature));
@@ -24,9 +24,27 @@ function groupedOffers(kind, homepage = false) {
     if (!groups.has(offer.casinoId)) groups.set(offer.casinoId, []);
     groups.get(offer.casinoId).push(offer);
   }
+  const wageringRank = (offers) => {
+    const multipliers = offers.flatMap((offer) => [
+      offer.wageringMultiplier,
+      offer.freeSpinsWageringMultiplier,
+      offer.bonusCashWageringMultiplier,
+      ...(offer.exactDepositOptions || []).map((option) => option.wageringMultiplier),
+      ...(offer.depositStages || []).map((stage) => stage.wageringMultiplier)
+    ]).filter(Number.isFinite);
+    const wageringFree = offers.some((offer) => offer.terms?.freeBetHasNoWageringRequirement
+      || /ei\s+(?:ole\s+)?kierrätysvaatimusta/i.test(offer.wageringStatement || ""));
+    return multipliers.length ? Math.max(...multipliers) : wageringFree ? 0 : Number.POSITIVE_INFINITY;
+  };
   return [...groups.entries()].map(([casinoId, offers]) => ({ casinoId, offers }))
-    .sort((a, b) => (a.offers[0].partnerDisplayOrder ?? data.casinos.find((x) => x.id === a.casinoId)?.depositOfferPriority ?? 999)
-      - (b.offers[0].partnerDisplayOrder ?? data.casinos.find((x) => x.id === b.casinoId)?.depositOfferPriority ?? 999));
+    .sort((a, b) => {
+      if (wageringOrder) {
+        const difference = wageringRank(a.offers) - wageringRank(b.offers);
+        if (difference && !Number.isNaN(difference)) return difference;
+      }
+      return (a.offers[0].partnerDisplayOrder ?? data.casinos.find((x) => x.id === a.casinoId)?.depositOfferPriority ?? 999)
+        - (b.offers[0].partnerDisplayOrder ?? data.casinos.find((x) => x.id === b.casinoId)?.depositOfferPriority ?? 999);
+    });
 }
 
 function extractCards(html, cardClass, ctaClass) {
@@ -48,13 +66,13 @@ function extractCards(html, cardClass, ctaClass) {
     });
 }
 
-function assertCards(html, { homepage = false, freeSpins = false, kind, context }) {
+function assertCards(html, { homepage = false, freeSpins = false, wageringOrder = false, kind, context }) {
   const cardClass = homepage ? "home-deposit-feature" : "partner-card";
   const ctaClass = homepage ? "home-deposit-feature-ref" : "partner-card-cta";
   const cards = extractCards(html, cardClass, ctaClass).filter((card) => homepage
     ? card.html.includes("home-sportsbook-feature") === (kind === "sportsbook")
     : card.cardId.endsWith("-sportsbook") === (kind === "sportsbook"));
-  const expectedGroups = groupedOffers(kind, homepage).filter(({ offers }) => !freeSpins
+  const expectedGroups = groupedOffers(kind, homepage, wageringOrder).filter(({ offers }) => !freeSpins
     || offers.some((offer) => offer.isFreeSpins && offer.depositRequiredForMainOffer === true));
   assert.equal(cards.length, expectedGroups.length, `${context}: rendered card count differs from the central offer groups`);
   assert.deepEqual(cards.map((card) => card.id), expectedGroups.map((group) => group.casinoId), `${context}: partner order/grouping differs from central data`);
@@ -142,14 +160,14 @@ const staticFreeSpinsCards = /<!-- FREE-SPINS:deposit:START -->([\s\S]*?)<!-- FR
 assert.ok(staticFreeSpinsCards, "The free-spins hub must have pre-rendered cards");
 assertCards(home, { homepage: true, kind: "casino", context: "homepage casino group" });
 assertCards(home, { homepage: true, kind: "sportsbook", context: "homepage sportsbook group" });
-assertCards(bonus, { kind: "casino", context: "bonus casino group" });
-assertCards(bonus, { kind: "sportsbook", context: "bonus sportsbook group" });
+assertCards(bonus, { wageringOrder: true, kind: "casino", context: "bonus casino group" });
+assertCards(bonus, { wageringOrder: true, kind: "sportsbook", context: "bonus sportsbook group" });
 const runtimeHome = renderRuntime("home");
 assertCards(runtimeHome, { homepage: true, kind: "casino", context: "runtime homepage casino group" });
 assertCards(runtimeHome, { homepage: true, kind: "sportsbook", context: "runtime homepage sportsbook group" });
 const runtimeBonus = renderRuntime("bonus");
-assertCards(runtimeBonus, { kind: "casino", context: "runtime bonus casino group" });
-assertCards(runtimeBonus, { kind: "sportsbook", context: "runtime bonus sportsbook group" });
+assertCards(runtimeBonus, { wageringOrder: true, kind: "casino", context: "runtime bonus casino group" });
+assertCards(runtimeBonus, { wageringOrder: true, kind: "sportsbook", context: "runtime bonus sportsbook group" });
 assert.doesNotMatch(`${home}\n${bonus}`, /Pottila|Spinokkio|Pelikioski|Pelikaani|BigWin/i, "Free-spins-only casinos must not be rendered on the homepage or bonus page");
 assert.doesNotMatch(`${home}\n${bonus}`, /commercialLinksEnabled/, "No dormant global affiliate switch should remain in rendered pages");
 
@@ -166,8 +184,8 @@ try {
   const generatedFreeSpins = readFileSync(path.join(tempRoot, "ilmaiskierrokset/index.html"), "utf8");
   assert.equal(generatedFreeSpins, freeSpins, "Generating the free-spins hub must preserve its static content and cards");
   for (const [html, page] of [[generatedHome, "generated homepage"], [generatedBonus, "generated bonus page"]]) {
-    assertCards(html, { homepage: page === "generated homepage", kind: "casino", context: `${page} casino group` });
-    assertCards(html, { homepage: page === "generated homepage", kind: "sportsbook", context: `${page} sportsbook group` });
+    assertCards(html, { homepage: page === "generated homepage", wageringOrder: page === "generated bonus page", kind: "casino", context: `${page} casino group` });
+    assertCards(html, { homepage: page === "generated homepage", wageringOrder: page === "generated bonus page", kind: "sportsbook", context: `${page} sportsbook group` });
   }
 } finally {
   rmSync(tempRoot, { recursive: true, force: true });
