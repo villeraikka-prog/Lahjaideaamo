@@ -81,7 +81,7 @@ nav a { text-decoration: none; }
 .section-heading > p { max-width: 290px; margin-bottom: 6px; color: #d8d9f5; }
 .finder { padding: 34px clamp(22px, 5vw, 56px) 39px; border-radius: 3px; background: #f8f4e9; color: var(--ink); box-shadow: 9px 10px 0 #141d76; }
 .filter-block { margin: 0 0 27px; padding: 0; border: 0; }
-.filter-block legend, .select-field > span { padding: 0 0 15px; font-size: 15px; font-weight: 800; }
+.filter-block legend { padding: 0 0 15px; font-size: 15px; font-weight: 800; }
 .step-number { margin-right: 9px; color: var(--tomato); font: 500 11px var(--mono); }
 .filter-hint { margin: -7px 0 13px; color: #676b60; font-size: 13px; }
 .chip-grid { display: flex; flex-wrap: wrap; gap: 9px; }
@@ -90,10 +90,6 @@ nav a { text-decoration: none; }
 .choice-chip input:checked + span { border-color: var(--ink); background: var(--ink); color: white; }
 .choice-chip input:focus-visible + span, .budget-options input:focus-visible + span { outline: 3px solid var(--tomato); outline-offset: 2px; }
 .choice-chip span:hover { border-color: var(--blue); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 26px; }
-.select-field { display: grid; gap: 7px; }
-.select-field > span { padding: 0; }
-.select-field select { width: 100%; appearance: none; padding: 12px 38px 12px 13px; border: 1px solid #b9b9ab; border-radius: 2px; background: #f8f4e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Cpath d='m3 5 4.5 5L12 5' fill='none' stroke='%2319231f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 13px center; color: var(--ink); }
 .budget-options { display: flex; flex-wrap: wrap; gap: 9px; }
 .budget-options label { cursor: pointer; }
 .budget-options span { display: inline-block; padding: 9px 15px; border: 1px solid #b9b9ab; border-radius: 3px; font-size: 13px; font-weight: 700; }
@@ -207,7 +203,6 @@ nav a { text-decoration: none; }
   .section-heading > p { margin-top: 16px; }
   .section-heading h2 { font-size: 51px; }
   .finder { padding: 25px 20px 28px; }
-  .form-row { grid-template-columns: 1fr; gap: 18px; }
   .results { padding-top: 50px; }
   .results-heading { align-items: start; flex-direction: column; }
   .idea-grid { grid-template-columns: 1fr; }

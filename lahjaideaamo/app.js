@@ -209,18 +209,16 @@
   const copyButton = document.querySelector('#copy-button');
   if (!form || !results) return;
   let lastSelection = [];
-  const occasionLabels = {synttärit:'synttäreihin', joulu:'jouluksi', kiitos:'kiitokseksi', valmistuminen:'valmistujaisiin', ihan_muuten:'ihan muuten vaan'};
-  const relationshipLabels = {ystävä:'kaverille', kumppani:'puolisolle', vanhempi:'äidille tai isälle', sisarus:'sisarukselle', kollega:'työkaverille', muu:'jollekin tärkeälle'};
   const budgetLabels = {15:'alle 15 €', 35:'15–35 €', 75:'36–75 €', 150:'yli 75 €'};
   const colors = ['card-coral','card-lilac','card-yellow','card-green','card-blue','card-pink'];
   function selected() {
     const data = new FormData(form);
-    return {interest:data.get('interest') || 'retkeily', occasion:data.get('occasion') || 'synttärit', relation:data.get('relation') || 'ystävä', budget:Number(data.get('budget') || 35)};
+    return {interest:data.get('interest') || 'retkeily', budget:Number(data.get('budget') || 35)};
   }
   function updateUrl(selection) {
     const url = new URL(location.href);
     url.searchParams.set('aihe', selection.interest);
-    url.searchParams.set('tilanne', selection.occasion);
+    url.searchParams.delete('tilanne');
     url.searchParams.set('budjetti', String(selection.budget));
     history.replaceState({}, '', url);
   }
@@ -233,7 +231,8 @@
     if (shuffle) chosen = [...chosen].sort(() => Math.random() - .5);
     lastSelection = chosen;
     title.innerHTML = selection.interest === 'yllata' ? 'Yksi hyvä alku <em>yllätykselle.</em>' : `Ideoita <em>${catalog[selection.interest]?.audience || 'lahjan etsijälle'}.</em>`;
-    kicker.textContent = `ETSITÄÄN: ${relationshipLabels[selection.relation]} · ${occasionLabels[selection.occasion]} · ${budgetLabels[band]}`;
+    const audience = selection.interest === 'yllata' ? 'YLLÄRI' : (catalog[selection.interest]?.audience || 'LAHJAIDEA');
+    kicker.textContent = `${audience.toUpperCase()} · ${budgetLabels[band]}`;
     results.innerHTML = chosen.map((idea,index) => `<article class="result-card ${colors[(index + (shuffle ? Math.floor(Math.random()*colors.length) : 0)) % colors.length]}"><span class="result-index">IDEA 0${index+1} · ${idea.kind}</span><h4>${idea.title}</h4><p>${idea.text}</p><div class="result-bottom"><span>${idea.high === 5 ? 'itse tehty · noin 0–5 €' : `noin ${idea.low}–${idea.high} €`}</span><span aria-hidden="true">${idea.icon}</span></div></article>`).join('');
     updateUrl(selection);
     copyButton.textContent = 'Kopioi ideat';
@@ -247,12 +246,11 @@
   });
   const query = new URLSearchParams(location.search);
   const queryInterest = query.get('aihe');
-  if (queryInterest && form.querySelector(`[name="interest"][value="${queryInterest}"]`)) {
-    form.querySelector(`[name="interest"][value="${queryInterest}"]`).checked = true;
+  const interestOption = [...form.querySelectorAll('[name="interest"]')].find(option => option.value === queryInterest);
+  if (interestOption) {
+    interestOption.checked = true;
     const budget = Number(query.get('budjetti'));
     if (bands.includes(budget) && form.querySelector(`[name="budget"][value="${budget}"]`)) form.querySelector(`[name="budget"][value="${budget}"]`).checked = true;
-    const occasion = query.get('tilanne');
-    if (occasion && form.querySelector(`[name="occasion"] option[value="${occasion}"]`)) form.querySelector('[name="occasion"]').value = occasion;
   }
   render();
 })();
