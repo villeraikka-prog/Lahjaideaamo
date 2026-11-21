@@ -123,15 +123,15 @@ nav a { text-decoration: none; }
 .path-heading { margin-bottom: 29px; }
 .path-heading h2 em { color: var(--tomato); }
 .path-heading > p { color: #656b60; }
-.path-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px; }
-.path-card { position: relative; display: flex; min-height: 238px; grid-column: span 2; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 20px 21px; text-decoration: none; transition: transform .16s, box-shadow .16s; }
-.path-card:nth-child(4) { grid-column: 2 / span 2; }
+.path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.path-card { position: relative; display: flex; min-height: 238px; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 20px 21px; text-decoration: none; transition: transform .16s, box-shadow .16s; }
 .path-card:hover, .path-card:focus-visible { box-shadow: 5px 6px 0 var(--ink); transform: translateY(-4px) rotate(-.5deg); }
 .path-orange { background: #ff8966; }
 .path-blue { background: #8eaaf5; }
 .path-pink { background: #f0a4be; }
 .path-green { background: #b0d092; }
 .path-lilac { background: #c7b1ed; }
+.path-yellow { background: #f0d975; }
 .path-icon { font-size: 27px; line-height: 1; }
 .path-meta { margin-top: 13px; font: 9px var(--mono); letter-spacing: .11em; }
 .path-card strong { margin-top: 8px; font: 700 26px/.98 var(--serif); letter-spacing: -.035em; }
@@ -209,10 +209,9 @@ nav a { text-decoration: none; }
   .result-card { min-height: 205px; }
   .result-card h4 { margin-top: 20px; }
   .path-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .path-card, .path-card:nth-child(4) { min-height: 218px; grid-column: auto; padding: 16px; }
+  .path-card { min-height: 218px; padding: 16px; }
   .path-card strong { font-size: 22px; }
   .path-meta { font-size: 8px; }
-  .path-card:nth-child(5) { min-height: 180px; grid-column: 1 / -1; }
   .odd-gift { grid-template-columns: 52px 1fr; margin-top: 39px; }
   .odd-stamp { width: 43px; height: 43px; }
   .odd-gift p { font-size: 15px; }
