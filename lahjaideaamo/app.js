@@ -1,12 +1,13 @@
 (() => {
   const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [80, 125], [130, 280]];
-  const bands = [15, 35, 75, 150];
+  const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 75: '36–75 €', 150: 'Yli 75 €'};
+  const bands = Object.keys(budgetLabels).map(Number);
   const catalog = {
     retkeily: {icon:'⛰', audience:'retkeilijälle', items:[
       ['Itse tehty retkieväsrasia','Pakkaa mukaan pari hyvää evästä ja käsin piirretty kartta teidän seuraavalle retkelle.'],
       ['Lämmin juoma ja uusi lähireitti','Termarikahvit, suklaapatukka ja valmiiksi valittu polku tekevät pienen retken.'],
       ['Retkipyyhe tai istuinalusta','Kevyt pikkuvaruste löytää paikkansa repusta.'],
-      ['Kuksa ja makkaratikku','Klassinen retkipari nuotiolle — tällaisia settejä löytyy noin 25 eurolla.'],
+      ['Kuksa ja makkaratikku','Pakkaa mukaan kaakaota ja kutsu hänet nuotiolle. Tarkista, löytyykö häneltä jo kuksa.'],
       ['Hyvä otsalamppu','Valitse ladattava malli, jossa valo riittää myös pimeälle polulle.'],
       ['Riippumatto päiväretkille','Pakkaa mukaan kevyt malli, joka kulkee helposti repussa.'],
       ['Päiväreppu tunnetulta merkiltä','Noin sadalla eurolla löytyy jo retkikäyttöön tehtyjä, mukavia malleja.'],
@@ -28,7 +29,7 @@
       ['Keikkajuliste tai levypussi','Pieni pala musiikkia kotiin tai levyhyllylle.'],
       ['Vinyylikaupan oma kierros','Lähde mukaan ja anna hänen valita yksi levy itse.'],
       ['Puhdistussetti vinyyleille','Hyödyllinen päivitys levyharrastajalle, jolla on jo soitin.'],
-      ['Keikkaliput pienelle klubille','Noin 60–75 eurolla voi löytyä kaksi lippua tai hyvä paikka isommalle keikalle.'],
+      ['Keikkalippu','Katso saajan suosikkiartistit ja tarkista, pääseekö hän lähtemään kyseisenä iltana.'],
       ['Laadukkaat kuulokkeet','Valitse käyttötavan mukaan: työmatkalle, kotikuunteluun tai treeniin.'],
       ['Levysoitin tai festaripäivä','Kun musiikki on iso osa arkea, yhteinen festaripäivä tai hyvä soitin jää mieleen.']
     ]},
@@ -57,7 +58,7 @@
       ['Kaunis mineraali tai korurasia','Pieni löytö kokoelmaan tai korut siististi talteen.'],
       ['Kivinäyte tai siro koru','Valitse materiaali, jota hän keräilee tai käyttää mielellään.'],
       ['Paikallisen tekijän korvakorut','Noin 30 eurolla löytyy jo monenlaisia käsintehtyjä koruja.'],
-      ['Korumatka-rasia ja kaulakoru','Yhdistä käytännöllinen säilytys pieneen korulahjaan.'],
+      ['Matkakorurasia ja kaulakoru','Pieneen rasiaan mahtuvat korut reissulla. Valitse koru saajan suosimassa sävyssä.'],
       ['Kivien tunnistus- tai korupaja','Yhteinen kurssi, josta lähtee kotiin myös oma luomus.'],
       ['Hopeakoru paikalliselta tekijältä','Valitse hänen tyyliinsä sopiva muoto ja tutustu korun materiaaliin.'],
       ['Jalokivi tai uniikki tilaustyö','Kysy tekijältä aitoustiedot ja valitse kivi tai koru, jolla on oma tarina.']
@@ -68,7 +69,7 @@
       ['Uusi peli alelaarista tai käytettynä','Kysy kaverilta tai tarkista, ettei peli ole jo omassa hyllyssä.'],
       ['Pelilahjakortti','Valitse oikea palvelu ja anna saajan poimia seuraava peli itse.'],
       ['Pelihiiri tai ohjaimen lataustelakka','Käytännöllinen päivitys, kun tiedät hänen laitteensa.'],
-      ['Mukava kuulokemikrofoni','Noin 60–75 eurolla saa jo peli-iltoihin sopivan headsetin.'],
+      ['Kuulokkeet mikrofonilla','Tarkista, pelaako hän koneella vai konsolilla ja mikä liitäntä laitteeseen käy.'],
       ['Mekaaninen näppäimistö','Valitse näppäintuntuma ja koko saajan pöydän mukaan.'],
       ['Konsoli, VR-elämys tai pelituoli','Isompi lahja harrastajalle, jonka laitteista ja toiveista tiedät jo jotain.']
     ]},
@@ -87,7 +88,7 @@
       ['Pienpaahtimon kahvipussi','Kokeile paahtoa, jota lähikaupan hyllyltä ei löydy.'],
       ['Kahvila-aamiainen tai teetasting kotona','Pieni herkkuhetki kahdelle, ilman sen kummempaa ohjelmaa.'],
       ['Käsimylly tai kaunis teenhaudutin','Arkinen keittiöväline, joka pääsee heti käyttöön.'],
-      ['Käsivaahdotin ja kahvipavut','Pienet päivitykset omaan kahvilaan.'],
+      ['Maidonvaahdotin ja kahvipavut','Valitse pavut saajan keittotavan mukaan. Jos et tiedä, kysy paahtimolta suositusta.'],
       ['Pienpaahtimon kahvitasting','Tilaa muutama erilainen paahto ja maistelkaa sokkona.'],
       ['Laadukas vedenkeitin tai kahvimylly','Harrastajalle, joka huomaa erot kuppiin asti.'],
       ['Kahvikurssi tai espresso-työpiste','Päivä baristan opissa tai kotiin kunnon kahvikone.']
@@ -136,21 +137,21 @@
       ['Lemmikin suosikkiherkut','Tarkista ensin, mitä eläin saa syödä ja mistä se tykkää.'],
       ['Itse tehty lelu tai nimikyltti','Tee lahja lemmikille, mutta valitse turvalliset materiaalit.'],
       ['Koirametsä- tai kissakahvilaretki','Yhteinen hetki lemmikin ehdoilla.'],
-      ['Personoitu muki tai avaimenperä','Lemmikin kuva tai nimi kulkee mukana arjessa.'],
+      ['Muki tai avaimenperä lemmikin kuvalla','Valitse kuva, jossa lemmikin kasvot erottuvat hyvin myös pienessä koossa.'],
       ['Laadukas talutin tai aktivointilelu','Valitse eläimen koon ja tavan mukaan.'],
       ['Kuvaushetki lemmikistä','Varaa kuvaaja tai järjestä oma pieni potrettisessio.'],
       ['Lemmikin peti tai ulkoiluvaruste','Tarkista koko ja nykyinen varustus ennen hankintaa.'],
       ['Koirakoulutus tai viikonloppu lemmikin kanssa','Yhteistä tekemistä, josta sekä ihminen että eläin hyötyvät.']
     ]},
-    elamykset: {icon:'✷', audience:'uusia kokemuksia rakastavalle', items:[
+    elamykset: {icon:'✷', audience:'elämysten ystävälle', items:[
       ['Auringonlaskukävely ja eväät','Valitse paikka, johon ette ole vielä eksyneet.'],
       ['Museo- tai keikkalippu','Pieni irtiotto yhdessä — tarkista päivämäärä ennen ostoa.'],
       ['Karting tai minigolf','Helppo yhteinen elämys, johon ei tarvitse varautua viikkoa.'],
       ['Pakohuone tai brunssi kahdelle','Valitse tekeminen, josta saaja jo innostuu.'],
       ['Maalaus- tai kokkauskurssi','Uusi taito ja oma teos tai herkku mukaan.'],
-      ['Lasinpuhalluskurssi kahdelle','Kokemusesimerkki maksaa noin 119 euroa kahdelta.'],
-      ['Yö hotellissa omassa kaupungissa','Pieni loma ilman pitkää matkasuunnitelmaa.'],
-      ['Lentoelämys tai viikonloppureissu','Esimerkiksi varjoliito on jo usean sadan euron lahja.']
+      ['Teatteri-ilta','Varmista päivä ennen varausta. Jos kaksi lippua ylittää budjetin, katso paikallisen teatterin ohjelma.'],
+      ['Lasinpuhalluskurssi kahdelle','Tarkista, että ilmoitettu hinta on kahdelle ja valmiit työt saa mukaan.'],
+      ['Yö hotellissa omassa kaupungissa','Vertaa viikonlopun ja arkiyön hintaa. Sovi etukäteen, kuka hoitaa aamiaisen.']
     ]},
     kalastus: {icon:'🎣', audience:'kalastajalle', items:[
       ['Itse tehty viehepurkin etiketti','Koristele pieni rasia lempivieheille ja lisää mukaan eväät retkelle.'],
@@ -175,82 +176,154 @@
   };
   const wildcard = [
     [
-      ['Kolme hyvää asiaa kirjeessä','Kirjoita kolme asiaa, joista hänessä tykkäät. Nolla euroa ja iso osuma.'],
+      ['Kolme muistoa kirjeessä','Kirjoita, mitä muistat ensitapaamisesta, hauskasta sattumasta tai kerrasta, jolloin hän auttoi.'],
       ['Yhteinen kävely ja termarikahvit','Valitse uusi lähireitti ja hoida eväät valmiiksi.'],
-      ['Lempikarkki ja sisäpiirivitsi','Pieni herkku, jonka valitsit juuri häntä ajatellen.']
+      ['Lempikarkki ja sisäpiirivitsi','Kirjoita pakkaukseen jotain, minkä vain te kaksi ymmärrätte.'],
+      ['Kolme tuntia apua','Tarjoa apua yhdessä asiassa, jonka hän on maininnut. Sopikaa päivä saman tien.']
     ],
     [
       ['Kuva yhteisestä hetkestä','Tulosta kuva ja kirjoita taakse, miksi muistat sen.'],
       ['Yllätyspussi hänen lempijutuistaan','Kokoa pieni herkku, hauska löytö ja käsin kirjoitettu viesti.'],
-      ['Aamiaistreffit sinun tarjoamanasi','Varaa pöytä tai kata kotona. Tällä kertaa hän saa vain tulla paikalle.']
+      ['Aamiainen sinun tarjoamanasi','Sovi aamu ja kata pöytä kotona. Ota selvää, suosiko hän suolaista vai makeaa aamupalaa.'],
+      ['Antikvariaattikierros ja kirja','Valitse pari liikettä ja anna saajan poimia kirja. Käykää sen jälkeen kahvilla, jos budjetista jää.']
     ],
     [
       ['Lahjakortti tarkalla ehdotuksella','Kirjoita mukaan mitä toivotte tekevänne sillä yhdessä.'],
       ['Yhteinen retki ja kunnon eväät','Valitse paikka, jossa kumpikaan ei ole vielä käynyt.'],
-      ['Liput paikalliseen tapahtumaan','Pieni keikka, näyttely tai peli — valitse saajan maun mukaan.']
+      ['Liput paikalliseen tapahtumaan','Katso keikat, näyttelyt tai pelit, joita hän voisi muutenkin mennä katsomaan.'],
+      ['Yhteinen ilta kotona','Kysy hänen lempiruokansa, hanki ainekset ja hoida myös tiskit.']
     ],
     [
       ['Yllätyspäivä hänen lempijuttujensa ympärillä','Suunnittele päivä hänen kiinnostuksensa mukaan ja hoida järjestelyt.'],
       ['Kahden hengen miniloma','Yksi yö, rauhallinen aamu ja uusi paikka tutkittavaksi.'],
-      ['Lahjakortti valittuun elämykseen','Valitse laji tai paikka, josta hän on jo puhunut.']
+      ['Lahjakortti elämykseen','Valitse laji tai paikka, josta hän on jo puhunut. Tarkista, voiko aikaa vaihtaa.'],
+      ['Lippu ja ruokailu samalle illalle','Sopikaa päivämäärä ensin. Varaa pöytä läheltä tapahtumapaikkaa niin, että ehditte syödä rauhassa.']
     ]
   ];
-  const ideas = [];
-  const rangeByBand = priceRanges.map((range, index) => ({low:range[0], high:range[1], band:bands[Math.floor(index / 2)]}));
-  for (const [interest, group] of Object.entries(catalog)) {
-    group.items.forEach(([title, text], index) => ideas.push({interest, title, text, low:rangeByBand[index].low, high:rangeByBand[index].high, band:rangeByBand[index].band, kind:index % 2 ? 'PIENI LÖYTÖ' : 'HYVÄ IDEA', icon:group.icon}));
-  }
-  wildcard.forEach((bandIdeas, bandIndex) => bandIdeas.forEach(([title, text], index) => ideas.push({interest:'yllata', title, text, low:priceRanges[bandIndex * 2 + index % 2][0], high:priceRanges[bandIndex * 2 + index % 2][1], band:bands[bandIndex], kind:'KAUPPIAAN JOKERI', icon:'✳'})));
-
   const form = document.querySelector('#gift-form');
-  const results = document.querySelector('#idea-results');
+  const results = document.querySelector('#tulokset');
+  const grid = document.querySelector('#idea-results');
   const title = document.querySelector('#results-title');
   const kicker = document.querySelector('#results-kicker');
+  const shuffleButton = document.querySelector('#shuffle-button');
   const copyButton = document.querySelector('#copy-button');
-  if (!form || !results) return;
+  const status = document.querySelector('#result-status');
+  const copyFallback = document.querySelector('#copy-fallback');
+  const copyText = document.querySelector('#copy-text');
+  const copyLabel = copyButton.textContent;
+  const colors = ['card-coral', 'card-lilac', 'card-yellow'];
+  let selection;
+  let rotation = 0;
   let lastSelection = [];
-  const budgetLabels = {15:'alle 15 €', 35:'15–35 €', 75:'36–75 €', 150:'yli 75 €'};
-  const colors = ['card-coral','card-lilac','card-yellow','card-green','card-blue','card-pink'];
-  function selected() {
-    const data = new FormData(form);
-    return {interest:data.get('interest') || 'retkeily', budget:Number(data.get('budget') || 35)};
+
+  function makeIdea([title, text], priceIndex, icon, kind) {
+    const [low, high] = priceRanges[priceIndex];
+    return {title, text, price: 'noin ' + low + '–' + high + ' €', icon, kind};
   }
-  function updateUrl(selection) {
+
+  function selectIdeas({interest, budget}, offset) {
+    const tier = bands.indexOf(budget);
+    const start = tier * 2;
+    const extras = wildcard[tier].map((idea, index) =>
+      makeIdea(idea, start + index % 2, '✳', 'Yllätysidea')
+    );
+
+    if (interest === 'yllata') {
+      return [...extras.slice(offset), ...extras.slice(0, offset)].slice(0, 3);
+    }
+
+    const group = catalog[interest];
+    return [
+      makeIdea(group.items[start], start, group.icon, 'Harrastukseen'),
+      makeIdea(group.items[start + 1], start + 1, group.icon, 'Harrastukseen'),
+      extras[offset]
+    ];
+  }
+
+  function selectionUrl() {
     const url = new URL(location.href);
     url.searchParams.set('aihe', selection.interest);
-    url.searchParams.delete('tilanne');
     url.searchParams.set('budjetti', String(selection.budget));
-    history.replaceState({}, '', url);
+    url.searchParams.delete('tilanne');
+    if (rotation) url.searchParams.set('vaihto', String(rotation));
+    else url.searchParams.delete('vaihto');
+    return url;
   }
-  function render(shuffle = false) {
-    const selection = selected();
-    const band = selection.budget;
-    const targeted = ideas.filter(item => item.interest === selection.interest && item.band === band);
-    const extras = ideas.filter(item => item.interest === 'yllata' && item.band === band);
-    let chosen = selection.interest === 'yllata' ? [...targeted] : [...targeted, extras[Math.floor(Math.random() * extras.length)]];
-    if (shuffle) chosen = [...chosen].sort(() => Math.random() - .5);
-    lastSelection = chosen;
-    title.innerHTML = selection.interest === 'yllata' ? 'Yksi hyvä alku <em>yllätykselle.</em>' : `Ideoita <em>${catalog[selection.interest]?.audience || 'lahjan etsijälle'}.</em>`;
-    const audience = selection.interest === 'yllata' ? 'YLLÄRI' : (catalog[selection.interest]?.audience || 'LAHJAIDEA');
-    kicker.textContent = `${audience.toUpperCase()} · ${budgetLabels[band]}`;
-    results.innerHTML = chosen.map((idea,index) => `<article class="result-card ${colors[(index + (shuffle ? Math.floor(Math.random()*colors.length) : 0)) % colors.length]}"><span class="result-index">IDEA 0${index+1} · ${idea.kind}</span><h4>${idea.title}</h4><p>${idea.text}</p><div class="result-bottom"><span>${idea.high === 5 ? 'itse tehty · noin 0–5 €' : `noin ${idea.low}–${idea.high} €`}</span><span aria-hidden="true">${idea.icon}</span></div></article>`).join('');
-    updateUrl(selection);
-    copyButton.textContent = 'Kopioi ideat';
+
+  function render() {
+    const {interest, budget} = selection;
+    lastSelection = selectIdeas(selection, rotation);
+    title.textContent = interest === 'yllata' ? 'Kolme yllätysideaa' : 'Lahjaideoita ' + catalog[interest].audience;
+    kicker.textContent = budgetLabels[budget];
+    grid.innerHTML = lastSelection.map((idea, index) =>
+      '<article class="result-card ' + colors[index] + '">' +
+        '<span class="result-index">' + idea.kind + '</span>' +
+        '<h4>' + idea.title + '</h4><p>' + idea.text + '</p>' +
+        '<div class="result-bottom"><span>' + idea.price + '</span><span aria-hidden="true">' + idea.icon + '</span></div>' +
+      '</article>'
+    ).join('');
+    shuffleButton.textContent = interest === 'yllata' ? 'Vaihda ehdotuksia' : 'Vaihda yllätysidea';
+    copyButton.textContent = copyLabel;
+    copyFallback.hidden = true;
+    status.textContent = '';
+    results.hidden = false;
   }
-  form.addEventListener('submit', event => {event.preventDefault(); render(); document.querySelector('.results').scrollIntoView({behavior:'smooth',block:'start'});});
-  document.querySelector('#shuffle-button')?.addEventListener('click', () => render(true));
-  copyButton?.addEventListener('click', async () => {
-    const plain = lastSelection.map((idea,index) => `${index+1}. ${idea.title} (${idea.low}–${idea.high} €)\n${idea.text}`).join('\n\n') + `\n\nLöydä omat ideasi: ${location.href}`;
-    try { await navigator.clipboard.writeText(plain); copyButton.textContent = 'Kopioitu, anna idean kiertää!'; }
-    catch { copyButton.textContent = 'Kopiointi ei onnistunut tällä selaimella'; }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    selection = {interest: data.get('interest'), budget: Number(data.get('budget'))};
+    rotation = 0;
+    render();
+    const url = selectionUrl();
+    url.hash = 'tulokset';
+    history.replaceState(null, '', url);
+    title.focus({preventScroll: true});
+    results.scrollIntoView({block: 'start'});
   });
+
+  shuffleButton.addEventListener('click', () => {
+    const extraCount = wildcard[bands.indexOf(selection.budget)].length;
+    rotation = (rotation + 1) % extraCount;
+    render();
+    history.replaceState(null, '', selectionUrl());
+    status.textContent = 'Uusi yllätysidea: ' + lastSelection[2].title;
+  });
+
+  copyButton.addEventListener('click', async () => {
+    const url = selectionUrl();
+    url.hash = 'tulokset';
+    const lines = lastSelection.map((idea, index) =>
+      (index + 1) + '. ' + idea.title + ' (' + idea.price + ')\n' + idea.text
+    );
+    const plain = lines.join('\n\n') + '\n\n' + url.href;
+    try {
+      await navigator.clipboard.writeText(plain);
+      copyButton.textContent = 'Ideat ja linkki kopioitu';
+      status.textContent = copyButton.textContent;
+    } catch {
+      copyText.value = plain;
+      copyFallback.hidden = false;
+      copyText.focus();
+      copyText.select();
+    }
+  });
+
   const query = new URLSearchParams(location.search);
   const queryInterest = query.get('aihe');
-  const interestOption = [...form.querySelectorAll('[name="interest"]')].find(option => option.value === queryInterest);
+  const interestOption = [...form.elements.interest].find(option => option.value === queryInterest);
+  const queryBudget = Number(query.get('budjetti'));
+  const budget = bands.includes(queryBudget) ? queryBudget : 35;
+  form.elements.budget.value = String(budget);
+  form.hidden = false;
+
   if (interestOption) {
     interestOption.checked = true;
-    const budget = Number(query.get('budjetti'));
-    if (bands.includes(budget) && form.querySelector(`[name="budget"][value="${budget}"]`)) form.querySelector(`[name="budget"][value="${budget}"]`).checked = true;
+    selection = {interest: queryInterest, budget};
+    const offset = Number(query.get('vaihto'));
+    const extraCount = wildcard[bands.indexOf(budget)].length;
+    rotation = Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+    render();
+    if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   }
-  render();
 })();
