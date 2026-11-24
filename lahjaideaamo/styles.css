@@ -108,10 +108,13 @@ nav a { text-decoration: none; }
 .copy-fallback textarea { display: block; width: 100%; margin-top: 6px; padding: 10px; background: #fff; color: var(--ink); font: inherit; }
 
 .paths { padding-block: 56px 65px; }
-.urgent-link { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; padding: 17px 20px; border: 1px solid var(--ink); background: #fff9ed; text-decoration: none; }
-.urgent-link strong { display: block; font: 700 23px/1.15 var(--serif); }
-.urgent-link span span { display: block; margin-top: 5px; }
-.urgent-link b { flex: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.holiday-guides { padding: 21px 23px 23px; border: 1px solid #a59f90; background: #fff9ed; }
+.holiday-guides h3, .subheading { margin: 0; font: 700 27px/1.12 var(--serif); }
+.holiday-guides p { margin: 8px 0 13px; }
+.subheading { margin: 32px 0 14px; }
+.seasonal-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 24px; margin: 0; padding: 0; list-style: none; }
+.seasonal-links a { display: block; padding: 8px 0; border-bottom: 1px solid #a59f9077; }
+.seasonal-links a, .guide-content article a, .holiday-guides h3 a { color: #232db5; text-underline-offset: 4px; }
 .path-heading { margin-bottom: 29px; }
 .path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
 .path-card { position: relative; display: flex; min-height: 160px; flex-direction: column; align-items: flex-start; gap: 6px; overflow: hidden; padding: 16px 19px; text-decoration: none; transition: transform .16s, box-shadow .16s; }
@@ -135,10 +138,13 @@ nav a { text-decoration: none; }
 /* Editorial guide pages */
 .guide-main { padding-block: 32px 65px; }
 .guide-back { font-size: 14px; text-underline-offset: 4px; }
+.guide-trail { flex-wrap: wrap; gap: 5px 10px; font-size: 14px; font-weight: 400; }
+.guide-trail a { text-decoration: underline; text-underline-offset: 3px; }
 .guide-hero { padding: 32px 0 16px; border-bottom: 1px solid #19231f50; }
 .guide-kicker { color: #9a3423; font: 700 13px var(--mono); letter-spacing: .07em; }
 .guide-hero h1 { max-width: 20ch; margin: 12px 0; font: 700 clamp(48px, 6vw, 69px)/.98 var(--serif); letter-spacing: -.055em; }
 .guide-hero p { max-width: 650px; color: #50584f; font-size: 18px; }
+.guide-hero .guide-date { font-size: 14px; }
 .guide-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 240px); gap: 36px; padding-top: 30px; }
 .guide-content article > h2:first-child { margin-top: 0; }
 .guide-content h2 { margin: 42px 0 16px; font: 700 34px/.98 var(--serif); letter-spacing: -.04em; }
@@ -156,6 +162,19 @@ nav a { text-decoration: none; }
 .guide-aside p { font-size: 14px; }
 .guide-cta { display: inline-flex; padding: 12px 15px; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
 .guide-related { display: grid; gap: 8px; margin-bottom: 0; padding-left: 19px; font-size: 14px; }
+.guide-jumps { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-bottom: 24px; }
+.guide-jumps a { padding: 5px 0; }
+.guide-list { margin: 18px 0 24px; }
+.guide-list dt { margin-top: 14px; padding-top: 12px; border-top: 1px solid #19231f2e; font-weight: 700; }
+.guide-list dd { margin: 4px 0 0; }
+.guide-bullets { padding-left: 23px; }
+.guide-bullets li + li { margin-top: 9px; }
+.guide-content blockquote { margin: 14px 0; padding: 14px 17px; border-left: 4px solid var(--tomato); background: #fff9ed; }
+.guide-table { overflow-x: auto; }
+.guide-table table { width: 100%; border-collapse: collapse; background: #fff9ed; text-align: left; }
+.guide-table caption { padding: 5px 0 8px; text-align: left; font-size: 14px; }
+.guide-table th, .guide-table td { padding: 10px 12px; border: 1px solid #a59f9077; vertical-align: top; }
+.guide-table th { background: #f1dfaf; }
 .guide-faq { margin-top: 35px; padding-top: 4px; border-top: 1px solid #19231f50; }
 .guide-faq details { padding: 14px 0; border-bottom: 1px solid #19231f35; }
 .guide-faq summary { font-weight: 700; cursor: pointer; }
@@ -165,7 +184,7 @@ nav a { text-decoration: none; }
   .wrap { width: min(100% - 34px, 580px); }
   .topbar { height: 70px; }
   nav { gap: 13px; }
-  nav > a:first-child:not(:only-child) { display: none; }
+  .topbar nav > a:first-child:not(:only-child) { display: none; }
   .nav-pill { padding: 9px 12px; font-size: 12px; }
   .hero { grid-template-columns: 1fr; gap: 0; padding-block: 24px; }
   .hero h1 { font-size: clamp(43px, 10vw, 62px); }
@@ -186,16 +205,20 @@ nav a { text-decoration: none; }
   .path-card strong { font-size: 22px; }
   .odd-gift { grid-template-columns: minmax(0, 1fr); margin-top: 23px; }
   .odd-gift p { font-size: 15px; }
-  .urgent-link { align-items: flex-start; flex-direction: column; gap: 8px; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 4px; }
   .guide-main { padding-top: 35px; }
   .guide-hero { padding-top: 26px; }
   .guide-hero h1 { font-size: clamp(36px, 9vw, 57px); overflow-wrap: anywhere; }
   .guide-hero p { font-size: 16px; }
-  .guide-content { grid-template-columns: 1fr; gap: 25px; }
-  .guide-aside { position: static; }
+  .guide-content { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .guide-aside { position: static; transform: none; }
   .guide-ideas { grid-template-columns: 1fr; }
   .guide-content h2 { font-size: 30px; }
+}
+
+@media (max-width: 480px) {
+  .seasonal-links { grid-template-columns: 1fr; }
+  .guide-table th, .guide-table td { padding: 8px 6px; font-size: 14px; }
 }
 
 @media (max-width: 360px) {

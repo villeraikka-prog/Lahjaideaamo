@@ -13,19 +13,24 @@
   <meta property="og:title" content="Mitä lahjaksi? | Lahjaideaamo">
   <meta property="og:description" content="Valitse aihe ja budjetti, niin saat kolme lahjaideaa.">
   <meta property="og:url" content="https://lahjaideaamo.vercel.app/">
-  <meta property="og:image" content="https://lahjaideaamo.vercel.app/ideaamo-kansi.svg">
+  <meta property="og:image" content="https://lahjaideaamo.vercel.app/ideaamo-kansi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Lahjaideaamon värikkäät ideakortit">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://lahjaideaamo.vercel.app/ideaamo-kansi.svg">
+  <meta name="twitter:image" content="https://lahjaideaamo.vercel.app/ideaamo-kansi.jpg">
   <link rel="icon" href="ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Lahjaideaamo","url":"https://lahjaideaamo.vercel.app/","inLanguage":"fi-FI"}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#valitsin">Siirry lahjavalitsimeen</a>
   <header class="topbar wrap">
     <a class="brand" href="./" aria-label="Lahjaideaamo, etusivu"><span class="brand-stamp" aria-hidden="true">L!</span><span>LAHJA<span class="brand-ink">IDEAAMO</span></span></a>
-    <nav aria-label="Päänavigaatio"><a href="#ideapolut">Lahjaoppaat</a></nav>
+    <nav aria-label="Päänavigaatio"><a href="joululahjaideat/">Joululahjat 2026</a></nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -102,14 +107,26 @@
 
     <section class="paths wrap" id="ideapolut" aria-labelledby="paths-title">
       <div class="section-heading path-heading"><h2 id="paths-title">Lahjaoppaat</h2></div>
-      <a class="urgent-link" href="viime-hetken-lahja/"><span><strong>Juhlat tänään tai huomenna?</strong><span>Kuusi lahjaa, jotka ehdit järjestää tänään.</span></span><b>Viime hetken lahjat</b></a>
+      <section class="holiday-guides" aria-labelledby="holiday-title">
+        <h3 id="holiday-title"><a href="joululahjaideat/">Joululahjaideat 2026</a></h3>
+        <p>Valitse opas budjetin, saajan tai käytettävissä olevan ajan mukaan.</p>
+        <ul class="seasonal-links">
+          <li><a href="joululahja-alle-20-euroa/">Joululahjat alle 20 €</a></li>
+          <li><a href="pikkujoululahja/">Pikkujoululahjat ja Secret Santa</a></li>
+          <li><a href="itse-tehty-joululahja/">Itse tehdyt joululahjat</a></li>
+          <li><a href="aineeton-joululahja/">Aineettomat joululahjat</a></li>
+          <li><a href="joululahja-isovanhemmille/">Joululahjat isovanhemmille</a></li>
+          <li><a href="viime-hetken-lahja/">Viime hetken joululahjat</a></li>
+        </ul>
+      </section>
+      <h3 class="subheading">Lahjat harrastuksen mukaan</h3>
       <div class="path-grid">
         <a class="path-card path-orange" href="retkeilijalle/"><span class="path-icon" aria-hidden="true">⛰</span><strong>Lahjat retkeilijälle</strong><span class="path-link">Retkieväitä ja varusteita</span></a>
         <a class="path-card path-blue" href="kokkaajalle/"><span class="path-icon" aria-hidden="true">🍋</span><strong>Lahjat kotikokille</strong><span class="path-link">Raaka-aineita ja kokkausiltoja</span></a>
         <a class="path-card path-pink" href="musiikinystavalle/"><span class="path-icon" aria-hidden="true">♫</span><strong>Lahjat musiikinystävälle</strong><span class="path-link">Levyjä ja keikkoja</span></a>
         <a class="path-card path-green" href="lukijalle/"><span class="path-icon" aria-hidden="true">▤</span><strong>Lahjat lukijalle</strong><span class="path-link">Kirjoja ja lukurauhaa</span></a>
         <a class="path-card path-lilac" href="puutarhurille/"><span class="path-icon" aria-hidden="true">✿</span><strong>Lahjat puutarhurille</strong><span class="path-link">Siemeniä ja taimistoretkiä</span></a>
-        <a class="path-card path-yellow" href="joululahjaideat/"><span class="path-icon" aria-hidden="true">✳</span><strong>Joululahjat harrastajalle</strong><span class="path-link">Ideoita neljälle budjetille</span></a>
+        <a class="path-card path-yellow" href="lahja-kahvin-ystavalle/"><span class="path-icon" aria-hidden="true">☕</span><strong>Lahjat kahvin ystävälle</strong><span class="path-link">Kahvi ja välineet keittotavan mukaan</span></a>
       </div>
       <aside class="odd-gift"><p>Onko hän sanonut, ettei tarvitse mitään? Varaa pöytä, tarjoa apua muutossa tai kokoa kuvia yhteiseltä reissulta.</p><a href="lahja-ihmiselle-jolla-on-kaikkea/">Lisää ideoita ihmiselle, jolla on jo kaikkea</a></aside>
     </section>

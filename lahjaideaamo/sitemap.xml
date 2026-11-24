@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lahjaideaamo.vercel.app/</loc><lastmod>2026-11-23</lastmod><priority>1.0</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/retkeilijalle/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/kokkaajalle/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/musiikinystavalle/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/lukijalle/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/puutarhurille/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/joululahjaideat/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/lahja-ihmiselle-jolla-on-kaikkea/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://lahjaideaamo.vercel.app/viime-hetken-lahja/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://lahjaideaamo.vercel.app/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/retkeilijalle/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/kokkaajalle/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/musiikinystavalle/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/lukijalle/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/puutarhurille/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/joululahjaideat/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/lahja-ihmiselle-jolla-on-kaikkea/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/viime-hetken-lahja/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/joululahja-alle-20-euroa/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/pikkujoululahja/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/aineeton-joululahja/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/itse-tehty-joululahja/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/joululahja-isovanhemmille/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://lahjaideaamo.vercel.app/lahja-kahvin-ystavalle/</loc><lastmod>2026-11-24</lastmod></url>
 </urlset>
