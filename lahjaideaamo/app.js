@@ -200,12 +200,92 @@
       ['Lippu ja ruokailu samalle illalle','Sopikaa päivämäärä ensin. Varaa pöytä läheltä tapahtumapaikkaa niin, että ehditte syödä rauhassa.']
     ]
   ];
+  // Each pair belongs to the same budget as the matching pair in the original catalog.
+  const extraCatalog = {
+    retkeily: [
+      ['Kartta ja taukopaikat', 'Tulosta lähikohteen kartta. Merkitse lyhyt reitti, laavu ja kaksi mahdollista retkipäivää.', 'Kutsu tänään'],
+      ['Rakkolaastarit retkireppuun', 'Valitse pieni pakkaus kantapäille ja varpaille. Tarkista lähimmän apteekin aukiolo.', 'Nouto, jos saatavilla'],
+      ['Vedenpitävä karttatasku', 'Tarkista, että saajan paperikartta mahtuu taitettuna taskuun. Katso myymäläsaatavuus ennen lähtöä.', 'Nouto, jos saatavilla'],
+      ['Kuivapussi vaihtovaatteille', 'Pieneen pussiin mahtuvat sukat ja kuiva paita. Valitse koko sen mukaan, tekeekö saaja päiväretkiä vai pidempiä reissuja.'],
+      ['Retkikeittimen kattila', 'Selvitä mitä keitintä saaja käyttää ja mieti, kokkaako hän yleensä yhdelle vai kahdelle.'],
+      ['Maastokartan ja kompassin harjoitusretki', 'Sopikaa päivä ja varatkaa budjetti karttaan, kompassiin ja eväisiin. Lähetä reittiehdotus tänään.', 'Kutsu tänään'],
+      ['Vaellussauvat', 'Selvitä, mahtuvatko sauvat pakattuna hänen reppuunsa ja tarvitseeko hän talvelle leveämmät sommat.'],
+      ['Yö varaustuvassa', 'Valitse reitti, joka sopii molemmille, ja tarkista varausehdot. Anna tänään kutsu ja kaksi mahdollista viikonloppua.', 'Kutsu tänään']
+    ],
+    kahvi: [
+      ['Suodatinpaperit hänen keittimeensä', 'Tarkista suodattimen malli ja koko. Lisää mukaan kortti ja ehdotus siitä, milloin keitätte seuraavat kahvit.', 'Nouto, jos saatavilla'],
+      ['Kahvi ja leipomon korvapuusti', 'Valitse tuore pulla ja hänen juomaansa kahvia. Jos leipomo on kiinni, tee kutsu yhteisille kahveille.', 'Nouto tai kutsu'],
+      ['Kaksi pientä kahvipussia sokkomaisteluun', 'Pyydä kaksi erilaista paahtoa samalle keittotavalle. Merkitse pussit A:lla ja B:llä. Tarkista, saako ne noudettua tänään.', 'Nouto, jos saatavilla'],
+      ['Termomuki työmatkalle', 'Mittaa, mahtuuko muki auton telineeseen tai keittimen alle. Tarkista, voiko kannen purkaa pesua varten.'],
+      ['Pieni kahvivaaka', 'Varmista, että saajan pannu mahtuu vaa’alle. Jos vaaka tulee espressokoneelle, mittaa kupin ja suuttimen väli.'],
+      ['Paahtimon sähköinen lahjakortti', 'Valitse paahtimo, jonka kahvia saa noudettua tai tilattua saajan kotiin. Varmista, että koodi toimitetaan sähköpostitse.', 'Sähköinen'],
+      ['Säädettävä vedenkeitin teen ystävälle', 'Tarkista kannun tilavuus ja lämmön säätö. Sopii saajalle, joka vaihtaa usein eri teelaatujen välillä.'],
+      ['Kahvin maistelukurssi kahdelle', 'Varmista, että kurssi sopii molempien tasolle. Lähetä tänään kutsu ja päätä ajankohta yhdessä.', 'Kutsu tänään']
+    ],
+    lautapelit: [
+      ['Oma tietovisa peliporukalle', 'Kirjoita 10 kysymystä yhteisistä reissuista tai peleistä. Tee vastauslaput valmiiksi ja lähetä porukalle kutsu.', 'Itse tehty'],
+      ['Noppasetti tai korttipakka', 'Tarkista, kaipaako porukka tavallisia noppia, roolipelin noppia vai isokokoisia pelikortteja. Katso myymäläsaldo.', 'Nouto, jos saatavilla'],
+      ['Peli nimenomaan kahdelle', 'Etsi peli, jonka säännöt on tehty kahdelle. Tarkista erän kesto ja nouto ennen kuin lähdet kauppaan.', 'Nouto, jos saatavilla'],
+      ['Korttisuojat suosikkipeliin', 'Selvitä kaikkien korttien koot ja määrät. Huomioi, etteivät suojatut kortit aina mahdu vanhaan lokeroon.'],
+      ['Pelin osien järjestelijä', 'Valitse juuri hänen pelipainokseensa sopiva lokerikko. Mieti, nopeuttaako se peliin valmistautumista.'],
+      ['Lautapelikahvilailta', 'Sopikaa pöytä, pelit ja tarjottavat. Anna tänään kutsu, jossa on paikka ja kaksi iltaehdotusta.', 'Kutsu tänään'],
+      ['Kampanjapeli samalle porukalle', 'Tarkista, voiko porukka sitoutua useaan pelikertaan ja löytyykö samasta pelistä saajalle mieluisa kieli.'],
+      ['Peliviikonloppu ja yhteinen mökkikassa', 'Kysy ensin porukan kiinnostus. Anna tänään oma osuutesi lahjaksi kutsukortissa ja jakakaa muut kulut etukäteen.', 'Kutsu tänään']
+    ],
+    elamykset: [
+      ['Omatoiminen arkkitehtuurikävely', 'Valitse kolme kiinnostavaa rakennusta läheltä. Tee kartta ja lue etukäteen yksi tarina kustakin kohteesta.', 'Itse tehty'],
+      ['Katuruokakierros yhdellä annoksella', 'Etsi kaksi kiinnostavaa paikkaa ja päätä, mistä jaatte yhden annoksen. Tarkista aukiolo ja ruokarajoitteet.', 'Kutsu tänään'],
+      ['Uimahalli ja lämmin juoma', 'Katso aukiolo ja paljonko kaksi sisäänpääsyä maksaa. Anna kutsu tänään, jos yhteinen päivä on vielä avoin.', 'Kutsu tänään'],
+      ['Kuvauskävely ja paperikuvat', 'Valitkaa teema ja kaksi reittiä. Lahjaan kuuluu muutaman onnistuneen kuvan tulostus.'],
+      ['Katsomopaikka paikalliseen otteluun', 'Tarkista istumapaikka, kulkuyhteydet ja se, saako lipun sähköisenä. Varmista että peli-ilta sopii saajalle.', 'Sähköinen'],
+      ['Kokeilutunti tanssikoulussa', 'Valitse alkeiskerta ja kysy, voiko osallistua ilman omaa paria. Anna tänään kutsu ja sopikaa päivä myöhemmin.', 'Kutsu tänään'],
+      ['Opastettu ruokakierros', 'Tarkista kieli, ruokarajoitteet ja kuinka paljon ohjelmassa kävellään. Valitse aika vasta, kun se sopii saajalle.'],
+      ['Päiväretki junalla uuteen kaupunkiin', 'Suunnittele meno, paluuaika ja yksi varsinainen kohde. Anna tänään kutsu, jossa on kaksi sopivaa päivää.', 'Kutsu tänään']
+    ]
+  };
+
+  // The numbers below refer to positions in the original catalog, starting from zero.
+  const quickCatalog = {
+    retkeily: {0:'Itse tehty', 1:'Itse tehty', 2:'Nouto, jos saatavilla', 4:'Nouto, jos saatavilla'},
+    ruoka: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Sähköinen'},
+    musiikki: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 3:'Kutsu tänään', 5:'Sähköinen'},
+    kirjat: {0:'Itse tehty', 1:'Itse tehty', 2:'Nouto, jos saatavilla', 3:'Sähköinen', 5:'Sähköinen', 6:'Sähköinen'},
+    puutarha: {1:'Itse tehty', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'},
+    korut: {0:'Kutsu tänään', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
+    pelaaminen: {0:'Itse tehty', 1:'Sähköinen', 3:'Sähköinen'},
+    liikunta: {0:'Itse tehty', 2:'Nouto, jos saatavilla', 3:'Kutsu tänään', 7:'Kutsu tänään'},
+    kahvi: {1:'Nouto, jos saatavilla', 2:'Kutsu tänään'},
+    vaatteet: {1:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
+    kauneus: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 5:'Sähköinen', 7:'Kutsu tänään'},
+    lautapelit: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
+    koti: {1:'Nouto, jos saatavilla', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
+    lemmikit: {0:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'},
+    elamykset: {0:'Kutsu tänään', 1:'Sähköinen', 5:'Sähköinen', 7:'Kutsu tänään'},
+    kalastus: {0:'Itse tehty', 1:'Itse tehty', 2:'Nouto, jos saatavilla', 5:'Sähköinen', 7:'Kutsu tänään'},
+    askartelu: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 3:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'}
+  };
+  const quickWildcard = [
+    ['Itse tehty', 'Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään'],
+    ['Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Kutsu tänään'],
+    ['Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään'],
+    ['Kutsu tänään', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään']
+  ];
+  const quickInstructions = {
+    'Itse tehty': 'Kokoa lahja tänään siitä, mitä sinulla on valmiina.',
+    'Kutsu tänään': 'Anna tänään kutsu ja ehdota kahta päivää, jolloin lahjan voi käyttää.',
+    'Nouto, jos saatavilla': 'Tarkista myymäläsaldo ja aukiolo ennen lähtöä.',
+    'Sähköinen': 'Valitse sähköinen toimitus ja tarkista, milloin koodi tai lippu saapuu.'
+  };
   const form = document.querySelector('#gift-form');
   const results = document.querySelector('#tulokset');
   const grid = document.querySelector('#idea-results');
   const title = document.querySelector('#results-title');
   const kicker = document.querySelector('#results-kicker');
   const shuffleButton = document.querySelector('#shuffle-button');
+  const todayFilter = document.querySelector('#today-filter');
+  const todayNote = document.querySelector('#today-note');
+  const moreButton = document.querySelector('#more-button');
+  const allIdeasNote = document.querySelector('#all-ideas-note');
   const copyButton = document.querySelector('#copy-button');
   const status = document.querySelector('#result-status');
   const copyFallback = document.querySelector('#copy-fallback');
@@ -214,29 +294,42 @@
   const colors = ['card-coral', 'card-lilac', 'card-yellow'];
   let selection;
   let rotation = 0;
+  let visibleCount = 3;
   let lastSelection = [];
+  let ideaCount = 0;
 
-  function makeIdea([title, text], priceIndex, icon, kind) {
+  function makeIdea([title, text], priceIndex, icon, kind, mode, instruction = '') {
     const [low, high] = priceRanges[priceIndex];
-    return {title, text, price: 'noin ' + low + '–' + high + ' €', icon, kind};
+    return {title, text: instruction ? text + ' ' + instruction : text, price: 'noin ' + low + '–' + high + ' €', icon, kind, mode};
   }
 
-  function selectIdeas({interest, budget}, offset) {
+  function selectIdeas({interest, budget, today}, offset) {
     const tier = bands.indexOf(budget);
     const start = tier * 2;
-    const extras = wildcard[tier].map((idea, index) =>
-      makeIdea(idea, start + index % 2, '✳', 'Yllätysidea')
-    );
+    const extras = wildcard[tier].map((idea, index) => {
+      const mode = quickWildcard[tier][index];
+      return makeIdea(idea, start + index % 2, '✳', 'Yllätysidea', mode, today ? quickInstructions[mode] : '');
+    });
+    const orderedExtras = [...extras.slice(offset), ...extras.slice(0, offset)];
 
     if (interest === 'yllata') {
-      return [...extras.slice(offset), ...extras.slice(0, offset)].slice(0, 3);
+      return orderedExtras;
     }
 
     const group = catalog[interest];
+    const originals = group.items.slice(start, start + 2).map((idea, index) => {
+      const mode = quickCatalog[interest]?.[start + index];
+      return makeIdea(idea, start + index, group.icon, 'Harrastukseen', mode, today ? quickInstructions[mode] : '');
+    });
+    const additions = (extraCatalog[interest] || []).slice(start, start + 2).map((idea, index) =>
+      makeIdea(idea, start + index, group.icon, 'Harrastukseen', idea[2])
+    );
+    const targeted = today ? [...originals, ...additions].filter(idea => idea.mode) : [...originals, ...additions];
     return [
-      makeIdea(group.items[start], start, group.icon, 'Harrastukseen'),
-      makeIdea(group.items[start + 1], start + 1, group.icon, 'Harrastukseen'),
-      extras[offset]
+      ...targeted.slice(0, 2),
+      orderedExtras[0],
+      ...targeted.slice(2),
+      ...orderedExtras.slice(1)
     ];
   }
 
@@ -245,24 +338,37 @@
     url.searchParams.set('aihe', selection.interest);
     url.searchParams.set('budjetti', String(selection.budget));
     url.searchParams.delete('tilanne');
+    if (selection.today) url.searchParams.set('tanaan', '1');
+    else url.searchParams.delete('tanaan');
     if (rotation) url.searchParams.set('vaihto', String(rotation));
     else url.searchParams.delete('vaihto');
+    if (visibleCount > 3) url.searchParams.set('maara', String(visibleCount));
+    else url.searchParams.delete('maara');
     return url;
   }
 
   function render() {
-    const {interest, budget} = selection;
-    lastSelection = selectIdeas(selection, rotation);
-    title.textContent = interest === 'yllata' ? 'Kolme yllätysideaa' : 'Lahjaideoita ' + catalog[interest].audience;
-    kicker.textContent = budgetLabels[budget];
+    const {interest, budget, today} = selection;
+    const ideas = selectIdeas(selection, rotation);
+    ideaCount = ideas.length;
+    visibleCount = Math.min(visibleCount, ideaCount);
+    lastSelection = ideas.slice(0, visibleCount);
+    if (interest === 'yllata') title.textContent = visibleCount === 3 ? 'Kolme yllätysideaa' : 'Yllätysideat';
+    else if (today && !ideas.some(idea => idea.kind === 'Harrastukseen')) title.textContent = 'Yleisiä lahjaideoita tänään';
+    else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
+    kicker.textContent = budgetLabels[budget] + (today ? ' · Tänään' : '');
     grid.innerHTML = lastSelection.map((idea, index) =>
-      '<article class="result-card ' + colors[index] + '">' +
-        '<span class="result-index">' + idea.kind + '</span>' +
-        '<h4>' + idea.title + '</h4><p>' + idea.text + '</p>' +
+      '<article class="result-card ' + colors[index % colors.length] + '">' +
+        '<span class="result-index">' + (today ? idea.kind + ' · ' + idea.mode : idea.kind) + '</span>' +
+        '<h4 tabindex="-1">' + idea.title + '</h4><p>' + idea.text + '</p>' +
         '<div class="result-bottom"><span>' + idea.price + '</span><span aria-hidden="true">' + idea.icon + '</span></div>' +
       '</article>'
     ).join('');
     shuffleButton.textContent = interest === 'yllata' ? 'Vaihda ehdotuksia' : 'Vaihda yllätysidea';
+    shuffleButton.hidden = today;
+    todayNote.hidden = !today;
+    moreButton.hidden = visibleCount >= ideaCount;
+    allIdeasNote.hidden = !moreButton.hidden;
     copyButton.textContent = copyLabel;
     copyFallback.hidden = true;
     status.textContent = '';
@@ -272,8 +378,9 @@
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    selection = {interest: data.get('interest'), budget: Number(data.get('budget'))};
+    selection = {interest: data.get('interest'), budget: Number(data.get('budget')), today: data.get('today') === '1'};
     rotation = 0;
+    visibleCount = 3;
     render();
     const url = selectionUrl();
     url.hash = 'tulokset';
@@ -288,6 +395,16 @@
     render();
     history.replaceState(null, '', selectionUrl());
     status.textContent = 'Uusi yllätysidea: ' + lastSelection[2].title;
+  });
+
+  moreButton.addEventListener('click', () => {
+    const previousCount = visibleCount;
+    visibleCount = Math.min(visibleCount + 3, ideaCount);
+    render();
+    history.replaceState(null, '', selectionUrl());
+    grid.querySelectorAll('h4')[previousCount]?.focus();
+    status.textContent = 'Näytetään ' + visibleCount + ' ideaa. ' +
+      (moreButton.hidden ? allIdeasNote.textContent : '');
   });
 
   copyButton.addEventListener('click', async () => {
@@ -314,16 +431,21 @@
   const interestOption = [...form.elements.interest].find(option => option.value === queryInterest);
   const queryBudget = Number(query.get('budjetti'));
   const budget = bands.includes(queryBudget) ? queryBudget : 35;
+  todayFilter.checked = query.get('tanaan') === '1';
   form.elements.budget.value = String(budget);
   form.hidden = false;
 
   if (interestOption) {
     interestOption.checked = true;
-    selection = {interest: queryInterest, budget};
+    selection = {interest: queryInterest, budget, today: todayFilter.checked};
     const offset = Number(query.get('vaihto'));
     const extraCount = wildcard[bands.indexOf(budget)].length;
-    rotation = Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+    rotation = !selection.today && Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+    const requestedCount = Number(query.get('maara'));
+    if (Number.isSafeInteger(requestedCount) && requestedCount > 3) visibleCount = requestedCount;
     render();
     if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   }
+  const month = new Intl.DateTimeFormat('fi-FI', {timeZone: 'Europe/Helsinki', month: 'numeric'}).format(new Date());
+  document.querySelector('#holiday-guides').open = Number(month) >= 11;
 })();
