@@ -63,6 +63,19 @@
 .voucher-message:empty { border-bottom: 1px solid currentColor; }
 .voucher-help a { color: #232db5; text-underline-offset: 4px; }
 
+@media screen and (min-width: 860px) {
+  .voucher-page .guide-main {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .voucher-page .guide-main > * { grid-column: 1 / -1; }
+  .voucher-page .guide-main > .voucher-editor { grid-column: 1; }
+  .voucher-editor:not([hidden]) ~ .voucher-preview { grid-column: 2; }
+}
+
 @media screen and (max-width: 430px) {
   .voucher-names { grid-template-columns: minmax(0, 1fr); }
 }
