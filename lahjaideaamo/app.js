@@ -447,5 +447,8 @@
     if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   }
   const month = new Intl.DateTimeFormat('fi-FI', {timeZone: 'Europe/Helsinki', month: 'numeric'}).format(new Date());
-  document.querySelector('#holiday-guides').open = Number(month) >= 11;
+  const christmasSeason = Number(month) >= 11;
+  document.querySelector('#holiday-guides').open = christmasSeason;
+  const holidayShortcut = document.querySelector('#holiday-shortcut');
+  if (holidayShortcut) holidayShortcut.hidden = !christmasSeason;
 })();
