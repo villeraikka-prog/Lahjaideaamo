@@ -1,0 +1,50 @@
+.draw-panel {
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fff9ed;
+  border: 1px solid var(--ink);
+}
+
+.guide-content .draw-panel h2 { margin: 0 0 1rem; }
+
+.draw-panel label { display: block; margin-bottom: .5rem; font-weight: 700; }
+
+.draw-panel textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.draw-panel button { max-width: 100%; white-space: normal; }
+
+.draw-panel p { margin: .75rem 0; }
+
+.draw-panel h3,
+#draw-recipient {
+  margin: .75rem 0 1.25rem;
+  font: 700 clamp(1.4rem, 4vw, 2rem)/1.2 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+#draw-recipient {
+  padding: 1rem;
+  background: #f1dfaf;
+  border-left: 4px solid var(--tomato);
+}
+
+.draw-panel .draw-error { color: #971e18; font-weight: 700; }
+
+.draw-panel .draw-reset {
+  padding: .75rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
