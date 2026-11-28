@@ -200,7 +200,7 @@
       ['Lippu ja ruokailu samalle illalle','Sopikaa päivämäärä ensin. Varaa pöytä läheltä tapahtumapaikkaa niin, että ehditte syödä rauhassa.', ["elamys"], "Laske liput, ruokailu ja matkat samaan budjettiin ennen varaamista."]
     ]
   ];
-  // Each pair belongs to the same budget as the matching pair in the original catalog.
+  // Extra ideas use the budget slots of the original catalog. A category can fill only the slots it needs.
   const extraCatalog = {
     retkeily: [
       ['Kartta ja taukopaikat', 'Tulosta lähikohteen kartta. Merkitse lyhyt reitti, laavu ja kaksi mahdollista retkipäivää.', ["itse"], "Anna vain sellainen reitti, jonka kunto ja vuodenaika sopivat saajalle.", 'Kutsu tänään'],
@@ -212,6 +212,12 @@
       ['Vaellussauvat', 'Selvitä, mahtuvatko sauvat pakattuna hänen reppuunsa ja tarvitseeko hän talvelle leveämmät sommat.', ["esine"], "Jätä väliin, jos et tiedä saajan pituutta tai kiinnitystapaa reppuun."],
       ['Yö varaustuvassa', 'Valitse reitti, joka sopii molemmille, ja tarkista varausehdot. Anna tänään kutsu ja kaksi mahdollista viikonloppua.', ["elamys"], "Tarkista vuodenajan varusteet ja tuvan majoitusehdot ennen varausta.", 'Kutsu tänään']
     ],
+    liikunta: {
+      4: ['Suosikkijoukkueen retropaita', 'Valitse jalkapallofanille paita kaudelta, jonka hän muistaa. Vanha vieraspaita voi osua paremmin kuin tämän kauden pelipaita.', ["esine"], 'Tarkista kokotaulukko, toimitusaika ja kokonaishinta Suomeen ennen tilaamista.', undefined, {
+        label: 'Katso retropaidat FansJerseyHubista (mainoslinkki)',
+        url: 'https://www.awin1.com/cread.php?awinmid=126139&awinaffid=3170904&clickref=lahjavalitsin&ued=https%3A%2F%2Ffansjerseyhub1.com%2Fcollections%2Fretro-jerseys'
+      }]
+    },
     kahvi: [
       ['Suodatinpaperit hänen keittimeensä', 'Tarkista suodattimen malli ja koko. Lisää mukaan kortti ja ehdotus siitä, milloin keitätte seuraavat kahvit.', ["esine"], "Jos et tiedä keittimen mallia, älä arvaa paperin muotoa.", 'Nouto, jos saatavilla'],
       ['Kahvi ja leipomon korvapuusti', 'Valitse tuore pulla ja hänen juomaansa kahvia. Jos leipomo on kiinni, tee kutsu yhteisille kahveille.', ["syotava"], "Tarkista allergiat ja se, ehtiikö saaja syödä pullan tuoreena.", 'Nouto tai kutsu'],
@@ -317,9 +323,9 @@
   let lastSelection = [];
   let ideaCount = 0;
 
-  function makeIdea([title, text, types, note], id, priceIndex, icon, kind, mode) {
+  function makeIdea([title, text, types, note, , link], id, priceIndex, icon, kind, mode) {
     const [low, high] = priceRanges[priceIndex];
-    return {id, title, text, types, note, price: 'noin ' + low + '–' + high + ' €', icon, kind, mode};
+    return {id, title, text, types, note, price: 'noin ' + low + '–' + high + ' €', tier: Math.floor(priceIndex / 2), icon, kind, mode, link};
   }
 
   // Idea IDs are shared in links. Keep each existing entry in the same slot.
@@ -335,8 +341,8 @@
       ...group.items.map((idea, index) => makeIdea(
         idea, interest + '-' + index, index, group.icon, 'Harrastukseen', quickCatalog[interest]?.[index]
       )),
-      ...(extraCatalog[interest] || []).map((idea, index) => makeIdea(
-        idea, interest + '-lisa-' + index, index, group.icon, 'Harrastukseen', idea[4]
+      ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
+        idea, interest + '-lisa-' + slot, Number(slot), group.icon, 'Harrastukseen', idea[4]
       ))
     ]
   ]));
@@ -360,11 +366,7 @@
     if (interest === 'yllata' && !type) return ordered;
 
     const groups = interest === 'yllata' ? Object.values(themedIdeas) : [themedIdeas[interest]];
-    const start = tier * 2;
-    const targeted = groups.flatMap(group => [
-      ...group.slice(start, start + 2),
-      ...group.slice(8 + start, 8 + start + 2)
-    ]).filter(matches);
+    const targeted = groups.flat().filter(idea => idea.tier === tier && matches(idea));
 
     return [...targeted.slice(0, 2), ...ordered.slice(0, 1), ...targeted.slice(2), ...ordered.slice(1)];
   }
@@ -392,6 +394,12 @@
       '">' + (saved ? 'Tallennettu' : 'Tallenna') + '</button>';
   }
 
+  function shoppingLink(idea) {
+    if (!idea.link) return '';
+    return '<p><a href="' + idea.link.url.replaceAll('&', '&amp;') +
+      '" rel="sponsored">' + idea.link.label + '</a></p>';
+  }
+
   function renderFavorites() {
     const ids = sharedIds.length ? sharedIds : savedIds;
     favorites.hidden = ids.length === 0;
@@ -404,7 +412,7 @@
     favoritesList.innerHTML = ids.map(id => {
       const idea = ideasById.get(id);
       return '<li><div><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
-        '<p>' + idea.text + ' ' + idea.note + '</p></div>' + saveButton(idea) + '</li>';
+        '<p>' + idea.text + ' ' + idea.note + '</p>' + shoppingLink(idea) + '</div>' + saveButton(idea) + '</li>';
     }).join('');
     if (sharedIds.length) {
       const ownUrl = new URL(location.href);
@@ -462,7 +470,7 @@
       return '<article class="result-card ' + colors[index % colors.length] + '">' +
         '<span class="result-index">' + (today ? idea.kind + ' · ' + idea.mode : idea.kind) + '</span>' +
         '<h4 tabindex="-1">' + idea.title + '</h4><p>' + text + '</p>' +
-        '<p class="idea-check"><strong>Hyvä tietää</strong> ' + idea.note + '</p>' +
+        '<p class="idea-check"><strong>Hyvä tietää</strong> ' + idea.note + '</p>' + shoppingLink(idea) +
         '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
       '</article>';
     }).join('');
