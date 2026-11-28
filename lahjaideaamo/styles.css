@@ -191,6 +191,7 @@ nav a { text-decoration: none; }
 .guide-idea span { color: #53594e; font: 13px var(--mono); }
 .guide-idea h3 { margin: 12px 0 7px; font: 700 21px/1.05 var(--serif); }
 .guide-idea p { margin: 0; color: #4e564c; font-size: 16px; line-height: 1.5; }
+.guide-content .shopping-option { margin: 10px 0 0; }
 .guide-aside { position: sticky; top: 20px; align-self: start; padding: 20px; background: var(--yellow); transform: rotate(1deg); }
 .guide-aside h2 { margin: 13px 0; font-size: 24px; }
 .guide-aside a { font-weight: 800; text-underline-offset: 3px; }
