@@ -49,7 +49,10 @@
 
     <section class="finder-section" id="valitsin" aria-labelledby="finder-title" tabindex="-1">
       <div class="wrap finder-wrap">
-        <h2 id="finder-title">Lahjavalitsin</h2>
+        <div class="finder-heading">
+          <h2 id="finder-title">Lahjavalitsin</h2>
+          <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
+        </div>
         <noscript><p>Lahjavalitsin tarvitsee JavaScriptin. <a href="#ideapolut">Selaa lahjaoppaita</a> ilman valitsinta.</p></noscript>
         <form class="finder" id="gift-form" hidden>
           <fieldset class="filter-block">
@@ -85,11 +88,22 @@
                 <label><input type="radio" name="budget" value="150"><span>Yli 75 €</span></label>
               </div>
             </fieldset>
+            <label class="type-option" for="gift-type">Lahjatyyppi
+              <select id="gift-type" name="type">
+                <option value="">Kaikki tyypit</option>
+                <option value="esine">Tavara</option>
+                <option value="elamys">Elämys</option>
+                <option value="syotava">Syötävä tai juotava</option>
+                <option value="aineeton">Aikaa tai apua</option>
+                <option value="itse">Itse tehty</option>
+                <option value="kortti">Lahjakortti</option>
+              </select>
+            </label>
             <label class="today-option">
               <input id="today-filter" type="checkbox" name="today" value="1">
               <span>Tarvitsen lahjan tänään</span>
             </label>
-            <button class="button button-lime" type="submit">Näytä 3 lahjaideaa <span aria-hidden="true">✳</span></button>
+            <button class="button button-lime" type="submit">Näytä lahjaideat <span aria-hidden="true">✳</span></button>
           </div>
         </form>
 
@@ -99,8 +113,12 @@
             <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
           </div>
           <div class="idea-grid" id="idea-results"></div>
+          <div class="result-empty" id="result-empty" hidden>
+            <p>Vaihda lahjatyyppiä tai budjettia, niin saat lisää vaihtoehtoja.</p>
+            <button class="shuffle-button" id="clear-type" type="button">Näytä kaikki lahjatyypit</button>
+          </div>
           <p class="today-note" id="today-note" hidden>Voit antaa lahjan tai kutsun tänään. Tarkista sähköisen lahjan toimitustapa ja noudon saatavuus ennen ostoa.</p>
-          <p class="price-note">Hinnat ovat arvioita.</p>
+          <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
           <div class="result-actions">
             <button id="more-button" class="button button-lime" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
             <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
@@ -112,6 +130,17 @@
             <textarea id="copy-text" rows="5" readonly></textarea>
           </div>
         </section>
+        <section class="favorites" id="suosikit" aria-labelledby="favorites-title" hidden>
+          <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
+          <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
+          <ul class="favorites-list" id="favorites-list"></ul>
+          <button class="copy-button" id="copy-favorites" type="button">Kopioi listan linkki</button>
+          <div class="copy-fallback" id="favorites-fallback" hidden>
+            <label for="favorites-link">Kopioi lista tästä osoitteesta.</label>
+            <textarea id="favorites-link" rows="2" readonly></textarea>
+          </div>
+        </section>
+        <p class="sr-only" id="favorites-status" role="status"></p>
       </div>
     </section>
 
@@ -133,6 +162,14 @@
         <li><a href="50-vuotislahja/">50-vuotislahja ja porukan yhteislahja</a></li>
         <li><a href="lahja-opettajalle/">Pieni lahja opettajalle tai päiväkodin aikuiselle</a></li>
         <li><a href="tulostettava-lahjakortti/">Tulostettava lahjakorttipohja</a></li>
+        <li><a href="yhteislahjalaskuri/">Yhteislahjalaskuri</a></li>
+        <li><a href="ystavanpaivalahja/">Pieni ystävänpäivälahja ystävälle</a></li>
+        <li><a href="aitienpaivalahja/">Äitienpäivälahjat äidille ja mummolle</a></li>
+        <li><a href="isanpaivalahja/">Isänpäivälahjat isälle ja vaarille</a></li>
+        <li><a href="kiitoslahja/">Pieni kiitoslahja auttajalle</a></li>
+        <li><a href="tuliaiset-kylaan/">Tuliaiset kylään</a></li>
+        <li><a href="lahja-vauvan-vanhemmille/">Viemisiä vauvan vanhemmille</a></li>
+        <li><a href="elakkeelle-jaamislahja/">Lahja eläkkeelle jäävälle</a></li>
       </ul>
       <h3 class="subheading" id="harrastukset">Lahjat harrastuksen mukaan</h3>
       <div class="path-grid">
@@ -145,6 +182,10 @@
         <a class="path-card path-pink" href="lahja-pelaajalle/"><span class="path-icon" aria-hidden="true">⌘</span><strong>Lahjat videopelaajalle</strong><span class="path-link">Lahjakortit, pelit ja yhteinen peli-ilta</span></a>
         <a class="path-card path-blue" href="lahja-lautapelaajalle/"><span class="path-icon" aria-hidden="true">♟</span><strong>Lahjat lautapelaajalle</strong><span class="path-link">Pelit kahdelle, perheelle tai isolle porukalle</span></a>
       </div>
+      <ul class="seasonal-links hobby-links">
+        <li><a href="lahja-kasityoharrastajalle/">Lahja neulojalle tai muulle käsityöharrastajalle</a></li>
+        <li><a href="lahja-koiranomistajalle/">Lahja koiranomistajalle</a></li>
+      </ul>
       <section class="holiday-guides" id="sesonki" aria-labelledby="holiday-title">
         <h3 id="holiday-title"><a href="joululahjaideat/">Joululahjaideat</a></h3>
         <details id="holiday-guides">
@@ -152,6 +193,7 @@
           <ul class="seasonal-links">
             <li><a href="joululahja-alle-20-euroa/">Joululahjat alle 20 €</a></li>
             <li><a href="joululahja-alle-50-euroa/">Joululahjat 20–50 €</a></li>
+            <li><a href="joululahja-50-100-euroa/">Joululahjat 50–100 € ja yli 100 €</a></li>
             <li><a href="joululahja-lapselle/">Joululahjat lapselle iän mukaan</a></li>
             <li><a href="joululahja-puolisolle/">Joululahjat puolisolle</a></li>
             <li><a href="joululahja-teinille/">Joululahjat teinille</a></li>
@@ -166,6 +208,6 @@
       </section>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="./"><span class="brand-stamp" aria-hidden="true">L!</span><span>LAHJA<span class="brand-ink">IDEAAMO</span></span></a><a href="#valitsin">Takaisin lahjavalitsimeen</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="./"><span class="brand-stamp" aria-hidden="true">L!</span><span>LAHJA<span class="brand-ink">IDEAAMO</span></span></a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
 </body>
 </html>
