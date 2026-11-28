@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lahjaideaamo.vercel.app/sitemap.xml
+Sitemap: https://lahjaideaamo.fi/sitemap.xml

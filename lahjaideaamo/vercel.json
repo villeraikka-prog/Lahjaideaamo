@@ -11,6 +11,28 @@
       "source": "/:guide/index.html",
       "destination": "/:guide/",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lahjaideaamo\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://lahjaideaamo.fi/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.lahjaideaamo\\.fi"
+        }
+      ],
+      "destination": "https://lahjaideaamo.fi/:path*",
+      "statusCode": 301
     }
   ]
 }
