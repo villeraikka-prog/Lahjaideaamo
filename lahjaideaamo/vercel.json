@@ -13,7 +13,7 @@
       "permanent": true
     },
     {
-      "source": "/:path(.*)",
+      "source": "/:path((?!robots\\.txt$).*)",
       "has": [
         {
           "type": "host",
