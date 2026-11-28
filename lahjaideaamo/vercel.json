@@ -13,25 +13,25 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "lahjaideaamo\\.vercel\\.app"
         }
       ],
-      "destination": "https://lahjaideaamo.fi/:path*",
+      "destination": "https://lahjaideaamo.fi/:path",
       "statusCode": 301
     },
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "www\\.lahjaideaamo\\.fi"
         }
       ],
-      "destination": "https://lahjaideaamo.fi/:path*",
+      "destination": "https://lahjaideaamo.fi/:path",
       "statusCode": 301
     }
   ]
