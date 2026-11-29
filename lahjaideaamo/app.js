@@ -286,7 +286,25 @@
     esine: 'Tavara', elamys: 'Elämys', syotava: 'Syötävä tai juotava',
     aineeton: 'Aikaa tai apua', itse: 'Itse tehty', kortti: 'Lahjakortti'
   };
+  const interestGuides = {
+    retkeily: ['retkeilijalle/', 'Lahja retkeilijälle'],
+    ruoka: ['kokkaajalle/', 'Lahja kotikokille'],
+    musiikki: ['musiikinystavalle/', 'Lahja musiikinystävälle'],
+    kirjat: ['lukijalle/', 'Lahja lukijalle'],
+    puutarha: ['puutarhurille/', 'Lahja puutarhurille'],
+    pelaaminen: ['lahja-pelaajalle/', 'Lahja videopelaajalle'],
+    liikunta: ['lahja-urheilijalle/', 'Lahja urheilijalle'],
+    kahvi: ['lahja-kahvin-ystavalle/', 'Lahja kahvin ystävälle'],
+    lautapelit: ['lahja-lautapelaajalle/', 'Lahja lautapelaajalle'],
+    koti: ['tupaantuliaislahja/', 'Tupaantuliaislahja'],
+    lemmikit: ['lahja-koiranomistajalle/', 'Lahja koiranomistajalle'],
+    elamykset: ['aineeton-lahja/', 'Aineettomat lahjat'],
+    kalastus: ['lahja-kalastajalle/', 'Lahja kalastajalle'],
+    askartelu: ['lahja-kasityoharrastajalle/', 'Lahja käsityöharrastajalle']
+  };
   const form = document.querySelector('#gift-form');
+  const finderLayout = document.querySelector('#finder-layout');
+  const finderGuide = document.querySelector('#finder-guide');
   const results = document.querySelector('#tulokset');
   const grid = document.querySelector('#idea-results');
   const title = document.querySelector('#results-title');
@@ -314,7 +332,6 @@
   const copyFavorites = document.querySelector('#copy-favorites');
   const favoritesFallback = document.querySelector('#favorites-fallback');
   const favoritesLink = document.querySelector('#favorites-link');
-  const colors = ['card-coral', 'card-lilac', 'card-yellow'];
   const storageKey = 'lahjaideaamo.suosikit.v1';
   const query = new URLSearchParams(location.search);
   let selection;
@@ -396,7 +413,7 @@
 
   function shoppingLink(idea) {
     if (!idea.link) return '';
-    return '<p><a href="' + idea.link.url.replaceAll('&', '&amp;') +
+    return '<p class="shopping-option"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
       '" rel="sponsored">' + idea.link.label + '</a></p>';
   }
 
@@ -460,17 +477,26 @@
     visibleCount = Math.min(visibleCount, ideaCount);
     lastSelection = ideas.slice(0, visibleCount);
     if (!ideaCount) title.textContent = 'Tällä rajauksella ei löytynyt ideoita';
-    else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Yllätysideat';
+    else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita alkuun';
     else if (!ideas.some(idea => idea.kind === 'Harrastukseen')) title.textContent = 'Muita lahjaideoita';
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
     kicker.textContent = [budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
-    grid.innerHTML = lastSelection.map((idea, index) => {
+    const guide = interestGuides[interest];
+    finderGuide.hidden = !guide;
+    if (guide) {
+      finderGuide.setAttribute('href', guide[0]);
+      finderGuide.textContent = guide[1] + ' →';
+    }
+    grid.innerHTML = lastSelection.map(idea => {
       const instruction = quickInstructions[idea.mode];
       const text = today && instruction ? idea.text + ' ' + instruction : idea.text;
-      return '<article class="result-card ' + colors[index % colors.length] + '">' +
-        '<span class="result-index">' + (today ? idea.kind + ' · ' + idea.mode : idea.kind) + '</span>' +
-        '<h4 tabindex="-1">' + idea.title + '</h4><p>' + text + '</p>' +
-        '<p class="idea-check"><strong>Hyvä tietää</strong> ' + idea.note + '</p>' + shoppingLink(idea) +
+      const label = today ? idea.mode : interest !== 'yllata' && idea.kind === 'Yllätysidea' ? idea.kind : '';
+      return '<article class="result-card">' +
+        '<span class="result-icon" aria-hidden="true">' + idea.icon + '</span>' +
+        '<div class="result-copy">' + (label ? '<p class="result-label">' + label + '</p>' : '') +
+          '<h4 tabindex="-1">' + idea.title + '</h4><p>' + text + '</p>' +
+          '<p class="idea-check"><strong>Hyvä tietää</strong> ' + idea.note + '</p>' + shoppingLink(idea) +
+        '</div>' +
         '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
       '</article>';
     }).join('');
@@ -486,10 +512,9 @@
     copyButton.textContent = copyLabel;
     copyFallback.hidden = true;
     status.textContent = '';
-    results.hidden = false;
   }
 
-  function showResults() {
+  function updateFilters() {
     const data = new FormData(form);
     selection = {
       interest: data.get('interest'), budget: Number(data.get('budget')),
@@ -501,18 +526,16 @@
     const url = selectionUrl();
     url.hash = 'tulokset';
     history.replaceState(null, '', url);
-    title.focus({preventScroll: true});
-    results.scrollIntoView({block: 'start'});
+    status.textContent = ideaCount ? title.textContent + '. Näytetään ' + visibleCount + ' ideaa.' : title.textContent + '.';
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    showResults();
-  });
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('change', updateFilters);
 
   clearType.addEventListener('click', () => {
     typeFilter.value = '';
-    showResults();
+    updateFilters();
+    title.focus({preventScroll: true});
   });
 
   shuffleButton.addEventListener('click', () => {
@@ -570,26 +593,25 @@
   renderFavorites();
 
   const queryInterest = query.get('aihe');
-  const interestOption = [...form.elements.interest].find(option => option.value === queryInterest);
+  const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';
   const queryBudget = Number(query.get('budjetti'));
   const budget = bands.includes(queryBudget) ? queryBudget : 35;
   const queryType = query.get('tyyppi');
   typeFilter.value = Object.hasOwn(typeLabels, queryType) ? queryType : '';
   todayFilter.checked = query.get('tanaan') === '1';
+  form.elements.interest.value = interest;
   form.elements.budget.value = String(budget);
-  form.hidden = false;
 
-  if (interestOption) {
-    interestOption.checked = true;
-    selection = {interest: queryInterest, budget, today: todayFilter.checked, type: typeFilter.value};
-    const offset = Number(query.get('vaihto'));
-    const extraCount = generalIdeas[bands.indexOf(budget)].length;
-    rotation = !selection.today && !selection.type && Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
-    const requestedCount = Number(query.get('maara'));
-    if (Number.isSafeInteger(requestedCount) && requestedCount > 3) visibleCount = requestedCount;
-    render();
-    if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
-  }
+  selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value};
+  const offset = Number(query.get('vaihto'));
+  const extraCount = generalIdeas[bands.indexOf(budget)].length;
+  rotation = !selection.today && !selection.type && Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+  const requestedCount = Number(query.get('maara'));
+  if (Number.isSafeInteger(requestedCount) && requestedCount > 3) visibleCount = requestedCount;
+  render();
+  finderLayout.hidden = false;
+  if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
+  if (location.hash === '#valitsin') requestAnimationFrame(() => finderLayout.closest('section').scrollIntoView());
   if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());
 
   const month = new Intl.DateTimeFormat('fi-FI', {timeZone: 'Europe/Helsinki', month: 'numeric'}).format(new Date());

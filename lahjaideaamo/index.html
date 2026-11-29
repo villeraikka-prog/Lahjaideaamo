@@ -4,7 +4,7 @@
   <meta name='impact-site-verification' value='300cfc61-c4ff-4180-b1cc-76eb199f4eac'>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2ead9">
+  <meta name="theme-color" content="#faf8f3">
   <title>Lahjaideoita budjetin ja harrastuksen mukaan | Lahjaideaamo</title>
   <meta name="google-site-verification" content="kvzpuuVRJPYH9YcY11zIT8CU5dcW2FIv_nDRjYtGs9U">
   <meta name="description" content="Etsi lahjaideoita syntymäpäiville, tupaantuliaisiin ja jouluksi. Valitse harrastus ja budjetti tai selaa oppaita, kun lahja tarvitaan tänään.">
@@ -32,106 +32,103 @@
   <a class="skip-link" href="#valitsin">Siirry lahjavalitsimeen</a>
   <header class="topbar wrap">
     <a class="brand" href="./" aria-label="Lahjaideaamo, etusivu"><span class="brand-stamp" aria-hidden="true">L!</span><span>LAHJA<span class="brand-ink">IDEAAMO</span></span></a>
-    <nav aria-label="Päänavigaatio"><a href="#ideapolut">Lahjaoppaat</a></nav>
+    <nav aria-label="Päänavigaatio"><a href="lahjaoppaat/">Lahjaoppaat <span aria-hidden="true">→</span></a></nav>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Mitä sille ihmiselle <em>ostaisi?</em></h1>
-        <p class="hero-lede">Valitse saajan harrastus ja budjetti, niin saat kolme lahjaideaa. Alta löydät myös oppaat syntymäpäiville, tupaantuliaisiin ja muihin lahjapulmiin.</p>
-        <p class="hero-season" id="holiday-shortcut"><a href="joululahjaideat/">Katso joululahjaideat saajan ja budjetin mukaan</a></p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-sun"></div>
-        <div class="idea-ticket ticket-back"><span>YHTEINEN LAHJA</span><strong>Retki<br>eväineen</strong></div>
-        <div class="idea-ticket ticket-front"><span>PIENI LAHJA</span><strong>Kirja<br>ja viesti</strong></div>
-        <div class="art-spark spark-one">✳</div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <h1 id="hero-title">Mitä lahjaksi<span>?</span></h1>
+          <p class="hero-lede">Valitse harrastus ja budjetti tai <a href="lahjaoppaat/#saaja">selaa ideoita saajan mukaan</a>.</p>
+          <a class="hero-season" id="holiday-shortcut" href="joululahjaideat/">Joululahjaideat <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="hero-feature" href="retkeilijalle/"><span>Retkikahvit kahdelle <span aria-hidden="true">→</span></span></a>
       </div>
     </section>
 
     <section class="finder-section" id="valitsin" aria-labelledby="finder-title" tabindex="-1">
-      <div class="wrap finder-wrap">
+      <div class="wrap">
         <div class="finder-heading">
           <h2 id="finder-title">Lahjavalitsin</h2>
           <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
         </div>
-        <noscript><p>Lahjavalitsin tarvitsee JavaScriptin. <a href="#ideapolut">Selaa lahjaoppaita</a> ilman valitsinta.</p></noscript>
-        <form class="finder" id="gift-form" hidden>
-          <fieldset class="filter-block">
-            <legend>Mistä hän tykkää?</legend>
-            <div class="chip-grid" id="interest-options">
-              <label class="choice-chip"><input type="radio" name="interest" value="retkeily" required><span><i aria-hidden="true">⛰</i> Retkeily</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="ruoka"><span><i aria-hidden="true">🍋</i> Kokkaus</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="musiikki"><span><i aria-hidden="true">♫</i> Musiikki</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="kirjat"><span><i aria-hidden="true">▤</i> Kirjat</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="puutarha"><span><i aria-hidden="true">✿</i> Puutarha</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="korut"><span><i aria-hidden="true">✧</i> Korut ja kivet</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="pelaaminen"><span><i aria-hidden="true">⌘</i> Videopelit</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="liikunta"><span><i aria-hidden="true">⚽</i> Liikunta</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="kahvi"><span><i aria-hidden="true">☕</i> Kahvi ja tee</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="vaatteet"><span><i aria-hidden="true">✳</i> Vaatteet ja tyyli</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="kauneus"><span><i aria-hidden="true">✿</i> Kauneus</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="lautapelit"><span><i aria-hidden="true">♟</i> Lautapelit</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="koti"><span><i aria-hidden="true">⌂</i> Sisustus</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="lemmikit"><span><i aria-hidden="true">🐾</i> Lemmikit</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="elamykset"><span><i aria-hidden="true">✷</i> Elämykset</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="kalastus"><span><i aria-hidden="true">🎣</i> Kalastus</span></label>
-              <label class="choice-chip"><input type="radio" name="interest" value="askartelu"><span><i aria-hidden="true">✂</i> Käsillä tekeminen</span></label>
-              <label class="choice-chip wildcard-choice"><input type="radio" name="interest" value="yllata"><span><i aria-hidden="true">✳</i> Yllätä minut</span></label>
+        <noscript><p>Lahjavalitsin tarvitsee JavaScriptin. <a href="lahjaoppaat/">Selaa kaikkia lahjaoppaita</a>.</p></noscript>
+        <div class="finder-layout" id="finder-layout" hidden>
+          <form class="finder" id="gift-form">
+            <div class="finder-fields">
+              <label for="gift-interest">Harrastus
+                <select id="gift-interest" name="interest">
+                  <option value="yllata">Yllätä minut</option>
+                  <option value="retkeily">Retkeily</option>
+                  <option value="ruoka">Kokkaus</option>
+                  <option value="musiikki">Musiikki</option>
+                  <option value="kirjat">Kirjat</option>
+                  <option value="puutarha">Puutarha</option>
+                  <option value="korut">Korut ja kivet</option>
+                  <option value="pelaaminen">Videopelit</option>
+                  <option value="liikunta">Liikunta</option>
+                  <option value="kahvi">Kahvi ja tee</option>
+                  <option value="vaatteet">Vaatteet ja tyyli</option>
+                  <option value="kauneus">Kauneus</option>
+                  <option value="lautapelit">Lautapelit</option>
+                  <option value="koti">Sisustus</option>
+                  <option value="lemmikit">Lemmikit</option>
+                  <option value="elamykset">Elämykset</option>
+                  <option value="kalastus">Kalastus</option>
+                  <option value="askartelu">Käsillä tekeminen</option>
+                </select>
+              </label>
+              <label for="gift-budget">Budjetti
+                <select id="gift-budget" name="budget">
+                  <option value="15">Alle 15 €</option>
+                  <option value="35" selected>15–35 €</option>
+                  <option value="75">36–75 €</option>
+                  <option value="150">Yli 75 €</option>
+                </select>
+              </label>
+              <label for="gift-type">Lahjatyyppi
+                <select id="gift-type" name="type">
+                  <option value="">Kaikki tyypit</option>
+                  <option value="esine">Tavara</option>
+                  <option value="elamys">Elämys</option>
+                  <option value="syotava">Syötävä tai juotava</option>
+                  <option value="aineeton">Aikaa tai apua</option>
+                  <option value="itse">Itse tehty</option>
+                  <option value="kortti">Lahjakortti</option>
+                </select>
+              </label>
+              <label class="today-option">
+                <input id="today-filter" type="checkbox" name="today" value="1">
+                <span>Tarvitsen lahjan tänään</span>
+              </label>
             </div>
-          </fieldset>
-          <div class="finder-actions">
-            <fieldset class="filter-block budget-block">
-              <legend>Budjetti</legend>
-              <div class="budget-options">
-                <label><input type="radio" name="budget" value="15"><span>Alle 15 €</span></label>
-                <label><input type="radio" name="budget" value="35" checked><span>15–35 €</span></label>
-                <label><input type="radio" name="budget" value="75"><span>36–75 €</span></label>
-                <label><input type="radio" name="budget" value="150"><span>Yli 75 €</span></label>
-              </div>
-            </fieldset>
-            <label class="type-option" for="gift-type">Lahjatyyppi
-              <select id="gift-type" name="type">
-                <option value="">Kaikki tyypit</option>
-                <option value="esine">Tavara</option>
-                <option value="elamys">Elämys</option>
-                <option value="syotava">Syötävä tai juotava</option>
-                <option value="aineeton">Aikaa tai apua</option>
-                <option value="itse">Itse tehty</option>
-                <option value="kortti">Lahjakortti</option>
-              </select>
-            </label>
-            <label class="today-option">
-              <input id="today-filter" type="checkbox" name="today" value="1">
-              <span>Tarvitsen lahjan tänään</span>
-            </label>
-            <button class="button button-lime" type="submit">Näytä lahjaideat <span aria-hidden="true">✳</span></button>
-          </div>
-        </form>
+            <a class="finder-guide" id="finder-guide" hidden></a>
+          </form>
 
-        <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
-          <div class="results-heading">
-            <div><h3 id="results-title" tabindex="-1">Lahjaideat</h3><p id="results-kicker"></p></div>
-            <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
-          </div>
-          <div class="idea-grid" id="idea-results"></div>
-          <div class="result-empty" id="result-empty" hidden>
-            <p>Vaihda lahjatyyppiä tai budjettia, niin saat lisää vaihtoehtoja.</p>
-            <button class="shuffle-button" id="clear-type" type="button">Näytä kaikki lahjatyypit</button>
-          </div>
-          <p class="today-note" id="today-note" hidden>Voit antaa lahjan tai kutsun tänään. Tarkista sähköisen lahjan toimitustapa ja noudon saatavuus ennen ostoa.</p>
-          <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
-          <div class="result-actions">
-            <button id="more-button" class="button button-lime" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
-            <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
-          </div>
-          <p id="all-ideas-note" class="price-note" tabindex="-1" hidden>Kaikki tämän haun ideat näkyvät.</p>
-          <p class="sr-only" id="result-status" role="status"></p>
-          <div class="copy-fallback" id="copy-fallback" hidden>
-            <label for="copy-text">Automaattinen kopiointi ei onnistunut. Kopioi teksti tästä.</label>
-            <textarea id="copy-text" rows="5" readonly></textarea>
-          </div>
-        </section>
+          <section class="results" id="tulokset" aria-labelledby="results-title">
+            <div class="results-heading">
+              <div><h3 id="results-title" tabindex="-1">Lahjaideat</h3><p id="results-kicker"></p></div>
+              <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
+            </div>
+            <div id="idea-results"></div>
+            <div class="result-empty" id="result-empty" hidden>
+              <p>Vaihda lahjatyyppiä tai budjettia, niin saat lisää vaihtoehtoja.</p>
+              <button class="shuffle-button" id="clear-type" type="button">Näytä kaikki lahjatyypit</button>
+            </div>
+            <p class="today-note" id="today-note" hidden>Voit antaa lahjan tai kutsun tänään. Tarkista sähköisen lahjan toimitustapa ja noudon saatavuus ennen ostoa.</p>
+            <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
+            <div class="result-actions">
+              <button id="more-button" class="button button-primary" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
+              <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
+            </div>
+            <p id="all-ideas-note" class="price-note" tabindex="-1" hidden>Kaikki tämän haun ideat näkyvät.</p>
+            <p class="sr-only" id="result-status" role="status"></p>
+            <div class="copy-fallback" id="copy-fallback" hidden>
+              <label for="copy-text">Automaattinen kopiointi ei onnistunut. Kopioi teksti tästä.</label>
+              <textarea id="copy-text" rows="5" readonly></textarea>
+            </div>
+          </section>
+        </div>
         <section class="favorites" id="suosikit" aria-labelledby="favorites-title" hidden>
           <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
           <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
@@ -147,8 +144,16 @@
     </section>
 
     <section class="paths wrap" id="ideapolut" aria-labelledby="paths-title">
-      <div class="section-heading path-heading"><h2 id="paths-title">Lahjaoppaat</h2></div>
+      <div class="section-heading"><h2 id="paths-title">Lahjaoppaat</h2></div>
       <nav class="guide-jumps home-jumps" aria-label="Lahjaoppaat"><a href="lahjaoppaat/#saaja">Saajan ja iän mukaan</a><a href="#tilanteet">Tilanteen mukaan</a><a href="#harrastukset">Harrastuksen mukaan</a><a href="#sesonki">Joululahjat</a><a href="lahjaoppaat/">Kaikki lahjaoppaat</a></nav>
+      <h3 class="subheading">Lahja saajan mukaan</h3>
+      <ul class="seasonal-links">
+        <li><a href="lahja-lapselle/">Lahja lapselle iän mukaan</a></li>
+        <li><a href="lahja-teinille/">Lahja teinille</a></li>
+        <li><a href="lahja-tyttoystavalle/">Lahja tyttöystävälle</a></li>
+        <li><a href="lahja-poikaystavalle/">Lahja poikaystävälle</a></li>
+        <li><a href="lahja-vanhemmille/">Lahja vanhemmille ja isovanhemmille</a></li>
+      </ul>
       <h3 class="subheading" id="tilanteet">Lahjat tilanteen mukaan</h3>
       <div class="path-grid situation-grid">
         <a class="path-card path-orange" href="syntymapaivalahja-aikuiselle/"><strong>Syntymäpäivälahja aikuiselle</strong><span class="path-link">Ystävälle, puolisolle tai työkaverille</span></a>
