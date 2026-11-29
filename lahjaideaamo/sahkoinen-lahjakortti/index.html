@@ -73,25 +73,32 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Sähköinen lahjakortti heti</span></nav>
     <header class="guide-hero">
       <h1>Sähköinen lahjakortti heti</h1>
-      <p>Vertaa, saapuuko kortti ostajan sähköpostiin vai suoraan saajalle. Kun lahja tarvitaan tänään, varmista vielä kassalla, että valitsit sähköisen toimituksen.</p>
       <p class="guide-date">Julkaistu <time datetime="2026-11-24">24.11.2026</time></p>
     </header>
+    <section class="guide-picks" aria-label="Nopeat lahjaideat">
+      <ul class="guide-pick-list" role="list">
+        <li><a href="#elamyslahjat"><span class="guide-pick-context">Kun haluat antaa lahjan itse</span><strong>Elämyslahjojen eLahja omaan sähköpostiin</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#museokortti"><span class="guide-pick-context">Kun saaja on toisella paikkakunnalla</span><strong>Museokortin digilahja saajalle</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#tarkista"><span class="guide-pick-context">Kun lahja tarvitaan heti</span><strong>Tarkista sähköinen toimitus kassalla</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
     <div class="guide-content">
       <article>
-        <nav class="guide-jumps" aria-label="Oppaan osiot"><a href="#vertailu">Toimitustavat</a><a href="#tarkista">Tarkista ennen maksua</a><a href="#ei-perilla">Jos kortti ei näy</a></nav>
+        <p class="guide-intro">Vertaa, saapuuko kortti ostajan sähköpostiin vai suoraan saajalle. Kun lahja tarvitaan tänään, varmista vielä kassalla, että valitsit sähköisen toimituksen.</p>
+        <nav class="guide-jumps" aria-label="Oppaan osiot"><a href="#vertailu">Toimitustavat</a><a href="#ei-perilla">Jos kortti ei näy</a></nav>
         <h2 id="vertailu">Vertailu: sähköinen lahjakortti sähköpostiin</h2>
         <p>Jos haluat antaa kortin itse, valitse toimitus omaan sähköpostiisi. Jos haluat yllättää saajan toisella paikkakunnalla, etsi mahdollisuus lähettää lahja suoraan tai ajastaa se.</p>
         <p>Toimitustiedot tarkistettu tarjoajien omista ohjeista <time datetime="2026-11-24">24.11.2026</time>.</p>
         <div class="guide-table" role="region" aria-label="Sähköisten lahjakorttien vertailu" tabindex="0">
-          <table>
+          <table class="guide-stack-table" role="table">
             <caption>Kenelle lahjakortti toimitetaan?</caption>
-            <thead><tr><th scope="col">Lahjakortti</th><th scope="col">Toimitustapa</th><th scope="col">Mihin sopii</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://www.elamyslahjat.fi/faq/">Elämyslahjojen eLahja</a></th><td>Ostajan sähköpostiin maksun jälkeen. Voit välittää viestin tai tulostaa kortin.</td><td>Saajalle, joka löytää tarjonnasta itselleen sopivan elämyksen.</td></tr>
-              <tr><th scope="row"><a href="https://museot.fi/lahja-ukk">Museokortin digilahja</a></th><td>Saajalle sähköpostilla ja tekstiviestillä ostajan valitsemana ajankohtana.</td><td>Museoissa käyvälle, jos tiedät saajan yhteystiedot.</td></tr>
-              <tr><th scope="row"><a href="https://support.bookbeat.com/hc/fi/articles/360009314437-Miten-lahjakorttini-toimitetaan-minulle">BookBeatin lahjakortti</a></th><td>Lahjakortin koodi toimitetaan sähköpostiin. Sen voi antaa saajalle itse.</td><td>Ääni- tai e-kirjoista pitävälle, jolle suomalainen palvelu sopii.</td></tr>
-              <tr><th scope="row"><a href="https://www.verkkokauppa.com/fi/catalog/digital-applications-and-gift-cards/digitaaliset-lahjakortit">Verkkokauppa.comin digitaalinen lahjakortti</a></th><td>Ostajan sähköpostiin PDF:nä. Myyjän ohje ilmoittaa toimitusajaksi enintään 10 minuuttia tilauksesta. Voit välittää tai tulostaa kortin.</td><td>Kun saaja haluaa valita tarvikkeen tai laitteen itse.</td></tr>
-              <tr><th scope="row"><a href="https://twistbe.fi/products/sahkoinen-lahjakortti">Twistben sähköinen lahjakortti</a></th><td>Lahjakorttikoodi ostajan sähköpostiin tilausvahvistuksen yhteydessä.</td><td>Saajalle, joka jo käyttää kyseisen liikkeen tuotteita tai palveluita.</td></tr>
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Lahjakortti</th><th role="columnheader" scope="col">Toimitustapa</th><th role="columnheader" scope="col">Mihin sopii</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row" id="elamyslahjat"><a href="https://www.elamyslahjat.fi/faq/">Elämyslahjojen eLahja</a></th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Toimitustapa</span>Ostajan sähköpostiin maksun jälkeen. Voit välittää viestin tai tulostaa kortin.</td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Mihin sopii</span>Saajalle, joka löytää tarjonnasta itselleen sopivan elämyksen.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row" id="museokortti"><a href="https://museot.fi/lahja-ukk">Museokortin digilahja</a></th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Toimitustapa</span>Saajalle sähköpostilla ja tekstiviestillä ostajan valitsemana ajankohtana.</td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Mihin sopii</span>Museoissa käyvälle, jos tiedät saajan yhteystiedot.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row"><a href="https://support.bookbeat.com/hc/fi/articles/360009314437-Miten-lahjakorttini-toimitetaan-minulle">BookBeatin lahjakortti</a></th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Toimitustapa</span>Lahjakortin koodi toimitetaan sähköpostiin. Sen voi antaa saajalle itse.</td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Mihin sopii</span>Ääni- tai e-kirjoista pitävälle, jolle suomalainen palvelu sopii.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row"><a href="https://www.verkkokauppa.com/fi/catalog/digital-applications-and-gift-cards/digitaaliset-lahjakortit">Verkkokauppa.comin digitaalinen lahjakortti</a></th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Toimitustapa</span>Ostajan sähköpostiin PDF:nä. Myyjän ohje ilmoittaa toimitusajaksi enintään 10 minuuttia tilauksesta. Voit välittää tai tulostaa kortin.</td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Mihin sopii</span>Kun saaja haluaa valita tarvikkeen tai laitteen itse.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row"><a href="https://twistbe.fi/products/sahkoinen-lahjakortti">Twistben sähköinen lahjakortti</a></th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Toimitustapa</span>Lahjakorttikoodi ostajan sähköpostiin tilausvahvistuksen yhteydessä.</td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Mihin sopii</span>Saajalle, joka jo käyttää kyseisen liikkeen tuotteita tai palveluita.</td></tr>
             </tbody>
           </table>
         </div>

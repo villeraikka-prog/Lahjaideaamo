@@ -74,23 +74,29 @@
     <header class="guide-hero">
       <h1>Lahja videopelaajalle</h1>
       <p class="guide-date">Sisältää Amazonin mainoslinkin.</p>
-      <p>Ennen kuin ostat pelin tai lahjakortin, tarkista, millä alustalla saaja pelaa. Kun et tiedä laitetta tai tilin aluetta, yhteinen peli-ilta tai saajan itse valitsema tarvike on helpompi järjestää.</p>
       <p class="guide-date">Päivitetty <time datetime="2026-11-28">28.11.2026</time></p>
     </header>
+    <section class="guide-picks" aria-label="Nopeat lahjaideat">
+      <ul class="guide-pick-list" role="list">
+        <li><a href="#alustat"><span class="guide-pick-context">Alusta tiedossa</span><strong>Valitse Steam-, PlayStation-, Xbox- tai Switch-kortti</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#ideat"><span class="guide-pick-context">Kun pelaatte yhdessä</span><strong>Peli samalle sohvalle ja eväät</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#tarkista"><span class="guide-pick-context">Lapselle tai nuorelle</span><strong>Varmista alusta ja tilin alue vanhemmalta</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
     <div class="guide-content">
       <article>
-        <nav class="guide-jumps" aria-label="Oppaan osiot"><a href="#alustat">Lahjakortti pelialustan mukaan</a><a href="#ideat">Muut lahjaideat</a><a href="#tarkista">Kysy ennen ostamista</a></nav>
+        <p class="guide-intro">Ennen kuin ostat pelin tai lahjakortin, tarkista, millä alustalla saaja pelaa. Kun et tiedä laitetta tai tilin aluetta, yhteinen peli-ilta tai saajan itse valitsema tarvike on helpompi järjestää.</p>
         <h2 id="alustat">Mikä lahjakortti sopii pelaajalle?</h2>
         <p>Kysy ensin, missä kaupassa saaja hankkii pelinsä. Tietokoneella voi käyttää useaa eri pelikauppaa ja konsolilla on oma kauppansa. Selvitä myös tilin maa tai alue ennen ostoa.</p>
         <div class="guide-table" role="region" aria-label="Pelilahjakortit pelialustan mukaan" tabindex="0">
-          <table>
+          <table class="guide-stack-table" role="table">
             <caption>Mistä tietää, että lahjakortti käy?</caption>
-            <thead><tr><th scope="col">Pelaa</th><th scope="col">Katso ensin</th><th scope="col">Tarkista</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Steamissa</th><td><a href="https://store.steampowered.com/digitalgiftcards/selectgiftcard">Steamin digitaalinen lahjakortti</a></td><td>Tarkista, että saat valittua saajan Steamissa. Jos ostat muualla myytävän koodin, noudata sen omia alue- ja lunastusehtoja.</td></tr>
-              <tr><th scope="row">PlayStationilla</th><td><a href="https://www.playstation.com/fi-fi/playstation-gift-cards/">PlayStation Store -lahjakortti</a></td><td>Kupongin alueen pitää vastata saajan tilin aluetta. Katso <a href="https://www.playstation.com/fi-fi/support/store/redeem-ps-store-voucher-code/">PlayStationin lunastusohje</a>.</td></tr>
-              <tr><th scope="row">Xboxilla</th><td><a href="https://support.microsoft.com/en-gb/accounts-billing/redeem-a-gift-card-or-code-to-your-microsoft-account">Microsoftin tai Xboxin lahjakoodi</a></td><td>Tarkista ostosivulta, mille tilin alueelle koodi sopii ja käytetäänkö sitä kauppasaldoon vai tiettyyn palveluun.</td></tr>
-              <tr><th scope="row">Nintendo Switchillä</th><td><a href="https://www.nintendo.com/en-gb/Support/Troubleshooting/How-to-Add-Funds-on-Nintendo-eShop-in-Europe-1434297.html">Nintendo eShop -kortti</a></td><td>Tarkista lahjakortin yhteensopivuus tilin maan ja kaupan valuutan kanssa.</td></tr>
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Pelaa</th><th role="columnheader" scope="col">Katso ensin</th><th role="columnheader" scope="col">Tarkista</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">Steamissa</th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Katso ensin</span><a href="https://store.steampowered.com/digitalgiftcards/selectgiftcard">Steamin digitaalinen lahjakortti</a></td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Tarkista</span>Tarkista, että saat valittua saajan Steamissa. Jos ostat muualla myytävän koodin, noudata sen omia alue- ja lunastusehtoja.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">PlayStationilla</th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Katso ensin</span><a href="https://www.playstation.com/fi-fi/playstation-gift-cards/">PlayStation Store -lahjakortti</a></td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Tarkista</span>Kupongin alueen pitää vastata saajan tilin aluetta. Katso <a href="https://www.playstation.com/fi-fi/support/store/redeem-ps-store-voucher-code/">PlayStationin lunastusohje</a>.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Xboxilla</th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Katso ensin</span><a href="https://support.microsoft.com/en-gb/accounts-billing/redeem-a-gift-card-or-code-to-your-microsoft-account">Microsoftin tai Xboxin lahjakoodi</a></td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Tarkista</span>Tarkista ostosivulta, mille tilin alueelle koodi sopii ja käytetäänkö sitä kauppasaldoon vai tiettyyn palveluun.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">Nintendo Switchillä</th><td role="cell"><span class="guide-cell-label" aria-hidden="true">Katso ensin</span><a href="https://www.nintendo.com/en-gb/Support/Troubleshooting/How-to-Add-Funds-on-Nintendo-eShop-in-Europe-1434297.html">Nintendo eShop -kortti</a></td><td role="cell"><span class="guide-cell-label" aria-hidden="true">Tarkista</span>Tarkista lahjakortin yhteensopivuus tilin maan ja kaupan valuutan kanssa.</td></tr>
             </tbody>
           </table>
         </div>
