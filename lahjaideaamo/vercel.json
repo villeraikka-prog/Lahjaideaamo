@@ -4,6 +4,28 @@
   "redirects": [
     {
       "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:lahjaideaamo\\.vercel\\.app|www\\.lahjaideaamo\\.fi)"
+        }
+      ],
+      "destination": "https://lahjaideaamo.fi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:guide/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:lahjaideaamo\\.vercel\\.app|www\\.lahjaideaamo\\.fi)"
+        }
+      ],
+      "destination": "https://lahjaideaamo.fi/:guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
       "destination": "/",
       "permanent": true
     },
