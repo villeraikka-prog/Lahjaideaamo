@@ -16,6 +16,7 @@ function page({ title, path, description, content, article }) {
   const schema = article ? {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     mainEntityOfPage: canonical, inLanguage: article.lang, image, datePublished: article.date,
+    ...(article.modified ? { dateModified: article.modified } : {}),
     author: { '@type': 'Organization', name: 'Lahjaideaamo', url: siteOrigin + '/tietoa/' }
   } : null;
   return `<!doctype html>
@@ -74,14 +75,14 @@ function blogIndex(posts) {
 }
 
 function blogPost(article) {
-  const image = article.image
+  const image = article.image && article.showHero !== false
     ? '<img class="blog-image" src="' + html(article.image) + '" alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
     : '';
   return page({
     path: blogPath(article.slug), title: article.title, description: article.description, article,
     content: `${trail(article)}
     <article class="blog-post">
-      <header class="guide-hero"><h1>${html(article.title)}</h1><p class="guide-date">Julkaistu ${dateLine(article.date)}</p></header>
+      <header class="guide-hero"><h1>${html(article.title)}</h1><p class="guide-date">${article.modified ? 'Päivitetty ' + dateLine(article.modified) : 'Julkaistu ' + dateLine(article.date)}</p></header>
       ${image}
       <div class="blog-prose">${article.body}</div>
     </article>
@@ -91,11 +92,13 @@ function blogPost(article) {
 
 export function blogPages(posts) {
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-  const pages = new Map([['/blog/', { body: blogIndex(sorted), date: sorted[0]?.date }]]);
+  const lastChange = sorted.map(post => post.modified ?? post.date)
+    .reduce((latest, date) => !latest || Date.parse(date) > Date.parse(latest) ? date : latest, undefined);
+  const pages = new Map([['/blog/', { body: blogIndex(sorted), date: lastChange }]]);
   for (const article of sorted) {
     const path = blogPath(article.slug);
     if (pages.has(path)) throw new Error('Duplicate article URL: ' + path);
-    pages.set(path, { body: blogPost(article), date: article.date });
+    pages.set(path, { body: blogPost(article), date: article.modified ?? article.date });
   }
   return pages;
 }

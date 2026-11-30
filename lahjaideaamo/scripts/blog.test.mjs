@@ -78,6 +78,25 @@ test('cleans provider HTML and ignores its own injected style, script and metada
   assert.match(article.body, /src="https:\/\/example\.test\/i\.png"/);
 });
 
+test('uses canonical internal links and removes broken links and duplicate cover images', () => {
+  const cover = 'https://example.test/cover.jpg';
+  const article = prepareArticle({
+    ...publication, published_at: '2026-11-30T10:00:00.000Z', hero_image_url: cover,
+    content_html: `<h2 id="eväät">Eväät</h2>
+      <p><a href="https://www.lahjaideaamo.fi/lahja-kahdelle">Lahja kahdelle</a>
+      <a href="https://lahjaideaamo.vercel.app/lahja-kahdelle/index.html#hinta">Hinta</a>
+      <a href="#eväät">Ohje</a> <a href="/puuttuu">Tärkeä teksti</a>
+      <a href="https://example.test/source">Lähde</a></p>
+      <img src="${cover}"><img src="https://example.test/eväs.jpg">`
+  }, { canonicalPages: new Set(['/lahja-kahdelle/', '/blog/retki-kahdelle/']) });
+  assert.match(article.body, /href="\/lahja-kahdelle\/">Lahja kahdelle/);
+  assert.match(article.body, /href="\/lahja-kahdelle\/#hinta">Hinta/);
+  assert.match(article.body, /href="#ev%C3%A4%C3%A4t">Ohje/);
+  assert.doesNotMatch(article.body, /puuttuu|cover\.jpg/);
+  assert.match(article.body, /Tärkeä teksti\s+<a href="https:\/\/example\.test\/source">Lähde/);
+  assert.match(article.body, /ev%C3%A4s\.jpg/);
+});
+
 test('asks the sender to retry when storage succeeded but the deploy hook failed', async () => {
   let stored = false;
   const handler = webhookHandler({
