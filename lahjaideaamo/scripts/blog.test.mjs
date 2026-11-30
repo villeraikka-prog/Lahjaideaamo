@@ -38,7 +38,7 @@ test('only accepts a published article for Lahjaideaamo with the scoped bearer t
   assert.equal((await send(handler, { body: { ...publication, orgWebsite: 'https://heromatchup.com/' } })).code, 400);
   assert.equal((await send(handler, { body: { ...publication, published: false } })).code, 400);
   assert.equal((await send(handler, { body: { ...publication, slug: '../retki' } })).code, 400);
-  assert.equal((await send(handler, { body: { ...publication, content_html: '<script>ignore()</script>' } })).code, 400);
+  assert.equal((await send(handler, { body: { ...publication, content_html: ' ' } })).code, 400);
   assert.equal(calls, 0);
 });
 

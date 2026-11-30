@@ -1,4 +1,4 @@
-import { blogPath, siteOrigin } from '../lib/blog-article.mjs';
+import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 
 const logo = '<span class="brand-stamp" aria-hidden="true">L!</span><span>LAHJA<span class="brand-ink">IDEAAMO</span></span>';
 const cover = siteOrigin + '/ideaamo-kansi.jpg';

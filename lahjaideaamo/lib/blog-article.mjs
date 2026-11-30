@@ -1,13 +1,6 @@
 import sanitizeHtml from 'sanitize-html';
 import { decodeHTML } from 'entities';
-import { blogSlug } from './blog-slug.mjs';
-
-export const siteOrigin = 'https://lahjaideaamo.fi';
-export const siteHosts = new Set(['lahjaideaamo.fi', 'www.lahjaideaamo.fi']);
-
-export function blogPath(slug) {
-  return '/blog/' + encodeURIComponent(slug) + '/';
-}
+import { blogPath, blogSlug, siteHosts, siteOrigin } from './blog-routing.mjs';
 
 function textOf(html) {
   return decodeHTML(sanitizeHtml(String(html ?? ''), { allowedTags: [], allowedAttributes: {} }))

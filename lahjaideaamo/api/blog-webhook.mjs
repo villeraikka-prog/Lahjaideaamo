@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { prepareArticle, siteHosts } from '../lib/blog-article.mjs';
+import { blogSlug, siteHosts } from '../lib/blog-routing.mjs';
 import { storeDelivery } from '../lib/blog-deliveries.mjs';
 
 const maxArticleBytes = 1_000_000;
@@ -35,19 +35,19 @@ export function webhookHandler({ env = process.env, store = storeDelivery, deplo
       const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
       if (!data || data.published !== true || data.status !== 'published') return fail(400, 'Expected a publication event.');
       if (!Number.isSafeInteger(data.id) || data.id < 1 || typeof data.slug !== 'string' ||
-          typeof data.title !== 'string' || data.title.length > 500 || typeof data.content_html !== 'string') {
+          typeof data.title !== 'string' || !data.title.trim() || data.title.length > 500 ||
+          typeof data.content_html !== 'string' || !data.content_html.trim()) {
         return fail(400, 'Invalid article.');
       }
       if (Buffer.byteLength(data.content_html) > maxArticleBytes) return fail(413, 'Article is too large.');
       if (data.orgWebsite && !siteHosts.has(new URL(data.orgWebsite).hostname)) return fail(400, 'Wrong website.');
       article = {
-        id: data.id, slug: data.slug, title: data.title, content_html: data.content_html,
+        id: data.id, slug: blogSlug(data.slug), title: data.title, content_html: data.content_html,
         meta_description: data.metaDescription, excerpt: data.excerpt,
         hero_image_url: data.featureImageEnabled === false ? '' : data.heroImageUrl,
         hero_image_alt: data.heroImageAlt, languageCode: data.languageCode || data.lang,
         published_at: now().toISOString()
       };
-      article.slug = prepareArticle(article).slug;
     } catch {
       return fail(400, 'Invalid article.');
     }

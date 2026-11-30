@@ -2,7 +2,8 @@ import { cp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/p
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readDeliveries } from '../lib/blog-deliveries.mjs';
-import { prepareArticle, siteOrigin } from '../lib/blog-article.mjs';
+import { prepareArticle } from '../lib/blog-article.mjs';
+import { siteOrigin } from '../lib/blog-routing.mjs';
 import { blogPages } from './blog-pages.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
@@ -23,7 +24,14 @@ if (production && process.env.BABYLOVEGROWTH_WEBHOOK_SECRET_SHA256 && !storageCo
   throw new Error('The production blog needs its private Blob store.');
 }
 const deliveries = production && storageConfigured ? await readDeliveries() : [];
-const posts = deliveries.map(({ article }) => prepareArticle(article));
+const posts = [];
+for (const { id, article } of deliveries) {
+  try {
+    posts.push(prepareArticle(article));
+  } catch {
+    console.warn('Omitting an invalid blog delivery with ID ' + id + '.');
+  }
+}
 const generated = blogPages(posts);
 
 await mkdir(output, { recursive: true });
