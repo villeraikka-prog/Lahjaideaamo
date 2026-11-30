@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { test } from 'node:test';
+import { webhookHandler } from '../api/blog-webhook.mjs';
+import { prepareArticle } from '../lib/blog-article.mjs';
+import { blogPages } from './blog-pages.mjs';
+
+const secret = 'unit-test-only-token';
+const env = {
+  VERCEL_ENV: 'production',
+  BABYLOVEGROWTH_WEBHOOK_SECRET_SHA256: createHash('sha256').update(secret).digest('hex'),
+  BLOG_DEPLOY_HOOK: 'https://example.test/build'
+};
+const publication = {
+  id: 10, title: 'Retki & eväät', slug: 'retki-kahdelle', published: true, status: 'published',
+  content_html: '<h1>Retki &amp; eväät</h1><p>Katso <a href="https://lahjaideaamo.fi/lahja-kahdelle/">lahjat kahdelle</a>.</p>',
+  metaDescription: 'Retkieväät kahdelle.', orgWebsite: 'https://lahjaideaamo.fi/', languageCode: 'fi'
+};
+const headers = { authorization: 'Bearer ' + secret, 'content-type': 'application/json' };
+
+async function send(handler, options = {}) {
+  const response = {
+    headers: {},
+    setHeader(key, value) { this.headers[key] = value; },
+    status(code) { this.code = code; return this; },
+    json(body) { this.body = body; return this; }
+  };
+  await handler({ method: 'POST', body: publication, headers, ...options }, response);
+  return response;
+}
+
+test('only accepts a published article for Lahjaideaamo with the scoped bearer token', async () => {
+  let calls = 0;
+  const handler = webhookHandler({ env, store: () => calls++, deploy: () => calls++ });
+  assert.equal((await send(handler, { method: 'GET' })).code, 405);
+  assert.equal((await send(handler, { headers: { ...headers, authorization: 'Bearer wrong' } })).code, 401);
+  assert.equal((await send(handler, { headers: { ...headers, 'content-type': 'text/plain' } })).code, 415);
+  assert.equal((await send(handler, { body: { ...publication, orgWebsite: 'https://heromatchup.com/' } })).code, 400);
+  assert.equal((await send(handler, { body: { ...publication, published: false } })).code, 400);
+  assert.equal((await send(handler, { body: { ...publication, slug: '../retki' } })).code, 400);
+  assert.equal((await send(handler, { body: { ...publication, content_html: '<script>ignore()</script>' } })).code, 400);
+  assert.equal(calls, 0);
+});
+
+test('acknowledges a queued build and renders the delivered article as a static page', async () => {
+  const saved = new Map();
+  const events = [];
+  const handler = webhookHandler({
+    env,
+    store: (id, article) => { saved.set(id, article); events.push('store'); },
+    deploy: hook => { assert.equal(hook, env.BLOG_DEPLOY_HOOK); events.push('deploy'); },
+    now: () => new Date('2026-11-30T10:00:00.000Z')
+  });
+  const original = await send(handler);
+  assert.equal(original.code, 200);
+  assert.deepEqual(original.body, { success: true });
+  const retry = await send(handler, { headers: { 'x-api-key': secret, 'content-type': 'application/json' } });
+  assert.equal(retry.code, 200);
+  assert.deepEqual(events, ['store', 'deploy', 'store', 'deploy']);
+  assert.equal(saved.size, 1);
+  const pages = blogPages([...saved.values()].map(prepareArticle));
+  assert.match(pages.get('/blog/').body, /href="\/blog\/retki-kahdelle\/"/);
+  const article = pages.get('/blog/retki-kahdelle/');
+  assert.match(article.body, /rel="canonical" href="https:\/\/lahjaideaamo\.fi\/blog\/retki-kahdelle\/"/);
+  assert.match(article.body, /href="\/lahja-kahdelle\/"/);
+  assert.match(article.body, /"@type":"BlogPosting"/);
+  assert.equal((article.body.match(/<h1\b/g) ?? []).length, 1);
+  assert.equal(article.date, '2026-11-30T10:00:00.000Z');
+});
+
+test('cleans provider HTML and ignores its own injected style, script and metadata', () => {
+  const article = prepareArticle({
+    ...publication, published_at: '2026-11-30T10:00:00.000Z',
+    content_html: '<p onclick="bad()"><a href="javascript:bad()">Linkki</a> <img src="https://example.test/i.png" onerror="bad()"></p>'
+      + '<script type="application/ld+json">bad()</script><style>body{display:none}</style><iframe src="https://example.test"></iframe>'
+  });
+  assert.doesNotMatch(article.body, /script|onerror|onclick|iframe|style|bad\(/);
+  assert.match(article.body, /src="https:\/\/example\.test\/i\.png"/);
+});
+
+test('asks the sender to retry when storage succeeded but the deploy hook failed', async () => {
+  let stored = false;
+  const handler = webhookHandler({
+    env, store: () => { stored = true; }, deploy: () => { throw new Error('temporary failure'); }
+  });
+  assert.equal((await send(handler)).code, 503);
+  assert.equal(stored, true);
+});

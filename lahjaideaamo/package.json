@@ -1,0 +1,13 @@
+{
+  "name": "lahjaideaamo",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/blog.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "entities": "7.0.1",
+    "sanitize-html": "2.18.2"
+  }
+}
