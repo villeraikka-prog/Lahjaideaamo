@@ -3,7 +3,7 @@
   const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 75: '36–75 €', 150: 'Yli 75 €'};
   const bands = Object.keys(budgetLabels).map(Number);
   const catalog = {
-    retkeily: {icon:'⛰', audience:'retkeilijälle', items:[
+    retkeily: {audience:'retkeilijälle', items:[
       ['Itse tehty retkieväsrasia','Pakkaa mukaan pari hyvää evästä ja käsin piirretty kartta teidän seuraavalle retkelle.', ["itse"], "Jätä väliin, jos et tunne saajan ruokarajoitteita."],
       ['Lämmin juoma ja uusi lähireitti','Termarikahvit, suklaapatukka ja valmiiksi valittu polku tekevät pienen retken.', ["elamys"], "Valitse toinen reitti, jos polku on jäinen tai liian pitkä."],
       ['Retkipyyhe tai istuinalusta','Kevyt pikkuvaruste löytää paikkansa repusta.', ["esine"], "Turha, jos repussa on jo kevyt istuinalusta ja pyyhe."],
@@ -13,7 +13,7 @@
       ['Päiväreppu tunnetulta merkiltä','Noin sadalla eurolla löytyy jo retkikäyttöön tehtyjä, mukavia malleja.', ["esine"], "Älä osta sovittamatta, jos et tiedä selän pituutta tai sopivaa kokoa."],
       ['Kahden hengen teltta tai laadukas makuupussi','Yhteiseen reissuun tai vuosien käyttöön tarkoitettu varuste on isompi panostus.', ["esine"], "Sopikaa ensin painorajasta, vuodenajasta ja siitä, tarvitseeko saaja teltan vai pussin."]
     ]},
-    ruoka: {icon:'🍋', audience:'ruoan ystävälle', items:[
+    ruoka: {audience:'ruoan ystävälle', items:[
       ['Kolme itse tehtyä mausteseosta','Sekoita pieniin purkkeihin hänen lempparimaut ja lisää omat nimet tarroihin.', ["itse"], "Merkitse kaikki ainekset. Jätä seos väliin, jos et tunne allergioita."],
       ['Leipomon aamupala kahdelle','Hae tuoreet pullat, hyvä kahvi ja syy pitää hidas aamu.', ["syotava"], "Tarkista, ehtiikö saaja syödä tuoreet leivonnaiset saman päivän aikana."],
       ['Chiliöljy tai erikoismauste','Pieni purkki voi muuttaa arkiruoan ihan uudeksi jutuksi.', ["syotava"], "Valitse miedompi maku, jos et tiedä, kuinka tulisesta saaja pitää."],
@@ -23,7 +23,7 @@
       ['Kokkauskurssi tai maisteluilta','Esimerkiksi pastan, suklaan tai viinin ympärille rakennettu elämys.', ["elamys"], "Tarkista kurssin taso, mahdolliset erityisruokavaliot ja peruutusehdot."],
       ['Illallinen huippuravintolassa','Valitse paikka, josta hän on puhunut — tai anna lahjakortti valittavaksi.', ["elamys"], "Jätä kiinteä pöytävaraus väliin, ellet tiedä saajan aikataulua."]
     ]},
-    musiikki: {icon:'♫', audience:'musiikki-ihmiselle', items:[
+    musiikki: {audience:'musiikki-ihmiselle', items:[
       ['Oma soittolista ja keikkamuisto','Kokoa biisejä yhteisistä hetkistä ja kirjoita mukaan pieni tarina.', ["itse"], "Käytä palvelua, josta saaja voi kuunnella listan omalla laitteellaan."],
       ['Käytetty levy yllätyksenä','Etsi hyväkuntoinen löytö tutulta artistilta tai genrestä.', ["esine"], "Tarkista levysoitin tai CD-soitin sekä levyn kunto."],
       ['Keikkajuliste tai levypussi','Pieni pala musiikkia kotiin tai levyhyllylle.', ["esine"], "Selvitä julisteen koko tai levyn formaatti, jotta lahja pääsee käyttöön."],
@@ -33,7 +33,7 @@
       ['Laadukkaat kuulokkeet','Valitse käyttötavan mukaan: työmatkalle, kotikuunteluun tai treeniin.', ["esine"], "Älä osta sokkona, jos kuulokkeiden istuvuus tai liitäntä on tärkeä."],
       ['Levysoitin tai festaripäivä','Kun musiikki on iso osa arkea, yhteinen festaripäivä tai hyvä soitin jää mieleen.', ["esine","elamys"], "Selvitä soittimen vaatimat laitteet tai kysy suoraan, sopiiko festaripäivä."]
     ]},
-    kirjat: {icon:'▤', audience:'lukijalle', items:[
+    kirjat: {audience:'lukijalle', items:[
       ['Käytetty kirja omistuskirjoituksella','Valitse oma suosikki ja kerro, miksi haluat antaa juuri sen eteenpäin.', ["esine"], "Kirjoita viesti irtokorttiin, jos haluat säilyttää vaihtomahdollisuuden."],
       ['Itse tehty lukulista ja kirjanmerkki','Kolme kirjaa, yksi hyvä kahvilavinkki ja pahvista leikattu kirjanmerkki.', ["itse"], "Valitse vinkit sen mukaan, mitä saaja lukee juuri nyt."],
       ['Uutuuskirja tutusta genrestä','Valitse kirjailija, jota hän ei ole vielä kokeillut.', ["esine"], "Vältä pitkän sarjan keskimmäistä osaa, ellet tunne saajan lukujärjestystä."],
@@ -43,7 +43,7 @@
       ['Äänikirja- tai e-kirjalaitteen lahjakortti','Sopii lukijalle, joka kuuntelee tai lukee paljon puhelimella tai lukulaitteella.', ["kortti"], "Tarkista laite, tiliehdot ja se, voiko nykyinen tilaaja käyttää korttia."],
       ['Lukuloma tai kirjallisuusviikonloppu','Yöpyminen, kirjakauppa ja aikaa lukea — siinäpä kokonainen lahja.', ["elamys"], "Sovi päivistä ennen varausta, jos saajan työvuorot tai perheen menot vaihtelevat."]
     ]},
-    puutarha: {icon:'✿', audience:'puutarhurille', items:[
+    puutarha: {audience:'puutarhurille', items:[
       ['Siemenkirje seuraavaa kautta varten','Valitse pari erikoista lajiketta ja lisää mukaan hassut kasvatusnimet.', ["itse"], "Varmista, että lajike ehtii kasvaa saajan ilmastossa ja mahtuu hänen tilaansa."],
       ['Pistokas kivassa purkissa','Ota kasvi omasta viherkokoelmasta ja kirjoita mukaan sen kasvutarina.', ["esine"], "Tarkista kasvin valontarve ja sopivuus kotiin, jossa on lemmikkejä."],
       ['Puutarhakäsineet tai siemenet','Pieni hyödyke, jolle löytyy käyttöä seuraavassa kylvössä.', ["esine"], "Käsineissä koko merkitsee. Siemenissä ratkaisevat valo ja kasvutila."],
@@ -53,7 +53,7 @@
       ['Laadukas istutuslaatikko','Parvekkeelle tai kasvimaalle sopiva, kestävä laatikko tekee tilaa uudelle kasvulle.', ["esine"], "Mittaa tila ja tarkista parvekkeen vedenpoisto ennen hankintaa."],
       ['Puutarhakurssi tai kasvihuonepäivä','Päivä taimistossa, kurssilla tai kasvitieteellisessä puutarhassa.', ["elamys"], "Vertaa sisältöä saajan kokemukseen, jotta kurssi tuo jotain uutta."]
     ]},
-    korut: {icon:'✧', audience:'korujen ja kivien ystävälle', items:[
+    korut: {audience:'korujen ja kivien ystävälle', items:[
       ['Itse tehty kivien löytöretki','Pakkaa mukaan termari ja etsi yhdessä kiinnostavia kiviä rantapolulta.', ["elamys"], "Tarkista kulkureitti ja jätä kivet paikoilleen, jos niiden kerääminen on kielletty."],
       ['Kaunis mineraali tai korurasia','Pieni löytö kokoelmaan tai korut siististi talteen.', ["esine"], "Turha lisä, jos saaja säilyttää kokoelmansa jo omassa järjestelmässään."],
       ['Kivinäyte tai siro koru','Valitse materiaali, jota hän keräilee tai käyttää mielellään.', ["esine"], "Tarkista keräilijän toivelista tai korun materiaalit ja mitat."],
@@ -63,7 +63,7 @@
       ['Hopeakoru paikalliselta tekijältä','Valitse hänen tyyliinsä sopiva muoto ja tutustu korun materiaaliin.', ["esine"], "Varmista ketjun pituus ja palautusoikeus, jos et voi sovittaa korua."],
       ['Jalokivi tai uniikki tilaustyö','Kysy tekijältä aitoustiedot ja valitse kivi tai koru, jolla on oma tarina.', ["esine"], "Sopikaa muodosta ja materiaalista ennen tilausta, sillä tilaustyötä voi olla hankala vaihtaa."]
     ]},
-    pelaaminen: {icon:'⌘', audience:'pelaajalle', items:[
+    pelaaminen: {audience:'pelaajalle', items:[
       ['Peliaiheinen tarra tai itse tehty lahjakortti','Lupaa yhteinen peli-ilta ja valitse mukaan hänen lempiherkkunsa.', ["itse"], "Varmista, että teillä on sama peli ja mahdollisuus pelata yhdessä."],
       ['Pelipalvelun pieni saldo','Tarkista ensin, mitä alustaa ja aluetta hän käyttää.', ["kortti"], "Varmista aluekoodi ja tilityyppi, etenkin jos kortti on alaikäiselle."],
       ['Uusi peli alelaarista tai käytettynä','Kysy kaverilta tai tarkista, ettei peli ole jo omassa hyllyssä.', ["esine"], "Tarkista konsoliversio, levyasema ja ikäraja."],
@@ -73,7 +73,7 @@
       ['Mekaaninen näppäimistö','Valitse näppäintuntuma ja koko saajan pöydän mukaan.', ["esine"], "Tarkista suomalainen näppäinasettelu, kytkimet ja haluttu koko."],
       ['Konsoli, VR-elämys tai pelituoli','Isompi lahja harrastajalle, jonka laitteista ja toiveista tiedät jo jotain.', ["esine","elamys"], "Sopikaa tarkasta laitteesta tai elämyksestä jo ennen ostopäätöstä."]
     ]},
-    liikunta: {icon:'⚽', audience:'liikkujalle', items:[
+    liikunta: {audience:'liikkujalle', items:[
       ['Reittikortti ja palautuskahvi','Suunnittele uusi kävely- tai pyöräilyreitti ja hoida eväät.', ["itse"], "Suunnittele reitti saajan vauhdin ja senhetkisen jaksamisen mukaan."],
       ['Treenipyyhe tai juoksuvyö','Kevyt ja helppo ottaa käyttöön ilman kokotaulukkoa.', ["esine"], "Juoksuvyöhön pitää mahtua saajan puhelin ilman että vyö hölskyy."],
       ['Juomapullo tai treenisukat','Arjen varma varuste, jos tiedät lajin ja koon.', ["esine"], "Jos sukkakoko on epäselvä, valitse pullo ja tarkista sen korkki."],
@@ -83,7 +83,7 @@
       ['Urheilukello tai laadukkaat kengät','Valitse vasta, kun laji, koko ja saajan toive ovat selvillä.', ["esine"], "Anna saajan sovittaa kengät tai valita kellon tarvitsemat ominaisuudet."],
       ['Henkilökohtainen valmennus tai viikonloppukurssi','Aikaa treenata ja oppia ohjatusti omassa lajissa.', ["elamys"], "Selvitä, haluaako saaja ohjausta ja pääseekö hän mukaan kurssin aikoihin."]
     ]},
-    kahvi: {icon:'☕', audience:'kahvin ja teen ystävälle', items:[
+    kahvi: {audience:'kahvin ja teen ystävälle', items:[
       ['Teepussit maisteluun','Valitse kolme erilaista makua ja kirjoita oma suosikkijärjestys.', ["syotava"], "Tarkista, toivooko saaja kofeiinitonta tai maustamatonta teetä."],
       ['Pienpaahtimon kahvipussi','Kokeile paahtoa, jota lähikaupan hyllyltä ei löydy.', ["syotava"], "Jos saajalla ei ole myllyä, pyydä jauhatus hänen keittotavalleen."],
       ['Kahvila-aamiainen tai teetasting kotona','Pieni herkkuhetki kahdelle, ilman sen kummempaa ohjelmaa.', ["elamys"], "Tarkista aukiolo ja huomioi sekä kahvi- että teevaihtoehdot."],
@@ -93,7 +93,7 @@
       ['Laadukas vedenkeitin tai kahvimylly','Harrastajalle, joka huomaa erot kuppiin asti.', ["esine"], "Kysy ensin, mikä nykyisessä vedenkeittimessä tai myllyssä oikeasti harmittaa."],
       ['Kahvikurssi tai espresso-työpiste','Päivä baristan opissa tai kotiin kunnon kahvikone.', ["esine","elamys"], "Älä osta kahvikonetta sopimatta pöytätilasta, puhdistuksesta ja muista tarvikkeista."]
     ]},
-    vaatteet: {icon:'✳', audience:'tyyli-ihmiselle', items:[
+    vaatteet: {audience:'tyyli-ihmiselle', items:[
       ['Kirpparilöytö hänen tyyliinsä','Etsi uniikki huivi, pinssi tai laadukas käytetty asuste.', ["esine"], "Tarkista käytetyn asusteen kunto ja materiaalit, jos saajalla on herkkyyksiä."],
       ['Hauskat sukat tai pipo','Valitse väri, jota hän oikeasti käyttää.', ["esine"], "Tarkista sukkakoko tai valitse joustava pipo, jonka väri on saajalle tuttu."],
       ['Laadukas huivi tai vyö','Ajaton asuste toimii, kun tunnet hänen tyylinsä.', ["esine"], "Vyössä mitta ratkaisee. Valitse huivi, jos sopiva pituus jää arvailuksi."],
@@ -103,7 +103,7 @@
       ['Suomalaisen suunnittelijan laukku','Pieni mallisto tai käyttöön tehty nahka-asuste.', ["esine"], "Kysy ensin, mitä laukkuun pitäisi mahtua ja miten sitä kannetaan."],
       ['Mittatilausvaate tai design-takki','Isompi yllätys, kun tiedät koon ja tyylin tarkasti.', ["esine"], "Mittatilaus vaatii saajan osallistumisen. Sovi sovituksesta ennen maksamista."]
     ]},
-    kauneus: {icon:'✿', audience:'kauneusjuttujen ystävälle', items:[
+    kauneus: {audience:'kauneusjuttujen ystävälle', items:[
       ['Itse tehty hemmotteluilta','Kasvonaamio, lämmin juoma ja ilta ilman aikataulua.', ["itse"], "Käytä vain tuotteita, joita saaja haluaa ja tietää sietävänsä."],
       ['Käsivoide tai kasvonaamio','Valitse tuttu merkki tai hajusteeton vaihtoehto.', ["esine"], "Jos iho tai hajusteherkkyys mietityttää, valitse saajan tuttu tuote."],
       ['Korealaisen kosmetiikan kasvonaamiot','Parin tuotteen testipaketti uudesta sarjasta.', ["esine"], "Jätä kokeilupakkaus väliin, jos saaja välttää uusia ihonhoitotuotteita."],
@@ -113,7 +113,7 @@
       ['Laadukas hiustenmuotoilija tai ihonhoitosetti','Valitse vain, jos tiedät, mitä hän kaipaa.', ["esine"], "Älä osta uutta laitetta tai kokonaista sarjaa arvaamalla."],
       ['Kylpyläpäivä tai kauneushoito kahdelle','Yhteinen vapaapäivä tekee lahjasta kokonaisen.', ["elamys"], "Varmista ennen varausta, että saaja viihtyy kylpylässä ja haluaa juuri tämän seuran."]
     ]},
-    lautapelit: {icon:'♟', audience:'peliporukan vetäjälle', items:[
+    lautapelit: {audience:'peliporukan vetäjälle', items:[
       ['Itse tehty pelipäiväkutsu','Kirjoita päivämäärä, kokoa porukka ja lupaa tuoda naposteltavat.', ["itse"], "Tarkista, että kutsutuille löytyy yhteinen päivä ja sopiva peli."],
       ['Korttipeli tai pieni seurapeli','Taskukokoinen peli sopii mökille ja reissuun.', ["esine"], "Valitse vasta, kun tiedät tyypillisen pelaajamäärän ja pelikielen."],
       ['Käytetty lautapeli hyväkuntoisena','Tarkista, että kaikki osat ja säännöt löytyvät.', ["esine"], "Puuttuva osa voi estää pelaamisen. Tarkista myös pelin painos."],
@@ -123,7 +123,7 @@
       ['Erikoispainos tai pelimatto','Päivitä peli, jota pöydässä jo pelataan.', ["esine"], "Älä osta keräilypainosta, jos saaja haluaa vain pelata omalla tutulla versiollaan."],
       ['Pelipöytä tai peliviikonloppu','Kokoa porukka, mökki ja pitkä viikonloppu lautapelien ääreen.', ["esine","elamys"], "Tarkista porukan ajat tai pöydän mitat ennen isoa varausta tai tilausta."]
     ]},
-    koti: {icon:'⌂', audience:'kodinlaittajalle', items:[
+    koti: {audience:'kodinlaittajalle', items:[
       ['Kirpparin pieni sisustuslöytö','Valitse esine, jolla on tarina eikä vain pölynhyllypaikka.', ["esine"], "Jätä tilaa vievä koriste kauppaan, jos et tiedä, mihin se mahtuisi."],
       ['Kiva keittiöpyyhe tai kynttilänjalka','Pieni väripilkku, jonka tyyli sopii kotiin.', ["esine"], "Varmista, että kynttilänjalka käy saajan käyttämiin kynttilöihin tai valitse käytännöllinen pyyhe."],
       ['Kasvi tai persoonallinen muki','Valitse jotain, jolle löytyy käyttöä tai valoa.', ["esine"], "Kasvin kohdalla tarkista valo ja sopivuus lemmikkikotiin."],
@@ -133,7 +133,7 @@
       ['Design-valaisin tai taideprintti','Valitse tila ja tyyli edellä, ei sokkona trendin perusteella.', ["esine"], "Älä arvaa ripustuspaikkaa, kiinnitystä tai valaisimen liitäntää."],
       ['Taide-esine tai sisustussuunnittelijan tunti','Yhteinen valintahetki vähentää hutiostoksen riskiä.', ["esine","elamys"], "Sopikaa tyylistä ja siitä, haluaako saaja käyttää aikaa yhteiseen valintaan."]
     ]},
-    lemmikit: {icon:'🐾', audience:'lemmikki-ihmiselle', items:[
+    lemmikit: {audience:'lemmikki-ihmiselle', items:[
       ['Lemmikin suosikkiherkut','Tarkista ensin, mitä eläin saa syödä ja mistä se tykkää.', ["syotava"], "Kysy omistajalta ensin eläimen ruokavaliosta ja sopivista herkuista."],
       ['Itse tehty lelu tai nimikyltti','Tee lahja lemmikille, mutta valitse turvalliset materiaalit.', ["itse"], "Jätä eläimen lelu tekemättä, jos et osaa arvioida irtoavien osien turvallisuutta."],
       ['Koirametsä- tai kissakahvilaretki','Yhteinen hetki lemmikin ehdoilla.', ["elamys"], "Tarkista paikan säännöt. Kaikki eläimet eivät viihdy uusissa ympäristöissä."],
@@ -143,7 +143,7 @@
       ['Lemmikin peti tai ulkoiluvaruste','Tarkista koko ja nykyinen varustus ennen hankintaa.', ["esine"], "Älä hanki petiä tai valjaita arvaamalla mittoja."],
       ['Koirakoulutus tai viikonloppu lemmikin kanssa','Yhteistä tekemistä, josta sekä ihminen että eläin hyötyvät.', ["elamys"], "Varmista koulutustapa tai majoituksen lemmikkiehdot ennen varausta."]
     ]},
-    elamykset: {icon:'✷', audience:'elämysten ystävälle', items:[
+    elamykset: {audience:'elämysten ystävälle', items:[
       ['Auringonlaskukävely ja eväät','Valitse paikka, johon ette ole vielä eksyneet.', ["elamys"], "Tarkista sää, kulkuyhteydet ja se, jaksaako saaja ehdotetun reitin."],
       ['Museo- tai keikkalippu','Pieni irtiotto yhdessä — tarkista päivämäärä ennen ostoa.', ["elamys"], "Varmista esteettömyys, tapahtumapäivä ja lipun kelpoisuus ennen maksua."],
       ['Karting tai minigolf','Helppo yhteinen elämys, johon ei tarvitse varautua viikkoa.', ["elamys"], "Tarkista mahdollinen pituus- tai ikäraja ja saajan halu osallistua."],
@@ -153,7 +153,7 @@
       ['Lasinpuhalluskurssi kahdelle','Tarkista, että ilmoitettu hinta on kahdelle ja valmiit työt saa mukaan.', ["elamys"], "Tarkista ikäraja ja sovi erikseen, milloin työt voi hakea."],
       ['Yö hotellissa omassa kaupungissa','Vertaa viikonlopun ja arkiyön hintaa. Sovi etukäteen, kuka hoitaa aamiaisen.', ["elamys"], "Kysy sopivat päivät ennen kuin teet varauksen, jota ei voi perua."]
     ]},
-    kalastus: {icon:'🎣', audience:'kalastajalle', items:[
+    kalastus: {audience:'kalastajalle', items:[
       ['Itse tehty viehepurkin etiketti','Koristele pieni rasia lempivieheille ja lisää mukaan eväät retkelle.', ["itse"], "Varmista, mihin rasiaan etiketti tulee ja kestääkö se kastumisen."],
       ['Kalaretkieväät termariin','Kahvi, lämmin juoma ja jotain hyvää pitkälle päivälle vesillä.', ["syotava"], "Valitse eväät, jotka säilyvät saajan retken olosuhteissa."],
       ['Viehe tai perukkeet tuttuun lajiin','Selvitä ensin, kalastaako hän jigillä, pilkillä vai heittovavalla.', ["esine"], "Älä arvaa viehettä, jos et tiedä saaliskalaa ja käytettyä välinettä."],
@@ -163,7 +163,7 @@
       ['Laadukas kalastusvaate','Esimerkiksi säänkestävä takki tai lämmin välikerros.', ["esine"], "Sopikaa mitat ja kerrospukeutuminen ennen takin hankintaa."],
       ['Opastettu kalastusretki','Päivä vesillä oppaan kanssa tai uusi kalastuspaikka viikonlopuksi.', ["elamys"], "Kysy oppaalta varusteista, alueen luvista ja sään varalta sovituista ehdoista."]
     ]},
-    askartelu: {icon:'✂', audience:'käsillä tekijälle', items:[
+    askartelu: {audience:'käsillä tekijälle', items:[
       ['Itse tehty aloituspakkaus','Pakkaa lankaa, paperia tai helmiä pieneen kokeilusettiin.', ["itse"], "Valitse yksi pieni projekti ja pakkaa juuri siihen sopivat materiaalit."],
       ['Erikoiskynät tai paperipakka','Pieni laadukas lisä seuraavaan projektiin.', ["esine"], "Kysy mihin pintaan kynät tulevat tai mitä paperikokoa tarvitaan."],
       ['Neulelanka tai maalaustarvikkeet','Valitse materiaali hänen keskeneräiseen tai seuraavaan työhönsä.', ["esine"], "Varmista langan vahvuus ja värjäyserä tai maalin yhteensopivuus."],
@@ -303,7 +303,7 @@
     askartelu: ['lahja-kasityoharrastajalle/', 'Lahja käsityöharrastajalle']
   };
   const form = document.querySelector('#gift-form');
-  const finderLayout = document.querySelector('#finder-layout');
+  const finderSection = document.querySelector('#valitsin');
   const finderGuide = document.querySelector('#finder-guide');
   const results = document.querySelector('#tulokset');
   const grid = document.querySelector('#idea-results');
@@ -340,26 +340,26 @@
   let lastSelection = [];
   let ideaCount = 0;
 
-  function makeIdea([title, text, types, note, , link], id, priceIndex, icon, kind, mode) {
+  function makeIdea([title, text, types, note, , link], id, priceIndex, kind, mode) {
     const [low, high] = priceRanges[priceIndex];
-    return {id, title, text, types, note, price: 'noin ' + low + '–' + high + ' €', tier: Math.floor(priceIndex / 2), icon, kind, mode, link};
+    return {id, title, text, types, note, price: 'noin ' + low + '–' + high + ' €', tier: Math.floor(priceIndex / 2), kind, mode, link};
   }
 
   // Idea IDs are shared in links. Keep each existing entry in the same slot.
   const generalIdeas = wildcard.map((group, tier) =>
     group.map((idea, index) => makeIdea(
       idea, 'yleinen-' + tier + '-' + index, tier * 2 + index % 2,
-      '✳', 'Yllätysidea', quickWildcard[tier][index]
+      'Yllätysidea', quickWildcard[tier][index]
     ))
   );
   const themedIdeas = Object.fromEntries(Object.entries(catalog).map(([interest, group]) => [
     interest,
     [
       ...group.items.map((idea, index) => makeIdea(
-        idea, interest + '-' + index, index, group.icon, 'Harrastukseen', quickCatalog[interest]?.[index]
+        idea, interest + '-' + index, index, 'Harrastukseen', quickCatalog[interest]?.[index]
       )),
       ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
-        idea, interest + '-lisa-' + slot, Number(slot), group.icon, 'Harrastukseen', idea[4]
+        idea, interest + '-lisa-' + slot, Number(slot), 'Harrastukseen', idea[4]
       ))
     ]
   ]));
@@ -492,9 +492,8 @@
       const text = today && instruction ? idea.text + ' ' + instruction : idea.text;
       const label = today ? idea.mode : interest !== 'yllata' && idea.kind === 'Yllätysidea' ? idea.kind : '';
       return '<article class="result-card">' +
-        '<span class="result-icon" aria-hidden="true">' + idea.icon + '</span>' +
         '<div class="result-copy">' + (label ? '<p class="result-label">' + label + '</p>' : '') +
-          '<h4 tabindex="-1">' + idea.title + '</h4><p>' + text + '</p>' +
+          '<h3 tabindex="-1">' + idea.title + '</h3><p>' + text + '</p>' +
           '<p class="idea-check"><strong>Hyvä tietää</strong> ' + idea.note + '</p>' + shoppingLink(idea) +
         '</div>' +
         '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
@@ -552,7 +551,7 @@
     visibleCount = Math.min(visibleCount + 3, ideaCount);
     render();
     history.replaceState(null, '', selectionUrl());
-    grid.querySelectorAll('h4')[previousCount]?.focus();
+    grid.querySelectorAll('h3')[previousCount]?.focus();
     status.textContent = 'Näytetään ' + visibleCount + ' ideaa. ' +
       (moreButton.hidden ? allIdeasNote.textContent : '');
   });
@@ -609,9 +608,10 @@
   const requestedCount = Number(query.get('maara'));
   if (Number.isSafeInteger(requestedCount) && requestedCount > 3) visibleCount = requestedCount;
   render();
-  finderLayout.hidden = false;
+  form.hidden = false;
+  results.hidden = false;
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
-  if (location.hash === '#valitsin') requestAnimationFrame(() => finderLayout.closest('section').scrollIntoView());
+  if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
   if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());
 
   const month = new Intl.DateTimeFormat('fi-FI', {timeZone: 'Europe/Helsinki', month: 'numeric'}).format(new Date());
