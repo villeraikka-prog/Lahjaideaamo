@@ -15,9 +15,8 @@
 
 .voucher-editor[hidden] { display: none; }
 .voucher-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
-.voucher-actions .guide-cta { background: var(--paper); color: var(--ink); }
-.voucher-actions .guide-cta:focus-visible { outline-color: var(--paper); }
-.voucher-edit-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--paper); text-underline-offset: 4px; }
+.voucher-actions .guide-cta:focus-visible { outline-color: var(--ink); }
+.voucher-edit-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--blue); text-underline-offset: 4px; }
 .voucher-edit-link[hidden] { display: none; }
 .voucher-editor h2, .voucher-editor p { margin: 0; }
 .voucher-editor label { display: block; font-weight: 700; }
@@ -66,7 +65,7 @@
 .voucher-preview dd { margin: .35rem 0 0; }
 .voucher-preview :is(dd, .voucher-gift):empty { min-height: 1.4em; border-bottom: 1px solid currentColor; }
 .voucher-message:empty { border-bottom: 1px solid currentColor; }
-.voucher-help a { color: #232db5; text-underline-offset: 4px; }
+.voucher-help a { color: var(--blue); text-underline-offset: 4px; }
 
 @media screen and (min-width: 860px) {
   .voucher-page .guide-main {
