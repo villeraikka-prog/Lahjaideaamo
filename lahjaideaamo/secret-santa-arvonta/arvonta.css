@@ -1,7 +1,7 @@
 .draw-panel {
   padding: clamp(1rem, 4vw, 2rem);
-  background: #fff9ed;
-  border: 1px solid var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
 .guide-content .draw-panel h2 { margin: 0 0 1rem; }
@@ -28,14 +28,14 @@
 .draw-panel h3,
 #draw-recipient {
   margin: .75rem 0 1.25rem;
-  font: 700 clamp(1.4rem, 4vw, 2rem)/1.2 var(--serif);
+  font: 400 clamp(1.65rem, 4vw, 2.25rem)/1.1 var(--display);
   overflow-wrap: anywhere;
 }
 
 #draw-recipient {
   padding: 1rem;
-  background: #f1dfaf;
-  border-left: 4px solid var(--tomato);
+  background: var(--panel);
+  border-left: 3px solid var(--blue);
 }
 
 .draw-panel .draw-error { color: #971e18; font-weight: 700; }

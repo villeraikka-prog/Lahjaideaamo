@@ -1,7 +1,6 @@
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 
-const logo = '<span class="brand-stamp" aria-hidden="true">L!</span><span>LAHJA<span class="brand-ink">IDEAAMO</span></span>';
-const cover = siteOrigin + '/ideaamo-kansi.jpg';
+const cover = siteOrigin + '/sininen-hetki-jako.jpg';
 const formatDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'medium', timeZone: 'Europe/Helsinki' });
 const html = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -24,7 +23,7 @@ function page({ title, path, description, content, article }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f3">
+  <meta name="theme-color" content="#132331">
   <title>${html(title)} | Lahjaideaamo</title>
   <meta name="description" content="${html(description)}">
   <link rel="canonical" href="${html(canonical)}">
@@ -43,13 +42,13 @@ function page({ title, path, description, content, article }) {
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
   <header class="topbar wrap">
-    <a class="brand" href="/" aria-label="Lahjaideaamo, etusivu">${logo}</a>
+    <a class="brand" href="/" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
     <nav aria-label="Päänavigaatio">${articlesLink}${finderLink}</nav>
   </header>
   <main class="wrap guide-main" id="sisalto" tabindex="-1">
     ${content}
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="/">${logo}</a>${articlesLink}<a href="/tietoa/">Tietoa sivustosta</a></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/">Lahjaideaamo</a>${articlesLink}<a href="/tietoa/">Tietoa sivustosta</a></div></footer>
 </body>
 </html>
 `;
@@ -62,7 +61,7 @@ const trail = article => '<nav class="guide-trail" aria-label="Sijainti sivustol
 
 function blogIndex(posts) {
   const cards = posts.map(post => `<li><a href="${blogPath(post.slug)}" class="blog-card">
-      ${post.image ? '<img src="' + html(post.image) + '" alt="" width="480" height="252" loading="lazy" decoding="async">' : ''}
+      ${post.image && post.showHero !== false ? '<img src="' + html(post.image) + '" alt="" width="480" height="252" loading="lazy" decoding="async">' : ''}
       <div>${dateLine(post.date)}<h2>${html(post.title)}</h2><p>${html(post.description)}</p></div>
     </a></li>`).join('');
   const description = 'Lahjaideaamon artikkelit lahjoista, yhdessä tekemisestä ja juhlista.';

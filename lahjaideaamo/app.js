@@ -4,250 +4,328 @@
   const bands = Object.keys(budgetLabels).map(Number);
   const catalog = {
     retkeily: {audience:'retkeilijälle', items:[
-      ['Itse tehty retkieväsrasia','Pakkaa mukaan pari hyvää evästä ja käsin piirretty kartta teidän seuraavalle retkelle.', ["itse"], "Jätä väliin, jos et tunne saajan ruokarajoitteita."],
-      ['Lämmin juoma ja uusi lähireitti','Termarikahvit, suklaapatukka ja valmiiksi valittu polku tekevät pienen retken.', ["elamys"], "Valitse toinen reitti, jos polku on jäinen tai liian pitkä."],
-      ['Retkipyyhe tai istuinalusta','Kevyt pikkuvaruste löytää paikkansa repusta.', ["esine"], "Turha, jos repussa on jo kevyt istuinalusta ja pyyhe."],
-      ['Kuksa ja makkaratikku','Pakkaa mukaan kaakaota ja kutsu hänet nuotiolle. Tarkista, löytyykö häneltä jo kuksa.', ["esine"], "Jätä väliin, jos saaja ei käy nuotiopaikoilla tai omistaa kuksan."],
-      ['Hyvä otsalamppu','Valitse ladattava malli, jossa valo riittää myös pimeälle polulle.', ["esine"], "Selvitä, käyttääkö saaja mieluummin akkua vai vaihtoparistoja."],
-      ['Riippumatto päiväretkille','Pakkaa mukaan kevyt malli, joka kulkee helposti repussa.', ["esine"], "Tarkista kiinnitysliinat ja se, saako riippumaton pystyttää tutulla retkipaikalla."],
-      ['Päiväreppu tunnetulta merkiltä','Noin sadalla eurolla löytyy jo retkikäyttöön tehtyjä, mukavia malleja.', ["esine"], "Älä osta sovittamatta, jos et tiedä selän pituutta tai sopivaa kokoa."],
-      ['Kahden hengen teltta tai laadukas makuupussi','Yhteiseen reissuun tai vuosien käyttöön tarkoitettu varuste on isompi panostus.', ["esine"], "Sopikaa ensin painorajasta, vuodenajasta ja siitä, tarvitseeko saaja teltan vai pussin."]
+      ['Retkieväsrasia kotona', 'Pakkaa eväsrasiaan voileivät, pieni herkku ja kartta seuraavalle retkelle.', ["itse"], 'Valitse eväitä, jotka kestävät repussa retken ajan.'],
+      ['Lähiretki ja termarikahvit', 'Tutki kartalta lähiseudun polku, jolla ette ole käyneet. Ota mukaan termari ja suklaata.', ["elamys"], 'Talvella lyhytkin lenkki voi olla liukas ja hidas.'],
+      ['Retkipyyhe tai istuinalusta', 'Pieni pyyhe on hyvä uimarannalle. Taittuva alusta taas pitää tauolla takapuolen kuivana.', ["esine"], 'Kurkaa ensin, löytyykö sama varuste jo repusta.'],
+      ['Kuksa ja makkaratikku', 'Puukuppi ja kokoon taittuva tikku sopivat tutulle nuotiokaverille. Ehdota kortissa retkipäivää.', ["esine"], 'Kuksa pestään käsin ja kuivataan ilmavasti.'],
+      ['Otsalamppu pimeälle polulle', 'Leveä valokeila on mukava kävelyssä. Kapea keila auttaa näkemään reittimerkit kauempaa.', ["esine"], 'Pakkasretkeilijä voi arvostaa vaihdettavia paristoja.'],
+      ['Riippumatto päiväretkelle', 'Maton voi ripustaa taukopaikalle, kun mukana on leveät, puuta säästävät liinat.', ["esine"], 'Tarkista retkikohteen ohjeet ja liinojen mukanaolo.'],
+      ['Päiväreppu', 'Taskut juomapullolle ja tilaa sadevaatteille riittävät monelle päiväretkellä.', ["esine"], 'Hyvät olkaimet tuntuvat vasta, kun repussa on painoa. Käykää mieluiten sovittamassa.'],
+      ['Teltta tai makuupussi', 'Kysy, haluaako saaja yöpyä kesällä teltassa vai kaipaako hän lämpimämpää pussia syksyksi.', ["esine"], 'Tarkista makuupussin mukavuuslämpötila tai teltan pakkauspaino.']
     ]},
     ruoka: {audience:'ruoan ystävälle', items:[
-      ['Kolme itse tehtyä mausteseosta','Sekoita pieniin purkkeihin hänen lempparimaut ja lisää omat nimet tarroihin.', ["itse"], "Merkitse kaikki ainekset. Jätä seos väliin, jos et tunne allergioita."],
-      ['Leipomon aamupala kahdelle','Hae tuoreet pullat, hyvä kahvi ja syy pitää hidas aamu.', ["syotava"], "Tarkista, ehtiikö saaja syödä tuoreet leivonnaiset saman päivän aikana."],
-      ['Chiliöljy tai erikoismauste','Pieni purkki voi muuttaa arkiruoan ihan uudeksi jutuksi.', ["syotava"], "Valitse miedompi maku, jos et tiedä, kuinka tulisesta saaja pitää."],
-      ['Lähituottajan herkkukassi','Valitse jotain makeaa, suolaista ja sellaista, mitä hän ei ole vielä maistanut.', ["syotava"], "Katso allergeenit ja se, pitääkö jotain säilyttää kylmässä."],
-      ['Kokkauskirja ja hyvä raaka-aine','Poimi kirja hänen lempikeittiöstään ja lisää mukaan yksi reseptin erikoisjuttu.', ["esine"], "Tarkista, ettei kirja ole jo hyllyssä ja että reseptit sopivat saajan ruokavalioon."],
-      ['Yhteinen kokkausilta','Osta raaka-aineet kunnolliseen menuun ja lupaa hoitaa tiskit.', ["elamys"], "Sopikaa päivä ja raaka-aineet ennen kuin ostat pilaantuvia ruokia."],
-      ['Kokkauskurssi tai maisteluilta','Esimerkiksi pastan, suklaan tai viinin ympärille rakennettu elämys.', ["elamys"], "Tarkista kurssin taso, mahdolliset erityisruokavaliot ja peruutusehdot."],
-      ['Illallinen huippuravintolassa','Valitse paikka, josta hän on puhunut — tai anna lahjakortti valittavaksi.', ["elamys"], "Jätä kiinteä pöytävaraus väliin, ellet tiedä saajan aikataulua."]
+      ['Kolme mausteseosta omissa purkeissa', 'Tee purkilliset esimerkiksi tacoille, uunijuureksille ja popcornille.', ["itse"], 'Kirjoita seokset ja mahdolliset allergeenit purkkien kylkiin.'],
+      ['Aamupala leipomosta kahdelle', 'Hae tuoretta leipää, kaksi pullaa ja jotain hyvää leivän päälle.', ["syotava"], 'Anna leipomukset samana aamuna tai poimi pakastettava vaihtoehto.'],
+      ['Chiliöljy tai erikoismauste', 'Rapearakenteinen chiliöljy sopii nuudeleille. Savustettu paprika tuo vaihtelua uuniperunoihin.', ["syotava"], 'Tulisuuden lisäksi ainesosilla on väliä. Chiliöljyssä voi olla seesamia tai pähkinää.'],
+      ['Lähituottajan herkkukassi', 'Poimi samalta torilta jotain suolaista, makeaa ja yksi uusi maku.', ["syotava"], 'Kylmät tuotteet kannattaa antaa suoraan jääkaappiin.'],
+      ['Keittokirja ja mauste ensimmäiseen reseptiin', 'Etsi saajan lempikeittiöstä kirja ja sujauta mukaan esimerkiksi sumakkipussi tai purkki misoa.', ["esine"], 'Ruokavalio ratkaisee, montako reseptiä kirjasta päätyy kokeiluun.'],
+      ['Kokkausilta kotona', 'Suunnittele ruoka, käy kaupassa ja tee yhdessä vaikka tuorepastaa. Hoida illan päätteeksi tiskit.', ["elamys"], 'Kysy ruokavalio ennen kauppareissua.'],
+      ['Kokkauskurssi tai maistelu', 'Pastapaja toimii näppärälle tekijälle. Suklaamaistelu sopii, jos yhdessä syöminen kiinnostaa enemmän.', ["elamys"], 'Vertaa, maksetaanko hinta yhdestä osallistujasta vai kahdesta.'],
+      ['Illallinen ravintolassa', 'Valitse ravintola, jonka ruokalistasta saaja on jo puhunut. Lahjakortilla päivän voi sopia myöhemmin.', ["elamys"], 'Selvitä, kattaako summa ruoan lisäksi juomat tai mahdollisen maistelumenun.']
     ]},
-    musiikki: {audience:'musiikki-ihmiselle', items:[
-      ['Oma soittolista ja keikkamuisto','Kokoa biisejä yhteisistä hetkistä ja kirjoita mukaan pieni tarina.', ["itse"], "Käytä palvelua, josta saaja voi kuunnella listan omalla laitteellaan."],
-      ['Käytetty levy yllätyksenä','Etsi hyväkuntoinen löytö tutulta artistilta tai genrestä.', ["esine"], "Tarkista levysoitin tai CD-soitin sekä levyn kunto."],
-      ['Keikkajuliste tai levypussi','Pieni pala musiikkia kotiin tai levyhyllylle.', ["esine"], "Selvitä julisteen koko tai levyn formaatti, jotta lahja pääsee käyttöön."],
-      ['Vinyylikaupan oma kierros','Lähde mukaan ja anna hänen valita yksi levy itse.', ["elamys"], "Varmista, että liikkeessä myydään saajan kuuntelemaa musiikkia."],
-      ['Puhdistussetti vinyyleille','Hyödyllinen päivitys levyharrastajalle, jolla on jo soitin.', ["esine"], "Turha ilman levysoitinta tai jos levyjen hoitoon on jo oma setti."],
-      ['Keikkalippu','Katso saajan suosikkiartistit ja tarkista, pääseekö hän lähtemään kyseisenä iltana.', ["elamys"], "Tarkista myös tapahtuman ikäraja, paikka ja kotiinpaluu."],
-      ['Laadukkaat kuulokkeet','Valitse käyttötavan mukaan: työmatkalle, kotikuunteluun tai treeniin.', ["esine"], "Älä osta sokkona, jos kuulokkeiden istuvuus tai liitäntä on tärkeä."],
-      ['Levysoitin tai festaripäivä','Kun musiikki on iso osa arkea, yhteinen festaripäivä tai hyvä soitin jää mieleen.', ["esine","elamys"], "Selvitä soittimen vaatimat laitteet tai kysy suoraan, sopiiko festaripäivä."]
+    musiikki: {audience:'musiikin ystävälle', items:[
+      ['Soittolista yhteisistä muistoista', 'Kokoa biisit yhteisiltä reissuilta ja kirjoita parin kappaleen kohdalle, mistä ne muistuttavat.', ["itse"], 'Jaa lista palvelussa, jota saaja käyttää.'],
+      ['Käytetty levy', 'Etsi levykaupasta tutun artistin albumi, jota saajalla ei vielä ole.', ["esine"], 'Levysoittimen haltija voi haluta vinyylin. Tarkista formaatti ja levyn kunto.'],
+      ['Keikkajuliste tai levypussi', 'Vanhan keikan juliste voi muistuttaa hyvästä illasta. Levypussille on käyttöä, jos levyjä tulee osteltua.', ["esine"], 'Mittaa juliste ennen kehyksen hankintaa.'],
+      ['Kierros levykaupassa', 'Vie saaja levykauppaan ja tarjoa yksi levy hänen omalla valinnallaan.', ["elamys"], 'Tarkista, painottuuko liike esimerkiksi jazziin vai raskaampaan musiikkiin.'],
+      ['Vinyylien puhdistussetti', 'Jos levyt keräävät pölyä, hiilikuituharja ja levyille tarkoitettu liina ovat hyvä alku.', ["esine"], 'Pelkkä harja riittää, jos saajalla on pesuvälineet jo kotona.'],
+      ['Lippu suosikkiartistin keikalle', 'Katso, osuuko kiertue paikkakunnalle, josta pääsee helposti kotiin keikan jälkeen.', ["elamys"], 'Ikäraja ja ajankohta voivat ratkaista koko lahjan.'],
+      ['Kuulokkeet työmatkalle tai kotiin', 'Työmatkalla vastamelusta voi olla iloa. Kotona istuvuus ratkaisee, jos kuulokkeita pidetään tuntikausia.', ["esine"], 'Pyydä saajaa sovittamaan, jos malli painaa silmälaseja.'],
+      ['Levysoitin tai festaripäivä', 'Sopikaa yhdessä, haluaako saaja kuunnella levyjä kotona vai lähteä kesällä festareille.', ["esine","elamys"], 'Levysoitin voi tarvita erillisen vahvistimen tai kaiuttimet.']
     ]},
     kirjat: {audience:'lukijalle', items:[
-      ['Käytetty kirja omistuskirjoituksella','Valitse oma suosikki ja kerro, miksi haluat antaa juuri sen eteenpäin.', ["esine"], "Kirjoita viesti irtokorttiin, jos haluat säilyttää vaihtomahdollisuuden."],
-      ['Itse tehty lukulista ja kirjanmerkki','Kolme kirjaa, yksi hyvä kahvilavinkki ja pahvista leikattu kirjanmerkki.', ["itse"], "Valitse vinkit sen mukaan, mitä saaja lukee juuri nyt."],
-      ['Uutuuskirja tutusta genrestä','Valitse kirjailija, jota hän ei ole vielä kokeillut.', ["esine"], "Vältä pitkän sarjan keskimmäistä osaa, ellet tunne saajan lukujärjestystä."],
-      ['Kirjakaupan lahjakortti ja täsmävinkki','Kirjoita korttiin, minkä hyllyn ääreen kannattaa suunnata.', ["kortti"], "Tarkista, onko saajalla pääsy liikkeeseen tai sen verkkokauppaan."],
-      ['Kaunis lukulamppu','Pieni pöytä- tai kirjanlukuvalo helpottaa iltalukemista.', ["esine"], "Tarkista, tarvitseeko saaja nipistimellä kiinnitettävän vai pöydällä seisovan lampun."],
-      ['Kirjailijatapahtuma kahdelle','Liput keskusteluun tai kirjallisuusfestareille tuovat lukemiseen uuden sävyn.', ["elamys"], "Tarkista tapahtuman kieli ja pääseekö paikan päälle helposti."],
-      ['Äänikirja- tai e-kirjalaitteen lahjakortti','Sopii lukijalle, joka kuuntelee tai lukee paljon puhelimella tai lukulaitteella.', ["kortti"], "Tarkista laite, tiliehdot ja se, voiko nykyinen tilaaja käyttää korttia."],
-      ['Lukuloma tai kirjallisuusviikonloppu','Yöpyminen, kirjakauppa ja aikaa lukea — siinäpä kokonainen lahja.', ["elamys"], "Sovi päivistä ennen varausta, jos saajan työvuorot tai perheen menot vaihtelevat."]
+      ['Kirja omalla omistuksella', 'Anna oma suosikkisi tai hyväkuntoinen löytö ja kirjoita mukaan, miksi ajattelit juuri saajaa.', ["esine"], 'Laita viesti irtokorttiin, jos vaihtaminen voi tulla kyseeseen.'],
+      ['Lukulista ja oma kirjanmerkki', 'Kirjoita kolme kirjavinkkiä, perustele jokainen yhdellä virkkeellä ja leikkaa kartongista kirjanmerkki.', ["itse"], 'Romaaneja kannattaa ehdottaa sen perusteella, mitä saaja lukee nyt.'],
+      ['Uusi kirja saajan lempilajista', 'Etsi esimerkiksi dekkarien ystävälle uuden sarjan ensimmäinen osa.', ["esine"], 'Kirjasarjan jatko-osa sopii vain, jos aiemmat osat on luettu.'],
+      ['Kirjakaupan lahjakortti', 'Lisää korttiin yksi kirja, jonka kävisit katsomassa ensimmäiseksi.', ["kortti"], 'Saajan pitää päästä liikkeeseen tai voida käyttää korttia verkossa.'],
+      ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.'],
+      ['Kirjailijailta kahdelle', 'Poimi kirjafestareilta haastattelu tai keskustelu, jonka aihe kiinnostaa teitä molempia.', ["elamys"], 'Osa tapahtumista vaatii ennakkoilmoittautumisen myös maksuttomiin tilaisuuksiin.'],
+      ['Lahjakortti ääni- tai e-kirjoihin', 'Käytä saajan tuttua palvelua, jos hänellä on jo lukulaitteella oma kirjasto.', ["kortti"], 'Osa koodeista käy vain uusille tilaajille.'],
+      ['Viikonloppu lukemiseen', 'Varaa rauhallinen yöpaikka ja jätä ohjelmaan reilusti aikaa kirjoille.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
     ]},
     puutarha: {audience:'puutarhurille', items:[
-      ['Siemenkirje seuraavaa kautta varten','Valitse pari erikoista lajiketta ja lisää mukaan hassut kasvatusnimet.', ["itse"], "Varmista, että lajike ehtii kasvaa saajan ilmastossa ja mahtuu hänen tilaansa."],
-      ['Pistokas kivassa purkissa','Ota kasvi omasta viherkokoelmasta ja kirjoita mukaan sen kasvutarina.', ["esine"], "Tarkista kasvin valontarve ja sopivuus kotiin, jossa on lemmikkejä."],
-      ['Puutarhakäsineet tai siemenet','Pieni hyödyke, jolle löytyy käyttöä seuraavassa kylvössä.', ["esine"], "Käsineissä koko merkitsee. Siemenissä ratkaisevat valo ja kasvutila."],
-      ['Maalaamaton saviruukku ja värit','Järjestä yhteinen ruukun tuunaushetki.', ["elamys"], "Sopikaa, kuka hoitaa tarvikkeet ja missä maalataan sotkematta."],
-      ['Hyvät oksasakset','Valitse harrastuskäyttöön sopiva, kestävä perusmalli.', ["esine"], "Tarkista, millaisia oksia saaja leikkaa ja kummalla kädellä."],
-      ['Puutarhamyymälän valintakierros','Anna hänen valita oma kasvi ja tarjoa kahvit päälle.', ["elamys"], "Sopikaa etukäteen, kuinka iso ja painava kasvi pääsee kotiin."],
-      ['Laadukas istutuslaatikko','Parvekkeelle tai kasvimaalle sopiva, kestävä laatikko tekee tilaa uudelle kasvulle.', ["esine"], "Mittaa tila ja tarkista parvekkeen vedenpoisto ennen hankintaa."],
-      ['Puutarhakurssi tai kasvihuonepäivä','Päivä taimistossa, kurssilla tai kasvitieteellisessä puutarhassa.', ["elamys"], "Vertaa sisältöä saajan kokemukseen, jotta kurssi tuo jotain uutta."]
+      ['Siemenkirje ensi kevääksi', 'Pujota kirjekuoreen pari lajiketta ja merkitse, milloin ne voi kylvää.', ["itse"], 'Parvekkeelle sopivat eri kasvit kuin isolle kasvimaalle.'],
+      ['Pistokas omasta kasvista', 'Juurruta pistokas valmiiksi ja laita purkkiin nimilappu sekä lyhyt kasteluohje.', ["esine"], 'Selvitä, sopiiko kasvi kotiin, jossa on kissa tai koira.'],
+      ['Puutarhakäsineet tai siemenpussi', 'Liukaspintaisiin varsiin kannattaa valita pitävä hanska. Siemenet ovat helpompi ostos, jos koko on epäselvä.', ["esine"], 'Valitse siemenet kasvupaikan valon ja tilan mukaan.'],
+      ['Saviruukun maalaus yhdessä', 'Osta kaksi ruukkua ja maalatkaa ne samana iltana, vaikka kumpikin eri värillä.', ["elamys"], 'Valitse ulkoruukkuun säänkestävä maali.'],
+      ['Oksasakset', 'Valitse sakset niiden oksien mukaan, joita saaja yleensä leikkaa.', ["esine"], 'Kokeilkaa kahvan kokoa ja selvittäkää kätisyys.'],
+      ['Kierros taimistolla', 'Käykää valitsemassa taimi yhdessä ja pysähtykää paluumatkalla kahville.', ["elamys"], 'Kasvin on mahduttava sekä kuljetukseen että saajan pihaan tai parvekkeelle.'],
+      ['Istutuslaatikko', 'Kapeaan laatikkoon mahtuu parvekkeella yrttejä. Pihalle voi ottaa leveämmän mallin.', ["esine"], 'Mittaa paikka ja selvitä, mihin kasteluvesi valuu.'],
+      ['Puutarhakurssi tai käynti kasvihuoneella', 'Valitse aihe, jota saaja ei vielä tunne, tai käykää tutustumassa kasvihuoneiden kasveihin.', ["elamys"], 'Katso kurssin lähtötaso ennen ilmoittautumista.']
     ]},
     korut: {audience:'korujen ja kivien ystävälle', items:[
-      ['Itse tehty kivien löytöretki','Pakkaa mukaan termari ja etsi yhdessä kiinnostavia kiviä rantapolulta.', ["elamys"], "Tarkista kulkureitti ja jätä kivet paikoilleen, jos niiden kerääminen on kielletty."],
-      ['Kaunis mineraali tai korurasia','Pieni löytö kokoelmaan tai korut siististi talteen.', ["esine"], "Turha lisä, jos saaja säilyttää kokoelmansa jo omassa järjestelmässään."],
-      ['Kivinäyte tai siro koru','Valitse materiaali, jota hän keräilee tai käyttää mielellään.', ["esine"], "Tarkista keräilijän toivelista tai korun materiaalit ja mitat."],
-      ['Paikallisen tekijän korvakorut','Noin 30 eurolla löytyy jo monenlaisia käsintehtyjä koruja.', ["esine"], "Varmista, onko saajalla reiät korvissa ja mitä metalleja hän voi käyttää."],
-      ['Matkakorurasia ja kaulakoru','Pieneen rasiaan mahtuvat korut reissulla. Valitse koru saajan suosimassa sävyssä.', ["esine"], "Vältä arvailua, jos saaja käyttää aina samaa metallia tai kaulakorun pituutta."],
-      ['Kivien tunnistus- tai korupaja','Yhteinen kurssi, josta lähtee kotiin myös oma luomus.', ["elamys"], "Tarkista alaikäraja ja materiaalit ennen varaamista."],
-      ['Hopeakoru paikalliselta tekijältä','Valitse hänen tyyliinsä sopiva muoto ja tutustu korun materiaaliin.', ["esine"], "Varmista ketjun pituus ja palautusoikeus, jos et voi sovittaa korua."],
-      ['Jalokivi tai uniikki tilaustyö','Kysy tekijältä aitoustiedot ja valitse kivi tai koru, jolla on oma tarina.', ["esine"], "Sopikaa muodosta ja materiaalista ennen tilausta, sillä tilaustyötä voi olla hankala vaihtaa."]
+      ['Kiviretki rantaan', 'Menkää termarin kanssa etsimään rannan kiinnostavimmat kivet ja kuvatkaa löydöt.', ["elamys"], 'Suojelualueilla kiviä ei pidä ottaa mukaan.'],
+      ['Mineraali tai pieni korurasia', 'Uusi kivinäyte sopii keräilijälle. Korurasian lokeroihin saa pienet sormukset erilleen.', ["esine"], 'Kysy, millaisia kiviä kokoelmasta vielä puuttuu.'],
+      ['Kivinäyte tai pieni koru', 'Valitse näyte saajan lempimineraalista tai koru, jonka sävy sopii hänen käyttämiinsä koruihin.', ["esine"], 'Korussa metallilla ja mitalla on usein enemmän väliä kuin kiven värillä.'],
+      ['Korvakorut paikalliselta tekijältä', 'Katso, käyttääkö saaja pieniä nappeja vai roikkuvia koruja.', ["esine"], 'Tarkista korvareiät ja mahdollinen nikkeliallergia.'],
+      ['Korurasia ja kaulakoru', 'Pieni matkarasia pitää ketjun erillään muista koruista. Lisää ketju saajan tavallisimmin käyttämässä metallissa.', ["esine"], 'Mittaa tutun kaulakorun pituus, jos vain voit.'],
+      ['Kivien tunnistusta tai korupaja', 'Kurssilla voi oppia tunnistamaan omia löytöjä. Korupajasta voi puolestaan saada mukaan itse tehdyn korun.', ["elamys"], 'Katso materiaalimaksut ja ikäraja.'],
+      ['Hopeakoru paikalliselta tekijältä', 'Katso tekijän mallistosta muoto, jota saaja voisi käyttää arkenakin.', ["esine"], 'Tarkista palautusehdot ja ketjun pituus.'],
+      ['Jalokivi tai tilauksesta tehty koru', 'Kysykää tekijältä kiven aitoustiedot ja suunnitelkaa muoto yhdessä.', ["esine"], 'Tilauksesta tehtyä korua voi olla vaikea vaihtaa.']
     ]},
     pelaaminen: {audience:'pelaajalle', items:[
-      ['Peliaiheinen tarra tai itse tehty lahjakortti','Lupaa yhteinen peli-ilta ja valitse mukaan hänen lempiherkkunsa.', ["itse"], "Varmista, että teillä on sama peli ja mahdollisuus pelata yhdessä."],
-      ['Pelipalvelun pieni saldo','Tarkista ensin, mitä alustaa ja aluetta hän käyttää.', ["kortti"], "Varmista aluekoodi ja tilityyppi, etenkin jos kortti on alaikäiselle."],
-      ['Uusi peli alelaarista tai käytettynä','Kysy kaverilta tai tarkista, ettei peli ole jo omassa hyllyssä.', ["esine"], "Tarkista konsoliversio, levyasema ja ikäraja."],
-      ['Pelilahjakortti','Valitse oikea palvelu ja anna saajan poimia seuraava peli itse.', ["kortti"], "Jätä väliin, jos saajan kauppaa tai tiliin liitettyä maata ei voi varmistaa."],
-      ['Pelihiiri tai ohjaimen lataustelakka','Käytännöllinen päivitys, kun tiedät hänen laitteensa.', ["esine"], "Tarkista ohjaimen tai käyttöjärjestelmän tarkka malli."],
-      ['Kuulokkeet mikrofonilla','Tarkista, pelaako hän koneella vai konsolilla ja mikä liitäntä laitteeseen käy.', ["esine"], "Selvitä liitäntä ja tarvitseeko saaja langattoman mallin."],
-      ['Mekaaninen näppäimistö','Valitse näppäintuntuma ja koko saajan pöydän mukaan.', ["esine"], "Tarkista suomalainen näppäinasettelu, kytkimet ja haluttu koko."],
-      ['Konsoli, VR-elämys tai pelituoli','Isompi lahja harrastajalle, jonka laitteista ja toiveista tiedät jo jotain.', ["esine","elamys"], "Sopikaa tarkasta laitteesta tai elämyksestä jo ennen ostopäätöstä."]
+      ['Kutsu peli-iltaan', 'Piirrä korttiin pelin tunnus tai liimaa tarra ja lupaa tarjoilla saajan lempiherkut.', ["itse"], 'Valitkaa peli, jota pääsette pelaamaan yhdessä.'],
+      ['Pieni pelisaldo', 'Pienellä summalla voi ostaa pelin alesta tai ladata lisäosan.', ["kortti"], 'Koodi pitää ostaa oikealle alustalle ja maalle.'],
+      ['Käytetty peli tai alelöytö', 'Kurkkaa saajan pelihyllyä tai kysy pelikaverilta, mitä hän ei vielä omista.', ["esine"], 'Levy ei käy konsoliin, jossa ei ole levyasemaa. Tarkista myös ikäraja.'],
+      ['Pelilahjakortti', 'Anna pelaajan valita itse seuraava peli tutusta verkkokaupasta.', ["kortti"], 'Selvitä konsoli, kauppa ja tilin maa ennen maksua.'],
+      ['Pelihiiri tai ohjaimen lataustelakka', 'Valitse hiiri PC-pelaajalle ja telakka sille, jonka ohjain on aina lataamatta.', ["esine"], 'Katso ohjaimen tarkka malli, sillä saman valmistajankin telakat eroavat.'],
+      ['Mikilliset pelikuulokkeet', 'Kysy, tarvitseeko saaja kuulokkeet etäpeleihin vai haluaako hän vain kuulla äänen tarkemmin.', ["esine"], 'Kaikki langattomat mallit eivät kytkeydy kaikkiin konsoleihin.'],
+      ['Mekaaninen näppäimistö', 'Mieti, käyttääkö saaja numeronäppäimistöä ja tykkääkö hän hiljaisista vai naksuvista näppäimistä.', ["esine"], 'Tarkista pohjoismainen näppäinasettelu.'],
+      ['Konsoli, VR-käynti tai pelituoli', 'Isossa lahjassa kannattaa kysyä ensin, haluaako saaja pelata uutta peliä vai päivittää vanhaa paikkaa.', ["esine","elamys"], 'Konsolin tarkka versio ja tuolin mitat kannattaa sopia ennen tilausta.']
     ]},
     liikunta: {audience:'liikkujalle', items:[
-      ['Reittikortti ja palautuskahvi','Suunnittele uusi kävely- tai pyöräilyreitti ja hoida eväät.', ["itse"], "Suunnittele reitti saajan vauhdin ja senhetkisen jaksamisen mukaan."],
-      ['Treenipyyhe tai juoksuvyö','Kevyt ja helppo ottaa käyttöön ilman kokotaulukkoa.', ["esine"], "Juoksuvyöhön pitää mahtua saajan puhelin ilman että vyö hölskyy."],
-      ['Juomapullo tai treenisukat','Arjen varma varuste, jos tiedät lajin ja koon.', ["esine"], "Jos sukkakoko on epäselvä, valitse pullo ja tarkista sen korkki."],
-      ['Kokeilukerta padeliin tai kiipeilyyn','Yksi kerta uutta lajia ja yhteinen jälkipuinti.', ["elamys"], "Tarkista, tarvitsetteko vuokravälineitä, parin tai alkeisopastuksen."],
-      ['Lajiin sopiva palautusväline','Esimerkiksi rulla, hierontapallo tai laadukas treenikuminauha.', ["esine"], "Valitse vain väline, jonka käytöstä saaja on itse kiinnostunut."],
-      ['Urheiluhieronta tai lajikokeilu','Anna palautumisaikaa tai uusi taito.', ["elamys"], "Älä varaa hierontaa tai muuta hoitoa, jos et tiedä, haluaako saaja sellaista."],
-      ['Urheilukello tai laadukkaat kengät','Valitse vasta, kun laji, koko ja saajan toive ovat selvillä.', ["esine"], "Anna saajan sovittaa kengät tai valita kellon tarvitsemat ominaisuudet."],
-      ['Henkilökohtainen valmennus tai viikonloppukurssi','Aikaa treenata ja oppia ohjatusti omassa lajissa.', ["elamys"], "Selvitä, haluaako saaja ohjausta ja pääseekö hän mukaan kurssin aikoihin."]
+      ['Uusi lenkkireitti ja kahvit', 'Merkitse karttaan lenkki ja paikka, jossa tarjoat kahvit sen päätteeksi.', ["itse"], 'Pidä reitti sen mittaisena, että saaja lähtee mielellään mukaan.'],
+      ['Treenipyyhe tai juoksuvyö', 'Pieni nopeasti kuivuva pyyhe kulkee salikassissa. Juoksuvyö vapauttaa kädet puhelimesta.', ["esine"], 'Puhelimen pitää mahtua vyöhön kuorineen.'],
+      ['Juomapullo tai treenisukat', 'Valitse pullo, jonka saaja saa auki yhdellä kädellä, tai sukat hänen lajiinsa.', ["esine"], 'Sukkien ulkonäkö on sivuseikka, jos ne hiertävät kengässä.'],
+      ['Kiipeily- tai padelkokeilu', 'Kutsu saaja kokeilemaan lajia, josta olette joskus puhuneet.', ["elamys"], 'Ottakaa selvää vuokravälineistä ja siitä, tarvitaanko opastusta tai lisää pelaajia.'],
+      ['Hierontapallo tai treenikuminauha', 'Valitse väline sen mukaan, käyttääkö saaja mieluummin rullaa, palloa vai vastuskuminauhaa.', ["esine"], 'Kysy ensin, mitä hän ylipäänsä haluaisi käyttää.'],
+      ['Urheiluhieronta tai lajikokeilu', 'Hoito sopii sille, joka käy hieronnassa muutenkin. Lajikokeilu on parempi yhteiseen tekemiseen.', ["elamys"], 'Anna saajan päättää hoidon ajankohta ja laji.'],
+      ['Urheilukello tai treenikengät', 'Kysykää, puuttuuko kellosta jokin tietty ominaisuus vai onko isoin tarve uusille kengille.', ["esine"], 'Kenkiä kannattaa sovittaa treenisukilla.'],
+      ['Valmennuskerta tai viikonloppukurssi', 'Tunnilla voi kysyä yhdestä asiasta, johon oma harjoittelu on jumittanut.', ["elamys"], 'Sopikaa kouluttajan tyyli ja ajankohta saajan kanssa.']
     ]},
     kahvi: {audience:'kahvin ja teen ystävälle', items:[
-      ['Teepussit maisteluun','Valitse kolme erilaista makua ja kirjoita oma suosikkijärjestys.', ["syotava"], "Tarkista, toivooko saaja kofeiinitonta tai maustamatonta teetä."],
-      ['Pienpaahtimon kahvipussi','Kokeile paahtoa, jota lähikaupan hyllyltä ei löydy.', ["syotava"], "Jos saajalla ei ole myllyä, pyydä jauhatus hänen keittotavalleen."],
-      ['Kahvila-aamiainen tai teetasting kotona','Pieni herkkuhetki kahdelle, ilman sen kummempaa ohjelmaa.', ["elamys"], "Tarkista aukiolo ja huomioi sekä kahvi- että teevaihtoehdot."],
-      ['Käsimylly tai kaunis teenhaudutin','Arkinen keittiöväline, joka pääsee heti käyttöön.', ["esine"], "Varmista, tarvitseeko saaja suodatin- vai espressojauhatusta tai millaista teetä hän hauduttaa."],
-      ['Maidonvaahdotin ja kahvipavut','Valitse pavut saajan keittotavan mukaan. Jos et tiedä, kysy paahtimolta suositusta.', ["esine"], "Tarkista, saako vaahdottimen osat puhtaaksi ja toimiiko se saajan käyttämällä maidolla."],
-      ['Pienpaahtimon kahvitasting','Tilaa muutama erilainen paahto ja maistelkaa sokkona.', ["syotava"], "Vertaa pusseissa samaa jauhatusastetta, jotta paahtojen vertailu onnistuu."],
-      ['Laadukas vedenkeitin tai kahvimylly','Harrastajalle, joka huomaa erot kuppiin asti.', ["esine"], "Kysy ensin, mikä nykyisessä vedenkeittimessä tai myllyssä oikeasti harmittaa."],
-      ['Kahvikurssi tai espresso-työpiste','Päivä baristan opissa tai kotiin kunnon kahvikone.', ["esine","elamys"], "Älä osta kahvikonetta sopimatta pöytätilasta, puhdistuksesta ja muista tarvikkeista."]
+      ['Teemaistelu kotona', 'Pakkaa mukaan esimerkiksi mustaa, vihreää ja rooibosta. Kirjoita purkkeihin, mitä niissä on.', ["syotava"], 'Kysy, haluaako saaja kofeiinitonta.'],
+      ['Kahvipussi pienpaahtimosta', 'Kerro paahtimolla, miten saaja keittää kahvinsa ja juoko hän sen mustana vai maidolla.', ["syotava"], 'Ilman myllyä pavut kannattaa pyytää valmiiksi jauhettuina.'],
+      ['Kahvila-aamiainen tai teemaut kotona', 'Tarjoa aamiainen kahvilassa tai hauduttakaa muutama tee rinnakkain kotona.', ["elamys"], 'Varmista kahvilan aukiolo, jos lupaat tietyn aamun.'],
+      ['Käsimylly tai teenhaudutin', 'Kahvin ystävälle voi valita käsimyllyn. Irtoteetä juovalle hyvä sihti jättää lehdille tilaa.', ["esine"], 'Espressolle tarvitaan hienompaan jauhatukseen yltävä mylly.'],
+      ['Maidonvaahdotin ja kahvipavut', 'Paketissa voi olla vaahdotin, pussillinen papuja ja ohje saajan lempikahviin.', ["esine"], 'Katso, toimiiko vaahdotin hänen käyttämällään maidolla tai kaurajuomalla.'],
+      ['Kahvien sokkomaistelu', 'Tilaa muutama pieni pussi eri paahtoja. Maistelkaa, erotatteko suosikkinne toisistaan.', ["syotava"], 'Jauhata pussit samalle karkeudelle, jos käytätte samaa keitintä.'],
+      ['Vedenkeitin tai kahvimylly', 'Lämpötilasäädöstä on iloa erilaisia teelaatuja juovalle. Myllyssä tärkeämpää on tasainen jauhatus.', ["esine"], 'Kysy, mitä nykyisestä laitteesta puuttuu.'],
+      ['Kahvikurssi tai espressokone', 'Kurssilla oppii vaahdottamaan maitoa. Kone sopii sille, joka haluaa harjoitella samaa kotona.', ["esine","elamys"], 'Espressokone tarvitsee pöytätilaa, huoltoa ja usein erillisen myllyn.']
     ]},
-    vaatteet: {audience:'tyyli-ihmiselle', items:[
-      ['Kirpparilöytö hänen tyyliinsä','Etsi uniikki huivi, pinssi tai laadukas käytetty asuste.', ["esine"], "Tarkista käytetyn asusteen kunto ja materiaalit, jos saajalla on herkkyyksiä."],
-      ['Hauskat sukat tai pipo','Valitse väri, jota hän oikeasti käyttää.', ["esine"], "Tarkista sukkakoko tai valitse joustava pipo, jonka väri on saajalle tuttu."],
-      ['Laadukas huivi tai vyö','Ajaton asuste toimii, kun tunnet hänen tyylinsä.', ["esine"], "Vyössä mitta ratkaisee. Valitse huivi, jos sopiva pituus jää arvailuksi."],
-      ['Pehmeä merinopipo tai lompakko','Hyvä perusjuttu käyttöön eikä kaappiin.', ["esine"], "Katso, saako lompakkoon saajan käyttämät kortit tai mahtuuko pipo kypärän alle."],
-      ['Villapaita tai laadukas yöasu','Valitse materiaali ja koko, jotka sopivat saajalle.', ["esine"], "Jätä väliin, jos et tunne kokoa tai sitä, miltä materiaali tuntuu saajan iholla."],
-      ['Valitse itse -ostospäivä','Kutsu hänet lempiliikkeeseen ja tarjoa ostosbudjetti.', ["elamys"], "Varmista, että saaja haluaa viettää aikaa liikkeissä ja sijainti käy hänelle."],
-      ['Suomalaisen suunnittelijan laukku','Pieni mallisto tai käyttöön tehty nahka-asuste.', ["esine"], "Kysy ensin, mitä laukkuun pitäisi mahtua ja miten sitä kannetaan."],
-      ['Mittatilausvaate tai design-takki','Isompi yllätys, kun tiedät koon ja tyylin tarkasti.', ["esine"], "Mittatilaus vaatii saajan osallistumisen. Sovi sovituksesta ennen maksamista."]
+    vaatteet: {audience:'vaatteista pitävälle', items:[
+      ['Kirppariasuste', 'Huivi, metallinen pinssi tai hyväkuntoinen nahkavyö löytyy usein käytettynä.', ["esine"], 'Tarkista solki, tahrat ja kuidut ennen ostoa.'],
+      ['Kuviolliset sukat tai pipo', 'Poimi jokin väri, jota saaja käyttää takissa tai kengissäkin.', ["esine"], 'Sukissa koko on tärkeämpi kuin kuvio.'],
+      ['Huivi tai vyö', 'Villahuivi sopii talvitakin pariksi. Vyön voi valita saajan käyttämien kenkien sävyssä.', ["esine"], 'Jos vyön mitta ei ole tiedossa, huivin valitseminen on helpompaa.'],
+      ['Merinopipo tai pieni lompakko', 'Pehmeä pipo on hyvä ulkoilijalle. Pieni lompakko sopii, jos saaja kantaa lähinnä kortteja.', ["esine"], 'Tarkista, mahtuuko pipo kypärän alle tai kortit lompakkoon.'],
+      ['Villapaita tai yöasu', 'Kurkkaa saajan vaatteista koko ja tunnustele, millaisia materiaaleja hän käyttää.', ["esine"], 'Villa voi tuntua herkällä iholla kutittavalta.'],
+      ['Ostoskierros yhdessä', 'Anna saajalle budjetti, käykää yhdessä liikkeessä ja pysähtykää välissä kahville.', ["elamys"], 'Anna saajan valita liikkeet ja päivä.'],
+      ['Laukku suomalaiselta suunnittelijalta', 'Pieneen laukkuun riittävät puhelin ja lompakko. Arjessa saaja voi tarvita tilaa myös läppärille.', ["esine"], 'Kysy, haluaako saaja olkahihnan vai kantokahvat.'],
+      ['Mittatilausvaate tai takki', 'Valitkaa leikkaus ja materiaali yhdessä tai antakaa saajalle lahjakortti sovitukseen.', ["esine"], 'Mittatilauksessa saajan pitää päästä paikan päälle.']
     ]},
-    kauneus: {audience:'kauneusjuttujen ystävälle', items:[
-      ['Itse tehty hemmotteluilta','Kasvonaamio, lämmin juoma ja ilta ilman aikataulua.', ["itse"], "Käytä vain tuotteita, joita saaja haluaa ja tietää sietävänsä."],
-      ['Käsivoide tai kasvonaamio','Valitse tuttu merkki tai hajusteeton vaihtoehto.', ["esine"], "Jos iho tai hajusteherkkyys mietityttää, valitse saajan tuttu tuote."],
-      ['Korealaisen kosmetiikan kasvonaamiot','Parin tuotteen testipaketti uudesta sarjasta.', ["esine"], "Jätä kokeilupakkaus väliin, jos saaja välttää uusia ihonhoitotuotteita."],
-      ['Tuoksukynttilä ja käsivoide','Pieni rentoutumishetki pakettiin.', ["esine"], "Vältä voimakkaita tuoksuja kodissa, jossa niitä ei muuten käytetä."],
-      ['Suosikkituotteen täydennys','Osta sitä, mitä hän oikeasti käyttää — ei sokkona uutta rutiinia.', ["esine"], "Varmista, että kyseessä on sama tuote ja muunnos kuin saajalla ennestään."],
-      ['Manikyyri tai kasvohoito','Varaa hoito paikkaan, josta hän jo pitää.', ["elamys"], "Tarkista, että saaja toivoo juuri tätä hoitoa ja voi valita ajan."],
-      ['Laadukas hiustenmuotoilija tai ihonhoitosetti','Valitse vain, jos tiedät, mitä hän kaipaa.', ["esine"], "Älä osta uutta laitetta tai kokonaista sarjaa arvaamalla."],
-      ['Kylpyläpäivä tai kauneushoito kahdelle','Yhteinen vapaapäivä tekee lahjasta kokonaisen.', ["elamys"], "Varmista ennen varausta, että saaja viihtyy kylpylässä ja haluaa juuri tämän seuran."]
+    kauneus: {audience:'kauneudesta kiinnostuneelle', items:[
+      ['Oma ilta ilman menoja', 'Keitä saajalle teetä, ota esiin hänen tuttu kasvonaamionsa ja hoida illan kotihommat.', ["itse"], 'Uutta tuotetta ei tarvitse kokeilla, jos iho reagoi helposti.'],
+      ['Käsivoide tai kasvonaamio', 'Monelle paras käsivoide on se, jonka tuoksun ja tuntuman hän tuntee jo.', ["esine"], 'Hajusteeton vaihtoehto on hyvä, jos tuoksumieltymys on epäselvä.'],
+      ['Korealaisen kosmetiikan kasvonaamiot', 'Valitse pari erilaista naamiota sille, joka mielellään kokeilee uusia ihonhoitotuotteita.', ["esine"], 'Herkälle iholle sopii paremmin jo käytössä oleva tuote.'],
+      ['Kynttilä ja käsivoide', 'Yhdistä mietotuoksuinen kynttilä ja saajan suosikkivoide.', ["esine"], 'Jos saaja ei käytä tuoksuja kotona, ota tuoksuton kynttilä.'],
+      ['Varapakkaus suosikkituotetta', 'Katso kylpyhuoneen hyllyltä, mikä purkki loppuu aina ensimmäisenä.', ["esine"], 'Saman sarjan lähes samanlaiset pakkaukset voivat sisältää eri tuotteita.'],
+      ['Manikyyri tai kasvohoito', 'Anna lahjakortti tuttuun hoitolaan ja kirjoita mukaan, minkä hoidon ajattelit.', ["elamys"], 'Hoitolan pitää tarjota kortilla myös saajalle sopivia aikoja.'],
+      ['Hiustenmuotoilija tai ihonhoitosetti', 'Kysy, mikä laite tai tuotesarja saajalla on ollut mielessä.', ["esine"], 'Kokonainen ihonhoitosarja kannattaa valita yhdessä, jos iho on herkkä.'],
+      ['Kylpyläpäivä tai hoito kahdelle', 'Yhdistä hoito ja rauhallinen lounas tai varaa pelkkä kylpyläkäynti.', ["elamys"], 'Selvitä, sisältyykö kylpylän pääsymaksu hoidon hintaan.']
     ]},
-    lautapelit: {audience:'peliporukan vetäjälle', items:[
-      ['Itse tehty pelipäiväkutsu','Kirjoita päivämäärä, kokoa porukka ja lupaa tuoda naposteltavat.', ["itse"], "Tarkista, että kutsutuille löytyy yhteinen päivä ja sopiva peli."],
-      ['Korttipeli tai pieni seurapeli','Taskukokoinen peli sopii mökille ja reissuun.', ["esine"], "Valitse vasta, kun tiedät tyypillisen pelaajamäärän ja pelikielen."],
-      ['Käytetty lautapeli hyväkuntoisena','Tarkista, että kaikki osat ja säännöt löytyvät.', ["esine"], "Puuttuva osa voi estää pelaamisen. Tarkista myös pelin painos."],
-      ['Uusi peli peliporukan makuun','Yhteistyö, bluffaus vai nopea korttipeli? Valitse ryhmän mukaan.', ["esine"], "Vältä pitkää peliä, jos peliporukka ehtii yleensä pelata vain hetken."],
-      ['Lisäosa tuttuun suosikkiin','Tarkista ensin oikea versio ja se, että peruspeli löytyy.', ["esine"], "Eri laitosten osat eivät aina sovi yhteen. Varmista painos ennen ostoa."],
-      ['Pakohuone kahdelle tai porukalle','Yhteinen peli-ilta kodin ulkopuolella.', ["elamys"], "Tarkista pelaajamäärä, kieli ja se, sopiiko huone koko porukalle."],
-      ['Erikoispainos tai pelimatto','Päivitä peli, jota pöydässä jo pelataan.', ["esine"], "Älä osta keräilypainosta, jos saaja haluaa vain pelata omalla tutulla versiollaan."],
-      ['Pelipöytä tai peliviikonloppu','Kokoa porukka, mökki ja pitkä viikonloppu lautapelien ääreen.', ["esine","elamys"], "Tarkista porukan ajat tai pöydän mitat ennen isoa varausta tai tilausta."]
+    lautapelit: {audience:'lautapelaajalle', items:[
+      ['Kutsu pelipäivään', 'Pyydä porukka koolle ja lupaa hoitaa pöytä, naposteltavat ja ensimmäinen peli.', ["itse"], 'Kysy osallistujilta pari sopivaa päivää ennen kutsun kirjoittamista.'],
+      ['Pieni kortti- tai seurapeli', 'Matkalle sopii peli, joka mahtuu taskuun ja jonka säännöt voi kertoa ääneen minuutissa.', ["esine"], 'Katso pelaajien määrä ja korttien kieli.'],
+      ['Käytetty lautapeli', 'Kysy myyjältä, ovatko säännöt ja kaikki nappulat mukana.', ["esine"], 'Varaosat voivat olla hankalia löytää, jos peliä ei enää valmisteta.'],
+      ['Uusi peli tutulle porukalle', 'Jos ryhmä tykkää väitellä, kokeile bluffipeliä. Rauhallisempaan iltaan sopii yhteispeli.', ["esine"], 'Vertaa pelin kestoa siihen, paljonko teillä yleensä on aikaa.'],
+      ['Lisäosa peliin, jota pelataan usein', 'Valitse lisäosa sen perusteella, haluaako porukka lisää pelaajia, uusia tehtäviä vai vaihtelua vanhoihin sääntöihin.', ["esine"], 'Lisäosa ja peruspeli pitää olla samaa versiota.'],
+      ['Pakohuone porukalle', 'Anna porukalle arvoituskutsu ja valitse huone, joka sopii ensikertalaisillekin.', ["elamys"], 'Tarkista vähimmäispelaajamäärä ja huoneen kieli.'],
+      ['Pelimatto tai erikoispainos', 'Pelimatosta on hyötyä, jos peli levitetään usein samalle pöydälle. Erikoispainos sopii keräilijälle.', ["esine"], 'Mittaa pöytä ennen kuin valitset maton koon.'],
+      ['Pelipöytä tai lautapeliviikonloppu', 'Selvittäkää, kaipaisiko porukka parempaa pöytää vai yhteistä viikonloppua pelaamiseen.', ["esine","elamys"], 'Majoitus kannattaa varata vasta, kun porukan aikataulu on selvillä.']
     ]},
-    koti: {audience:'kodinlaittajalle', items:[
-      ['Kirpparin pieni sisustuslöytö','Valitse esine, jolla on tarina eikä vain pölynhyllypaikka.', ["esine"], "Jätä tilaa vievä koriste kauppaan, jos et tiedä, mihin se mahtuisi."],
-      ['Kiva keittiöpyyhe tai kynttilänjalka','Pieni väripilkku, jonka tyyli sopii kotiin.', ["esine"], "Varmista, että kynttilänjalka käy saajan käyttämiin kynttilöihin tai valitse käytännöllinen pyyhe."],
-      ['Kasvi tai persoonallinen muki','Valitse jotain, jolle löytyy käyttöä tai valoa.', ["esine"], "Kasvin kohdalla tarkista valo ja sopivuus lemmikkikotiin."],
-      ['Keramiikkamuki paikalliselta tekijältä','Käsintehty käyttöesine tuntuu heti omalta.', ["esine"], "Tarkista tilavuus sekä se, voiko mukin pestä koneessa."],
-      ['Laadukas viltti tai tarjoilulauta','Valitse väri ja koko kodin mukaan.', ["esine"], "Varmista mitat. Suuri lauta tai viltti voi olla hankala säilyttää."],
-      ['Keramiikkapaja kahdelle','Tehkää omat mukit, kulhot tai vähän vino maljakko.', ["elamys"], "Tarkista, sisältyvätkö poltto, lasitus ja valmiin työn nouto hintaan."],
-      ['Design-valaisin tai taideprintti','Valitse tila ja tyyli edellä, ei sokkona trendin perusteella.', ["esine"], "Älä arvaa ripustuspaikkaa, kiinnitystä tai valaisimen liitäntää."],
-      ['Taide-esine tai sisustussuunnittelijan tunti','Yhteinen valintahetki vähentää hutiostoksen riskiä.', ["esine","elamys"], "Sopikaa tyylistä ja siitä, haluaako saaja käyttää aikaa yhteiseen valintaan."]
+    koti: {audience:'kotiin', items:[
+      ['Sisustuslöytö kirpparilta', 'Etsi esimerkiksi pieni vaasi tai kulho, joka sopii saajan kotiin.', ["esine"], 'Vältä isoa koristetta, jolle ei ole tiedossa paikkaa.'],
+      ['Keittiöpyyhe tai kynttilänjalka', 'Katso saajan astioista tai tekstiileistä väri, joka toistuu kodissa.', ["esine"], 'Kynttilänjalan aukko ja saajan kynttilät eivät aina ole samaa kokoa.'],
+      ['Viherkasvi tai muki', 'Kasvifani voi ilahtua pienestä taimesta. Mukin on hyvä tuntua mukavalta kädessä.', ["esine"], 'Lemmikkikotiin kasvi pitää valita eri perustein kuin kasvitonta kotia sisustavalle.'],
+      ['Paikallisen keraamikon muki', 'Poimi muki, josta saaja voisi juoda aamukahvinsa joka päivä.', ["esine"], 'Katso tilavuus ja konepesunkesto, jos muki tulee kovaan käyttöön.'],
+      ['Viltti tai tarjoilulauta', 'Viltti sopii sohvalle. Tarjoilulautaa tulee käytettyä, jos saaja kattaa usein naposteltavaa.', ["esine"], 'Suuri lauta tarvitsee kaapissa enemmän tilaa kuin kuvista arvaa.'],
+      ['Keramiikkapaja kahdelle', 'Varatkaa yhteinen paja ja tehkää kumpikin oma muki tai maljakko.', ["elamys"], 'Kysy, kuuluvatko lasitus ja poltto hintaan ja milloin työt saa kotiin.'],
+      ['Pieni valaisin tai taidevedos', 'Valitkaa yhdessä paikka valaisimelle tai seinä vedokselle.', ["esine"], 'Tarkista ripustustapa ja valaisimen liitäntä ennen ostoa.'],
+      ['Taide-esine tai sisustusneuvonta', 'Valitkaa yhdessä tekijä tai suunnittelija, jonka työstä saaja pitää.', ["esine","elamys"], 'Kysy ensin, kaipaisiko hän taidetta vai apua jonkin tietyn huoneen kanssa.']
     ]},
-    lemmikit: {audience:'lemmikki-ihmiselle', items:[
-      ['Lemmikin suosikkiherkut','Tarkista ensin, mitä eläin saa syödä ja mistä se tykkää.', ["syotava"], "Kysy omistajalta ensin eläimen ruokavaliosta ja sopivista herkuista."],
-      ['Itse tehty lelu tai nimikyltti','Tee lahja lemmikille, mutta valitse turvalliset materiaalit.', ["itse"], "Jätä eläimen lelu tekemättä, jos et osaa arvioida irtoavien osien turvallisuutta."],
-      ['Koirametsä- tai kissakahvilaretki','Yhteinen hetki lemmikin ehdoilla.', ["elamys"], "Tarkista paikan säännöt. Kaikki eläimet eivät viihdy uusissa ympäristöissä."],
-      ['Muki tai avaimenperä lemmikin kuvalla','Valitse kuva, jossa lemmikin kasvot erottuvat hyvin myös pienessä koossa.', ["esine"], "Varmista, että kuva kestää rajauksen ja tilaustyö ehtii perille."],
-      ['Laadukas talutin tai aktivointilelu','Valitse eläimen koon ja tavan mukaan.', ["esine"], "Kysy omistajalta mitat ja lemmikin leikkitapa ennen ostoa."],
-      ['Kuvaushetki lemmikistä','Varaa kuvaaja tai järjestä oma pieni potrettisessio.', ["elamys"], "Valitse tuttu paikka ja anna omistajan päättää, milloin eläin jaksaa kuvauksen."],
-      ['Lemmikin peti tai ulkoiluvaruste','Tarkista koko ja nykyinen varustus ennen hankintaa.', ["esine"], "Älä hanki petiä tai valjaita arvaamalla mittoja."],
-      ['Koirakoulutus tai viikonloppu lemmikin kanssa','Yhteistä tekemistä, josta sekä ihminen että eläin hyötyvät.', ["elamys"], "Varmista koulutustapa tai majoituksen lemmikkiehdot ennen varausta."]
+    lemmikit: {audience:'lemmikinomistajalle', items:[
+      ['Lemmikin lempiherkku', 'Kysy omistajalta yksi tuttu herkku ja osta samaa mukaan.', ["syotava"], 'Uusi maku ei ole hyvä yllätys, jos eläin noudattaa erityisruokavaliota.'],
+      ['Itse tehty nimikyltti tai lelu', 'Nimikyltin voi maalata itse. Lelun voi tehdä vain, jos materiaalit ja rakenne ovat eläimelle turvallisia.', ["itse"], 'Jätä irtoavat napit, pitkät narut ja helposti pureskeltavat pikkuosat pois.'],
+      ['Koirametsä tai käynti kissakahvilassa', 'Varaa metsävuoro koiralle, joka nauttii vapaana juoksemisesta, tai vie kissafani kahville.', ["elamys"], 'Kissakahvilaan ei yleensä viedä omaa lemmikkiä. Katso paikan säännöt.'],
+      ['Muki tai avaimenperä lemmikin kuvalla', 'Valitse otos, jossa lemmikki näkyy lähellä ja valo osuu kasvoihin.', ["esine"], 'Pienessä tuotteessa kaukaa otettu kuva jää helposti epäselväksi.'],
+      ['Talutin tai aktivointilelu', 'Taluttimen pitää istua omistajan käteen. Aktivointilelu valitaan eläimen koon ja leikkitavan mukaan.', ["esine"], 'Kysy omistajalta, minkälaisia välineitä he käyttävät jo.'],
+      ['Kuvaushetki lemmikille', 'Tutussa puistossa tai kotona eläin voi olla kuvaajan kanssa rennompi.', ["elamys"], 'Pitäkää taukoja ja antakaa omistajan päättää, milloin kuvaus lopetetaan.'],
+      ['Peti tai ulkoiluvaruste lemmikille', 'Tarkkaile, nukkuuko eläin kerällä vai pitkällään. Se auttaa pedin valinnassa.', ["esine"], 'Valjaat on syytä sovittaa ja mitata eläimen päällä.'],
+      ['Koulutuskerta tai yöreissu lemmikin kanssa', 'Kouluttajan voi valita yhdessä tai etsiä viikonlopuksi paikka, jossa lemmikki on tervetullut.', ["elamys"], 'Pyydä kouluttajalta kuvaus menetelmistä tai majoittajalta lemmikkiehdot.']
     ]},
     elamykset: {audience:'elämysten ystävälle', items:[
-      ['Auringonlaskukävely ja eväät','Valitse paikka, johon ette ole vielä eksyneet.', ["elamys"], "Tarkista sää, kulkuyhteydet ja se, jaksaako saaja ehdotetun reitin."],
-      ['Museo- tai keikkalippu','Pieni irtiotto yhdessä — tarkista päivämäärä ennen ostoa.', ["elamys"], "Varmista esteettömyys, tapahtumapäivä ja lipun kelpoisuus ennen maksua."],
-      ['Karting tai minigolf','Helppo yhteinen elämys, johon ei tarvitse varautua viikkoa.', ["elamys"], "Tarkista mahdollinen pituus- tai ikäraja ja saajan halu osallistua."],
-      ['Pakohuone tai brunssi kahdelle','Valitse tekeminen, josta saaja jo innostuu.', ["elamys"], "Valitse vaihtoehto porukan koon tai ruokarajoitteiden mukaan."],
-      ['Maalaus- tai kokkauskurssi','Uusi taito ja oma teos tai herkku mukaan.', ["elamys"], "Tarkista kurssin taso ja pitääkö materiaaleista maksaa erikseen."],
-      ['Teatteri-ilta','Varmista päivä ennen varausta. Jos kaksi lippua ylittää budjetin, katso paikallisen teatterin ohjelma.', ["elamys"], "Valitse paikka ja aika, joihin saaja pääsee ilman hankalaa kotimatkaa."],
-      ['Lasinpuhalluskurssi kahdelle','Tarkista, että ilmoitettu hinta on kahdelle ja valmiit työt saa mukaan.', ["elamys"], "Tarkista ikäraja ja sovi erikseen, milloin työt voi hakea."],
-      ['Yö hotellissa omassa kaupungissa','Vertaa viikonlopun ja arkiyön hintaa. Sovi etukäteen, kuka hoitaa aamiaisen.', ["elamys"], "Kysy sopivat päivät ennen kuin teet varauksen, jota ei voi perua."]
+      ['Auringonlasku ja retkieväät', 'Etsi länteen avautuva paikka ja vie termari mukaan. Reittiin ei tarvitse kulua koko iltaa.', ["elamys"], 'Katso, pääseekö pimeällä takaisin turvallisesti.'],
+      ['Museo- tai keikkalippu', 'Poimi yksi näyttely tai esiintyjä, jonka saaja voisi valita itsekin.', ["elamys"], 'Katso lipun ajankohta ja esteettömyys, jos niillä on saajalle väliä.'],
+      ['Minigolf tai karting', 'Minigolfissa ehtii jutella kierroksen aikana. Karting sopii, jos saaja on puhunut kokeilemisesta.', ["elamys"], 'Radoilla voi olla pituus- ja ikärajoja.'],
+      ['Pakohuone tai brunssi kahdelle', 'Jos teitä huvittavat arvoitukset, valitkaa huone. Jos kaipaatte rauhallista aamua, varatkaa pöytä.', ["elamys"], 'Katso, mikä on ilmoitettu hinta kahdelle ja onko lisämaksuja.'],
+      ['Maalaus- tai kokkauskurssi', 'Valitse kurssi, jossa pääsee itse tekemään alusta asti ja saa lopuksi oman työn tai ruoan mukaan.', ["elamys"], 'Maalit, tarvikkeet tai raaka-aineet saattavat maksaa erikseen.'],
+      ['Ilta teatterissa', 'Tutki lähiteatterin ohjelmaa ja poimi näytelmä saajan maun mukaan.', ["elamys"], 'Varmista päivä ja paluukyyti ennen ostamista.'],
+      ['Lasinpuhalluskokeilu kahdelle', 'Sopikaa, millaisen esineen haluaisitte tehdä ja mitä pajalla saa kokeilla itse.', ["elamys"], 'Tarkista paikkojen määrä, ikäraja ja valmiiden töiden nouto.'],
+      ['Hotelliyö omassa kaupungissa', 'Yhdenkin yön voi käyttää niin, että kävelette illalliselle ja nukutte aamulla pitkään.', ["elamys"], 'Kysy sopiva yö ja tarkista, kuuluuko aamiainen hintaan.']
     ]},
     kalastus: {audience:'kalastajalle', items:[
-      ['Itse tehty viehepurkin etiketti','Koristele pieni rasia lempivieheille ja lisää mukaan eväät retkelle.', ["itse"], "Varmista, mihin rasiaan etiketti tulee ja kestääkö se kastumisen."],
-      ['Kalaretkieväät termariin','Kahvi, lämmin juoma ja jotain hyvää pitkälle päivälle vesillä.', ["syotava"], "Valitse eväät, jotka säilyvät saajan retken olosuhteissa."],
-      ['Viehe tai perukkeet tuttuun lajiin','Selvitä ensin, kalastaako hän jigillä, pilkillä vai heittovavalla.', ["esine"], "Älä arvaa viehettä, jos et tiedä saaliskalaa ja käytettyä välinettä."],
-      ['Fileointiveitsi tai vieherasia','Käyttökelpoinen lahja, kun tiedät mitä kalastaja jo omistaa.', ["esine"], "Tarkista, onko nykyisessä veitsessä tai vieherasiassa oikeasti vaihtotarvetta."],
-      ['Lämpimät kalastussukat tai termospullo','Sopii vesille ja muillekin ulkoilureissuille.', ["esine"], "Tarkista saappaisiin sopiva sukkapaksuus tai repun tilavuus."],
-      ['Kalastusliikkeen lahjakortti','Anna harrastajan valita juuri oikea viehe tai väline.', ["kortti"], "Valitse liike, josta saa tarvikkeita juuri saajan kalastustapaan."],
-      ['Laadukas kalastusvaate','Esimerkiksi säänkestävä takki tai lämmin välikerros.', ["esine"], "Sopikaa mitat ja kerrospukeutuminen ennen takin hankintaa."],
-      ['Opastettu kalastusretki','Päivä vesillä oppaan kanssa tai uusi kalastuspaikka viikonlopuksi.', ["elamys"], "Kysy oppaalta varusteista, alueen luvista ja sään varalta sovituista ehdoista."]
+      ['Vieherasian etiketti ja eväät', 'Tee nimilappu saajan vieherasiaan ja pakkaa mukaan pieni eväs vesille.', ["itse"], 'Suojaa paperinen etiketti kosteudelta.'],
+      ['Eväät kalaretkelle', 'Laita termariin kahvia tai lämmintä mehua ja pakkaa helposti syötävät eväät.', ["syotava"], 'Vesillä eväät voivat olla repussa pitkään. Valitse sen mukaan.'],
+      ['Viehe tai peruke tuttuun kalastustapaan', 'Kysy, etsiikö saaja viehettä esimerkiksi ahvenelle vai hauelle ja millaista vapaa hän käyttää.', ["esine"], 'Väärän painoinen viehe ei lennä hyvin saajan vavalla.'],
+      ['Fileointiveitsi tai vieherasia', 'Vieherasiaan saa uistimet koon mukaan. Veitsi sopii sille, joka perkaa saaliinsa usein itse.', ["esine"], 'Jos molemmat löytyvät jo kaapista, kysy, mikä varuste on oikeasti kulunut.'],
+      ['Lämpimät sukat tai termospullo', 'Kylmään aamuun voi valita saappaaseen mahtuvat villasukat tai termarin, jonka korkki aukeaa hanskat kädessä.', ["esine"], 'Katso sukan paksuus tai termarin koko saajan repun mukaan.'],
+      ['Kalastuskaupan lahjakortti', 'Valitse liike, josta saaja yleensä ostaa välineensä tai jossa on hänen lajinsa tarvikkeita.', ["kortti"], 'Selvitä, saako kortin käytettyä myös verkkokaupassa.'],
+      ['Säänkestävä kalastustakki tai välikerros', 'Tuulta pitävä takki sopii veneeseen. Lämmin välikerros on parempi, jos päällivaatteet ovat jo kunnossa.', ["esine"], 'Sovittakaa tarvittaessa takkia niiden kerrosten päälle, joita saaja käyttää vesillä.'],
+      ['Opastettu kalastusretki', 'Valitse opas, joka tuntee sen lajin tai veden, jota saaja haluaa kokeilla.', ["elamys"], 'Pyydä erittely luvista, välineistä ja sääperuutuksesta.']
     ]},
-    askartelu: {audience:'käsillä tekijälle', items:[
-      ['Itse tehty aloituspakkaus','Pakkaa lankaa, paperia tai helmiä pieneen kokeilusettiin.', ["itse"], "Valitse yksi pieni projekti ja pakkaa juuri siihen sopivat materiaalit."],
-      ['Erikoiskynät tai paperipakka','Pieni laadukas lisä seuraavaan projektiin.', ["esine"], "Kysy mihin pintaan kynät tulevat tai mitä paperikokoa tarvitaan."],
-      ['Neulelanka tai maalaustarvikkeet','Valitse materiaali hänen keskeneräiseen tai seuraavaan työhönsä.', ["esine"], "Varmista langan vahvuus ja värjäyserä tai maalin yhteensopivuus."],
-      ['Aloittelijan kirjonta- tai savisetti','Valmis kokeilupakkaus tekee aloittamisesta helppoa.', ["esine"], "Tarkista, että paketti sisältää tarvittavat välineet ja ymmärrettävät ohjeet."],
-      ['Hyvät sakset tai sivellinsetti','Yksi laadukas työkalu kestää monta projektia.', ["esine"], "Älä arvaa saksien kätisyyttä tai siveltimen tyyppiä."],
-      ['Keramiikka- tai kirjontakurssi','Kokeilkaa uutta tekniikkaa yhdessä.', ["elamys"], "Tarkista kurssin lähtötaso ja sisältyvätkö materiaalit hintaan."],
-      ['Kunnon ompelu- tai piirustustarvike','Päivitä väline, jonka hän jo tietää tarvitsevansa.', ["esine"], "Kysy mallitoive, jos saaja käyttää jo tietyn sarjan työkaluja."],
-      ['Työpaja tai laadukas ompelukone','Iso harrastuslahja, kun tiedät mitä seuraava projekti vaatii.', ["esine","elamys"], "Ompelukoneen ominaisuudet tai työpajan tekniikka kannattaa valita yhdessä."]
+    askartelu: {audience:'käsityöharrastajalle', items:[
+      ['Tarvikkeet yhteen pieneen työhön', 'Kokoa esimerkiksi langat ja ohje pientä neuletta varten tai paperit korttipajaa varten.', ["itse"], 'Katso ohjeesta välineet, joita saajalla ei välttämättä ole.'],
+      ['Erikoiskynät tai paperia', 'Valitse tarvikkeet sen mukaan, mitä saajalla on työn alla.', ["esine"], 'Kysy, piirtääkö hän esimerkiksi musteella, värikynillä vai tusseilla.'],
+      ['Neulelankaa tai maalitarvikkeita', 'Ota malliksi saajan tuttu lanka tai maalimerkki, jos hankinta täydentää kesken olevaa työtä.', ["esine"], 'Langassa myös värjäyserä voi ratkaista, osuuko sävy kohdalleen.'],
+      ['Kirjonta- tai savipaketti', 'Valitse yksi valmis ohje, josta saa lyhyessä ajassa käyttöön kirjanmerkin, pienen kuvan tai kulhon.', ["esine"], 'Tarkista, että pakkauksessa on neula, työkalut tai muut ohjeessa vaaditut välineet.'],
+      ['Sakset tai siveltimiä', 'Kangassaksia arvostaa ompelija. Vesiväreille ja öljyväreille taas kannattaa valita eri siveltimet.', ["esine"], 'Tarkista saksien kätisyys tai siveltimen käyttötarkoitus.'],
+      ['Keramiikka- tai kirjontakurssi', 'Valitkaa erikoistekniikka, jota kumpikaan ei ole kokeillut tai jonka perusteet saaja haluaa oppia.', ["elamys"], 'Erittele osallistumismaksu ja mahdolliset materiaalit.'],
+      ['Uusi väline ompeluun tai piirtämiseen', 'Kysy, kaipaako saaja esimerkiksi leikkuualustaa, valopöytää tai tuttua välinekokoaan.', ["esine"], 'Jos saajalla on valmis työkalusarja, selvitä yhteensopivuus.'],
+      ['Työpaja tai ompelukone', 'Ompelukone kannattaa valita yhdessä ja kokeilla, miten sillä onnistuu saajan tavallisin työ.', ["esine","elamys"], 'Pajan kohdalla on tärkeää, että saajaa kiinnostaa juuri tarjottu tekniikka.']
     ]}
   };
   const wildcard = [
     [
-      ['Kolme muistoa kirjeessä','Kirjoita, mitä muistat ensitapaamisesta, hauskasta sattumasta tai kerrasta, jolloin hän auttoi.', ["itse"], "Pidä viesti lyhyenä ja valitse muisto, jonka saaja itsekin jakaisi mielellään."],
-      ['Yhteinen kävely ja termarikahvit','Valitse uusi lähireitti ja hoida eväät valmiiksi.', ["elamys"], "Sovi kävelyn pituus saajan mukaan ja tarjoa tarvittaessa esteetön reitti."],
-      ['Lempikarkki ja sisäpiirivitsi','Kirjoita pakkaukseen jotain, minkä vain te kaksi ymmärrätte.', ["syotava"], "Tarkista ruokarajoitteet ja vältä vitsiä, jota saajan pitäisi selittää muille."],
-      ['Kolme tuntia apua','Tarjoa apua yhdessä asiassa, jonka hän on maininnut. Sopikaa päivä saman tien.', ["aineeton"], "Tarjoa yksi selkeä palvelus, jonka osaat ja ehdit oikeasti tehdä."]
+      ['Kirje kolmesta yhteisestä muistosta', 'Muistatko ensitapaamisen, koomisen mokan tai kerran, jolloin hän auttoi? Kirjoita niistä.', ["itse"], 'Yksi tarkka muisto kertoo usein enemmän kuin pitkä lista kiitoksia.'],
+      ['Kävely ja termarikahvit', 'Valitse reitti, jolta löytyy paikka istua, ja pakkaa eväät molemmille.', ["elamys"], 'Tasainen reitti käy paremmin, jos kävely on saajalle raskasta.'],
+      ['Lempikarkki ja oma vitsi', 'Teippaa karkkipussiin lappu, jossa sanot jotain, minkä vain te kaksi ymmärrätte.', ["syotava"], 'Valitse tuttu herkku, jos saajalla on ruokarajoitteita.'],
+      ['Kolme tuntia apua', 'Tarjoudu esimerkiksi kokoamaan hylly tai auttamaan pihatöissä. Ehdota kalenterista aikaa valmiiksi.', ["aineeton"], 'Lupaa työ, jonka osaat ja ehdit tehdä.'],
+      ['Kolmen rastin kotiaarrejahti', 'Piilota pienet vihjeet kotiin ja laita viimeiseen paikkaan saajan lempiherkku.', ["itse"], 'Sovita vihjeet osallistujan ikään ja jätä vaaralliset piilot pois.'],
+      ['Kirjaston peli-ilta', 'Lainaa paikallisesta kirjastosta peli ja tuo illaksi naposteltavaa.', ["elamys"], 'Katso ensin pelaajamäärä ja saatavuus, sillä kaikkialla ei ole lautapelejä.'],
+      ['Yhteinen valokuva-arkiston ilta', 'Kerää valmiiksi vanhat kuvat ja poimikaa yhdessä ne, joita ette halua hukata.', ["aineeton"], 'Sopikaa, mitä saa kopioida tai jakaa eteenpäin.'],
+      ['Oman keittiön pikkuleipäpurkki', 'Leivo saajan suosikkeja ja kirjoita purkin kylkeen uunista ottopäivä.', ["syotava","itse"], 'Merkitse ainekset, jos saajan täytyy välttää tiettyjä ruokia.']
     ],
     [
-      ['Kuva yhteisestä hetkestä','Tulosta kuva ja kirjoita taakse, miksi muistat sen.', ["itse"], "Valitse kuva, jonka saaja laittaisi itse esille tai säilyttäisi mielellään."],
-      ['Yllätyspussi hänen lempijutuistaan','Kokoa pieni herkku, hauska löytö ja käsin kirjoitettu viesti.', ["syotava"], "Jätä tuntemattomat maut ja allergeenit pois."],
-      ['Aamiainen sinun tarjoamanasi','Sovi aamu ja kata pöytä kotona. Ota selvää, suosiko hän suolaista vai makeaa aamupalaa.', ["elamys"], "Anna saajan valita päivä, jos aamut ovat tavallisesti kiireisiä."],
-      ['Antikvariaattikierros ja kirja','Valitse pari liikettä ja anna saajan poimia kirja. Käykää sen jälkeen kahvilla, jos budjetista jää.', ["elamys"], "Tarkista, että saaja lukee mielellään paperikirjoja ja pääsee liikkeisiin."]
+      ['Paperikuva yhteisestä hetkestä', 'Tulosta kuva ja kirjoita kääntöpuolelle, missä se otettiin ja mitä siitä päivästä muistat.', ["itse"], 'Valitse kuva, jonka saaja itsekin haluaisi pitää.'],
+      ['Pussi saajan lempiherkkuja', 'Laita pussiin esimerkiksi lempikarkki, tuttu kahvi ja kortti, jossa kerrot, miksi valitsit juuri ne.', ["syotava"], 'Älä arvaa allergeeneja, jos et tunne saajan ruokavaliota.'],
+      ['Aamupala valmiina pöydässä', 'Hanki saajalle hänen suosikkinsa ja kata pöytä ennen kuin kutsut hänet aamupalalle.', ["elamys"], 'Anna saajan päättää aamu, jos hänen kalenterinsa on täynnä.'],
+      ['Antikvariaattikierros ja kirjalöytö', 'Käykää parissa antikvariaatissa ja maksa kirja, jonka saaja löytää.', ["elamys"], 'Valitse liikkeet, joihin pääsee helposti ja joissa on saajalle tuttua lukukieltä.'],
+      ['Taskukokoinen yhteispeli', 'Etsi peli, joka kulkee takintaskussa ja toimii kahdella pelaajalla.', ["esine"], 'Tarkista korttien kieli ja erän pituus.'],
+      ['Omatoiminen saunakierros', 'Valitse yleinen sauna, jossa ette ole käyneet, ja tarjoa jälkikäteen lämmin juoma.', ["elamys"], 'Katso, maksetaanko hinta yhdeltä vai kahdelta ja pitääkö vuoro varata.'],
+      ['Oma pieni reseptivihko', 'Hanki vihko ja täytä ensimmäinen aukeama kahdella ruoalla, joita olette syöneet yhdessä.', ["esine","itse"], 'Jätä loput sivut tyhjiksi saajan omille resepteille.'],
+      ['Lähileipomon lahjakortti', 'Sopii saajalle, joka pysähtyy leipomossa muutenkin. Kirjoita korttiin oma pullavinkkisi.', ["kortti"], 'Tarkista, tarjoaako leipomo sähköistä korttia ja kuinka kauan se on voimassa.']
     ],
     [
-      ['Lahjakortti tarkalla ehdotuksella','Kirjoita mukaan mitä toivotte tekevänne sillä yhdessä.', ["kortti"], "Valitse helposti käytettävä kortti ja tarkista voimassaoloaika."],
-      ['Yhteinen retki ja kunnon eväät','Valitse paikka, jossa kumpikaan ei ole vielä käynyt.', ["elamys"], "Suunnittele reitti saajan vauhdilla ja tee varasuunnitelma huonolle säälle."],
-      ['Liput paikalliseen tapahtumaan','Katso keikat, näyttelyt tai pelit, joita hän voisi muutenkin mennä katsomaan.', ["elamys"], "Jätä kiinteä lippu väliin, jos päivä tai kulkuyhteys jää arvailuksi."],
-      ['Yhteinen ilta kotona','Kysy hänen lempiruokansa, hanki ainekset ja hoida myös tiskit.', ["elamys"], "Sopikaa vierailupaikasta ja päivästä ennen kuin lupaat illan."]
+      ['Lahjakortti ja ehdotus sen käyttöön', 'Kirjoita korttiin esimerkiksi näyttely, brunssi tai kurssi, johon itse käyttäisit summan.', ["kortti"], 'Tarkista, voiko lahjan hyödyntää verkossa tai saajan lähellä.'],
+      ['Retki paikkaan, jossa ette ole käyneet', 'Valitse reitti, järjestä kyyti ja tuo eväät. Saaja saa vain tulla mukaan.', ["elamys"], 'Jos sää vaihtuu, sopikaa myös sisätiloissa onnistuva varasuunnitelma.'],
+      ['Liput paikalliseen tapahtumaan', 'Etsi keikka, näyttely tai ottelu, josta saaja on puhunut, ja hoida liput.', ["elamys"], 'Jos päivä ei ole varma, kysy ennen kiinteän lipun ostamista.'],
+      ['Kotikokkailta saajan lempiruoalla', 'Osta ainekset, kata pöytä ja anna saajan valita musiikki. Tiskit kuuluvat lahjaan.', ["elamys"], 'Sopikaa koti ja päivä ennen kuin ostat tuoreet raaka-aineet.'],
+      ['Astian maalaus kahdelle', 'Valitkaa kumpikin valmis astia ja maalatkaa kuviot studiolla.', ["elamys"], 'Erittele kahden astiat, maalausaika ja poltto ennen varausta.'],
+      ['Kuvakirja yhdestä reissusta', 'Tee yhteisten kuvien pohjalta lyhyt kuvakirja, johon lisäät pienen tekstin joka aukeamalle.', ["esine", "itse"], 'Jos lahja tarvitaan tänään, selvitä tulostuspaikka tai käytä valmista albumia ja irtokuvia.'],
+      ['Juustotiskin maistelulauta', 'Pyydä juustotiskiltä kolme erilaista juustoa ja ota mukaan yksi hyvä hillo.', ["syotava"], 'Kysy makumieltymykset ja pidä kylmäketju kunnossa.'],
+      ['Lahja vaatehuollosta', 'Tarjoudu viemään lempivaate korjattavaksi tai kengät suutarille.', ["aineeton"], 'Sovi omistajan kanssa, mitä saa muuttaa, ja kysy hinta etukäteen.']
     ],
     [
-      ['Yllätyspäivä hänen lempijuttujensa ympärillä','Suunnittele päivä hänen kiinnostuksensa mukaan ja hoida järjestelyt.', ["elamys"], "Sovi ainakin päivämäärä etukäteen, vaikka ohjelma jäisi yllätykseksi."],
-      ['Kahden hengen miniloma','Yksi yö, rauhallinen aamu ja uusi paikka tutkittavaksi.', ["elamys"], "Kysy saajan päivät ja huomioi matkakulut ennen varausta."],
-      ['Lahjakortti elämykseen','Valitse laji tai paikka, josta hän on jo puhunut. Tarkista, voiko aikaa vaihtaa.', ["kortti"], "Tarkista, kattaako kortti koko elämyksen ja voiko sen käyttää lähellä saajaa."],
-      ['Lippu ja ruokailu samalle illalle','Sopikaa päivämäärä ensin. Varaa pöytä läheltä tapahtumapaikkaa niin, että ehditte syödä rauhassa.', ["elamys"], "Laske liput, ruokailu ja matkat samaan budjettiin ennen varaamista."]
+      ['Päivä, jonka ohjelma on yllätys', 'Rakenna päivä kahden saajalle mieluisan asian ympärille ja jätä väliin tyhjää aikaa.', ["elamys"], 'Varmista päivä etukäteen, vaikka paikat jäisivät yllätykseksi.'],
+      ['Miniloma kahdelle', 'Yksi yö uudessa paikassa riittää, jos aamulla ei tarvitse kiirehtiä kotiin.', ["elamys"], 'Laske yhteen majoitus, matkat ja mahdollinen aamiainen.'],
+      ['Lahjakortti elämykseen', 'Valitse kortti paikkaan, jota saaja on halunnut kokeilla.', ["kortti"], 'Katso, kattaako summa koko kokeilun vai jääkö saajalle maksettavaa.'],
+      ['Liput ja ruokailu samalle illalle', 'Varatkaa pöytä läheltä tapahtumaa. Jätä ruoan ja aloitusajan väliin vähän ylimääräistä aikaa.', ["elamys"], 'Laske molemmat liput, ruokailu ja matkat samaan budjettiin.'],
+      ['Museokortti lahjaksi', 'Sopii sille, joka jää näyttelyissä lukemaan kaikki seinätekstit. Voitte sopia heti ensimmäisen museokäynnin.', ["kortti"], 'Jos kortti on jo käytössä, lahjakortilla voi jatkaa voimassaoloa.'],
+      ['Ohjattu melontaretki kahdelle', 'Valitkaa tyyni järvi tai helppo saaristoreitti, joka sopii myös aloittelijalle.', ["elamys"], 'Varmista, kattaako ilmoitettu hinta kaksi paikkaa ja varusteet.'],
+      ['Kunnostettu levysoitin yhteislahjaksi', 'Etsikää käytetty soitin liikkeestä, joka on tarkistanut sen toiminnan. Lisää mukaan yksi hyvä levy.', ["esine"], 'Tarkista, onko saajalla sopiva vahvistin ja kaiuttimet.'],
+      ['Oma työpaja kaveriporukalle', 'Kootkaa pieni porukka tekemään keramiikkaa, kirjansidontaa tai oman julisteen vedoksia.', ["elamys"], 'Kysy vähimmäishenkilömäärä, materiaalikulut ja peruutusehdot.']
     ]
   ];
   // Extra ideas use the budget slots of the original catalog. A category can fill only the slots it needs.
   const extraCatalog = {
     retkeily: [
-      ['Kartta ja taukopaikat', 'Tulosta lähikohteen kartta. Merkitse lyhyt reitti, laavu ja kaksi mahdollista retkipäivää.', ["itse"], "Anna vain sellainen reitti, jonka kunto ja vuodenaika sopivat saajalle.", 'Kutsu tänään'],
-      ['Rakkolaastarit retkireppuun', 'Valitse pieni pakkaus kantapäille ja varpaille. Tarkista lähimmän apteekin aukiolo.', ["esine"], "Jätä väliin, jos saajalla on jo toimiva ensiapupakkaus vaihtotarvikkeineen.", 'Nouto, jos saatavilla'],
-      ['Vedenpitävä karttatasku', 'Tarkista, että saajan paperikartta mahtuu taitettuna taskuun. Katso myymäläsaatavuus ennen lähtöä.', ["esine"], "Varmista sulkimen tiiviys ja kartan koko ennen ostoa.", 'Nouto, jos saatavilla'],
-      ['Kuivapussi vaihtovaatteille', 'Pieneen pussiin mahtuvat sukat ja kuiva paita. Valitse koko sen mukaan, tekeekö saaja päiväretkiä vai pidempiä reissuja.', ["esine"], "Iso pussi on hankala käyttää pienessä repussa. Tarkista tilavuus."],
-      ['Retkikeittimen kattila', 'Selvitä mitä keitintä saaja käyttää ja mieti, kokkaako hän yleensä yhdelle vai kahdelle.', ["esine"], "Vertaile kattilan kokoa ja kiinnitystä juuri saajan keittimeen."],
-      ['Maastokartan ja kompassin harjoitusretki', 'Sopikaa päivä ja varatkaa budjetti karttaan, kompassiin ja eväisiin. Lähetä reittiehdotus tänään.', ["elamys"], "Valitse harjoitteluun turvallinen kohde, josta pääsee helposti takaisin.", 'Kutsu tänään'],
-      ['Vaellussauvat', 'Selvitä, mahtuvatko sauvat pakattuna hänen reppuunsa ja tarvitseeko hän talvelle leveämmät sommat.', ["esine"], "Jätä väliin, jos et tiedä saajan pituutta tai kiinnitystapaa reppuun."],
-      ['Yö varaustuvassa', 'Valitse reitti, joka sopii molemmille, ja tarkista varausehdot. Anna tänään kutsu ja kaksi mahdollista viikonloppua.', ["elamys"], "Tarkista vuodenajan varusteet ja tuvan majoitusehdot ennen varausta.", 'Kutsu tänään']
+      ['Retkikartta, johon on merkitty tauot', 'Tulosta kartta ja ympyröi laavu, lyhyt reitti ja paikka, jossa tarjoat kahvit.', ["itse"], 'Reitin pitää sopia sen kauden oloihin, jolloin olette menossa.', 'Kutsu tänään'],
+      ['Rakkolaastarit retkireppuun', 'Kokoa pieni laastaripussi varpaille ja kantapäille, jos saaja tekee pitkiä päiväretkiä.', ["esine"], 'Varmista, onko repussa jo ensiapupussi vaihtolaastareineen.', 'Nouto, jos saatavilla'],
+      ['Vedenpitävä karttatasku', 'Paperikartan voi taittaa taskuun niin, että päivän reitti näkyy molemmin puolin.', ["esine"], 'Mittaa kartta taitettuna ja tarkista sulkimen tiiviys.', 'Nouto, jos saatavilla'],
+      ['Kuivapussi vaihtovaatteille', 'Päiväretkelle riittää tilaa kuiville sukille ja paidalle. Pidemmälle reissulle voi valita suuremman pussin.', ["esine"], 'Liian iso pussi vie pienessä repussa turhaan tilaa.'],
+      ['Kattila retkikeittimeen', 'Kun saaja kokkaa usein kahdelle, hieman leveämpi kattila voi olla kätevä.', ["esine"], 'Kattilan on istuttava tukevasti juuri hänen keittimeensä.'],
+      ['Kompassiretki kartan kanssa', 'Merkitse rastit tutulle ulkoilualueelle ja tehkää niistä oma pieni suunnistusrata.', ["elamys"], 'Harjoitelkaa reitillä, jolta on helppo palata lähtöpaikalle.', 'Kutsu tänään'],
+      ['Vaellussauvat', 'Kokoon taittuvat sauvat on helpompi kiinnittää reppuun silloin, kun kädet tarvitaan muuhun.', ["esine"], 'Tarkista säädetty pituus ja sommat, jos saaja retkeilee lumessa.'],
+      ['Yö varaustuvassa', 'Valitse tupa, johon pääsette kohtuullisen matkan päästä, ja ehdota kortissa kahta viikonloppua.', ["elamys"], 'Selvitä varauskäytäntö ja mitä omia yöpymistarvikkeita tuvassa tarvitaan.', 'Kutsu tänään']
     ],
     liikunta: {
-      4: ['Suosikkijoukkueen retropaita', 'Valitse jalkapallofanille paita kaudelta, jonka hän muistaa. Vanha vieraspaita voi osua paremmin kuin tämän kauden pelipaita.', ["esine"], 'Tarkista kokotaulukko, toimitusaika ja kokonaishinta Suomeen ennen tilaamista.', undefined, {
+      4: ['Suosikkijoukkueen retropaita', 'Etsi paita kaudelta, josta saaja puhuu vieläkin. Vanha vieraspaita voi olla parempi löytö kuin uusin kotipaita.', ["esine"], 'Vertaa kokotaulukkoa saajan käyttämään paitaan ja katso kokonaishinta Suomeen.', undefined, {
         label: 'Katso retropaidat FansJerseyHubista (mainoslinkki)',
         url: 'https://www.awin1.com/cread.php?awinmid=126139&awinaffid=3170904&clickref=lahjavalitsin&ued=https%3A%2F%2Ffansjerseyhub1.com%2Fcollections%2Fretro-jerseys'
-      }]
+      }],
+      0: ['Frisbeegolf lainakiekoilla', 'Kysy kirjastosta tai kaverilta lainakiekkoja ja vie saaja helpon radan ensimmäisille väylille.', ["elamys"], 'Palauttakaa lainat ajallaan. Merkitse kiekot niin, ettei niitä sekoita omiinsa.', 'Kutsu tänään'],
+      3: ['Sulkapallovuoro kahdelle', 'Varaa tunti ja tuo pari palloa mukana. Loppuun voi jättää vartin vapaata läpsyttelyä.', ["elamys"], 'Laske vuoron lisäksi vuokramailat, jos omia ei ole.', 'Kutsu tänään'],
+      7: ['Melonnan alkeiskurssi', 'Valitse rauhallisella vedellä järjestettävä kurssi ja ehdota kahta sopivaa päivää.', ["elamys"], 'Katso uimataitovaatimus ja varmista, että liivit ja muut varusteet saa paikan päältä.', 'Kutsu tänään']
     },
     kahvi: [
-      ['Suodatinpaperit hänen keittimeensä', 'Tarkista suodattimen malli ja koko. Lisää mukaan kortti ja ehdotus siitä, milloin keitätte seuraavat kahvit.', ["esine"], "Jos et tiedä keittimen mallia, älä arvaa paperin muotoa.", 'Nouto, jos saatavilla'],
-      ['Kahvi ja leipomon korvapuusti', 'Valitse tuore pulla ja hänen juomaansa kahvia. Jos leipomo on kiinni, tee kutsu yhteisille kahveille.', ["syotava"], "Tarkista allergiat ja se, ehtiikö saaja syödä pullan tuoreena.", 'Nouto tai kutsu'],
-      ['Kaksi pientä kahvipussia sokkomaisteluun', 'Pyydä kaksi erilaista paahtoa samalle keittotavalle. Merkitse pussit A:lla ja B:llä. Tarkista, saako ne noudettua tänään.', ["syotava"], "Varmista, että molemmat pussit sopivat samaan keittimeen.", 'Nouto, jos saatavilla'],
-      ['Termomuki työmatkalle', 'Mittaa, mahtuuko muki auton telineeseen tai keittimen alle. Tarkista, voiko kannen purkaa pesua varten.', ["esine"], "Jätä iso muki kauppaan, jos se ei mahdu saajan mukitelineeseen."],
-      ['Pieni kahvivaaka', 'Varmista, että saajan pannu mahtuu vaa’alle. Jos vaaka tulee espressokoneelle, mittaa kupin ja suuttimen väli.', ["esine"], "Tarkista lisäksi, kuinka nopeasti vaaka reagoi pieniin määriin."],
-      ['Paahtimon sähköinen lahjakortti', 'Valitse paahtimo, jonka kahvia saa noudettua tai tilattua saajan kotiin. Varmista, että koodi toimitetaan sähköpostitse.', ["kortti"], "Jätä väliin, jos tilauksen toimituskulut söisivät ison osan lahjakortista.", 'Sähköinen'],
-      ['Säädettävä vedenkeitin teen ystävälle', 'Tarkista kannun tilavuus ja lämmön säätö. Sopii saajalle, joka vaihtaa usein eri teelaatujen välillä.', ["esine"], "Tarkista, voiko saaja valita tarvitsemansa lämpötilat suoraan kannusta."],
-      ['Kahvin maistelukurssi kahdelle', 'Varmista, että kurssi sopii molempien tasolle. Lähetä tänään kutsu ja päätä ajankohta yhdessä.', ["elamys"], "Tarkista paikka, kurssin kieli ja osallistujille sopiva aika.", 'Kutsu tänään']
+      ['Suodatinpaperit tuttuun keittimeen', 'Jos paperit loppuvat aina kesken, osta oikea koko ja lisää korttiin kutsu kahville.', ["esine"], 'Keittimen mukaan tarvitaan joko litteäpohjainen tai kartiomainen suodatin.', 'Nouto, jos saatavilla'],
+      ['Kahvi ja korvapuusti leipomosta', 'Hae tuore pulla ja juuri sellaista kahvia, jota saaja yleensä tilaa.', ["syotava"], 'Anna lahja silloin, kun pulla on tuore. Huomioi ruokarajoitteet.', 'Nouto tai kutsu'],
+      ['Kaksi kahvia sokkomaisteluun', 'Pyydä paahtimolta kaksi pientä pussia eri paahtoja. Merkitse ne A:lla ja B:llä, jotta voitte maistaa arvaamatta.', ["syotava"], 'Tilaa sama jauhatus molempiin, jos kahvi keitetään samalla tavalla.', 'Nouto, jos saatavilla'],
+      ['Termomuki työmatkalle', 'Valitse muki, josta voi juoda yhdellä kädellä ja jonka kannen saa purettua pesua varten.', ["esine"], 'Mittaa mukiteline tai keittimen alla oleva tila ennen ostoa.'],
+      ['Pieni kahvivaaka', 'Vaa\'alle on käyttöä, jos saaja punnitsee pavut tai säätää espressoa grammalleen.', ["esine"], 'Espressokoneen alle on mahduttava sekä vaa\'an että kupin.'],
+      ['Paahtimon sähköinen lahjakortti', 'Valitse paahtimo, jolta saaja voi noutaa tai tilata tuttuun keittimeensä sopivaa kahvia.', ["kortti"], 'Pienen kortin arvosta suuri osa voi huveta toimituskuluihin.', 'Sähköinen'],
+      ['Lämpötilasäädettävä teekeitin', 'Eri teelaadut hautuvat eri lämpötiloissa. Valitse kannu, johon saa asetettua myös matalamman lämpötilan.', ["esine"], 'Varmista, että keittimen säätö kattaa saajan tavallisimmat teet.'],
+      ['Kahvikurssi kahdelle', 'Varatkaa maisteluun kaksi paikkaa ja verratkaa, mitä kumpikin tunnistaa kupeista.', ["elamys"], 'Katso, onko ryhmä tarkoitettu aloittelijoille vai pidempään harrastaneille.', 'Kutsu tänään']
     ],
     lautapelit: [
-      ['Oma tietovisa peliporukalle', 'Kirjoita 10 kysymystä yhteisistä reissuista tai peleistä. Tee vastauslaput valmiiksi ja lähetä porukalle kutsu.', ["itse"], "Sovi porukka etukäteen ja jätä pois kysymykset, joiden vastaus nolaisi jotakuta.", 'Itse tehty'],
-      ['Noppasetti tai korttipakka', 'Tarkista, kaipaako porukka tavallisia noppia, roolipelin noppia vai isokokoisia pelikortteja. Katso myymäläsaldo.', ["esine"], "Osta erikoisnopat vasta, kun tiedät, mihin peliin ne tulevat.", 'Nouto, jos saatavilla'],
-      ['Peli nimenomaan kahdelle', 'Etsi peli, jonka säännöt on tehty kahdelle. Tarkista erän kesto ja nouto ennen kuin lähdet kauppaan.', ["esine"], "Toimii, jos saajalla on pelikaveri. Isommalle porukalle valitse eri peli.", 'Nouto, jos saatavilla'],
-      ['Korttisuojat suosikkipeliin', 'Selvitä kaikkien korttien koot ja määrät. Huomioi, etteivät suojatut kortit aina mahdu vanhaan lokeroon.', ["esine"], "Tarkista suojan paksuus ja mahtuuko suojattu pakka takaisin laatikkoon."],
-      ['Pelin osien järjestelijä', 'Valitse juuri hänen pelipainokseensa sopiva lokerikko. Mieti, nopeuttaako se peliin valmistautumista.', ["esine"], "Eri painoksissa voi olla eri määrä osia. Tarkista painos."],
-      ['Lautapelikahvilailta', 'Sopikaa pöytä, pelit ja tarjottavat. Anna tänään kutsu, jossa on paikka ja kaksi iltaehdotusta.', ["elamys"], "Jätä tämä valitsematta, jos porukka haluaa mieluummin pelata kotona.", 'Kutsu tänään'],
-      ['Kampanjapeli samalle porukalle', 'Tarkista, voiko porukka sitoutua useaan pelikertaan ja löytyykö samasta pelistä saajalle mieluisa kieli.', ["esine"], "Jos ryhmä kokoontuu harvoin vaihtuvalla kokoonpanolla, valitse yksittäisissä illoissa toimiva peli."],
-      ['Peliviikonloppu ja yhteinen mökkikassa', 'Kysy ensin porukan kiinnostus. Anna tänään oma osuutesi lahjaksi kutsukortissa ja jakakaa muut kulut etukäteen.', ["elamys"], "Sovi osallistujat ja enimmäiskulut ennen sitovaa mökkivarausta.", 'Kutsu tänään']
+      ['Oma tietovisa peliporukalle', 'Tee kysymykset yhteisistä reissuista tai peli-illoista ja jaa porukka joukkueisiin.', ["itse"], 'Jätä pois jutut, jotka nolaisivat jonkun porukassa.', 'Itse tehty'],
+      ['Noppia tai uusi korttipakka', 'Roolipelaajalle voi hakea erikoisnopat. Mökkipeliin usein riittää kunnon pelikorttipakka.', ["esine"], 'Tarkista nopan tyyppi, sillä kaikki pelit eivät käytä kuusisivuista.', 'Nouto, jos saatavilla'],
+      ['Peli kahdelle pelaajalle', 'Etsi peli, joka on suunniteltu kahdelle alusta asti ja kestää sopivan ajan.', ["esine"], 'Jos peli-iltaan tulee aina ainakin kolme, valitse jotain muuta.', 'Nouto, jos saatavilla'],
+      ['Korttisuojat suosikkipeliin', 'Katso korttien mitat ja määrät pelilaatikosta tai valmistajan ohjeesta.', ["esine"], 'Suojatut kortit eivät aina mahdu vanhaan säilytyslokeroon.'],
+      ['Lokerikko pelin osille', 'Valitse lokerikko, jolla saaja voi nostaa pelimerkit laatikosta suoraan pöytään.', ["esine"], 'Eri painoksissa laatikon mitat ja osien määrä voivat poiketa.'],
+      ['Ilta lautapelikahvilassa', 'Tarjoa pöytä, juomat ja ensimmäinen erä. Kysy, minkä pelin saaja haluaa avata ensin.', ["elamys"], 'Varmista, tarvitaanko pöytävaraus ja veloitetaanko peliajasta.', 'Kutsu tänään'],
+      ['Kampanjapeli tutulle porukalle', 'Pitkä tarina saa jatkua peli-illasta toiseen, jos sama porukka pääsee paikalle.', ["esine"], 'Vaihtuvalla kokoonpanolla kannattaa valita yhden illan pelejä.'],
+      ['Lautapeliviikonloppu mökillä', 'Maksa oma osuutesi mökistä lahjaksi ja lupaa hoitaa ensimmäisen illan pelit ja ruoat.', ["elamys"], 'Sopikaa porukan koko ja jaettavat kulut ennen varausta.', 'Kutsu tänään']
     ],
     elamykset: [
-      ['Omatoiminen arkkitehtuurikävely', 'Valitse kolme kiinnostavaa rakennusta läheltä. Tee kartta ja lue etukäteen yksi tarina kustakin kohteesta.', ["elamys"], "Lyhennä kierrosta, jos reitillä on portaita tai pitkiä välimatkoja.", 'Itse tehty'],
-      ['Katuruokakierros yhdellä annoksella', 'Etsi kaksi kiinnostavaa paikkaa ja päätä, mistä jaatte yhden annoksen. Tarkista aukiolo ja ruokarajoitteet.', ["elamys"], "Tarkista, löytyykö molemmille sopivaa ruokaa ja kelpaako paikka huonolla säällä.", 'Kutsu tänään'],
-      ['Uimahalli ja lämmin juoma', 'Katso aukiolo ja paljonko kaksi sisäänpääsyä maksaa. Anna kutsu tänään, jos yhteinen päivä on vielä avoin.', ["elamys"], "Valitse rauhallisempi ajankohta, jos ruuhka haittaa saajaa.", 'Kutsu tänään'],
-      ['Kuvauskävely ja paperikuvat', 'Valitkaa teema ja kaksi reittiä. Lahjaan kuuluu muutaman onnistuneen kuvan tulostus.', ["elamys"], "Kysy haluaako saaja kuvata, tulla kuvatuksi vai molempia."],
-      ['Katsomopaikka paikalliseen otteluun', 'Tarkista istumapaikka, kulkuyhteydet ja se, saako lipun sähköisenä. Varmista että peli-ilta sopii saajalle.', ["elamys"], "Tarkista katsomon näkyvyys ja istumapaikkojen sijainti.", 'Sähköinen'],
-      ['Kokeilutunti tanssikoulussa', 'Valitse alkeiskerta ja kysy, voiko osallistua ilman omaa paria. Anna tänään kutsu ja sopikaa päivä myöhemmin.', ["elamys"], "Jätä varaus tekemättä, jos kurssi vaatii oman parin eikä teitä ole kahta.", 'Kutsu tänään'],
-      ['Opastettu ruokakierros', 'Tarkista kieli, ruokarajoitteet ja kuinka paljon ohjelmassa kävellään. Valitse aika vasta, kun se sopii saajalle.', ["elamys"], "Tarkista jo etukäteen, mitä maistiaisia voi vaihtaa ruokarajoitteiden vuoksi."],
-      ['Päiväretki junalla uuteen kaupunkiin', 'Suunnittele meno, paluuaika ja yksi varsinainen kohde. Anna tänään kutsu, jossa on kaksi sopivaa päivää.', ["elamys"], "Varaa paluumatkalle joustoa ja varmista, että lahjaan sisältyvät molemmat matkat.", 'Kutsu tänään']
-    ]
+      ['Kävely kolmen rakennuksen kautta', 'Valitse läheltä kolme taloa, joista tiedät tai löydät kiinnostavan tarinan. Merkitse reitti karttaan.', ["elamys"], 'Jätä kierrokselle mahdollisuus istua tai siirtyä sisälle huonolla säällä.', 'Itse tehty'],
+      ['Pieni katuruokakierros', 'Valitse kaksi paikkaa, joissa voitte jakaa annoksen ja jatkaa sitten matkaa.', ["elamys"], 'Katso ruokarajoitteet ja viikon aukioloajat etukäteen.', 'Kutsu tänään'],
+      ['Uimahalli ja kahvit', 'Tarjoa uinti ja käykää sen jälkeen lämpimällä juomalla. Kutsun voi antaa ennen yhteistä päivää.', ["elamys"], 'Katso aukiolo ja ruuhka, jos saaja ui mieluiten rauhassa.', 'Kutsu tänään'],
+      ['Kuvauskävely ja omat paperikuvat', 'Valitkaa reitti ja aihe, esimerkiksi pihan ovet tai kevään ensimmäiset värit. Tulosta parhaat otokset.', ["elamys"], 'Kysy, haluaako saaja olla enemmän kameran takana vai edessä.'],
+      ['Lippu paikallisotteluun', 'Etsi ottelu, josta saisitte hyvät paikat vierekkäin. Tarkista pääseekö kotiin vielä pelin jälkeen.', ["elamys"], 'Katso katsomokartasta, etteivät kaiteet tai tolpat jää eteen.', 'Sähköinen'],
+      ['Tanssikoulun kokeilutunti', 'Aloittakaa alkeistunnista ja antakaa saajan valita, houkutteleeko salsa vai joku muu laji.', ["elamys"], 'Osa tunneista vaatii oman parin, osa ei.', 'Kutsu tänään'],
+      ['Opastettu ruokakierros', 'Valitse kierros, jonka pysähdyksissä pääsee maistamaan ruokia, joita saaja ei tunne ennestään.', ["elamys"], 'Kysy, kuinka pitkä matka kävellään ja voiko maistiaisia vaihtaa.'],
+      ['Junaretki uuteen kaupunkiin', 'Valitse yksi kiinnostava kohde aseman läheltä ja ota kalenterista pari päivää, joista saaja saa valita.', ["elamys"], 'Varaa paluuseen joustoa ja laske budjettiin molemmat matkat.', 'Kutsu tänään']
+    ],
+    ruoka: {
+      1: ['Dumplingit kotikeittiöstä', 'Osta taikinalevyt ja tarvikkeet yhteen täytteeseen. Tarjoa ensimmäinen pannullinen saajalle.', ["syotava"], 'Katso täytteen ja dippikastikkeen allergeenit.', 'Itse tehty'],
+      3: ['Oliiviöljyjen maisteluilta', 'Vie kaksi pientä pulloa erilaisia öljyjä ja tuoretta leipää. Verratkaa, mistä maistuu hedelmä ja mistä pippuri.', ["syotava"], 'Saman tuoreusluokan ja eri lajikkeiden vertailu on kiinnostavinta.', 'Nouto, jos saatavilla'],
+      6: ['Ravintolalounas kahdelle', 'Yllätyslounas voi olla helpompi sovittaa kalenteriin kuin pitkä illallinen.', ["elamys"], 'Laske kahden ruoka ja juomat ennen kuin valitset paikan.', 'Kutsu tänään']
+    },
+    musiikki: {
+      0: ['Pikkuvihko keikkakuvista', 'Taita A4-paperi vihkoksi ja lisää omat kuvat tai muistot kolmelta keikalta.', ["itse"], 'Kirjoita kuvien viereen myös päivät ja paikat, jos muistat ne.', 'Itse tehty'],
+      3: ['Paita suosikkibändiltä', 'Valitse kiertue tai levykausi, jonka saaja muistaa. Kysy levyliikkeestä tai artistin omasta kaupasta.', ["esine"], 'Mallien koot vaihtelevat. Vertaa mittoja saajan tuttuun paitaan.', 'Nouto, jos saatavilla'],
+      4: ['Ensimmäinen laulutunti', 'Lahja sille, joka hyräilee aina ja on sanonut haluavansa kokeilla laulutuntia.', ["elamys"], 'Varaa alkeiskerta opettajalle, joka ottaa myös kertakävijöitä.', 'Kutsu tänään']
+    },
+    kirjat: {
+      0: ['Kirjanvaihtoilta', 'Sopikaa, että kumpikin löytää hyllystään yhden kirjan toiselle. Kertokaa samalla, miksi valitsitte sen.', ["aineeton"], 'Valitse kirja, jonka uskallat luovuttaa myös pitkäksi aikaa.', 'Kutsu tänään'],
+      4: ['Kuvitettu painos suosikkikirjasta', 'Etsi saajan lempikirjasta kovakantinen tai tekijän signeeraama painos.', ["esine"], 'Tarkista, onko kuvitettu painos eri kielellä kuin saajan oma kappale.', 'Nouto, jos saatavilla'],
+      5: ['Kirjansidontapaja', 'Kokeilkaa, miten paperiarkit muuttuvat omaksi muistikirjaksi.', ["elamys"], 'Kysy, sisältyvätkö paperi ja muut materiaalit hintaan.', 'Kutsu tänään']
+    },
+    puutarha: {
+      0: ['Kasteluapu lomalle', 'Tarjoudu käymään kasvien luona, kun saaja on reissussa. Myös parvekkeen ruukut voi ottaa mukaan sopimukseen.', ["aineeton"], 'Pyydä kasteluohjeet ja sovi avaimista ennen lähtöä.', 'Kutsu tänään'],
+      3: ['Kimppu itse poimittuna', 'Etsi kukkapelto, jossa saa kerätä kukat itse. Tarjoa kimppu ja lähde mukaan.', ["elamys"], 'Kukkapellot ovat auki kausittain. Kysy myös, maksetaanko varresta vai kimpusta.', 'Kutsu tänään'],
+      6: ['Lahjakortti taimistoon', 'Saaja voi käyttää kortin keväällä sellaiseen taimeen, jonka kasvuolot hän tuntee.', ["kortti"], 'Kortin olisi hyvä olla voimassa kasvukauden alkuun asti.', 'Sähköinen']
+    },
+    korut: {
+      1: ['Korujen säilytysrulla omin käsin', 'Ompele kangaspalasta rulla, jossa ketjut ja korvakorut kulkevat erillään.', ["itse"], 'Tee kiinnitys pehmeästä materiaalista, joka ei naarmuta metallia.', 'Itse tehty'],
+      3: ['Lasiriipus paikalliselta tekijältä', 'Katso pieni riipus, jonka värin saaja voisi yhdistää useampaan asuun.', ["esine"], 'Kevyt koru on mukavampi, jos ketju on ohut.', 'Nouto, jos saatavilla'],
+      4: ['Lempikorun kunnostus', 'Tarjoa vanhalle korulle uusi lukko, lyhennys tai puhdistus kultasepällä.', ["aineeton"], 'Kysy omistajan lupa ennen kuin viet arvokkaan korun liikkeeseen.', 'Kutsu tänään']
+    },
+    pelaaminen: {
+      0: ['Kotiturnaus tutussa pelissä', 'Tee yksinkertainen kaavio ja pieni kiertopalkinto. Valitse peli, jota kaikki osaavat jo pelata.', ["itse","elamys"], 'Varaa myös tapa osallistua niille, jotka eivät halua kilpailla.', 'Itse tehty'],
+      2: ['Yhteispeli kahdelle', 'Etsi yhteistyöpeli, jossa kumpikin tekee jotain omaa. Sopii peli-iltalahjaksi, jos pääsette pelaamaan yhdessä.', ["esine"], 'Selvitä, onnistuuko pelaaminen yhdellä laitteella vai tarvitsetteko kaksi kopiota.', 'Sähköinen'],
+      5: ['Ilta pelihallissa', 'Tarjoa pari tuntia flipperiä, ajopelejä ja yhteinen evästauko.', ["elamys"], 'Katso, maksetaanko pelikohtaisesti vai kerralla rajattomasta peliajasta.', 'Kutsu tänään']
+    },
+    vaatteet: {
+      0: ['Lempivaatteelle huoltoilta', 'Ompele irtonainen nappi tai poista nukka lainatulla nukanpoistajalla. Anna omistajan valita vaate.', ["aineeton"], 'Noudata pesuohjetta ja kysy lupa ennen käsittelyä.', 'Kutsu tänään'],
+      3: ['Itse kirjailtu kangaskassi', 'Valitse tukeva kassi ja kirjaile siihen saajan nimikirjaimet tai pieni kuva.', ["itse"], 'Pese ja silitä kassi ennen kirjontaa, jos kangas kutistuu pesussa.', 'Itse tehty'],
+      5: ['Lempikengät takaisin käyttöön', 'Tarjoa kuluneen parin huolto suutarilla, kun omistaja kertoo, mikä kengissä haittaa.', ["aineeton"], 'Pyydä arvio työn hinnasta ennen korjauksen tilaamista.', 'Kutsu tänään']
+    },
+    kauneus: {
+      2: ['Tuoksunäytteitä kokeiltavaksi', 'Poimi muutama pieni näyte sellaisista tuoksuperheistä, joista saaja jo pitää.', ["esine"], 'Jätä tuoksulahja väliin, jos voimakkaat hajut aiheuttavat saajalle oireita.', 'Nouto, jos saatavilla'],
+      4: ['Lahjakortti saajan omalle parturille', 'Jos saaja käy aina samalla tekijällä, kortti tuttuun paikkaan on helppo ottaa käyttöön.', ["elamys","kortti"], 'Varmista kortin voimassaoloaika ja sopiva summa tavalliselle käynnille.', 'Sähköinen']
+    },
+    koti: {
+      2: ['Kehystetty kuva saajan lempipaikasta', 'Tulosta oma kuva tutulta mökiltä, kotikadulta tai yhteiseltä reissulta. Lisää yksinkertainen kehys.', ["esine"], 'Vertaa kuvan mittasuhdetta kehykseen, ettei reunoilta leikkaannu tärkeää.', 'Nouto, jos saatavilla'],
+      4: ['Kukkia kolmelle viikolle', 'Sovi, että viet saajalle pienen sesonkikimpun kolmena peräkkäisenä viikkona.', ["esine"], 'Varmista, sopivatko leikkokukat kotiin, jossa on eläimiä tai hajusteherkkä asukas.', 'Nouto, jos saatavilla'],
+      5: ['Astian maalaus keramiikkastudiolla', 'Valitkaa valmiiksi muotoiltu kippo tai lautanen ja maalatkaa siihen oma kuvio.', ["elamys"], 'Kysy, laskutetaanko astia ja maalausaika erikseen.', 'Kutsu tänään']
+    },
+    lemmikit: {
+      0: ['Yksi sovittu koiranulkoilutus', 'Tarjoudu hoitamaan tuttu iltalenkki ja sovi aika sekä reitti omistajan kanssa.', ["aineeton"], 'Sopii vain koiralle, jonka kanssa saat kuljettua turvallisesti.', 'Kutsu tänään'],
+      3: ['Nuuskumatto', 'Jos koira etsii mielellään nameja, se voi saada matosta tekemistä sadekelin päiviksi.', ["esine"], 'Kysy omistajalta, käyttääkö koira mattoa rauhassa vai repiikö se kankaan palasiksi.', 'Nouto, jos saatavilla'],
+      5: ['Piirretty lemmikkimuotokuva', 'Tilaa kuva, johon tekijä saa malliksi omistajan suosikkiotoksen.', ["esine"], 'Tarkista toimitusaika ja sovi, kuuluuko hintaan kehys.']
+    },
+    kalastus: {
+      0: ['Kalaretkien muistikirja', 'Tee pienestä vihkosta retkikirja ja jätä tilaa paikalle, säälle ja vesillä tehdyille havainnoille.', ["itse"], 'Ohutkin vihko säilyy reissussa, kun sen pakkaa kuivapussiin.', 'Itse tehty'],
+      3: ['Polarisoivat lasit vesille', 'Lasit vähentävät veden pinnan häikäisyä. Sopii esimerkiksi rannalta heittävälle kalastajalle.', ["esine"], 'Polarisaatio ja UV-suoja ovat eri ominaisuuksia. Tarkista molemmat.', 'Nouto, jos saatavilla'],
+      4: ['Kelan huolto lahjaksi', 'Kysy paikallisesta huollosta arvio saajan käyttämälle kelalle ja tarjoa maksu, kun huolto on tarpeen.', ["kortti"], 'Kaikki huollot eivät ota kaikkia merkkejä. Tarkista malli ensin.', 'Kutsu tänään']
+    },
+    askartelu: {
+      0: ['Vapaa iltapäivä kesken olevalle työlle', 'Tarjoudu hoitamaan iltaruoka tai kauppareissu, jotta saaja saa viimeistellä oman projektinsa rauhassa.', ["aineeton"], 'Sopikaa aika, jolloin saaja haluaa oikeasti tehdä käsitöitä.', 'Kutsu tänään'],
+      2: ['Tarvikkeet näkyvään paikkaukseen', 'Pakkaa paikkauslankaa, neula ja tilkku, jolla voi peittää reiän tarkoituksella näkyvästi.', ["esine"], 'Valitse langan paksuus vaatteen materiaalin mukaan.', 'Nouto, jos saatavilla'],
+      4: ['Linopainannan aloituspakkaus', 'Paketilla voi painaa ensimmäiset kortit tai pienet vedokset omasta kuviosta.', ["esine"], 'Katso, ovatko laatta, väri, tela ja työkalut kaikki mukana.', 'Nouto, jos saatavilla']
+    }
   };
 
   // The numbers below refer to positions in the original catalog, starting from zero.
@@ -271,17 +349,11 @@
     askartelu: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 3:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'}
   };
   const quickWildcard = [
-    ['Itse tehty', 'Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään'],
-    ['Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Kutsu tänään'],
-    ['Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään'],
-    ['Kutsu tänään', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään']
+    ['Itse tehty', 'Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Itse tehty', 'Kutsu tänään', 'Kutsu tänään', 'Itse tehty'],
+    ['Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Sähköinen'],
+    ['Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Nouto, jos saatavilla', 'Kutsu tänään'],
+    ['Kutsu tänään', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Kutsu tänään']
   ];
-  const quickInstructions = {
-    'Itse tehty': 'Kokoa lahja tänään siitä, mitä sinulla on valmiina.',
-    'Kutsu tänään': 'Anna tänään kutsu ja ehdota kahta päivää, jolloin lahjan voi käyttää.',
-    'Nouto, jos saatavilla': 'Tarkista myymäläsaldo ja aukiolo ennen lähtöä.',
-    'Sähköinen': 'Valitse sähköinen toimitus ja tarkista, milloin koodi tai lippu saapuu.'
-  };
   const typeLabels = {
     esine: 'Tavara', elamys: 'Elämys', syotava: 'Syötävä tai juotava',
     aineeton: 'Aikaa tai apua', itse: 'Itse tehty', kortti: 'Lahjakortti'
@@ -488,13 +560,11 @@
       finderGuide.textContent = guide[1] + ' →';
     }
     grid.innerHTML = lastSelection.map(idea => {
-      const instruction = quickInstructions[idea.mode];
-      const text = today && instruction ? idea.text + ' ' + instruction : idea.text;
       const label = today ? idea.mode : interest !== 'yllata' && idea.kind === 'Yllätysidea' ? idea.kind : '';
       return '<article class="result-card">' +
         '<div class="result-copy">' + (label ? '<p class="result-label">' + label + '</p>' : '') +
-          '<h3 tabindex="-1">' + idea.title + '</h3><p>' + text + '</p>' +
-          '<p class="idea-check"><strong>Hyvä tietää</strong> ' + idea.note + '</p>' + shoppingLink(idea) +
+          '<h3 tabindex="-1">' + idea.title + '</h3><p>' + idea.text + '</p>' +
+          '<p class="idea-check">' + idea.note + '</p>' + shoppingLink(idea) +
         '</div>' +
         '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
       '</article>';
@@ -574,9 +644,9 @@
     url.searchParams.delete('ideat');
     url.hash = 'tulokset';
     const lines = lastSelection.map((idea, index) => {
-      const instruction = selection.today ? quickInstructions[idea.mode] : '';
+      const delivery = selection.today && idea.mode ? ' · ' + idea.mode : '';
       return (index + 1) + '. ' + idea.title + ' (' + idea.price + ')\n' +
-        [idea.text, instruction, idea.note].filter(Boolean).join(' ');
+        idea.text + ' ' + idea.note + delivery;
     });
     copyContent(lines.join('\n\n') + '\n\n' + url.href, copyButton, 'Ideat ja linkki kopioitu', status, copyFallback, copyText);
   });
