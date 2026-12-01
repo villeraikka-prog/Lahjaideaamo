@@ -7,7 +7,7 @@
   <meta name="mitgo-verification" content="88ddbc9c-fc07-4b41-a7a5-414194fda667" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#243629">
+  <meta name="theme-color" content="#132331">
   <title>Lahjaideoita budjetin ja harrastuksen mukaan | Lahjaideaamo</title>
   <meta name="google-site-verification" content="kvzpuuVRJPYH9YcY11zIT8CU5dcW2FIv_nDRjYtGs9U">
   <meta name="description" content="Etsi lahjaideoita syntymäpäiville, tupaantuliaisiin ja jouluksi. Valitse harrastus ja budjetti tai selaa oppaita, kun lahja tarvitaan tänään.">
@@ -17,12 +17,12 @@
   <meta property="og:title" content="Mitä lahjaksi? | Lahjaideaamo">
   <meta property="og:description" content="Selaa lahjaideoita heti tai rajaa harrastuksen, budjetin ja lahjatyypin mukaan. Katso myös lahjaoppaat eri saajille ja juhliin.">
   <meta property="og:url" content="https://lahjaideaamo.fi/">
-  <meta property="og:image" content="https://lahjaideaamo.fi/ideaamo-kansi.jpg">
+  <meta property="og:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lahjaideaamon värikkäät ideakortit">
+  <meta property="og:image:alt" content="Villakintaisiin puetut kädet kannattelevat lahjapakettia ulkona">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://lahjaideaamo.fi/ideaamo-kansi.jpg">
+  <meta name="twitter:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
   <link rel="icon" href="ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -35,22 +35,18 @@
   <a class="skip-link" href="#valitsin">Siirry lahjavalitsimeen</a>
   <header class="home-header">
     <div class="topbar wrap">
-      <a class="home-wordmark" href="./" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo<span aria-hidden="true">.</span></a>
+      <a class="home-wordmark" href="./" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
       <nav aria-label="Päänavigaatio"><a href="blog/">Blogi</a><a href="lahjaoppaat/">Lahjaoppaat <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
   <main>
-    <nav class="kiosk-shortcuts wrap" aria-label="Suorat linkit lahjaoppaisiin">
-      <a id="holiday-shortcut" href="joululahjaideat/">Joululahjaideat</a>
-      <a href="viime-hetken-lahja/">Lahja tänään</a>
-      <a href="tulostettava-lahjakortti/">Lahjakorttipohja</a>
-    </nav>
-
     <section class="finder-section" id="valitsin" aria-labelledby="hero-title" tabindex="-1">
-      <div class="wrap">
-        <div class="finder-layout">
+      <div class="home-hero">
+        <!-- Landscape by Mitchell Henderson, Pexels photo 2004383. -->
+        <img class="home-landscape" src="sininen-hetki-maisema.webp" srcset="sininen-hetki-maisema-pieni.webp 760w, sininen-hetki-maisema.webp 1480w" sizes="100vw" width="1480" height="987" alt="" fetchpriority="high">
+        <div class="wrap finder-layout">
+          <h1 id="hero-title">Mitä<br> lahjaksi?</h1>
           <div class="finder">
-            <h1 id="hero-title">Mitä<br> lahjaksi?</h1>
             <form id="gift-form" aria-label="Lahjavalitsin" hidden>
               <div class="finder-fields">
                 <label for="gift-interest">Harrastus
@@ -101,52 +97,63 @@
               </div>
               <a class="finder-guide" id="finder-guide" hidden></a>
             </form>
-            <a class="finder-recipient" href="lahjaoppaat/#saaja">Lahjat saajan mukaan <span aria-hidden="true">↗</span></a>
             <noscript><p>Voit selata <a href="lahjaoppaat/">lahjaoppaita</a> ilman JavaScriptiä.</p></noscript>
           </div>
-          <div class="kiosk-shelf">
-            <img class="kiosk-photo" src="lahjapoyta.webp" width="1060" height="597" alt="">
-            <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
-              <div class="results-heading">
-                <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p></div>
-                <div class="results-tools">
-                  <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
-                  <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
-                </div>
-              </div>
-              <div id="idea-results"></div>
-              <div class="result-empty" id="result-empty" hidden>
-                <p>Vaihda lahjatyyppiä tai budjettia, niin saat lisää vaihtoehtoja.</p>
-                <button class="shuffle-button" id="clear-type" type="button">Näytä kaikki lahjatyypit</button>
-              </div>
-              <p class="today-note" id="today-note" hidden>Voit antaa lahjan tai kutsun tänään. Tarkista sähköisen lahjan toimitustapa ja noudon saatavuus ennen ostoa.</p>
-              <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
-              <div class="result-actions">
-                <button id="more-button" class="button button-primary" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
-                <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
-              </div>
-              <p id="all-ideas-note" class="price-note" tabindex="-1" hidden>Kaikki tämän haun ideat näkyvät.</p>
-              <p class="sr-only" id="result-status" role="status"></p>
-              <div class="copy-fallback" id="copy-fallback" hidden>
-                <label for="copy-text">Automaattinen kopiointi ei onnistunut. Kopioi teksti tästä.</label>
-                <textarea id="copy-text" rows="5" readonly></textarea>
-              </div>
-            </section>
-          </div>
+          <!-- Gift photograph by Julia Filirovska, Pexels photo 8257936. -->
+          <img class="home-gift-photo" src="sininen-hetki-lahja.webp" srcset="sininen-hetki-lahja-pieni.webp 440w, sininen-hetki-lahja.webp 880w" sizes="(max-width: 760px) 160px, (max-width: 1080px) 36vw, 430px" width="880" height="586" alt="Villakintaisiin puetut kädet kannattelevat lahjapakettia ulkona" decoding="async">
         </div>
-        <section class="favorites" id="suosikit" aria-labelledby="favorites-title" hidden>
-          <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
-          <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
-          <ul class="favorites-list" id="favorites-list"></ul>
-          <button class="copy-button" id="copy-favorites" type="button">Kopioi listan linkki</button>
-          <div class="copy-fallback" id="favorites-fallback" hidden>
-            <label for="favorites-link">Kopioi lista tästä osoitteesta.</label>
-            <textarea id="favorites-link" rows="2" readonly></textarea>
-          </div>
-        </section>
-        <p class="sr-only" id="favorites-status" role="status"></p>
+      </div>
+      <div class="home-shortcuts-band">
+        <nav class="home-shortcuts wrap" aria-label="Suorat linkit lahjaoppaisiin">
+          <a href="lahjaoppaat/#saaja">Saajan mukaan <span aria-hidden="true">↗</span></a>
+          <a href="lahja-kahdelle/">Lahja kahdelle <span aria-hidden="true">↗</span></a>
+          <a href="lahja-alle-20-euroa/">Alle 20 € <span aria-hidden="true">↗</span></a>
+          <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">↗</span></a>
+          <a id="holiday-shortcut" href="joululahjaideat/">Joululahjaideat <span aria-hidden="true">↗</span></a>
+          <a href="tulostettava-lahjakortti/">Lahjakorttipohja <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
     </section>
+
+    <div class="wrap">
+      <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p></div>
+          <div class="results-tools">
+            <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
+            <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
+          </div>
+        </div>
+        <div id="idea-results"></div>
+        <div class="result-empty" id="result-empty" hidden>
+          <p>Vaihda lahjatyyppiä tai budjettia, niin saat lisää vaihtoehtoja.</p>
+          <button class="shuffle-button" id="clear-type" type="button">Näytä kaikki lahjatyypit</button>
+        </div>
+        <p class="today-note" id="today-note" hidden>Voit antaa lahjan tai kutsun tänään. Tarkista sähköisen lahjan toimitustapa ja noudon saatavuus ennen ostoa.</p>
+        <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
+        <div class="result-actions">
+          <button id="more-button" class="button button-primary" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
+          <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
+        </div>
+        <p id="all-ideas-note" class="price-note" tabindex="-1" hidden>Kaikki tämän haun ideat näkyvät.</p>
+        <p class="sr-only" id="result-status" role="status"></p>
+        <div class="copy-fallback" id="copy-fallback" hidden>
+          <label for="copy-text">Automaattinen kopiointi ei onnistunut. Kopioi teksti tästä.</label>
+          <textarea id="copy-text" rows="5" readonly></textarea>
+        </div>
+      </section>
+      <section class="favorites" id="suosikit" aria-labelledby="favorites-title" hidden>
+        <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
+        <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
+        <ul class="favorites-list" id="favorites-list"></ul>
+        <button class="copy-button" id="copy-favorites" type="button">Kopioi listan linkki</button>
+        <div class="copy-fallback" id="favorites-fallback" hidden>
+          <label for="favorites-link">Kopioi lista tästä osoitteesta.</label>
+          <textarea id="favorites-link" rows="2" readonly></textarea>
+        </div>
+      </section>
+      <p class="sr-only" id="favorites-status" role="status"></p>
+    </div>
 
     <section class="paths wrap" id="ideapolut" aria-labelledby="paths-title">
       <div class="section-heading"><h2 id="paths-title">Lahjaoppaat</h2></div>
@@ -231,6 +238,6 @@
       </section>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="home-wordmark" href="./">Lahjaideaamo<span aria-hidden="true">.</span></a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="blog/">Blogi</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="home-wordmark" href="./">Lahjaideaamo</a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="blog/">Blogi</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
 </body>
 </html>
