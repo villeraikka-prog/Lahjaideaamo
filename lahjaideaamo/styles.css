@@ -23,6 +23,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html:has(.guide-main) { scroll-behavior: auto; }
 body {
   margin: 0;
   color: var(--ink);
