@@ -47,4 +47,5 @@
   window.addEventListener('beforeprint', updatePreview);
   updatePreview();
   editor.hidden = false;
+  document.querySelector('#voucher-edit-link').hidden = false;
 })();

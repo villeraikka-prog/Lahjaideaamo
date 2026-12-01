@@ -14,6 +14,11 @@
 }
 
 .voucher-editor[hidden] { display: none; }
+.voucher-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.voucher-actions .guide-cta { background: var(--paper); color: var(--ink); }
+.voucher-actions .guide-cta:focus-visible { outline-color: var(--paper); }
+.voucher-edit-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--paper); text-underline-offset: 4px; }
+.voucher-edit-link[hidden] { display: none; }
 .voucher-editor h2, .voucher-editor p { margin: 0; }
 .voucher-editor label { display: block; font-weight: 700; }
 

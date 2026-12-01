@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2ead9">
-  <title>Tulostettava lahjakorttipohja omalla tekstillä | Lahjaideaamo</title>
-  <meta name="description" content="Tee ilmainen lahjakortti omalla tekstillä. Tulosta tyhjä tai täytetty lahjakorttipohja tai tallenna PDF. Neljä valmista tekstiä aineettomaan lahjaan.">
+  <title>Ilmainen lahjakorttipohja PDF – lataa tai täytä verkossa | Lahjaideaamo</title>
+  <meta name="description" content="Lataa ilmainen, tulostettava lahjakorttipohja A4-PDF:nä tai täytä kortti omalla tekstillä verkossa. Katso valmiit tekstit ja tulosta ilman tiliä.">
   <link rel="canonical" href="https://lahjaideaamo.fi/tulostettava-lahjakortti/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
-  <meta property="og:title" content="Tulostettava lahjakorttipohja omalla tekstillä | Lahjaideaamo">
-  <meta property="og:description" content="Tee ilmainen lahjakortti omalla tekstillä. Tulosta tyhjä tai täytetty lahjakorttipohja tai tallenna PDF. Neljä valmista tekstiä aineettomaan lahjaan.">
+  <meta property="og:title" content="Ilmainen lahjakorttipohja PDF – lataa tai täytä verkossa | Lahjaideaamo">
+  <meta property="og:description" content="Lataa ilmainen, tulostettava lahjakorttipohja A4-PDF:nä tai täytä kortti omalla tekstillä verkossa. Katso valmiit tekstit ja tulosta ilman tiliä.">
   <meta property="og:url" content="https://lahjaideaamo.fi/tulostettava-lahjakortti/">
   <meta property="og:image" content="https://lahjaideaamo.fi/ideaamo-kansi.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,9 +57,13 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tulostettava lahjakorttipohja</span></nav>
     <header class="guide-hero">
       <h1>Tulostettava lahjakorttipohja</h1>
-      <p>Tee lahjakortti yhteiseen menoon, omaan lupaukseen tai aineettomaan lahjaan. Täytä kortti alla, tulosta se tai tallenna PDF-tiedostoksi. Et tarvitse tiliä.</p>
+      <p>Lataa tyhjä A4-pohja, jonka voit täyttää käsin, tai kirjoita oma tekstisi alla olevaan korttiin. Molemmat ovat ilmaisia ja toimivat ilman tiliä.</p>
+      <div class="voucher-actions" id="lataa-pdf">
+        <a class="guide-cta" href="lahjakorttipohja-a4.pdf" download>Lataa tyhjä lahjakorttipohja (PDF)</a>
+        <a class="voucher-edit-link" id="voucher-edit-link" href="#voucher-editor" hidden>Täytä omalla tekstillä</a>
+      </div>
     </header>
-    <form class="voucher-editor" id="voucher-editor" aria-labelledby="editor-title" hidden>
+    <form class="voucher-editor" id="voucher-editor" aria-labelledby="editor-title" tabindex="-1" hidden>
       <h2 id="editor-title">Täytä lahjakortti</h2>
       <label for="voucher-example">Aloita mallista</label>
       <select id="voucher-example">
@@ -78,7 +82,6 @@
       <button class="guide-cta" type="button" id="voucher-print">Tulosta tai tallenna PDF</button>
       <p>Lomakkeen teksti pysyy tällä sivulla. Voit jättää kentät tyhjiksi ja täyttää kortin käsin.</p>
     </form>
-    <noscript><p>Tulosta tyhjä lahjakortti selaimen tulostustoiminnolla ja täytä se käsin.</p></noscript>
     <section class="voucher-preview" aria-labelledby="preview-title">
       <h2 id="preview-title">Lahjakortti</h2>
       <p class="voucher-gift" id="preview-gift"></p>
@@ -96,9 +99,12 @@
         <dt>Yhteinen retkipäivä</dt><dd>”Valitse lähiretken kohde. Minä tuon eväät ja termarin. Kävisikö ensi lauantai tai sunnuntai?”</dd>
         <dt>Apua muuttopäivään</dt><dd>”Tulen kantamaan laatikoita kahdeksi tunniksi ja tuon kahvit. Sovi kanssani päivä, kun tiedät muuttoajan.”</dd>
         <dt>Elokuvailta kahdelle</dt><dd>”Valitse elokuva ja ilta. Minä maksan meidän lippumme ja hoidan varauksen.”</dd>
+        <dt>Syntymäpäiväksi</dt><dd>”Paljon onnea! Tarjoan synttärikahvit siinä paikassa, josta olet puhunut. Kävisikö ensi lauantai?”</dd>
+        <dt>Yhteinen illallinen</dt><dd>”Valitse pääruoka. Minä hankin ainekset, teen jälkiruoan ja hoidan tiskit.”</dd>
+        <dt>Hääparille</dt><dd>”Onnea teille molemmille! Tarjoamme teille illallisen ensimmäisenä hääpäivänänne. Valitkaa paikka, niin hoidamme varauksen.”</dd>
       </dl>
       <h2>Miten lahjakortin saa PDF-tiedostoksi?</h2>
-      <p>Paina <strong>Tulosta tai tallenna PDF</strong> ja valitse selaimen tulostusikkunassa tulostimeksi <strong>Tallenna PDF-tiedostona</strong>. Jos tulosteessa näkyy sivun osoite tai päivämäärä, poista selaimen ylä- ja alatunnisteet tulostusasetuksista. Voit lähettää tallennetun kortin viestillä.</p>
+      <p><a href="#lataa-pdf">Tyhjän pohjan voi ladata suoraan</a>. Jos haluat mukaan oman tekstisi, täytä kortti ja paina <strong>Tulosta tai tallenna PDF</strong>. Valitse tulostusikkunasta <strong>Tallenna PDF-tiedostona</strong>. Jos mukaan tulee sivun osoite tai päivämäärä, poista selaimen ylä- ja alatunnisteet tulostusasetuksista.</p>
     </section>
     <section class="voucher-help">
       <h2>Katso myös</h2>
