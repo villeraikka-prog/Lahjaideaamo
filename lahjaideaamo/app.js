@@ -91,8 +91,8 @@
     kahvi: {audience:'kahvin ja teen ystävälle', items:[
       ['Teemaistelu kotona', 'Pakkaa mukaan esimerkiksi mustaa, vihreää ja rooibosta. Kirjoita purkkeihin, mitä niissä on.', ["syotava"], 'Kysy, haluaako saaja kofeiinitonta.'],
       ['Kahvipussi pienpaahtimosta', 'Kerro paahtimolla, miten saaja keittää kahvinsa ja juoko hän sen mustana vai maidolla.', ["syotava"], 'Ilman myllyä pavut kannattaa pyytää valmiiksi jauhettuina.'],
-      ['Kahvila-aamiainen tai teemaut kotona', 'Tarjoa aamiainen kahvilassa tai hauduttakaa muutama tee rinnakkain kotona.', ["elamys"], 'Varmista kahvilan aukiolo, jos lupaat tietyn aamun.'],
-      ['Käsimylly tai teenhaudutin', 'Kahvin ystävälle voi valita käsimyllyn. Irtoteetä juovalle hyvä sihti jättää lehdille tilaa.', ["esine"], 'Espressolle tarvitaan hienompaan jauhatukseen yltävä mylly.'],
+      ['Aamiaisretki lempikahvilaan', 'Jos viikon paras hetki on pitkä aamiainen, sovi aamu valmiiksi ja tarjoa kahvi tai tee sekä saajan lempileivonnainen.', ["elamys"], 'Varmista kahvilan aukiolo, jos lupaat tietyn aamun.'],
+      ['Käsimylly tai teenhaudutin', 'Käsimyllystä on iloa sille, joka ostaa kokonaisia papuja. Irtoteen ystävälle valitse väljä haudutin, jossa lehdet pääsevät avautumaan.', ["esine"], 'Espressolle tarvitaan hienompaan jauhatukseen yltävä mylly.'],
       ['Maidonvaahdotin ja kahvipavut', 'Paketissa voi olla vaahdotin, pussillinen papuja ja ohje saajan lempikahviin.', ["esine"], 'Katso, toimiiko vaahdotin hänen käyttämällään maidolla tai kaurajuomalla.'],
       ['Kahvien sokkomaistelu', 'Tilaa muutama pieni pussi eri paahtoja. Maistelkaa, erotatteko suosikkinne toisistaan.', ["syotava"], 'Jauhata pussit samalle karkeudelle, jos käytätte samaa keitintä.'],
       ['Vedenkeitin tai kahvimylly', 'Lämpötilasäädöstä on iloa erilaisia teelaatuja juovalle. Myllyssä tärkeämpää on tasainen jauhatus.', ["esine"], 'Kysy, mitä nykyisestä laitteesta puuttuu.'],
@@ -269,7 +269,7 @@
       'ahven': [2, ["Rapalan ahvenvieheet","Aurinkoisen kelin Kalatakuu-sarja on helppo valinta, kun tiedät saajan heittävän ahventa. Viehettä voi kokeilla heti seuraavalla mökkireissulla.",["esine"],"Tarkista viehepainojen sopivuus saajan vapaan.",null,{"url":"https://www.motonet.fi/tuote/rapala-kalatakuu-viehesarja-ahven-aurinkoinen-keli?product=55-15660","label":"Katso Motonetistä"}]],
       'junior': [3, ["Abu Garcia Abumatic Junior","Umpikela helpottaa ensimmäisiä heittoja. Paketissa on myös siima, joten kaveriksi riittää tuttu viehe ja joku näyttämään ensimmäinen solmu.",["esine"],"Julassa setti 24,99 € ja noutopaketti 4,90 €. Tarkista saatavuus.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-747000/","label":"Katso Julasta"},[29.89,29.89]]],
       'valoa': [4, ["Nitecore NU21 aamukalaan","Kaveri voi solmia uuden vieheen molemmin käsin, vaikka ensimmäiset heitot osuisivat hämärään.",["esine"],"Akkukaupan vertailuhinta noutopisteeseen 44,90 €.",null,{"url":"https://www.akkukauppa.com/nitecore-nu21-ladattava-otsavalaisin-360lm.html","label":"Katso Akkukaupasta"},[44.9,44.9]]],
-      'jigi': [4, ["Opastettu jigireissu Joensuussa","Kalastajan elämyskortilla saaja voi vaihtaa tutun mökkilaiturin ohjattuun kalastuskertaan. Kysy, houkuttaako jigaus vai madepilkki.",["kortti","elamys"],"Yhden retken kortti alkaen 45 €. Tarkista lähdöt ja lapsen osallistumisehdot.","Kutsu tänään",{"url":"https://www.kalastusretket.fi/tuote/kalastajanlahja/","label":"Katso Kalastusretkiltä"},[45,45]]],
+      'jigi': [4, ["Opastettu jigireissu Joensuussa","Kalastajan elämyskortilla saaja voi vaihtaa tutun mökkilaiturin ohjattuun kalastuskertaan. Kysy, houkuttaako jigaus vai madepilkki.",["kortti","elamys"],"Yhden retken kortti alkaen 45 €. Tarkista lähdöt ja lapsen osallistumisehdot.","Kutsu tänään",{"url":"https://www.kalastusretket.fi/tuote/kalastajanlahja/","label":"Katso Kalastusretkiltä"},[45]]],
       'hyrrakela': [6, ["Abu Garcia MAX X -hyrräkelasetti","Saajalle, joka osaa jo heittää ja haluaisi kokeilla hyrräkelaa. Ensimmäisellä retkellä on hauska opetella jarrun säätö yhdessä.",["esine"],"Tarkista kelauskäsi ja saajan tavallisimmat viehepainot.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-031713/","label":"Katso Julasta"},[119,135]]],
       'perhokurssi': [9, ["Oma perhokurssi Siikakoskella","Kootkaa korkeintaan neljän hengen porukka ja lähtekää Kotkaan opettelemaan perhon heittoa. Välineet kuuluvat päivään.",["elamys","kortti"],"Kymi Fishingin ryhmäkortti 650 €. Varmista lasten kanssa sopiva päivä oppaalta.","Kutsu tänään",{"url":"https://kymifishing.johku.com/fi_FI/lahjakortit/perhokalastuskurssi-lahjakortti","label":"Katso Kymi Fishingiltä"},[650,650]]],
       'kalakaiku': [8, ["Heitettävä kaikuluotain mökkirantaan","Laitteella pääsee tutkimaan, missä mökkijärven matalikko päättyy ja syvänne alkaa. Vesille ei tarvita omaa venettä.",["esine"],"Valitse rannalta käytettävä malli ja tarkista puhelimen yhteensopivuus."]],
@@ -434,7 +434,7 @@
     kahvi: [
       ['Suodatinpaperit tuttuun keittimeen', 'Jos paperit loppuvat aina kesken, osta oikea koko ja lisää korttiin kutsu kahville.', ["esine"], 'Keittimen mukaan tarvitaan joko litteäpohjainen tai kartiomainen suodatin.', 'Nouto, jos saatavilla'],
       ['Kahvi ja korvapuusti leipomosta', 'Hae tuore pulla ja juuri sellaista kahvia, jota saaja yleensä tilaa.', ["syotava"], 'Anna lahja silloin, kun pulla on tuore. Huomioi ruokarajoitteet.', 'Nouto tai kutsu'],
-      ['Kaksi kahvia sokkomaisteluun', 'Pyydä paahtimolta kaksi pientä pussia eri paahtoja. Merkitse ne A:lla ja B:llä, jotta voitte maistaa arvaamatta.', ["syotava"], 'Tilaa sama jauhatus molempiin, jos kahvi keitetään samalla tavalla.', 'Nouto, jos saatavilla'],
+      ['Kaksi kahvia sokkomaisteluun', 'Pyydä paahtimolta kaksi pientä pussia eri paahtoja. Merkitse ne A:lla ja B:llä ja maistakaa rinnakkain ennen kuin paljastat, kumpi on kumpi.', ["syotava"], 'Tilaa sama jauhatus molempiin, jos kahvi keitetään samalla tavalla.', 'Nouto, jos saatavilla'],
       ['Termomuki työmatkalle', 'Valitse muki, josta voi juoda yhdellä kädellä ja jonka kannen saa purettua pesua varten.', ["esine"], 'Mittaa mukiteline tai keittimen alla oleva tila ennen ostoa.'],
       ['Pieni kahvivaaka', 'Vaa\'alle on käyttöä, jos saaja punnitsee pavut tai säätää espressoa grammalleen.', ["esine"], 'Espressokoneen alle on mahduttava sekä vaa\'an että kupin.'],
       ['Paahtimon sähköinen lahjakortti', 'Valitse paahtimo, jolta saaja voi noutaa tai tilata tuttuun keittimeensä sopivaa kahvia.', ["kortti"], 'Pienen kortin arvosta suuri osa voi huveta toimituskuluihin.', 'Sähköinen'],
@@ -685,10 +685,11 @@
   let ideaCount = 0;
 
   function makeIdea([title, text, types, note, , link, priceRange, quote], id, priceIndex, mode) {
-    const [low, high] = priceRange ?? priceRanges[priceIndex];
+    // A one-value range is a published starting price.
+    const [low, high = low] = priceRange ?? priceRanges[priceIndex];
     const price = quote
       ? priceFormat.format(quote.total) + ' €' + (quote.plus ? ' (HH PLUS)' : '')
-      : low === high ? priceFormat.format(low) + ' €' : 'noin ' + low + '–' + high + ' €';
+      : low === high ? (priceRange?.length === 1 ? 'alkaen ' : '') + priceFormat.format(low) + ' €' : 'noin ' + low + '–' + high + ' €';
     return {id, title, text, types, note, price, maxPrice: quote?.total ?? high, quote, tier: Math.floor(priceIndex / 2), mode, link};
   }
 
@@ -753,6 +754,14 @@
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
   const forChildren = new Set(['liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
+  // These themes sometimes describe the same activity in different gift categories.
+  const repeatedActivities = [/maistelu/i, /lahjakortti/i, /kuvausretki|filmikuvaus/i, /peli-ilta/i];
+  function orderSurprises(ideas, mainIdeas) {
+    const familiar = repeatedActivities.filter(pattern => mainIdeas.some(idea => pattern.test(idea.title)));
+    const similar = idea => familiar.some(pattern => pattern.test(idea.title));
+    return [...ideas.filter(idea => !similar(idea)), ...ideas.filter(similar)];
+  }
+
   function ideaPools({interest, budget, today, type, recipient}) {
     const matches = idea => (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
@@ -769,11 +778,9 @@
     if (theme) {
       const targeted = variedFirst(ranked(theme), idea => idea.types[0]);
       const destinations = new Set(targeted.filter(idea => idea.link).map(idea => idea.link.url));
-      return {
-        targeted,
-        other: ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
-          .filter(idea => !idea.link || !destinations.has(idea.link.url))
-      };
+      const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
+        .filter(idea => !idea.link || !destinations.has(idea.link.url));
+      return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
     }
     const all = Object.values(themedIdeas).flat();
     const personal = [...new Set([...picks, ...all.filter(idea => recipient === 'lapsi' && childPicks.has(idea.id))])];
@@ -788,7 +795,7 @@
     return {targeted: [], other};
   }
 
-  function variedFirst(ordered, groupBy) {
+  function variedFirst(ordered, groupBy, limit = categoryLimit) {
     const groups = new Set();
     const first = [];
     for (const idea of ordered) {
@@ -796,7 +803,7 @@
       if (groups.has(group)) continue;
       first.push(idea);
       groups.add(group);
-      if (first.length === categoryLimit) break;
+      if (first.length === limit) break;
     }
     return [...first, ...ordered.filter(idea => !first.includes(idea))];
   }
@@ -976,16 +983,18 @@
       (brand ? '<span class="photo-caption">' + caption + '</span>' : '') + '</div>'};
   }
   function discoveryOrder(pool, offset) {
-    return variedFirst(rotateIdeas(pool, offset), idea => idea.id.split('-')[0]);
+    return variedFirst(rotateIdeas(pool, offset), idea => idea.id.split('-')[0], categoryLimit + 1);
   }
   function render() {
     const {interest, budget, recipient, today, type} = selection;
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
     const alternatives = hasCategory ? rotateIdeas(other, rotation) : discoveryOrder(other, rotation);
-    const surprise = hasCategory && targeted.length >= categoryLimit ? alternatives[0] : undefined;
+    const surprise = hasCategory
+      ? (targeted.length >= categoryLimit ? alternatives[0] : undefined)
+      : alternatives[categoryLimit];
     const firstIdeas = targeted.slice(0, categoryLimit);
-    if (surprise) firstIdeas.push(surprise);
+    if (hasCategory && surprise) firstIdeas.push(surprise);
     const ideas = hasCategory
       ? [...firstIdeas, ...targeted.slice(categoryLimit)]
       : [...targeted, ...alternatives];
@@ -1004,20 +1013,35 @@
       finderGuide.setAttribute('href', guide[0]);
       finderGuide.textContent = 'Lue opas: ' + guide[1];
     }
-    grid.innerHTML = lastSelection.map(idea => {
+    const restoreShuffleFocus = document.activeElement === shuffleButton;
+    grid.innerHTML = lastSelection.map((idea, index) => {
       const isSurprise = idea === surprise;
       const media = cardMedia(idea);
       const occasion = idea.mode === 'Sähköinen' ? 'Tarkista sähköinen toimitus' : idea.mode;
-      const label = [isSurprise && 'Yllätysidea ' + catalog[idea.id.split('-')[0]].audience, ideaKind(idea), today && occasion].filter(Boolean).join(' · ');
-      return '<article class="result-card' + (isSurprise ? ' result-card--surprise' : '') + '">' +
-        media.html + '<div class="result-copy">' +
-          (media.brand || label ? '<p class="result-label">' + [media.brand, label].filter(Boolean).join(' · ') + '</p>' : '') +
-          '<h3 tabindex="-1">' + idea.title + '</h3><span class="card-price">' + idea.price + '</span>' +
+      const label = [media.brand, ideaKind(idea), today && occasion].filter(Boolean).join(' · ');
+      const isLead = index === 0 && hasCategory && targeted.length > 1;
+      const topic = catalog[idea.id.split('-')[0]];
+      const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && childPicks.has(idea.id));
+      const firstLabel = pickedForRecipient ? 'Poiminta ' + recipientLabels[recipient] : 'Ensimmäinen poiminta';
+      const flag = isSurprise ? 'Yllätysidea' : isLead ? firstLabel : '';
+      const cardStyle = isSurprise ? ' result-card--surprise' : isLead ? ' result-card--lead' : '';
+      return '<article class="result-card' + cardStyle + '">' + media.html +
+        '<div class="result-copy">' +
+          (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
+          '<h3 tabindex="-1">' + idea.title + '</h3>' +
+          '<p class="result-label">' + label + '</p>' +
+          '<span class="card-price">' + idea.price + '</span></div>' +
+        '<div class="result-story">' +
+          (isSurprise && hasCategory && topic ? '<p class="surprise-source">Poiminta ' + topic.audience + '</p>' : '') +
           '<p>' + idea.text + '</p><p class="idea-check">' + idea.note + '</p></div>' +
         '<div class="result-bottom">' + ideaLink(idea) + saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
     shuffleButton.hidden = !ideaCount || other.length < 2 || (hasCategory && !surprise);
+    const surpriseActions = hasCategory && grid.querySelector('.result-card--surprise .result-bottom');
+    if (surpriseActions) surpriseActions.append(shuffleButton);
+    else moreButton.after(shuffleButton);
+    if (restoreShuffleFocus && !shuffleButton.hidden) shuffleButton.focus({preventScroll: true});
     const strictCount = hasCategory ? targeted.length : other.length;
     recoveryOptions = nearbyOptions(selection, strictCount);
     emptyNote.hidden = strictCount >= categoryLimit;
@@ -1040,7 +1064,9 @@
         ? estimateLabel + ' Jos tilaat, tarkista, että myös toimitus mahtuu budjettiin.'
         : estimateLabel)
     ].filter(Boolean).join(' ');
-    moreButton.hidden = lastSelection.length >= ideaCount;
+    const remaining = ideaCount - lastSelection.length;
+    moreButton.hidden = remaining === 0;
+    moreButton.textContent = remaining === 1 ? 'Näytä vielä yksi idea' : 'Näytä vielä ' + Math.min(3, remaining) + ' ideaa';
     allIdeasNote.hidden = !ideaCount || !moreButton.hidden;
     copyButton.hidden = !ideaCount;
     copyButton.textContent = copyLabel;
@@ -1102,7 +1128,7 @@
     rotation = (rotation + (selection.interest === 'yllata' && count > categoryLimit + 1 ? categoryLimit + 1 : 1)) % count;
     const surprise = render();
     history.replaceState(null, '', selectionUrl());
-    status.textContent = surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
+    status.textContent = selection.interest !== 'yllata' && surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
   });
 
   moreButton.addEventListener('click', () => {
@@ -1134,9 +1160,11 @@
     url.hash = 'tulokset';
     const lines = lastSelection.map((idea, index) => {
       const delivery = selection.today && idea.mode ? ' · ' + idea.mode : '';
-      return (index + 1) + '. ' + idea.title + ' (' + idea.price + ')\n' +
+      const prefix = index === categoryLimit && grid.querySelector('.result-card--surprise') ? 'Yllätysidea: ' : (index + 1) + '. ';
+      return prefix + idea.title + ' (' + idea.price + ')\n' +
         idea.text + ' ' + idea.note + delivery;
     });
+    lines.unshift(title.textContent + ' · ' + kicker.textContent);
     copyContent(lines.join('\n\n') + '\n\n' + url.href, copyButton, 'Ideat ja linkki kopioitu', status, copyFallback, copyText);
   });
 

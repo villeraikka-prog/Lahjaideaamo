@@ -86,3 +86,11 @@ test('first choices vary by type, and young children’s gifts do not appear for
   const urls = other.filter(i => i.link).map(i => i.link.url);
   assert.equal(new Set(urls).size, urls.length);
 });
+
+
+test('a coffee tasting is followed by a different activity before another tasting', () => {
+  const {targeted, other} = ideaPools({interest: 'kahvi', recipient: 'kumppani', budget: 35});
+  assert.ok(targeted.slice(0, 3).some(idea => /maistelu/i.test(idea.title)));
+  assert.ok(other.some(idea => /maistelu/i.test(idea.title)));
+  assert.doesNotMatch(other[0].title, /maistelu/i);
+});
