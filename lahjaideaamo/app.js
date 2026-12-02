@@ -1,6 +1,6 @@
 (() => {
-  const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [80, 125], [130, 280]];
-  const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 75: '36–75 €', 150: 'Yli 75 €'};
+  const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [80, 125], [130, 280], [151, 280], [281, 650]];
+  const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 75: '36–75 €', 150: 'Yli 75 €', 300: 'Yli 150 €'};
   const bands = Object.keys(budgetLabels).map(Number);
   const catalog = {
     retkeily: {audience:'retkeilijälle', items:[
@@ -214,8 +214,51 @@
       ['Ohjattu melontaretki kahdelle', 'Valitkaa tyyni järvi tai helppo saaristoreitti, joka sopii myös aloittelijalle.', ["elamys"], 'Varmista, kattaako ilmoitettu hinta kaksi paikkaa ja varusteet.'],
       ['Kunnostettu levysoitin yhteislahjaksi', 'Etsikää käytetty soitin liikkeestä, joka on tarkistanut sen toiminnan. Lisää mukaan yksi hyvä levy.', ["esine"], 'Tarkista, onko saajalla sopiva vahvistin ja kaiuttimet.'],
       ['Oma työpaja kaveriporukalle', 'Kootkaa pieni porukka tekemään keramiikkaa, kirjansidontaa tai oman julisteen vedoksia.', ["elamys"], 'Kysy vähimmäishenkilömäärä, materiaalikulut ja peruutusehdot.']
+    ],
+    [
+      ['Kaksi Museokorttia ja yhteinen avajaisreissu', 'Anna kummallekin oma kortti ja valitse ensimmäiseksi kohteeksi näyttely, josta he ovat puhuneet.', ["kortti","elamys"], 'Kortit ovat henkilökohtaisia. Matkat ja ruokailu tulevat päälle.'],
+      ['Kuumailmapallolento yhteislahjaksi', 'Sopii sille, joka on jo joskus sanonut haluavansa nähdä maiseman ylhäältä. Kerätkää porukalla yksi lentolippu.', ["elamys"], 'Varmista lähtöpaikka, rajoitukset, kortin voimassaolo ja mahdollisuus siirtää säästä peruuntunut lento.'],
+      ['Kuvauspäivä koko perheelle', 'Varatkaa kuvaaja paikkaan, jossa perhe muutenkin viettää aikaa, vaikka omalle mökille tai lähirannalle.', ["elamys"], 'Sopikaa, montako viimeisteltyä kuvaa pakettiin kuuluu ja saako niistä teettää vedoksia.'],
+      ['Pieni lomamökki porukalle', 'Mieti, ketkä saaja haluaisi mukaan, ja anna hänelle pari viikonloppua, joista valita.', ["elamys"], 'Laske hintaan siivous ja liinavaatteet. Tarkista vuodepaikat ja saapumisohjeet.'],
+      ['Oma pakohuonevuoro ja pizzat', 'Varaa lahjansaajan porukalle koko huone ja pöytä läheltä, jotta pelin jälkeen on aikaa käydä ratkaisut läpi.', ["elamys"], 'Tarkista ikäsuositus, pelaajamäärä ja kattaako budjetti koko porukan ruoat.'],
+      ['Kaksi yötä kaupungissa, johon hän on halunnut', 'Anna päivät saajan päätettäväksi ja liitä korttiin yksi kiinnostava junareitti ja pari hotellia.', ["elamys"], 'Laske yöpymiset ja molempien matkat yhteen. Jos annat lahjakortin, tarkista käyttöehdot.'],
+      ['Julistevedos taiteilijalta, jonka töistä saaja pitää', 'Valitse vedos siitä aiheesta, johon hän pysähtyy aina näyttelyssä. Kokoa porukka mukaan, jos kehyskin kuuluu lahjaan.', ["esine"], 'Pyydä tekijältä vedoksen koko ja ota selvää kehystämisen hinnasta etukäteen.'],
+      ['Festivaaliviikonloppu kahdelle', 'Valitse artisti, jonka saaja haluaa nähdä, ja kokoa sen ympärille liput ja yöpyminen.', ["elamys"], 'Varmista päivät ja lipputyyppi ennen ostoa. Tarkista myös ikäraja.']
     ]
   ];
+  const premiumCatalog = {
+    askartelu: [
+      [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.']],
+      [8, ['Bambu Lab A1 mini 3D-tulostin', 'Hyvä yhteislahja pienoismallien tai omien pelinappuloiden tekijälle, joka on jo kiinnostunut 3D-suunnittelusta.', ["esine"], 'Varaa filamentille oma budjetti ja varmista, että tulostimelle on sopiva, tuuletettava tila.']],
+      [9, ['Oma keramiikkavuoro kaveriporukalle', 'Varatkaa ohjaaja ja työpaja, jolla voi tehdä omat aamukahvimukit tai kokeilla dreijaa.', ["elamys"], 'Kysy ryhmähinta, poltot ja valmiiden töiden nouto.', 'Kutsu tänään']]
+    ],
+    pelaaminen: [
+      [9, ['Nintendo Switch 2 ja Mario Kart World', 'Pelikonsoli ja ajopeli toimivat yhteislahjana, jos saaja on nimenomaan toivonut Switch 2:ta. Laittakaa korttiin kutsu ensimmäiseen kisaan.', ["esine"], 'Tarkista, montako ohjainta kotona jo on ja millä ohjaimilla valittu peli toimii.']],
+      [8, ['Ajosimulaattorin ratti ja polkimet', 'Valitse saajan ajopeliin sopiva setti, jos hän ajaa jo mielellään kierroksia pelkällä ohjaimella.', ["esine"], 'Tarkista konsoli- tai PC-yhteensopivuus sekä ratin kiinnitys pöytään.']],
+      [8, ['Pelihalli tunniksi omalle porukalle', 'Varatkaa retropelipaikka tai ajosimulaattorit ja sopikaa lyhyt turnaus, jossa kaikkien ei tarvitse tuntea samoja pelejä.', ["elamys"], 'Pyydä hinta koko porukalle ja tarkista, montako pelipaikkaa varaukseen kuuluu.', 'Kutsu tänään']]
+    ],
+    elamykset: [
+      [9, ['Kaksi yötä hotellissa ja liput iltaohjelmaan', 'Yhdistä majoitus keikkaan tai esitykseen, jonka saaja todella haluaa nähdä. Jätä seuraava aamu vapaaksi.', ["elamys"], 'Varmista ohjelman päivä ja hotellin peruutusehdot ennen ostoa.', 'Kutsu tänään']],
+      [8, ['Koiravaljakkoajelu kahdelle', 'Valitse opastettu talviretki, jos saajat ovat jo menossa alueelle, jossa valjakkoajeluja järjestetään.', ["elamys"], 'Tarkista hinta molemmille, sään vaikutus ja mitä ulkovaatteita saa lainaan.', 'Kutsu tänään']],
+      [8, ['Maistelumenu kahdelle', 'Varatkaa ravintola, johon saaja säästää mielessään erityistä iltaa varten. Hoida pöytävaraus ja kerro, että hän saa tuoda seuralaisen.', ["elamys"], 'Pyydä hinta kahdelle ja tarkista juomat sekä ruokavaliot.', 'Kutsu tänään']]
+    ],
+    ruoka: [
+      [9, ['Pizzauuni ja ensimmäinen pizzailta', 'Sopii saajalle, joka kokeilee jo taikinareseptejä ja jolla on paikka ulkokäyttöiselle uunille.', ["esine"], 'Tarkista polttoaine, pizzalapio ja säilytystila.']],
+      [8, ['Pastakurssi kahdelle', 'Valitse kurssi, jossa molemmat pääsevät tekemään taikinan ja muotoilemaan pastan. Anna kortin mukana ehdotus kahdesta päivästä.', ["elamys"], 'Varmista, kuuluuko hintaan ruokailu ja saako allergiat huomioitua.', 'Kutsu tänään']],
+      [8, ['Illallinen keittiön tiskillä kahdelle', 'Valitse pieni ravintola, jossa voi seurata, mitä keittiössä tapahtuu. Sopii sille, joka kyselee kotonakin, miten annos tehtiin.', ["elamys"], 'Kysy kahden menun hinta ja mahdolliset lisät.', 'Kutsu tänään']]
+    ],
+    musiikki: [
+      [9, ['Keikkareissu ja oma huone yöksi', 'Hanki liput keikalle, josta saaja on puhunut, ja majoitus kävelymatkan päästä.', ["elamys"], 'Tarkista esteettömyys, ikäraja ja hotellin peruutusehdot.', 'Kutsu tänään']],
+      [8, ['Ensimmäinen äänityspäivä studiossa', 'Maksa harrastajamuusikolle sovittu studiotunti tai lyhyt sessio, jossa hän saa taltioida oman kappaleensa.', ["elamys"], 'Sovi, sisältyvätkö hintaan äänittäjä ja käyttövalmis äänitiedosto.', 'Kutsu tänään']]
+    ],
+    retkeily: [
+      [8, ['Opastettu yöretki ja lämmin aamiainen', 'Valitse sopivan helppo reitti, jolla joku muu huolehtii suunnistamisesta ja leiripaikasta.', ["elamys"], 'Tarkista, kuuluuko hintaan makuupussi, ruoka ja kyyti lähtöpaikalle.', 'Kutsu tänään']],
+      [9, ['Kevyt kahden hengen teltta', 'Sopii retkeilijälle, joka on puhunut omasta teltasta ja tietää, millaisiin reissuihin sitä käyttää.', ["esine"], 'Kysy mieluummin malli tai käyttötapa etukäteen. Tarkista paino, sisämitat ja palautusehdot.']]
+    ],
+    kalastus: [
+      [9, ['Opastettu kalastuspäivä veneellä', 'Kysy, haluaako saaja opetella uutta tekniikkaa vai päästä tutulle järvelle paikallisen oppaan kanssa.', ["elamys"], 'Varmista vene, turvavarusteet, luvat ja mahdollisuus vaihtaa päivää.', 'Kutsu tänään']]
+    ]
+  };
   // Extra ideas use the budget slots of the original catalog. A category can fill only the slots it needs.
   const extraCatalog = {
     retkeily: [
@@ -367,7 +410,8 @@
     ['Itse tehty', 'Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Itse tehty', 'Kutsu tänään', 'Kutsu tänään', 'Itse tehty'],
     ['Itse tehty', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Sähköinen'],
     ['Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Nouto, jos saatavilla', 'Kutsu tänään'],
-    ['Kutsu tänään', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Kutsu tänään']
+    ['Kutsu tänään', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Kutsu tänään'],
+    ['Sähköinen', 'Kutsu tänään', 'Kutsu tänään', 'Kutsu tänään', 'Kutsu tänään', 'Kutsu tänään', '', 'Kutsu tänään']
   ];
   const typeLabels = {
     esine: 'Tavara', elamys: 'Elämys', syotava: 'Syötävä tai juotava',
@@ -400,36 +444,42 @@
       yleinen-1-2 yleinen-1-0 elamykset-3 koti-lisa-2 korut-lisa-3 lautapelit-lisa-2 retkeily-3 ruoka-lisa-3 pelaaminen-lisa-2
       yleinen-2-4 yleinen-2-5 yleinen-2-3 musiikki-5 koti-lisa-4 kirjat-lisa-4 vaatteet-lisa-5 retkeily-5 elamykset-5
       yleinen-3-1 yleinen-3-5 yleinen-3-3 ruoka-7 kauneus-7 korut-6 elamykset-7 retkeily-lisa-7 yleinen-3-4
+      yleinen-4-5 yleinen-4-7 yleinen-4-0 yleinen-4-1 elamykset-premium-2 askartelu-premium-0
     `,
     ystava: `
       yleinen-0-5 yleinen-0-7 retkeily-1 retkeily-lisa-0 ruoka-lisa-1 kirjat-lisa-0 liikunta-lisa-0 musiikki-lisa-0 lautapelit-lisa-0 lemmikit-lisa-0 kalastus-lisa-0
       yleinen-1-4 yleinen-1-7 retkeily-2 retkeily-lisa-2 retkeily-lisa-3 ruoka-lisa-3 musiikki-3 elamykset-2 liikunta-lisa-3 askartelu-lisa-2 pelaaminen-lisa-2 kahvi-lisa-2 vaatteet-lisa-3
       yleinen-2-1 yleinen-2-4 yleinen-2-6 retkeily-5 retkeily-lisa-5 musiikki-lisa-4 kirjat-lisa-5 lemmikit-lisa-5 pelaaminen-lisa-5 kahvi-5 kalastus-lisa-4 askartelu-lisa-4
       yleinen-3-7 yleinen-3-5 yleinen-3-4 yleinen-3-2 ruoka-6 retkeily-lisa-7 elamykset-lisa-7 liikunta-lisa-7 lautapelit-lisa-7 kalastus-7
+      yleinen-4-4 yleinen-4-7 yleinen-4-1 yleinen-4-6 askartelu-premium-2 pelaaminen-premium-2
     `,
     vanhempi: `
       yleinen-0-6 yleinen-0-3 kahvi-1 puutarha-lisa-0 ruoka-0 kirjat-0 retkeily-lisa-0 musiikki-0 kalastus-lisa-0 lemmikit-lisa-0
       yleinen-1-6 yleinen-1-0 yleinen-1-7 koti-lisa-2 ruoka-3 puutarha-lisa-3 kirjat-3 kahvi-lisa-2 retkeily-2 kalastus-lisa-3
       yleinen-2-5 yleinen-2-3 yleinen-2-6 yleinen-2-7 koti-lisa-4 puutarha-5 kirjat-4 kahvi-5 elamykset-5 kalastus-lisa-4 retkeily-lisa-4
       yleinen-3-4 yleinen-3-6 yleinen-3-1 ruoka-lisa-6 puutarha-lisa-6 elamykset-lisa-7 askartelu-7 kalastus-7 retkeily-6
+      yleinen-4-0 yleinen-4-2 yleinen-4-5 yleinen-4-6 elamykset-premium-2 kalastus-premium-0
     `,
     lapsi: `
       yleinen-0-4 yleinen-0-5 askartelu-1 lautapelit-1 lautapelit-lisa-0 korut-0 pelaaminen-lisa-0 retkeily-lisa-0 ruoka-lisa-1
       yleinen-1-4 kirjat-2 askartelu-3 puutarha-3 elamykset-lisa-2 elamykset-lisa-3 pelaaminen-2 lautapelit-2 retkeily-2 liikunta-2
       yleinen-2-4 kirjat-lisa-4 koti-lisa-5 pelaaminen-lisa-5 elamykset-lisa-4 retkeily-lisa-5 yleinen-2-1 lemmikit-lisa-5
       yleinen-3-0 yleinen-3-3 yleinen-3-2 elamykset-lisa-7 elamykset-7 retkeily-6 retkeily-7 lautapelit-lisa-7
+      pelaaminen-premium-0 pelaaminen-premium-2 yleinen-4-3 yleinen-4-2
     `,
     teini: `
       pelaaminen-lisa-0 pelaaminen-1 musiikki-lisa-0 askartelu-1 yleinen-0-5 liikunta-lisa-0 lautapelit-1 retkeily-lisa-0 korut-1
       musiikki-lisa-3 pelaaminen-lisa-2 pelaaminen-3 liikunta-lisa-3 elamykset-lisa-2 askartelu-3 retkeily-lisa-3 kirjat-3 korut-lisa-3
       pelaaminen-lisa-5 musiikki-5 musiikki-lisa-4 liikunta-lisa-4 koti-lisa-5 kirjat-lisa-4 askartelu-lisa-4 retkeily-lisa-5 yleinen-2-2
       yleinen-3-3 yleinen-3-2 musiikki-6 pelaaminen-6 retkeily-6 elamykset-lisa-7 lautapelit-lisa-6 yleinen-3-7
+      pelaaminen-premium-0 pelaaminen-premium-1 pelaaminen-premium-2 elamykset-premium-1 yleinen-4-4 yleinen-4-7
     `,
     tyokaveri: `
       yleinen-0-7 kahvi-1 kahvi-lisa-1 ruoka-0 yleinen-0-2 puutarha-0 askartelu-1 retkeily-lisa-1
       yleinen-1-7 ruoka-3 kahvi-lisa-2 kahvi-lisa-3 koti-3 retkeily-2 puutarha-2 kirjat-3 yleinen-1-4
       yleinen-2-0 yleinen-2-6 kahvi-lisa-5 kahvi-5 ruoka-4 elamykset-5 kirjat-5 askartelu-5 puutarha-5
       yleinen-3-4 yleinen-3-2 ruoka-lisa-6 puutarha-lisa-6 kahvi-lisa-7 yleinen-3-7 elamykset-lisa-6
+      yleinen-4-0 yleinen-4-6 elamykset-premium-2 askartelu-premium-2
     `
   };
   const form = document.querySelector('#gift-form');
@@ -492,6 +542,9 @@
       )),
       ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
         idea, interest + '-lisa-' + slot, Number(slot), idea[4]
+      )),
+      ...(premiumCatalog[interest] || []).map(([slot, idea], index) => makeIdea(
+        idea, interest + '-premium-' + index, slot, idea[4]
       ))
     ]
   ]));
@@ -643,7 +696,8 @@
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
     const interestLabel = recipient && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
     kicker.textContent = [interestLabel, budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
-    const guide = interestGuides[interest];
+    const guide = interestGuides[interest] || (budget === 300 && interest === 'yllata'
+      ? ['lahja-kahdelle/#yli-150', 'Lahja kahdelle yli 150 eurolla'] : null);
     finderGuide.hidden = !guide;
     if (guide) {
       finderGuide.setAttribute('href', guide[0]);
