@@ -18,7 +18,9 @@
   <meta property="og:image:alt" content="Villakintaisiin puetut kädet kannattelevat lahjapakettia ulkona">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../ideaamo-merkki.svg" type="image/svg+xml">
+  <link rel="preload" href="../instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./oppaat.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,22 +62,37 @@
   </header>
   <main class="wrap guide-main" id="sisalto" tabindex="-1">
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Lahjaoppaat</span></nav>
-    <header class="guide-hero">
+    <header class="hub-heading">
       <h1>Lahjaoppaat</h1>
+      <p>Kenelle etsit lahjaa? Aloita ihmisestä, hänen lempipuuhastaan tai siitä, paljonko aikaa juhliin on.</p>
     </header>
-    <section class="guide-picks" aria-label="Valitse opas">
-      <ul class="guide-pick-list" role="list">
-        <li><a href="#saaja"><span class="guide-pick-context">Saajan mukaan</span><strong>Lapselle, teinille tai kumppanille</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#harrastus"><span class="guide-pick-context">Harrastuksen mukaan</span><strong>Kalastajalle, lukijalle tai urheilijalle</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="../viime-hetken-lahja/"><span class="guide-pick-context">Kun lahja tarvitaan tänään</span><strong>Nouto, digilahja tai itse tehty</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
-      </ul>
+    <nav class="hub-nav" aria-label="Selaa lahjaoppaita aiheen mukaan">
+      <a href="#saaja">Saaja ja ikä</a><a href="#harrastus">Harrastukset</a><a href="#tilanne">Juhlat</a><a href="#budjetti">Budjetti</a><a href="#joulu">Joulu</a>
+    </nav>
+    <section class="hub-features" aria-label="Poimintoja lahjaoppaista">
+      <a class="hub-lead" href="../lahja-kahdelle/">
+        <img src="../retkikahvit.webp" width="640" height="318" alt="" fetchpriority="high">
+        <div class="hub-caption"><h2>Lahja kahdelle</h2><p>Mysteerikävely kotikulmilla vai ilta savipajassa? Katso, mitä hinta kattaa kahdelle.</p><span aria-hidden="true">↗</span></div>
+      </a>
+      <a class="hub-side hub-budget" href="../lahja-alle-20-euroa/">
+        <img src="../kortti-suklaa.webp" width="412" height="412" alt="">
+        <div class="hub-caption"><h2>Lahjat alle 20 €</h2><p>Kahvit kahdelle, korttipeli tai herkkupaketti.</p><span aria-hidden="true">↗</span></div>
+      </a>
+      <a class="hub-side hub-today" href="../viime-hetken-lahja/">
+        <img src="../lahjapoyta.webp" width="1060" height="597" alt="">
+        <div class="hub-caption"><h2>Lahja jo tänään</h2><p>Juhlat illalla? Poimi idea, jonka ehdit noutaa, tehdä tai lähettää.</p><span aria-hidden="true">↗</span></div>
+      </a>
     </section>
-    <div class="guide-content">
-      <article>
-        <p class="guide-intro">Jos tiedät saajan iän, aloita ikäoppaasta. Jos tiedät, mihin hän käyttää vapaa-aikansa, siirry harrastuksiin. Kun juhlat ovat jo tänään, katso lahjat, jotka ehdit noutaa tai lähettää. Uudet artikkelit löytyvät <a href="../blog/">Lahjaideaamon blogista</a>.</p>
-        <nav class="guide-jumps" aria-label="Oppaan osiot"><a href="#tilanne">Tilanteen mukaan</a><a href="#budjetti">Aika ja budjetti</a><a href="#joulu">Joululahjat</a></nav>
+    <nav class="hub-shelf" aria-label="Lisää tapoja löytää lahja">
+      <a href="../lahja-lapselle/"><img src="../kortti-potkupyora.webp" width="412" height="412" alt="" loading="lazy"><div><strong>Lahja lapselle</strong><small>Taaperosta koululaiseen</small></div></a>
+      <a href="../lahja-teinille/"><img src="../kortti-ohjain.webp" width="412" height="412" alt="" loading="lazy"><div><strong>Lahja teinille</strong><small>Ideoita 13–17-vuotiaille</small></div></a>
+      <a href="#harrastus"><img src="../kortti-tyopoyta.webp" width="506" height="506" alt="" loading="lazy"><div><strong>Lahja harrastajalle</strong><small>Kalavedeltä käsitöihin</small></div></a>
+      <a href="../joululahjaideat/"><img src="../sininen-hetki-lahja-pieni.webp" width="440" height="293" alt="" loading="lazy"><div><strong>Joululahjat 2026</strong><small>Paketit pienille ja isoille</small></div></a>
+    </nav>
+    <div class="hub-index">
+      <section class="hub-section" aria-labelledby="saaja">
         <h2 id="saaja">Lahjat saajan ja iän mukaan</h2>
-        <ul class="guide-bullets">
+        <ul class="hub-list">
           <li><a href="../lahja-lapselle/">Mitä lahjaksi lapselle?</a> Syntymäpäiväideoita taaperosta koululaiseen. Katso myös <a href="../lahja-lapselle/#12-vuotiaalle">lahja 12-vuotiaalle, joka haluaa päättää itse</a>.</li>
           <li><a href="../lahja-lapselle/#kaverisynttarit">Mitä lahjaksi kaverisynttäreille?</a> Ideat alle kympillä ja viime hetken ostokset.</li>
           <li><a href="../lahja-teinille/">Mitä lahjaksi teinille?</a> Ideat 13–17-vuotiaille, kuten <a href="../lahja-teinille/#14">lahjat 14-vuotiaalle</a> ja <a href="../lahja-teinille/#17">lahjat 17-vuotiaalle</a>.</li>
@@ -89,8 +106,10 @@
           <li><a href="../lahja-vauvan-vanhemmille/">Lahja vauvan vanhemmille</a></li>
           <li><a href="../lahja-opettajalle/">Lahja opettajalle tai päiväkodin aikuiselle</a></li>
         </ul>
+      </section>
+      <section class="hub-section" aria-labelledby="harrastus">
         <h2 id="harrastus">Lahjat harrastajalle</h2>
-        <ul class="guide-bullets">
+        <ul class="hub-list">
           <li><a href="../lahja-kalastajalle/">Mitä lahjaksi kalastajalle?</a> Viehekalastajalle, pilkkijälle, perhokalastajalle tai aloittelijalle.</li>
           <li><a href="../lahja-urheilijalle/">Mitä lahjaksi urheilijalle?</a> Juoksijalle, salille, pyöräilijälle ja jalkapallofanille.</li>
           <li><a href="../retkeilijalle/">Lahja retkeilijälle</a></li>
@@ -104,8 +123,10 @@
           <li><a href="../lahja-kasityoharrastajalle/">Lahja käsityöharrastajalle</a></li>
           <li><a href="../lahja-koiranomistajalle/">Lahja koiranomistajalle</a></li>
         </ul>
+      </section>
+      <section class="hub-section" aria-labelledby="tilanne">
         <h2 id="tilanne">Lahjat tilanteen mukaan</h2>
-        <ul class="guide-bullets">
+        <ul class="hub-list">
           <li><a href="../syntymapaivalahja-aikuiselle/">Mitä syntymäpäivälahjaksi aikuiselle?</a></li>
           <li><a href="../50-vuotislahja/">Mitä 50-vuotislahjaksi?</a></li>
           <li><a href="../merkkipaivalahja/">Lahja pyöreitä vuosia täyttävälle</a> Ideat 30-, 40-, 60-, 70- ja 80-vuotiaalle.</li>
@@ -123,8 +144,10 @@
           <li><a href="../aitienpaivalahja/">Äitienpäivälahja äidille tai mummolle</a></li>
           <li><a href="../isanpaivalahja/">Isänpäivälahja isälle tai vaarille</a></li>
         </ul>
+      </section>
+      <section class="hub-section" aria-labelledby="budjetti">
         <h2 id="budjetti">Lahjat ajan ja budjetin mukaan</h2>
-        <ul class="guide-bullets">
+        <ul class="hub-list">
           <li><a href="../lahja-alle-20-euroa/">Lahja alle 20 eurolla</a> Ideat alle 10, 15 ja 20 eurolla ympäri vuoden.</li>
           <li><a href="../lahja-kahdelle/#yli-150">Lahja kahdelle yli 150 eurolla</a> Yhteinen rakennusprojekti tai vuosi museoissa.</li>
           <li><a href="../viime-hetken-lahja/">Mitä lahjaksi, kun lahja tarvitaan tänään?</a> Noudettavaa, sähköisiä vaihtoehtoja ja lahjoja kotoa.</li>
@@ -133,8 +156,10 @@
           <li><a href="../tulostettava-lahjakortti/">Tulostettava lahjakorttipohja (PDF)</a> ja <a href="../tulostettava-lahjakortti/#voucher-ideas">valmiit korttitekstit</a></li>
           <li><a href="../yhteislahjalaskuri/">Yhteislahjalaskuri</a></li>
         </ul>
+      </section>
+      <section class="hub-section" aria-labelledby="joulu">
         <h2 id="joulu">Joululahjaoppaat</h2>
-        <ul class="guide-bullets">
+        <ul class="hub-list">
           <li><a href="../joululahjaideat/">Joululahjaideat 2026</a></li>
           <li><a href="../joululahja-lapselle/">Mitä joululahjaksi lapselle?</a></li>
           <li><a href="../joululahja-teinille/">Mitä joululahjaksi teinille?</a></li>
@@ -155,16 +180,13 @@
           <li><a href="../pikkujoululahja/">Pikkujoululahjat</a></li>
           <li><a href="../secret-santa-arvonta/">Secret Santa -arvonta</a></li>
         </ul>
-      </article>
-      <aside class="guide-aside">
-        <h2>Katso myös</h2>
-        <ul class="guide-related">
-          <li><a href="../lahja-lapselle/">Lahja lapselle iän mukaan</a></li>
-          <li><a href="../lahja-kalastajalle/">Lahja kalastajalle</a></li>
-          <li><a href="../viime-hetken-lahja/">Lahja samalle päivälle</a></li>
-        </ul>
-      </aside>
+      </section>
     </div>
+    <aside class="hub-finder">
+      <div><h2>Etsitkö vielä sopivaa lahjaa?</h2><p>Valitse saaja, kiinnostus ja budjetti, niin saat ehdotuksia heti.</p></div>
+      <a class="button button-primary" href="../#valitsin">Kokeile lahjavalitsinta <span aria-hidden="true">→</span></a>
+    </aside>
+    <p class="hub-note">Jos tiedät saajan iän, aloita <a href="../lahja-lapselle/">lapsen ikäoppaasta</a>. Jos tiedät, mihin hän käyttää vapaa-aikansa, siirry harrastuksiin, kuten <a href="../lahja-kalastajalle/">kalastajan lahjaoppaaseen</a>. Kun juhlat ovat jo tänään, katso <a href="../viime-hetken-lahja/">lahjat, jotka ehdit noutaa tai lähettää</a>. Uudet artikkelit löytyvät <a href="../blog/">Lahjaideaamon blogista</a>.</p>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="../">Lahjaideaamo</a><a href="../lahjaoppaat/">Lahjaoppaat</a><a href="../tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
 </body>
