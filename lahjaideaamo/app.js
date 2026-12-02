@@ -13,7 +13,7 @@
       ['Lähiretki ja termarikahvit', 'Tutki kartalta lähiseudun polku, jolla ette ole käyneet. Ota mukaan termari ja suklaata.', ["elamys"], 'Talvella lyhytkin lenkki voi olla liukas ja hidas.'],
       ['Retkipyyhe tai istuinalusta', 'Pieni pyyhe on hyvä uimarannalle. Taittuva alusta taas pitää tauolla takapuolen kuivana.', ["esine"], 'Kurkaa ensin, löytyykö sama varuste jo repusta.'],
       ['Kuksa ja makkaratikku', 'Puukuppi ja kokoon taittuva tikku sopivat tutulle nuotiokaverille. Ehdota kortissa retkipäivää.', ["esine"], 'Kuksa pestään käsin ja kuivataan ilmavasti.'],
-      ['Otsalamppu pimeälle polulle', 'Leveä valokeila on mukava kävelyssä. Kapea keila auttaa näkemään reittimerkit kauempaa.', ["esine"], 'Pakkasretkeilijä voi arvostaa vaihdettavia paristoja.'],
+      ['Nitecore NU21 pimeälle polulle', 'Otsalamppu jättää kädet vapaiksi teltan pystytykseen. Se on mukava antaa iltaretken alussa, kun ensimmäiset tähdet jo näkyvät.', ["esine"], 'Vertailuhinta noutopisteeseen 44,90 €. Tarkista oma toimitusaika.', undefined, {label: 'Katso Akkukaupasta', url: 'https://www.akkukauppa.com/nitecore-nu21-ladattava-otsavalaisin-360lm.html'}, [44.90, 44.90]],
       ['Riippumatto päiväretkelle', 'Maton voi ripustaa taukopaikalle, kun mukana on leveät, puuta säästävät liinat.', ["esine"], 'Tarkista retkikohteen ohjeet ja liinojen mukanaolo.'],
       ['Päiväreppu', 'Taskut juomapullolle ja tilaa sadevaatteille riittävät monelle päiväretkellä.', ["esine"], 'Hyvät olkaimet tuntuvat vasta, kun repussa on painoa. Käykää mieluiten sovittamassa.'],
       ['Kesäteltta tai kesämakuupussi', 'Kysy, haluaako saaja yöpyä kesällä teltassa vai kaipaako hän kevyempää makuupussia.', ["esine"], 'Tarkista makuupussin mukavuuslämpötila tai teltan pakkauspaino.']
@@ -43,7 +43,7 @@
       ['Lukulista ja oma kirjanmerkki', 'Kirjoita kolme kirjavinkkiä, perustele jokainen yhdellä virkkeellä ja leikkaa kartongista kirjanmerkki.', ["itse"], 'Romaaneja kannattaa ehdottaa sen perusteella, mitä saaja lukee nyt.'],
       ['Uusi kirja saajan lempilajista', 'Etsi esimerkiksi dekkarien ystävälle uuden sarjan ensimmäinen osa.', ["esine"], 'Kirjasarjan jatko-osa sopii vain, jos aiemmat osat on luettu.'],
       ['Kirjakaupan lahjakortti', 'Lisää korttiin yksi kirja, jonka kävisit katsomassa ensimmäiseksi.', ["kortti"], 'Saajan pitää päästä liikkeeseen tai voida käyttää korttia verkossa.'],
-      ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.'],
+      ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.', undefined, {"label": "Katso Amazonista", "url": "https://link.amazon/B0999xlNI", "sponsored": true}],
       ['Kirjailijailta kahdelle', 'Poimi kirjafestareilta haastattelu tai keskustelu, jonka aihe kiinnostaa teitä molempia.', ["elamys"], 'Osa tapahtumista vaatii ennakkoilmoittautumisen myös maksuttomiin tilaisuuksiin.'],
       ['Lahjakortti ääni- tai e-kirjoihin', 'Käytä saajan tuttua palvelua, jos hänellä on jo lukulaitteella oma kirjasto.', ["kortti"], 'Osa koodeista käy vain uusille tilaajille.'],
       ['Viikonloppu lukemiseen', 'Varaa rauhallinen yöpaikka ja jätä ohjelmaan reilusti aikaa kirjoille.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
@@ -159,11 +159,11 @@
       ['Hotelliyö omassa kaupungissa', 'Yhdenkin yön voi käyttää niin, että kävelette illalliselle ja nukutte aamulla pitkään.', ["elamys"], 'Kysy sopiva yö ja tarkista, kuuluuko aamiainen hintaan.']
     ]},
     kalastus: {audience:'kalastajalle', items:[
-      ['Vieherasian etiketti ja eväät', 'Tee nimilappu saajan vieherasiaan ja pakkaa mukaan pieni eväs vesille.', ["itse"], 'Suojaa paperinen etiketti kosteudelta.'],
+      ['Oman järven kalabingo', 'Piirrä korttiin kuusi tuttua kalaa ja jätä viereen tila päivälle ja saalispaikalle. Ensimmäinen rasti haetaan yhteiseltä reissulta.', ["itse"], 'Suojaa kortti vedeltä pienellä suljettavalla pussilla.'],
       ['Eväät kalaretkelle', 'Laita termariin kahvia tai lämmintä mehua ja pakkaa helposti syötävät eväät.', ["syotava"], 'Vesillä eväät voivat olla repussa pitkään. Valitse sen mukaan.'],
       ['Viehe tai peruke tuttuun kalastustapaan', 'Kysy, etsiikö saaja viehettä esimerkiksi ahvenelle vai hauelle ja millaista vapaa hän käyttää.', ["esine"], 'Väärän painoinen viehe ei lennä hyvin saajan vavalla.'],
       ['Fileointiveitsi tai vieherasia', 'Vieherasiaan saa uistimet koon mukaan. Veitsi sopii sille, joka perkaa saaliinsa usein itse.', ["esine"], 'Jos molemmat löytyvät jo kaapista, kysy, mikä varuste on oikeasti kulunut.'],
-      ['Lämpimät sukat tai termospullo', 'Kylmään aamuun voi valita saappaaseen mahtuvat villasukat tai termarin, jonka korkki aukeaa hanskat kädessä.', ["esine"], 'Katso sukan paksuus tai termarin koko saajan repun mukaan.'],
+      ['Kelluva haavi rantakalastukseen', 'Kun ahven käy pinnassa, lyhyestä haavista saa otteen yhdellä kädellä. Kumihavas säästää hermoja, jos viehe tarttuu verkkoon.', ["esine"], 'Kokeile kahvan pituutta sen mukaan, haavitaanko laiturilta vai rannasta.'],
       ['Kalastuskaupan lahjakortti', 'Valitse liike, josta saaja yleensä ostaa välineensä tai jossa on hänen lajinsa tarvikkeita.', ["kortti"], 'Selvitä, saako kortin käytettyä myös verkkokaupassa.'],
       ['Säänkestävä kalastustakki tai välikerros', 'Tuulta pitävä takki sopii veneeseen. Lämmin välikerros on parempi, jos päällivaatteet ovat jo kunnossa.', ["esine"], 'Sovittakaa tarvittaessa takkia niiden kerrosten päälle, joita saaja käyttää vesillä.'],
       ['Paikka opastetulla kalastusretkellä', 'Etsi ryhmäretki oppaalta, joka tuntee sen lajin tai veden, jota saaja haluaa kokeilla.', ["elamys"], 'Pyydä erittely yhden hengen hinnasta, luvista, välineistä ja sääperuutuksesta.']
@@ -234,48 +234,156 @@
   const comparedCatalog = {
     liikunta: {
       boulderointi: [4, ['Boulderointikokeilu kahdelle', 'Anna kutsu matalille kiipeilyseinille. Aloittakaa helpoimmista reiteistä ja poimikaa lopuksi yksi, jota kokeilette vielä yhdessä.', ["elamys"], 'Kalasataman vertailussa 44 € kahdelta vuokrakenkineen. Katso oman salin hinnasto ja perehdytys.', 'Kutsu tänään', {
-        label: 'Katso hinnat ja ohjeet ensimmäiselle kerralle',
-        url: '/lahja-urheilijalle/#boulderointi'
+        label: 'Katso KiipeilyAreenalta',
+        url: 'https://kiipeilyareena.com/hallit/kalasatama/'
       }, [36, 44]]]
     },
     elamykset: {
       filmikuvausretki: [4, ['Filmikuvausretki Kodak FunSaverilla', 'Anna 27 ruudun kertakäyttökamera ja valitse kolme kuvaushaastetta. Katsokaa retken kuvat yhdessä, kun filmi on kehitetty.', ["esine","elamys"], 'Hinta sisältää kameran toimituksen sekä kehityksen ja skannauksen liikkeessä. Foto-Forman kameralla yhteensä 43,90 € ilman jäsenyyttä.', undefined, {
-        label: 'Vertaa kameran, toimituksen ja kehityksen hintaa',
-        url: '/syntymapaivalahja-aikuiselle/#filmikuvaus-hintavertailu'
+        label: 'Katso Hobby Hallista',
+        sponsored: true,
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fpuhelimet-alylaitteet-ja-kamerat%2Fkamerat-ja-tarvikkeet%2Fpikakamerat%2Fkodak-48617763-fun-saver-27-kertakayttokamera%3Fid%3D8881722'
       }, undefined, {total: 40.66, plus: true}]]
     },
     kahvi: {
       mutteripannu: [4, ['Mutteripannu ja italialainen kahviaamu', 'Pakkaa Bialetti Moka Express 3TZ:n mukaan pieni pussi sopivaksi jauhettua kahvia. Sopikaa ensimmäinen aamukahvi yhdessä.', ["esine"], 'Hinta sisältää pannun toimituksen ja 8 € kahviin. Induktioliedellä käytettävä sovitinlevy maksaa erikseen.', undefined, {
-        label: 'Vertaa mutteripannun hintoja ja toimitusta',
-        url: '/lahja-kahvin-ystavalle/#mutteripannu-hintavertailu'
+        label: 'Katso Hobby Hallista',
+        sponsored: true,
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkoti-ja-keittio%2Fruokailuvalineet-ja-keittiotarvikkeet%2Fkahvipannut-ja-teekannut%2Fbialetti-moka-express-3tz%3Fid%3D170923'
       }, undefined, {total: 47.99}]]
     },
     askartelu: {
       jaateloauto: [4, ['Rolife-jäätelöauto koottavaksi', 'Rakenna puinen jäätelöauto tötterökyltteineen. Sopii lahjaksi, jos saaja nauttii pikkutarkasta puuhasta ja haluaa valmiin mallin hyllyyn.', ["esine"], 'Hinta sisältää toimituksen ja vaatii HH PLUS -jäsenyyden. Ilman jäsenyyttä toimitettuna 54,99 € Hobby Hallista.', undefined, {
-        label: 'Vertaa jäätelöauton hintoja ja toimitusta',
-        url: '/lahja-kasityoharrastajalle/#jaateloauto-hintavertailu'
+        label: 'Katso Hobby Hallista',
+        sponsored: true,
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Fpalapelit%2Fpuinen-3d-palapeli-beverlysicecreamtruck-robotime-tgs06%3Fid%3D119855071'
       }, undefined, {total: 49.99, plus: true}]]
+    }
+  };
+  const giftAdditions = {
+    pelaaminen: {
+      'dualsense': [4, ["Lataustelakka kahdelle PS5-ohjaimelle", "Jos kakkosohjaimesta loppuu virta aina keilavuoron alussa, Sonyn telakalla molemmat saa lataukseen ilman irtojohtoja.", ["esine"], "Sopii DualSense-ohjaimille. Tarkista hinta ja toimitus.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B091v8RWP", "sponsored": true}]]
+    },
+    kalastus: {
+      'rantavirveli': [4, ["IFISH X-Wand ensimmäisiin heittoihin","Kuuden jalan avokelasetti sopii nuorelle, joka haluaa harjoitella virvelöintiä rannalta. Antakaa setin mukana yhteinen ilta vesillä.",["esine"],"Tarkista, että vavan pituus sopii käyttäjän käteen.",null,{"url":"https://www.xxl.fi/ifish-x-wand-haspel-6-kalastussetti/p/1267978_1_Style","label":"Katso XXL:stä"},[50,65]]],
+      'ahven': [2, ["Rapalan ahvenvieheet","Aurinkoisen kelin Kalatakuu-sarja on helppo valinta, kun tiedät saajan heittävän ahventa. Viehettä voi kokeilla heti seuraavalla mökkireissulla.",["esine"],"Tarkista viehepainojen sopivuus saajan vapaan.",null,{"url":"https://www.motonet.fi/tuote/rapala-kalatakuu-viehesarja-ahven-aurinkoinen-keli?product=55-15660","label":"Katso Motonetistä"}]],
+      'junior': [3, ["Abu Garcia Abumatic Junior","Umpikela helpottaa ensimmäisiä heittoja. Paketissa on myös siima, joten kaveriksi riittää tuttu viehe ja joku näyttämään ensimmäinen solmu.",["esine"],"Julassa setti 24,99 € ja noutopaketti 4,90 €. Tarkista saatavuus.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-747000/","label":"Katso Julasta"},[29.89,29.89]]],
+      'valoa': [4, ["Nitecore NU21 aamukalaan","Kaveri voi solmia uuden vieheen molemmin käsin, vaikka ensimmäiset heitot osuisivat hämärään.",["esine"],"Akkukaupan vertailuhinta noutopisteeseen 44,90 €.",null,{"url":"https://www.akkukauppa.com/nitecore-nu21-ladattava-otsavalaisin-360lm.html","label":"Katso Akkukaupasta"},[44.9,44.9]]],
+      'jigi': [4, ["Opastettu jigireissu Joensuussa","Kalastajan elämyskortilla saaja voi vaihtaa tutun mökkilaiturin ohjattuun kalastuskertaan. Kysy, houkuttaako jigaus vai madepilkki.",["kortti","elamys"],"Yhden retken kortti alkaen 45 €. Tarkista lähdöt ja lapsen osallistumisehdot.","Kutsu tänään",{"url":"https://www.kalastusretket.fi/tuote/kalastajanlahja/","label":"Katso Kalastusretkiltä"},[45,45]]],
+      'hyrrakela': [6, ["Abu Garcia MAX X -hyrräkelasetti","Saajalle, joka osaa jo heittää ja haluaisi kokeilla hyrräkelaa. Ensimmäisellä retkellä on hauska opetella jarrun säätö yhdessä.",["esine"],"Tarkista kelauskäsi ja saajan tavallisimmat viehepainot.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-031713/","label":"Katso Julasta"},[119,135]]],
+      'perhokurssi': [9, ["Oma perhokurssi Siikakoskella","Kootkaa korkeintaan neljän hengen porukka ja lähtekää Kotkaan opettelemaan perhon heittoa. Välineet kuuluvat päivään.",["elamys","kortti"],"Kymi Fishingin ryhmäkortti 650 €. Varmista lasten kanssa sopiva päivä oppaalta.","Kutsu tänään",{"url":"https://kymifishing.johku.com/fi_FI/lahjakortit/perhokalastuskurssi-lahjakortti","label":"Katso Kymi Fishingiltä"},[650,650]]],
+      'kalakaiku': [8, ["Heitettävä kaikuluotain mökkirantaan","Laitteella pääsee tutkimaan, missä mökkijärven matalikko päättyy ja syvänne alkaa. Vesille ei tarvita omaa venettä.",["esine"],"Valitse rannalta käytettävä malli ja tarkista puhelimen yhteensopivuus."]],
+      'onkisetti': [1, ["Kolmen metrin Jasu-onkisetti","Anna lahjaksi oma onki ja sopikaa, kuka vie ensimmäiselle laiturireissulle. Lyhyt teleskooppivapa kulkee mukana mökillekin.",["esine"],"Tarkista lähimyymälän hinta ja noutosaldo.",null,{"url":"https://www.tokmanni.fi/onkisetti-jasu-3-m-6430028186402","label":"Katso Tokmannilta"}]]
+    },
+    retkeily: {
+      'makuupussi': [8, ["Untuvamakuupussi ensimmäiselle pitkälle vaellukselle","Jos vanhassa pussissa on tullut kylmä joka reissulla, oma lämmin pussi osuu kohdalleen. Käykää sovittamassa pituus yhdessä.",["esine"],"Valitse mukavuuslämpötila retkivuodenajan mukaan."]]
+    },
+    ruoka: {
+      'atlas': [6, ['Marcato Atlas 150 -pastakone', 'Kääntäkää kampea vuorotellen ja levittäkää ensimmäiset tagliatellet keittiöpyyhkeelle. Anna mukaan oma kutsu pastaillalliselle.', ['esine'], 'Kiinnitin tarvitsee pöydänreunan. Tarkista teräksisen 150 mm mallin kokonaishinta.', undefined, {label: 'Katso Verkkokauppa.comista', url: 'https://www.verkkokauppa.com/fi/product/807214/Marcato-Atlas-pastakone-tuplaleikkurilla-150-mm-teras'}]],
+      'leivontapaja': [8, ["Kakkukoulu omalle porukalle","Varatkaa leipurilta tunti pursotuksiin, täyttämiseen ja koristeluun. Päivän lopuksi pöydässä odottaa teidän oma kakku.",["elamys"],"Sopikaa osallistujien iät ja se, kuka tuo raaka-aineet.","Kutsu tänään"]],
+      'yleiskone': [9, ["Yleiskone pullaperjantaihin","Jos taikinaa tehdään joka viikko, järjestäkää porukalla kone ja varatkaa ensimmäiselle korvapuustierälle yhteinen iltapäivä.",["esine"],"Kysy keittiön tila ja anna saajan valita väri."]]
+    },
+    musiikki: {
+      'otamatone': [4, ["Pusheen Otamatone", "Pientä soitinta soitetaan liu’uttamalla sormea varrella ja puristamalla kissan suuta. Ensimmäinen haaste: arvaako toinen melodian?", ["esine"], "Tarkista paristot ja koko ennen tilausta.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B07SurxpG", "sponsored": true}]],
+      'soitin': [8, ["Ensimmäinen sähkökitara ja pieni vahvistin","Vie saaja musiikkiliikkeeseen soittamaan muutamaa kitaraa. Kaulan tuntuma on parempi peruste valinnalle kuin kitaran väri kuvassa.",["esine"],"Laske mukaan johto ja viritin. Lapselle kannattaa sovittaa kokoa."]]
+    },
+    kirjat: {
+      'muumiperhe': [2, ["Kolme Muumi-romaania samoissa kansissa", "Muumiperheen tarinassa ovat mukana Taikatalvi, Muumipappa ja meri sekä Muumilaakson marraskuu. Ensimmäisen luvun voitte lukea yhdessä.", ["esine"], "Vertailukappale maksoi 18,50 € toimitettuna. Tarkista tarjolla olevan kirjan kunto ja toimitus.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Fmuumiperheen-tarina%2F62a31dd3eaa1ec176c388778", "sponsored": true}, [18.5, 18.5]]],
+      'taikatalvi': [1, ["Taikatalvi omistuskortilla", "Tove Janssonin talvinen Muumilaakso sopii myös ääneen luettavaksi. Kirjoita irralliseen korttiin, missä kohtaa sinua itseäsi vähän jännitti.", ["esine"], "Vertailukappale maksoi 14,90 € toimitettuna. Käytettyjen kirjojen hinta ja kunto vaihtelevat.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Ftaikatalvi%2F62a311dfeaa1ec176c37899a", "sponsored": true}, [14.9, 14.9]]],
+      'lukulaite': [8, ["Lukulaite matkoille","Sadoille kirjoille riittää yksi tasku. Lataa ensimmäiseksi teos, jota saaja on jo odottanut.",["esine"],"Varmista oman kirjakaupan tai kirjastopalvelun tuki."]],
+      'sarja': [8, ["Kokonainen sarjakuvasarja omaan hyllyyn","Etsi saajan suosikkisarjan peräkkäiset albumit samassa koossa. Ensimmäisen väliin voi sujauttaa omistuksen.",["esine"],"Pyydä kuva hyllystä, jotta mukana ei tule tuplia."]],
+      'kirjamessut': [8, ["Kirjamessureissu yöjunalla tai hotelliyöllä","Rakenna matka yhden kirjailijatapaamisen ympärille ja jätä iltapäivä antikvariaattien pöydille.",["elamys"],"Sovi matkapäivät ja varaa koko porukan liput.","Kutsu tänään"]],
+      'kuvakirjat': [6, ["Kuvakirjahylly kummilapselle","Poimi kuusi erilaista kuvakirjaa ja kirjoita jokaiseen, kenen kanssa sitä on tarkoitus lukea. Yksi voi olla sinun lapsuutesi suosikki.",["esine"],"Tarkista perheen kirjahylly ja lukukieli."]]
+    },
+    puutarha: {
+      'kasvatussetti': [3, ['Helsienen osterivinokkaat kahdelle', 'Anna toinen kasvatuslaatikko lahjaksi ja pidä toinen itse. Kun sienet ilmestyvät, vertailkaa satoa ja paistakaa ne yhdessä.', ['esine'], 'Just Growkit -tuplapakkaus maksaa vertailussa 29 € ennen toimitusta. Tarkista kuljetuksen tai noudon hinta.', undefined, {label: 'Katso Helsieneltä', url: 'https://holvi.com/shop/Helsieni/product/fa13aa3e2b1d372d6006fcbabf60a794/'}]],
+      'kasvikaappi': [8, ["Kasvivalolla varustettu sisäpuutarha","Laita ensimmäiseen kylvöön basilikaa, minttua ja yksi saajan valitsema yllätysyrtti. Talvellakin pääsee poimimaan lehtiä pöytään.",["esine"],"Varmista laitteen leveys ja täyttöpakettien hinta."]],
+      'omenapuu': [8, ["Oma omenapuu istutettuna","Valitkaa lajike taimistolla ja hoitakaa istutus yhdessä. Nuoruuden pihapuussa ensimmäinen omena maistuu erityiseltä.",["esine"],"Varmista lupa, kasvuvyöhyke ja pölyttäjä ennen varausta."]],
+      'kasvihuone': [9, ["Pieni kasvihuone tomaateille","Sopii porukan lahjaksi, kun saaja on jo kasvattanut taimet ikkunalla ja haaveilee omasta tomaattihuoneesta.",["esine"],"Mitat, paikka ja kokoamisapu kannattaa sopia etukäteen."]],
+      'mansikka': [4, ["Mansikkamaa parvekelaatikkoon","Valitse kuukausimansikan taimia, multa ja riittävän syvä laatikko. Jätä nimikyltti saajan kirjoitettavaksi.",["esine"],"Parvekkeen valoisin paikka on paras ensimmäiselle sadolle."]]
+    },
+    korut: {
+      'sydan': [6, ['Kalevalan Talon sydän -riipus', 'Pieni sydän liikkuu suuremman sisällä. Pronssi on kaunis valinta sille, joka käyttää jo lämpimänsävyisiä koruja.', ['esine'], 'Säädettävä ketju. Tarkista pituus ja kysy etukäteen, pitääkö saaja pronssista.', undefined, {label: 'Katso Kalevalalta', url: 'https://www.kalevala.fi/products/talon-sydan-riipus-pronssi'}]],
+      'kivihionta': [8, ["Kivihiontapäivä kahdelle","Ottakaa omat rantakivet mukaan ja kysykää pajalta, mitkä voi hioa kiiltäviksi riipuksiksi.",["elamys"],"Varmista välineet, ikäraja ja riipuslenkkien hinta.","Kutsu tänään"]],
+      'kaiverrus': [8, ["Kultariipus omalla kaiverruksella","Pieni kirjain, päivämäärä tai tuttu sana tekee arkikorusta muistoesineen. Sovittakaa ketjun pituus ennen tilausta.",["esine"],"Lapsen korun voi hankkia myös myöhemmäksi muistoksi."]],
+      'rumpu': [8, ["Kivirumpu omille löydöille","Hiokaa kesän kivisaalis sileäksi erä kerrallaan. Ensimmäiseen erään voi pakata valmiiksi muutaman akaatin.",["esine"],"Varaa paikka, jossa viikkoja käyvä rumpu ei häiritse."]]
+    },
+    liikunta: {
+      'pyora': [8, ["Ensimmäinen oma potkupyörä","Puinen leg&go Balance Bike 3in1 muuntuu kasvun mukana. Sopii yhteislahjaksi pienelle, joka haluaa liikkua omin jaloin.",["esine"],"Tarkista satulan korkeus. Vertailussa Suomeen toimitettuna 245,88 €.",null,{"url":"https://legandgo.com/products/balance-bike-3in1","label":"Katso leg&golta"},[245.88,245.88]]],
+      'kausikortti': [8, ["Kausikortti lempijoukkueen katsomoon","Valitkaa kotihallista paikka, johon on mukava palata. Ensimmäiseen peliin voitte lähteä yhdessä.",["elamys"],"Tarkista katsomolohko ja lasten hinnat.","Kutsu tänään"]],
+      'lumilauta': [9, ["Lumilauta ensimmäiselle omalle kaudelle","Vuokralaudalla jo laskevalle oma lauta ja siteet ovat iso juttu. Varaa sovitus yhdessä saajan kanssa.",["esine"],"Ota monot mukaan siteiden tarkistusta varten."]],
+      'valmennus': [8, ["Kolme tuntia oman lajin valmentajan kanssa","Sovi yhdestä haaveesta: ensimmäinen tennissyöttö, uintikäännös tai sulkapallon rysty. Ottakaa tunnit eri viikoille.",["elamys"],"Pyydä hinta koko sarjalle kenttämaksuineen.","Kutsu tänään"]]
+    },
+    kahvi: {
+      'astiasto': [8, ["Teekannu ja käsintehdyt kupit","Käykää valitsemassa keraamikolta kattaus yhteisiin teehetkiin. Ensimmäiseksi kannulliseksi voi keittää myös marjahaudukkeen.",["esine"],"Kokeilkaa kaatonokkaa ja kahvaa ennen valintaa."]],
+      'iltapaivatee': [8, ["Iltapäivätee ja hotelliyö","Sopikaa juhlapäivän alkuun pieniä leivoksia ja pitkä teehetki. Yöksi voi jäädä vaikka oman kaupungin keskustaan.",["elamys"],"Kysy teetarjoilun ja huoneen yhteishinta. Lapselle voi pyytää kaakaon.","Kutsu tänään"]],
+      'kuppipaja': [8, ["Omat teemukit savipajassa","Varaa oma ohjattu aika pienelle seurueelle. Tehkää jokaiselle muki, josta näkee jo hyllyssä, kenen se on.",["elamys"],"Pyydä tarjous savineen, lasituksineen ja polttoineen.","Kutsu tänään"]],
+      'teesalonki': [6, ["Iltapäivätee ja pieni juhlakakku","Varaa pöytä kahdelle ja kerro etukäteen päivänsankarista. Valitkaa kakkuvitriinistä toinen toisellenne palat.",["elamys"],"Tarkista lasten juomavaihtoehdot ja tarjoilun koko.","Kutsu tänään"]],
+      'rooibos': [1, ["Rooibos ja itse leivotut pikkuleivät","Laita pieneen rasiaan keksejä ja hedelmäistä rooibosta. Kirjoita mukaan kutsu iltapäivän omiin teekutsuihin.",["syotava"],"Rooibos on luontaisesti kofeiiniton."]],
+      'teekutsut': [2, ["Teekutsut pehmoille ja kavereille","Kattakaa pienet kupit, hedelmähauduke ja hillovoileivät. Lapsi saa tehdä menun ja jakaa kutsut.",["elamys","syotava"],"Anna juoman jäähtyä ennen tarjoilua.","Kutsu tänään"]],
+      'kaakaobaari': [4, ["Kaakaobaari omaan keittiöön","Kokoa pellille tummaa ja valkoista suklaata, kermavaahtoa ja pieniä vaahtokarkkeja. Kukin sekoittaa oman kuppinsa.",["syotava"],"Kysy ruokarajoitteet ennen suklaan ostoa."]],
+      'keramiikka': [7, ["Käsin maalatut teekupit kahdelle","Varatkaa kaksi paikkaa keramiikkamaalaamosta ja maalatkaa kupit toisillenne. Anna mukaan ensimmäiset haudukkeet.",["elamys"],"Varmista polton hinta ja noutoaika.","Kutsu tänään"]]
+    },
+    vaatteet: {
+      'ompelukone': [8, ["Ensimmäinen ompelukone vaatteiden tekijälle","Anna mukaan kangas, josta ommellaan saajan itsensä piirtämä hame tai huppari. Ensimmäiseen iltaan kannattaa varata opastaja.",["esine"],"Kokeilkaa nopeudensäätöä ennen ostoa."]],
+      'lenkkarit': [8, ["Toivotut erikoisväriset tennarit","Jos saaja seuraa juuri tiettyä mallia, vie hänet sovittamaan sitä. Värin saa valita itse.",["esine"],"Tarkista vaihto-oikeus myös tarjouspareille."]],
+      'farkkupaja': [8, ["Oma takki tekstiilitaiteilijan kanssa","Viekää farkkutakki pajalle ja suunnitelkaa selkään kuvio, joka brodeerataan tai maalataan kankaaseen.",["elamys"],"Pyydä hinta työn koon mukaan. Sopikaa voiko takin tuoda itse.","Kutsu tänään"]],
+      'painopaja': [4, ["Paina kuva omaan paitaan","Valitse yksivärinen paita, kangasvärit ja suosikkiaihe. Leikatkaa sapluuna yhdessä ja painakaa kuva rinnukseen.",["itse","esine"],"Pese paita ensin ja kiinnitä väri ohjeen mukaan.","Itse tehty"]],
+      'usva': [7, ["Globe Hopen Usva-olkalaukku","Musta olkalaukku kulkee mukana sekä kaupungilla että junassa. Valitse se saajalle, joka ottaa mukaansa muutakin kuin puhelimen.",["esine"],"Tarkista mitat ja hihnan pituus.",null,{"url":"https://globehope.fi/products/usva-laukku-kangas","label":"Katso Globe Hopelta"},[139,150]]]
+    },
+    kauneus: {
+      'naamio': [3, ["Biodancen neljän kasvonaamion pakkaus", "Sopii aikuiselle, joka käyttää jo kangasnaamioita ja haluaa kokeilla Biodancen hydrogeelinaamiota.", ["esine"], "Tarkista ainesosat, jos saajan iho reagoi hajusteisiin tai kosmetiikkaan.", null, {"label": "Katso Naturellelta", "url": "https://c.trackmytarget.com/?a=mribw2&i=ig5rnu&r=https%3A%2F%2Fnaturelle.fi%2Fproducts%2Fbiodance-bio-collagen-real-deep-mask-4-pack", "sponsored": true}]],
+      'spa': [8, ["Kylpyläyö ja aikaa altailla","Valitse kylpylä sen mukaan, toivooko saaja vesiliukumäkiä vai rauhallista uintia. Anna lahjaksi koko retki yöpymisineen.",["elamys"],"Tarkista altaiden käyttöajat ja mitä huonehintaan sisältyy.","Kutsu tänään"]],
+      'kampaus': [8, ["Juhlakampaukset omalle porukalle","Varaa juhlapäivän aamuksi kampaaja kotiin tai ajat vierekkäin liikkeestä. Saaja voi tuoda kuvan toivekampauksestaan.",["elamys"],"Sovi etukäteen osallistujat ja mahdolliset hiuskoristeet.","Kutsu tänään"]],
+      'maskipaja': [8, ["Teatterimaskin työpaja","Miltä näyttäisi oma satuhahmo näyttämöllä? Varatkaa maskeeraaja tekemään ja opettamaan hahmolook seurueelle.",["elamys"],"Kysy ikäsuositus ja kerro ihoherkkyyksistä varausta tehdessä.","Kutsu tänään"]],
+      'letit': [4, ["Letitysilta ja uudet hiusnauhat","Opetelkaa tekemään kalanruoto ja kruunuletti. Pakkaa mukaan hiusnauhoja lempiväreissä ja leveä harja.",["esine"],"Sopii saajalle, joka itse tykkää laittaa hiuksia."]],
+      'varit': [6, ["Kasvomaalaaja juhliin","Pyydä tekijää opettamaan päivänsankarille yksi kuvio, jonka hän saa itse maalata.",["elamys"],"Varmista kesto, matkakulut ja osallistujien määrä.","Kutsu tänään"]]
+    },
+    lautapelit: {
+      'kissaflipperi': [3, ["A Game of Cat & Mouth kahdelle", "Avatkaa pelilaatikko pöydälle ja singotkaa palloja magneettitassuilla vastustajan puolelle. Erät ovat lyhyitä ja äänekkäitä.", ["esine"], "Tarkista pakkauksen kieli ja pelin ikäsuositus.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B08f40t54", "sponsored": true}]],
+      'miniatyyrit': [8, ["Miniatyyripelin kahden armeijan aloituslaatikko","Rakentakaa ensimmäiset joukot yhdessä. Kahden pelaajan paketista saa myös luontevan vastustajan ensimmäiseen otteluun.",["esine"],"Kysy mitä peliä ja painosta saajan porukka pelaa."]],
+      'pelipoyta': [9, ["Pöytälevy keskeneräiselle kampanjalle","Irrallinen pelitaso reunuksineen tekee ruokapöydästä pelipöydän. Se sopii etenkin porukalle, jonka peli jatkuu seuraavana iltana.",["esine"],"Mittaa pöytä sekä säilytyspaikka."]],
+      'pelitapahtuma': [8, ["Peliviikonloppu tapahtumassa","Hanki tapahtumaliput ja yöpymispaikka kahdelle. Valitkaa ohjelmasta yksi ohjattu peli etukäteen.",["elamys"],"Tarkista perheohjelma, pelien kieli ja ilmoittautuminen.","Kutsu tänään"]]
+    },
+    koti: {
+      'krysanteemi': [4, ["LEGO-krysanteemi ikkunalaudalle", "Jos viherkasvit tahtovat unohtua, rakentakaa yhdessä keltainen kukka, joka ei kaipaa vettä. Ruukkukin syntyy palikoista.", ["esine"], "Aikuisten LEGO Botanicals 10368. Normaalihinnan vertailu toimitettuna 42,98 €.", null, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2Flego-botanicals-krysanteemi-10368%3Fid%3D13995928", "sponsored": true}, [42.98, 42.98]]],
+      'lukusoppi': [8, ["Riipputuoli omaan lukusoppeen","Pehmeään riipputuoliin mahtuvat lukija, kirja ja viltti. Jalustallinen malli sopii myös kotiin, jossa kattoon ei voi porata.",["esine"],"Mittaa jalustan vaatima lattiatila ja tarkista painoraja."]],
+      'tahtitaivas': [8, ["Kotiplanetaario pimeisiin iltoihin","Pimentäkää huone ja etsikää katosta yhdessä Otava. Vaihdettavilla tähtikiekoilla näytös vaihtuu illasta toiseen.",["esine"],"Valitse optinen tähtiprojektori ja tarkista huoneen heijastusetäisyys."]],
+      'kaiutin': [8, ["Langaton kaiutin lempimusiikille","Jos soittolistat soivat aina puhelimesta, kokeilkaa valittua kaiutinta saajan omalla suosikkikappaleella.",["esine"],"Tarkista liitännät ja äänenvoimakkuuden säätö."]]
+    },
+    lemmikit: {
+      'muotokuva': [8, ["Lemmikin muotokuva kotona","Arka kissa saa jäädä omalle sohvalleen, kun kuvaaja tulee kotiin. Valitkaa yhteiseen seinäkuvaan juuri se tuttu ilme.",["elamys"],"Kysy toimitettavien kuvien määrä ja mahdolliset matkakulut.","Kutsu tänään",{"url":"https://kotkas.fi/kuvauspaketit","label":"Katso kuvauspaketit KOTKASilta"}]],
+      'harrastus': [8, ["Ensimmäinen agilitykausi koiran kanssa","Varaa alkeisryhmä kaksikolle, joka jo nauttii yhdessä temppuilusta. Palkkapussin taskuun voi piilottaa ensimmäisen treenikutsun.",["elamys"],"Varmista koiran soveltuvuus sekä ohjaajan ikäraja.","Kutsu tänään"]],
+      'kiipeilypuu': [8, ["Kissan kiipeilypuu ikkunapaikalle","Valitkaa tukeva korkea puu, josta kissa näkee pihalle. Ylätason koko on tärkeä etenkin isolle kissalle.",["esine"],"Kysy lattiatila ja kiinnityslupa kodin aikuiselta."]]
+    },
+    askartelu: {
+      'sakura': [5, ["Rolifen pieni raitiovaunukatu kirjahyllyyn", "Sakura Densya -pienoismallissa kootaan japanilainen katu lyhtyineen ja kirsikankukkineen. Valmis katu sujahtaa kahden kirjan väliin.", ["esine"], "Sopii pitkistä rakennusprojekteista pitävälle. Tarkista ikäsuositus.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B0hJC3pC6", "sponsored": true}]],
+      'clover': [2, ["Cloverin avattavat silmukkamerkit", "Kolmen koon merkeillä neuloja merkitsee kerroksen alun tai hihan kavennukset. Suljettava merkki käy myös virkkaukseen.", ["esine"], "Valitse setti, jos saaja tekee töitä usealla langanpaksuudella.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B0dcvooB1", "sponsored": true}]],
+      'kudonta': [8, ["Pöytäkangaspuut ja ensimmäinen loimi","Saaja pääsee tekemään oman huivin väri väriltä. Anna mukaan ensimmäisen työn langat ja ilta alkuun pääsemiseen.",["esine"],"Valitse leveys tekijän ja pöydän mukaan."]],
+      'animaatio': [8, ["Stop motion -studio omille hahmoille","Kokoa kuvausteline, kaksi säädettävää valoa ja muovailuvärit. Ensimmäinen elokuva voi olla yhden minuutin takaa-ajo keittiönpöydällä.",["esine"],"Tarkista kuvaussovelluksen ja laitteen yhteensopivuus."]]
     }
   };
   const premiumCatalog = {
     askartelu: [
-      [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.']],
+      [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.', undefined, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2F21359-lego-ideas-italian-riviera%3Fid%3D103946675", "sponsored": true}, [245,325]]],
       [8, ['Bambu Lab A1 mini 3D-tulostin', 'Hyvä yhteislahja pienoismallien tai omien pelinappuloiden tekijälle, joka on jo kiinnostunut 3D-suunnittelusta.', ["esine"], 'Varaa filamentille oma budjetti ja varmista, että tulostimelle on sopiva, tuuletettava tila.']],
       [9, ['Oma keramiikkavuoro kaveriporukalle', 'Varatkaa ohjaaja ja työpaja, jolla voi tehdä omat aamukahvimukit tai kokeilla dreijaa.', ["elamys"], 'Kysy ryhmähinta, poltot ja valmiiden töiden nouto.', 'Kutsu tänään']]
     ],
     pelaaminen: [
       [9, ['Nintendo Switch 2 ja Mario Kart World', 'Pelikonsoli ja ajopeli toimivat yhteislahjana, jos saaja on nimenomaan toivonut Switch 2:ta. Laittakaa korttiin kutsu ensimmäiseen kisaan.', ["esine"], 'Tarkista, montako ohjainta kotona jo on ja millä ohjaimilla valittu peli toimii.']],
-      [8, ['Ajosimulaattorin ratti ja polkimet', 'Valitse saajan ajopeliin sopiva setti, jos hän ajaa jo mielellään kierroksia pelkällä ohjaimella.', ["esine"], 'Tarkista konsoli- tai PC-yhteensopivuus sekä ratin kiinnitys pöytään.']],
+      [8, ['Ajosimulaattorin ratti ja polkimet', 'Valitse saajan ajopeliin sopiva setti, jos hän ajaa jo mielellään kierroksia pelkällä ohjaimella.', ["esine"], 'Tarkista konsoli- tai PC-yhteensopivuus sekä ratin kiinnitys pöytään.', undefined, {"label": "Katso Logitech G29 Verkkokauppa.comista", "url": "https://www.verkkokauppa.com/fi/product/261251/Logitech-G29-Driving-Force-rattiohjain"}]],
       [8, ['Pelihalli tunniksi omalle porukalle', 'Varatkaa retropelipaikka tai ajosimulaattorit ja sopikaa lyhyt turnaus, jossa kaikkien ei tarvitse tuntea samoja pelejä.', ["elamys"], 'Pyydä hinta koko porukalle ja tarkista, montako pelipaikkaa varaukseen kuuluu.', 'Kutsu tänään']]
     ],
     koti: [
       [8, ['Samsung HW-B450F -soundbar', 'Jos saaja joutuu leffoissa kelaamaan vuorosanat takaisin, anna äänipalkki ja kutsu ensimmäiseen kotinäytökseen.', ["esine"], 'Tarkista televisiosta HDMI ARC ja varaa bassokaiuttimelle pistorasia.', undefined, {
-        label: 'Vertaa soundbarin hintoja ja toimitusta',
-        url: '/lahja-kahdelle/#samsung-soundbar-hintavertailu'
+        label: 'Katso Hobby Hallista',
+        sponsored: true,
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodinkoneet-ja-kodinelektroniikka%2Faani-ja-videolaitteet%2Fkotiteatterikaiuttimet-ja-soundbarit%2Fsamsung-hw-b450fen%3Fid%3D103945915'
       }, [175, 230]]],
       [9, ['Anker Nebula Capsule 3 -projektori', 'Järjestäkää mökillä oma elokuvanäytös. Kannettavan projektorin voi ottaa reissulle mukaan, ja kuvaan riittää vaalea seinä.', ["esine"], 'Sopii parhaiten tilaan, jonka saa pimeäksi. Tarkista myös halutun suoratoistopalvelun tuki.', undefined, {
-        label: 'Vertaa projektorin hintoja ja toimitusta',
-        url: '/lahja-kahdelle/#nebula-projektori-hintavertailu'
+        label: 'Katso Hobby Hallista',
+        sponsored: true,
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Ftoimistolaitteet-ja-tarvikkeet%2Fprojektorit%2Fprojektori-anker-nebula-capsule-3-dlp-led-portable%3Fid%3D106114687'
       }, [530, 610]]]
     ],
     elamykset: [
@@ -314,13 +422,13 @@
     ],
     liikunta: {
       4: ['Suosikkijoukkueen retropaita', 'Etsi paita kaudelta, josta saaja puhuu vieläkin. Vanha vieraspaita voi olla parempi löytö kuin uusin kotipaita.', ["esine"], 'Vertaa kokotaulukkoa saajan käyttämään paitaan ja katso kokonaishinta Suomeen.', undefined, {
-        label: 'Katso retropaidat FansJerseyHubista (mainoslinkki)',
+        label: 'Katso FansJerseyHubista',
         url: 'https://www.awin1.com/cread.php?awinmid=126139&awinaffid=3170904&clickref=lahjavalitsin&ued=https%3A%2F%2Ffansjerseyhub1.com%2Fcollections%2Fretro-jerseys',
         sponsored: true
       }],
       0: ['Frisbeegolf lainakiekoilla', 'Kysy kirjastosta tai kaverilta lainakiekkoja ja vie saaja helpon radan ensimmäisille väylille.', ["elamys"], 'Palauttakaa lainat ajallaan. Merkitse kiekot niin, ettei niitä sekoita omiinsa.', 'Kutsu tänään'],
       3: ['Sulkapallovuoro kahdelle', 'Varaa tunti ja tuo pari palloa mukana. Loppuun voi jättää vartin vapaata läpsyttelyä.', ["elamys"], 'Laske vuoron lisäksi vuokramailat, jos omia ei ole.', 'Kutsu tänään'],
-      5: ['Starttipaikka kisaan ja omat huoltojoukot', 'Maksa ilmoittautuminen saajan toivomaan juoksu- tai pyöräilytapahtumaan. Tee kannustuskyltti ja hoida eväät maalissa.', ["elamys"], 'Sopikaa matka ja päivä ennen maksua. Laske mukaan mahdolliset matkat ja maksullinen ajanotto.', 'Kutsu tänään', {label: 'Katso kisalahjan vinkit', url: '/lahja-urheilijalle/#juoksija'}],
+      5: ['Starttipaikka kisaan ja omat huoltojoukot', 'Maksa ilmoittautuminen saajan toivomaan juoksu- tai pyöräilytapahtumaan. Tee kannustuskyltti ja hoida eväät maalissa.', ["elamys"], 'Sopikaa matka ja päivä ennen maksua. Laske mukaan mahdolliset matkat ja maksullinen ajanotto.', 'Kutsu tänään'],
       7: ['Melonnan alkeiskurssi', 'Valitse rauhallisella vedellä järjestettävä kurssi ja ehdota kahta sopivaa päivää.', ["elamys"], 'Katso uimataitovaatimus ja varmista, että liivit ja muut varusteet saa paikan päältä.', 'Kutsu tänään']
     },
     kahvi: [
@@ -388,8 +496,9 @@
       0: ['Kotiturnaus tutussa pelissä', 'Tee yksinkertainen kaavio ja pieni kiertopalkinto. Valitse peli, jota kaikki osaavat jo pelata.', ["itse","elamys"], 'Varaa myös tapa osallistua niille, jotka eivät halua kilpailla.', 'Itse tehty'],
       2: ['Yhteispeli kahdelle', 'Etsi yhteistyöpeli, jossa kumpikin tekee jotain omaa. Sopii peli-iltalahjaksi, jos pääsette pelaamaan yhdessä.', ["esine"], 'Selvitä, onnistuuko pelaaminen yhdellä laitteella vai tarvitsetteko kaksi kopiota.', 'Sähköinen'],
       4: ['Nintendo Switch Sports', 'Haasta saaja keilaukseen tai tennikseen olohuoneessa. Tehkää tulostaulu ja antakaa voittajan valita seuraava laji.', ["esine"], 'Varmista, että saajalla on Switch, kaksi Joy-Con-liikeohjainta ja tilaa pelata television edessä.', undefined, {
-        label: 'Vertaa pelin hintoja ja toimitusta',
-        url: '/lahja-pelaajalle/#switch-sports-hintavertailu'
+        label: 'Katso Hobby Hallista',
+        sponsored: true,
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Fpelaaminen%2Ftietokone-ja-konsolipelit%2Fvideopeli-nintendo-switch-sports-nintendo-switch-game-preorder%3Fid%3D3733537'
       }, [50, 65]],
       5: ['Ilta pelihallissa', 'Tarjoa pari tuntia flipperiä, ajopelejä ja yhteinen evästauko.', ["elamys"], 'Katso, maksetaanko pelikohtaisesti vai kerralla rajattomasta peliajasta.', 'Kutsu tänään'],
       7: ['Osuus toivottuun pelikonsoliin', 'Kootkaa kimppalahja konsoliin, josta saaja on jo puhunut. Merkitkää korttiin summa ja antakaa hänen valita malli.', ["esine"], 'Tarkista ennen ostamista, haluaako saaja levyaseman ja mitä pelejä hän aikoo pelata.']
@@ -573,7 +682,7 @@
     const [low, high] = priceRange ?? priceRanges[priceIndex];
     const price = quote
       ? priceFormat.format(quote.total) + ' €' + (quote.plus ? ' (HH PLUS)' : '')
-      : 'noin ' + low + '–' + high + ' €';
+      : low === high ? priceFormat.format(low) + ' €' : 'noin ' + low + '–' + high + ' €';
     return {id, title, text, types, note, price, maxPrice: quote?.total ?? high, quote, tier: Math.floor(priceIndex / 2), mode, link};
   }
 
@@ -590,7 +699,7 @@
       ...group.items.map((idea, index) => makeIdea(
         idea, interest + '-' + index, index, quickCatalog[interest]?.[index]
       )),
-      ...Object.entries(comparedCatalog[interest] || {}).map(([slug, [slot, idea]]) => makeIdea(
+      ...Object.entries({...comparedCatalog[interest], ...giftAdditions[interest]}).map(([slug, [slot, idea]]) => makeIdea(
         idea, interest + '-' + slug, slot, idea[4]
       )),
       ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
@@ -602,7 +711,6 @@
     ]
   ]));
   const ideasById = new Map([...generalIdeas.flat(), ...Object.values(themedIdeas).flat()].map(idea => [idea.id, idea]));
-  const comparedIdeas = [...ideasById.values()].filter(idea => idea.quote);
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
     recipient, picks.trim().split(/\s+/).map(id => ideasById.get(id))
   ]));
@@ -622,39 +730,52 @@
     return [...ideas.slice(start), ...ideas.slice(0, start)];
   }
 
+  // A recipient's shortlist gives relevant ideas priority. The selected hobby supplies the full pool.
+  const relatedInterests = {
+    kalastus: ['retkeily'], retkeily: ['kalastus', 'liikunta'], ruoka: ['kahvi', 'puutarha'],
+    musiikki: ['elamykset'], kirjat: ['askartelu'], puutarha: ['askartelu', 'ruoka'],
+    korut: ['askartelu', 'vaatteet'], pelaaminen: ['lautapelit', 'koti'],
+    liikunta: ['retkeily', 'elamykset'], kahvi: ['ruoka'], vaatteet: ['korut', 'askartelu'],
+    kauneus: ['vaatteet', 'korut'], lautapelit: ['pelaaminen'], koti: ['askartelu', 'ruoka'],
+    lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
+  };
+  const adultPicks = new Set(['askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
+  const childPicks = new Set(['liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
+  const olderPicks = new Set(['kalastus-3', 'puutarha-4', 'askartelu-premium-1',
+    'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
+    'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
+    'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
   function ideaPools({interest, budget, today, type, recipient}) {
-    const capped = budget === 50;
-    const tier = budgetTiers[budget];
-    const matches = idea => (capped ? idea.maxPrice < budget : idea.tier === tier) &&
-      (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type));
-    const sortMatches = ideas => capped ? ideas.sort((a, b) => Number(Boolean(b.quote)) - Number(Boolean(a.quote))) : ideas;
-    const featuredPool = pool => ({
-      targeted: pool.filter(idea => idea.quote),
-      other: pool.filter(idea => !idea.quote)
-    });
+    const matches = idea => (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
+      (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
+      (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
+      (recipient !== 'lapsi' || !olderPicks.has(idea.id)) &&
+      (!recipient || ['teini', 'lapsi'].includes(recipient) || !['liikunta-pyora','kalastus-rantavirveli','kalastus-junior','kahvi-teekutsut'].includes(idea.id));
+    const picks = recipientIdeas[recipient] || [];
+    const rank = idea => (recipient === 'lapsi' && childPicks.has(idea.id) ? 8 : 0) + (idea.link ? 4 : 0) + (picks.includes(idea) ? 2 : 0) + (idea.quote ? 1 : 0);
+    const ranked = ideas => ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
     const theme = themedIdeas[interest];
-    if (recipientIdeas[recipient]) {
-      const pool = recipientIdeas[recipient].filter(matches);
-      if (capped && !theme) return featuredPool(pool);
-      const targeted = theme ? pool.filter(idea => theme.includes(idea)) : [];
-      if (theme && targeted.length < categoryLimit && ['kumppani', 'ystava', 'vanhempi'].includes(recipient)) {
-        targeted.push(...sortMatches(theme.filter(idea => !targeted.includes(idea) && matches(idea))).slice(0, categoryLimit - targeted.length));
-      }
+    if (theme) {
+      const targeted = ranked(theme);
+      const destinations = new Set(targeted.filter(idea => idea.link).map(idea => idea.link.url));
       return {
-        targeted: sortMatches(targeted),
-        other: theme ? pool.filter(idea => !theme.includes(idea)) : pool
+        targeted,
+        other: ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
+          .filter(idea => !idea.link || !destinations.has(idea.link.url))
       };
     }
+    const all = Object.values(themedIdeas).flat();
+    const personal = [...new Set([...picks, ...all.filter(idea => recipient === 'lapsi' && childPicks.has(idea.id))])];
+    const suggested = recipient ? ranked(personal) : [];
+    const pool = suggested.length >= categoryLimit + 1 ? suggested : ranked([...new Set([...personal, ...all, ...generalIdeas.flat()])]);
+    return {targeted: [], other: pool};
+  }
 
-    const general = (capped ? generalIdeas.flat() : generalIdeas[tier]).filter(matches);
-    if (theme) return {targeted: sortMatches(theme.filter(matches)), other: general};
-    if (capped && !type) return {targeted: comparedIdeas.filter(matches), other: general};
-    const pool = type ? [...Object.values(themedIdeas).flat().filter(matches), ...general] : general;
-    if (capped) return featuredPool(pool);
-    return {
-      targeted: [],
-      other: pool
-    };
+  function visiblePools(filters) {
+    const pools = ideaPools(filters);
+    const count = filters.interest === 'yllata' ? pools.other.length : pools.targeted.length;
+    if (count || (!filters.today && !filters.type)) return {...pools, relaxed: false};
+    return {...ideaPools({...filters, today: false, type: ''}), relaxed: true};
   }
 
   function selectionUrl() {
@@ -685,7 +806,8 @@
     if (!idea.link) return '';
     const rel = idea.link.sponsored ? ' rel="sponsored"' : '';
     return '<p class="shopping-option"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
-      '"' + rel + '>' + idea.link.label + '</a></p>';
+      '"' + rel + '>' + idea.link.label + '<span aria-hidden="true"> ↗</span></a>' +
+      (idea.link.sponsored ? '<small>Mainoslinkki</small>' : '') + '</p>';
   }
 
   function renderFavorites() {
@@ -741,16 +863,75 @@
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
   }
 
+  const themePhoto = {
+    kalastus: 'kalavesi', retkeily: 'rantapolku', puutarha: 'taimi', liikunta: 'rantapolku',
+    elamykset: 'paketti', ruoka: 'pasta', kahvi: 'kuppi', askartelu: 'tyopoyta', kirjat: 'kirjat',
+    korut: 'riipus', lautapelit: 'noppapeli', musiikki: 'vinyyli', pelaaminen: 'ohjain',
+    lemmikit: 'koira', vaatteet: 'huivi', kauneus: 'voide', koti: 'valaisin'
+  };
+  // Only actual product photographs use the tuote- prefix. Other photos illustrate the activity.
+  const productDetails = {
+    'askartelu-jaateloauto': ['Rolife', 'jaateloauto'], 'askartelu-sakura': ['Rolife', 'kirjakaappi'],
+    'askartelu-clover': ['Clover', 'silmukat'], 'askartelu-premium-0': ['LEGO', 'pienoismalli'],
+    'kalastus-rantavirveli': ['IFISH', 'kalavesi'], 'kalastus-ahven': ['Rapala', 'vieheet'],
+    'kalastus-junior': ['Abu Garcia', 'kalavesi'], 'kalastus-hyrrakela': ['Abu Garcia', 'kalavesi'],
+    'kalastus-onkisetti': ['Jasu', 'kalavesi'], 'kalastus-perhokurssi': ['Kymi Fishing', 'kela'],
+    'kalastus-jigi': ['Kalastusretket Joensuu', 'vene'], 'kalastus-valoa': ['Nitecore', 'otsalamppu'],
+    'retkeily-4': ['Nitecore', 'otsalamppu'], 'vaatteet-usva': ['Globe Hope', 'laukku'],
+    'elamykset-filmikuvausretki': ['Kodak', 'tuote-funsaver'], 'kahvi-mutteripannu': ['Bialetti', 'tuote-moka'],
+    'kirjat-4': ['Gritin', 'lukuvalo'], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
+    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ['Otamatone', 'peli-ilta'],
+    'pelaaminen-lisa-4': ['Nintendo', 'ohjain'], 'pelaaminen-dualsense': ['Sony', 'ohjain'],
+    'pelaaminen-premium-1': ['Logitech', 'tuote-g29'], 'koti-premium-0': ['Samsung', 'soundbar'],
+    'koti-premium-1': ['Anker Nebula', 'projektori'], 'koti-krysanteemi': ['LEGO Botanicals', 'taimi'],
+    'kauneus-naamio': ['Biodance', 'voide'], 'lautapelit-kissaflipperi': ['Exploding Kittens', 'noppapeli'],
+    'liikunta-pyora': ['leg&go', 'potkupyora'], 'liikunta-boulderointi': ['KiipeilyAreena', 'rantapolku'],
+    'ruoka-atlas': ['Marcato', 'pasta'], 'korut-sydan': ['Kalevala', 'riipus'],
+    'puutarha-kasvatussetti': ['Helsieni', 'taimi'], 'lemmikit-muotokuva': ['KOTKAS', 'koira']
+  };
+  const subjectPhotos = [
+    [/suklaa|konvehti|herkkukassi/i, 'suklaa'], [/kuulok|levysoitin|vinyyli/i, 'vinyyli'],
+    [/pelihiiri|pelikonsoli|peli-ilta|ohjain/i, 'ohjain'], [/muki|kahvi|teehetki|aamiainen/i, 'kuppi'],
+    [/vene|kajakki|melonta/i, 'vene'], [/viehe|uistin/i, 'vieheet'], [/kela/i, 'kela'],
+    [/neulo|neule|lankaa|huivi/i, 'lanka'], [/savi|keramiik|askartelu|painanta/i, 'tyopoyta'],
+    [/kirja|lukemiseen/i, 'kirjat'], [/kaulakoru|riipus/i, 'riipus'], [/peli|nopp/i, 'noppapeli'],
+    [/retki|teltta|mökki|polku/i, 'rantapolku'], [/maust|keitti|kokk/i, 'keittio']
+  ];
+  function cardMedia(idea) {
+    const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
+    const photo = key.startsWith('tuote-') ? key : 'kortti-' + key;
+    const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
+    const img = '<img class="card-photo" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
+    const picture = idea.link ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
+      (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
+      (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
+    return {brand, html: '<div class="card-media">' + picture +
+      (brand ? '<span class="photo-caption">' + caption + '</span>' : '') + '</div>'};
+  }
+  function discoveryOrder(pool, offset) {
+    const ordered = rotateIdeas(pool, offset);
+    const shops = rotateIdeas(pool.filter(idea => idea.link), offset);
+    const themes = new Set();
+    const first = shops.filter(idea => {
+      const theme = idea.id.split('-')[0];
+      if (themes.has(theme)) return false;
+      themes.add(theme);
+      return true;
+    }).slice(0, categoryLimit);
+    return [...first, ...ordered.filter(idea => !first.includes(idea))];
+  }
   function render() {
-    const {interest, budget, today, type, recipient} = selection;
-    const {targeted, other} = ideaPools(selection);
+    const {interest, budget, recipient} = selection;
+    const {targeted, other, relaxed} = visiblePools(selection);
+    const today = !relaxed && selection.today;
+    const type = !relaxed && selection.type;
     const hasCategory = interest !== 'yllata';
-    const alternatives = rotateIdeas(other, rotation);
-    const surprise = hasCategory ? alternatives[0] : undefined;
+    const alternatives = hasCategory ? rotateIdeas(other, rotation) : discoveryOrder(other, rotation);
+    const surprise = hasCategory && targeted.length ? alternatives[0] : undefined;
     const firstIdeas = targeted.slice(0, categoryLimit);
     if (surprise) firstIdeas.push(surprise);
     const ideas = hasCategory
-      ? [...firstIdeas, ...targeted.slice(categoryLimit), ...alternatives.slice(1)]
+      ? [...firstIdeas, ...targeted.slice(categoryLimit)]
       : [...targeted, ...alternatives];
     const initialCount = hasCategory ? firstIdeas.length : categoryLimit + 1;
     ideaCount = ideas.length;
@@ -766,25 +947,27 @@
     finderGuide.hidden = !guide;
     if (guide) {
       finderGuide.setAttribute('href', guide[0]);
-      finderGuide.textContent = guide[1] + ' →';
+      finderGuide.textContent = 'Lue opas: ' + guide[1];
     }
     grid.innerHTML = lastSelection.map(idea => {
       const isSurprise = idea === surprise;
-      const otherIdea = hasCategory && !targeted.includes(idea);
-      const label = [isSurprise ? 'Yllätysidea' : otherIdea && 'Muu lahjaidea', today && idea.mode].filter(Boolean).join(' · ');
+      const media = cardMedia(idea);
+      const label = [isSurprise && 'Yllätysidea', today && idea.mode].filter(Boolean).join(' · ');
       return '<article class="result-card' + (isSurprise ? ' result-card--surprise' : '') + '">' +
-        '<div class="result-copy">' + (label ? '<p class="result-label">' + label + '</p>' : '') +
-          '<h3 tabindex="-1">' + idea.title + '</h3><p>' + idea.text + '</p>' +
-          '<p class="idea-check">' + idea.note + '</p>' + ideaLink(idea) +
-        '</div>' +
-        '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
-      '</article>';
+        media.html + '<div class="result-copy">' +
+          (media.brand || label ? '<p class="result-label">' + [media.brand, label].filter(Boolean).join(' · ') + '</p>' : '') +
+          '<h3 tabindex="-1">' + idea.title + '</h3><span class="card-price">' + idea.price + '</span>' +
+          '<p>' + idea.text + '</p><p class="idea-check">' + idea.note + '</p></div>' +
+        '<div class="result-bottom">' + ideaLink(idea) + saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
-    shuffleButton.hidden = other.length < 2;
+    shuffleButton.hidden = !ideaCount || other.length < 2;
     categoryNote.hidden = !hasCategory || !ideaCount || targeted.length >= categoryLimit;
-    clearType.hidden = !type;
-    emptyNote.hidden = Boolean(ideaCount);
+    emptyNote.hidden = !relaxed && Boolean(ideaCount);
+    clearType.hidden = !relaxed;
+    if (relaxed) emptyNote.querySelector('p').textContent =
+      'Rajauksella ”' + [typeLabels[selection.type], selection.today && 'Tänään'].filter(Boolean).join(' · ') +
+      '” ei löytynyt osumaa. Alla saman budjetin ideoita ilman näitä lisärajauksia.';
     todayNote.hidden = !today || !ideaCount;
     priceNote.hidden = !ideaCount;
     const hasQuotes = lastSelection.some(idea => idea.quote);
@@ -810,7 +993,7 @@
       interest: data.get('interest'), budget: Number(data.get('budget')),
       type: data.get('type'), today: data.get('today') === '1', recipient: data.get('recipient')
     };
-    rotation = Math.floor(Math.random() * ideaPools(selection).other.length);
+    rotation = Math.floor(Math.random() * visiblePools(selection).other.length);
     expandedCount = 0;
     render();
     const url = selectionUrl();
@@ -829,12 +1012,13 @@
 
   clearType.addEventListener('click', () => {
     typeFilter.value = '';
+    todayFilter.checked = false;
     updateFilters();
     title.focus({preventScroll: true});
   });
 
   shuffleButton.addEventListener('click', () => {
-    const count = ideaPools(selection).other.length;
+    const count = visiblePools(selection).other.length;
     rotation = (rotation + 1 + Math.floor(Math.random() * (count - 1))) % count;
     const surprise = render();
     history.replaceState(null, '', selectionUrl());
@@ -901,7 +1085,7 @@
 
   selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
   const offset = Number(query.get('vaihto'));
-  const extraCount = ideaPools(selection).other.length;
+  const extraCount = visiblePools(selection).other.length;
   if (!query.has('aihe') && !query.has('vaihto')) rotation = Math.floor(Math.random() * extraCount);
   else if (Number.isInteger(offset) && offset >= 0 && offset < extraCount) rotation = offset;
   const requestedCount = Number(query.get('maara'));

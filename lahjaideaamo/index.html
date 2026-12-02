@@ -7,7 +7,7 @@
   <meta name="mitgo-verification" content="88ddbc9c-fc07-4b41-a7a5-414194fda667" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f0e2">
+  <meta name="theme-color" content="#f7f3ed">
   <title>Lahjavalitsin – lahjaideoita saajan ja budjetin mukaan | Lahjaideaamo</title>
   <meta name="google-site-verification" content="kvzpuuVRJPYH9YcY11zIT8CU5dcW2FIv_nDRjYtGs9U">
   <meta name="description" content="Löydä kolme lahjaideaa saajan, harrastuksen ja budjetin mukaan. Selaa lahjaoppaita syntymäpäiville, muihin juhliin ja tilanteisiin, joissa lahja tarvitaan tänään.">
@@ -17,12 +17,12 @@
   <meta property="og:title" content="Mitä lahjaksi? | Lahjaideaamo">
   <meta property="og:description" content="Valitse kenelle etsit lahjaa, mistä hän pitää ja paljonko haluat käyttää. Saat heti kolme ehdotusta.">
   <meta property="og:url" content="https://lahjaideaamo.fi/">
-  <meta property="og:image" content="https://lahjaideaamo.fi/taivaan-alla-jako.jpg">
+  <meta property="og:image" content="https://lahjaideaamo.fi/lahjahetki-jako.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="Kaksi lahjapakettia kalliorannalla tähtitaivaan alla">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Avattu lahjarasia, suklaata ja viininpunainen samettinauha">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://lahjaideaamo.fi/taivaan-alla-jako.jpg">
+  <meta name="twitter:image" content="https://lahjaideaamo.fi/lahjahetki-jako.jpg">
   <link rel="icon" href="ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -46,10 +46,10 @@
   <main>
     <section class="finder-section" id="valitsin" aria-labelledby="hero-title" tabindex="-1">
       <div class="home-hero">
-        <img class="home-landscape" src="taivaan-alla.webp" srcset="taivaan-alla-pieni.webp 640w, taivaan-alla.webp 1280w" sizes="100vw" width="1280" height="854" alt="" fetchpriority="high">
+        <img class="home-landscape" src="lahjahetki.webp" srcset="lahjahetki-pieni.webp 760w, lahjahetki.webp 1440w" sizes="100vw" width="1440" height="545" alt="" fetchpriority="high">
         <div class="wrap finder-layout">
-          <h1 id="hero-title">Mitä <em>lahjaksi?</em></h1>
-          <p class="finder-intro">Löydä kolme lahjaideaa juuri hänelle.</p>
+          <h1 id="hero-title">Löydä lahja <em>juuri hänelle.</em></h1>
+          <p class="finder-intro">Valitse saaja, harrastus ja budjetti. Saat kolme ideaa ja yhden yllätyksen.</p>
           <form id="gift-form" aria-label="Lahjavalitsin" hidden>
             <div class="finder-fields">
               <label class="finder-field" for="gift-recipient"><span>Kenelle</span>
@@ -99,7 +99,7 @@
                   </optgroup>
                 </select>
               </label>
-              <button class="button button-primary finder-submit" type="submit" aria-controls="tulokset">Näytä ideat <span aria-hidden="true">→</span></button>
+              <button class="button button-primary finder-submit" type="submit" aria-controls="tulokset">Löydä lahjaideat <span aria-hidden="true">→</span></button>
             </div>
             <details class="finder-options">
               <summary>Tarkemmat rajaukset</summary>
@@ -132,11 +132,11 @@
         <div class="results-heading">
           <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p></div>
         </div>
-        <div id="idea-results"></div>
         <div class="result-empty" id="result-empty" hidden>
-          <p>Vaihda lahjatyyppiä tai budjettia, niin saat lisää vaihtoehtoja.</p>
-          <button class="shuffle-button" id="clear-type" type="button">Näytä kaikki lahjatyypit</button>
+          <p>Näillä lisärajauksilla ei löytynyt sopivaa lahjaa. Voit pitää saajan, harrastuksen ja budjetin ennallaan.</p>
+          <button class="shuffle-button" id="clear-type" type="button">Poista lisärajaukset</button>
         </div>
+        <div id="idea-results"></div>
         <p class="today-note" id="today-note" hidden>Kutsun voit antaa heti ja sopia päivän myöhemmin. Tarkista ennen ostoa, ehtiikö sähköinen lahja perille tai saako tuotteen noudettua tänään.</p>
         <p class="price-note" id="category-note" hidden>Valittuun aiheeseen löytyi tällä rajauksella alle kolme ideaa. Kokeile tarvittaessa toista budjettia tai väljempää rajausta.</p>
         <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
@@ -168,9 +168,9 @@
     </div>
 
     <nav class="wrap home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
-      <a href="lahjaoppaat/">Kaikki lahjaoppaat <span aria-hidden="true">↗</span></a>
-      <a href="lahja-alle-20-euroa/">Lahjat alle 20 € <span aria-hidden="true">↗</span></a>
-      <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">↗</span></a>
+      <a href="lahjaoppaat/">Kaikki lahjaoppaat <span aria-hidden="true">→</span></a>
+      <a href="lahja-alle-20-euroa/">Lahjat alle 20 € <span aria-hidden="true">→</span></a>
+      <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">→</span></a>
     </nav>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a class="home-wordmark" href="./">Lahjaideaamo</a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>

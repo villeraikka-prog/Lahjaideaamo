@@ -1,6 +1,6 @@
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 
-const cover = siteOrigin + '/sininen-hetki-jako.jpg';
+const cover = siteOrigin + '/lahjahetki-jako.jpg';
 const formatDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'medium', timeZone: 'Europe/Helsinki' });
 const html = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -23,7 +23,7 @@ function page({ title, path, description, content, article }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#132331">
+  <meta name="theme-color" content="#f7f3ed">
   <title>${html(title)} | Lahjaideaamo</title>
   <meta name="description" content="${html(description)}">
   <link rel="canonical" href="${html(canonical)}">
@@ -67,7 +67,7 @@ function blogIndex(posts) {
   const description = 'Lahjaideaamon artikkelit lahjoista, yhdessä tekemisestä ja juhlista.';
   return page({
     path: '/blog/', title: 'Blogi', description,
-    content: trail() + '<header class="guide-hero"><h1>Blogi</h1><p>' + description + '</p></header>'
+    content: trail() + '<header class="guide-hero"><h1>Artikkelit</h1><p>' + description + '</p></header>'
       + (cards ? '<ul class="blog-list" role="list">' + cards + '</ul>'
         : '<p>Jos etsit lahjaa, aloita ' + '<a href="/lahjaoppaat/">lahjaoppaista</a> tai kokeile <a href="/#valitsin">lahjavalitsinta</a>.</p>')
   });
