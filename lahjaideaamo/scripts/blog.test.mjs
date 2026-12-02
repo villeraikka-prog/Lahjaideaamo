@@ -105,3 +105,14 @@ test('asks the sender to retry when storage succeeded but the deploy hook failed
   assert.equal((await send(handler)).code, 503);
   assert.equal(stored, true);
 });
+
+test('removes provider signatures and preserves independent sources and editorial disclosure', () => {
+  const article = prepareArticle({ ...publication, published_at: '2026-12-01',
+    content_html: '<p><a href="https://www.babylovegrowth.ai/">Made using BabyLoveGrowth’s AI</a></p>'
+      + '<p>Made with BabyLoveGrowth to get found on Google and AI search</p>'
+      + '<p>Lue <a href="https://www.posti.fi/">Postin ohje</a>. Tekoälyä käytettiin luonnosteluun.</p>'
+  });
+  assert.doesNotMatch(article.body, /babylovegrowth|made using|made with/i);
+  assert.match(article.body, /Postin ohje/);
+  assert.match(article.body, /Tekoälyä käytettiin/);
+});

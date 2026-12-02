@@ -24,33 +24,26 @@ if (production && process.env.BABYLOVEGROWTH_WEBHOOK_SECRET_SHA256 && !storageCo
   throw new Error('The production blog needs its private Blob store.');
 }
 const deliveries = production && storageConfigured ? await readDeliveries() : [];
-const reviewedCard = {
-  slug: '50-v-kortti',
-  title: '50-vuotiskortti – valmiit onnittelutekstit viisikymppiselle',
-  meta_description: 'Mitä kirjoittaa 50-vuotiskorttiin? Valitse lyhyt, hauska tai lämmin onnitteluteksti ystävälle, puolisolle, vanhemmalle tai työkaverille.',
-  content_html: await readFile(join(root, 'content', '50-v-kortti.html'), 'utf8'),
-  published_at: '2026-11-30T08:54:21.970Z',
-  modified_at: '2026-11-30T11:00:00+02:00',
-  hero_image_url: 'https://media.ai-fast-cdn.com/blog-images/organization-71801/1796022981467_Syntymapaivakortti-ja-pieni-lahjapaketti-poydalla.jpeg',
-  hero_image_alt: 'Syntymäpäiväkortti ja pieni lahjapaketti pöydällä',
-  showHero: false,
-  languageCode: 'fi'
-};
-// A reviewed article takes precedence over subsequent deliveries of the same slug.
+const editorialIndex = JSON.parse(await readFile(join(root, 'content', 'articles.json'), 'utf8'));
+const reviewedSlugs = new Set(editorialIndex.map(article => article.slug));
 const canonicalPages = new Set([
-  '/', '/blog/', ...guides.map(guide => '/' + guide + '/'),
-  blogPath(reviewedCard.slug), ...deliveries.map(({ article }) => blogPath(article.slug))
+  '/', '/blog/', '/yhteislahjan-muistilista.svg', ...guides.map(guide => '/' + guide + '/'),
+  ...editorialIndex.map(article => blogPath(article.slug)),
+  ...deliveries.map(({ article }) => blogPath(article.slug))
 ]);
 const posts = [];
 for (const { id, article } of deliveries) {
-  if (article.slug === reviewedCard.slug) continue;
+  if (reviewedSlugs.has(article.slug)) continue;
   try {
     posts.push(prepareArticle(article, { canonicalPages }));
   } catch {
     console.warn('Omitting an invalid blog delivery with ID ' + id + '.');
   }
 }
-posts.push(prepareArticle(reviewedCard, { canonicalPages }));
+for (const article of editorialIndex) {
+  const content_html = await readFile(join(root, 'content', article.slug + '.html'), 'utf8');
+  posts.push({ ...prepareArticle({ ...article, content_html }, { canonicalPages }), category: article.category });
+}
 const generated = blogPages(posts);
 
 await mkdir(output, { recursive: true });

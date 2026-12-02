@@ -1,10 +1,10 @@
 .blog-list { display: grid; gap: 16px; max-width: 900px; padding: 0; margin: 22px 0; list-style: none; }
 .blog-card { display: grid; height: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-panel); overflow: hidden; text-decoration: none; overflow-wrap: anywhere; }
 .blog-card:has(img) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
-.blog-card:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.blog-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .blog-card img { display: block; width: 100%; height: 100%; min-height: 165px; aspect-ratio: 16 / 10; object-fit: cover; }
 .blog-card div { align-self: center; padding: clamp(14px, 3vw, 25px); }
-.blog-card h2 { margin: 5px 0; font: 400 clamp(29px, 4vw, 43px)/1.02 var(--display); letter-spacing: -.025em; }
+.blog-card h3 { margin: 5px 0; font: 400 clamp(29px, 4vw, 43px)/1.02 var(--display); letter-spacing: -.025em; }
 .blog-card p { margin: 7px 0 0; color: var(--muted); }
 .blog-card time { color: var(--muted); font-size: 13px; }
 .blog-image { display: block; width: 100%; max-height: 460px; object-fit: contain; background: var(--panel); }
@@ -32,3 +32,14 @@
   background: #efe7dd; color: #49363a; font-family: var(--serif); }
 .blog-prose > h2 { margin: 1.1em 0 .45em; }
 .blog-prose > h3 { margin: 1em 0 .4em; }
+
+.blog-categories, .blog-post-links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-block: 1.4rem; }
+.blog-categories a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: .24em; }
+.blog-section { margin: 2rem 0 3rem; scroll-margin-top: 1rem; }
+.blog-section > h2 { font: 400 clamp(1.7rem, 3.4vw, 2.5rem)/1.12 var(--display); }
+.blog-section .blog-list { max-width: none; grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr)); align-items: stretch; }
+.blog-section .blog-card { display: flex; flex-direction: column; max-width: 38rem; }
+.blog-section .blog-card div { align-self: stretch; padding: 1.15rem; }
+.blog-section .blog-card img { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 2 / 1; }
+.blog-section h3 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); line-height: 1.14; }
+.blog-post .blog-image { max-width: 52rem; margin-inline: auto; }

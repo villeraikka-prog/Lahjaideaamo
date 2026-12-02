@@ -54,7 +54,9 @@ export function prepareArticle(article, { canonicalPages } = {}) {
         attribs: { src: linkUrl(attrs.src, base, { image: true }), alt: attrs.alt || '', loading: 'lazy', decoding: 'async' }
       })
     },
-    exclusiveFilter: ({ tag, attribs }) => {
+    exclusiveFilter: ({ tag, attribs, text }) => {
+      if (tag === 'a' && /^https?:\/\/(?:[a-z0-9-]+\.)*babylovegrowth\.ai(?::\d+)?(?:[/?#]|$)/i.test(attribs.href)) return true;
+      if (['p', 'small'].includes(tag) && /^(?:made (?:using|with)|powered by|created (?:using|with)|generated (?:using|with|by))\s+babylovegrowth\b/i.test(text.trim())) return true;
       if (tag === 'a' && !attribs.href) return 'excludeTag';
       return tag === 'img' && (!attribs.src || (article.showHero !== false && image === attribs.src));
     }
