@@ -887,7 +887,7 @@
       : canStore ? 'Suosikkisi säilyvät tässä selaimessa. Kopioi linkki, kun haluat jakaa nämä ideat tai avata ne toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
     favoritesList.innerHTML = ids.map(id => {
       const idea = ideasById.get(id);
-      return '<li><div><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
+      return '<li>' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
         '<p>' + idea.text + ' ' + idea.note + '</p>' + ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
     }).join('');
     if (sharedIds.length) {
@@ -971,15 +971,15 @@
     if (idea.link) return typeLabels[idea.types[0]];
     return ideaLabels[idea.types[0]];
   }
-  function cardMedia(idea) {
+  function cardMedia(idea, linkImage = true) {
     const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const photo = key.startsWith('tuote-') ? key : 'kortti-' + key;
     const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
     const img = '<img class="card-photo" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
-    const picture = idea.link ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
+    const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
-    return {brand, html: '<div class="card-media">' + picture +
+    return {brand, photo, html: '<div class="card-media">' + picture +
       (brand ? '<span class="photo-caption">' + caption + '</span>' : '') + '</div>'};
   }
   function discoveryOrder(pool, offset) {
@@ -1014,6 +1014,7 @@
       finderGuide.textContent = 'Lue opas: ' + guide[1];
     }
     const restoreShuffleFocus = document.activeElement === shuffleButton;
+    const shownPhotos = new Set();
     grid.innerHTML = lastSelection.map((idea, index) => {
       const isSurprise = idea === surprise;
       const media = cardMedia(idea);
@@ -1024,8 +1025,12 @@
       const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && childPicks.has(idea.id));
       const firstLabel = pickedForRecipient ? 'Poiminta ' + recipientLabels[recipient] : 'Ensimmäinen poiminta';
       const flag = isSurprise ? 'Yllätysidea' : isLead ? firstLabel : '';
+      // A repeated illustration adds little information. Keep actual shop images and their links.
+      const textCard = !isSurprise && !idea.link && shownPhotos.has(media.photo);
+      if (!textCard) shownPhotos.add(media.photo);
       const cardStyle = isSurprise ? ' result-card--surprise' : isLead ? ' result-card--lead' : '';
-      return '<article class="result-card' + cardStyle + '">' + media.html +
+      return '<article data-kind="' + idea.types[0] + '" class="result-card' + cardStyle +
+        (textCard ? ' result-card--text' : '') + '">' + (textCard ? '' : media.html) +
         '<div class="result-copy">' +
           (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3>' +
@@ -1177,6 +1182,9 @@
     copyContent(url.href, copyFavorites, 'Listan linkki kopioitu', favoritesStatus, favoritesFallback, favoritesLink);
   });
   renderFavorites();
+  const season = new Date();
+  document.querySelector('#seasonal-guide').hidden =
+    !(season.getMonth() === 10 || (season.getMonth() === 11 && season.getDate() <= 24));
 
   const queryInterest = query.get('aihe');
   const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';

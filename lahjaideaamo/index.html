@@ -47,10 +47,12 @@
   <main>
     <section class="finder-section" id="valitsin" aria-labelledby="hero-title" tabindex="-1">
       <div class="home-hero">
-        <img class="home-landscape" src="lahjahetki.webp" srcset="lahjahetki-pieni.webp 760w, lahjahetki.webp 1440w" sizes="100vw" width="1440" height="545" alt="" fetchpriority="high">
-        <div class="wrap finder-layout">
+        <img class="home-landscape" src="lahjahetki.webp" srcset="lahjahetki-pieni.webp 760w, lahjahetki.webp 1440w" sizes="(min-width: 800px) 50vw, 100vw" width="1440" height="545" alt="" fetchpriority="high">
+        <div class="finder-layout">
+          <div class="finder-copy">
           <h1 id="hero-title">Löydä lahja <em>juuri hänelle.</em></h1>
-          <p class="finder-intro">Valitse saaja, harrastus ja budjetti. Saat kolme ideaa ja yhden yllätyksen.</p>
+          <p class="finder-intro">Valitse saaja, harrastus ja budjetti. Löydä oma suosikkisi tai kokeile yllätystä.</p>
+          </div>
           <form id="gift-form" aria-label="Lahjavalitsin" hidden>
             <div class="finder-fields">
               <label class="finder-field" for="gift-recipient"><span>Kenelle</span>
@@ -168,6 +170,7 @@
     </div>
 
     <nav class="wrap home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
+      <a id="seasonal-guide" href="joululahjaideat/" hidden>Joululahjaoppaat <span aria-hidden="true">→</span></a>
       <a href="lahjaoppaat/">Kaikki lahjaoppaat <span aria-hidden="true">→</span></a>
       <a href="lahja-alle-20-euroa/">Lahjat alle 20 € <span aria-hidden="true">→</span></a>
       <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">→</span></a>

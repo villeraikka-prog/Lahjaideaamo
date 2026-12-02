@@ -73,3 +73,5 @@
 @media (max-width: 365px) {
   body > .topbar { grid-template-columns: 1fr; gap: 0; padding-block: 6px; }
 }
+
+.hub-direction { max-width: 31ch; margin: 10px 0 0; color: var(--muted); font-size: 15px; }

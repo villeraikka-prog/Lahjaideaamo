@@ -26,3 +26,9 @@
   .blog-card:has(img) { grid-template-columns: minmax(0, 1fr); }
   .blog-card img { height: auto; max-height: 190px; min-height: 0; }
 }
+
+.blog-prose > p:first-child { font-size: 1.1em; color: var(--ink); }
+.blog-prose blockquote { margin-block: 16px; padding: 14px 20px; border-inline-start: 3px solid var(--accent);
+  background: #efe7dd; color: #49363a; font-family: var(--serif); }
+.blog-prose > h2 { margin: 1.1em 0 .45em; }
+.blog-prose > h3 { margin: 1em 0 .4em; }
