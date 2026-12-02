@@ -270,61 +270,76 @@
     ruoka: {
       1: ['Dumplingit kotikeittiöstä', 'Osta taikinalevyt ja tarvikkeet yhteen täytteeseen. Tarjoa ensimmäinen pannullinen saajalle.', ["syotava"], 'Katso täytteen ja dippikastikkeen allergeenit.', 'Itse tehty'],
       3: ['Oliiviöljyjen maisteluilta', 'Vie kaksi pientä pulloa erilaisia öljyjä ja tuoretta leipää. Verratkaa, mistä maistuu hedelmä ja mistä pippuri.', ["syotava"], 'Saman tuoreusluokan ja eri lajikkeiden vertailu on kiinnostavinta.', 'Nouto, jos saatavilla'],
-      6: ['Ravintolalounas kahdelle', 'Yllätyslounas voi olla helpompi sovittaa kalenteriin kuin pitkä illallinen.', ["elamys"], 'Laske kahden ruoka ja juomat ennen kuin valitset paikan.', 'Kutsu tänään']
+      6: ['Ravintolalounas kahdelle', 'Yllätyslounas voi olla helpompi sovittaa kalenteriin kuin pitkä illallinen.', ["elamys"], 'Laske kahden ruoka ja juomat ennen kuin valitset paikan.', 'Kutsu tänään'],
+      4: ['Juustolautanen pienjuustolasta', 'Pyydä juustotiskiltä kolme erilaista juustoa ja valitse mukaan hillo tai rapeaa leipää. Järjestä maistelu yhdessä, jos saaja pitää yllätysmauista.', ["syotava"], 'Kysy ruokavaliot ja pakkaa kylmää tarvitsevat juustot kylmälaukkuun.', 'Nouto, jos saatavilla']
     },
     musiikki: {
       0: ['Pikkuvihko keikkakuvista', 'Taita A4-paperi vihkoksi ja lisää omat kuvat tai muistot kolmelta keikalta.', ["itse"], 'Kirjoita kuvien viereen myös päivät ja paikat, jos muistat ne.', 'Itse tehty'],
       3: ['Paita suosikkibändiltä', 'Valitse kiertue tai levykausi, jonka saaja muistaa. Kysy levyliikkeestä tai artistin omasta kaupasta.', ["esine"], 'Mallien koot vaihtelevat. Vertaa mittoja saajan tuttuun paitaan.', 'Nouto, jos saatavilla'],
-      4: ['Ensimmäinen laulutunti', 'Lahja sille, joka hyräilee aina ja on sanonut haluavansa kokeilla laulutuntia.', ["elamys"], 'Varaa alkeiskerta opettajalle, joka ottaa myös kertakävijöitä.', 'Kutsu tänään']
+      4: ['Ensimmäinen laulutunti', 'Lahja sille, joka hyräilee aina ja on sanonut haluavansa kokeilla laulutuntia.', ["elamys"], 'Varaa alkeiskerta opettajalle, joka ottaa myös kertakävijöitä.', 'Kutsu tänään'],
+      6: ['Oma kappale äänitysstudiossa', 'Tarjoa studiotunti saajalle, jolla on valmis kappale tai halu äänittää oma versio suosikistaan.', ["elamys"], 'Kysy, sisältyykö tuntiin äänittäjä ja saako valmiin tiedoston mukaan.', 'Kutsu tänään']
     },
     kirjat: {
       0: ['Kirjanvaihtoilta', 'Sopikaa, että kumpikin löytää hyllystään yhden kirjan toiselle. Kertokaa samalla, miksi valitsitte sen.', ["aineeton"], 'Valitse kirja, jonka uskallat luovuttaa myös pitkäksi aikaa.', 'Kutsu tänään'],
+      2: ['Kirjallinen yllätyspaketti', 'Kääri kaksi käytettyä kirjaa erikseen ja kirjoita kumpaankin kolme vihjettä. Anna saajan päättää, kumman hän avaa ensin.', ["esine"], 'Vältä tuplat pyytämällä kuva hyllystä tai valitsemalla tuntemattomampi teos.', 'Nouto, jos saatavilla'],
       4: ['Kuvitettu painos suosikkikirjasta', 'Etsi saajan lempikirjasta kovakantinen tai tekijän signeeraama painos.', ["esine"], 'Tarkista, onko kuvitettu painos eri kielellä kuin saajan oma kappale.', 'Nouto, jos saatavilla'],
-      5: ['Kirjansidontapaja', 'Kokeilkaa, miten paperiarkit muuttuvat omaksi muistikirjaksi.', ["elamys"], 'Kysy, sisältyvätkö paperi ja muut materiaalit hintaan.', 'Kutsu tänään']
+      5: ['Kirjansidontapaja', 'Kokeilkaa, miten paperiarkit muuttuvat omaksi muistikirjaksi.', ["elamys"], 'Kysy, sisältyvätkö paperi ja muut materiaalit hintaan.', 'Kutsu tänään'],
+      6: ['Kirjoituskurssi omalle tarinalle', 'Tarjoa viikonlopun kurssi tai osuus siitä saajalle, joka on puhunut novellin tai muistelman kirjoittamisesta.', ["elamys"], 'Selvitä ryhmän taso, kurssin työmäärä ja se, saako omasta tekstistä palautetta.', 'Kutsu tänään']
     },
     puutarha: {
       0: ['Kasteluapu lomalle', 'Tarjoudu käymään kasvien luona, kun saaja on reissussa. Myös parvekkeen ruukut voi ottaa mukaan sopimukseen.', ["aineeton"], 'Pyydä kasteluohjeet ja sovi avaimista ennen lähtöä.', 'Kutsu tänään'],
       3: ['Kimppu itse poimittuna', 'Etsi kukkapelto, jossa saa kerätä kukat itse. Tarjoa kimppu ja lähde mukaan.', ["elamys"], 'Kukkapellot ovat auki kausittain. Kysy myös, maksetaanko varresta vai kimpusta.', 'Kutsu tänään'],
+      4: ['Kukkasidontapaja', 'Varaa paikka työpajaan, jossa saaja tekee kauden kukista oman kimpun tai kranssin kotiin.', ["elamys"], 'Tarkista, sisältyvätkö kukat, välineet ja ohjaus samaan hintaan.', 'Kutsu tänään'],
       6: ['Lahjakortti taimistoon', 'Saaja voi käyttää kortin keväällä sellaiseen taimeen, jonka kasvuolot hän tuntee.', ["kortti"], 'Kortin olisi hyvä olla voimassa kasvukauden alkuun asti.', 'Sähköinen']
     },
     korut: {
       1: ['Korujen säilytysrulla omin käsin', 'Ompele kangaspalasta rulla, jossa ketjut ja korvakorut kulkevat erillään.', ["itse"], 'Tee kiinnitys pehmeästä materiaalista, joka ei naarmuta metallia.', 'Itse tehty'],
       3: ['Lasiriipus paikalliselta tekijältä', 'Katso pieni riipus, jonka värin saaja voisi yhdistää useampaan asuun.', ["esine"], 'Kevyt koru on mukavampi, jos ketju on ohut.', 'Nouto, jos saatavilla'],
-      4: ['Lempikorun kunnostus', 'Tarjoa vanhalle korulle uusi lukko, lyhennys tai puhdistus kultasepällä.', ["aineeton"], 'Kysy omistajan lupa ennen kuin viet arvokkaan korun liikkeeseen.', 'Kutsu tänään']
+      4: ['Lempikorun kunnostus', 'Tarjoa vanhalle korulle uusi lukko, lyhennys tai puhdistus kultasepällä.', ["aineeton"], 'Kysy omistajan lupa ennen kuin viet arvokkaan korun liikkeeseen.', 'Kutsu tänään'],
+      6: ['Hopeasormus omasta luonnoksesta', 'Tarjoa kultasepän ohjaama työpaja, jossa saaja tekee ja viimeistelee oman hopeasormuksensa.', ["elamys"], 'Kysy, kuuluuko hopea hintaan ja kenelle työpaja on tarkoitettu.', 'Kutsu tänään']
     },
     pelaaminen: {
       0: ['Kotiturnaus tutussa pelissä', 'Tee yksinkertainen kaavio ja pieni kiertopalkinto. Valitse peli, jota kaikki osaavat jo pelata.', ["itse","elamys"], 'Varaa myös tapa osallistua niille, jotka eivät halua kilpailla.', 'Itse tehty'],
       2: ['Yhteispeli kahdelle', 'Etsi yhteistyöpeli, jossa kumpikin tekee jotain omaa. Sopii peli-iltalahjaksi, jos pääsette pelaamaan yhdessä.', ["esine"], 'Selvitä, onnistuuko pelaaminen yhdellä laitteella vai tarvitsetteko kaksi kopiota.', 'Sähköinen'],
-      5: ['Ilta pelihallissa', 'Tarjoa pari tuntia flipperiä, ajopelejä ja yhteinen evästauko.', ["elamys"], 'Katso, maksetaanko pelikohtaisesti vai kerralla rajattomasta peliajasta.', 'Kutsu tänään']
+      5: ['Ilta pelihallissa', 'Tarjoa pari tuntia flipperiä, ajopelejä ja yhteinen evästauko.', ["elamys"], 'Katso, maksetaanko pelikohtaisesti vai kerralla rajattomasta peliajasta.', 'Kutsu tänään'],
+      7: ['Osuus toivottuun pelikonsoliin', 'Kootkaa kimppalahja konsoliin, josta saaja on jo puhunut. Merkitkää korttiin summa ja antakaa hänen valita malli.', ["esine"], 'Tarkista ennen ostamista, haluaako saaja levyaseman ja mitä pelejä hän aikoo pelata.']
     },
     vaatteet: {
       0: ['Lempivaatteelle huoltoilta', 'Ompele irtonainen nappi tai poista nukka lainatulla nukanpoistajalla. Anna omistajan valita vaate.', ["aineeton"], 'Noudata pesuohjetta ja kysy lupa ennen käsittelyä.', 'Kutsu tänään'],
       3: ['Itse kirjailtu kangaskassi', 'Valitse tukeva kassi ja kirjaile siihen saajan nimikirjaimet tai pieni kuva.', ["itse"], 'Pese ja silitä kassi ennen kirjontaa, jos kangas kutistuu pesussa.', 'Itse tehty'],
-      5: ['Lempikengät takaisin käyttöön', 'Tarjoa kuluneen parin huolto suutarilla, kun omistaja kertoo, mikä kengissä haittaa.', ["aineeton"], 'Pyydä arvio työn hinnasta ennen korjauksen tilaamista.', 'Kutsu tänään']
+      5: ['Lempikengät takaisin käyttöön', 'Tarjoa kuluneen parin huolto suutarilla, kun omistaja kertoo, mikä kengissä haittaa.', ["aineeton"], 'Pyydä arvio työn hinnasta ennen korjauksen tilaamista.', 'Kutsu tänään'],
+      6: ['Vintage-aarre hänen valitsemaltaan vuosikymmeneltä', 'Anna budjetti yhteen löytöön ja kiertäkää yhdessä liikkeet, joista saaja on puhunut.', ["elamys","esine"], 'Kysy, haluaako hän metsästää esimerkiksi nahkatakkia, juhlamekkoa vai bändipaitaa.', 'Kutsu tänään']
     },
     kauneus: {
+      1: ['Yksi väri seuraavaan juhlaan', 'Valitse kynsilakka saajan lempivärissä ja kirjoita korttiin, missä juhlassa sitä olisi hauska käyttää.', ["esine"], 'Tarkista, käyttääkö saaja tavallista lakkaa vai geelilakkaa.', 'Nouto, jos saatavilla'],
       2: ['Tuoksunäytteitä kokeiltavaksi', 'Poimi muutama pieni näyte sellaisista tuoksuperheistä, joista saaja jo pitää.', ["esine"], 'Jätä tuoksulahja väliin, jos voimakkaat hajut aiheuttavat saajalle oireita.', 'Nouto, jos saatavilla'],
-      4: ['Lahjakortti saajan omalle parturille', 'Jos saaja käy aina samalla tekijällä, kortti tuttuun paikkaan on helppo ottaa käyttöön.', ["elamys","kortti"], 'Varmista kortin voimassaoloaika ja sopiva summa tavalliselle käynnille.', 'Sähköinen']
+      4: ['Lahjakortti saajan omalle parturille', 'Jos saaja käy aina samalla tekijällä, kortti tuttuun paikkaan on helppo ottaa käyttöön.', ["elamys","kortti"], 'Varmista kortin voimassaoloaika ja sopiva summa tavalliselle käynnille.', 'Sähköinen'],
+      6: ['Oman tuoksun suunnittelupaja', 'Varaa tuoksuista innostuneelle paikka pajaan, jossa hän sekoittaa ja pullottaa oman tuoksunsa.', ["elamys"], 'Varmista, sisältyvätkö ohjaus ja kotiin vietävä pullo hintaan.', 'Kutsu tänään']
     },
     koti: {
+      1: ['Pieni taidevedos kotiseudulta', 'Katso paikallisen taiteilijan korttivedoksia tai museokaupan postikortteja. Valitse kuva, joka muistuttaa saajaa hänelle tärkeästä paikasta.', ["esine"], 'Poimi tavalliseen kehyskokoon sopiva vedos, jos annat mukaan kehyksen.', 'Nouto, jos saatavilla'],
       2: ['Kehystetty kuva saajan lempipaikasta', 'Tulosta oma kuva tutulta mökiltä, kotikadulta tai yhteiseltä reissulta. Lisää yksinkertainen kehys.', ["esine"], 'Vertaa kuvan mittasuhdetta kehykseen, ettei reunoilta leikkaannu tärkeää.', 'Nouto, jos saatavilla'],
       4: ['Kukkia kolmelle viikolle', 'Sovi, että viet saajalle pienen sesonkikimpun kolmena peräkkäisenä viikkona.', ["esine"], 'Varmista, sopivatko leikkokukat kotiin, jossa on eläimiä tai hajusteherkkä asukas.', 'Nouto, jos saatavilla'],
-      5: ['Astian maalaus keramiikkastudiolla', 'Valitkaa valmiiksi muotoiltu kippo tai lautanen ja maalatkaa siihen oma kuvio.', ["elamys"], 'Kysy, laskutetaanko astia ja maalausaika erikseen.', 'Kutsu tänään']
+      5: ['Astian maalaus keramiikkastudiolla', 'Valitkaa valmiiksi muotoiltu kippo tai lautanen ja maalatkaa siihen oma kuvio.', ["elamys"], 'Kysy, laskutetaanko astia ja maalausaika erikseen.', 'Kutsu tänään'],
+      6: ['Käsintehty tarjoiluvati juustoillalle', 'Valitse paikallisen keraamikon vati ja anna se ensimmäisellä kerralla täynnä saajan lempijuustoja.', ["esine","syotava"], 'Tarkista, että lasite soveltuu ruoalle ja vati mahtuu saajan kaappiin.']
     },
     lemmikit: {
       0: ['Yksi sovittu koiranulkoilutus', 'Tarjoudu hoitamaan tuttu iltalenkki ja sovi aika sekä reitti omistajan kanssa.', ["aineeton"], 'Sopii vain koiralle, jonka kanssa saat kuljettua turvallisesti.', 'Kutsu tänään'],
       3: ['Nuuskumatto', 'Jos koira etsii mielellään nameja, se voi saada matosta tekemistä sadekelin päiviksi.', ["esine"], 'Kysy omistajalta, käyttääkö koira mattoa rauhassa vai repiikö se kankaan palasiksi.', 'Nouto, jos saatavilla'],
-      5: ['Piirretty lemmikkimuotokuva', 'Tilaa kuva, johon tekijä saa malliksi omistajan suosikkiotoksen.', ["esine"], 'Tarkista toimitusaika ja sovi, kuuluuko hintaan kehys.']
+      5: ['Piirretty lemmikkimuotokuva', 'Tilaa kuva, johon tekijä saa malliksi omistajan suosikkiotoksen.', ["esine"], 'Tarkista toimitusaika ja sovi, kuuluuko hintaan kehys.'],
+      6: ['Kuvausretki lemmikin kanssa', 'Varaa eläimiin tottunut kuvaaja ja antakaa omistajan valita paikka, jossa lemmikki viihtyy.', ["elamys"], 'Kysy, montako viimeisteltyä kuvaa hintaan sisältyy.', 'Kutsu tänään']
     },
     kalastus: {
       0: ['Kalaretkien muistikirja', 'Tee pienestä vihkosta retkikirja ja jätä tilaa paikalle, säälle ja vesillä tehdyille havainnoille.', ["itse"], 'Ohutkin vihko säilyy reissussa, kun sen pakkaa kuivapussiin.', 'Itse tehty'],
       3: ['Polarisoivat lasit vesille', 'Lasit vähentävät veden pinnan häikäisyä. Sopii esimerkiksi rannalta heittävälle kalastajalle.', ["esine"], 'Polarisaatio ja UV-suoja ovat eri ominaisuuksia. Tarkista molemmat.', 'Nouto, jos saatavilla'],
-      4: ['Kelan huolto lahjaksi', 'Kysy paikallisesta huollosta arvio saajan käyttämälle kelalle ja tarjoa maksu, kun huolto on tarpeen.', ["kortti"], 'Kaikki huollot eivät ota kaikkia merkkejä. Tarkista malli ensin.', 'Kutsu tänään']
+      4: ['Kelan huolto lahjaksi', 'Kysy paikallisesta huollosta arvio saajan käyttämälle kelalle ja tarjoa maksu, kun huolto on tarpeen.', ["kortti"], 'Kaikki huollot eivät ota kaikkia merkkejä. Tarkista malli ensin.', 'Kutsu tänään'],
+      6: ['Oma viehe perinteisessä tekijäpajassa', 'Etsi ohjattu vaapunrakennuskurssi, jolla saaja pääsee maalaamaan ja viimeistelemään oman vieheensä.', ["elamys"], 'Varmista kurssin kesto, materiaalit ja kotiin vietävien vieheiden määrä.', 'Kutsu tänään']
     },
     askartelu: {
       0: ['Vapaa iltapäivä kesken olevalle työlle', 'Tarjoudu hoitamaan iltaruoka tai kauppareissu, jotta saaja saa viimeistellä oman projektinsa rauhassa.', ["aineeton"], 'Sopikaa aika, jolloin saaja haluaa oikeasti tehdä käsitöitä.', 'Kutsu tänään'],
       2: ['Tarvikkeet näkyvään paikkaukseen', 'Pakkaa paikkauslankaa, neula ja tilkku, jolla voi peittää reiän tarkoituksella näkyvästi.', ["esine"], 'Valitse langan paksuus vaatteen materiaalin mukaan.', 'Nouto, jos saatavilla'],
-      4: ['Linopainannan aloituspakkaus', 'Paketilla voi painaa ensimmäiset kortit tai pienet vedokset omasta kuviosta.', ["esine"], 'Katso, ovatko laatta, väri, tela ja työkalut kaikki mukana.', 'Nouto, jos saatavilla']
+      4: ['Linopainannan aloituspakkaus', 'Paketilla voi painaa ensimmäiset kortit tai pienet vedokset omasta kuviosta.', ["esine"], 'Katso, ovatko laatta, väri, tela ja työkalut kaikki mukana.', 'Nouto, jos saatavilla'],
+      6: ['Lasinpuhalluskokeilu', 'Anna paikka ohjattuun kokeiluun, jossa saaja pääsee osallistumaan oman lasiesineensä valmistukseen.', ["elamys"], 'Tarkista, mitä osallistuja pääsee tekemään itse ja milloin työ on noudettavissa.', 'Kutsu tänään']
     }
   };
 
@@ -429,6 +444,7 @@
   const typeFilter = document.querySelector('#gift-type');
   const todayNote = document.querySelector('#today-note');
   const priceNote = document.querySelector('#price-note');
+  const categoryNote = document.querySelector('#category-note');
   const emptyNote = document.querySelector('#result-empty');
   const clearType = document.querySelector('#clear-type');
   const moreButton = document.querySelector('#more-button');
@@ -448,33 +464,34 @@
   const favoritesFallback = document.querySelector('#favorites-fallback');
   const favoritesLink = document.querySelector('#favorites-link');
   const storageKey = 'lahjaideaamo.suosikit.v1';
+  const categoryLimit = 3;
   const query = new URLSearchParams(location.search);
   let selection;
   let rotation = 0;
-  let visibleCount = 3;
+  let expandedCount = 0;
   let lastSelection = [];
   let ideaCount = 0;
 
-  function makeIdea([title, text, types, note, , link], id, priceIndex, kind, mode) {
+  function makeIdea([title, text, types, note, , link], id, priceIndex, mode) {
     const [low, high] = priceRanges[priceIndex];
-    return {id, title, text, types, note, price: 'noin ' + low + '–' + high + ' €', tier: Math.floor(priceIndex / 2), kind, mode, link};
+    return {id, title, text, types, note, price: 'noin ' + low + '–' + high + ' €', tier: Math.floor(priceIndex / 2), mode, link};
   }
 
   // Idea IDs are shared in links. Keep each existing entry in the same slot.
   const generalIdeas = wildcard.map((group, tier) =>
     group.map((idea, index) => makeIdea(
       idea, 'yleinen-' + tier + '-' + index, tier * 2 + index % 2,
-      'Yllätysidea', quickWildcard[tier][index]
+      quickWildcard[tier][index]
     ))
   );
   const themedIdeas = Object.fromEntries(Object.entries(catalog).map(([interest, group]) => [
     interest,
     [
       ...group.items.map((idea, index) => makeIdea(
-        idea, interest + '-' + index, index, 'Harrastukseen', quickCatalog[interest]?.[index]
+        idea, interest + '-' + index, index, quickCatalog[interest]?.[index]
       )),
       ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
-        idea, interest + '-lisa-' + slot, Number(slot), 'Harrastukseen', idea[4]
+        idea, interest + '-lisa-' + slot, Number(slot), idea[4]
       ))
     ]
   ]));
@@ -498,26 +515,28 @@
     return [...ideas.slice(start), ...ideas.slice(0, start)];
   }
 
-  function selectIdeas({interest, budget, today, type, recipient}, offset) {
+  function ideaPools({interest, budget, today, type, recipient}) {
     const tier = bands.indexOf(budget);
-    const matches = idea => (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type));
+    const matches = idea => idea.tier === tier && (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type));
+    const theme = themedIdeas[interest];
     if (recipientIdeas[recipient]) {
-      const pool = recipientIdeas[recipient].filter(idea => idea.tier === tier && matches(idea));
-      const theme = themedIdeas[interest];
-      if (!theme) return rotateIdeas(pool, offset);
-      const targeted = pool.filter(idea => theme.includes(idea));
-      const other = pool.filter(idea => !theme.includes(idea));
-      return [...rotateIdeas(targeted, offset), ...rotateIdeas(other, offset)];
+      const pool = recipientIdeas[recipient].filter(matches);
+      const targeted = theme ? pool.filter(idea => theme.includes(idea)) : [];
+      if (theme && targeted.length < categoryLimit && ['kumppani', 'ystava', 'vanhempi'].includes(recipient)) {
+        targeted.push(...theme.filter(idea => !targeted.includes(idea) && matches(idea)).slice(0, categoryLimit - targeted.length));
+      }
+      return {
+        targeted,
+        other: theme ? pool.filter(idea => !theme.includes(idea)) : pool
+      };
     }
 
     const general = generalIdeas[tier].filter(matches);
-    const ordered = rotateIdeas(general, offset);
-    if (interest === 'yllata' && !type) return ordered;
-
-    const groups = interest === 'yllata' ? Object.values(themedIdeas) : [themedIdeas[interest]];
-    const targeted = groups.flat().filter(idea => idea.tier === tier && matches(idea));
-
-    return [...targeted.slice(0, 2), ...ordered.slice(0, 1), ...targeted.slice(2), ...ordered.slice(1)];
+    if (theme) return {targeted: theme.filter(matches), other: general};
+    return {
+      targeted: [],
+      other: type ? [...Object.values(themedIdeas).flat().filter(matches), ...general] : general
+    };
   }
 
   function selectionUrl() {
@@ -531,9 +550,8 @@
     else url.searchParams.delete('tyyppi');
     if (selection.today) url.searchParams.set('tanaan', '1');
     else url.searchParams.delete('tanaan');
-    if (rotation) url.searchParams.set('vaihto', String(rotation));
-    else url.searchParams.delete('vaihto');
-    if (visibleCount > 3) url.searchParams.set('maara', String(visibleCount));
+    url.searchParams.set('vaihto', String(rotation));
+    if (expandedCount) url.searchParams.set('maara', String(lastSelection.length));
     else url.searchParams.delete('maara');
     return url;
   }
@@ -606,14 +624,22 @@
 
   function render() {
     const {interest, budget, today, type, recipient} = selection;
-    const ideas = selectIdeas(selection, rotation);
+    const {targeted, other} = ideaPools(selection);
+    const hasCategory = interest !== 'yllata';
+    const alternatives = rotateIdeas(other, rotation);
+    const surprise = hasCategory ? alternatives[0] : undefined;
+    const firstIdeas = targeted.slice(0, categoryLimit);
+    if (surprise) firstIdeas.push(surprise);
+    const ideas = hasCategory
+      ? [...firstIdeas, ...targeted.slice(categoryLimit), ...alternatives.slice(1)]
+      : alternatives;
+    const initialCount = hasCategory ? firstIdeas.length : categoryLimit + 1;
     ideaCount = ideas.length;
-    visibleCount = Math.min(visibleCount, ideaCount);
-    lastSelection = ideas.slice(0, visibleCount);
+    lastSelection = ideas.slice(0, Math.max(initialCount, expandedCount));
     if (!ideaCount) title.textContent = 'Tällä rajauksella ei löytynyt ideoita';
+    else if (hasCategory && !targeted.length) title.textContent = 'Muita lahjaideoita';
     else if (recipient) title.textContent = 'Lahjaideoita ' + recipientLabels[recipient];
     else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita alkuun';
-    else if (!ideas.some(idea => idea.kind === 'Harrastukseen')) title.textContent = 'Muita lahjaideoita';
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
     const interestLabel = recipient && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
     kicker.textContent = [interestLabel, budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
@@ -624,9 +650,10 @@
       finderGuide.textContent = guide[1] + ' →';
     }
     grid.innerHTML = lastSelection.map(idea => {
-      const otherIdea = interest !== 'yllata' && (recipient ? !themedIdeas[interest].includes(idea) : idea.kind === 'Yllätysidea');
-      const label = [today && idea.mode, otherIdea && (recipient ? 'Muu lahjaidea' : idea.kind)].filter(Boolean).join(' · ');
-      return '<article class="result-card">' +
+      const isSurprise = idea === surprise;
+      const otherIdea = hasCategory && !targeted.includes(idea);
+      const label = [isSurprise ? 'Yllätysidea' : otherIdea && 'Muu lahjaidea', today && idea.mode].filter(Boolean).join(' · ');
+      return '<article class="result-card' + (isSurprise ? ' result-card--surprise' : '') + '">' +
         '<div class="result-copy">' + (label ? '<p class="result-label">' + label + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3><p>' + idea.text + '</p>' +
           '<p class="idea-check">' + idea.note + '</p>' + shoppingLink(idea) +
@@ -634,18 +661,20 @@
         '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
       '</article>';
     }).join('');
-    shuffleButton.textContent = recipient || interest === 'yllata' ? 'Vaihda ehdotuksia' : 'Vaihda yllätysidea';
-    shuffleButton.hidden = today || Boolean(type) || ideaCount <= 3;
+    shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
+    shuffleButton.hidden = other.length < 2;
+    categoryNote.hidden = !hasCategory || !ideaCount || targeted.length >= categoryLimit;
     clearType.hidden = !type;
     emptyNote.hidden = Boolean(ideaCount);
     todayNote.hidden = !today || !ideaCount;
     priceNote.hidden = !ideaCount;
-    moreButton.hidden = visibleCount >= ideaCount;
+    moreButton.hidden = lastSelection.length >= ideaCount;
     allIdeasNote.hidden = !ideaCount || !moreButton.hidden;
     copyButton.hidden = !ideaCount;
     copyButton.textContent = copyLabel;
     copyFallback.hidden = true;
     status.textContent = '';
+    return surprise;
   }
 
   function updateFilters() {
@@ -654,18 +683,18 @@
       interest: data.get('interest'), budget: Number(data.get('budget')),
       type: data.get('type'), today: data.get('today') === '1', recipient: data.get('recipient')
     };
-    rotation = 0;
-    visibleCount = 3;
+    rotation = Math.floor(Math.random() * ideaPools(selection).other.length);
+    expandedCount = 0;
     render();
     const url = selectionUrl();
     url.hash = 'tulokset';
     history.replaceState(null, '', url);
-    status.textContent = ideaCount ? title.textContent + '. Näytetään ' + visibleCount + ' ideaa.' : title.textContent + '.';
+    status.textContent = ideaCount ? title.textContent + '. Näytetään ' + lastSelection.length + ' ideaa.' : title.textContent + '.';
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (visibleCount !== 3) updateFilters();
+    if (expandedCount) updateFilters();
     title.focus({preventScroll: true});
     results.scrollIntoView();
   });
@@ -678,21 +707,20 @@
   });
 
   shuffleButton.addEventListener('click', () => {
-    const extraCount = selection.recipient ? ideaCount : generalIdeas[bands.indexOf(selection.budget)].length;
-    rotation = (rotation + 1) % extraCount;
-    render();
+    const count = ideaPools(selection).other.length;
+    rotation = (rotation + 1 + Math.floor(Math.random() * (count - 1))) % count;
+    const surprise = render();
     history.replaceState(null, '', selectionUrl());
-    const surprise = lastSelection.find(idea => idea.kind === 'Yllätysidea');
-    status.textContent = selection.recipient || !surprise ? 'Lahjaehdotukset vaihtuivat.' : 'Uusi yllätysidea: ' + surprise.title;
+    status.textContent = surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
   });
 
   moreButton.addEventListener('click', () => {
-    const previousCount = visibleCount;
-    visibleCount = Math.min(visibleCount + 3, ideaCount);
+    const previousCount = lastSelection.length;
+    expandedCount = previousCount + 3;
     render();
     history.replaceState(null, '', selectionUrl());
     grid.querySelectorAll('h3')[previousCount]?.focus();
-    status.textContent = 'Näytetään ' + visibleCount + ' ideaa. ' +
+    status.textContent = 'Näytetään ' + lastSelection.length + ' ideaa. ' +
       (moreButton.hidden ? allIdeasNote.textContent : '');
   });
 
@@ -746,10 +774,11 @@
 
   selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
   const offset = Number(query.get('vaihto'));
-  const extraCount = recipient ? selectIdeas(selection, 0).length : generalIdeas[bands.indexOf(budget)].length;
-  rotation = !selection.today && !selection.type && Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+  const extraCount = ideaPools(selection).other.length;
+  if (!query.has('aihe') && !query.has('vaihto')) rotation = Math.floor(Math.random() * extraCount);
+  else if (Number.isInteger(offset) && offset >= 0 && offset < extraCount) rotation = offset;
   const requestedCount = Number(query.get('maara'));
-  if (Number.isSafeInteger(requestedCount) && requestedCount > 3) visibleCount = requestedCount;
+  if (Number.isSafeInteger(requestedCount) && requestedCount > 0) expandedCount = requestedCount;
   render();
   form.hidden = false;
   results.hidden = false;

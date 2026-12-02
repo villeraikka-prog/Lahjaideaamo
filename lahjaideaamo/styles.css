@@ -128,11 +128,12 @@ body:has(> .guide-main) > .topbar { background: var(--ink); color: var(--hero-in
 #results-kicker { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .shuffle-button, .save-idea { min-height: 44px; padding: 6px 10px; border: 1px solid var(--blue); border-radius: 2px; background: transparent; color: var(--blue); font-size: 13px; font-weight: 750; cursor: pointer; }
 .shuffle-button:hover, .save-idea:hover { background: var(--panel); }
-#idea-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+#idea-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .result-card {
   display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   min-width: 0; padding: 15px; border: 1px solid var(--line); background: var(--surface);
 }
+.result-card--surprise { background: var(--panel); }
 .result-card h3 { margin: 0 0 6px; font: 400 clamp(25px, 2.8vw, 34px)/1.02 var(--display); letter-spacing: -.016em; overflow-wrap: anywhere; }
 .result-card p { margin: 0; color: var(--ink); line-height: 1.45; font-size: 14px; }
 .result-card .result-label { margin: 0 0 3px; color: var(--blue); font-size: 12px; font-weight: 750; }
@@ -246,6 +247,10 @@ body:has(> .guide-main) > .topbar .nav-pill { border-color: var(--hero-line); bo
 .guide-faq details { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .guide-faq summary { font-weight: 700; cursor: pointer; }
 .guide-faq details p { color: var(--muted); font-size: 15px; }
+
+@media (min-width: 1000px) {
+  #idea-results { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 @media (max-width: 760px) {
   .wrap { width: min(100% - 34px, 580px); }
