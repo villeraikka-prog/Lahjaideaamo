@@ -226,6 +226,26 @@
       ['Festivaaliviikonloppu kahdelle', 'Valitse artisti, jonka saaja haluaa nähdä, ja kokoa sen ympärille liput ja yöpyminen.', ["elamys"], 'Varmista päivät ja lipputyyppi ennen ostoa. Tarkista myös ikäraja.']
     ]
   ];
+  const comparedCatalog = {
+    elamykset: {
+      filmikuvausretki: [4, ['Filmikuvausretki Kodak FunSaverilla', 'Anna 27 ruudun kertakäyttökamera ja valitse kolme kuvaushaastetta. Katsokaa retken kuvat yhdessä, kun filmi on kehitetty.', ["esine","elamys"], 'Varaa rahaa myös kehitykseen ja skannaukseen. Vertailusta löytyy alle 50 euron vaihtoehto koko lahjalle.', undefined, {
+        label: 'Vertaa kameran, toimituksen ja kehityksen hintaa',
+        url: '/syntymapaivalahja-aikuiselle/#filmikuvaus-hintavertailu'
+      }, [41, 44]]]
+    },
+    kahvi: {
+      mutteripannu: [4, ['Mutteripannu ja italialainen kahviaamu', 'Pakkaa Bialetti Moka Express 3TZ:n mukaan pieni pussi sopivaksi jauhettua kahvia. Sopikaa ensimmäinen aamukahvi yhdessä.', ["esine"], 'Alumiinipannu tarvitsee induktioliedellä sovitinlevyn. Kolme kuppia tarkoittaa pieniä mokkakuppeja.', undefined, {
+        label: 'Vertaa mutteripannun hintoja ja toimitusta',
+        url: '/lahja-kahvin-ystavalle/#mutteripannu-hintavertailu'
+      }, [42, 48]]]
+    },
+    askartelu: {
+      jaateloauto: [4, ['Rolife-jäätelöauto koottavaksi', 'Rakenna puinen jäätelöauto tötterökyltteineen. Sopii lahjaksi, jos saaja nauttii pikkutarkasta puuhasta ja haluaa valmiin mallin hyllyyn.', ["esine"], 'Vertailussa hinta jäi alle 50 euroon vain HH PLUS -jäsenenä. Tarkista myyjä ja toimituskulut.', undefined, {
+        label: 'Vertaa jäätelöauton hintoja ja toimitusta',
+        url: '/lahja-kasityoharrastajalle/#jaateloauto-hintavertailu'
+      }, [49, 55]]]
+    }
+  };
   const premiumCatalog = {
     askartelu: [
       [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.']],
@@ -457,21 +477,21 @@
     kumppani: `
       yleinen-0-0 yleinen-0-1 ruoka-lisa-1 musiikki-0 korut-0 kauneus-0 lemmikit-lisa-0 elamykset-0 retkeily-1
       yleinen-1-2 yleinen-1-0 elamykset-3 koti-lisa-2 korut-lisa-3 lautapelit-lisa-2 retkeily-3 ruoka-lisa-3 pelaaminen-lisa-2
-      yleinen-2-4 yleinen-2-5 yleinen-2-3 musiikki-5 koti-lisa-4 kirjat-lisa-4 vaatteet-lisa-5 retkeily-5 elamykset-5 pelaaminen-lisa-4
+      yleinen-2-4 yleinen-2-5 yleinen-2-3 musiikki-5 koti-lisa-4 kirjat-lisa-4 vaatteet-lisa-5 retkeily-5 elamykset-5 pelaaminen-lisa-4 elamykset-filmikuvausretki kahvi-mutteripannu askartelu-jaateloauto
       yleinen-3-1 yleinen-3-5 yleinen-3-3 ruoka-7 kauneus-7 korut-6 elamykset-7 retkeily-lisa-7 yleinen-3-4
       yleinen-4-5 yleinen-4-7 yleinen-4-0 yleinen-4-1 elamykset-premium-2 askartelu-premium-0 koti-premium-0 koti-premium-1
     `,
     ystava: `
       yleinen-0-5 yleinen-0-7 retkeily-1 retkeily-lisa-0 ruoka-lisa-1 kirjat-lisa-0 liikunta-lisa-0 musiikki-lisa-0 lautapelit-lisa-0 lemmikit-lisa-0 kalastus-lisa-0
       yleinen-1-4 yleinen-1-7 retkeily-2 retkeily-lisa-2 retkeily-lisa-3 ruoka-lisa-3 musiikki-3 elamykset-2 liikunta-lisa-3 askartelu-lisa-2 pelaaminen-lisa-2 kahvi-lisa-2 vaatteet-lisa-3
-      yleinen-2-1 yleinen-2-4 yleinen-2-6 retkeily-5 retkeily-lisa-5 musiikki-lisa-4 kirjat-lisa-5 lemmikit-lisa-5 pelaaminen-lisa-5 kahvi-5 kalastus-lisa-4 askartelu-lisa-4 pelaaminen-lisa-4
+      yleinen-2-1 yleinen-2-4 yleinen-2-6 retkeily-5 retkeily-lisa-5 musiikki-lisa-4 kirjat-lisa-5 lemmikit-lisa-5 pelaaminen-lisa-5 kahvi-5 kalastus-lisa-4 askartelu-lisa-4 pelaaminen-lisa-4 elamykset-filmikuvausretki kahvi-mutteripannu askartelu-jaateloauto
       yleinen-3-7 yleinen-3-5 yleinen-3-4 yleinen-3-2 ruoka-6 retkeily-lisa-7 elamykset-lisa-7 liikunta-lisa-7 lautapelit-lisa-7 kalastus-7
       yleinen-4-4 yleinen-4-7 yleinen-4-1 yleinen-4-6 askartelu-premium-2 pelaaminen-premium-2 koti-premium-0 koti-premium-1
     `,
     vanhempi: `
       yleinen-0-6 yleinen-0-3 kahvi-1 puutarha-lisa-0 ruoka-0 kirjat-0 retkeily-lisa-0 musiikki-0 kalastus-lisa-0 lemmikit-lisa-0
       yleinen-1-6 yleinen-1-0 yleinen-1-7 koti-lisa-2 ruoka-3 puutarha-lisa-3 kirjat-3 kahvi-lisa-2 retkeily-2 kalastus-lisa-3
-      yleinen-2-5 yleinen-2-3 yleinen-2-6 yleinen-2-7 koti-lisa-4 puutarha-5 kirjat-4 kahvi-5 elamykset-5 kalastus-lisa-4 retkeily-lisa-4
+      yleinen-2-5 yleinen-2-3 yleinen-2-6 yleinen-2-7 koti-lisa-4 puutarha-5 kirjat-4 kahvi-5 elamykset-5 kalastus-lisa-4 retkeily-lisa-4 elamykset-filmikuvausretki kahvi-mutteripannu askartelu-jaateloauto
       yleinen-3-4 yleinen-3-6 yleinen-3-1 ruoka-lisa-6 puutarha-lisa-6 elamykset-lisa-7 askartelu-7 kalastus-7 retkeily-6
       yleinen-4-0 yleinen-4-2 yleinen-4-5 yleinen-4-6 elamykset-premium-2 kalastus-premium-0 koti-premium-0 koti-premium-1
     `,
@@ -485,14 +505,14 @@
     teini: `
       pelaaminen-lisa-0 pelaaminen-1 musiikki-lisa-0 askartelu-1 yleinen-0-5 liikunta-lisa-0 lautapelit-1 retkeily-lisa-0 korut-1
       musiikki-lisa-3 pelaaminen-lisa-2 pelaaminen-3 liikunta-lisa-3 elamykset-lisa-2 askartelu-3 retkeily-lisa-3 kirjat-3 korut-lisa-3
-      pelaaminen-lisa-4 pelaaminen-lisa-5 musiikki-5 musiikki-lisa-4 liikunta-lisa-4 koti-lisa-5 kirjat-lisa-4 askartelu-lisa-4 retkeily-lisa-5 yleinen-2-2
+      pelaaminen-lisa-4 pelaaminen-lisa-5 musiikki-5 musiikki-lisa-4 liikunta-lisa-4 koti-lisa-5 kirjat-lisa-4 askartelu-lisa-4 retkeily-lisa-5 yleinen-2-2 elamykset-filmikuvausretki askartelu-jaateloauto
       yleinen-3-3 yleinen-3-2 musiikki-6 pelaaminen-6 retkeily-6 elamykset-lisa-7 lautapelit-lisa-6 yleinen-3-7
       pelaaminen-premium-0 pelaaminen-premium-1 pelaaminen-premium-2 elamykset-premium-1 yleinen-4-4 yleinen-4-7
     `,
     tyokaveri: `
       yleinen-0-7 kahvi-1 kahvi-lisa-1 ruoka-0 yleinen-0-2 puutarha-0 askartelu-1 retkeily-lisa-1
       yleinen-1-7 ruoka-3 kahvi-lisa-2 kahvi-lisa-3 koti-3 retkeily-2 puutarha-2 kirjat-3 yleinen-1-4
-      yleinen-2-0 yleinen-2-6 kahvi-lisa-5 kahvi-5 ruoka-4 elamykset-5 kirjat-5 askartelu-5 puutarha-5
+      yleinen-2-0 yleinen-2-6 kahvi-lisa-5 kahvi-5 ruoka-4 elamykset-5 kirjat-5 askartelu-5 puutarha-5 kahvi-mutteripannu
       yleinen-3-4 yleinen-3-2 ruoka-lisa-6 puutarha-lisa-6 kahvi-lisa-7 yleinen-3-7 elamykset-lisa-6
       yleinen-4-0 yleinen-4-6 elamykset-premium-2 askartelu-premium-2
     `
@@ -554,6 +574,9 @@
     [
       ...group.items.map((idea, index) => makeIdea(
         idea, interest + '-' + index, index, quickCatalog[interest]?.[index]
+      )),
+      ...Object.entries(comparedCatalog[interest] || {}).map(([slug, [slot, idea]]) => makeIdea(
+        idea, interest + '-' + slug, slot, idea[4]
       )),
       ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
         idea, interest + '-lisa-' + slot, Number(slot), idea[4]
