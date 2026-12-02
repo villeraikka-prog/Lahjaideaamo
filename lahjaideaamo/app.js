@@ -868,7 +868,7 @@
 
   function ideaLink(idea) {
     if (!idea.link) return '';
-    const rel = idea.link.sponsored ? ' rel="sponsored"' : '';
+    const rel = idea.link.sponsored ? ' rel="sponsored" aria-label="' + idea.link.label + ' (mainoslinkki)"' : '';
     return '<p class="shopping-option"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
       '"' + rel + '>' + idea.link.label + '<span aria-hidden="true"> ↗</span></a>' +
       (idea.link.sponsored ? '<small>Mainoslinkki</small>' : '') + '</p>';
@@ -1149,9 +1149,15 @@
   async function copyContent(text, button, label, liveStatus, fallback, field) {
     try {
       await navigator.clipboard.writeText(text);
+      fallback.hidden = true;
       button.textContent = label;
       liveStatus.textContent = label;
     } catch {
+      button.textContent = button === copyButton ? copyLabel : 'Kopioi listan linkki';
+      fallback.querySelector('label').textContent = button === copyButton
+        ? 'Automaattinen kopiointi ei onnistunut. Kopioi teksti tästä.'
+        : 'Automaattinen kopiointi ei onnistunut. Kopioi listan linkki tästä.';
+      liveStatus.textContent = '';
       field.value = text;
       fallback.hidden = false;
       field.focus();
