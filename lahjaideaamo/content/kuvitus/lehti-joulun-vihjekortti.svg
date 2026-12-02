@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="t d">
+<title id="t">Vihje viivästyneestä joululahjasta</title><desc id="d">Kortti antaa peli-iltaan liittyvän vihjeen ja kertoo, kuka tuo paketin.</desc>
+<style>text{font-family:Georgia,serif;fill:#493632}.date{font:600 16px Arial,sans-serif;letter-spacing:1px}</style>
+<rect width="600" height="300" fill="#ced7c8"/>
+<g transform="rotate(-10 260 155)"><path d="m78 140 144-102 146 99v125H78z" fill="#ae615c"/><path d="m78 140 145 79 145-82v125H78z" fill="#914c4b"/><path d="m78 262 132-98q12-8 26 0l132 98" fill="#b77368"/></g>
+<g transform="rotate(5 347 157)"><rect x="163" y="46" width="366" height="200" rx="3" fill="#45483c" opacity=".14"/><rect x="158" y="40" width="366" height="200" rx="3" fill="#fff4dd"/>
+<text x="185" y="78" class="date" fill="#774c43">JOULUAATTONA</text><text x="184" y="128" font-size="32" font-style="italic">Vihje: peli-ilta.</text><path d="M186 146h258" stroke="#cdbb9e" stroke-width="1.5"/><text x="185" y="178" font-size="23">Tuon paketin,</text><text x="185" y="207" font-size="23">kun se saapuu.</text>
+<g transform="translate(453 158) rotate(12)"><rect x="0" y="1" width="40" height="40" rx="6" fill="#527462"/><g fill="#fff4dd"><circle cx="10" cy="12" r="3"/><circle cx="20" cy="22" r="3"/><circle cx="30" cy="32" r="3"/></g></g></g>
+</svg>

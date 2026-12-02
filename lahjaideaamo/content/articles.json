@@ -55,5 +55,23 @@
     "hero_image_url": "/lehti-kortti.jpg",
     "hero_image_alt": "Onnittelukortissa on paikka nimelle, yhteiselle muistolle ja terveisille.",
     "category": "juhlat"
+  },
+  {
+    "slug": "joululahjat-kahteen-osoitteeseen",
+    "title": "Joululahjat kahteen osoitteeseen – mitä pakataan ja kuka vie?",
+    "meta_description": "Yksi junamatka, kaksi joulukotia ja lapsi mukana molemmissa. Katso esimerkkilista paketeista, kuljettajista ja siitä, mikä odottaa jo perillä.",
+    "published_at": "2026-12-02T14:09:21.882Z",
+    "hero_image_url": "/lehti-joulukassit.jpg",
+    "hero_image_alt": "Kaksi lahjakassia on merkitty avaamispaikan mukaan: Turku 24.12. ja Salo 25.12.",
+    "category": "kaytanto"
+  },
+  {
+    "slug": "mita-korttiin-kun-lahja-myohastyy",
+    "title": "Mitä joulukorttiin kirjoitetaan, jos lahja myöhästyy?",
+    "meta_description": "Poimi valmis korttiteksti, kun joululahja on matkalla, tilaus peruuntui tai lahja on vielä hankkimatta. Mukana vihje yllätyslahjaan ja tervehdys lapselle.",
+    "published_at": "2026-12-02T14:09:21.882Z",
+    "hero_image_url": "/lehti-joulun-vihjekortti.jpg",
+    "hero_image_alt": "Joulukortissa on kaksi riviä: vihje peli-illasta ja lupaus tuoda paketti perille.",
+    "category": "kaytanto"
   }
 ]

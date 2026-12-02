@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="t d">
+<title id="t">Kaksi kassia kahteen joulukotiin</title><desc id="d">Turun kassissa on peli ja kahvi, Salon pienemmässä kassissa lapaset.</desc>
+<style>text{font-family:Georgia,serif;fill:#493632}.date{font:600 16px Arial,sans-serif;letter-spacing:1px}</style>
+<rect width="600" height="300" fill="#e1d4bb"/><path d="M0 250Q140 225 315 249T600 236v64H0z" fill="#cbbda3"/>
+<g transform="rotate(-4 187 150)"><path d="M86 120l26-20h167l25 21-5 137H84z" fill="#476655"/><path d="m279 100 25 21-5 137-19-13z" fill="#304d42"/>
+<g transform="rotate(-8 157 100)"><rect x="123" y="52" width="102" height="76" rx="3" fill="#ead9ac"/><path d="M164 52h12v76h-12z" fill="#9e5753"/><path d="M123 78h102v9H123z" fill="#9e5753"/></g>
+<path d="m219 66 40 4-6 55-42-3z" fill="#a76b4e"/><path d="m221 75 36 4" stroke="#f1dfb7" stroke-width="3"/><path d="M85 119h195v139H85z" fill="#537664"/><path d="M132 134V90a38 38 0 0 1 76 0v44" fill="none" stroke="#344d42" stroke-width="6"/>
+<rect x="122" y="154" width="116" height="77" rx="3" fill="#fff3d8"/><text x="180" y="190" font-size="32" text-anchor="middle">Turku</text><text x="180" y="215" class="date" text-anchor="middle">24.12.</text></g>
+<g transform="rotate(5 415 165)"><rect x="371" y="101" width="109" height="69" rx="4" fill="#efe6cd"/><path d="M418 101h11v67h-11z" fill="#ad7c60"/><path d="m336 143 17-11h146l15 12-4 107H336z" fill="#865753"/><path d="M336 144h158v106H336z" fill="#a56761"/><path d="M366 151v-41a32 32 0 0 1 64 0v41" fill="none" stroke="#6e4946" stroke-width="6"/><rect x="364" y="166" width="99" height="65" rx="3" fill="#fff3d8"/><text x="414" y="197" font-size="30" text-anchor="middle">Salo</text><text x="414" y="220" class="date" text-anchor="middle">25.12.</text></g>
+</svg>
