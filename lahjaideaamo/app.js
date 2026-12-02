@@ -232,6 +232,12 @@
     ]
   ];
   const comparedCatalog = {
+    liikunta: {
+      boulderointi: [4, ['Boulderointikokeilu kahdelle', 'Anna kutsu matalille kiipeilyseinille. Aloittakaa helpoimmista reiteistä ja poimikaa lopuksi yksi, jota kokeilette vielä yhdessä.', ["elamys"], 'Kalasataman vertailussa 44 € kahdelta vuokrakenkineen. Katso oman salin hinnasto ja perehdytys.', 'Kutsu tänään', {
+        label: 'Katso hinnat ja ohjeet ensimmäiselle kerralle',
+        url: '/lahja-urheilijalle/#boulderointi'
+      }, [36, 44]]]
+    },
     elamykset: {
       filmikuvausretki: [4, ['Filmikuvausretki Kodak FunSaverilla', 'Anna 27 ruudun kertakäyttökamera ja valitse kolme kuvaushaastetta. Katsokaa retken kuvat yhdessä, kun filmi on kehitetty.', ["esine","elamys"], 'Hinta sisältää kameran toimituksen sekä kehityksen ja skannauksen liikkeessä. Foto-Forman kameralla yhteensä 43,90 € ilman jäsenyyttä.', undefined, {
         label: 'Vertaa kameran, toimituksen ja kehityksen hintaa',
@@ -314,6 +320,7 @@
       }],
       0: ['Frisbeegolf lainakiekoilla', 'Kysy kirjastosta tai kaverilta lainakiekkoja ja vie saaja helpon radan ensimmäisille väylille.', ["elamys"], 'Palauttakaa lainat ajallaan. Merkitse kiekot niin, ettei niitä sekoita omiinsa.', 'Kutsu tänään'],
       3: ['Sulkapallovuoro kahdelle', 'Varaa tunti ja tuo pari palloa mukana. Loppuun voi jättää vartin vapaata läpsyttelyä.', ["elamys"], 'Laske vuoron lisäksi vuokramailat, jos omia ei ole.', 'Kutsu tänään'],
+      5: ['Starttipaikka kisaan ja omat huoltojoukot', 'Maksa ilmoittautuminen saajan toivomaan juoksu- tai pyöräilytapahtumaan. Tee kannustuskyltti ja hoida eväät maalissa.', ["elamys"], 'Sopikaa matka ja päivä ennen maksua. Laske mukaan mahdolliset matkat ja maksullinen ajanotto.', 'Kutsu tänään', {label: 'Katso kisalahjan vinkit', url: '/lahja-urheilijalle/#juoksija'}],
       7: ['Melonnan alkeiskurssi', 'Valitse rauhallisella vedellä järjestettävä kurssi ja ehdota kahta sopivaa päivää.', ["elamys"], 'Katso uimataitovaatimus ja varmista, että liivit ja muut varusteet saa paikan päältä.', 'Kutsu tänään']
     },
     kahvi: [
