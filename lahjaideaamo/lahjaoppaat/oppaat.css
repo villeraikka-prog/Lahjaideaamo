@@ -41,6 +41,9 @@
   .hub-section { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 760px) {
+  /* Keep the header in the same row while the narrower brand font loads. */
+  body > .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .topbar .brand { font-size: 27px; }
   .hub-heading { display: block; margin-block: 12px; }
   .hub-heading p { margin: 6px 0 0; font-size: 15px; }
   .hub-features { grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 12px 8px; }
@@ -66,4 +69,7 @@
   .hub-list li:nth-child(2) { border-top: 1px solid var(--line); }
   .hub-list li > a:first-child { align-content: center; min-height: 44px; }
   .hub-section { padding-block: 18px; }
+}
+@media (max-width: 365px) {
+  body > .topbar { grid-template-columns: 1fr; gap: 0; padding-block: 6px; }
 }
