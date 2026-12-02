@@ -12,6 +12,12 @@ function page({ title, path, description, content, article }) {
   const canonical = siteOrigin + path;
   const type = article ? 'article' : 'website';
   const image = article?.image ? new URL(article.image, siteOrigin).href : cover;
+  const crumbs = [{ name: 'Etusivu', item: siteOrigin + '/' }, { name: 'Artikkelit', item: siteOrigin + '/blog/' }];
+  if (article) crumbs.push({ name: title, item: canonical });
+  const breadcrumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb }))
+  };
   const schema = article ? {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     mainEntityOfPage: canonical, inLanguage: article.lang, image, datePublished: article.date,
@@ -37,6 +43,7 @@ function page({ title, path, description, content, article }) {
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/blog.css">
   <script defer src="/web-analytics.js"></script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumb).replaceAll('<', '\\u003c')}</script>
   ${schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>' : ''}
 </head>
 <body>
@@ -93,13 +100,15 @@ function blogPost(article, others) {
   const image = article.image && article.showHero !== false
     ? '<img class="blog-image" src="' + html(article.image) + '" alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
     : '';
+  const lead = article.body.match(/^<p\b[^>]*>[\s\S]*?<\/p>/i)?.[0] ?? '';
   return page({
     path: blogPath(article.slug), title: article.title, description: article.description, article,
     content: `${trail(article)}
     <article class="blog-post">
       <header class="guide-hero"><h1>${html(article.title)}</h1><p class="guide-date"><a href="/blog/#${group[0]}">${group[1]}</a> · ${article.modified ? 'Päivitetty ' + dateLine(article.modified) : 'Julkaistu ' + dateLine(article.date)}</p></header>
+      ${lead ? '<div class="blog-lead">' + lead + '</div>' : ''}
       ${image}
-      <div class="blog-prose">${article.body}</div>
+      <div class="blog-prose">${article.body.slice(lead.length)}</div>
     </article>
     <nav class="blog-post-links" aria-label="Lisää luettavaa">${related}<a href="/blog/">Kaikki artikkelit</a></nav>`
   });

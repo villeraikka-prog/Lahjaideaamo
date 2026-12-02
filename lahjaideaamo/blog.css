@@ -43,3 +43,11 @@
 .blog-section .blog-card img { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 2 / 1; }
 .blog-section h3 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); line-height: 1.14; }
 .blog-post .blog-image { max-width: 52rem; margin-inline: auto; }
+
+.blog-post .blog-lead { max-width: 66ch; margin: .85rem 0 1.5rem; font-size: clamp(1.05rem, 1.8vw, 1.24rem); line-height: 1.55; }
+.blog-lead p { margin: 0; }
+.blog-section { border-top: 1px solid var(--line); padding-top: .9rem; }
+.blog-post-links { border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (min-width: 700px) {
+  .blog-section li:only-child .blog-card:has(img) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); max-width: 52rem; align-items: center; }
+}

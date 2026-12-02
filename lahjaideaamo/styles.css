@@ -424,3 +424,17 @@ body:has(> .guide-main) > .topbar .nav-pill { border-color: var(--hero-line); bo
   .card-media a:hover { outline: 1px solid var(--muted); outline-offset: -1px; }
   .button, .save-idea, .shopping-option a { transition: background-color 140ms, color 140ms; }
 }
+
+/* Keep the commercial context next to the first shopping decision. */
+.commercial-note, .guide-hero .commercial-note {
+  max-width: 70ch;
+  margin: .65rem 0 1rem;
+  padding-inline-start: .8rem;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.about-page .trust-links { border-block: 1px solid var(--line); margin-block: 1rem 1.75rem; }
+.about-page .guide-content article { max-width: 67ch; }
+.about-page .guide-content article h2:not(:first-child) { margin-top: 1.35em; }

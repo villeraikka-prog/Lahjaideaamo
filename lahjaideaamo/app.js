@@ -43,7 +43,7 @@
       ['Lukulista ja oma kirjanmerkki', 'Kirjoita kolme kirjavinkkiä, perustele jokainen yhdellä virkkeellä ja leikkaa kartongista kirjanmerkki.', ["itse"], 'Romaaneja kannattaa ehdottaa sen perusteella, mitä saaja lukee nyt.'],
       ['Uusi kirja saajan lempilajista', 'Etsi esimerkiksi dekkarien ystävälle uuden sarjan ensimmäinen osa.', ["esine"], 'Kirjasarjan jatko-osa sopii vain, jos aiemmat osat on luettu.'],
       ['Kirjakaupan lahjakortti', 'Kun lukijalla on aina kirja kesken etkä tiedä, mitkä hän on jo lukenut, anna hänen valita seuraava itse. Kirjoita korttiin yksi oma lukuvinkkisi.', ["kortti"], 'Saajan pitää päästä liikkeeseen tai voida käyttää korttia verkossa.'],
-      ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.', undefined, {"label": "Katso Amazonista", "url": "https://link.amazon/B0999xlNI", "sponsored": true}],
+      ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.', undefined, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0C3BC4QG2?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}],
       ['Kirjailijailta kahdelle', 'Poimi kirjafestareilta haastattelu tai keskustelu, jonka aihe kiinnostaa teitä molempia.', ["elamys"], 'Osa tapahtumista vaatii ennakkoilmoittautumisen myös maksuttomiin tilaisuuksiin.'],
       ['Lahjakortti ääni- tai e-kirjoihin', 'Käytä saajan tuttua palvelua, jos hänellä on jo lukulaitteella oma kirjasto.', ["kortti"], 'Osa koodeista käy vain uusille tilaajille.'],
       ['Viikonloppu lukemiseen', 'Varaa rauhallinen yöpaikka ja jätä ohjelmaan reilusti aikaa kirjoille.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
@@ -262,7 +262,7 @@
   };
   const giftAdditions = {
     pelaaminen: {
-      'dualsense': [4, ["Lataustelakka kahdelle PS5-ohjaimelle", "Jos kakkosohjaimesta loppuu virta aina keilavuoron alussa, Sonyn telakalla molemmat saa lataukseen ilman irtojohtoja.", ["esine"], "Sopii DualSense-ohjaimille. Tarkista hinta ja toimitus.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B091v8RWP", "sponsored": true}]]
+      'dualsense': [4, ["Lataustelakka kahdelle PS5-ohjaimelle", "Jos kakkosohjaimesta loppuu virta aina keilavuoron alussa, Sonyn telakalla molemmat saa lataukseen ilman irtojohtoja.", ["esine"], "Sopii DualSense-ohjaimille. Tarkista hinta ja toimitus.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B08H97WTBL?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]]
     },
     kalastus: {
       'rantavirveli': [4, ["IFISH X-Wand ensimmäisiin heittoihin","Kuuden jalan avokelasetti sopii nuorelle, joka haluaa harjoitella virvelöintiä rannalta. Antakaa setin mukana yhteinen ilta vesillä.",["esine"],"Tarkista, että vavan pituus sopii käyttäjän käteen.",null,{"url":"https://www.xxl.fi/ifish-x-wand-haspel-6-kalastussetti/p/1267978_1_Style","label":"Katso XXL:stä"},[50,65]]],
@@ -273,7 +273,7 @@
       'hyrrakela': [6, ["Abu Garcia MAX X -hyrräkelasetti","Saajalle, joka osaa jo heittää ja haluaisi kokeilla hyrräkelaa. Ensimmäisellä retkellä on hauska opetella jarrun säätö yhdessä.",["esine"],"Tarkista kelauskäsi ja saajan tavallisimmat viehepainot.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-031713/","label":"Katso Julasta"},[119,135]]],
       'perhokurssi': [9, ["Oma perhokurssi Siikakoskella","Kootkaa korkeintaan neljän hengen porukka ja lähtekää Kotkaan opettelemaan perhon heittoa. Välineet kuuluvat päivään.",["elamys","kortti"],"Kymi Fishingin ryhmäkortti 650 €. Varmista lasten kanssa sopiva päivä oppaalta.","Kutsu tänään",{"url":"https://kymifishing.johku.com/fi_FI/lahjakortit/perhokalastuskurssi-lahjakortti","label":"Katso Kymi Fishingiltä"},[650,650]]],
       'kalakaiku': [8, ["Heitettävä kaikuluotain mökkirantaan","Laitteella pääsee tutkimaan, missä mökkijärven matalikko päättyy ja syvänne alkaa. Vesille ei tarvita omaa venettä.",["esine"],"Valitse rannalta käytettävä malli ja tarkista puhelimen yhteensopivuus."]],
-      'onkisetti': [1, ["Kolmen metrin Jasu-onkisetti","Anna lahjaksi oma onki ja sopikaa, kuka vie ensimmäiselle laiturireissulle. Lyhyt teleskooppivapa kulkee mukana mökillekin.",["esine"],"Tarkista lähimyymälän hinta ja noutosaldo.",null,{"url":"https://www.tokmanni.fi/onkisetti-jasu-3-m-6430028186402","label":"Katso Tokmannilta"}]]
+      'onkisetti': [1, ["Kolmen metrin Jasu-onkisetti","Anna lahjaksi oma onki ja sopikaa, kuka vie ensimmäiselle laiturireissulle. Lyhyt teleskooppivapa kulkee mukana mökillekin.",["esine"],"Tarkista lähimyymälän hinta ja noutosaldo.",null,{"url":"https://www.prisma.fi/tuotteet/110365168/jasu-onkisetti-3-m-110365168","label":"Tarkista nouto Prismasta"}]]
     },
     retkeily: {
       'makuupussi': [8, ["Untuvamakuupussi ensimmäiselle pitkälle vaellukselle","Jos vanhassa pussissa on tullut kylmä joka reissulla, oma lämmin pussi osuu kohdalleen. Käykää sovittamassa pituus yhdessä.",["esine"],"Valitse mukavuuslämpötila retkivuodenajan mukaan."]]
@@ -284,7 +284,7 @@
       'yleiskone': [9, ["Yleiskone pullaperjantaihin","Jos taikinaa tehdään joka viikko, järjestäkää porukalla kone ja varatkaa ensimmäiselle korvapuustierälle yhteinen iltapäivä.",["esine"],"Kysy keittiön tila ja anna saajan valita väri."]]
     },
     musiikki: {
-      'otamatone': [4, ["Pusheen Otamatone", "Pientä soitinta soitetaan liu’uttamalla sormea varrella ja puristamalla kissan suuta. Ensimmäinen haaste: arvaako toinen melodian?", ["esine"], "Tarkista paristot ja koko ennen tilausta.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B07SurxpG", "sponsored": true}]],
+      'otamatone': [4, ["Pusheen Otamatone", "Pientä soitinta soitetaan liu’uttamalla sormea varrella ja puristamalla kissan suuta. Ensimmäinen haaste: arvaako toinen melodian?", ["esine"], "Tarkista paristot ja koko ennen tilausta.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0DLJG3BHD?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
       'soitin': [8, ["Ensimmäinen sähkökitara ja pieni vahvistin","Vie saaja musiikkiliikkeeseen soittamaan muutamaa kitaraa. Kaulan tuntuma on parempi peruste valinnalle kuin kitaran väri kuvassa.",["esine"],"Laske mukaan johto ja viritin. Lapselle kannattaa sovittaa kokoa."]]
     },
     kirjat: {
@@ -340,7 +340,7 @@
       'varit': [6, ["Kasvomaalaaja juhliin","Pyydä tekijää opettamaan päivänsankarille yksi kuvio, jonka hän saa itse maalata.",["elamys"],"Varmista kesto, matkakulut ja osallistujien määrä.","Kutsu tänään"]]
     },
     lautapelit: {
-      'kissaflipperi': [3, ["A Game of Cat & Mouth kahdelle", "Avatkaa pelilaatikko pöydälle ja singotkaa palloja magneettitassuilla vastustajan puolelle. Erät ovat lyhyitä ja äänekkäitä.", ["esine"], "Tarkista pakkauksen kieli ja pelin ikäsuositus.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B08f40t54", "sponsored": true}]],
+      'kissaflipperi': [3, ["A Game of Cat & Mouth kahdelle", "Avatkaa pelilaatikko pöydälle ja singotkaa palloja magneettitassuilla vastustajan puolelle. Erät ovat lyhyitä ja äänekkäitä.", ["esine"], "Tarkista pakkauksen kieli ja pelin ikäsuositus.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B08JKYR39Z?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
       'miniatyyrit': [8, ["Miniatyyripelin kahden armeijan aloituslaatikko","Rakentakaa ensimmäiset joukot yhdessä. Kahden pelaajan paketista saa myös luontevan vastustajan ensimmäiseen otteluun.",["esine"],"Kysy mitä peliä ja painosta saajan porukka pelaa."]],
       'pelipoyta': [9, ["Pöytälevy keskeneräiselle kampanjalle","Irrallinen pelitaso reunuksineen tekee ruokapöydästä pelipöydän. Se sopii etenkin porukalle, jonka peli jatkuu seuraavana iltana.",["esine"],"Mittaa pöytä sekä säilytyspaikka."]],
       'pelitapahtuma': [8, ["Peliviikonloppu tapahtumassa","Hanki tapahtumaliput ja yöpymispaikka kahdelle. Valitkaa ohjelmasta yksi ohjattu peli etukäteen.",["elamys"],"Tarkista perheohjelma, pelien kieli ja ilmoittautuminen.","Kutsu tänään"]]
@@ -357,8 +357,8 @@
       'kiipeilypuu': [8, ["Kissan kiipeilypuu ikkunapaikalle","Valitkaa tukeva korkea puu, josta kissa näkee pihalle. Ylätason koko on tärkeä etenkin isolle kissalle.",["esine"],"Kysy lattiatila ja kiinnityslupa kodin aikuiselta."]]
     },
     askartelu: {
-      'sakura': [5, ["Rolifen pieni raitiovaunukatu kirjahyllyyn", "Sakura Densya -pienoismallissa kootaan japanilainen katu lyhtyineen ja kirsikankukkineen. Valmis katu sujahtaa kahden kirjan väliin.", ["esine"], "Sopii pitkistä rakennusprojekteista pitävälle. Tarkista ikäsuositus.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B0hJC3pC6", "sponsored": true}]],
-      'clover': [2, ["Cloverin avattavat silmukkamerkit", "Kolmen koon merkeillä neuloja merkitsee kerroksen alun tai hihan kavennukset. Suljettava merkki käy myös virkkaukseen.", ["esine"], "Valitse setti, jos saaja tekee töitä usealla langanpaksuudella.", null, {"label": "Katso Amazonista", "url": "https://link.amazon/B0dcvooB1", "sponsored": true}]],
+      'sakura': [5, ["Rolifen pieni raitiovaunukatu kirjahyllyyn", "Sakura Densya -pienoismallissa kootaan japanilainen katu lyhtyineen ja kirsikankukkineen. Valmis katu sujahtaa kahden kirjan väliin.", ["esine"], "Sopii pitkistä rakennusprojekteista pitävälle. Tarkista ikäsuositus.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0B1J6W9YD?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
+      'clover': [2, ["Cloverin avattavat silmukkamerkit", "Kolmen koon merkeillä neuloja merkitsee kerroksen alun tai hihan kavennukset. Suljettava merkki käy myös virkkaukseen.", ["esine"], "Valitse setti, jos saaja tekee töitä usealla langanpaksuudella.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B01N32JYNT?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
       'kudonta': [8, ["Pöytäkangaspuut ja ensimmäinen loimi","Saaja pääsee tekemään oman huivin väri väriltä. Anna mukaan ensimmäisen työn langat ja ilta alkuun pääsemiseen.",["esine"],"Valitse leveys tekijän ja pöydän mukaan."]],
       'animaatio': [8, ["Stop motion -studio omille hahmoille","Kokoa kuvausteline, kaksi säädettävää valoa ja muovailuvärit. Ensimmäinen elokuva voi olla yhden minuutin takaa-ajo keittiönpöydällä.",["esine"],"Tarkista kuvaussovelluksen ja laitteen yhteensopivuus."]]
     }
@@ -1061,6 +1061,7 @@
     }
     todayNote.hidden = !today || !ideaCount;
     priceNote.hidden = !ideaCount;
+    document.getElementById('result-disclosure').hidden = !lastSelection.some(idea => idea.link?.sponsored);
     const hasQuotes = lastSelection.some(idea => idea.quote);
     const estimateLabel = hasQuotes ? 'Muiden ideoiden hinnat ovat arvioita.' : 'Hinnat ovat arvioita.';
     priceNote.textContent = [

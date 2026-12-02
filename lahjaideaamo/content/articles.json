@@ -32,7 +32,7 @@
     "title": "Hauska rahalahja – 13 tapaa paketoida tai antaa rahaa",
     "meta_description": "Tee rahalahjaan paperitasku, matkakassa tai aarrekartta. Mukana on 13 ohjetta, vaihtoehto käteiselle ja linkit Postin ja Verohallinnon ohjeisiin.",
     "published_at": "2026-12-01T06:30:42.948Z",
-    "modified_at": "2026-12-02T15:29:56.858Z",
+    "modified_at": "2026-12-02T17:03:28Z",
     "hero_image_url": "/lehti-rahatasku.jpg",
     "hero_image_alt": "Rahakuoren tasku kiinnitetään kolmelta sivulta. Yläreuna jää auki.",
     "category": "kaytanto"
@@ -42,7 +42,7 @@
     "title": "Onnittelut 80-vuotiaalle naiselle – tekstit korttiin ja puheeseen",
     "meta_description": "Valitse korttiin lyhyt tervehdys tai yhteinen muisto. Mukana on esimerkkipuhe, jonka voi muokata omalle äidille, tädille tai ystävälle.",
     "published_at": "2026-12-02T04:25:28.787Z",
-    "modified_at": "2026-12-02T15:29:56.858Z",
+    "modified_at": "2026-12-02T17:03:28Z",
     "hero_image_url": "/lehti-puhe.jpg",
     "hero_image_alt": "Kolme muistikorttia juhlapuheeseen: muisto, kiitos ja malja.",
     "category": "juhlat"
@@ -91,6 +91,7 @@
     "published_at": "2026-12-02T15:29:56.858Z",
     "hero_image_url": "/lehti-kylakassi.jpg",
     "hero_image_alt": "Leipäpussi, jossa lukee ”Huomisaamuksi”, ja uudelle naapurille piirretty kävelykartta rantaan.",
-    "category": "juhlat"
+    "category": "juhlat",
+    "modified_at": "2026-12-02T17:03:28Z"
   }
 ]
