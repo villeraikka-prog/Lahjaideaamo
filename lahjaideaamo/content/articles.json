@@ -73,5 +73,14 @@
     "hero_image_url": "/lehti-joulun-vihjekortti.jpg",
     "hero_image_alt": "Joulukortissa on kaksi riviä: vihje peli-illasta ja lupaus tuoda paketti perille.",
     "category": "kaytanto"
+  },
+  {
+    "slug": "syntymapaiva-ystavalle-kympilla",
+    "title": "Syntymäpäivä ystävälle kympillä – illallinen ja muistikävely kahdelle",
+    "meta_description": "Järjestä ystävälle syntymäpäiväilta 7,71 eurolla. Saat hinnoitellun ostoslistan kahdelle, kutsutekstin, kolme kävelyvihjettä ja jäätelöleivokset jälkiruoaksi.",
+    "published_at": "2026-12-02T15:13:27.126Z",
+    "hero_image_url": "/lehti-synttaribistro.jpg",
+    "hero_image_alt": "Kahden pastalautasen välissä on Päätepysäkin bistron ruokalista: täytepasta, muistikävely ja jäätelökeksi.",
+    "category": "yhdessa"
   }
 ]
