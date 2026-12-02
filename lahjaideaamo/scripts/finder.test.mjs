@@ -9,8 +9,8 @@ const sandbox = {
 };
 // Exercise the same catalog and selection function as the browser, before DOM event wiring.
 vm.runInNewContext(source.slice(0, source.indexOf('  function selectionUrl()')) +
-  'globalThis.finder = {ideaPools, visiblePools, themedIdeas, budgetLabels, recipientLabels, ideasById}; })();', sandbox);
-const {ideaPools, visiblePools, themedIdeas, budgetLabels, recipientLabels, ideasById} = sandbox.finder;
+  'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById}; })();', sandbox);
+const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById} = sandbox.finder;
 const recipients = ['', ...Object.keys(recipientLabels)];
 const budgets = Object.keys(budgetLabels).map(Number);
 
@@ -45,17 +45,44 @@ test('gift shopping actions go to external stores, Hobby Hall links retain produ
 });
 
 
-test('advanced filters either match or explicitly show same-hobby alternatives', () => {
+test('strict searches offer only counted, explicit changes when results run low', () => {
+  const cases = new Set();
   for (const interest of ['yllata', ...Object.keys(themedIdeas)]) for (const recipient of recipients) {
     for (const budget of budgets) for (const today of [true, false]) {
       for (const type of ['', 'esine', 'kortti', 'elamys', 'itse', 'syotava', 'aineeton']) {
-        const {targeted, other, relaxed} = visiblePools({interest, recipient, budget, today, type});
-        const list = interest === 'yllata' ? other : targeted;
-        assert.ok(list.length > 0);
-        if (themedIdeas[interest]) assert.ok(list.every(item => themedIdeas[interest].includes(item)));
-        if (!relaxed) assert.ok(list.every(item => (!today || item.mode) && (!type || item.types.includes(type))));
-        if (budget === 50) assert.ok(list.every(item => item.maxPrice < 50));
+        const filters = {interest, recipient, budget, today, type};
+        const matches = f => {
+          const pools = ideaPools(f);
+          return interest === 'yllata' ? pools.other : pools.targeted;
+        };
+        const items = matches(filters);
+        assert.ok(items.every(item => (!today || item.mode) && (!type || item.types.includes(type))));
+        if (budget === 50) assert.ok(items.every(item => item.maxPrice < 50));
+        if (themedIdeas[interest]) assert.ok(items.every(item => themedIdeas[interest].includes(item)));
+        const options = nearbyOptions(filters, items.length);
+        if (items.length >= 3) { assert.equal(options.length, 0); continue; }
+        cases.add(items.length);
+        assert.ok(options.length, JSON.stringify(filters));
+        for (const option of options) {
+          assert.equal(option.filters.recipient, recipient);
+          assert.equal(option.filters.interest, interest);
+          assert.equal(matches(option.filters).length, option.count);
+          assert.ok(option.count > items.length);
+        }
       }
     }
   }
+  assert.deepEqual([...cases].sort(), [0, 1, 2]);
+});
+
+test('first choices vary by type, and young children’s gifts do not appear for adults or teens', () => {
+  for (const interest of Object.keys(themedIdeas)) for (const budget of budgets) {
+    const {targeted} = ideaPools({interest, budget, recipient: 'teini'});
+    assert.ok(!targeted.some(i => ['kirjat-kuvakirjat', 'liikunta-pyora'].includes(i.id)));
+    const kinds = new Set(targeted.map(i => i.types[0]));
+    assert.equal(new Set(targeted.slice(0, 3).map(i => i.types[0])).size, Math.min(kinds.size, 3));
+  }
+  const {other} = ideaPools({interest: 'yllata', budget: 50});
+  const urls = other.filter(i => i.link).map(i => i.link.url);
+  assert.equal(new Set(urls).size, urls.length);
 });

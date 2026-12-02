@@ -10,12 +10,12 @@
   <meta name="theme-color" content="#f7f3ed">
   <title>Lahjavalitsin – lahjaideoita saajan ja budjetin mukaan | Lahjaideaamo</title>
   <meta name="google-site-verification" content="kvzpuuVRJPYH9YcY11zIT8CU5dcW2FIv_nDRjYtGs9U">
-  <meta name="description" content="Löydä kolme lahjaideaa saajan, harrastuksen ja budjetin mukaan. Selaa lahjaoppaita syntymäpäiville, muihin juhliin ja tilanteisiin, joissa lahja tarvitaan tänään.">
+  <meta name="description" content="Löydä sopiva lahja saajan, harrastuksen ja budjetin mukaan. Selaa lahjaoppaita syntymäpäiville, muihin juhliin ja tilanteisiin, joissa lahja tarvitaan tänään.">
   <link rel="canonical" href="https://lahjaideaamo.fi/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Mitä lahjaksi? | Lahjaideaamo">
-  <meta property="og:description" content="Valitse kenelle etsit lahjaa, mistä hän pitää ja paljonko haluat käyttää. Saat heti kolme ehdotusta.">
+  <meta property="og:description" content="Valitse kenelle etsit lahjaa, mistä hän pitää ja paljonko haluat käyttää. Näet valintoihisi sopivat ehdotukset heti.">
   <meta property="og:url" content="https://lahjaideaamo.fi/">
   <meta property="og:image" content="https://lahjaideaamo.fi/lahjahetki-jako.jpg">
   <meta property="og:image:width" content="1200">
@@ -40,6 +40,7 @@
         <a href="lahjaoppaat/">Lahjaoppaat</a>
         <a href="tulostettava-lahjakortti/">Lahjakorttipohja <small>PDF</small></a>
         <a href="blog/">Artikkelit</a>
+        <a id="nav-favorites" href="#suosikit" hidden>Suosikit</a>
       </nav>
     </div>
   </header>
@@ -134,11 +135,10 @@
         </div>
         <div class="result-empty" id="result-empty" hidden>
           <p>Näillä lisärajauksilla ei löytynyt sopivaa lahjaa. Voit pitää saajan, harrastuksen ja budjetin ennallaan.</p>
-          <button class="shuffle-button" id="clear-type" type="button">Poista lisärajaukset</button>
+          <div id="recovery-actions"></div>
         </div>
         <div id="idea-results"></div>
         <p class="today-note" id="today-note" hidden>Kutsun voit antaa heti ja sopia päivän myöhemmin. Tarkista ennen ostoa, ehtiikö sähköinen lahja perille tai saako tuotteen noudettua tänään.</p>
-        <p class="price-note" id="category-note" hidden>Valittuun aiheeseen löytyi tällä rajauksella alle kolme ideaa. Kokeile tarvittaessa toista budjettia tai väljempää rajausta.</p>
         <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
         <div class="result-actions">
           <button id="more-button" class="button button-primary" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>

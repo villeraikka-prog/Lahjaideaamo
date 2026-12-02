@@ -11,7 +11,7 @@
     retkeily: {audience:'retkeilijälle', items:[
       ['Retkieväsrasia kotona', 'Pakkaa eväsrasiaan voileivät, pieni herkku ja kartta seuraavalle retkelle.', ["itse"], 'Valitse eväitä, jotka kestävät repussa retken ajan.'],
       ['Lähiretki ja termarikahvit', 'Tutki kartalta lähiseudun polku, jolla ette ole käyneet. Ota mukaan termari ja suklaata.', ["elamys"], 'Talvella lyhytkin lenkki voi olla liukas ja hidas.'],
-      ['Retkipyyhe tai istuinalusta', 'Pieni pyyhe on hyvä uimarannalle. Taittuva alusta taas pitää tauolla takapuolen kuivana.', ["esine"], 'Kurkaa ensin, löytyykö sama varuste jo repusta.'],
+      ['Retkipyyhe tai istuinalusta', 'Jos retkikaverisi pulahtaa joka järveen, ohut pyyhe kulkee repussa. Pitkistä evästauoista nauttivalle valitsisin taittuvan istuinalustan.', ["esine"], 'Kurkaa ensin, löytyykö sama varuste jo repusta.'],
       ['Kuksa ja makkaratikku', 'Puukuppi ja kokoon taittuva tikku sopivat tutulle nuotiokaverille. Ehdota kortissa retkipäivää.', ["esine"], 'Kuksa pestään käsin ja kuivataan ilmavasti.'],
       ['Nitecore NU21 pimeälle polulle', 'Otsalamppu jättää kädet vapaiksi teltan pystytykseen. Se on mukava antaa iltaretken alussa, kun ensimmäiset tähdet jo näkyvät.', ["esine"], 'Vertailuhinta noutopisteeseen 44,90 €. Tarkista oma toimitusaika.', undefined, {label: 'Katso Akkukaupasta', url: 'https://www.akkukauppa.com/nitecore-nu21-ladattava-otsavalaisin-360lm.html'}, [44.90, 44.90]],
       ['Riippumatto päiväretkelle', 'Maton voi ripustaa taukopaikalle, kun mukana on leveät, puuta säästävät liinat.', ["esine"], 'Tarkista retkikohteen ohjeet ja liinojen mukanaolo.'],
@@ -42,7 +42,7 @@
       ['Kirja omalla omistuksella', 'Anna oma suosikkisi tai hyväkuntoinen löytö ja kirjoita mukaan, miksi ajattelit juuri saajaa.', ["esine"], 'Laita viesti irtokorttiin, jos vaihtaminen voi tulla kyseeseen.'],
       ['Lukulista ja oma kirjanmerkki', 'Kirjoita kolme kirjavinkkiä, perustele jokainen yhdellä virkkeellä ja leikkaa kartongista kirjanmerkki.', ["itse"], 'Romaaneja kannattaa ehdottaa sen perusteella, mitä saaja lukee nyt.'],
       ['Uusi kirja saajan lempilajista', 'Etsi esimerkiksi dekkarien ystävälle uuden sarjan ensimmäinen osa.', ["esine"], 'Kirjasarjan jatko-osa sopii vain, jos aiemmat osat on luettu.'],
-      ['Kirjakaupan lahjakortti', 'Lisää korttiin yksi kirja, jonka kävisit katsomassa ensimmäiseksi.', ["kortti"], 'Saajan pitää päästä liikkeeseen tai voida käyttää korttia verkossa.'],
+      ['Kirjakaupan lahjakortti', 'Kun lukijalla on aina kirja kesken etkä tiedä, mitkä hän on jo lukenut, anna hänen valita seuraava itse. Kirjoita korttiin yksi oma lukuvinkkisi.', ["kortti"], 'Saajan pitää päästä liikkeeseen tai voida käyttää korttia verkossa.'],
       ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.', undefined, {"label": "Katso Amazonista", "url": "https://link.amazon/B0999xlNI", "sponsored": true}],
       ['Kirjailijailta kahdelle', 'Poimi kirjafestareilta haastattelu tai keskustelu, jonka aihe kiinnostaa teitä molempia.', ["elamys"], 'Osa tapahtumista vaatii ennakkoilmoittautumisen myös maksuttomiin tilaisuuksiin.'],
       ['Lahjakortti ääni- tai e-kirjoihin', 'Käytä saajan tuttua palvelua, jos hänellä on jo lukulaitteella oma kirjasto.', ["kortti"], 'Osa koodeista käy vain uusille tilaajille.'],
@@ -139,10 +139,10 @@
       ['Taide-esine tai sisustusneuvonta', 'Valitkaa yhdessä tekijä tai suunnittelija, jonka työstä saaja pitää.', ["esine","elamys"], 'Kysy ensin, kaipaisiko hän taidetta vai apua jonkin tietyn huoneen kanssa.']
     ]},
     lemmikit: {audience:'lemmikinomistajalle', items:[
-      ['Lemmikin lempiherkku', 'Kysy omistajalta yksi tuttu herkku ja osta samaa mukaan.', ["syotava"], 'Uusi maku ei ole hyvä yllätys, jos eläin noudattaa erityisruokavaliota.'],
+      ['Lemmikin lempiherkku', 'Kun menet kylään koiran tai kissan kotiin, omistajan neuvoma tuttu herkku ilahduttaa myös nelijalkaista isäntää.', ["syotava"], 'Uusi maku ei ole hyvä yllätys, jos eläin noudattaa erityisruokavaliota.'],
       ['Itse tehty nimikyltti tai lelu', 'Nimikyltin voi maalata itse. Lelun voi tehdä vain, jos materiaalit ja rakenne ovat eläimelle turvallisia.', ["itse"], 'Jätä irtoavat napit, pitkät narut ja helposti pureskeltavat pikkuosat pois.'],
       ['Koirametsä tai käynti kissakahvilassa', 'Varaa metsävuoro koiralle, joka nauttii vapaana juoksemisesta, tai vie kissafani kahville.', ["elamys"], 'Kissakahvilaan ei yleensä viedä omaa lemmikkiä. Katso paikan säännöt.'],
-      ['Muki tai avaimenperä lemmikin kuvalla', 'Valitse otos, jossa lemmikki näkyy lähellä ja valo osuu kasvoihin.', ["esine"], 'Pienessä tuotteessa kaukaa otettu kuva jää helposti epäselväksi.'],
+      ['Muki tai avaimenperä lemmikin kuvalla', 'Jos saaja näyttää mielellään kuvia lemmikistään, poimi hänen suosikkiotoksensa. Lähikuva, jossa silmät erottuvat, toimii myös pienessä avaimenperässä.', ["esine"], 'Pienessä tuotteessa kaukaa otettu kuva jää helposti epäselväksi.'],
       ['Talutin tai aktivointilelu', 'Taluttimen pitää istua omistajan käteen. Aktivointilelu valitaan eläimen koon ja leikkitavan mukaan.', ["esine"], 'Kysy omistajalta, minkälaisia välineitä he käyttävät jo.'],
       ['Kuvaushetki lemmikille', 'Tutussa puistossa tai kotona eläin voi olla kuvaajan kanssa rennompi.', ["elamys"], 'Pitäkää taukoja ja antakaa omistajan päättää, milloin kuvaus lopetetaan.'],
       ['Peti tai ulkoiluvaruste lemmikille', 'Tarkkaile, nukkuuko eläin kerällä vai pitkällään. Se auttaa pedin valinnassa.', ["esine"], 'Valjaat on syytä sovittaa ja mitata eläimen päällä.'],
@@ -170,7 +170,7 @@
     ]},
     askartelu: {audience:'käsityöharrastajalle', items:[
       ['Tarvikkeet yhteen pieneen työhön', 'Kokoa esimerkiksi langat ja ohje pientä neuletta varten tai paperit korttipajaa varten.', ["itse"], 'Katso ohjeesta välineet, joita saajalla ei välttämättä ole.'],
-      ['Erikoiskynät tai paperia', 'Valitse tarvikkeet sen mukaan, mitä saajalla on työn alla.', ["esine"], 'Kysy, piirtääkö hän esimerkiksi musteella, värikynillä vai tusseilla.'],
+      ['Erikoiskynät tai paperia', 'Jos luonnoskirja kulkee mukana kaikkialle, täydennä sitä paperilla tai kynällä, joka sopii saajan omaan piirrostapaan.', ["esine"], 'Kysy, piirtääkö hän esimerkiksi musteella, värikynillä vai tusseilla.'],
       ['Neulelankaa tai maalitarvikkeita', 'Ota malliksi saajan tuttu lanka tai maalimerkki, jos hankinta täydentää kesken olevaa työtä.', ["esine"], 'Langassa myös värjäyserä voi ratkaista, osuuko sävy kohdalleen.'],
       ['Kirjonta- tai savipaketti', 'Valitse yksi valmis ohje, josta saa lyhyessä ajassa käyttöön kirjanmerkin, pienen kuvan tai kulhon.', ["esine"], 'Tarkista, että pakkauksessa on neula, työkalut tai muut ohjeessa vaaditut välineet.'],
       ['Sakset tai siveltimiä', 'Kangassaksia arvostaa ompelija. Vesiväreille ja öljyväreille taas kannattaa valita eri siveltimet.', ["esine"], 'Tarkista saksien kätisyys tai siveltimen käyttötarkoitus.'],
@@ -569,6 +569,10 @@
     ['Kutsu tänään', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Sähköinen', 'Kutsu tänään', 'Nouto, jos saatavilla', 'Kutsu tänään'],
     ['Sähköinen', 'Kutsu tänään', 'Kutsu tänään', 'Kutsu tänään', 'Kutsu tänään', 'Kutsu tänään', '', 'Kutsu tänään']
   ];
+  const ideaLabels = {
+    esine: 'Tavaraidea', syotava: 'Herkkuidea', itse: 'Tee itse', elamys: 'Elämysidea',
+    kortti: 'Lahjakortti-idea', aineeton: 'Aikaa tai apua'
+  };
   const typeLabels = {
     esine: 'Tavara', elamys: 'Elämys', syotava: 'Syötävä tai juotava',
     aineeton: 'Aikaa tai apua', itse: 'Itse tehty', kortti: 'Lahjakortti'
@@ -648,11 +652,12 @@
   const shuffleButton = document.querySelector('#shuffle-button');
   const todayFilter = document.querySelector('#today-filter');
   const typeFilter = document.querySelector('#gift-type');
+  const extraFilters = document.querySelector('.finder-options');
   const todayNote = document.querySelector('#today-note');
   const priceNote = document.querySelector('#price-note');
-  const categoryNote = document.querySelector('#category-note');
+  const recoveryActions = document.querySelector('#recovery-actions');
   const emptyNote = document.querySelector('#result-empty');
-  const clearType = document.querySelector('#clear-type');
+  let recoveryOptions = [];
   const moreButton = document.querySelector('#more-button');
   const allIdeasNote = document.querySelector('#all-ideas-note');
   const copyButton = document.querySelector('#copy-button');
@@ -662,6 +667,7 @@
   const copyLabel = copyButton.textContent;
   const favorites = document.querySelector('#suosikit');
   const favoritesJump = document.querySelector('#favorites-jump');
+  const navFavorites = document.querySelector('#nav-favorites');
   const favoritesTitle = document.querySelector('#favorites-title');
   const favoritesNote = document.querySelector('#favorites-note');
   const favoritesList = document.querySelector('#favorites-list');
@@ -745,18 +751,23 @@
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
+  const forChildren = new Set(['liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
+  const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
   function ideaPools({interest, budget, today, type, recipient}) {
     const matches = idea => (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
       (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
       (recipient !== 'lapsi' || !olderPicks.has(idea.id)) &&
-      (!recipient || ['teini', 'lapsi'].includes(recipient) || !['liikunta-pyora','kalastus-rantavirveli','kalastus-junior','kahvi-teekutsut'].includes(idea.id));
+      (!recipient || recipient === 'lapsi' || !forChildren.has(idea.id)) &&
+      (!recipient || recipient === 'lapsi' || recipient === 'teini' || !forYoungAnglers.has(idea.id));
     const picks = recipientIdeas[recipient] || [];
-    const rank = idea => (recipient === 'lapsi' && childPicks.has(idea.id) ? 8 : 0) + (idea.link ? 4 : 0) + (picks.includes(idea) ? 2 : 0) + (idea.quote ? 1 : 0);
+    // A curated recipient match takes precedence over having a shop link.
+    const rank = idea => (recipient === 'lapsi' && childPicks.has(idea.id) ? 12 : 0)
+      + (picks.includes(idea) ? 6 : 0) + (idea.link ? 2 : 0) + (idea.quote ? 1 : 0);
     const ranked = ideas => ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
     const theme = themedIdeas[interest];
     if (theme) {
-      const targeted = ranked(theme);
+      const targeted = variedFirst(ranked(theme), idea => idea.types[0]);
       const destinations = new Set(targeted.filter(idea => idea.link).map(idea => idea.link.url));
       return {
         targeted,
@@ -766,16 +777,58 @@
     }
     const all = Object.values(themedIdeas).flat();
     const personal = [...new Set([...picks, ...all.filter(idea => recipient === 'lapsi' && childPicks.has(idea.id))])];
-    const suggested = recipient ? ranked(personal) : [];
-    const pool = suggested.length >= categoryLimit + 1 ? suggested : ranked([...new Set([...personal, ...all, ...generalIdeas.flat()])]);
-    return {targeted: [], other: pool};
+    const candidates = ranked([...new Set([...personal, ...all, ...generalIdeas.flat()])]);
+    const destinations = new Set();
+    const other = candidates.filter(idea => {
+      if (!idea.link) return true;
+      if (destinations.has(idea.link.url)) return false;
+      destinations.add(idea.link.url);
+      return true;
+    });
+    return {targeted: [], other};
   }
 
-  function visiblePools(filters) {
+  function variedFirst(ordered, groupBy) {
+    const groups = new Set();
+    const first = [];
+    for (const idea of ordered) {
+      const group = groupBy(idea);
+      if (groups.has(group)) continue;
+      first.push(idea);
+      groups.add(group);
+      if (first.length === categoryLimit) break;
+    }
+    return [...first, ...ordered.filter(idea => !first.includes(idea))];
+  }
+
+  function matchingCount(filters) {
     const pools = ideaPools(filters);
-    const count = filters.interest === 'yllata' ? pools.other.length : pools.targeted.length;
-    if (count || (!filters.today && !filters.type)) return {...pools, relaxed: false};
-    return {...ideaPools({...filters, today: false, type: ''}), relaxed: true};
+    return filters.interest === 'yllata' ? pools.other.length : pools.targeted.length;
+  }
+
+  // Offer changes with their real result counts. The active search stays strict until accepted.
+  function nearbyOptions(filters, count) {
+    if (count >= categoryLimit) return [];
+    const options = [];
+    const add = (changes, label) => {
+      const next = {...filters, ...changes};
+      const nextCount = matchingCount(next);
+      if (nextCount <= count) return false;
+      options.push({filters: next, label, count: nextCount});
+      return true;
+    };
+    if (filters.type) add({type: ''}, 'Kaikki lahjatyypit');
+    if (filters.today) add({today: false}, 'Myös myöhemmin annettavat');
+    const budgets = Object.keys(budgetLabels).map(Number)
+      .filter(budget => budget !== filters.budget)
+      .sort((a, b) => Math.abs(a - filters.budget) - Math.abs(b - filters.budget));
+    for (const budget of budgets) {
+      if (add({budget}, 'Budjetti ' + budgetLabels[budget])) break;
+    }
+    if (!options.length && filters.type && filters.today) {
+      add({type: '', today: false}, 'Kaikki lahjatyypit ja toimitusajat');
+    }
+    return options;
   }
 
   function selectionUrl() {
@@ -795,11 +848,15 @@
     return url;
   }
 
+  function saveLabel(saved) {
+    return saved ? 'Tallennettu' : 'Tallenna';
+  }
+
   function saveButton(idea) {
     const saved = savedIds.includes(idea.id);
     return '<button class="save-idea" type="button" data-idea="' + idea.id +
-      '" aria-pressed="' + saved + '" aria-label="Suosikki: ' + idea.title.replaceAll('"', '&quot;') +
-      '">' + (saved ? 'Tallennettu' : 'Tallenna') + '</button>';
+      '" aria-pressed="' + saved + '" aria-label="' + saveLabel(saved) + ' – ' + idea.title.replaceAll('"', '&quot;') +
+      '">' + saveLabel(saved) + '</button>';
   }
 
   function ideaLink(idea) {
@@ -814,11 +871,13 @@
     const ids = sharedIds.length ? sharedIds : savedIds;
     favorites.hidden = ids.length === 0;
     favoritesJump.hidden = favorites.hidden;
+    navFavorites.hidden = favorites.hidden;
+    navFavorites.textContent = (sharedIds.length ? 'Jaettu lista' : 'Suosikit') + ' (' + ids.length + ')';
     favoritesTitle.textContent = sharedIds.length ? 'Jaettu lahjalista' : 'Suosikit';
     favoritesJump.textContent = favoritesTitle.textContent + ' (' + ids.length + ')';
     favoritesNote.textContent = sharedIds.length
-      ? 'Voit tallentaa listalta omat suosikkisi.'
-      : canStore ? 'Suosikkisi tallentuvat tähän selaimeen.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
+      ? 'Tämä linkki näyttää jakajan valitsemat ideat. Tallenna haluamasi omaan listaasi.'
+      : canStore ? 'Suosikkisi säilyvät tässä selaimessa. Kopioi linkki, kun haluat jakaa nämä ideat tai avata ne toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
     favoritesList.innerHTML = ids.map(id => {
       const idea = ideasById.get(id);
       return '<li><div><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
@@ -851,7 +910,8 @@
     }
     for (const cardButton of grid.querySelectorAll('button[data-idea="' + idea.id + '"]')) {
       cardButton.setAttribute('aria-pressed', String(saved));
-      cardButton.textContent = saved ? 'Tallennettu' : 'Tallenna';
+      cardButton.textContent = saveLabel(saved);
+      cardButton.setAttribute('aria-label', cardButton.textContent + ' – ' + idea.title);
     }
     const listPosition = [...favoritesList.querySelectorAll('button')].indexOf(button);
     renderFavorites();
@@ -897,6 +957,13 @@
     [/kirja|lukemiseen/i, 'kirjat'], [/kaulakoru|riipus/i, 'riipus'], [/peli|nopp/i, 'noppapeli'],
     [/retki|teltta|mökki|polku/i, 'rantapolku'], [/maust|keitti|kokk/i, 'keittio']
   ];
+  function ideaKind(idea) {
+    if (idea.id === 'liikunta-lisa-4') return 'Paitavalikoima';
+    if (idea.id === 'liikunta-boulderointi' || idea.id === 'lemmikit-muotokuva') return 'Elämyksen hinnasto';
+    if (idea.link && idea.types.includes('esine')) return 'Tuote';
+    if (idea.link) return typeLabels[idea.types[0]];
+    return ideaLabels[idea.types[0]];
+  }
   function cardMedia(idea) {
     const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const photo = key.startsWith('tuote-') ? key : 'kortti-' + key;
@@ -909,25 +976,14 @@
       (brand ? '<span class="photo-caption">' + caption + '</span>' : '') + '</div>'};
   }
   function discoveryOrder(pool, offset) {
-    const ordered = rotateIdeas(pool, offset);
-    const shops = rotateIdeas(pool.filter(idea => idea.link), offset);
-    const themes = new Set();
-    const first = shops.filter(idea => {
-      const theme = idea.id.split('-')[0];
-      if (themes.has(theme)) return false;
-      themes.add(theme);
-      return true;
-    }).slice(0, categoryLimit);
-    return [...first, ...ordered.filter(idea => !first.includes(idea))];
+    return variedFirst(rotateIdeas(pool, offset), idea => idea.id.split('-')[0]);
   }
   function render() {
-    const {interest, budget, recipient} = selection;
-    const {targeted, other, relaxed} = visiblePools(selection);
-    const today = !relaxed && selection.today;
-    const type = !relaxed && selection.type;
+    const {interest, budget, recipient, today, type} = selection;
+    const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
     const alternatives = hasCategory ? rotateIdeas(other, rotation) : discoveryOrder(other, rotation);
-    const surprise = hasCategory && targeted.length ? alternatives[0] : undefined;
+    const surprise = hasCategory && targeted.length >= categoryLimit ? alternatives[0] : undefined;
     const firstIdeas = targeted.slice(0, categoryLimit);
     if (surprise) firstIdeas.push(surprise);
     const ideas = hasCategory
@@ -936,12 +992,11 @@
     const initialCount = hasCategory ? firstIdeas.length : categoryLimit + 1;
     ideaCount = ideas.length;
     lastSelection = ideas.slice(0, Math.max(initialCount, expandedCount));
-    if (!ideaCount) title.textContent = 'Tällä rajauksella ei löytynyt ideoita';
-    else if (hasCategory && !targeted.length) title.textContent = 'Muita lahjaideoita';
+    if (!ideaCount) title.textContent = 'Näillä valinnoilla ei löytynyt lahjaa';
     else if (recipient) title.textContent = 'Lahjaideoita ' + recipientLabels[recipient];
     else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita alkuun';
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
-    const interestLabel = recipient && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
+    const interestLabel = (recipient || !ideaCount) && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
     kicker.textContent = [interestLabel, budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
     const guide = interestGuides[interest] || (!hasCategory && budgetGuides[budget]);
     finderGuide.hidden = !guide;
@@ -952,7 +1007,8 @@
     grid.innerHTML = lastSelection.map(idea => {
       const isSurprise = idea === surprise;
       const media = cardMedia(idea);
-      const label = [isSurprise && 'Yllätysidea', today && idea.mode].filter(Boolean).join(' · ');
+      const occasion = idea.mode === 'Sähköinen' ? 'Tarkista sähköinen toimitus' : idea.mode;
+      const label = [isSurprise && 'Yllätysidea ' + catalog[idea.id.split('-')[0]].audience, ideaKind(idea), today && occasion].filter(Boolean).join(' · ');
       return '<article class="result-card' + (isSurprise ? ' result-card--surprise' : '') + '">' +
         media.html + '<div class="result-copy">' +
           (media.brand || label ? '<p class="result-label">' + [media.brand, label].filter(Boolean).join(' · ') + '</p>' : '') +
@@ -961,13 +1017,19 @@
         '<div class="result-bottom">' + ideaLink(idea) + saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
-    shuffleButton.hidden = !ideaCount || other.length < 2;
-    categoryNote.hidden = !hasCategory || !ideaCount || targeted.length >= categoryLimit;
-    emptyNote.hidden = !relaxed && Boolean(ideaCount);
-    clearType.hidden = !relaxed;
-    if (relaxed) emptyNote.querySelector('p').textContent =
-      'Rajauksella ”' + [typeLabels[selection.type], selection.today && 'Tänään'].filter(Boolean).join(' · ') +
-      '” ei löytynyt osumaa. Alla saman budjetin ideoita ilman näitä lisärajauksia.';
+    shuffleButton.hidden = !ideaCount || other.length < 2 || (hasCategory && !surprise);
+    const strictCount = hasCategory ? targeted.length : other.length;
+    recoveryOptions = nearbyOptions(selection, strictCount);
+    emptyNote.hidden = strictCount >= categoryLimit;
+    if (!emptyNote.hidden) {
+      emptyNote.querySelector('p').textContent = (strictCount
+        ? (strictCount === 1 ? 'Yksi idea sopii kaikkiin valintoihisi. ' : 'Kaksi ideaa sopii kaikkiin valintoihisi. ') : 'Saaja ja kiinnostus pysyvät samoina. ')
+        + 'Kokeile toista rajausta' + (strictCount ? ', jos haluat lisää vaihtoehtoja.' : '.');
+      recoveryActions.innerHTML = recoveryOptions.map((option, i) =>
+        '<button type="button" class="shuffle-button" data-option="' + i + '">' + option.label
+        + ' (' + option.count + ' ' + (option.count === 1 ? 'idea' : 'ideaa') + ')</button>'
+      ).join('');
+    }
     todayNote.hidden = !today || !ideaCount;
     priceNote.hidden = !ideaCount;
     const hasQuotes = lastSelection.some(idea => idea.quote);
@@ -987,14 +1049,28 @@
     return surprise;
   }
 
+  function showTypeCounts() {
+    if (!extraFilters.open) return;
+    const pools = ideaPools({...selection, type: ''});
+    const ideas = selection.interest === 'yllata' ? pools.other : pools.targeted;
+    const counts = new Map();
+    for (const idea of ideas) for (const type of idea.types) counts.set(type, (counts.get(type) || 0) + 1);
+    for (const option of typeFilter.options) {
+      const label = typeLabels[option.value] || 'Kaikki tyypit';
+      const count = option.value ? counts.get(option.value) || 0 : ideas.length;
+      option.textContent = label + ' (' + count + ')';
+    }
+  }
+
   function updateFilters() {
     const data = new FormData(form);
     selection = {
       interest: data.get('interest'), budget: Number(data.get('budget')),
       type: data.get('type'), today: data.get('today') === '1', recipient: data.get('recipient')
     };
-    rotation = Math.floor(Math.random() * visiblePools(selection).other.length);
+    rotation = 0;
     expandedCount = 0;
+    showTypeCounts();
     render();
     const url = selectionUrl();
     url.hash = 'tulokset';
@@ -1004,22 +1080,26 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (expandedCount) updateFilters();
     title.focus({preventScroll: true});
     results.scrollIntoView();
   });
   form.addEventListener('change', updateFilters);
+  extraFilters.addEventListener('toggle', showTypeCounts);
 
-  clearType.addEventListener('click', () => {
-    typeFilter.value = '';
-    todayFilter.checked = false;
+  recoveryActions.addEventListener('click', event => {
+    const button = event.target.closest('button[data-option]');
+    if (!button) return;
+    const next = recoveryOptions[Number(button.dataset.option)].filters;
+    typeFilter.value = next.type;
+    todayFilter.checked = next.today;
+    form.elements.budget.value = String(next.budget);
     updateFilters();
-    title.focus({preventScroll: true});
+    title.focus();
   });
 
   shuffleButton.addEventListener('click', () => {
-    const count = visiblePools(selection).other.length;
-    rotation = (rotation + 1 + Math.floor(Math.random() * (count - 1))) % count;
+    const count = ideaPools(selection).other.length;
+    rotation = (rotation + (selection.interest === 'yllata' && count > categoryLimit + 1 ? categoryLimit + 1 : 1)) % count;
     const surprise = render();
     history.replaceState(null, '', selectionUrl());
     status.textContent = surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
@@ -1085,15 +1165,15 @@
 
   selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
   const offset = Number(query.get('vaihto'));
-  const extraCount = visiblePools(selection).other.length;
-  if (!query.has('aihe') && !query.has('vaihto')) rotation = Math.floor(Math.random() * extraCount);
+  const extraCount = ideaPools(selection).other.length;
+  if (!location.search) rotation = Math.floor(Math.random() * Math.min(extraCount, categoryLimit + 1));
   else if (Number.isInteger(offset) && offset >= 0 && offset < extraCount) rotation = offset;
   const requestedCount = Number(query.get('maara'));
   if (Number.isSafeInteger(requestedCount) && requestedCount > 0) expandedCount = requestedCount;
   render();
   form.hidden = false;
   results.hidden = false;
-  form.querySelector('details').open = selection.today || Boolean(selection.type);
+  extraFilters.open = selection.today || Boolean(selection.type);
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
   if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());
