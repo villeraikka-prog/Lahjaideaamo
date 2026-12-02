@@ -374,6 +374,49 @@
     kalastus: ['lahja-kalastajalle/', 'Lahja kalastajalle'],
     askartelu: ['lahja-kasityoharrastajalle/', 'Lahja käsityöharrastajalle']
   };
+  const recipientLabels = {
+    kumppani: 'kumppanille', ystava: 'ystävälle', vanhempi: 'vanhemmalle',
+    lapsi: 'lapselle', teini: 'teinille', tyokaveri: 'työkaverille'
+  };
+  // Curated picks by recipient. Each line is one price band, from lowest to highest.
+  const recipientPicks = {
+    kumppani: `
+      yleinen-0-0 yleinen-0-1 ruoka-lisa-1 musiikki-0 korut-0 kauneus-0 lemmikit-lisa-0 elamykset-0 retkeily-1
+      yleinen-1-2 yleinen-1-0 elamykset-3 koti-lisa-2 korut-lisa-3 lautapelit-lisa-2 retkeily-3 ruoka-lisa-3 pelaaminen-lisa-2
+      yleinen-2-4 yleinen-2-5 yleinen-2-3 musiikki-5 koti-lisa-4 kirjat-lisa-4 vaatteet-lisa-5 retkeily-5 elamykset-5
+      yleinen-3-1 yleinen-3-5 yleinen-3-3 ruoka-7 kauneus-7 korut-6 elamykset-7 retkeily-lisa-7 yleinen-3-4
+    `,
+    ystava: `
+      yleinen-0-5 yleinen-0-7 retkeily-1 retkeily-lisa-0 ruoka-lisa-1 kirjat-lisa-0 liikunta-lisa-0 musiikki-lisa-0 lautapelit-lisa-0 lemmikit-lisa-0 kalastus-lisa-0
+      yleinen-1-4 yleinen-1-7 retkeily-2 retkeily-lisa-2 retkeily-lisa-3 ruoka-lisa-3 musiikki-3 elamykset-2 liikunta-lisa-3 askartelu-lisa-2 pelaaminen-lisa-2 kahvi-lisa-2 vaatteet-lisa-3
+      yleinen-2-1 yleinen-2-4 yleinen-2-6 retkeily-5 retkeily-lisa-5 musiikki-lisa-4 kirjat-lisa-5 lemmikit-lisa-5 pelaaminen-lisa-5 kahvi-5 kalastus-lisa-4 askartelu-lisa-4
+      yleinen-3-7 yleinen-3-5 yleinen-3-4 yleinen-3-2 ruoka-6 retkeily-lisa-7 elamykset-lisa-7 liikunta-lisa-7 lautapelit-lisa-7 kalastus-7
+    `,
+    vanhempi: `
+      yleinen-0-6 yleinen-0-3 kahvi-1 puutarha-lisa-0 ruoka-0 kirjat-0 retkeily-lisa-0 musiikki-0 kalastus-lisa-0 lemmikit-lisa-0
+      yleinen-1-6 yleinen-1-0 yleinen-1-7 koti-lisa-2 ruoka-3 puutarha-lisa-3 kirjat-3 kahvi-lisa-2 retkeily-2 kalastus-lisa-3
+      yleinen-2-5 yleinen-2-3 yleinen-2-6 yleinen-2-7 koti-lisa-4 puutarha-5 kirjat-4 kahvi-5 elamykset-5 kalastus-lisa-4 retkeily-lisa-4
+      yleinen-3-4 yleinen-3-6 yleinen-3-1 ruoka-lisa-6 puutarha-lisa-6 elamykset-lisa-7 askartelu-7 kalastus-7 retkeily-6
+    `,
+    lapsi: `
+      yleinen-0-4 yleinen-0-5 askartelu-1 lautapelit-1 lautapelit-lisa-0 korut-0 pelaaminen-lisa-0 retkeily-lisa-0 ruoka-lisa-1
+      yleinen-1-4 kirjat-2 askartelu-3 puutarha-3 elamykset-lisa-2 elamykset-lisa-3 pelaaminen-2 lautapelit-2 retkeily-2 liikunta-2
+      yleinen-2-4 kirjat-lisa-4 koti-lisa-5 pelaaminen-lisa-5 elamykset-lisa-4 retkeily-lisa-5 yleinen-2-1 lemmikit-lisa-5
+      yleinen-3-0 yleinen-3-3 yleinen-3-2 elamykset-lisa-7 elamykset-7 retkeily-6 retkeily-7 lautapelit-lisa-7
+    `,
+    teini: `
+      pelaaminen-lisa-0 pelaaminen-1 musiikki-lisa-0 askartelu-1 yleinen-0-5 liikunta-lisa-0 lautapelit-1 retkeily-lisa-0 korut-1
+      musiikki-lisa-3 pelaaminen-lisa-2 pelaaminen-3 liikunta-lisa-3 elamykset-lisa-2 askartelu-3 retkeily-lisa-3 kirjat-3 korut-lisa-3
+      pelaaminen-lisa-5 musiikki-5 musiikki-lisa-4 liikunta-lisa-4 koti-lisa-5 kirjat-lisa-4 askartelu-lisa-4 retkeily-lisa-5 yleinen-2-2
+      yleinen-3-3 yleinen-3-2 musiikki-6 pelaaminen-6 retkeily-6 elamykset-lisa-7 lautapelit-lisa-6 yleinen-3-7
+    `,
+    tyokaveri: `
+      yleinen-0-7 kahvi-1 kahvi-lisa-1 ruoka-0 yleinen-0-2 puutarha-0 askartelu-1 retkeily-lisa-1
+      yleinen-1-7 ruoka-3 kahvi-lisa-2 kahvi-lisa-3 koti-3 retkeily-2 puutarha-2 kirjat-3 yleinen-1-4
+      yleinen-2-0 yleinen-2-6 kahvi-lisa-5 kahvi-5 ruoka-4 elamykset-5 kirjat-5 askartelu-5 puutarha-5
+      yleinen-3-4 yleinen-3-2 ruoka-lisa-6 puutarha-lisa-6 kahvi-lisa-7 yleinen-3-7 elamykset-lisa-6
+    `
+  };
   const form = document.querySelector('#gift-form');
   const finderSection = document.querySelector('#valitsin');
   const finderGuide = document.querySelector('#finder-guide');
@@ -436,6 +479,9 @@
     ]
   ]));
   const ideasById = new Map([...generalIdeas.flat(), ...Object.values(themedIdeas).flat()].map(idea => [idea.id, idea]));
+  const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
+    recipient, picks.trim().split(/\s+/).map(id => ideasById.get(id))
+  ]));
   const validIds = ids => [...new Set(ids.filter(id => ideasById.has(id)))];
   const sharedIds = validIds((query.get('ideat') || '').split(','));
   let savedIds = [];
@@ -447,11 +493,25 @@
     canStore = false;
   }
 
-  function selectIdeas({interest, budget, today, type}, offset) {
+  function rotateIdeas(ideas, offset) {
+    const start = ideas.length ? offset % ideas.length : 0;
+    return [...ideas.slice(start), ...ideas.slice(0, start)];
+  }
+
+  function selectIdeas({interest, budget, today, type, recipient}, offset) {
     const tier = bands.indexOf(budget);
     const matches = idea => (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type));
+    if (recipientIdeas[recipient]) {
+      const pool = recipientIdeas[recipient].filter(idea => idea.tier === tier && matches(idea));
+      const theme = themedIdeas[interest];
+      if (!theme) return rotateIdeas(pool, offset);
+      const targeted = pool.filter(idea => theme.includes(idea));
+      const other = pool.filter(idea => !theme.includes(idea));
+      return [...rotateIdeas(targeted, offset), ...rotateIdeas(other, offset)];
+    }
+
     const general = generalIdeas[tier].filter(matches);
-    const ordered = [...general.slice(offset), ...general.slice(0, offset)];
+    const ordered = rotateIdeas(general, offset);
     if (interest === 'yllata' && !type) return ordered;
 
     const groups = interest === 'yllata' ? Object.values(themedIdeas) : [themedIdeas[interest]];
@@ -465,6 +525,8 @@
     url.searchParams.set('aihe', selection.interest);
     url.searchParams.set('budjetti', String(selection.budget));
     url.searchParams.delete('tilanne');
+    if (selection.recipient) url.searchParams.set('saaja', selection.recipient);
+    else url.searchParams.delete('saaja');
     if (selection.type) url.searchParams.set('tyyppi', selection.type);
     else url.searchParams.delete('tyyppi');
     if (selection.today) url.searchParams.set('tanaan', '1');
@@ -543,16 +605,18 @@
   }
 
   function render() {
-    const {interest, budget, today, type} = selection;
+    const {interest, budget, today, type, recipient} = selection;
     const ideas = selectIdeas(selection, rotation);
     ideaCount = ideas.length;
     visibleCount = Math.min(visibleCount, ideaCount);
     lastSelection = ideas.slice(0, visibleCount);
     if (!ideaCount) title.textContent = 'Tällä rajauksella ei löytynyt ideoita';
+    else if (recipient) title.textContent = 'Lahjaideoita ' + recipientLabels[recipient];
     else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita alkuun';
     else if (!ideas.some(idea => idea.kind === 'Harrastukseen')) title.textContent = 'Muita lahjaideoita';
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
-    kicker.textContent = [budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
+    const interestLabel = recipient && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
+    kicker.textContent = [interestLabel, budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
     const guide = interestGuides[interest];
     finderGuide.hidden = !guide;
     if (guide) {
@@ -560,7 +624,8 @@
       finderGuide.textContent = guide[1] + ' →';
     }
     grid.innerHTML = lastSelection.map(idea => {
-      const label = today ? idea.mode : interest !== 'yllata' && idea.kind === 'Yllätysidea' ? idea.kind : '';
+      const otherIdea = interest !== 'yllata' && (recipient ? !themedIdeas[interest].includes(idea) : idea.kind === 'Yllätysidea');
+      const label = [today && idea.mode, otherIdea && (recipient ? 'Muu lahjaidea' : idea.kind)].filter(Boolean).join(' · ');
       return '<article class="result-card">' +
         '<div class="result-copy">' + (label ? '<p class="result-label">' + label + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3><p>' + idea.text + '</p>' +
@@ -569,8 +634,8 @@
         '<div class="result-bottom"><span>' + idea.price + '</span>' + saveButton(idea) + '</div>' +
       '</article>';
     }).join('');
-    shuffleButton.textContent = interest === 'yllata' ? 'Vaihda ehdotuksia' : 'Vaihda yllätysidea';
-    shuffleButton.hidden = today || Boolean(type);
+    shuffleButton.textContent = recipient || interest === 'yllata' ? 'Vaihda ehdotuksia' : 'Vaihda yllätysidea';
+    shuffleButton.hidden = today || Boolean(type) || ideaCount <= 3;
     clearType.hidden = !type;
     emptyNote.hidden = Boolean(ideaCount);
     todayNote.hidden = !today || !ideaCount;
@@ -587,7 +652,7 @@
     const data = new FormData(form);
     selection = {
       interest: data.get('interest'), budget: Number(data.get('budget')),
-      type: data.get('type'), today: data.get('today') === '1'
+      type: data.get('type'), today: data.get('today') === '1', recipient: data.get('recipient')
     };
     rotation = 0;
     visibleCount = 3;
@@ -598,7 +663,12 @@
     status.textContent = ideaCount ? title.textContent + '. Näytetään ' + visibleCount + ' ideaa.' : title.textContent + '.';
   }
 
-  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (visibleCount !== 3) updateFilters();
+    title.focus({preventScroll: true});
+    results.scrollIntoView();
+  });
   form.addEventListener('change', updateFilters);
 
   clearType.addEventListener('click', () => {
@@ -608,12 +678,12 @@
   });
 
   shuffleButton.addEventListener('click', () => {
-    const extraCount = generalIdeas[bands.indexOf(selection.budget)].length;
+    const extraCount = selection.recipient ? ideaCount : generalIdeas[bands.indexOf(selection.budget)].length;
     rotation = (rotation + 1) % extraCount;
     render();
     history.replaceState(null, '', selectionUrl());
     const surprise = lastSelection.find(idea => idea.kind === 'Yllätysidea');
-    status.textContent = 'Uusi yllätysidea: ' + surprise.title;
+    status.textContent = selection.recipient || !surprise ? 'Lahjaehdotukset vaihtuivat.' : 'Uusi yllätysidea: ' + surprise.title;
   });
 
   moreButton.addEventListener('click', () => {
@@ -666,27 +736,25 @@
   const queryBudget = Number(query.get('budjetti'));
   const budget = bands.includes(queryBudget) ? queryBudget : 35;
   const queryType = query.get('tyyppi');
+  const queryRecipient = query.get('saaja');
+  const recipient = Object.hasOwn(recipientLabels, queryRecipient) ? queryRecipient : '';
   typeFilter.value = Object.hasOwn(typeLabels, queryType) ? queryType : '';
   todayFilter.checked = query.get('tanaan') === '1';
   form.elements.interest.value = interest;
   form.elements.budget.value = String(budget);
+  form.elements.recipient.value = recipient;
 
-  selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value};
+  selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
   const offset = Number(query.get('vaihto'));
-  const extraCount = generalIdeas[bands.indexOf(budget)].length;
+  const extraCount = recipient ? selectIdeas(selection, 0).length : generalIdeas[bands.indexOf(budget)].length;
   rotation = !selection.today && !selection.type && Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
   const requestedCount = Number(query.get('maara'));
   if (Number.isSafeInteger(requestedCount) && requestedCount > 3) visibleCount = requestedCount;
   render();
   form.hidden = false;
   results.hidden = false;
+  form.querySelector('details').open = selection.today || Boolean(selection.type);
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
   if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());
-
-  const month = new Intl.DateTimeFormat('fi-FI', {timeZone: 'Europe/Helsinki', month: 'numeric'}).format(new Date());
-  const christmasSeason = Number(month) >= 11;
-  document.querySelector('#holiday-guides').open = christmasSeason;
-  const holidayShortcut = document.querySelector('#holiday-shortcut');
-  if (holidayShortcut) holidayShortcut.hidden = !christmasSeason;
 })();

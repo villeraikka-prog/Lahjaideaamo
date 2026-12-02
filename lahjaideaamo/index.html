@@ -7,22 +7,22 @@
   <meta name="mitgo-verification" content="88ddbc9c-fc07-4b41-a7a5-414194fda667" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#132331">
-  <title>Lahjaideoita budjetin ja harrastuksen mukaan | Lahjaideaamo</title>
+  <meta name="theme-color" content="#f1f0e2">
+  <title>Lahjavalitsin – lahjaideoita saajan ja budjetin mukaan | Lahjaideaamo</title>
   <meta name="google-site-verification" content="kvzpuuVRJPYH9YcY11zIT8CU5dcW2FIv_nDRjYtGs9U">
-  <meta name="description" content="Etsi lahjaideoita syntymäpäiville, tupaantuliaisiin ja jouluksi. Valitse harrastus ja budjetti tai selaa oppaita, kun lahja tarvitaan tänään.">
+  <meta name="description" content="Löydä kolme lahjaideaa saajan, harrastuksen ja budjetin mukaan. Selaa lahjaoppaita syntymäpäiville, muihin juhliin ja tilanteisiin, joissa lahja tarvitaan tänään.">
   <link rel="canonical" href="https://lahjaideaamo.fi/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Mitä lahjaksi? | Lahjaideaamo">
-  <meta property="og:description" content="Selaa lahjaideoita heti tai rajaa harrastuksen, budjetin ja lahjatyypin mukaan. Katso myös lahjaoppaat eri saajille ja juhliin.">
+  <meta property="og:description" content="Valitse kenelle etsit lahjaa, mistä hän pitää ja paljonko haluat käyttää. Saat heti kolme ehdotusta.">
   <meta property="og:url" content="https://lahjaideaamo.fi/">
-  <meta property="og:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
+  <meta property="og:image" content="https://lahjaideaamo.fi/taivaan-alla-jako.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Villakintaisiin puetut kädet kannattelevat lahjapakettia ulkona">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Kaksi lahjapakettia kalliorannalla tähtitaivaan alla">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
+  <meta name="twitter:image" content="https://lahjaideaamo.fi/taivaan-alla-jako.jpg">
   <link rel="icon" href="ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -36,50 +36,69 @@
   <header class="home-header">
     <div class="topbar wrap">
       <a class="home-wordmark" href="./" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-      <nav aria-label="Päänavigaatio"><a href="blog/">Blogi</a><a href="lahjaoppaat/">Lahjaoppaat <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Päänavigaatio">
+        <a href="lahjaoppaat/">Lahjaoppaat</a>
+        <a href="tulostettava-lahjakortti/">Lahjakorttipohja <small>PDF</small></a>
+        <a href="blog/">Artikkelit</a>
+      </nav>
     </div>
   </header>
   <main>
     <section class="finder-section" id="valitsin" aria-labelledby="hero-title" tabindex="-1">
       <div class="home-hero">
-        <!-- Landscape by Mitchell Henderson, Pexels photo 2004383. -->
-        <img class="home-landscape" src="sininen-hetki-maisema.webp" srcset="sininen-hetki-maisema-pieni.webp 760w, sininen-hetki-maisema.webp 1480w" sizes="100vw" width="1480" height="987" alt="" fetchpriority="high">
+        <img class="home-landscape" src="taivaan-alla.webp" srcset="taivaan-alla-pieni.webp 640w, taivaan-alla.webp 1280w" sizes="100vw" width="1280" height="854" alt="" fetchpriority="high">
         <div class="wrap finder-layout">
-          <h1 id="hero-title">Mitä<br> lahjaksi?</h1>
-          <div class="finder">
-            <form id="gift-form" aria-label="Lahjavalitsin" hidden>
-              <div class="finder-fields">
-                <label for="gift-interest">Harrastus
-                  <select id="gift-interest" name="interest">
-                    <option value="yllata">Yllätä minut</option>
-                    <option value="retkeily">Retkeily</option>
-                    <option value="ruoka">Kokkaus</option>
-                    <option value="musiikki">Musiikki</option>
-                    <option value="kirjat">Kirjat</option>
-                    <option value="puutarha">Puutarha</option>
-                    <option value="korut">Korut ja kivet</option>
-                    <option value="pelaaminen">Videopelit</option>
-                    <option value="liikunta">Liikunta</option>
-                    <option value="kahvi">Kahvi ja tee</option>
-                    <option value="vaatteet">Vaatteet ja tyyli</option>
-                    <option value="kauneus">Kauneus</option>
-                    <option value="lautapelit">Lautapelit</option>
-                    <option value="koti">Sisustus</option>
-                    <option value="lemmikit">Lemmikit</option>
-                    <option value="elamykset">Elämykset</option>
-                    <option value="kalastus">Kalastus</option>
-                    <option value="askartelu">Käsillä tekeminen</option>
-                  </select>
-                </label>
-                <label for="gift-budget">Budjetti
-                  <select id="gift-budget" name="budget">
-                    <option value="15">Alle 15 €</option>
-                    <option value="35" selected>15–35 €</option>
-                    <option value="75">36–75 €</option>
-                    <option value="150">Yli 75 €</option>
-                  </select>
-                </label>
-                <label for="gift-type">Lahjatyyppi
+          <h1 id="hero-title">Mitä <em>lahjaksi?</em></h1>
+          <p class="finder-intro">Löydä kolme lahjaideaa juuri hänelle.</p>
+          <form id="gift-form" aria-label="Lahjavalitsin" hidden>
+            <div class="finder-fields">
+              <label class="finder-field" for="gift-recipient"><span>Kenelle</span>
+                <select id="gift-recipient" name="recipient">
+                  <option value="">Kenelle tahansa</option>
+                  <option value="kumppani">Kumppanille</option>
+                  <option value="ystava">Ystävälle</option>
+                  <option value="vanhempi">Vanhemmalle</option>
+                  <option value="lapsi">Lapselle</option>
+                  <option value="teini">Teinille</option>
+                  <option value="tyokaveri">Työkaverille</option>
+                </select>
+              </label>
+              <label class="finder-field" for="gift-interest"><span>Mistä hän pitää</span>
+                <select id="gift-interest" name="interest">
+                  <option value="yllata">Yllätä minut</option>
+                  <option value="retkeily">Retkeily</option>
+                  <option value="ruoka">Kokkaus</option>
+                  <option value="musiikki">Musiikki</option>
+                  <option value="kirjat">Kirjat</option>
+                  <option value="puutarha">Puutarha</option>
+                  <option value="korut">Korut ja kivet</option>
+                  <option value="pelaaminen">Videopelit</option>
+                  <option value="liikunta">Liikunta</option>
+                  <option value="kahvi">Kahvi ja tee</option>
+                  <option value="vaatteet">Vaatteet ja tyyli</option>
+                  <option value="kauneus">Kauneus</option>
+                  <option value="lautapelit">Lautapelit</option>
+                  <option value="koti">Sisustus</option>
+                  <option value="lemmikit">Lemmikit</option>
+                  <option value="elamykset">Elämykset</option>
+                  <option value="kalastus">Kalastus</option>
+                  <option value="askartelu">Käsillä tekeminen</option>
+                </select>
+              </label>
+              <label class="finder-field" for="gift-budget"><span>Budjetti</span>
+                <select id="gift-budget" name="budget">
+                  <option value="15">Alle 15 €</option>
+                  <option value="35" selected>15–35 €</option>
+                  <option value="75">36–75 €</option>
+                  <option value="150">Yli 75 €</option>
+                </select>
+              </label>
+              <button class="button button-primary finder-submit" type="submit" aria-controls="tulokset">Näytä ideat <span aria-hidden="true">→</span></button>
+            </div>
+            <details class="finder-options">
+              <summary>Tarkemmat rajaukset</summary>
+              <div class="finder-extra">
+                <label class="finder-type" for="gift-type">Lahjatyyppi
                   <select id="gift-type" name="type">
                     <option value="">Kaikki tyypit</option>
                     <option value="esine">Tavara</option>
@@ -95,23 +114,10 @@
                   <span>Tarvitsen lahjan tänään</span>
                 </label>
               </div>
-              <a class="finder-guide" id="finder-guide" hidden></a>
-            </form>
-            <noscript><p>Voit selata <a href="lahjaoppaat/">lahjaoppaita</a> ilman JavaScriptiä.</p></noscript>
-          </div>
-          <!-- Gift photograph by Julia Filirovska, Pexels photo 8257936. -->
-          <img class="home-gift-photo" src="sininen-hetki-lahja.webp" srcset="sininen-hetki-lahja-pieni.webp 440w, sininen-hetki-lahja.webp 880w" sizes="(max-width: 760px) 160px, (max-width: 1080px) 36vw, 430px" width="880" height="586" alt="Villakintaisiin puetut kädet kannattelevat lahjapakettia ulkona" decoding="async">
+            </details>
+          </form>
+          <noscript><p><a href="lahjaoppaat/">Selaa lahjaoppaita</a></p></noscript>
         </div>
-      </div>
-      <div class="home-shortcuts-band">
-        <nav class="home-shortcuts wrap" aria-label="Suorat linkit lahjaoppaisiin">
-          <a href="lahjaoppaat/#saaja">Saajan mukaan <span aria-hidden="true">↗</span></a>
-          <a href="lahja-kahdelle/">Lahja kahdelle <span aria-hidden="true">↗</span></a>
-          <a href="lahja-alle-20-euroa/">Alle 20 € <span aria-hidden="true">↗</span></a>
-          <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">↗</span></a>
-          <a id="holiday-shortcut" href="joululahjaideat/">Joululahjaideat <span aria-hidden="true">↗</span></a>
-          <a href="tulostettava-lahjakortti/">Lahjakorttipohja <span aria-hidden="true">↗</span></a>
-        </nav>
       </div>
     </section>
 
@@ -119,10 +125,6 @@
       <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
         <div class="results-heading">
           <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p></div>
-          <div class="results-tools">
-            <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
-            <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
-          </div>
         </div>
         <div id="idea-results"></div>
         <div class="result-empty" id="result-empty" hidden>
@@ -133,7 +135,10 @@
         <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
         <div class="result-actions">
           <button id="more-button" class="button button-primary" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
+          <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
           <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
+          <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
+          <a id="finder-guide" hidden></a>
         </div>
         <p id="all-ideas-note" class="price-note" tabindex="-1" hidden>Kaikki tämän haun ideat näkyvät.</p>
         <p class="sr-only" id="result-status" role="status"></p>
@@ -155,89 +160,12 @@
       <p class="sr-only" id="favorites-status" role="status"></p>
     </div>
 
-    <section class="paths wrap" id="ideapolut" aria-labelledby="paths-title">
-      <div class="section-heading"><h2 id="paths-title">Lahjaoppaat</h2></div>
-      <nav class="guide-jumps home-jumps" aria-label="Lahjaoppaat"><a href="#saajat">Saajan ja iän mukaan</a><a href="#tilanteet">Tilanteen mukaan</a><a href="#harrastukset">Harrastuksen mukaan</a><a href="#sesonki">Joululahjat</a><a href="lahjaoppaat/">Kaikki lahjaoppaat</a></nav>
-      <h3 class="subheading" id="saajat">Lahja saajan ja iän mukaan</h3>
-      <ul class="seasonal-links">
-        <li><a href="lahja-lapselle/">Lahja lapselle iän mukaan</a></li>
-        <li><a href="lahja-teinille/">Lahja teinille</a></li>
-        <li><a href="18-vuotislahja/">Lahja 18-vuotiaalle</a></li>
-        <li><a href="lahja-miehelle/">Lahja miehelle</a></li>
-        <li><a href="lahja-naiselle/">Lahja naiselle</a></li>
-        <li><a href="lahja-tyttoystavalle/">Lahja tyttöystävälle</a></li>
-        <li><a href="lahja-poikaystavalle/">Lahja poikaystävälle</a></li>
-        <li><a href="lahja-vanhemmille/">Lahja vanhemmille ja isovanhemmille</a></li>
-      </ul>
-      <h3 class="subheading" id="tilanteet">Lahjat tilanteen mukaan</h3>
-      <div class="path-grid situation-grid">
-        <a class="path-card" href="syntymapaivalahja-aikuiselle/"><strong>Syntymäpäivälahja aikuiselle</strong><span class="path-link">Ystävälle, puolisolle tai työkaverille</span></a>
-        <a class="path-card" href="tupaantuliaislahja/"><strong>Tupaantuliaislahja</strong><span class="path-link">Jotain käyttöön tai syötäväksi uuteen kotiin</span></a>
-        <a class="path-card" href="viime-hetken-lahja/"><strong>Viime hetken lahja</strong><span class="path-link">Ideat kotoa, kaupasta ja sähköpostiin</span></a>
-        <a class="path-card" href="lahja-ihmiselle-jolla-on-kaikkea/"><strong>Lahja ihmiselle, jolla on jo kaikkea</strong><span class="path-link">Aikaa, apua tai yhteistä tekemistä</span></a>
-      </div>
-      <ul class="seasonal-links">
-        <li><a href="merkkipaivalahja/">Lahja pyöreitä vuosia täyttävälle</a></li>
-        <li><a href="50-vuotislahja/">50-vuotislahja ja porukan yhteislahja</a></li>
-        <li><a href="valmistujaislahja/">Valmistujaislahja ja tekstit korttiin</a></li>
-        <li><a href="rippilahja/">Rippilahja</a></li>
-        <li><a href="ristiaislahja/">Ristiäislahja ja nimiäislahja</a></li>
-        <li><a href="haalahja/">Häälahja hääparille</a></li>
-        <li><a href="vuosipaivalahja/">Vuosipäivälahja ja hääpäivälahja</a></li>
-        <li><a href="lahja-kahdelle/">Lahja kahdelle eri budjeteilla</a></li>
-        <li><a href="aineeton-lahja/">Aineeton lahja aikuiselle</a></li>
-        <li><a href="lahja-alle-20-euroa/">Lahja alle 20 eurolla</a></li>
-        <li><a href="sahkoinen-lahjakortti/">Sähköinen lahjakortti heti</a></li>
-        <li><a href="lahja-opettajalle/">Pieni lahja opettajalle tai päiväkodin aikuiselle</a></li>
-        <li><a href="tulostettava-lahjakortti/">Tulostettava lahjakorttipohja</a></li>
-        <li><a href="yhteislahjalaskuri/">Yhteislahjalaskuri</a></li>
-        <li><a href="ystavanpaivalahja/">Pieni ystävänpäivälahja ystävälle</a></li>
-        <li><a href="aitienpaivalahja/">Äitienpäivälahjat äidille ja mummolle</a></li>
-        <li><a href="isanpaivalahja/">Isänpäivälahjat isälle ja vaarille</a></li>
-        <li><a href="kiitoslahja/">Pieni kiitoslahja auttajalle</a></li>
-        <li><a href="tuliaiset-kylaan/">Tuliaiset kylään</a></li>
-        <li><a href="lahja-vauvan-vanhemmille/">Viemisiä vauvan vanhemmille</a></li>
-        <li><a href="elakkeelle-jaamislahja/">Lahja eläkkeelle jäävälle</a></li>
-      </ul>
-      <h3 class="subheading" id="harrastukset">Lahjat harrastuksen mukaan</h3>
-      <div class="path-grid">
-        <a class="path-card" href="retkeilijalle/"><strong>Lahjat retkeilijälle</strong><span class="path-link">Retkieväitä ja varusteita</span></a>
-        <a class="path-card" href="kokkaajalle/"><strong>Lahjat kotikokille</strong><span class="path-link">Raaka-aineita ja kokkausiltoja</span></a>
-        <a class="path-card" href="musiikinystavalle/"><strong>Lahjat musiikinystävälle</strong><span class="path-link">Levyjä ja keikkoja</span></a>
-        <a class="path-card" href="lukijalle/"><strong>Lahjat lukijalle</strong><span class="path-link">Kirjoja ja lukurauhaa</span></a>
-        <a class="path-card" href="puutarhurille/"><strong>Lahjat puutarhurille</strong><span class="path-link">Siemeniä ja taimistoretkiä</span></a>
-        <a class="path-card" href="lahja-kahvin-ystavalle/"><strong>Lahjat kahvin ystävälle</strong><span class="path-link">Kahvi ja välineet keittotavan mukaan</span></a>
-        <a class="path-card" href="lahja-pelaajalle/"><strong>Lahjat videopelaajalle</strong><span class="path-link">Lahjakortit, pelit ja yhteinen peli-ilta</span></a>
-        <a class="path-card" href="lahja-lautapelaajalle/"><strong>Lahjat lautapelaajalle</strong><span class="path-link">Pelit kahdelle, perheelle tai isolle porukalle</span></a>
-      </div>
-      <ul class="seasonal-links hobby-links">
-        <li><a href="lahja-kalastajalle/">Lahja kalastajalle</a></li>
-        <li><a href="lahja-urheilijalle/">Lahja urheilijalle</a></li>
-        <li><a href="lahja-kasityoharrastajalle/">Lahja neulojalle tai muulle käsityöharrastajalle</a></li>
-        <li><a href="lahja-koiranomistajalle/">Lahja koiranomistajalle</a></li>
-      </ul>
-      <section class="holiday-guides" id="sesonki" aria-labelledby="holiday-title">
-        <h3 id="holiday-title"><a href="joululahjaideat/">Joululahjaideat</a></h3>
-        <details id="holiday-guides">
-          <summary>Selaa jouluoppaita</summary>
-          <ul class="seasonal-links">
-            <li><a href="joululahja-alle-20-euroa/">Joululahjat alle 20 €</a></li>
-            <li><a href="joululahja-alle-50-euroa/">Joululahjat 20–50 €</a></li>
-            <li><a href="joululahja-50-100-euroa/">Joululahjat 50–100 € ja yli 100 €</a></li>
-            <li><a href="joululahja-lapselle/">Joululahjat lapselle iän mukaan</a></li>
-            <li><a href="joululahja-puolisolle/">Joululahjat puolisolle</a></li>
-            <li><a href="joululahja-teinille/">Joululahjat teinille</a></li>
-            <li><a href="joululahja-vanhemmille/">Joululahjat vanhemmille</a></li>
-            <li><a href="secret-santa-arvonta/">Secret Santa -arvonta</a></li>
-            <li><a href="pikkujoululahja/">Pikkujoululahjat ja Secret Santa</a></li>
-            <li><a href="itse-tehty-joululahja/">Itse tehdyt joululahjat</a></li>
-            <li><a href="aineeton-joululahja/">Aineettomat joululahjat</a></li>
-            <li><a href="joululahja-isovanhemmille/">Joululahjat isovanhemmille</a></li>
-          </ul>
-        </details>
-      </section>
-    </section>
+    <nav class="wrap home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
+      <a href="lahjaoppaat/">Kaikki lahjaoppaat <span aria-hidden="true">↗</span></a>
+      <a href="lahja-alle-20-euroa/">Lahjat alle 20 € <span aria-hidden="true">↗</span></a>
+      <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">↗</span></a>
+    </nav>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="home-wordmark" href="./">Lahjaideaamo</a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="blog/">Blogi</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="home-wordmark" href="./">Lahjaideaamo</a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
 </body>
 </html>
