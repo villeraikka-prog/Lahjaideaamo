@@ -212,7 +212,7 @@ body:has(> .guide-main) > .topbar .nav-pill { border-color: var(--hero-line); bo
 .guide-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 240px); gap: 36px; padding-top: 22px; }
 .guide-intro { margin-top: 0; color: var(--muted); }
 .guide-content article > h2:first-child { margin-top: 0; }
-.guide-main :is(h2, h3, h4, dt, th)[id] { scroll-margin-top: 16px; }
+.guide-main :is(h2, h3, h4, dt, dd, th)[id] { scroll-margin-top: 16px; }
 .guide-content h2 { margin: 36px 0 12px; font: 400 clamp(32px, 4vw, 42px)/1 var(--display); letter-spacing: -.025em; }
 .guide-content p { max-width: 710px; }
 .guide-ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
