@@ -1,4 +1,5 @@
 import sanitizeHtml from 'sanitize-html';
+import { withoutCredit, withoutCreditMarkup } from './blog-credit.mjs';
 import { decodeHTML } from 'entities';
 import { blogPath, blogSlug, siteHosts, siteOrigin } from './blog-routing.mjs';
 
@@ -35,7 +36,7 @@ export function prepareArticle(article, { canonicalPages } = {}) {
   const base = siteOrigin + blogPath(slug);
   const image = linkUrl(article.hero_image_url, base, { image: true });
   const imageAlt = textOf(article.hero_image_alt);
-  const body = sanitizeHtml(article.content_html ?? '', {
+  const body = sanitizeHtml(withoutCreditMarkup(article.content_html ?? ''), {
     allowedTags: [
       'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'img', 'figure', 'figcaption',
       'blockquote', 'strong', 'b', 'em', 'i', 'small', 's', 'sup', 'sub', 'br', 'hr', 'table',
@@ -56,7 +57,6 @@ export function prepareArticle(article, { canonicalPages } = {}) {
     },
     exclusiveFilter: ({ tag, attribs, text }) => {
       if (tag === 'a' && /^https?:\/\/(?:[a-z0-9-]+\.)*babylovegrowth\.ai(?::\d+)?(?:[/?#]|$)/i.test(attribs.href)) return true;
-      if (['p', 'small'].includes(tag) && /^(?:made (?:using|with)|powered by|created (?:using|with)|generated (?:using|with|by))\s+babylovegrowth\b/i.test(text.trim())) return true;
       if (tag === 'a' && !attribs.href) return 'excludeTag';
       return tag === 'img' && (!attribs.src || (article.showHero !== false && image === attribs.src));
     }
@@ -67,7 +67,7 @@ export function prepareArticle(article, { canonicalPages } = {}) {
   if (!title || !textOf(body) || !Number.isFinite(Date.parse(article.published_at))) {
     throw new Error('Article title, body or publish date is empty or invalid.');
   }
-  const description = textOf(article.meta_description || article.excerpt) || textOf(body).slice(0, 160);
+  const description = withoutCredit(textOf(article.meta_description)) || withoutCredit(textOf(article.excerpt)) || textOf(body).slice(0, 160);
   return {
     slug, title, body, description, image, imageAlt, showHero: article.showHero !== false,
     modified: article.modified_at,

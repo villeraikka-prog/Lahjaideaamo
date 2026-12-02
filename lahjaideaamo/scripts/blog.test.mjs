@@ -116,3 +116,23 @@ test('removes provider signatures and preserves independent sources and editoria
   assert.match(article.body, /Postin ohje/);
   assert.match(article.body, /Tekoälyä käytettiin/);
 });
+
+test('drops the entire provider credit split across markup without dropping neighbouring editorial text', () => {
+  const html = '<p>Varaa kaksi paikkaa. <a href="https://example.test/paikat">Tarkista ajat</a>.</p>'
+    + '<footer><div>Powered by <a href="https://www.babylovegrowth.ai/"><strong>BabyLoveGrowth</strong></a></div></footer>'
+    + '<p>Lopuksi allekirjoita kortti.<br>Made with <a href="https://babylovegrowth.ai/">BabyLoveGrowth</a> to get found on Google and AI search.</p>';
+  const article = prepareArticle({ ...publication, published_at: '2026-12-02', content_html: html,
+    meta_description: 'Kaksi paikkaa juhliin. Made using BabyLoveGrowth’s AI' });
+  assert.doesNotMatch(article.body, /powered by|made with|babylovegrowth/i);
+  assert.match(article.body, /Tarkista ajat/);
+  assert.match(article.body, /Lopuksi allekirjoita kortti\./);
+  assert.equal(article.description, 'Kaksi paikkaa juhliin.');
+});
+
+test('removes a Finnish promotional credit and a provider badge, preserving a factual disclosure', () => {
+  const article = prepareArticle({ ...publication, published_at: '2026-12-02',
+    content_html: '<p>Toimitus käytti BabyLoveGrowthia luonnosteluun ja tarkisti hinnat kaupasta.</p>'
+      + '<div>Tämän artikkelin loi <em>BabyLoveGrowth AI</em>.</div>'
+      + '<a href="https://app.babylovegrowth.ai/"><img src="https://example.test/badge.png" alt="Made with BabyLoveGrowth"></a>' });
+  assert.equal(article.body, '<p>Toimitus käytti BabyLoveGrowthia luonnosteluun ja tarkisti hinnat kaupasta.</p>');
+});
