@@ -22,11 +22,14 @@ const guides = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, link]) => {
 }).filter(Boolean);
 
 const production = process.env.VERCEL_ENV === 'production';
+const cloudflare = process.argv.includes('--cloudflare');
 const storageConfigured = process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN;
 if (production && process.env.BABYLOVEGROWTH_WEBHOOK_SECRET_SHA256 && !storageConfigured) {
   throw new Error('The production blog needs its private Blob store.');
 }
-const deliveries = production && storageConfigured ? await readDeliveries() : [];
+const deliveries = cloudflare
+  ? JSON.parse(await readFile(join(root, 'content', 'cloudflare-publications.json'), 'utf8'))
+  : production && storageConfigured ? await readDeliveries() : [];
 const editorialIndex = JSON.parse(await readFile(join(root, 'content', 'articles.json'), 'utf8'));
 const reviewedSlugs = new Set(editorialIndex.map(article => article.slug));
 const canonicalPages = new Set([
@@ -80,4 +83,7 @@ const blogUrls = Array.from(generated, ([path, { date }]) => {
   return '  <url><loc>' + siteOrigin + path + '</loc>' + lastmod + '</url>';
 });
 await writeFile(join(output, 'sitemap.xml'), sitemap.replace('</urlset>', blogUrls.join('\n') + '\n</urlset>'));
+if (cloudflare) {
+  await writeFile(join(output, '_headers'), 'https://lahjaideaamo.villeraikka.workers.dev/*\n  X-Robots-Tag: noindex\n');
+}
 console.log('Built ' + generated.size + ' blog pages and the existing Lahjaideaamo site.');

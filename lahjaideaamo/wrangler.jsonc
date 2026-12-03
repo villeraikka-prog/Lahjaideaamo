@@ -1,0 +1,8 @@
+{
+  "name": "lahjaideaamo",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "lahjaideaamo.fi/*", "zone_name": "lahjaideaamo.fi" }],
+  "assets": { "directory": "dist/site" }
+}
