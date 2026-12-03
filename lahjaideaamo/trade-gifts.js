@@ -620,6 +620,78 @@ const tradeGiftOffers = (() => {
       postage: 6.9,
       fromPrice: true
     },
+    {
+      key: "lemmikinkylvo",
+      theme: "puutarha",
+      shop: "Mulletoi",
+      brand: "",
+      title: "Lemmikkejä ikkunalaudalle",
+      text: "Anna pieni kasvatuspurkki ystävälle, joka tarkistaa joka aamu, joko mullasta pilkistää vihreää. Kirjoita korttiin päivä, jolloin kylvitte lemmikit.",
+      note: "Siemenet kasvatetaan mukana tulevassa purkissa. Valitse ikkunalta valoisa paikka.",
+      url: "https://www.mulletoi.com/product/28189/lemmikin-siemenet-purkissa",
+      price: 8.9,
+      postage: 5.9
+    },
+    {
+      key: "suomimuotti",
+      theme: "ruoka",
+      shop: "Kokkiman",
+      brand: "Heirol",
+      title: "Suomen muotoinen piparimuotti",
+      text: "Osaisitteko merkitä kotipaikkanne pipariin pelkän Suomen ääriviivan avulla? Anna muotti leipojalle ja kutsu itsesi koristelemaan ensimmäistä pellillistä.",
+      note: "Hintaan kuuluu Heirolin muotti. Taikina ja kuorrute hankitaan erikseen.",
+      url: "https://www.kokkiman.com/product/27859/heirol-piparkakkumuotti-suomi",
+      price: 4.9,
+      postage: 5.9
+    },
+    {
+      key: "piirrajaarvaa",
+      theme: "lautapelit",
+      shop: "Lelufantti",
+      brand: "Tactic",
+      title: "Piirrä ja Arvaa perheen pienimmille",
+      text: "Miltä polkupyörä näyttää viisivuotiaan piirtämänä? Tacticin matkapelissä kuvan saa arvata heti, kun keksii mitä toinen piirtää.",
+      note: "Junior-version kuvakortit sopivat myös lukutaidottomalle. Ikäsuositus on 5 vuotta.",
+      url: "https://www.lelufantti.com/product/7358/piirra-ja-arvaa-junior-matkapeli",
+      price: 6.9,
+      postage: 5.9
+    },
+    {
+      key: "vesimaalaus",
+      theme: "askartelu",
+      shop: "Lelufantti",
+      brand: "Oppi&ilo",
+      title: "Piilosilla-vesimaalauskirja",
+      text: "Siveltimen jäljestä paljastuu kuva. Kun sivu kuivuu, värit katoavat ja lapsi voi etsiä samat piilot uudestaan.",
+      note: "Oppi&ilon kirjassa on 16 sivua. Maalaamiseen käytetään vettä.",
+      url: "https://www.lelufantti.com/product/26531/oppiilo-taikamaalaus-piilosilla-puuhakirja",
+      price: 8.9,
+      postage: 5.9
+    },
+    {
+      key: "puistokiekko",
+      theme: "liikunta",
+      shop: "Lelufantti",
+      brand: "",
+      title: "Heittokiekko ja haaste puistoon",
+      text: "Anna frisbee ja haasta lahjan saaja kymmeneen peräkkäiseen koppiin. Jokaisen onnistuneen kierroksen jälkeen kumpikin ottaa askeleen taaksepäin.",
+      note: "Vihreän kiekon halkaisija on 25,5 cm. Nurmikenttä riittää pelipaikaksi.",
+      url: "https://www.lelufantti.com/product/19024/frisbee-vihrea",
+      price: 4.9,
+      postage: 5.9
+    },
+    {
+      key: "minecraftjuliste",
+      theme: "pelaaminen",
+      shop: "yvolve",
+      brand: "Minecraft",
+      title: "Minecraftin hahmot pelinurkkaukseen",
+      text: "Kuka löytää julisteesta ensimmäisenä oman suosikkihahmonsa? Tästä saa Minecraftin pelaajalle lahjan, vaikka et tietäisi, pelaako hän puhelimella vai konsolilla.",
+      note: "Pystyjuliste on 61 cm leveä ja 91,5 cm korkea. Se toimitetaan rullalla.",
+      url: "https://yvolve.fi/products/minecraft-character-collage-poster",
+      price: 7.99,
+      postage: 5.99
+    },
   ];
   return products.map(product => ({
     ...product,
