@@ -94,3 +94,12 @@ test('a coffee tasting is followed by a different activity before another tastin
   assert.ok(other.some(idea => /maistelu/i.test(idea.title)));
   assert.doesNotMatch(other[0].title, /maistelu/i);
 });
+
+test('two lure gifts remain available, with only one among the first three', () => {
+  for (const recipient of ['', 'teini', 'lapsi']) {
+    const ids = ideaPools({interest: 'kalastus', budget: 35, recipient}).targeted.map(idea => idea.id);
+    const lureIds = ['kalastus-ahven', 'kalastus-2'];
+    assert.ok(lureIds.every(id => ids.includes(id)));
+    assert.equal(ids.slice(0, 3).filter(id => lureIds.includes(id)).length, 1);
+  }
+});

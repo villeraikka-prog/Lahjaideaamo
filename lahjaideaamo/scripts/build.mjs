@@ -28,7 +28,7 @@ const deliveries = production && storageConfigured ? await readDeliveries() : []
 const editorialIndex = JSON.parse(await readFile(join(root, 'content', 'articles.json'), 'utf8'));
 const reviewedSlugs = new Set(editorialIndex.map(article => article.slug));
 const canonicalPages = new Set([
-  '/', '/blog/', '/yhteislahjan-muistilista.svg', ...guides.map(guide => '/' + guide + '/'),
+  '/', '/blog/', '/yhteislahjan-muistilista.svg', '/musiikinystavalle/yllatyslippu.pdf', ...guides.map(guide => '/' + guide + '/'),
   ...editorialIndex.map(article => blogPath(article.slug)),
   ...deliveries.map(({ article }) => blogPath(article.slug))
 ]);
