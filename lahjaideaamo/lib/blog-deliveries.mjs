@@ -23,13 +23,23 @@ export async function readDeliveries() {
   return records;
 }
 
+export function nextDelivery(id, article, previous) {
+  const saved = { ...article, published_at: previous?.published_at ?? article.published_at };
+  if (previous) {
+    const { modified_at, ...priorContent } = previous;
+    if (JSON.stringify(priorContent) === JSON.stringify(saved)) return null;
+    saved.modified_at = article.published_at;
+  }
+  return { id, article: saved };
+}
+
 export async function storeDelivery(id, article) {
   const path = prefix + id + '.json';
   for (let attempt = 0; attempt < 4; attempt++) {
     const current = await readRecord(path);
-    const value = { id, article: { ...article, published_at: current?.value.article.published_at || article.published_at } };
+    const value = nextDelivery(id, article, current?.value.article);
+    if (!value) return;
     const json = JSON.stringify(value);
-    if (current && JSON.stringify(current.value) === json) return;
     try {
       await put(path, json, {
         access: 'private', addRandomSuffix: false, contentType: 'application/json',

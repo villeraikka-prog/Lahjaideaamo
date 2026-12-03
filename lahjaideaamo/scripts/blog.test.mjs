@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { webhookHandler } from '../api/blog-webhook.mjs';
+import { nextDelivery } from '../lib/blog-deliveries.mjs';
 import { prepareArticle } from '../lib/blog-article.mjs';
 import { blogPages } from './blog-pages.mjs';
 
@@ -40,6 +41,48 @@ test('only accepts a published article for Lahjaideaamo with the scoped bearer t
   assert.equal((await send(handler, { body: { ...publication, slug: '../retki' } })).code, 400);
   assert.equal((await send(handler, { body: { ...publication, content_html: ' ' } })).code, 400);
   assert.equal(calls, 0);
+});
+
+test('a new unreviewed delivery loses the entire promo in the article, listing and metadata', async () => {
+  const promo = '<aside><div><span>Lahjaideaamo</span><strong>Löydä lahja, joka sopii runoon</strong>'
+    + '<p>Lahjaopas auttaa löytämään lahjan.</p></div><div><a href="https://www.lahjaideaamo.fi/?utm_source=blog"><b>Vieraile</b></a></div></aside>';
+  const input = { ...publication, content_html: '<p>Ensin kutsu.</p>' + promo + '<p>Lopuksi kortti.</p>',
+    metaDescription: '', excerpt: '<p>Retki eväineen.</p>' + promo };
+  let stored;
+  const handler = webhookHandler({ env, store: (id, article) => { stored = nextDelivery(id, article); }, deploy: () => {} });
+  assert.equal((await send(handler, { body: input })).code, 200);
+  const prepared = prepareArticle(stored.article);
+  assert.equal(prepared.body, '<p>Ensin kutsu.</p><p>Lopuksi kortti.</p>');
+  assert.equal(prepared.description, 'Retki eväineen.');
+  for (const { body } of blogPages([prepared]).values()) assert.doesNotMatch(body, /Vieraile|Löydä lahja, joka sopii runoon|Lahjaopas auttaa/i);
+});
+
+test('strips flattened production cards and standalone homepage buttons, retaining ordinary links', () => {
+  const before = '<p>Ennen.</p>';
+  const after = '<p>Jälkeen.</p>';
+  const bodyFor = middle => prepareArticle({ ...publication, published_at: '2026-12-03', content_html: before + middle + after }).body;
+  for (const card of [
+    'LahjaideaamoLöydä saajalle sopiva lahjaideaLahjavalitsin auttaa valinnassa.<a href="/">Vieraile</a>',
+    'LahjaideaamoLöydä sopiva lahja merkkipäiväänKun kortti on valmis, etsi lahja.<a href="/">Vieraile</a>',
+    '<div>Lahjaideaamo</div><div>Löydä lahja</div><a href="/">Vieraile</a>',
+    '<p><a href="/">Vieraile</a></p>', '<a href="/">Vieraile</a>'
+  ]) assert.equal(bodyFor(card), before + after);
+  for (const editorial of [
+    '<p><a href="/">Vieraile</a> lahjavalitsimessa.</p>',
+    '<p>Varaa museokäynti. <a href="https://example.test/">Vieraile</a></p>',
+    '<p>Lahjaideaamo suosittelee retkeä. <a href="/">Vieraile</a></p>'
+  ]) assert.equal(bodyFor(editorial), before + editorial + after);
+});
+
+test('a changed delivery updates the article and index dates, an identical retry keeps them', () => {
+  const first = nextDelivery(10, { ...publication, published_at: '2026-12-01T10:00:00Z' });
+  const change = { ...first.article, title: 'Uudet retkieväät', published_at: '2026-12-02T10:00:00Z' };
+  const updated = nextDelivery(10, change, first.article);
+  const pages = blogPages([prepareArticle(updated.article)]);
+  assert.equal(updated.article.published_at, first.article.published_at);
+  assert.equal(pages.get('/blog/retki-kahdelle/').date, change.published_at);
+  assert.equal(pages.get('/blog/').date, change.published_at);
+  assert.equal(nextDelivery(10, { ...change, published_at: '2026-12-03T10:00:00Z' }, updated.article), null);
 });
 
 test('acknowledges a queued build and renders the delivered article as a static page', async () => {

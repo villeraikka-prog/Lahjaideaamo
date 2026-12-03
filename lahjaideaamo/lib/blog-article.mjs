@@ -1,5 +1,6 @@
 import sanitizeHtml from 'sanitize-html';
 import { withoutCredit, withoutCreditMarkup } from './blog-credit.mjs';
+import { withoutPromoMarkup } from './blog-promo.mjs';
 import { decodeHTML } from 'entities';
 import { blogPath, blogSlug, siteHosts, siteOrigin } from './blog-routing.mjs';
 
@@ -36,7 +37,7 @@ export function prepareArticle(article, { canonicalPages } = {}) {
   const base = siteOrigin + blogPath(slug);
   const image = linkUrl(article.hero_image_url, base, { image: true });
   const imageAlt = textOf(article.hero_image_alt);
-  const body = sanitizeHtml(withoutCreditMarkup(article.content_html ?? ''), {
+  const sanitized = sanitizeHtml(withoutPromoMarkup(withoutCreditMarkup(article.content_html ?? '')), {
     allowedTags: [
       'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'img', 'figure', 'figcaption',
       'blockquote', 'strong', 'b', 'em', 'i', 'small', 's', 'sup', 'sub', 'br', 'hr', 'table',
@@ -60,14 +61,16 @@ export function prepareArticle(article, { canonicalPages } = {}) {
       if (tag === 'a' && !attribs.href) return 'excludeTag';
       return tag === 'img' && (!attribs.src || (article.showHero !== false && image === attribs.src));
     }
-  }).trim()
+  });
+  const body = withoutPromoMarkup(sanitized, { cleanLoose: true }).trim()
     .replace(/^<h1\b[^>]*>([\s\S]*?)<\/h1>/i, (heading, contents) => textOf(contents) === title ? '' : heading)
     .replace(/<(\/?)h1\b/g, '<$1h2').trim();
 
   if (!title || !textOf(body) || !Number.isFinite(Date.parse(article.published_at))) {
     throw new Error('Article title, body or publish date is empty or invalid.');
   }
-  const description = withoutCredit(textOf(article.meta_description)) || withoutCredit(textOf(article.excerpt)) || textOf(body).slice(0, 160);
+  const cleanExcerpt = value => withoutCredit(textOf(withoutPromoMarkup(String(value ?? ''), { cleanLoose: true })));
+  const description = cleanExcerpt(article.meta_description) || cleanExcerpt(article.excerpt) || textOf(body).slice(0, 160);
   return {
     slug, title, body, description, image, imageAlt, showHero: article.showHero !== false,
     modified: article.modified_at,
