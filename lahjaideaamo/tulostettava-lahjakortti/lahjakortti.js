@@ -9,12 +9,14 @@
   const gift = document.querySelector('#voucher-gift');
   const message = document.querySelector('#voucher-message');
   const examples = new Map();
+  const preset = new URLSearchParams(location.search).get('malli');
   for (const term of document.querySelectorAll('#voucher-examples dt')) {
     const description = term.nextElementSibling;
     const title = term.textContent.trim();
     const text = description.textContent.trim().replace(/^”|”$/g, '');
     examples.set(title, text);
     example.add(new Option(title, title));
+    if (preset && term.dataset.malli === preset) example.value = title;
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -47,7 +49,8 @@
 
   print.addEventListener('click', () => window.print());
   window.addEventListener('beforeprint', updatePreview);
-  updatePreview();
+  if (example.value) applyExample();
+  else updatePreview();
   editor.hidden = false;
   document.querySelector('#voucher-edit-link').hidden = false;
 })();
