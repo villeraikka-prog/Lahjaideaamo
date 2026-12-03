@@ -7,6 +7,8 @@ import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 import { siteHeader, siteFooter } from './site-header.mjs';
 import { blogPages } from './blog-pages.mjs';
 
+import { fillGiftOffers } from './gift-offers.mjs';
+
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
@@ -43,7 +45,7 @@ for (const { id, article } of deliveries) {
 }
 for (const article of editorialIndex) {
   const content_html = await readFile(join(root, 'content', article.slug + '.html'), 'utf8');
-  posts.push({ ...prepareArticle({ ...article, content_html }, { canonicalPages }), category: article.category });
+  posts.push({ ...prepareArticle({ ...article, content_html: fillGiftOffers(content_html, {article: true}) }, { canonicalPages }), category: article.category });
 }
 const generated = blogPages(posts);
 
@@ -70,7 +72,7 @@ for (const slug of ['', ...guides]) {
   const file = join(output, slug, 'index.html');
   const source = await readFile(file, 'utf8');
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
-  await writeFile(file, source.replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
+  await writeFile(file, fillGiftOffers(source).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 
 const blogUrls = Array.from(generated, ([path, { date }]) => {

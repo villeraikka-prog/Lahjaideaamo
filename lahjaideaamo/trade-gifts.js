@@ -1,0 +1,195 @@
+// Product and delivery prices checked on 3 December 2026. Magazine prices are for the fixed term specified.
+const tradeGiftOffers = (() => {
+  const tracking = {
+    "Kokkiman": "https://affiliates.kokkiman.com/c?c=22348&m=0&a=525413&r=&u=",
+    "Lelufantti": "https://affiliates.lelufantti.com/c?c=13367&m=0&a=525413&r=&u=",
+    "Mulletoi": "https://affiliates.mulletoi.com/c?c=13482&m=0&a=525413&r=&u=",
+    "Lelut24": "https://tc.tradetracker.net/?c=10451&m=0&a=525413&r=&u=",
+    "Lehtitukku": "https://partner.lehtitukku.fi/c?c=12563&m=0&a=525413&r=&u="
+  };
+  const products = [
+    {
+      key: "sushi", theme: "ruoka", shop: "Kokkiman", brand: "Lékué",
+      title: "Sushimatto ensimmäiseen maki-iltaan",
+      text: "Sopikaa, kuka keittää riisin ja kuka saa rullata ensimmäisen vinon makinsa. Pakkauksessa on pestävä silikonimatto.",
+      note: "Riisi, nori ja täytteet ostetaan erikseen.",
+      url: "https://www.kokkiman.com/product/13212/lku-silikoninen-sushimatto",
+      price: 11.9, postage: 5.9
+    },
+    {
+      key: "fondue", theme: "ruoka", shop: "Kokkiman", brand: "Mastrad",
+      title: "Suklaafondue kahdelle",
+      text: "Laita mukaan levy saajan lempisuklaata. Illalla pöytään tarvitaan enää hedelmälohkoja ja mielipide siitä, mikä niistä on parasta suklaan kanssa.",
+      note: "Lasiseen settiin kuuluu neljä fonduehaarukkaa. Suklaa ja dipattavat ovat erillinen ostos.",
+      url: "https://www.kokkiman.com/product/15405/mastrad-suklaafondue-kirkas-lasi",
+      price: 34.9, postage: 5.9
+    },
+    {
+      key: "pizza", theme: "ruoka", shop: "Kokkiman", brand: "Emile Henry",
+      title: "Pizzakivi perjantain kotipizzeriaan",
+      text: "Kirjoita pakettiin ensimmäinen tilaus vaikka saajan omalla nimellä. Ison kiven päällä paistuu koko pöytäseurueen jaettava pizza.",
+      note: "Halkaisija on 40 cm. Mittaa ensin uunin ritilä tai grillin paistopinta.",
+      url: "https://www.kokkiman.com/product/29680/emile-henry-uritettu-pizzakivi-40-cm",
+      price: 82.9, postage: 0
+    },
+    {
+      key: "jungle", theme: "askartelu", shop: "Lelufantti", brand: "Ravensburger",
+      title: "Viidakon kuularata pienelle rakentajalle",
+      text: "Rakentakaa ensimmäinen mäki yhdessä. Lapsi saa jatkaa rataa siitä, mihin kuula pysähtyi. Viidakkosetin osista pääsee alkuun ilman toista pakkausta.",
+      note: "GraviTrax Junior on suunnattu 3–7-vuotiaille.",
+      url: "https://www.lelufantti.com/product/28907/ravensburger-gravitrax-junior-starter-set-l-jungle-rakennussetti",
+      price: 44.9, postage: 5.9
+    },
+    {
+      key: "brio", theme: "askartelu", shop: "Lelufantti", brand: "BRIO",
+      title: "BRIOn puujuna ensimmäiselle omalle radalle",
+      text: "Pieni ympyrärata mahtuu lattialle keskelle leikkejä. Setti sopii myös lapselle, joka haluaa liittää oman ratansa sisaruksen BRIO World -kaupunkiin.",
+      note: "Smart Tech Sound -setissä on 14 osaa. Ikäsuositus 3+, kaksi AAA-paristoa ostetaan erikseen.",
+      url: "https://www.lelufantti.com/product/26684/brio-smart-tech-sound-ympyranmuotoinen-junarata",
+      price: 62.9, postage: 5.9
+    },
+    {
+      key: "taika", theme: "elamykset", shop: "Lelufantti", brand: "Amazing Magic",
+      title: "Taikurin laatikko ja ensi-ilta olohuoneessa",
+      text: "Anna lapselle taikasetti ja itsellesi lippu eturiviin. Ensimmäiseen esitykseen riittää yksi temppu, jonka salaisuutta yleisö ei saa arvata.",
+      note: "Pakkauksessa on suomenkieliset ohjeet sataan temppuun. Ikäsuositus 6+.",
+      url: "https://www.lelufantti.com/product/26573/amazing-magic-taikasetti-100-temppua",
+      price: 24.9, postage: 5.9
+    },
+    {
+      key: "horror", theme: "lautapelit", shop: "Mulletoi", brand: "Escape Room",
+      title: "Kaksi kauhupakopeliä koti-iltaan",
+      text: "Sammuttakaa kattovalo ja avatkaa ensimmäinen tehtävä. Laatikossa on kahdelle pelaajalle kaksi noin tunnin peliä, joten toisen voi säästää seuraavaan iltaan.",
+      note: "Ikäsuositus 16+. Anna peliparille, joka pitää kauhusta ja aikarajasta.",
+      url: "https://www.mulletoi.com/product/27367/escape-room-horror-pakohuonepeli",
+      price: 21.9, postage: 5.9
+    },
+    {
+      key: "labyrintti", theme: "lautapelit", shop: "Mulletoi", brand: "Mulletoi",
+      title: "Rahalipas, jonka avain on kuula",
+      text: "Pujota lippaaseen seteli tai taiteltu viesti. Saaja näkee yllätyksen heti, mutta kansi aukeaa vasta, kun hän ohjaa kuulan sokkelon läpi.",
+      note: "Hinta koskee tyhjää lipasta. Päätä rahalahjan summa erikseen.",
+      url: "https://www.mulletoi.com/product/27846/labyrinttilipas",
+      price: 11.9, postage: 5.9
+    },
+    {
+      key: "pullo", theme: "lautapelit", shop: "Mulletoi", brand: "Mulletoi",
+      title: "Pullopulma illan isännälle",
+      text: "Pue tuliaispullo puiseen pulmaan jo kotona. Illan ensimmäinen arvoitus on, miten pullon saa pöytään avaamatta solmuja väkisin.",
+      note: "Pullo ostetaan erikseen. Tarkista pullon muoto myyjän kuvasta.",
+      url: "https://www.mulletoi.com/product/6299/pullopuzzle",
+      price: 34.9, postage: 5.9
+    },
+    {
+      key: "astro", theme: "askartelu", shop: "Lelut24", brand: "LEGO Creator",
+      title: "Astronautti avaruusharrastajan hyllylle",
+      text: "Kultavisiirinen astronautti voi seistä tänään työpöydällä ja vaihtaa myöhemmin muotoa. Samoista palikoista rakentuu kolme vaihtoehtoista mallia.",
+      note: "Creator 31152, ikäsuositus 9+. Mallit rakennetaan yksi kerrallaan.",
+      url: "https://lelut24.fi/tuote/lego-creator-31152-astronautti-avaruudessa/",
+      price: 42.9, postage: 6.9
+    },
+    {
+      key: "safari", theme: "askartelu", shop: "Lelut24", brand: "LEGO Creator",
+      title: "Kirahvi eläinten ystävälle",
+      text: "Pitkäkaulainen kirahvi ja pieni flamingo syntyvät samasta laatikosta. Kirahvin saa purkaa, jos seuraavaksi tekisi mieli rakentaa leijona.",
+      note: "Creator 31150, ikäsuositus 9+. Kolme vaihtoehtoista rakennelmaa.",
+      url: "https://lelut24.fi/tuote/lego-creator-31150-safarin-villielaimet/",
+      price: 59.9, postage: 6.9
+    },
+    {
+      key: "sonic", theme: "pelaaminen", shop: "Lelut24", brand: "LEGO Ideas",
+      title: "Sonicin Green Hill Zone pelihyllyyn",
+      text: "Palmu, kultarenkaat ja tuttu silmukka näyttävät samalta kuin vanhassa Sonicissa. Tällä kertaa kentän rakentaa itse.",
+      note: "LEGO Ideas 21331 on aikuisille suunniteltu rakennussarja.",
+      url: "https://lelut24.fi/tuote/lego-21331-sonic-the-hedgehog-green-hill-zone/",
+      price: 74.9, postage: 6.9
+    },
+    {
+      key: "kukka", theme: "koti", shop: "Lelut24", brand: "LEGO Art",
+      title: "Palikoista rakennettava kukkataulu",
+      text: "Tässä kukkakimpussa saaja päättää myös taustan värityksen. Valmiin mosaiikin voi ripustaa seinälle tai purkaa uutta sommitelmaa varten.",
+      note: "LEGO Art 31207 on aikuisille suunniteltu setti. Yksi taulu kerrallaan.",
+      url: "https://lelut24.fi/tuote/lego-art-31207-kukkataidetta/",
+      price: 59.9, postage: 6.9
+    },
+    {
+      key: "aku", theme: "kirjat", shop: "Lehtitukku", brand: "Aku Ankka",
+      title: "Kolme kuukautta Aku Ankkaa",
+      text: "Kirjoita kuoreen lempihahmosi nimi ja pyydä saajaa valitsemaan omansa. Lukemista tulee kotiin vielä pitkään sen jälkeen, kun lahjapaperit on kerätty pois.",
+      note: "Valitse määräaikainen lahjatilaus, 3 kk.",
+      url: "https://www.lehtitukku.fi/fi/aku-ankka",
+      price: 39, postage: 0
+    },
+    {
+      key: "retki", theme: "retkeily", shop: "Lehtitukku", brand: "Retki",
+      title: "Viisi Retki-lehteä ja yhteinen retkipäivä",
+      text: "Jätä korttiin tilaa kohteen nimelle. Saaja saa poimia lehdestä reitin, sinä lupaat hoitaa ensimmäisen retken eväät.",
+      note: "Valitse määräaikainen lahjatilaus, 5 numeroa.",
+      url: "https://www.lehtitukku.fi/fi/retki",
+      price: 39, postage: 0
+    },
+    {
+      key: "pelit", theme: "pelaaminen", shop: "Lehtitukku", brand: "Pelit",
+      title: "Pelit-lehden kuusi numeroa",
+      text: "Pelaajalle, joka lukee mielellään peleistä myös ruudun ulkopuolella. Pyydä ympyröimään ensimmäisestä numerosta peli, jota kokeilette yhdessä.",
+      note: "Valitse määräaikainen lahjatilaus, 6 numeroa.",
+      url: "https://www.lehtitukku.fi/fi/pelit",
+      price: 39.9, postage: 0
+    },
+    {
+      key: "goal-suomi", theme: "liikunta", shop: "Lehtitukku", brand: "GOAL",
+      title: "Puoli vuotta futisluettavaa",
+      text: "Kun suosikkiseuran paita on jo kaapissa, futislehti tuo uutta juteltavaa seuraavaan otteluiltaan. Korttiin voi liittää oman veikkauksen viikonlopun tuloksesta.",
+      note: "Valitse määräaikainen lahjatilaus, 6 kk.",
+      url: "https://www.lehtitukku.fi/fi/goal-suomi",
+      price: 31.5, postage: 0
+    },
+    {
+      key: "hevoshullu", theme: "kirjat", shop: "Lehtitukku", brand: "Hevoshullu",
+      title: "Hevoshullu tallipäivien väliin",
+      text: "Hevosista ja sarjakuvista innostuvalle lukijalle riittää postiosoite. Ensimmäisen lehden voi lukea yhdessä ja arvailla, kuka tuntee hevoset parhaiten.",
+      note: "Valitse määräaikainen lahjatilaus, 3 kk.",
+      url: "https://www.lehtitukku.fi/fi/hevoshullu",
+      price: 45, postage: 0
+    },
+    {
+      key: "kotipuutarha", theme: "puutarha", shop: "Lehtitukku", brand: "Kotipuutarha",
+      title: "Neljä Kotipuutarhaa ensi kesän suunnitelmiin",
+      text: "Anna lehtien mukana tyhjä siemenpussi. Pyydä kirjoittamaan siihen yksi kasvi, jota saaja haluaa tänä vuonna kokeilla.",
+      note: "Valitse määräaikainen lahjatilaus, 4 numeroa.",
+      url: "https://www.lehtitukku.fi/fi/kotipuutarha",
+      price: 39, postage: 0
+    },
+    {
+      key: "fillari", theme: "liikunta", shop: "Lehtitukku", brand: "Fillari",
+      title: "Vuosi Fillaria pyöräilijän ruudulle",
+      text: "Pyörävalon tai uuden osan ostaminen vaatii tietoa kalustosta. Fillarin digivuoden voi antaa sillekin, jonka pyörähyllystä löytyy jo kaikkea.",
+      note: "Valitse määräaikainen lahjatilaus, 12 kk diginä.",
+      url: "https://www.lehtitukku.fi/fi/fillari",
+      price: 69, postage: 0
+    },
+    {
+      key: "soundi", theme: "musiikki", shop: "Lehtitukku", brand: "Soundi",
+      title: "Soundin vuosikerta levylautasen viereen",
+      text: "Jos levykaupassa vierähtää aina tunti, Soundista löytyy seuraava kuunneltava. Pyydä lahjansaajaa lähettämään jokaisesta numerosta yksi biisivinkki.",
+      note: "Valitse määräaikainen lahjatilaus, 11 numeroa.",
+      url: "https://www.lehtitukku.fi/fi/soundi",
+      price: 132.9, postage: 0
+    },
+    {
+      key: "episodi", theme: "koti", shop: "Lehtitukku", brand: "Episodi",
+      title: "Elokuvavuosi Episodin seurassa",
+      text: "Nimetkää ensimmäinen perjantai leffakerhon illaksi. Saaja valitsee elokuvan lehdestä ja sinä tuot naposteltavat.",
+      note: "Valitse määräaikainen lahjatilaus, 12 numeroa.",
+      url: "https://www.lehtitukku.fi/fi/episodi",
+      price: 144.8, postage: 0
+    },
+  ];
+  return products.map(product => ({
+    ...product,
+    total: Math.round((product.price + product.postage) * 100) / 100,
+    href: tracking[product.shop] + encodeURIComponent(product.url)
+  }));
+})();
+
+if (typeof module !== 'undefined') module.exports = tradeGiftOffers;

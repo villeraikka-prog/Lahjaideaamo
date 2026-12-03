@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import offers from '../trade-gifts.js';
 
-const source = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+const source = ['trade-gifts.js', 'app.js'].map(file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')).join('\n');
 const sandbox = {
   document: {querySelector: () => ({})}, location: {search: ''}, URLSearchParams
 };
@@ -102,4 +103,20 @@ test('two lure gifts remain available, with only one among the first three', () 
     assert.ok(lureIds.every(id => ids.includes(id)));
     assert.equal(ids.slice(0, 3).filter(id => lureIds.includes(id)).length, 1);
   }
+});
+
+test('partner gifts keep their product destination, delivery budget and age restrictions', () => {
+  for (const offer of offers) {
+    const idea = ideasById.get(offer.theme + '-' + offer.key);
+    const link = new URL(idea.link.url);
+    assert.equal(link.searchParams.get('u'), offer.url);
+    assert.equal(link.searchParams.get('a'), '525413');
+    assert.equal(idea.link.sponsored, true);
+    assert.equal(idea.maxPrice, Math.round((offer.price + offer.postage) * 100) / 100);
+    assert.ok(readFileSync(new URL('../tuote-tt-' + offer.key + '.webp', import.meta.url)).length > 100);
+  }
+  const eligible = (interest, recipient, budget) => ideaPools({interest, recipient, budget}).targeted.map(idea => idea.id);
+  assert.ok(eligible('askartelu', 'lapsi', 50).includes('askartelu-astro'));
+  assert.ok(!eligible('askartelu', 'lapsi', 50).includes('askartelu-jungle'));
+  assert.ok(!eligible('lautapelit', 'lapsi', 35).includes('lautapelit-horror'));
 });

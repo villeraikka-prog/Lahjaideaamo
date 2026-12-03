@@ -628,6 +628,7 @@
       pelaaminen-premium-0 pelaaminen-premium-2 yleinen-4-3 yleinen-4-2
     `,
     teini: `
+      pelaaminen-pelit liikunta-goal-suomi askartelu-astro kirjat-hevoshullu
       pelaaminen-lisa-0 pelaaminen-1 musiikki-lisa-0 askartelu-1 yleinen-0-5 liikunta-lisa-0 lautapelit-1 retkeily-lisa-0 korut-1
       musiikki-lisa-3 pelaaminen-lisa-2 pelaaminen-3 liikunta-lisa-3 elamykset-lisa-2 askartelu-3 retkeily-lisa-3 kirjat-3 korut-lisa-3
       pelaaminen-lisa-4 pelaaminen-lisa-5 musiikki-5 musiikki-lisa-4 liikunta-lisa-4 koti-lisa-5 kirjat-lisa-4 askartelu-lisa-4 retkeily-lisa-5 yleinen-2-2 elamykset-filmikuvausretki askartelu-jaateloauto
@@ -700,6 +701,15 @@
       quickWildcard[tier][index]
     ))
   );
+  const shopOffers = typeof tradeGiftOffers === 'undefined' ? [] : tradeGiftOffers;
+  function shopIdea(offer) {
+    const {key, theme, title, text, note, href, total, shop} = offer;
+    const slot = total < 15 ? 0 : total <= 35 ? 2 : total <= 75 ? 4 : total <= 150 ? 6 : 8;
+    const link = {label: 'Katso kaupassa: ' + shop, url: href, sponsored: true, checked: true};
+    const type = key === 'fillari' ? 'aineeton' : 'esine';
+    const priceNote = shop === 'Lehtitukku' ? 'Määräaikainen lahjatilaus.' : 'Postikulut sisältyvät hintaan.';
+    return makeIdea([title, text, [type], note + ' ' + priceNote, null, link, [total, total]], theme + '-' + key, slot);
+  }
   const themedIdeas = Object.fromEntries(Object.entries(catalog).map(([interest, group]) => [
     interest,
     [
@@ -709,6 +719,7 @@
       ...Object.entries({...comparedCatalog[interest], ...giftAdditions[interest]}).map(([slug, [slot, idea]]) => makeIdea(
         idea, interest + '-' + slug, slot, idea[4]
       )),
+      ...shopOffers.filter(offer => offer.theme === interest).map(shopIdea),
       ...Object.entries(extraCatalog[interest] || {}).map(([slot, idea]) => makeIdea(
         idea, interest + '-lisa-' + slot, Number(slot), idea[4]
       )),
@@ -746,13 +757,13 @@
     kauneus: ['vaatteet', 'korut'], lautapelit: ['pelaaminen'], koti: ['askartelu', 'ruoka'],
     lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
   };
-  const adultPicks = new Set(['askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
-  const childPicks = new Set(['liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
-  const olderPicks = new Set(['puutarha-4', 'askartelu-premium-1',
+  const adultPicks = new Set(['lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
+  const childPicks = new Set(['askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
+  const olderPicks = new Set(['ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
-  const forChildren = new Set(['liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
+  const forChildren = new Set(['askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([
@@ -946,6 +957,7 @@
   };
   // Only actual product photographs use the tuote- prefix. Other photos illustrate the activity.
   const productDetails = {
+    ...Object.fromEntries(shopOffers.map(offer => [offer.theme + '-' + offer.key, [offer.brand, 'tuote-tt-' + offer.key]])),
     'askartelu-jaateloauto': ['Rolife', 'jaateloauto'], 'askartelu-sakura': ['Rolife', 'kirjakaappi'],
     'askartelu-clover': ['Clover', 'silmukat'], 'askartelu-premium-0': ['LEGO', 'pienoismalli'],
     'kalastus-rantavirveli': ['IFISH', 'kalavesi'], 'kalastus-ahven': ['Rapala', 'vieheet'],
@@ -983,7 +995,7 @@
     const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const photo = key.startsWith('tuote-') ? key : 'kortti-' + key;
     const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
-    const img = '<img class="card-photo" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
+    const img = '<img class="card-photo' + (key.startsWith('tuote-tt-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
@@ -1072,10 +1084,12 @@
     priceNote.hidden = !ideaCount;
     document.getElementById('result-disclosure').hidden = !lastSelection.some(idea => idea.link?.sponsored);
     const hasQuotes = lastSelection.some(idea => idea.quote);
-    const estimateLabel = hasQuotes ? 'Muiden ideoiden hinnat ovat arvioita.' : 'Hinnat ovat arvioita.';
+    const hasShopPrices = lastSelection.some(idea => idea.link?.checked);
+    const estimateLabel = hasQuotes || hasShopPrices ? 'Muiden ideoiden hinnat ovat arvioita.' : 'Hinnat ovat arvioita.';
     priceNote.textContent = [
       hasQuotes && 'Vertailuhinnat tarkistettu 2.12.2026. Niissä on mukana toimitus Helsinkiin. Tarkista oman osoitteesi hinta ja toimitusaika.',
-      lastSelection.some(idea => !idea.quote) && (budget === 50
+      hasShopPrices && 'Postikuluineen ja määräaikaisille tilauksille ilmoitetut hinnat tarkistettiin 3.12.2026.',
+      lastSelection.some(idea => !idea.quote && !idea.link?.checked) && (budget === 50
         ? estimateLabel + ' Jos tilaat, tarkista, että myös toimitus mahtuu budjettiin.'
         : estimateLabel)
     ].filter(Boolean).join(' ');
