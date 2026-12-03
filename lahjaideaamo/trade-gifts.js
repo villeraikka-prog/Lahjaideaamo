@@ -1,18 +1,18 @@
 // Product and delivery prices checked on 3 December 2026. Magazine prices are for the fixed term specified.
 const tradeGiftOffers = (() => {
   const tracking = {
-    "Inessa": "https://affiliates.inessa.fi/c?c=13366&m=0&a=525413&r=&u=",
-    "HAVU": "https://tc.tradetracker.net/?c=35259&m=0&a=525413&r=&u=",
-    "yvolve": "https://tc.tradetracker.net/?c=38019&m=0&a=525413&r=&u=",
-    "Evidensia": "https://tc.tradetracker.net/?c=41041&m=0&a=525413&r=&u=",
-    "Digitukku": "https://tc.tradetracker.net/?c=4626&m=0&a=525413&r=&u=",
-    "Virtasenkauppa": "https://tc.tradetracker.net/?c=25224&m=0&a=525413&r=&u=",
-    "Bodylab": "https://tc.tradetracker.net/?c=36079&m=0&a=525413&r=&u=",
-    "Kokkiman": "https://affiliates.kokkiman.com/c?c=22348&m=0&a=525413&r=&u=",
-    "Lelufantti": "https://affiliates.lelufantti.com/c?c=13367&m=0&a=525413&r=&u=",
-    "Mulletoi": "https://affiliates.mulletoi.com/c?c=13482&m=0&a=525413&r=&u=",
-    "Lelut24": "https://tc.tradetracker.net/?c=10451&m=0&a=525413&r=&u=",
-    "Lehtitukku": "https://partner.lehtitukku.fi/c?c=12563&m=0&a=525413&r=&u="
+    "Inessa": "https://affiliates.inessa.fi/c?c=13366&m=12&a=525413&r=",
+    "HAVU": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=",
+    "yvolve": "https://deals.yvolve.fi/c?c=38019&m=12&a=525413&r=",
+    "Evidensia": "https://partner.evidensia.fi/c?c=41041&m=12&a=525413&r=",
+    "Digitukku": "https://deals.digitukku.fi/c?c=4626&m=12&a=525413&r=",
+    "Virtasenkauppa": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_",
+    "Bodylab": "https://tc.tradetracker.net/?c=36079&m=12&a=525413&r=",
+    "Kokkiman": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=",
+    "Lelufantti": "https://affiliates.lelufantti.com/c?c=13367&m=12&a=525413&r=",
+    "Mulletoi": "https://affiliates.mulletoi.com/c?c=13482&m=12&a=525413&r=",
+    "Lelut24": "https://tc.tradetracker.net/?c=10451&m=12&a=525413&r=",
+    "Lehtitukku": "https://partner.lehtitukku.fi/c?c=12563&m=12&a=525413&r="
   };
   const products = [
     {
@@ -693,10 +693,19 @@ const tradeGiftOffers = (() => {
       postage: 5.99
     },
   ];
+  function productLink(product, placement) {
+    const target = new URL(product.url);
+    const path = encodeURIComponent(target.pathname + target.search + target.hash);
+    const reference = placement + '-' + product.key;
+    const destinationParam = product.shop === 'Virtasenkauppa' ? '&r=' : '&u=';
+    return tracking[product.shop] + reference + destinationParam + path;
+  }
+
   return products.map(product => ({
     ...product,
     total: Math.round((product.price + product.postage) * 100) / 100,
-    href: tracking[product.shop] + encodeURIComponent(product.url)
+    href: productLink(product, 'valitsin'),
+    guideHref: productLink(product, 'opas')
   }));
 })();
 

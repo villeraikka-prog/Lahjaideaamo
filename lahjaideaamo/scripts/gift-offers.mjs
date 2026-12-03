@@ -8,7 +8,7 @@ export function fillGiftOffers(html, {article = false} = {}) {
   return html.replace(/<!-- gift-offer: ([\w-]+)(?: href=(https:\/\/[^\s]+))? -->/g, (_, key, placementUrl) => {
     const offer = byKey.get(key);
     if (!offer) throw new Error('Unknown gift offer: ' + key);
-    const href = escape(placementUrl || offer.href);
+    const href = escape(placementUrl || offer.guideHref);
     const link = '<a rel="sponsored" href="' + href + '">' + escape(offer.shop) + ' – ' +
       escape(offer.title) + ' (mainoslinkki)</a>';
     const magazine = offer.shop === 'Lehtitukku';

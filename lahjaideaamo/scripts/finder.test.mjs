@@ -6,7 +6,7 @@ import offers from '../trade-gifts.js';
 
 const source = ['trade-gifts.js', 'app.js'].map(file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')).join('\n');
 const sandbox = {
-  document: {querySelector: () => ({})}, location: {search: ''}, URLSearchParams
+  document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams
 };
 // Exercise the same catalog and selection function as the browser, before DOM event wiring.
 vm.runInNewContext(source.slice(0, source.indexOf('  function selectionUrl()')) +
@@ -108,9 +108,23 @@ test('two lure gifts remain available, with only one among the first three', () 
 test('partner gifts keep their product destination, delivery budget and age restrictions', () => {
   for (const offer of offers) {
     const idea = ideasById.get(offer.theme + '-' + offer.key);
-    const link = new URL(idea.link.url);
-    assert.equal(link.searchParams.get('u'), offer.url);
-    assert.equal(link.searchParams.get('a'), '525413');
+    for (const [placement, href] of [['valitsin', idea.link.url], ['opas', offer.guideHref]]) {
+      const link = new URL(href);
+      const params = link.searchParams;
+      const ref = placement + '-' + offer.key;
+      const target = new URL(offer.url);
+      const path = target.pathname + target.search + target.hash;
+      if (offer.shop === 'Virtasenkauppa') {
+        assert.equal(link.hostname, target.hostname);
+        assert.equal(params.get('tt'), '25224_12_525413_' + ref);
+        assert.equal(params.get('r'), path);
+      } else {
+        assert.equal(params.get('a'), '525413');
+        assert.equal(params.get('m'), '12');
+        assert.equal(params.get('r'), ref);
+        assert.equal(params.get('u'), path);
+      }
+    }
     assert.equal(idea.link.sponsored, true);
     assert.equal(idea.maxPrice, Math.round((offer.price + offer.postage) * 100) / 100);
     assert.ok(readFileSync(new URL('../tuote-tt-' + offer.key + '.webp', import.meta.url)).length > 100);
