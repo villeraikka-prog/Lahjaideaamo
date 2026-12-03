@@ -757,9 +757,9 @@
     kauneus: ['vaatteet', 'korut'], lautapelit: ['pelaaminen'], koti: ['askartelu', 'ruoka'],
     lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
   };
-  const adultPicks = new Set(['korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
+  const adultPicks = new Set(['retkeily-lintukiikarit', 'liikunta-suppilauta', 'kahvi-espressobaari', 'vaatteet-saunatakki', 'lemmikit-kissapuu', 'korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
   const childPicks = new Set(['kalastus-itaranta', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'pelaaminen-aksolotli', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
-  const olderPicks = new Set(['puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
+  const olderPicks = new Set(['korut-sormus', 'kauneus-peilipoyta', 'ruoka-farkkuessu', 'lautapelit-koronapeli', 'elamykset-retkihuopa', 'vaatteet-mangapinssit', 'puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
