@@ -25,14 +25,15 @@
     "published_at": "2026-12-02T13:52:00Z",
     "hero_image_url": "/lehti-ilta.jpg",
     "hero_image_alt": "Kotiteatterin kaksipuolisessa lipussa on komedia ja seikkailu.",
-    "category": "yhdessa"
+    "category": "yhdessa",
+    "modified_at": "2026-12-03T07:41:21Z"
   },
   {
     "slug": "hauska-rahalahja",
     "title": "Hauska rahalahja – 13 tapaa paketoida tai antaa rahaa",
     "meta_description": "Tee rahalahjaan paperitasku, matkakassa tai aarrekartta. Mukana on 13 ohjetta, vaihtoehto käteiselle ja linkit Postin ja Verohallinnon ohjeisiin.",
     "published_at": "2026-12-01T06:30:42.948Z",
-    "modified_at": "2026-12-02T17:03:28Z",
+    "modified_at": "2026-12-03T07:41:21Z",
     "hero_image_url": "/lehti-rahatasku.jpg",
     "hero_image_alt": "Rahakuoren tasku kiinnitetään kolmelta sivulta. Yläreuna jää auki.",
     "category": "kaytanto"
@@ -99,7 +100,7 @@
     "title": "Joulurunot korttiin – lyhyet, kauniit ja hauskat värssyt",
     "meta_description": "Poimi joulukorttiin lyhyt runo ystävälle, lapselle tai työkaverille. Mukana on myös rauhallisia joulutervehdyksiä ja vihjeitä pakettikorttiin.",
     "published_at": "2026-12-03T07:28:07.789Z",
-    "modified_at": "2026-12-03",
+    "modified_at": "2026-12-03T07:41:21Z",
     "hero_image_url": "/lehti-joulun-vihjekortti.jpg",
     "hero_image_alt": "Pakettikortissa on vihje yhteisestä peli-illasta.",
     "category": "juhlat"
