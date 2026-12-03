@@ -13,7 +13,7 @@
       ['Lähiretki ja termarikahvit', 'Tutki kartalta lähiseudun polku, jolla ette ole käyneet. Ota mukaan termari ja suklaata.', ["elamys"], 'Talvella lyhytkin lenkki voi olla liukas ja hidas.'],
       ['Retkipyyhe tai istuinalusta', 'Jos retkikaverisi pulahtaa joka järveen, ohut pyyhe kulkee repussa. Pitkistä evästauoista nauttivalle valitsisin taittuvan istuinalustan.', ["esine"], 'Kurkaa ensin, löytyykö sama varuste jo repusta.'],
       ['Kuksa ja makkaratikku', 'Puukuppi ja kokoon taittuva tikku sopivat tutulle nuotiokaverille. Ehdota kortissa retkipäivää.', ["esine"], 'Kuksa pestään käsin ja kuivataan ilmavasti.'],
-      ['Nitecore NU21 pimeälle polulle', 'Otsalamppu jättää kädet vapaiksi teltan pystytykseen. Se on mukava antaa iltaretken alussa, kun ensimmäiset tähdet jo näkyvät.', ["esine"], 'Vertailuhinta noutopisteeseen 44,90 €. Tarkista oma toimitusaika.', undefined, {label: 'Katso Akkukaupasta', url: 'https://www.akkukauppa.com/nitecore-nu21-ladattava-otsavalaisin-360lm.html'}, [44.90, 44.90]],
+      ['Nitecore NU21 pimeälle polulle', 'Otsalamppu jättää kädet vapaiksi teltan pystytykseen. Se on mukava antaa iltaretken alussa, kun ensimmäiset tähdet jo näkyvät.', ["esine"], 'Vertailuhinta noutopisteeseen 44,90 €. Tarkista oma toimitusaika.', undefined, {label: 'Katso Akkukaupasta', sponsored: true, checked: true, url: 'https://tc.tradetracker.net/?c=4055&m=0&a=525413&r=&u=https%3A%2F%2Fwww.akkukauppa.com%2Fnitecore-nu21-ladattava-otsavalaisin-360lm.html'}, [44.90, 44.90]],
       ['Riippumatto päiväretkelle', 'Maton voi ripustaa taukopaikalle, kun mukana on leveät, puuta säästävät liinat.', ["esine"], 'Tarkista retkikohteen ohjeet ja liinojen mukanaolo.'],
       ['Päiväreppu', 'Taskut juomapullolle ja tilaa sadevaatteille riittävät monelle päiväretkellä.', ["esine"], 'Hyvät olkaimet tuntuvat vasta, kun repussa on painoa. Käykää mieluiten sovittamassa.'],
       ['Kesäteltta tai kesämakuupussi', 'Kysy, haluaako saaja yöpyä kesällä teltassa vai kaipaako hän kevyempää makuupussia.', ["esine"], 'Tarkista makuupussin mukavuuslämpötila tai teltan pakkauspaino.']
@@ -268,7 +268,7 @@
       'rantavirveli': [4, ["IFISH X-Wand ensimmäisiin heittoihin","Kuuden jalan avokelasetti sopii nuorelle, joka haluaa harjoitella virvelöintiä rannalta. Antakaa setin mukana yhteinen ilta vesillä.",["esine"],"Tarkista, että vavan pituus sopii käyttäjän käteen.",null,{"url":"https://www.xxl.fi/ifish-x-wand-haspel-6-kalastussetti/p/1267978_1_Style","label":"Katso XXL:stä"},[50,65]]],
       'ahven': [2, ["Rapalan ahvenvieheet","Mökkilaiturin ahvenenpyytäjälle paketti Rapalan vieheitä ja kutsu aamukalaan. Korttiin riittää yksi kysymys: kumman vuoro on keittää kahvit?",["esine"],"Vavan kyljessä lukee, minkä painoisia vieheitä sillä voi heittää.",null,{"url":"https://www.motonet.fi/tuote/rapala-kalatakuu-viehesarja-ahven-aurinkoinen-keli?product=55-15660","label":"Katso Motonetistä"}]],
       'junior': [3, ["Abu Garcia Abumatic Junior","Umpikelalla pääsee harjoittelemaan heittoa rannalta. Siima on paketissa valmiina. Laita mukaan viehe ja lähde näyttämään ensimmäinen solmu.",["esine"],"Julassa setti 24,99 € ja noutopaketti 4,90 €. Tarkista saatavuus.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-747000/","label":"Katso Julasta"},[29.89,29.89]]],
-      'valoa': [4, ["Nitecore NU21 aamukalaan","Kaveri voi solmia uuden vieheen molemmin käsin, vaikka ensimmäiset heitot osuisivat hämärään.",["esine"],"Akkukaupan vertailuhinta noutopisteeseen 44,90 €.",null,{"url":"https://www.akkukauppa.com/nitecore-nu21-ladattava-otsavalaisin-360lm.html","label":"Katso Akkukaupasta"},[44.9,44.9]]],
+      'valoa': [4, ["Nitecore NU21 aamukalaan","Kaveri voi solmia uuden vieheen molemmin käsin, vaikka ensimmäiset heitot osuisivat hämärään.",["esine"],"Akkukaupan vertailuhinta noutopisteeseen 44,90 €.",null,{"sponsored":true,"checked":true,"url":"https://tc.tradetracker.net/?c=4055&m=0&a=525413&r=&u=https%3A%2F%2Fwww.akkukauppa.com%2Fnitecore-nu21-ladattava-otsavalaisin-360lm.html","label":"Katso Akkukaupasta"},[44.9,44.9]]],
       'jigi': [4, ["Opastettu jigireissu Joensuussa","Kalastajan elämyskortilla saaja voi vaihtaa tutun mökkilaiturin ohjattuun kalastuskertaan. Kysy, houkuttaako jigaus vai madepilkki.",["kortti","elamys"],"Yhden retken kortti alkaen 45 €. Tarkista lähdöt ja lapsen osallistumisehdot.","Kutsu tänään",{"url":"https://www.kalastusretket.fi/tuote/kalastajanlahja/","label":"Katso Kalastusretkiltä"},[45]]],
       'hyrrakela': [6, ["Abu Garcia MAX X -hyrräkelasetti","Saajalle, joka osaa jo heittää ja haluaisi kokeilla hyrräkelaa. Ensimmäisellä retkellä on hauska opetella jarrun säätö yhdessä.",["esine"],"Tarkista kelauskäsi ja saajan tavallisimmat viehepainot.",null,{"url":"https://www.jula.fi/catalog/vapaa-aika/kalastus/vavat-ja-kelat/sisavesikalastusvavat/kalastussetti-031713/","label":"Katso Julasta"},[119,135]]],
       'perhokurssi': [9, ["Oma perhokurssi Siikakoskella","Kootkaa korkeintaan neljän hengen porukka ja lähtekää Kotkaan opettelemaan perhon heittoa. Välineet kuuluvat päivään.",["elamys","kortti"],"Kymi Fishingin ryhmäkortti 650 €. Varmista lasten kanssa sopiva päivä oppaalta.","Kutsu tänään",{"url":"https://kymifishing.johku.com/fi_FI/lahjakortit/perhokalastuskurssi-lahjakortti","label":"Katso Kymi Fishingiltä"},[650,650]]],
@@ -708,7 +708,7 @@
     const link = {label: 'Katso kaupassa: ' + shop, url: href, sponsored: true, checked: true};
     const type = offer.type || (key === 'fillari' ? 'aineeton' : 'esine');
     const priceNote = shop === 'Lehtitukku' ? 'Määräaikainen lahjatilaus.' : 'Postikulut sisältyvät hintaan.';
-    return makeIdea([title, text, [type], note + ' ' + priceNote, null, link, [total, total]], theme + '-' + key, slot);
+    return makeIdea([title, text, [type], note + ' ' + priceNote, null, link, offer.fromPrice ? [total] : [total, total]], theme + '-' + key, slot);
   }
   const themedIdeas = Object.fromEntries(Object.entries(catalog).map(([interest, group]) => [
     interest,
@@ -757,13 +757,13 @@
     kauneus: ['vaatteet', 'korut'], lautapelit: ['pelaaminen'], koti: ['askartelu', 'ruoka'],
     lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
   };
-  const adultPicks = new Set(['lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
-  const childPicks = new Set(['retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
-  const olderPicks = new Set(['kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
+  const adultPicks = new Set(['korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
+  const childPicks = new Set(['kalastus-itaranta', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'pelaaminen-aksolotli', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
+  const olderPicks = new Set(['puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
-  const forChildren = new Set(['retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
+  const forChildren = new Set(['elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([
@@ -963,8 +963,8 @@
     'kalastus-rantavirveli': ['IFISH', 'kalavesi'], 'kalastus-ahven': ['Rapala', 'vieheet'],
     'kalastus-junior': ['Abu Garcia', 'kalavesi'], 'kalastus-hyrrakela': ['Abu Garcia', 'kalavesi'],
     'kalastus-onkisetti': ['Jasu', 'kalavesi'], 'kalastus-perhokurssi': ['Kymi Fishing', 'kela'],
-    'kalastus-jigi': ['Kalastusretket Joensuu', 'vene'], 'kalastus-valoa': ['Nitecore', 'otsalamppu'],
-    'retkeily-4': ['Nitecore', 'otsalamppu'], 'vaatteet-usva': ['Globe Hope', 'laukku'],
+    'kalastus-jigi': ['Kalastusretket Joensuu', 'vene'], 'kalastus-valoa': ['Nitecore', 'tuote-tt-nu21'],
+    'retkeily-4': ['Nitecore', 'tuote-tt-nu21'], 'vaatteet-usva': ['Globe Hope', 'laukku'],
     'elamykset-filmikuvausretki': ['Kodak', 'tuote-funsaver'], 'kahvi-mutteripannu': ['Bialetti', 'tuote-moka'],
     'kirjat-4': ['Gritin', 'lukuvalo'], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
     'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ['Otamatone', 'peli-ilta'],
