@@ -276,7 +276,7 @@
       'onkisetti': [1, ["Kolmen metrin Jasu-onkisetti","Anna lahjaksi oma onki ja sopikaa, kuka vie ensimmäiselle laiturireissulle. Lyhyt teleskooppivapa kulkee mukana mökillekin.",["esine"],"Tarkista lähimyymälän hinta ja noutosaldo.",null,{"url":"https://www.prisma.fi/tuotteet/110365168/jasu-onkisetti-3-m-110365168","label":"Tarkista nouto Prismasta"}]]
     },
     retkeily: {
-      'makuupussi': [8, ["Untuvamakuupussi ensimmäiselle pitkälle vaellukselle","Jos vanhassa pussissa on tullut kylmä joka reissulla, oma lämmin pussi osuu kohdalleen. Käykää sovittamassa pituus yhdessä.",["esine"],"Valitse mukavuuslämpötila retkivuodenajan mukaan."]]
+      'makuupussi': [8, ["Untuvamakuupussi ensimmäiselle pitkälle vaellukselle","Jos vanhassa pussissa on tullut kylmä joka reissulla, oma lämmin pussi osuu kohdalleen. Käykää sovittamassa pituus yhdessä.",["esine"],"Katso pussin mukavuuslämpötila sen mukaan, kuinka kylminä öinä saaja telttailee."]]
     },
     ruoka: {
       'atlas': [6, ['Marcato Atlas 150 -pastakone', 'Kääntäkää kampea vuorotellen ja levittäkää ensimmäiset tagliatellet keittiöpyyhkeelle. Anna mukaan oma kutsu pastaillalliselle.', ['esine'], 'Kiinnitin tarvitsee pöydänreunan. Tarkista teräksisen 150 mm mallin kokonaishinta.', undefined, {label: 'Katso Verkkokauppa.comista', url: 'https://www.verkkokauppa.com/fi/product/807214/Marcato-Atlas-pastakone-tuplaleikkurilla-150-mm-teras'}]],
@@ -449,7 +449,7 @@
       ['Lokerikko pelin osille', 'Valitse lokerikko, jolla saaja voi nostaa pelimerkit laatikosta suoraan pöytään.', ["esine"], 'Eri painoksissa laatikon mitat ja osien määrä voivat poiketa.'],
       ['Ilta lautapelikahvilassa', 'Tarjoa pöytä, juomat ja ensimmäinen erä. Kysy, minkä pelin saaja haluaa avata ensin.', ["elamys"], 'Varmista, tarvitaanko pöytävaraus ja veloitetaanko peliajasta.', 'Kutsu tänään'],
       ['Kampanjapeli tutulle porukalle', 'Pitkä tarina saa jatkua peli-illasta toiseen, jos sama porukka pääsee paikalle.', ["esine"], 'Vaihtuvalla kokoonpanolla kannattaa valita yhden illan pelejä.'],
-      ['Lautapeliviikonloppu mökillä', 'Maksa oma osuutesi mökistä lahjaksi ja lupaa hoitaa ensimmäisen illan pelit ja ruoat.', ["elamys"], 'Sopikaa porukan koko ja jaettavat kulut ennen varausta.', 'Kutsu tänään']
+      ['Lautapeliviikonloppu mökillä', 'Maksa lahjaksi saajan osuus mökkivuokrasta ja lupaa hoitaa ensimmäisen illan pelit ja ruoat.', ["elamys"], 'Sopikaa porukan koko ja jaettavat kulut ennen varausta.', 'Kutsu tänään']
     ],
     elamykset: [
       ['Kävely kolmen rakennuksen kautta', 'Valitse läheltä kolme taloa, joista tiedät tai löydät kiinnostavan tarinan. Merkitse reitti karttaan.', ["elamys"], 'Jätä kierrokselle mahdollisuus istua tai siirtyä sisälle huonolla säällä.', 'Itse tehty'],

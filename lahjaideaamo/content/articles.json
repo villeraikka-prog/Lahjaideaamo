@@ -93,5 +93,15 @@
     "hero_image_alt": "Leipäpussi, jossa lukee ”Huomisaamuksi”, ja uudelle naapurille piirretty kävelykartta rantaan.",
     "category": "juhlat",
     "modified_at": "2026-12-02T17:03:28Z"
+  },
+  {
+    "slug": "joulurunot-korttiin",
+    "title": "Joulurunot korttiin – lyhyet, kauniit ja hauskat värssyt",
+    "meta_description": "Poimi joulukorttiin lyhyt runo ystävälle, lapselle tai työkaverille. Mukana on myös rauhallisia joulutervehdyksiä ja vihjeitä pakettikorttiin.",
+    "published_at": "2026-12-03T07:28:07.789Z",
+    "modified_at": "2026-12-03",
+    "hero_image_url": "/lehti-joulun-vihjekortti.jpg",
+    "hero_image_alt": "Pakettikortissa on vihje yhteisestä peli-illasta.",
+    "category": "juhlat"
   }
 ]

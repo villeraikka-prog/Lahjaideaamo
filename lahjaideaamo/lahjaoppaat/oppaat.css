@@ -1,9 +1,4 @@
-.hub-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-block: 18px 12px; }
-.hub-heading h1, .hub-caption h2, .hub-section h2, .hub-finder h2, .hub-shelf strong { margin: 0; font: 400 clamp(27px, 3vw, 42px)/1.04 var(--display); letter-spacing: -.025em; }
-.hub-heading h1 { font-size: clamp(52px, 7vw, 92px); }
-.hub-heading p { max-width: 39ch; margin: 0 0 .4em; color: var(--muted); }
-.hub-nav { flex-wrap: wrap; gap: 0 24px; padding-block: 4px; border-block: 1px solid var(--line); }
-.hub-nav a { min-width: 44px; display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.hub-caption h2, .hub-section h2, .hub-finder h2, .hub-shelf strong { margin: 0; font: 400 clamp(27px, 3vw, 42px)/1.04 var(--display); letter-spacing: -.025em; }
 .hub-features { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-block: 18px 12px; }
 .hub-features a, .hub-shelf a { text-decoration: none; overflow: hidden; border-radius: var(--radius-panel); }
 .hub-features a:hover h2, .hub-shelf a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
@@ -41,11 +36,6 @@
   .hub-section { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 760px) {
-  /* Keep the header in the same row while the narrower brand font loads. */
-  body > .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .topbar .brand { font-size: 27px; }
-  .hub-heading { display: block; margin-block: 12px; }
-  .hub-heading p { margin: 6px 0 0; font-size: 15px; }
   .hub-features { grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 12px 8px; }
   .hub-lead { grid-column: 1/-1; grid-row: auto; grid-template-columns: 38% 1fr; grid-template-rows: auto; }
   .hub-lead img { aspect-ratio: auto; position: absolute; inset: 0; width: 38%; }
@@ -57,7 +47,6 @@
   .hub-caption span { position: static; display: inline-block; transform: none; font-size: 16px; }
   .hub-caption p { font-size: 13px; }
   .hub-side .hub-caption { width: 100%; }
-  .hub-nav { justify-content: space-between; gap: 0 3px; font-size: 13px; }
   .hub-shelf { gap: 8px; }
   .hub-shelf a { gap: 7px; padding: 6px; }
   .hub-shelf img { width: 40px; }
@@ -69,9 +58,6 @@
   .hub-list li:nth-child(2) { border-top: 1px solid var(--line); }
   .hub-list li > a:first-child { align-content: center; min-height: 44px; }
   .hub-section { padding-block: 18px; }
-}
-@media (max-width: 365px) {
-  body > .topbar { grid-template-columns: 1fr; gap: 0; padding-block: 6px; }
 }
 
 .hub-direction { max-width: 31ch; margin: 10px 0 0; color: var(--muted); font-size: 15px; }

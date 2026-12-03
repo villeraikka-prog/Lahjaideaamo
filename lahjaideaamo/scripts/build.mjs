@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { readDeliveries } from '../lib/blog-deliveries.mjs';
 import { prepareArticle } from '../lib/blog-article.mjs';
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
+import { siteHeader, siteFooter } from './site-header.mjs';
 import { blogPages } from './blog-pages.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
@@ -64,6 +65,13 @@ await Promise.all([
     await writeFile(file, body);
   })
 ]);
+
+for (const slug of ['', ...guides]) {
+  const file = join(output, slug, 'index.html');
+  const source = await readFile(file, 'utf8');
+  if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
+  await writeFile(file, source.replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
+}
 
 const blogUrls = Array.from(generated, ([path, { date }]) => {
   const lastmod = date ? '<lastmod>' + date + '</lastmod>' : '';

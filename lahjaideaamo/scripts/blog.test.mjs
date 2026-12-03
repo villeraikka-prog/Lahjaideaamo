@@ -136,3 +136,16 @@ test('removes a Finnish promotional credit and a provider badge, preserving a fa
       + '<a href="https://app.babylovegrowth.ai/"><img src="https://example.test/badge.png" alt="Made with BabyLoveGrowth"></a>' });
   assert.equal(article.body, '<p>Toimitus käytti BabyLoveGrowthia luonnosteluun ja tarkisti hinnat kaupasta.</p>');
 });
+
+
+test('article navigation keeps the same destinations as the finder and marks the active section', async () => {
+  const { siteHeader } = await import('./site-header.mjs');
+  const links = header => [...header.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const home = siteHeader('/');
+  for (const path of ['/lahjaoppaat/', '/joululahja-lapselle/', '/blog/', '/blog/esimerkki/', '/tulostettava-lahjakortti/', '/tietoa/']) {
+    assert.deepEqual(links(siteHeader(path)), links(home));
+  }
+  assert.match(siteHeader('/blog/esimerkki/'), /href="\/blog\/" aria-current="location"/);
+  assert.match(siteHeader('/lahjaoppaat/'), /href="\/lahjaoppaat\/" aria-current="page"/);
+  assert.ok(blogPages([]).get('/blog/').body.includes(siteHeader('/blog/')));
+});

@@ -55,21 +55,18 @@
 </head>
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-  <header class="topbar wrap">
-    <a class="brand" href="../" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-    <nav aria-label="Päänavigaatio"><a href="../lahjaoppaat/">Lahjaoppaat</a><a class="nav-pill" href="../#valitsin">Lahjavalitsin</a></nav>
-  </header>
+  <!-- site-header -->
   <main class="wrap guide-main" id="sisalto" tabindex="-1">
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Yhteislahjalaskuri</span></nav>
     <header class="guide-hero">
       <h1>Yhteislahjalaskuri</h1>
-      <p>Syötä lahjan kokonaishinta ja osallistujamäärä. Laskuri jakaa myös mahdolliset ylimääräiset sentit, joten osuuksista kertyy täsmälleen oikea summa.</p>
+      <p>Kirjoita lahjan hinta ja kerro, montako teitä on. Näet jokaisen osuuden sentilleen.</p>
       <p class="guide-date">Julkaistu <time datetime="2026-11-28">28.11.2026</time></p>
     </header>
     <div class="guide-content">
       <article>
         <section class="split-panel" aria-labelledby="split-title">
-          <h2 id="split-title">Laske osuus per henkilö</h2>
+          <h2 id="split-title">Paljonko kukin maksaa?</h2>
           <form id="split-form" hidden novalidate>
             <div class="split-fields">
               <label for="total-price">Lahjan hinta (€)<input id="total-price" name="total" type="text" inputmode="decimal" placeholder="100,00" required maxlength="20"></label>
@@ -78,7 +75,7 @@
             <button class="button button-lime" type="submit">Laske osuudet</button>
             <p class="split-error" id="split-error" role="alert" hidden></p>
           </form>
-          <noscript><p>Jaa lahjan hinta osallistujamäärällä. Jos summa ei mene tasan sentin tarkkuudella, lisää sentti niin monelle osallistujalle kuin jaosta jää senttejä yli.</p></noscript>
+          <noscript><p>Jaa lahjan hinta maksajien määrällä. Jos summa ei mene tasan sentin tarkkuudella, lisää sentti niin monelle osallistujalle kuin jaosta jää senttejä yli.</p></noscript>
           <output class="split-output" id="split-output" for="total-price group-size" aria-live="polite"></output>
         </section>
         <h2>Esimerkki, kun summa ei mene tasan</h2>
@@ -87,7 +84,7 @@
         <ol>
           <li>Lisätkää budjettiin toimituskulut ja muut sovitut kulut.</li>
           <li>Varmistakaa osallistujat ja summa ennen kuin joku tekee tilauksen.</li>
-          <li>Sopikaa maksupäivä, maksun vastaanottaja ja kenen nimet tulevat korttiin.</li>
+          <li>Sopikaa, kuka kerää rahat, mihin päivään mennessä ja keiden nimet korttiin kirjoitetaan.</li>
         </ol>
         <blockquote>”Sovittiin yhteislahjaksi 120 euron lahjakortti. Meitä on kuusi, joten osuus on 20 euroa. Sopiiko, että maksut ovat perillä torstaina? Minä hankin kortin ja kirjoitan siihen kaikkien nimet.”</blockquote>
       </article>
@@ -102,6 +99,6 @@
       </aside>
     </div>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="../">Lahjaideaamo</a><a href="../lahjaoppaat/">Lahjaoppaat</a><a href="../tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
+  <!-- site-footer -->
 </body>
 </html>

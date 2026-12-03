@@ -1,3 +1,4 @@
+import { siteHeader, siteFooter } from './site-header.mjs';
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 
 const cover = siteOrigin + '/lahjahetki-jako.jpg';
@@ -5,8 +6,6 @@ const formatDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'medium', timeZ
 const html = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const dateLine = date => '<time datetime="' + html(date) + '">' + formatDate.format(new Date(date)) + '</time>';
-const articlesLink = '<a href="/lahjaoppaat/">Lahjaoppaat</a>';
-const finderLink = '<a class="nav-pill" href="/#valitsin">Lahjavalitsin</a>';
 
 function page({ title, path, description, content, article }) {
   const canonical = siteOrigin + path;
@@ -48,14 +47,11 @@ function page({ title, path, description, content, article }) {
 </head>
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-  <header class="topbar wrap">
-    <a class="brand" href="/" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-    <nav aria-label="Päänavigaatio">${articlesLink}${finderLink}</nav>
-  </header>
+  ${siteHeader(path)}
   <main class="wrap guide-main" id="sisalto" tabindex="-1">
     ${content}
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/">Lahjaideaamo</a>${articlesLink}<a href="/blog/">Artikkelit</a><a href="/tietoa/">Tietoa sivustosta</a></div></footer>
+  ${siteFooter}
 </body>
 </html>
 `;
@@ -67,30 +63,44 @@ const trail = article => '<nav class="guide-trail" aria-label="Sijainti sivustol
     : '<span aria-current="page">Artikkelit</span>') + '</nav>';
 
 const categories = [
-  ['juhlat', 'Juhlat ja muistaminen'],
-  ['yhdessa', 'Yhdessä tekeminen ja elämykset'],
-  ['kaytanto', 'Käytännön vinkit ja sesongit'],
+  ['juhlat', 'Onnittelut ja juhlat'],
+  ['yhdessa', 'Yhteinen ilta'],
+  ['kaytanto', 'Lahjan antaminen'],
   ['muut', 'Muut artikkelit']
 ];
 
+// Photos introduce the stories on the index. The illustrated instructions stay inside each article.
+const coverPhotos = new Map([
+  ['mita-vieda-kylaan-kukkien-sijaan', '/artikkeli-tuliaisleipa.webp'],
+  ['onnittelut-80-vuotiaalle-naiselle', '/artikkeli-syntymapaiva.webp'],
+  ['50-v-kortti', '/artikkeli-korttiteksti.webp'],
+  ['joululahjat-kahteen-osoitteeseen', '/artikkeli-joulupaketit.webp'],
+  ['mita-korttiin-kun-lahja-myohastyy', '/artikkeli-kirjekuori.webp']
+]);
+
 function articleCard(post) {
-  const image = post.image && post.showHero !== false
-    ? '<img src="' + html(post.image) + '" alt="" width="480" height="240" loading="lazy" decoding="async">' : '';
+  const src = coverPhotos.get(post.slug) ?? (post.showHero !== false && post.image);
+  const image = src
+    ? '<img src="' + html(src) + '" alt="" width="480" height="240" loading="lazy" decoding="async">' : '';
   return '<li><a href="' + blogPath(post.slug) + '" class="blog-card">' + image
     + '<div>' + dateLine(post.date) + '<h3>' + html(post.title) + '</h3><p>' + html(post.description) + '</p></div></a></li>';
 }
 
 function blogIndex(posts) {
-  const groups = categories.map(([id, name]) => ({ id, name, posts: posts.filter(post => (post.category ?? 'muut') === id) }))
+  const feature = posts.find(post => post.slug === 'mita-vieda-kylaan-kukkien-sijaan');
+  const featureCard = feature ? `<a class="blog-feature" href="${blogPath(feature.slug)}">
+    <picture><img src="${coverPhotos.get(feature.slug)}" alt="" width="780" height="480" fetchpriority="high"></picture>
+    <div><h2>${html(feature.title)}</h2><p>Vie illalliselle leipä seuraavaksi aamuksi tai piirrä uudelle naapurille kartta lempikävelyllesi.</p><span>Lue tuliaisvinkit <span aria-hidden="true">→</span></span></div></a>` : '';
+  const groups = categories.map(([id, name]) => ({ id, name, posts: posts.filter(post => post !== feature && (post.category ?? 'muut') === id) }))
     .filter(group => group.posts.length);
   const links = groups.map(group => '<a href="#' + group.id + '">' + group.name + '</a>').join('');
   const sections = groups.map(group => '<section id="' + group.id + '" class="blog-section"><h2>' + group.name
     + '</h2><ul class="blog-list" role="list">' + group.posts.map(articleCard).join('') + '</ul></section>').join('');
-  const description = 'Mitä kirjoittaa korttiin, miten järjestää yhteislahja ja mitä tehdä yhdessä? Lahjaideaamon ohjeet, valmiit kutsutekstit ja tulostettavat pohjat.';
+  const description = 'Mitä korttiin kirjoittaisi? Miten porukalla kerätään lahjarahat? Täältä löydät sanoja juhliin ja ideoita yhteisiin iltoihin.';
   return page({ path: '/blog/', title: 'Artikkelit juhlista, lahjoista ja yhdessä tekemisestä', description,
-    content: trail() + '<header class="guide-hero"><h1>Artikkelit</h1><p>' + description + '</p></header>'
-      + (groups.length ? '<nav class="blog-categories" aria-label="Artikkelien aiheet">' + links + '</nav>' + sections
-        : '<p><a href="/lahjaoppaat/">Selaa lahjaoppaita</a> tai kokeile <a href="/#valitsin">lahjavalitsinta</a>.</p>') });
+    content: trail() + '<header class="hub-heading"><h1>Artikkelit</h1><p>' + description + '</p></header>'
+      + (groups.length ? '<nav class="hub-nav" aria-label="Artikkelien aiheet">' + links + '</nav>' + featureCard + sections
+        : featureCard || '<p><a href="/lahjaoppaat/">Selaa lahjaoppaita</a> tai kokeile <a href="/#valitsin">lahjavalitsinta</a>.</p>') });
 }
 
 function blogPost(article, others) {

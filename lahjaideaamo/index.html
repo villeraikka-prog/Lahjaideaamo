@@ -33,17 +33,7 @@
 </head>
 <body class="home-page">
   <a class="skip-link" href="#valitsin">Siirry lahjavalitsimeen</a>
-  <header class="home-header">
-    <div class="topbar wrap">
-      <a class="home-wordmark" href="./" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-      <nav aria-label="Päänavigaatio">
-        <a href="lahjaoppaat/">Lahjaoppaat</a>
-        <a href="tulostettava-lahjakortti/">Lahjakorttipohja <small>PDF</small></a>
-        <a href="blog/">Artikkelit</a>
-        <a id="nav-favorites" href="#suosikit" hidden>Suosikit</a>
-      </nav>
-    </div>
-  </header>
+  <!-- site-header -->
   <main>
     <section class="finder-section" id="valitsin" aria-labelledby="hero-title" tabindex="-1">
       <div class="home-hero">
@@ -51,7 +41,7 @@
         <div class="finder-layout">
           <div class="finder-copy">
           <h1 id="hero-title">Löydä lahja <em>juuri hänelle.</em></h1>
-          <p class="finder-intro">Valitse saaja, harrastus ja budjetti. Löydä oma suosikkisi tai kokeile yllätystä.</p>
+          <p class="finder-intro">Kerro, kenelle etsit lahjaa, mistä hän pitää ja paljonko haluat käyttää.</p>
           </div>
           <form id="gift-form" aria-label="Lahjavalitsin" hidden>
             <div class="finder-fields">
@@ -134,6 +124,7 @@
       <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
         <div class="results-heading">
           <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p></div>
+          <a id="nav-favorites" href="#suosikit" hidden>Suosikit</a>
         </div>
         <div class="result-empty" id="result-empty" hidden>
           <p></p>
@@ -177,6 +168,6 @@
       <a href="viime-hetken-lahja/">Lahja tänään <span aria-hidden="true">→</span></a>
     </nav>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="home-wordmark" href="./">Lahjaideaamo</a><a href="#valitsin">Takaisin lahjavalitsimeen</a><a href="tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small></div></footer>
+  <!-- site-footer -->
 </body>
 </html>
