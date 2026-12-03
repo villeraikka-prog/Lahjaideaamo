@@ -5,7 +5,7 @@ const sections = [
   ['/blog/', 'Artikkelit']
 ];
 
-const independentPages = new Set(['/tietoa/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/']);
+const independentPages = new Set(['/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/']);
 
 export function siteHeader(path) {
   function current(href) {
@@ -28,5 +28,5 @@ export function siteHeader(path) {
 export const siteFooter = `<footer class="footer"><div class="wrap footer-inner">
   <a class="brand brand-footer" href="/">Lahjaideaamo</a>
   <a href="/#valitsin">Lahjavalitsin</a><a href="/lahjaoppaat/">Lahjaoppaat</a><a href="/blog/">Artikkelit</a>
-  <a href="/tietoa/">Tietoa sivustosta</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small>
+  <a href="/tietoa/">Tietoa sivustosta</a><a href="/tietosuoja/">Tietosuoja</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small>
 </div></footer>`;
