@@ -706,7 +706,7 @@
     const {key, theme, title, text, note, href, total, shop} = offer;
     const slot = total < 15 ? 0 : total <= 35 ? 2 : total <= 75 ? 4 : total <= 150 ? 6 : 8;
     const link = {label: 'Katso kaupassa: ' + shop, url: href, sponsored: true, checked: true};
-    const type = key === 'fillari' ? 'aineeton' : 'esine';
+    const type = offer.type || (key === 'fillari' ? 'aineeton' : 'esine');
     const priceNote = shop === 'Lehtitukku' ? 'Määräaikainen lahjatilaus.' : 'Postikulut sisältyvät hintaan.';
     return makeIdea([title, text, [type], note + ' ' + priceNote, null, link, [total, total]], theme + '-' + key, slot);
   }
@@ -758,12 +758,12 @@
     lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
   };
   const adultPicks = new Set(['lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
-  const childPicks = new Set(['askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
-  const olderPicks = new Set(['ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
+  const childPicks = new Set(['retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
+  const olderPicks = new Set(['kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
-  const forChildren = new Set(['askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
+  const forChildren = new Set(['retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([

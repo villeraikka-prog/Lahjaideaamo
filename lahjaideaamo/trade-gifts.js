@@ -184,6 +184,55 @@ const tradeGiftOffers = (() => {
       url: "https://www.lehtitukku.fi/fi/episodi",
       price: 144.8, postage: 0
     },
+    {
+      key: "siirapit",
+      theme: "kahvi",
+      shop: "Kokkiman",
+      brand: "Monin",
+      title: "Kahvisiirappien maistelusetti kotibaristalle",
+      text: "Kirjoita paketin kylkeen kahvilista: maanantaina vaniljalatte, lauantaina piparkakkukahvi. Viidestä pikkupullosta riittää kokeiltavaksi myös jääkahviin.",
+      note: "Pakkauksessa on 5 × 5 cl makusiirappia. Sopii sille, joka tilaa kahvilassakin kahvinsa makeana.",
+      url: "https://www.kokkiman.com/product/29257/monin-kahvisiirappisetti-5-x-5-cl",
+      price: 18.9,
+      postage: 5.9,
+      type: "syotava"
+    },
+    {
+      key: "pekonifrisbee",
+      theme: "lemmikit",
+      shop: "Mulletoi",
+      brand: "Kikkerland",
+      title: "Pekonilta tuoksuva frisbee koiralle",
+      text: "Anna kiekko koirakolle, jonka lempipuuhaa on noutoleikki. Jos koppi menee ohi, nurmelle pudonnutta kiekkoa voi etsiä myös pekonin tuoksun perusteella.",
+      note: "Kumisen kiekon halkaisija on noin 22 cm. Kysy omistajalta, onko se koiralle sopivan kokoinen.",
+      url: "https://www.mulletoi.com/product/27112/pekonifrisbee-koiralle",
+      price: 12.9,
+      postage: 5.9
+    },
+    {
+      key: "kaleidoskooppi",
+      theme: "retkeily",
+      shop: "Mulletoi",
+      brand: "Kikkerland",
+      title: "Kaleidoskooppi pienen retkeilijän löydöille",
+      text: "Miltä koivunlehti näyttää kaleidoskoopissa? Lapsi saa täyttää putken lokeron pudonneilla terälehdillä ja heinänkorsilla. Jo yhdellä pysähdyksellä syntyy monta erilaista kuviota.",
+      note: "Lokeron voi tyhjentää ja täyttää uudelleen seuraavalla retkellä.",
+      url: "https://www.mulletoi.com/product/28997/huckleberry-kaleidoskooppi",
+      price: 11.9,
+      postage: 5.9
+    },
+    {
+      key: "lihansyoja",
+      theme: "puutarha",
+      shop: "Mulletoi",
+      brand: "Gift Republic",
+      title: "Kärpäsloukku siemenestä asti",
+      text: "Kasvien kasvattajalle, jolla on jo ikkunalauta täynnä pistokkaita. Paketissa on kärpäsloukun ja tötterölehden siemeniä, pienet ruukut ja nimikyltit ensimmäisille taimille.",
+      note: "Anna talvella paketin mukana lupaus kevään kylvöpäivästä. Itäminen vaatii valoa ja kärsivällisyyttä.",
+      url: "https://www.mulletoi.com/product/29411/lihansyojakasvin-kasvatuspaketti",
+      price: 19.9,
+      postage: 5.9
+    },
   ];
   return products.map(product => ({
     ...product,
