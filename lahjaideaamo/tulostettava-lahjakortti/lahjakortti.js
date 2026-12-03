@@ -8,24 +8,26 @@
   }));
   const gift = document.querySelector('#voucher-gift');
   const message = document.querySelector('#voucher-message');
-  const examples = {
-    breakfast: [
-      'Aamiainen kotona',
-      'Minä hoidan aamiaisen ja tiskit. Valitse sunnuntai ja kerro, mitä haluat pöytään.'
-    ],
-    outing: [
-      'Yhteinen retkipäivä',
-      'Valitse lähiretken kohde. Minä tuon eväät ja termarin. Kävisikö ensi lauantai tai sunnuntai?'
-    ],
-    help: [
-      'Apua muuttopäivään',
-      'Tulen kantamaan laatikoita kahdeksi tunniksi ja tuon kahvit. Sovi kanssani päivä, kun tiedät muuttoajan.'
-    ],
-    movie: [
-      'Elokuvailta kahdelle',
-      'Valitse elokuva ja ilta. Minä maksan meidän lippumme ja hoidan varauksen.'
-    ]
-  };
+  const examples = new Map();
+  for (const term of document.querySelectorAll('#voucher-examples dt')) {
+    const description = term.nextElementSibling;
+    const title = term.textContent.trim();
+    const text = description.textContent.trim().replace(/^”|”$/g, '');
+    examples.set(title, text);
+    example.add(new Option(title, title));
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'voucher-use-example';
+    button.textContent = 'Käytä tätä kortissa';
+    button.setAttribute('aria-label', button.textContent + ' – ' + title);
+    button.addEventListener('click', () => {
+      example.value = title;
+      applyExample();
+      document.querySelector('#preview-title').focus();
+    });
+    description.append(button);
+  }
 
   function updatePreview() {
     for (const { input, preview } of fields) {
@@ -36,12 +38,12 @@
   editor.addEventListener('input', updatePreview);
   editor.addEventListener('submit', (event) => event.preventDefault());
 
-  example.addEventListener('change', () => {
-    const [title, text] = examples[example.value] ?? ['', ''];
-    gift.value = title;
-    message.value = text;
+  function applyExample() {
+    gift.value = example.value;
+    message.value = examples.get(example.value) ?? '';
     updatePreview();
-  });
+  }
+  example.addEventListener('change', applyExample);
 
   print.addEventListener('click', () => window.print());
   window.addEventListener('beforeprint', updatePreview);

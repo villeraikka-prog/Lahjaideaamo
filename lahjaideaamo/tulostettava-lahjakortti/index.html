@@ -66,10 +66,6 @@
       <label for="voucher-example">Aloita mallista</label>
       <select id="voucher-example">
         <option value="">Tyhjä pohja</option>
-        <option value="breakfast">Aamiainen kotona</option>
-        <option value="outing">Yhteinen retkipäivä</option>
-        <option value="help">Apua muuttopäivään</option>
-        <option value="movie">Elokuvailta kahdelle</option>
       </select>
       <div class="voucher-names">
         <label>Saajalle <input id="voucher-to" maxlength="48"></label>
@@ -81,7 +77,7 @@
       <p>Lomakkeen teksti pysyy tällä sivulla. Voit jättää kentät tyhjiksi ja täyttää kortin käsin.</p>
     </form>
     <section class="voucher-preview" aria-labelledby="preview-title">
-      <h2 id="preview-title">Lahjakortti</h2>
+      <h2 id="preview-title" tabindex="-1">Lahjakortti</h2>
       <p class="voucher-gift" id="preview-gift"></p>
       <p class="voucher-message" id="preview-message"></p>
       <dl>
@@ -92,7 +88,7 @@
     <section class="voucher-help" aria-labelledby="voucher-ideas">
       <h2 id="voucher-ideas">Lahjakortin teksti – valmiit esimerkit</h2>
       <p>Kirjoita, mitä lahjaan kuuluu, kuka pääsee mukaan ja miten sovitte ajan. Jos annat tietyn summan tai varaat paikan, merkitse se korttiin. Voit kopioida tekstit verkkopohjaan tai kirjoittaa ne käsin tulostettuun korttiin.</p>
-      <dl class="guide-list">
+      <dl class="guide-list" id="voucher-examples">
         <dt>Aamiainen kotona</dt><dd>”Minä hoidan aamiaisen ja tiskit. Valitse sunnuntai ja kerro, mitä haluat pöytään.”</dd>
         <dt>Yhteinen retkipäivä</dt><dd>”Valitse lähiretken kohde. Minä tuon eväät ja termarin. Kävisikö ensi lauantai tai sunnuntai?”</dd>
         <dt>Apua muuttopäivään</dt><dd>”Tulen kantamaan laatikoita kahdeksi tunniksi ja tuon kahvit. Sovi kanssani päivä, kun tiedät muuttoajan.”</dd>

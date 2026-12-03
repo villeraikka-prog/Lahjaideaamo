@@ -65,6 +65,19 @@
 .voucher-preview :is(dd, .voucher-gift):empty { min-height: 1.4em; border-bottom: 1px solid currentColor; }
 .voucher-message:empty { border-bottom: 1px solid currentColor; }
 .voucher-help a { color: var(--blue); text-underline-offset: 4px; }
+.voucher-use-example {
+  display: block;
+  min-height: 44px;
+  margin-top: .5rem;
+  padding: .45rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.voucher-use-example:hover { background: var(--ink); color: var(--surface); }
 
 @media screen and (min-width: 860px) {
   .voucher-page .guide-main {
