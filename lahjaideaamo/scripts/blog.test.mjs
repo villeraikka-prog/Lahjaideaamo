@@ -186,7 +186,11 @@ test('article navigation keeps the same destinations as the finder and marks the
   const links = header => [...header.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   const home = siteHeader('/');
   for (const path of ['/lahjaoppaat/', '/joululahja-lapselle/', '/blog/', '/blog/esimerkki/', '/tulostettava-lahjakortti/', '/tietoa/']) {
-    assert.deepEqual(links(siteHeader(path)), links(home));
+    assert.deepEqual(links(siteHeader(path)).slice(0, 4), links(home).slice(0, 4));
+    if (path.startsWith('/blog/') || path === '/lahjaoppaat/' || path === '/joululahja-lapselle/') {
+      assert.ok(links(siteHeader(path)).includes('/?aihe=retkeily#tulokset'));
+      assert.ok(links(siteHeader(path)).includes('/?saaja=teini#tulokset'));
+    }
   }
   assert.match(siteHeader('/blog/esimerkki/'), /href="\/blog\/" aria-current="location"/);
   assert.match(siteHeader('/lahjaoppaat/'), /href="\/lahjaoppaat\/" aria-current="page"/);

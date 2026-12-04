@@ -1,3 +1,5 @@
+import { finderOptions } from './finder-options.mjs';
+
 const sections = [
   ['/#valitsin', 'Lahjavalitsin'],
   ['/lahjaoppaat/', 'Lahjaoppaat'],
@@ -6,6 +8,25 @@ const sections = [
 ];
 
 const independentPages = new Set(['/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/']);
+
+export function hasEditorialRail(path) {
+  return path !== '/' && !independentPages.has(path) && path !== '/tulostettava-lahjakortti/';
+}
+
+export const editorialAssets = '<link rel="stylesheet" href="/kattaus.css">\n  <script defer src="/home-navigation.js"></script>';
+
+function filterGroup(name, home) {
+  const featured = new Set(['ruoka', 'retkeily', 'musiikki', 'lautapelit']);
+  const primary = [], other = [];
+  for (const [value, label] of finderOptions[name].slice(1)) {
+    const target = name === 'interest' && !featured.has(value) ? other : primary;
+    const param = name === 'interest' ? 'aihe' : 'saaja';
+    target.push(home
+      ? `<button type="button" data-filter="${name}" value="${value}">${label}</button>`
+      : `<a href="/?${param}=${value}#tulokset">${label}</a>`);
+  }
+  return primary.join('') + (other.length ? '<details><summary>Muut kiinnostukset</summary>' + other.join('') + '</details>' : '');
+}
 
 export function siteHeader(path) {
   function current(href) {
@@ -19,13 +40,17 @@ export function siteHeader(path) {
     const active = current(href);
     return `<a href="${href}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
   }).join('\n        ');
+  const home = path === '/';
+  const rail = home || hasEditorialRail(path);
+  const favoriteControl = home ? '<button type="button" id="rail-favorites" aria-controls="suosikit" hidden>Suosikit <span id="rail-count">0</span></button>'
+    : '<a href="/#suosikit">Suosikit <span id="rail-count"></span></a>';
   const homeGroups = `<div class="rail-group"><span class="rail-heading">Työkalut</span>${links}
-        <button type="button" id="rail-favorites" aria-controls="suosikit" hidden>Suosikit <span id="rail-count">0</span></button></div>
-      <div class="rail-group" id="rail-recipients" hidden><span class="rail-heading">Kenelle</span></div>
-      <div class="rail-group" id="rail-interests" hidden><span class="rail-heading">Kiinnostukset</span></div>`;
+        ${favoriteControl}</div>
+      <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle</span>${filterGroup('recipient', home)}</div>
+      <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Kiinnostukset</span>${filterGroup('interest', home)}</div>`;
   return `<header class="site-header"><div class="topbar wrap">
       <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-      ${path === '/' ? '<button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>\n      ' : ''}<nav${path === '/' ? ' id="home-navigation"' : ''} aria-label="Päänavigaatio">${path === '/' ? homeGroups : links}</nav>
+      ${rail ? '<button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>\n      ' : ''}<nav${rail ? ' id="home-navigation"' : ''} aria-label="Päänavigaatio">${rail ? homeGroups : links}</nav>
     </div></header>`;
 }
 

@@ -1,4 +1,4 @@
-import { siteHeader, siteFooter } from './site-header.mjs';
+import { editorialAssets, siteHeader, siteFooter } from './site-header.mjs';
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 
 const cover = siteOrigin + '/lahjahetki-jako.jpg';
@@ -41,11 +41,12 @@ function page({ title, path, description, content, article }) {
   <link rel="icon" href="/ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/blog.css">
+  ${editorialAssets}
   <script defer src="/web-analytics.js"></script>
   <script type="application/ld+json">${JSON.stringify(breadcrumb).replaceAll('<', '\\u003c')}</script>
   ${schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>' : ''}
 </head>
-<body>
+<body class="editorial-page">
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
   ${siteHeader(path)}
   <main class="wrap guide-main" id="sisalto" tabindex="-1">

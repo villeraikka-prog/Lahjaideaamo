@@ -1,5 +1,5 @@
-/* Homepage only. The finder, result cards and saved lists use the shared site markup. */
-.home-page {
+/* Shared frame for the gift finder, guides and articles. */
+.home-page, .editorial-page {
   --paper: #fbf5e9;
   --surface: #fffbf3;
   --panel: #eee5d7;
@@ -27,7 +27,7 @@
 .site-header :focus-visible { outline-color: #ffe2ae; }
 #home-menu { min-height: 44px; padding-inline: 12px; color: inherit; background: transparent; border: 1px solid #dbc3b7; border-radius: 3px; cursor: pointer; }
 .home-page main { grid-area: main; min-width: 0; width: 100%; max-width: 1510px; margin-inline: auto; padding: clamp(20px, 2.4vw, 42px) clamp(20px, 3vw, 56px) 0; }
-.home-page .footer { grid-area: footer; min-width: 0; }
+.home-page .footer, .editorial-page .footer { grid-area: footer; min-width: 0; }
 .footer-inner { flex-wrap: wrap; }
 .home-page main > .wrap { width: 100%; }
 .home-hero {
@@ -104,7 +104,7 @@
   #rail-interests :is(.rail-heading, details) { grid-column: 1/-1; }
   #home-navigation:not([hidden]) { max-height: calc(100dvh - 60px); overflow-y: auto; }
   .results-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .home-page { display: block; }
+  .home-page, .editorial-page { display: block; }
   .site-header .topbar { position: relative; z-index: 2; min-height: 58px; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0; padding: 7px 15px; }
   .site-header .topbar nav { width: 100%; padding-block: 8px; }
   .site-header .topbar:has(#home-menu:not([hidden])) nav { position: absolute; top: 100%; left: 0; background: #522a24; padding: 8px 15px; box-shadow: 0 4px 10px #0003; }
@@ -127,4 +127,16 @@
   .result-card:not(.result-card--text) .result-bottom { grid-area: actions; padding-bottom: 10px; }
   .result-card h3 { font-size: clamp(23px, 5.5vw, 30px); }
   .result-bottom .shopping-option a { padding-inline: 8px; }
+}
+
+.editorial-page .guide-main { grid-area: main; min-width: 0; width: min(100% - clamp(40px,6vw,112px), 1260px); margin-inline: auto; }
+.editorial-page .guide-trail { border-bottom: 4px double var(--accent); padding-bottom: 12px; }
+.editorial-page :is(.blog-feature,.hub-lead) { background: #522a24; }
+.editorial-page :is(.guide-cover,.guide-picks) { background-color: var(--panel); }
+.editorial-page :is(.hub-side,.hub-lead,.blog-feature,.blog-card) { border-radius: 2px; }
+@media (max-width: 900px) { .editorial-page .guide-main { width: calc(100% - 28px); } }
+@media print {
+  .editorial-page { display: block; }
+  .editorial-page .site-header { display: none; }
+  .editorial-page .guide-main { width: 100%; }
 }

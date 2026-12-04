@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { readDeliveries } from '../lib/blog-deliveries.mjs';
 import { prepareArticle } from '../lib/blog-article.mjs';
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
-import { siteHeader, siteFooter } from './site-header.mjs';
+import { finderOptions } from './finder-options.mjs';
+import { editorialAssets, hasEditorialRail, siteHeader, siteFooter } from './site-header.mjs';
 import { blogPages } from './blog-pages.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
@@ -73,7 +74,14 @@ await Promise.all([
 
 for (const slug of ['', ...guides]) {
   const file = join(output, slug, 'index.html');
-  const source = await readFile(file, 'utf8');
+  let source = await readFile(file, 'utf8');
+  if (slug && hasEditorialRail('/' + slug + '/')) {
+    source = source.replace('</head>', editorialAssets + '\n</head>').replace('<body>', '<body class="editorial-page">');
+  } else if (!slug) {
+    for (const [name, options] of Object.entries(finderOptions)) {
+      source = source.replace('<!-- ' + name + '-options -->', options.map(([value, label]) => `<option value="${value}">${label}</option>`).join(''));
+    }
+  }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
   await writeFile(file, fillGiftOffers(source).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
