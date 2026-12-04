@@ -21,7 +21,7 @@ export function siteHeader(path) {
   }).join('\n        ');
   return `<header class="site-header"><div class="topbar wrap">
       <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-      <nav aria-label="Päänavigaatio">${links}</nav>
+      ${path === '/' ? '<button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>\n      ' : ''}<nav${path === '/' ? ' id="home-navigation"' : ''} aria-label="Päänavigaatio">${links}</nav>
     </div></header>`;
 }
 
