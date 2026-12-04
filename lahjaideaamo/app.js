@@ -670,6 +670,9 @@
   const favoritesJump = document.querySelector('#favorites-jump');
   const navFavorites = document.querySelector('#nav-favorites');
   const favoritesTitle = document.querySelector('#favorites-title');
+  const railFavorites = document.querySelector('#rail-favorites');
+  const railCount = document.querySelector('#rail-count');
+  let favoritesOpened = location.hash === '#suosikit';
   const favoritesNote = document.querySelector('#favorites-note');
   const favoritesList = document.querySelector('#favorites-list');
   const favoritesStatus = document.querySelector('#favorites-status');
@@ -895,9 +898,12 @@
 
   function renderFavorites() {
     const ids = sharedIds.length ? sharedIds : savedIds;
-    favorites.hidden = ids.length === 0;
-    favoritesJump.hidden = favorites.hidden;
-    navFavorites.hidden = favorites.hidden;
+    favorites.hidden = !ids.length && !favoritesOpened;
+    favoritesJump.hidden = navFavorites.hidden = !ids.length;
+    railFavorites.hidden = false;
+    railCount.textContent = String(ids.length);
+    railFavorites.firstChild.textContent = sharedIds.length ? 'Jaettu lista ' : 'Suosikit ';
+    copyFavorites.hidden = !ids.length;
     navFavorites.textContent = (sharedIds.length ? 'Jaettu lista' : 'Suosikit') + ' (' + ids.length + ')';
     favoritesTitle.textContent = sharedIds.length ? 'Jaettu lahjalista' : 'Suosikit';
     favoritesJump.textContent = favoritesTitle.textContent + ' (' + ids.length + ')';
@@ -909,6 +915,7 @@
       return '<li>' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
         '<p>' + idea.text + ' ' + idea.note + '</p>' + ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
     }).join('');
+    if (!ids.length) favoritesNote.textContent = 'Lista on vielä tyhjä. Paina lahjaidean Tallenna-painiketta, niin löydät sen täältä.';
     if (sharedIds.length) {
       const ownUrl = new URL(location.href);
       ownUrl.searchParams.delete('ideat');
@@ -943,7 +950,7 @@
     renderFavorites();
     if (listPosition !== -1) {
       const buttons = favoritesList.querySelectorAll('button');
-      const focusTarget = buttons[Math.min(listPosition, buttons.length - 1)] || typeFilter;
+      const focusTarget = buttons[Math.min(listPosition, buttons.length - 1)] || (favorites.hidden ? typeFilter : favoritesTitle);
       focusTarget.focus();
     }
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
@@ -1204,6 +1211,11 @@
   });
 
   grid.addEventListener('click', toggleSaved);
+  railFavorites.addEventListener('click', () => {
+    favoritesOpened = true;
+    renderFavorites();
+    favoritesTitle.focus();
+  });
   favoritesList.addEventListener('click', toggleSaved);
   copyFavorites.addEventListener('click', () => {
     const url = new URL(location.pathname, location.origin);

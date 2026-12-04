@@ -19,9 +19,13 @@ export function siteHeader(path) {
     const active = current(href);
     return `<a href="${href}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
   }).join('\n        ');
+  const homeGroups = `<div class="rail-group"><span class="rail-heading">Työkalut</span>${links}
+        <button type="button" id="rail-favorites" aria-controls="suosikit" hidden>Suosikit <span id="rail-count">0</span></button></div>
+      <div class="rail-group" id="rail-recipients" hidden><span class="rail-heading">Kenelle</span></div>
+      <div class="rail-group" id="rail-interests" hidden><span class="rail-heading">Kiinnostukset</span></div>`;
   return `<header class="site-header"><div class="topbar wrap">
       <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-      ${path === '/' ? '<button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>\n      ' : ''}<nav${path === '/' ? ' id="home-navigation"' : ''} aria-label="Päänavigaatio">${links}</nav>
+      ${path === '/' ? '<button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>\n      ' : ''}<nav${path === '/' ? ' id="home-navigation"' : ''} aria-label="Päänavigaatio">${path === '/' ? homeGroups : links}</nav>
     </div></header>`;
 }
 
