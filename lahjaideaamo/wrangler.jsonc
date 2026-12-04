@@ -4,5 +4,5 @@
   "workers_dev": true,
   "preview_urls": false,
   "routes": [{ "pattern": "lahjaideaamo.fi/*", "zone_name": "lahjaideaamo.fi" }],
-  "assets": { "directory": "dist/site" }
+  "assets": { "directory": "dist/site", "not_found_handling": "404-page" }
 }

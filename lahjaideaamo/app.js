@@ -711,7 +711,13 @@
     const link = {label: 'Katso kaupassa: ' + shop, url: href, sponsored: true, checked: true};
     const type = offer.type || (key === 'fillari' ? 'aineeton' : 'esine');
     const priceNote = shop === 'Lehtitukku' ? 'Määräaikainen lahjatilaus.' : 'Postikulut sisältyvät hintaan.';
-    return makeIdea([title, text, [type], note + ' ' + priceNote, null, link, offer.fromPrice ? [total] : [total, total]], theme + '-' + key, slot);
+    const idea = makeIdea([title, text, [type], note + ' ' + priceNote, null, link, offer.fromPrice ? [total] : [total, total]], theme + '-' + key, slot);
+    if (offer.unavailableSince) {
+      idea.unavailableSince = offer.unavailableSince;
+      idea.note = 'Tuote oli loppu ' + offer.unavailableSince + '.';
+      idea.price = '';
+    }
+    return idea;
   }
   const themedIdeas = Object.fromEntries(Object.entries(catalog).map(([interest, group]) => [
     interest,
@@ -784,7 +790,7 @@
   }
 
   function ideaPools({interest, budget, today, type, recipient}) {
-    const matches = idea => (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
+    const matches = idea => !idea.unavailableSince && (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
       (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
       (recipient !== 'lapsi' || !olderPicks.has(idea.id)) &&
@@ -889,6 +895,7 @@
   }
 
   function ideaLink(idea) {
+    if (idea.unavailableSince) return '';
     if (!idea.link) return '';
     const rel = idea.link.sponsored ? ' rel="sponsored" aria-label="' + idea.link.label + ' (mainoslinkki)"' : '';
     return '<p class="shopping-option"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
@@ -974,7 +981,7 @@
     'retkeily-4': ['Nitecore', 'tuote-tt-nu21'], 'vaatteet-usva': ['Globe Hope', 'laukku'],
     'elamykset-filmikuvausretki': ['Kodak', 'tuote-funsaver'], 'kahvi-mutteripannu': ['Bialetti', 'tuote-moka'],
     'kirjat-4': ['Gritin', 'lukuvalo'], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
-    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ['Otamatone', 'peli-ilta'],
+    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ['Otamatone', 'vinyyli'],
     'pelaaminen-lisa-4': ['Nintendo', 'ohjain'], 'pelaaminen-dualsense': ['Sony', 'ohjain'],
     'pelaaminen-premium-1': ['Logitech', 'tuote-g29'], 'koti-premium-0': ['Samsung', 'soundbar'],
     'koti-premium-1': ['Anker Nebula', 'projektori'], 'koti-krysanteemi': ['LEGO Botanicals', 'taimi'],
@@ -1002,13 +1009,25 @@
     const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const photo = key.startsWith('tuote-') ? key : 'kortti-' + key;
     const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
-    const img = '<img class="card-photo' + (key.startsWith('tuote-tt-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
+    const img = '<img class="card-photo' + (key.startsWith('tuote-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
     return {brand, photo, html: '<div class="card-media">' + picture +
       (brand ? '<span class="photo-caption">' + caption + '</span>' : '') + '</div>'};
   }
+  // The text and shop action remain usable if an image cannot load.
+  function hideBrokenPhoto(event) {
+    if (!event.target.matches?.('img.card-photo')) return;
+    const media = event.target.closest('.card-media');
+    media.hidden = true;
+    const card = media.closest('.result-card');
+    if (card) card.classList.add('result-card--text');
+    else media.closest('li')?.classList.add('saved-without-photo');
+  }
+  grid.addEventListener('error', hideBrokenPhoto, true);
+  favoritesList.addEventListener('error', hideBrokenPhoto, true);
+
   function discoveryOrder(pool, offset) {
     return variedFirst(rotateIdeas(pool, offset), idea => idea.id.split('-')[0], categoryLimit + 1);
   }
@@ -1080,7 +1099,7 @@
     emptyNote.hidden = strictCount >= categoryLimit;
     if (!emptyNote.hidden) {
       emptyNote.querySelector('p').textContent = (strictCount
-        ? (strictCount === 1 ? 'Yksi idea sopii kaikkiin valintoihisi. ' : 'Kaksi ideaa sopii kaikkiin valintoihisi. ') : 'Saaja ja kiinnostus pysyvät samoina. ')
+        ? (strictCount === 1 ? 'Yksi idea sopii kaikkiin valintoihisi. ' : 'Kaksi ideaa sopii kaikkiin valintoihisi. ') : 'Näillä rajauksilla ei löytynyt yhtään ideaa. ')
         + 'Kokeile toista rajausta' + (strictCount ? ', jos haluat lisää vaihtoehtoja.' : '.');
       recoveryActions.innerHTML = recoveryOptions.map((option, i) =>
         '<button type="button" class="shuffle-button" data-option="' + i + '">' + option.label

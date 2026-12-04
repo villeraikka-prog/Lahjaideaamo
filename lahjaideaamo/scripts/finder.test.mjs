@@ -134,3 +134,11 @@ test('partner gifts keep their product destination, delivery budget and age rest
   assert.ok(!eligible('askartelu', 'lapsi', 50).includes('askartelu-jungle'));
   assert.ok(!eligible('lautapelit', 'lapsi', 35).includes('lautapelit-horror'));
 });
+test('an unavailable gift stays identifiable in an old list and leaves new recommendations', () => {
+  const idea = ideasById.get('kahvi-siirapit');
+  assert.ok(idea.unavailableSince);
+  assert.match(idea.note, /loppu/);
+  const targeted = ideaPools({interest: 'kahvi', budget: 35, recipient: ''});
+  const discovery = ideaPools({interest: 'yllata', budget: 50, recipient: ''});
+  assert.ok(!targeted.targeted.includes(idea) && !discovery.other.includes(idea));
+});

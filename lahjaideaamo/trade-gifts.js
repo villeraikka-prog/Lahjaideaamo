@@ -193,6 +193,7 @@ const tradeGiftOffers = (() => {
     },
     {
       key: "siirapit",
+      unavailableSince: "4.12.2026",
       theme: "kahvi",
       shop: "Kokkiman",
       brand: "Monin",

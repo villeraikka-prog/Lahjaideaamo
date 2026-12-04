@@ -54,6 +54,9 @@
 .result-card:not(.result-card--surprise) .card-media { background: #eee5d7; }
 .result-card:nth-child(2) .card-media { background: #f0e2d9; }
 .result-card:nth-child(3) .card-media { background: #e4e6d9; }
+.result-card--surprise.result-card--text { grid-template-columns: 1fr; }
+.result-card--surprise.result-card--text .result-copy { color: inherit; background: transparent; }
+.saved-without-photo .saved-copy { grid-column: 1 / -1; }
 .result-card .card-photo--product { mix-blend-mode: multiply; }
 .result-card.result-card--surprise {
   --ink: #fff4df; --muted: #ded6cb; --blue: #f6d69d; --accent: #f6d69d; --kind-ink: #ead4ae;
@@ -94,6 +97,9 @@
   .result-card:not(.result-card--surprise,.result-card--text) .result-bottom { padding-inline: 0; }
   .home-hero { position: relative; }
   .home-landscape { position: absolute; inset: 0; }
+}
+@media (max-width: 900px) and (scripting: enabled) {
+  #home-menu[aria-expanded="false"] + #home-navigation { display: none; }
 }
 @media (max-width: 900px) {
   .finder-mast { display: none; }

@@ -24,6 +24,8 @@ const guides = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, link]) => {
 
 const production = process.env.VERCEL_ENV === 'production';
 const cloudflare = process.argv.includes('--cloudflare');
+// The Vercel analytics endpoint is not served by the static Cloudflare deployment.
+const hostedHtml = html => cloudflare ? html.replace(/<script defer src="(?:[^"]*\/)?web-analytics\.js"><\/script>/g, '') : html;
 const storageConfigured = process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN;
 if (production && process.env.BABYLOVEGROWTH_WEBHOOK_SECRET_SHA256 && !storageConfigured) {
   throw new Error('The production blog needs its private Blob store.');
@@ -68,7 +70,7 @@ await Promise.all([
   ...Array.from(generated, async ([path, { body }]) => {
     const file = join(output, decodeURIComponent(path), 'index.html');
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, body);
+    await writeFile(file, hostedHtml(body));
   })
 ]);
 
@@ -83,7 +85,7 @@ for (const slug of ['', ...guides]) {
     }
   }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
-  await writeFile(file, fillGiftOffers(source).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
+  await writeFile(file, hostedHtml(fillGiftOffers(source)).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 
 const blogUrls = Array.from(generated, ([path, { date }]) => {
