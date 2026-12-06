@@ -4,6 +4,7 @@ const compactNavigation = window.matchMedia('(max-width: 900px)');
 
 function setHomeMenu(open) {
   homeMenu.setAttribute('aria-expanded', String(open));
+  homeMenu.textContent = open ? 'Sulje valikko' : 'Valikko';
   homeNavigation.hidden = compactNavigation.matches && !open;
 }
 
@@ -48,6 +49,11 @@ homeNavigation.addEventListener('click', event => {
   } else if (finderForm && control.matches('a[aria-current="page"]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     finderForm.elements.recipient.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (compactNavigation.matches && !homeNavigation.hidden && !event.target.closest('.site-header')) {
+    setHomeMenu(false);
   }
 });
 document.addEventListener('keydown', event => {

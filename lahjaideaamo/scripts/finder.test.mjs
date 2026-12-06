@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import offers from '../trade-gifts.js';
+import { fillGiftOffers } from './gift-offers.mjs';
 
 const source = ['trade-gifts.js', 'app.js'].map(file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')).join('\n');
 const sandbox = {
@@ -14,6 +15,16 @@ vm.runInNewContext(source.slice(0, source.indexOf('  function selectionUrl()')) 
 const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById} = sandbox.finder;
 const recipients = ['', ...Object.keys(recipientLabels)];
 const budgets = Object.keys(budgetLabels).map(Number);
+
+test('shop picks share a grid, keep their tracking links and have useful image text', () => {
+  const [first, second] = offers.filter(offer => !offer.unavailableSince);
+  const html = fillGiftOffers(`<!-- gift-offer: ${first.key} -->\n<!-- gift-offer: ${second.key} -->`);
+  assert.equal((html.match(/class="guide-offer-grid"/g) || []).length, 1);
+  assert.equal((html.match(/class="guide-shop-offer"/g) || []).length, 2);
+  assert.ok(html.includes(`alt="${first.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')}"`));
+  assert.ok(html.includes(`href="${first.guideHref.replaceAll('&', '&amp;')}"`));
+  assert.ok(!fillGiftOffers(`<!-- gift-offer: ${first.key} -->`).includes('guide-offer-grid'));
+});
 
 test('every recipient, interest and budget has three unique matching ideas', () => {
   const failures = [];

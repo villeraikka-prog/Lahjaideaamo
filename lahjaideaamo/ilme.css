@@ -133,3 +133,191 @@ h1, h2, h3 { color: var(--spruce-deep); }
 .site-header .home-wordmark { display: inline-block; }
 .result-card, .result-card:not(.result-card--text) { border-top: 1px solid var(--line); }
 .guide-content .guide-shop-offer a[rel~="sponsored"], .guide-shop-offer a[rel~="sponsored"]:hover { color: #fff; text-decoration: none; }
+
+/* Second pass: clearer discovery, calmer spacing and more useful product cards. */
+.finder-copy .finder-intro {
+  max-width: 35ch;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.55;
+}
+.home-hero { border-top: 1px solid var(--line); }
+.home-landscape { border: 1px solid #1f2a2512; }
+.home-page #gift-form {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--soft-shadow);
+}
+.home-page .finder-field select { background-color: var(--paper); }
+.home-page .finder-options summary { color: var(--spruce); }
+.home-page .finder-submit { min-height: 52px; }
+.home-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 18px 4px;
+  padding: 0;
+  border: 0;
+}
+.home-shortcuts a {
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--spruce);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 1px 2px #1f2a2508;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.home-shortcuts a:hover { border-color: var(--spruce); background: var(--panel); transform: translateY(-1px); }
+.home-shortcuts a span { color: var(--lingon); font-size: 18px; }
+.results { scroll-margin-top: 24px; }
+.result-card .result-copy h3 { text-wrap: balance; }
+.result-card .result-story p { text-wrap: pretty; }
+.result-bottom .shopping-option a { justify-content: center; text-align: center; }
+.result-bottom .save-idea { color: var(--spruce); }
+.result-bottom .save-idea[aria-pressed="true"] { background: var(--spruce); color: #fff; text-decoration: none; }
+.result-actions .shuffle-button, .result-actions .copy-button { color: var(--spruce); }
+
+/* Related guides read as a deliberate destination, not leftover sidebar text. */
+.editorial-page .guide-aside {
+  padding: 18px;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--soft-shadow);
+}
+.editorial-page .guide-aside h2 { margin: 0 0 10px; }
+.editorial-page .guide-related li:last-child { border-bottom: 1px solid var(--line); }
+.editorial-page .guide-related a { color: var(--spruce); }
+.editorial-page .guide-related a:hover { color: var(--lingon-deep); }
+
+/* Two-up shop picks on wide screens, one calm card per row on phones. */
+.guide-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 30px;
+}
+.guide-shop-offer { overflow: hidden; }
+.guide-shop-offer > div { min-width: 0; }
+.guide-offer-price { display: grid; gap: 5px; }
+.guide-offer-price strong { color: var(--spruce-deep); font-size: 18px; line-height: 1.3; }
+.guide-offer-price span { color: var(--lingon-deep); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.guide-offer-note { color: var(--muted); font-size: 14px; }
+.guide-shop-offer small { display: block; margin-top: 8px; font-size: 12px; }
+.guide-offer-grid .guide-shop-offer {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+.guide-offer-grid .guide-shop-offer > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+}
+.guide-offer-grid .guide-shop-offer > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+.guide-offer-grid .guide-shop-offer p { margin: 0 0 12px; }
+.guide-offer-grid .guide-offer-action { margin-top: auto; }
+.guide-offer-grid .guide-shop-offer a[rel~="sponsored"] { width: 100%; justify-content: center; text-align: center; line-height: 1.3; }
+
+/* Long pages remain easy to scan, and anchors clear the sticky phone header. */
+.guide-content :is(p, dd, li) { text-wrap: pretty; }
+.guide-content h2 { text-wrap: balance; }
+.guide-main :is(h2, h3, h4, dt, dd, th)[id] { scroll-margin-top: 28px; }
+.footer { padding-block: 34px; }
+.footer-inner { row-gap: 12px; }
+.footer a { min-height: 32px; display: inline-flex; align-items: center; }
+
+@media (max-width: 1100px) {
+  .home-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-offer-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .home-page #gift-form { padding: 13px; }
+  .finder-copy .finder-intro { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+  .home-shortcuts { margin-block: 14px 2px; }
+  .results { scroll-margin-top: 76px; }
+  .guide-main :is(h2, h3, h4, dt, dd, th)[id] { scroll-margin-top: 78px; }
+  .editorial-page .guide-aside { padding: 16px; }
+}
+
+@media (max-width: 760px) {
+  .home-page .home-hero { row-gap: 14px; }
+  .home-page .finder-copy { padding-right: 4px; }
+  .home-page .finder-copy h1 { letter-spacing: -.045em; }
+  .home-page .finder-fields { gap: 10px; }
+  .home-page .finder-submit { min-height: 48px; }
+  .home-shortcuts { gap: 8px; }
+  .home-shortcuts a { min-height: 50px; padding: 8px 11px; font-size: 13px; }
+  .result-card:not(.result-card--text) {
+    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-areas: "media copy" "story story" "actions actions";
+    gap: 0 14px;
+    align-items: start;
+    padding: 13px;
+  }
+  .result-card:not(.result-card--text) .card-media {
+    grid-area: media;
+    width: 108px;
+    height: 108px;
+    min-height: 0;
+    aspect-ratio: 1;
+    align-self: start;
+    border-radius: 12px;
+  }
+  .result-card:not(.result-card--text) .result-copy { grid-area: copy; padding: 0; }
+  .result-card:not(.result-card--text) .result-story { grid-area: story; padding-top: 13px; }
+  .result-card:not(.result-card--text) .result-bottom { grid-area: actions; padding: 13px 0 0; }
+  .result-card:not(.result-card--text) .result-copy h3 { font-size: clamp(23px, 6.5vw, 29px); }
+  .result-card .result-bottom { flex-direction: column; align-items: stretch; gap: 4px; }
+  .result-card .result-bottom .shopping-option a { width: 100%; min-height: 46px; padding: 10px 14px; }
+  .result-card .result-bottom .save-idea { align-self: center; min-height: 42px; }
+  .result-card.result-card--surprise { padding: 18px; }
+  .result-card.result-card--surprise .result-bottom { align-items: stretch; }
+  .guide-pick-list a { min-height: 62px; padding: 9px 13px; }
+  .guide-pick-list strong { font-size: 15px; line-height: 1.35; }
+  .guide-pick-context { font-size: 10px !important; }
+  .guide-offer-grid { gap: 14px; margin-block: 16px 24px; }
+  .guide-offer-grid .guide-shop-offer > img { aspect-ratio: 16 / 9; }
+  .guide-offer-grid .guide-shop-offer > div { padding: 15px; }
+  .footer a { min-height: 40px; }
+}
+
+@media (max-width: 480px) {
+  .home-page .home-hero { grid-template-columns: minmax(0, 1fr) 27%; }
+  .home-page .finder-copy .finder-intro { grid-column: 1 / -1; max-width: 32ch; }
+  .home-page .finder-field select { font-size: 15px; }
+  .home-page .finder-submit { font-size: 14px; padding-inline: 12px; }
+  .result-card:not(.result-card--text) { grid-template-columns: 96px minmax(0, 1fr); gap: 0 12px; }
+  .result-card:not(.result-card--text) .card-media { width: 96px; height: 96px; }
+  .result-card .result-story p { font-size: 14px; line-height: 1.55; }
+  .guide-shop-offer:not(.guide-offer-grid .guide-shop-offer) { padding: 14px; }
+  .guide-shop-offer:not(.guide-offer-grid .guide-shop-offer) img { border-radius: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-shortcuts a { transition: none; }
+  .home-shortcuts a:hover { transform: none; }
+}
