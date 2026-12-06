@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lahjaideaamo.fi/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahjaoppaat/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahjaoppaat/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-lapselle/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-teinille/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-tyttoystavalle/</loc><lastmod>2026-12-06</lastmod></url>
@@ -56,10 +56,15 @@
   <url><loc>https://lahjaideaamo.fi/rippilahja/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/ristiaislahja/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/vuosipaivalahja/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/merkkipaivalahja/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/merkkipaivalahja/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-miehelle/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-naiselle/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-alle-20-euroa/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-kahdelle/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/tietosuoja/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/30-vuotislahja/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/40-vuotislahja/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/60-vuotislahja/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/70-vuotislahja/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/80-vuotislahja/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
