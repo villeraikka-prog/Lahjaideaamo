@@ -96,4 +96,19 @@ await writeFile(join(output, 'sitemap.xml'), sitemap.replace('</urlset>', blogUr
 if (cloudflare) {
   await writeFile(join(output, '_headers'), 'https://lahjaideaamo.villeraikka.workers.dev/*\n  X-Robots-Tag: noindex\n');
 }
+// Visual layer goes last on every page so it overrides the older styles.
+{
+  const stack = [output];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) stack.push(path);
+      else if (entry.name.endsWith('.html')) {
+        const html = await readFile(path, 'utf8');
+        if (html.includes('</head>') && !html.includes('/ilme.css')) await writeFile(path, html.replace('</head>', '  <link rel="stylesheet" href="/ilme.css">\n</head>'));
+      }
+    }
+  }
+}
 console.log('Built ' + generated.size + ' blog pages and the existing Lahjaideaamo site.');

@@ -187,7 +187,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer { padding: 26px 0; background: var(--ink); color: var(--paper); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 @media screen {
-  body:has(> .guide-main) { display: flex; flex-direction: column; min-height: 100dvh; }
+  body:has(> .guide-main):not(.editorial-page) { display: flex; flex-direction: column; min-height: 100dvh; }
   body > .guide-main { flex: 1 0 auto; }
 }
 
@@ -471,7 +471,16 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .guide-shop-offer img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 .guide-shop-offer p { margin: 0 0 .45rem; }
 .guide-shop-offer small { color: var(--muted); }
+/* A clear shop button converts better than an inline text link. */
+.guide-shop-offer a[rel~="sponsored"] {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  background: var(--accent, #672b20); color: #fff; border-radius: 2px;
+  font-weight: 700; text-decoration: none;
+}
+.guide-shop-offer a[rel~="sponsored"]:hover { filter: brightness(1.15); }
+.guide-shop-offer a[rel~="sponsored"]:focus-visible { outline: 3px solid #ffe2ae; outline-offset: 2px; }
 @media (max-width: 440px) {
   .guide-shop-offer { display: flow-root; }
   .guide-shop-offer img { float: left; width: 5.5rem; margin: 0 .85rem .5rem 0; }
+  .guide-shop-offer a[rel~="sponsored"] { clear: both; width: 100%; justify-content: center; text-align: center; padding-block: 8px; }
 }
