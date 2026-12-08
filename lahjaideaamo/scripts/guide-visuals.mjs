@@ -1,0 +1,93 @@
+// Context photographs for guides that otherwise contain no images. These are
+// editorial illustrations of an idea, never substitutes for product photographs.
+const guideVisuals = new Map([
+  ['aineeton-joululahja', {
+    src: '/retkikahvit.webp', width: 640, height: 318,
+    alt: 'Kuvituskuva: kaksi kahvikuppia ja korvapuusteja yhteisellä talviretkellä.'
+  }],
+  ['aineeton-lahja', {
+    src: '/kortti-rantapolku.webp', width: 506, height: 506,
+    alt: 'Kuvituskuva: reppu järvenrantapolun varrella, ideana yhdessä suunniteltu retki.'
+  }],
+  ['elakkeelle-jaamislahja', {
+    src: '/kortti-keittio.webp', width: 506, height: 506,
+    alt: 'Kuvituskuva: kahvin valmistelua ja pullaa ensimmäisen vapaan maanantain kahvihetkeen.'
+  }],
+  ['haalahja', {
+    src: '/artikkeli-kirjekuori.webp', width: 867, height: 1300,
+    alt: 'Koristeltu kirjekuori ja täytekynä henkilökohtaista onnittelutervehdystä varten.'
+  }],
+  ['itse-tehty-joululahja', {
+    src: '/kortti-suklaa.webp', width: 412, height: 412,
+    alt: 'Kuvituskuva: suklaaherkkuja lahjarasiassa, esimerkki pienestä syötävästä lahjasta.'
+  }],
+  ['kiitoslahja', {
+    src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
+    alt: 'Leipä pakataan paperipussiin pieneksi viemiseksi.'
+  }],
+  ['lahja-opettajalle', {
+    src: '/artikkeli-korttiteksti.webp', width: 1040, height: 693,
+    alt: 'Käsin kirjoitettu tervehdys tekee opettajan kiitoskortista henkilökohtaisen.'
+  }],
+  ['lahja-vauvan-vanhemmille', {
+    src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
+    alt: 'Tuore leipä pakataan mukaan, ideana ennalta sovitut viemiset vauvan vanhemmille.'
+  }],
+  ['ristiaislahja', {
+    src: '/artikkeli-korttiteksti.webp', width: 1040, height: 693,
+    alt: 'Kirjeen kirjoittamista käsin, ideana lapselle myöhemmin luettava muisto.'
+  }],
+  ['sahkoinen-lahjakortti', {
+    src: '/artikkeli-kirjekuori.webp', width: 867, height: 1300,
+    alt: 'Kuvituskuva henkilökohtaisesta tervehdyksestä sähköisen lahjan rinnalle: kirjekuori ja kynä.'
+  }],
+  ['viime-hetken-lahja', {
+    src: '/kortti-keittio.webp', width: 506, height: 506,
+    alt: 'Kuvituskuva: kahvin valmistelua yhteiseen hetkeen, jonka voi sopia lahjaksi heti.'
+  }],
+  ['ystavanpaivalahja', {
+    src: '/kortti-kuppi.webp', width: 412, height: 412,
+    alt: 'Kuvituskuva: lämmin juoma kupissa, ideana ystävän kanssa sovittu kahvi- tai teehetki.'
+  }]
+]);
+
+const escapeAttribute = value => String(value)
+  .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+
+export function fillGuideVisuals(html, slug) {
+  const key = String(slug ?? '').replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
+  const visual = guideVisuals.get(key);
+  if (!visual) return html;
+
+  return html.replace(/<header\b([^>]*\bclass=(['"])([^'"]*\bguide-hero\b[^'"]*)\2[^>]*)>([\s\S]*?)<\/header>/i,
+    (header, attributes, quote, classes, content) => {
+      // Repeated processing and a future hand-authored cover both remain safe.
+      if (classes.split(/\s+/).includes('guide-cover') || /<img\b/i.test(content)) return header;
+      const coverAttributes = attributes.replace(/\bclass=(['"])(.*?)\1/i,
+        (_, delimiter, value) => `class=${delimiter}${value} guide-cover${delimiter}`);
+      const image = `<img class="guide-cover-photo" src="${visual.src}" width="${visual.width}" height="${visual.height}" alt="${escapeAttribute(visual.alt)}" fetchpriority="high" decoding="async">`;
+      return `<header${coverAttributes}><div>${content}</div>${image}</header>`;
+    });
+}
+
+const bodyVisuals = new Map([
+  ['lahja-kahdelle', {
+    anchor: 'kotileffailta', src: '/lehti-ilta.jpg', width: 1200, height: 600,
+    alt: 'Kotiteatterin kaksipuolisessa kutsulipussa on komedia ja seikkailu.',
+    href: '/blog/koti-ilta-lahjaksi/', label: 'Poimi valmis kutsu yhteiseen koti-iltaan'
+  }],
+  ['joululahja-teinille', {
+    anchor: '17-vuotiaalle', src: '/lehti-yllatyslippu.jpg', width: 1138, height: 727,
+    alt: 'Tulostettava keikkakutsu, jossa on paikka artistin, keikkapaikan ja seuralaisen nimelle.',
+    href: '/blog/keikkalippu-lahjaksi/', label: 'Katso kolme tapaa paljastaa keikkayllätys'
+  }]
+]);
+
+export function fillGuideBodyVisuals(html, slug) {
+  const key = String(slug ?? '').replace(/^\/+|\/+$/g, '');
+  const visual = bodyVisuals.get(key);
+  if (!visual || html.includes('data-guide-visual="' + visual.anchor + '"')) return html;
+  const section = new RegExp('(<h2 id="' + visual.anchor + '">[\\s\\S]*?<\\/h2>\\s*<p>[\\s\\S]*?<\\/p>)');
+  const figure = `<figure class="guide-visual-note" data-guide-visual="${visual.anchor}"><img src="${visual.src}" width="${visual.width}" height="${visual.height}" alt="${escapeAttribute(visual.alt)}" loading="lazy" decoding="async"><figcaption><a href="${visual.href}">${visual.label}</a></figcaption></figure>`;
+  return html.replace(section, '$1\n' + figure);
+}

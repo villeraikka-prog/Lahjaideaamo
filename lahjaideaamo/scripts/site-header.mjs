@@ -3,7 +3,7 @@ import { finderOptions } from './finder-options.mjs';
 const sections = [
   ['/#valitsin', 'Lahjavalitsin'],
   ['/lahjaoppaat/', 'Lahjaoppaat'],
-  ['/tulostettava-lahjakortti/', 'Lahjakorttipohja <small>PDF</small>'],
+  ['/tulostettava-lahjakortti/', 'Lahjakorttipohja'],
   ['/blog/', 'Artikkelit']
 ];
 
@@ -14,6 +14,9 @@ export function hasEditorialRail(path) {
 }
 
 export const editorialAssets = '<link rel="stylesheet" href="/kattaus.css">\n  <script defer src="/home-navigation.js"></script>';
+
+const ribbon = '<svg class="brand-symbol" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 14C8 14 4 11 6 6c2-5 10 0 10 8Zm0 0c8 0 12-3 10-8-2-5-10 0-10 8ZM5 15h22v6H5zM8 21v8h16v-8M16 15v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const heart = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function filterGroup(name, home) {
   const featured = new Set(['ruoka', 'retkeily', 'musiikki', 'lautapelit']);
@@ -41,21 +44,23 @@ export function siteHeader(path) {
     return `<a href="${href}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
   }).join('\n        ');
   const home = path === '/';
-  const rail = home || hasEditorialRail(path);
-  const favoriteControl = home ? '<button type="button" id="rail-favorites" aria-controls="suosikit" hidden>Suosikit <span id="rail-count">0</span></button>'
-    : '<a href="/#suosikit">Suosikit <span id="rail-count"></span></a>';
-  const homeGroups = `<div class="rail-group"><span class="rail-heading">Työkalut</span>${links}
-        ${favoriteControl}</div>
-      <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle</span>${filterGroup('recipient', home)}</div>
-      <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Kiinnostukset</span>${filterGroup('interest', home)}</div>`;
+  const favoriteControl = home ? '<button type="button" id="rail-favorites" aria-controls="suosikit" hidden>' + heart + '<span class="favorites-label">Suosikit</span> <span id="rail-count">0</span></button>'
+    : '<a href="/#suosikit">' + heart + 'Suosikit <span id="rail-count"></span></a>';
+  const discovery = `<details class="nav-discover"><summary>Selaa ideoita <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="nav-discover-panel">
+      <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle lahja?</span>${filterGroup('recipient', home)}</div>
+      <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Mistä hän pitää?</span>${filterGroup('interest', home)}</div>
+      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a href="/viime-hetken-lahja/">Lahja viime hetkellä</a></div>
+    </div></details>`;
   return `<header class="site-header"><div class="topbar wrap">
-      <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">Lahjaideaamo</a>
-      ${rail ? '<button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>\n      ' : ''}<nav${rail ? ' id="home-navigation"' : ''} aria-label="Päänavigaatio">${rail ? homeGroups : links}</nav>
+      <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">${ribbon}<span>lahjaideaamo</span></a>
+      <button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>
+      <nav id="home-navigation" aria-label="Päänavigaatio"><div class="nav-main">${links}</div>${discovery}<div class="nav-favorites">${favoriteControl}</div></nav>
     </div></header>`;
 }
 
 export const siteFooter = `<footer class="footer"><div class="wrap footer-inner">
-  <a class="brand brand-footer" href="/">Lahjaideaamo</a>
-  <a href="/#valitsin">Lahjavalitsin</a><a href="/lahjaoppaat/">Lahjaoppaat</a><a href="/blog/">Artikkelit</a>
-  <a href="/tietoa/">Tietoa sivustosta</a><a href="/tietosuoja/">Tietosuoja</a><small><a href="mailto:nettisaitit@gmail.com">nettisaitit@gmail.com</a></small>
+  <div class="footer-brand"><a class="brand brand-footer" href="/">${ribbon}<span>lahjaideaamo</span></a><p>Hyvä lahja alkaa ajatuksesta.</p><p class="footer-description">Ideoita pieniin muistamisiin, suuriin juhliin ja kaikkeen siltä väliltä.</p></div>
+  <div class="footer-column"><h2>Löydä oma ideasi</h2><a href="/#valitsin">Lahjavalitsin</a><a href="/lahjaoppaat/">Lahjaoppaat</a><a href="/blog/">Artikkelit</a><a href="/viime-hetken-lahja/">Lahja tänään</a></div>
+  <div class="footer-column"><h2>Viimeistele lahja</h2><a href="/tulostettava-lahjakortti/">Tulostettava lahjakortti</a><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a></div>
+  <div class="footer-bottom"><span>Lahjaideaamo · Ajatuksella annettu.</span><a href="/tietoa/">Tietoa sivustosta</a><a href="/tietosuoja/">Tietosuoja</a><a href="mailto:nettisaitit@gmail.com">Ota yhteyttä</a></div>
 </div></footer>`;

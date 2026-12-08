@@ -9,6 +9,7 @@ import { editorialAssets, hasEditorialRail, siteHeader, siteFooter } from './sit
 import { blogPages } from './blog-pages.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
+import { fillGuideVisuals, fillGuideBodyVisuals } from './guide-visuals.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
@@ -85,6 +86,7 @@ for (const slug of ['', ...guides]) {
     }
   }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
+  source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
   await writeFile(file, hostedHtml(fillGiftOffers(source)).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 
@@ -96,7 +98,7 @@ await writeFile(join(output, 'sitemap.xml'), sitemap.replace('</urlset>', blogUr
 if (cloudflare) {
   await writeFile(join(output, '_headers'), 'https://lahjaideaamo.villeraikka.workers.dev/*\n  X-Robots-Tag: noindex\n');
 }
-// Visual layer goes last on every page so it overrides the older styles.
+// Every page shares the visual system; tool pages also receive the navigation assets.
 {
   const stack = [output];
   while (stack.length) {
@@ -105,8 +107,15 @@ if (cloudflare) {
       const path = join(dir, entry.name);
       if (entry.isDirectory()) stack.push(path);
       else if (entry.name.endsWith('.html')) {
-        const html = await readFile(path, 'utf8');
-        if (html.includes('</head>') && !html.includes('/ilme.css')) await writeFile(path, html.replace('</head>', '  <link rel="stylesheet" href="/ilme.css">\n</head>'));
+        let html = await readFile(path, 'utf8');
+        if (!html.includes('</head>')) continue;
+        let assets = '';
+        if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
+        if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
+        if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
+        if (!html.includes('/nordic-editorial.css')) assets += '  <link rel="stylesheet" href="/nordic-editorial.css">\n';
+        html = html.replace(/(<meta name="theme-color" content=")[^"]+("\s*\/?>)/, '$1#fafbf7$2');
+        await writeFile(path, html.replace('</head>', assets + '</head>'));
       }
     }
   }
