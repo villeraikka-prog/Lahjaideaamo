@@ -72,7 +72,8 @@
         <label>Lahjan antaja <input id="voucher-from" maxlength="48"></label>
       </div>
       <label>Lahja <input id="voucher-gift" maxlength="64" placeholder="Esim. yhteinen retkipäivä"></label>
-      <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="3" maxlength="240"></textarea></label>
+      <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="3" maxlength="240" aria-describedby="voucher-format-note"></textarea></label>
+      <p id="voucher-format-note" class="sr-only" role="status" aria-live="polite"></p>
       <button class="guide-cta" type="button" id="voucher-print">Tulosta tai tallenna PDF</button>
       <p>Lomakkeen teksti pysyy tällä sivulla. Voit jättää kentät tyhjiksi ja täyttää kortin käsin.</p>
     </form>

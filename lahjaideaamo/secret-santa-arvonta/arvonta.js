@@ -61,7 +61,10 @@
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const names = namesInput.value.split(/\r?\n/).map((name) => name.trim().replace(/\s+/g, ' ')).filter(Boolean);
+    // Ignore invisible-only rows without removing joiners from visible names.
+    const names = namesInput.value.split(/\r?\n/)
+      .map((name) => name.trim().replace(/\s+/g, ' '))
+      .filter((name) => /[^\s\p{Default_Ignorable_Code_Point}]/u.test(name));
     if (names.length < 3 || names.length > 40) {
       showError('Lisää 3–40 osallistujaa.');
       return;

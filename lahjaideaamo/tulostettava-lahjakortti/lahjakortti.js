@@ -8,6 +8,7 @@
   }));
   const gift = document.querySelector('#voucher-gift');
   const message = document.querySelector('#voucher-message');
+  const formatNote = document.querySelector('#voucher-format-note');
   const examples = new Map();
   const preset = new URLSearchParams(location.search).get('malli');
   for (const term of document.querySelectorAll('#voucher-examples dt')) {
@@ -31,10 +32,22 @@
     description.append(button);
   }
 
+  function formatMessageForPreview(value) {
+    const original = value.trim().replace(/\r\n?|\u2028|\u2029/g, '\n');
+    // Keep every word while preventing blank lines from filling the printed card.
+    const lines = original.replace(/\n(?:[^\S\n]*\n){2,}/g, '\n\n').split('\n');
+    const text = lines.slice(0, 8).join('\n') + (lines.length > 8 ? ' ' + lines.slice(8).join(' ') : '');
+    return { text, compacted: text !== original };
+  }
+
   function updatePreview() {
+    const formatted = formatMessageForPreview(message.value);
     for (const { input, preview } of fields) {
-      preview.textContent = input.value.trim();
+      preview.textContent = input === message ? formatted.text : input.value.trim();
     }
+    const notice = formatted.compacted ? 'Rivinvaihtoja on tiivistetty, jotta viesti mahtuu korttiin.' : '';
+    formatNote.classList.toggle('sr-only', !formatted.compacted);
+    if (formatNote.textContent !== notice) formatNote.textContent = notice;
   }
 
   editor.addEventListener('input', updatePreview);
