@@ -1,0 +1,298 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {finderOptions} from './finder-options.mjs';
+
+const appSource = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+const offersSource = readFileSync(new URL('../trade-gifts.js', import.meta.url), 'utf8');
+const storageKey = 'lahjaideaamo.suosikit.v1';
+
+// Run the actual event handlers without a browser. This models only the DOM
+// operations the finder uses; layout and native keyboard behavior need browser QA.
+function boot({query = '', store = new Map(), storage = {}, withOffers = true, random = 0, clipboardFails = false} = {}) {
+  let url = new URL('https://lahjaideaamo.fi/' + query);
+  const elements = new Map();
+  const windowListeners = new Map();
+  const copied = [];
+  const historyCalls = [];
+  let document;
+
+  class Element {
+    constructor(key) {
+      this.key = key;
+      this.hidden = false;
+      this.open = false;
+      this.checked = false;
+      this.value = '';
+      this.textContent = '';
+      this.attrs = {};
+      this.dataset = {};
+      this.listeners = new Map();
+      this.children = new Map();
+      this.options = [];
+      this.buttons = [];
+      this.headings = [];
+      this.html = '';
+      this.classList = {add() {}};
+    }
+    addEventListener(name, callback) {
+      if (!this.listeners.has(name)) this.listeners.set(name, []);
+      this.listeners.get(name).push(callback);
+    }
+    async emit(name, event = {}) {
+      for (const callback of this.listeners.get(name) || []) {
+        await callback({target: this, preventDefault() {}, ...event});
+      }
+    }
+    setAttribute(name, value) { this.attrs[name] = String(value); }
+    getAttribute(name) { return this.attrs[name] ?? null; }
+    get selectedOptions() { return this.options.filter(option => option.value === this.value); }
+    set innerHTML(html) {
+      this.html = html;
+      this.buttons = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].map(([, attrs, text], index) => {
+        const button = new Element(this.key + '/button' + index);
+        button.textContent = text;
+        for (const [, name, value] of attrs.matchAll(/([\w-]+)="([^"]*)"/g)) {
+          button.attrs[name] = value;
+          if (name.startsWith('data-')) button.dataset[name.slice(5)] = value;
+        }
+        return button;
+      });
+      this.headings = [...html.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(([, text], index) => {
+        const heading = new Element(this.key + '/h3' + index);
+        heading.textContent = text;
+        return heading;
+      });
+    }
+    get innerHTML() { return this.html; }
+    querySelector(selector) {
+      if (selector.includes('result-card--surprise') && !this.html.includes('result-card--surprise')) return null;
+      if (!this.children.has(selector)) this.children.set(selector, new Element(this.key + '/' + selector));
+      return this.children.get(selector);
+    }
+    querySelectorAll(selector) {
+      if (selector === 'h3') return this.headings;
+      if (!selector.startsWith('button')) return [];
+      const id = selector.match(/data-idea="([^"]+)"/)?.[1];
+      return id ? this.buttons.filter(button => button.dataset.idea === id) : this.buttons;
+    }
+    closest(selector) { return selector.startsWith('button') ? this : null; }
+    append() {}
+    after() {}
+    scrollIntoView() {}
+    select() {}
+    focus() { document.activeElement = this; }
+  }
+
+  const get = selector => {
+    if (!elements.has(selector)) elements.set(selector, new Element(selector));
+    return elements.get(selector);
+  };
+  const filterButtons = Object.entries(finderOptions).flatMap(([name, options]) => options.slice(1).map(([value]) => {
+    const button = new Element(name + ':' + value);
+    button.dataset.filter = name;
+    button.value = value;
+    return button;
+  }));
+  document = {
+    activeElement: null,
+    querySelector: get,
+    getElementById: id => get('#' + id),
+    querySelectorAll: selector => selector === '[data-filter]' ? filterButtons : [],
+    createElement: name => new Element(name)
+  };
+  const select = (name, options) => {
+    const field = name === 'type' ? get('#gift-type') : new Element(name);
+    field.options = options.map(([value, textContent]) => ({value: String(value), textContent}));
+    field.value = field.options[0]?.value || '';
+    return field;
+  };
+  const form = get('#gift-form');
+  form.hidden = true;
+  form.elements = {
+    recipient: select('recipient', finderOptions.recipient),
+    interest: select('interest', finderOptions.interest),
+    budget: select('budget', [[15, 'Alle 15 €'], [35, '15–35 €'], [50, 'Alle 50 €'], [75, '36–75 €'], [150, '76–150 €'], [300, 'Yli 150 €']]),
+    type: select('type', [['', 'Kaikki tyypit'], ['esine', 'Tavara'], ['kortti', 'Lahjakortti'], ['elamys', 'Elämys'], ['itse', 'Itse tehty'], ['syotava', 'Syötävä'], ['aineeton', 'Aineeton']]),
+    today: get('#today-filter')
+  };
+  get('#copy-button').textContent = 'Kopioi ideat ja linkki';
+  const location = Object.fromEntries(['href', 'search', 'hash', 'pathname', 'origin'].map(key => [key, '']));
+  for (const key of Object.keys(location)) Object.defineProperty(location, key, {get: () => url[key]});
+  const localStorage = {
+    getItem(key) {
+      if (storage.readFails) throw new Error('Storage disabled');
+      return store.get(key) ?? null;
+    },
+    setItem(key, value) {
+      if (storage.writeFails) throw new Error('Storage quota exceeded');
+      store.set(key, value);
+    }
+  };
+  const sandbox = {
+    document, location, localStorage, URL, URLSearchParams, Date,
+    Math: Object.assign(Object.create(Math), {random: () => random}),
+    requestAnimationFrame: callback => callback(),
+    window: {addEventListener(name, callback) {
+      if (!windowListeners.has(name)) windowListeners.set(name, []);
+      windowListeners.get(name).push(callback);
+    }},
+    FormData: class {
+      constructor(element) { this.form = element; }
+      get(name) { return name === 'today' ? (this.form.elements.today.checked ? '1' : null) : this.form.elements[name]?.value ?? null; }
+    },
+    history: {replaceState(state, title, nextUrl) {
+      url = new URL(nextUrl, url);
+      historyCalls.push(url.href);
+    }},
+    navigator: {clipboard: {async writeText(text) {
+      if (clipboardFails) throw new Error('Clipboard denied');
+      copied.push(text);
+    }}}
+  };
+  vm.createContext(sandbox);
+  if (withOffers) vm.runInContext(offersSource, sandbox);
+  // Read-only state access makes URL roundtrips comparable without reimplementing selection.
+  const snapshot = 'globalThis.snapshot = () => ({selection, rotation, expandedCount, lastSelection: lastSelection.map(idea => idea.id), savedIds: [...savedIds], sharedIds: [...sharedIds], canStore});';
+  vm.runInContext(appSource.replace(/\}\)\(\);\s*$/, snapshot + '})();'), sandbox);
+  const emitWindow = async (name, event = {}) => {
+    for (const callback of windowListeners.get(name) || []) await callback(event);
+  };
+  return {
+    get, form, document, copied, store, filterButtons, historyCalls,
+    get url() { return url.href; },
+    state: () => JSON.parse(JSON.stringify(sandbox.snapshot())),
+    async navigate(nextUrl, event = 'popstate') { url = new URL(nextUrl, url); await emitWindow(event); },
+    storageEvent: (key = storageKey) => emitWindow('storage', {key, storageArea: localStorage}),
+    async save(id) {
+      const button = new Element('save:' + id);
+      button.dataset.idea = id;
+      await get('#idea-results').emit('click', {target: button});
+    }
+  };
+}
+
+test('Back and Forward restore filters, results, expanded count and navigation state', async () => {
+  const original = '?aihe=kahvi&budjetti=35&saaja=kumppani&tyyppi=esine&vaihto=1&maara=6#tulokset';
+  const page = boot({query: original});
+  const before = page.state();
+  await page.navigate('#gift-recipient', 'hashchange');
+  Object.assign(page.form.elements.interest, {value: 'retkeily'});
+  page.form.elements.budget.value = '75';
+  page.form.elements.recipient.value = 'teini';
+  page.form.elements.type.value = 'elamys';
+  page.form.elements.today.checked = true;
+  await page.form.emit('change');
+  const forwardUrl = page.url;
+  const forward = page.state();
+  const historyWrites = page.historyCalls.length;
+  await page.navigate(original);
+  assert.deepEqual(page.state(), before);
+  assert.equal(page.form.elements.interest.value, 'kahvi');
+  assert.equal(page.form.elements.today.checked, false);
+  assert.equal(page.filterButtons.find(button => button.value === 'kahvi').getAttribute('aria-pressed'), 'true');
+  assert.equal(page.historyCalls.length, historyWrites, 'History traversal must not create or replace entries');
+  await page.navigate(forwardUrl);
+  assert.deepEqual(page.state(), forward);
+  assert.equal(page.form.elements.recipient.value, 'teini');
+});
+
+test('Back to the initial unparameterized page retains its original random selection', async () => {
+  const page = boot({random: .75});
+  const initial = page.state();
+  await page.navigate('#gift-recipient', 'hashchange');
+  page.form.elements.interest.value = 'ruoka';
+  await page.form.emit('change');
+  await page.navigate('/');
+  assert.deepEqual(page.state(), initial);
+});
+
+test('history traversal replaces the shared list while keeping personal favorites', async () => {
+  const store = new Map([[storageKey, '["ruoka-atlas"]']]);
+  const page = boot({store, query: '?ideat=vaatteet-usva#suosikit'});
+  await page.navigate('?ideat=kirjat-4,kirjat-4,unknown#suosikit');
+  assert.deepEqual(page.state().sharedIds, ['kirjat-4']);
+  assert.deepEqual(page.state().savedIds, ['ruoka-atlas']);
+  assert.match(page.get('#favorites-list').innerHTML, /Pieni lukuvalo/);
+  await page.navigate('/#suosikit');
+  assert.deepEqual(page.state().sharedIds, []);
+  assert.match(page.get('#favorites-list').innerHTML, /Marcato/);
+});
+
+test('two tabs preserve independent saves and synchronize additions, removals and clear', async () => {
+  const store = new Map();
+  const first = boot({store});
+  const second = boot({store});
+  const [one, two, three] = first.state().lastSelection;
+  await first.save(one);
+  await second.save(two);
+  assert.deepEqual(JSON.parse(store.get(storageKey)), [one, two]);
+  await first.storageEvent();
+  assert.deepEqual(first.state().savedIds, [one, two]);
+  assert.equal(first.get('#rail-count').textContent, '2');
+  assert.equal(first.get('#idea-results').buttons.find(button => button.dataset.idea === two).getAttribute('aria-pressed'), 'true');
+  await first.save(one);
+  await second.save(three);
+  assert.deepEqual(JSON.parse(store.get(storageKey)), [two, three]);
+  store.clear();
+  await first.storageEvent(null);
+  assert.deepEqual(first.state().savedIds, []);
+  assert.equal(first.get('#rail-count').textContent, '0');
+});
+
+test('failed writes retain pending in-memory changes and a later save persists all of them', async () => {
+  const storage = {writeFails: true};
+  const page = boot({storage});
+  await page.save('ruoka-atlas');
+  await page.save('vaatteet-usva');
+  assert.deepEqual(page.state().savedIds, ['ruoka-atlas', 'vaatteet-usva']);
+  assert.equal(page.state().canStore, false);
+  storage.writeFails = false;
+  await page.save('kirjat-4');
+  assert.deepEqual(JSON.parse(page.store.get(storageKey)), ['ruoka-atlas', 'vaatteet-usva', 'kirjat-4']);
+  assert.equal(page.state().canStore, true);
+});
+
+test('removing the last favorite focuses a visible heading, including the anchor-link path', async () => {
+  for (const useAnchor of [false, true]) {
+    const page = boot({store: new Map([[storageKey, '["ruoka-atlas"]']])});
+    if (useAnchor) await page.navigate('#suosikit', 'hashchange');
+    const button = page.get('#favorites-list').buttons[0];
+    await page.get('#favorites-list').emit('click', {target: button});
+    assert.equal(page.get('.finder-options').open, false);
+    assert.equal(page.get('#suosikit').hidden, !useAnchor);
+    assert.equal(page.document.activeElement, page.get(useAnchor ? '#favorites-title' : '#results-title'));
+  }
+});
+
+test('a missing optional trade catalog leaves the teenage finder usable', () => {
+  const page = boot({withOffers: false, query: '?saaja=teini&budjetti=35'});
+  assert.equal(page.get('#gift-form').hidden, false);
+  assert.equal(page.get('#tulokset').hidden, false);
+  assert.equal(page.state().selection.recipient, 'teini');
+  assert.ok(page.state().lastSelection.length >= 3);
+});
+
+test('invalid URL values fall back safely and zero results offer a recovery action', () => {
+  const page = boot({query: '?aihe=constructor&budjetti=Infinity&saaja=__proto__&tyyppi=__proto__&tanaan=true&vaihto=-1&maara=NaN'});
+  assert.deepEqual(page.state().selection, {interest: 'yllata', budget: 35, recipient: '', type: '', today: false});
+  const empty = boot({query: '?aihe=yllata&budjetti=35&tyyppi=aineeton&tanaan=1&saaja=lapsi'});
+  assert.equal(empty.state().lastSelection.length, 0);
+  assert.equal(empty.get('#result-empty').hidden, false);
+  assert.equal(empty.get('#copy-button').hidden, true);
+  assert.equal(empty.get('#more-button').hidden, true);
+  assert.match(empty.get('#recovery-actions').innerHTML, /data-option=/);
+});
+
+test('favorite sharing and denied-clipboard fallback preserve the exact selected IDs', async () => {
+  const page = boot({clipboardFails: true, storage: {readFails: true, writeFails: true}});
+  await page.save('ruoka-atlas');
+  await page.save('kirjat-4');
+  await page.get('#copy-favorites').emit('click');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(page.get('#favorites-fallback').hidden, false);
+  const sharedUrl = new URL(page.get('#favorites-link').value);
+  const recipient = boot({query: sharedUrl.search + sharedUrl.hash});
+  assert.deepEqual(recipient.state().sharedIds, ['ruoka-atlas', 'kirjat-4']);
+});

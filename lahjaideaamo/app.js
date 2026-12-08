@@ -682,8 +682,10 @@
   const storageKey = 'lahjaideaamo.suosikit.v1';
   const categoryLimit = 3;
   const query = new URLSearchParams(location.search);
+  let renderedSearch = location.search;
   let selection;
   let rotation = 0;
+  let emptyQueryRotation = 0;
   let expandedCount = 0;
   let lastSelection = [];
   let ideaCount = 0;
@@ -739,15 +741,27 @@
   ]));
   const ideasById = new Map([...generalIdeas.flat(), ...Object.values(themedIdeas).flat()].map(idea => [idea.id, idea]));
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
-    recipient, picks.trim().split(/\s+/).map(id => ideasById.get(id))
+    recipient, picks.trim().split(/\s+/).map(id => ideasById.get(id)).filter(Boolean)
   ]));
   const validIds = ids => [...new Set(ids.filter(id => ideasById.has(id)))];
-  const sharedIds = validIds((query.get('ideat') || '').split(','));
+  let sharedIds = validIds((query.get('ideat') || '').split(','));
   let savedIds = [];
   let canStore = true;
-  try {
+  const pendingFavoriteChanges = new Map();
+  function readStoredFavorites() {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(stored)) savedIds = validIds(stored);
+    return Array.isArray(stored) ? validIds(stored) : [];
+  }
+  function applyFavoriteChanges(ids) {
+    const next = new Set(ids);
+    for (const [id, saved] of pendingFavoriteChanges) {
+      if (saved) next.add(id);
+      else next.delete(id);
+    }
+    return [...next];
+  }
+  try {
+    savedIds = readStoredFavorites();
   } catch {
     canStore = false;
   }
@@ -905,7 +919,7 @@
 
   function renderFavorites() {
     const ids = sharedIds.length ? sharedIds : savedIds;
-    favorites.hidden = !ids.length && !favoritesOpened;
+    favorites.hidden = !ids.length && !favoritesOpened && location.hash !== '#suosikit';
     favoritesJump.hidden = navFavorites.hidden = !ids.length;
     railFavorites.hidden = false;
     railCount.textContent = String(ids.length);
@@ -936,32 +950,54 @@
     favoritesFallback.hidden = true;
   }
 
+  function refreshFavoriteViews(focusFrom = document.activeElement) {
+    for (const cardButton of grid.querySelectorAll('button[data-idea]')) {
+      const idea = ideasById.get(cardButton.dataset.idea);
+      const saved = savedIds.includes(idea.id);
+      cardButton.setAttribute('aria-pressed', String(saved));
+      cardButton.textContent = saveLabel(saved);
+      cardButton.setAttribute('aria-label', cardButton.textContent + ' – ' + idea.title);
+    }
+    const listPosition = [...favoritesList.querySelectorAll('button')].indexOf(focusFrom);
+    renderFavorites();
+    if (listPosition !== -1) {
+      const buttons = favoritesList.querySelectorAll('button');
+      const focusTarget = [...buttons].find(button => button.dataset.idea === focusFrom.dataset.idea)
+        || buttons[Math.min(listPosition, buttons.length - 1)] || (favorites.hidden ? title : favoritesTitle);
+      focusTarget.focus();
+    }
+  }
+
   function toggleSaved(event) {
     const button = event.target.closest('button[data-idea]');
     if (!button) return;
     const idea = ideasById.get(button.dataset.idea);
     const saved = !savedIds.includes(idea.id);
-    savedIds = saved ? [...savedIds, idea.id] : savedIds.filter(id => id !== idea.id);
+    pendingFavoriteChanges.set(idea.id, saved);
+    let latestIds = savedIds;
+    try { latestIds = readStoredFavorites(); } catch { /* Keep this tab's in-memory list. */ }
+    savedIds = applyFavoriteChanges(latestIds);
     try {
       localStorage.setItem(storageKey, JSON.stringify(savedIds));
+      pendingFavoriteChanges.clear();
       canStore = true;
     } catch {
       canStore = false;
     }
-    for (const cardButton of grid.querySelectorAll('button[data-idea="' + idea.id + '"]')) {
-      cardButton.setAttribute('aria-pressed', String(saved));
-      cardButton.textContent = saveLabel(saved);
-      cardButton.setAttribute('aria-label', cardButton.textContent + ' – ' + idea.title);
-    }
-    const listPosition = [...favoritesList.querySelectorAll('button')].indexOf(button);
-    renderFavorites();
-    if (listPosition !== -1) {
-      const buttons = favoritesList.querySelectorAll('button');
-      const focusTarget = buttons[Math.min(listPosition, buttons.length - 1)] || (favorites.hidden ? typeFilter : favoritesTitle);
-      focusTarget.focus();
-    }
+    refreshFavoriteViews(button);
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
   }
+
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    try {
+      if (event.storageArea && event.storageArea !== localStorage) return;
+      savedIds = applyFavoriteChanges(readStoredFavorites());
+      canStore = pendingFavoriteChanges.size === 0;
+    } catch { return; }
+    refreshFavoriteViews();
+    favoritesStatus.textContent = 'Suosikkilista päivitettiin toisesta välilehdestä.';
+  });
 
   const themePhoto = {
     kalastus: 'kalavesi', retkeily: 'rantapolku', puutarha: 'taimi', liikunta: 'rantapolku',
@@ -1015,7 +1051,19 @@
     const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
     const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
-    const img = '<img class="card-photo' + (key.startsWith('tuote-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
+    // Match the rendered card widths; keep the original photograph for large/high-DPR displays.
+    const responsivePhotos = {
+      'tuote-qa-helsieni': [360, 640, 900],
+      'kortti-rantapolku': [320, 506], 'kortti-keittio': [320, 506],
+      'kortti-kirjat': [320, 412], 'kortti-kuppi': [320, 412]
+    };
+    const widths = responsivePhotos[photo];
+    const sizes = !linkImage ? '66px' : key.startsWith('tuote-')
+      ? '(max-width: 600px) calc(100vw - 86px), (max-width: 760px) calc((100vw - 56px) / 2 - 38px), (max-width: 1050px) calc((100vw - 104px) / 2 - 38px), (max-width: 1200px) calc((100vw - 128px) / 4 - 38px), (max-width: 1360px) calc((100vw - 146px) / 4 - 38px), 266px'
+      : '(max-width: 600px) calc(100vw - 42px), (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 4 - 2px), (max-width: 1360px) calc((100vw - 146px) / 4 - 2px), 302px';
+    const responsive = widths ? ' srcset="' + widths.map((width, index) => '/' + photo +
+      (index === widths.length - 1 ? '' : index === 0 ? '-small' : '-medium') + '.webp ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
+    const img = '<img class="card-photo' + (key.startsWith('tuote-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp"' + responsive + ' width="506" height="405" loading="lazy" alt="">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
@@ -1157,6 +1205,7 @@
     const url = selectionUrl();
     url.hash = 'tulokset';
     history.replaceState(null, '', url);
+    renderedSearch = location.search;
     status.textContent = ideaCount ? title.textContent + '. Näytetään ' + lastSelection.length + ' ideaa.' : title.textContent + '.';
   }
 
@@ -1184,6 +1233,7 @@
     rotation = (rotation + (selection.interest === 'yllata' && count > categoryLimit + 1 ? categoryLimit + 1 : 1)) % count;
     const surprise = render();
     history.replaceState(null, '', selectionUrl());
+    renderedSearch = location.search;
     status.textContent = selection.interest !== 'yllata' && surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
   });
 
@@ -1192,6 +1242,7 @@
     expandedCount = previousCount + 3;
     render();
     history.replaceState(null, '', selectionUrl());
+    renderedSearch = location.search;
     grid.querySelectorAll('h3')[previousCount]?.focus();
     status.textContent = 'Näytetään ' + lastSelection.length + ' ideaa. ' +
       (moreButton.hidden ? allIdeasNote.textContent : '');
@@ -1243,37 +1294,61 @@
     url.hash = 'suosikit';
     copyContent(url.href, copyFavorites, 'Listan linkki kopioitu', favoritesStatus, favoritesFallback, favoritesLink);
   });
-  renderFavorites();
   const season = new Date();
   document.querySelector('#seasonal-guide').hidden =
     !(season.getMonth() === 10 || (season.getMonth() === 11 && season.getDate() <= 24));
 
-  const queryInterest = query.get('aihe');
-  const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';
-  const queryBudget = Number(query.get('budjetti'));
-  const budget = Object.hasOwn(budgetLabels, queryBudget) ? queryBudget : 35;
-  const queryType = query.get('tyyppi');
-  const queryRecipient = query.get('saaja');
-  const recipient = Object.hasOwn(recipientLabels, queryRecipient) ? queryRecipient : '';
-  typeFilter.value = Object.hasOwn(typeLabels, queryType) ? queryType : '';
-  todayFilter.checked = query.get('tanaan') === '1';
-  form.elements.interest.value = interest;
-  form.elements.budget.value = String(budget);
-  form.elements.recipient.value = recipient;
+  function restoreFinderFromUrl(initial = false) {
+    const params = new URLSearchParams(location.search);
+    const queryInterest = params.get('aihe');
+    const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';
+    const queryBudget = Number(params.get('budjetti'));
+    const budget = Object.hasOwn(budgetLabels, queryBudget) ? queryBudget : 35;
+    const queryType = params.get('tyyppi');
+    const queryRecipient = params.get('saaja');
+    const recipient = Object.hasOwn(recipientLabels, queryRecipient) ? queryRecipient : '';
+    typeFilter.value = Object.hasOwn(typeLabels, queryType) ? queryType : '';
+    todayFilter.checked = params.get('tanaan') === '1';
+    form.elements.interest.value = interest;
+    form.elements.budget.value = String(budget);
+    form.elements.recipient.value = recipient;
 
-  selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
-  const offset = Number(query.get('vaihto'));
-  const extraCount = ideaPools(selection).other.length;
-  if (!location.search) rotation = Math.floor(Math.random() * Math.min(extraCount, categoryLimit + 1));
-  else if (Number.isInteger(offset) && offset >= 0 && offset < extraCount) rotation = offset;
-  const requestedCount = Number(query.get('maara'));
-  if (Number.isSafeInteger(requestedCount) && requestedCount > 0) expandedCount = requestedCount;
-  render();
+    selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
+    const offset = Number(params.get('vaihto'));
+    const extraCount = ideaPools(selection).other.length;
+    if (initial && !location.search) emptyQueryRotation = Math.floor(Math.random() * Math.min(extraCount, categoryLimit + 1));
+    rotation = !location.search ? emptyQueryRotation
+      : Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+    const requestedCount = Number(params.get('maara'));
+    expandedCount = Number.isSafeInteger(requestedCount) && requestedCount > 0 ? requestedCount : 0;
+    sharedIds = validIds((params.get('ideat') || '').split(','));
+    favoritesOpened = location.hash === '#suosikit';
+    renderFavorites();
+    render();
+    extraFilters.open = selection.today || Boolean(selection.type);
+    showTypeCounts();
+    for (const button of document.querySelectorAll('[data-filter]')) {
+      button.setAttribute('aria-pressed', String(form.elements[button.dataset.filter]?.value === button.value));
+    }
+    renderedSearch = location.search;
+  }
+
+  function restoreHistoryState() {
+    if (location.search !== renderedSearch) restoreFinderFromUrl();
+    if (location.hash === '#suosikit' && !favoritesOpened) {
+      const wasHidden = favorites.hidden;
+      favoritesOpened = true;
+      renderFavorites();
+      if (wasHidden) requestAnimationFrame(() => favorites.scrollIntoView());
+    }
+  }
+  window.addEventListener('popstate', restoreHistoryState);
+  window.addEventListener('hashchange', restoreHistoryState);
+  restoreFinderFromUrl(true);
   form.hidden = false;
   const finderStartLink = document.querySelector('.hero-text-link');
   if (finderStartLink) finderStartLink.href = '#gift-recipient';
   results.hidden = false;
-  extraFilters.open = selection.today || Boolean(selection.type);
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
   if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());

@@ -72,12 +72,12 @@ export function fillGuideVisuals(html, slug) {
 
 const bodyVisuals = new Map([
   ['lahja-kahdelle', {
-    anchor: 'kotileffailta', src: '/lehti-ilta.jpg', width: 1200, height: 600,
+    anchor: 'kotileffailta', src: '/lehti-ilta.webp', width: 1200, height: 600,
     alt: 'Kotiteatterin kaksipuolisessa kutsulipussa on komedia ja seikkailu.',
     href: '/blog/koti-ilta-lahjaksi/', label: 'Poimi valmis kutsu yhteiseen koti-iltaan'
   }],
   ['joululahja-teinille', {
-    anchor: '17-vuotiaalle', src: '/lehti-yllatyslippu.jpg', width: 1138, height: 727,
+    anchor: '17-vuotiaalle', src: '/lehti-yllatyslippu.webp', width: 1138, height: 727,
     alt: 'Tulostettava keikkakutsu, jossa on paikka artistin, keikkapaikan ja seuralaisen nimelle.',
     href: '/blog/keikkalippu-lahjaksi/', label: 'Katso kolme tapaa paljastaa keikkayllätys'
   }]

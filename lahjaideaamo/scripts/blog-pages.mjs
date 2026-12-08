@@ -81,21 +81,27 @@ const coverPhotos = new Map([
 
 // Intrinsic dimensions of the reviewed local article illustrations.
 const heroImageSizes = new Map([
-  ['/lehti-yllatyslippu.jpg', [1138, 727]],
-  ['/lehti-osuus.jpg', [1200, 600]],
-  ['/lehti-kutsu.jpg', [1200, 600]],
-  ['/lehti-ilta.jpg', [1200, 600]],
-  ['/lehti-rahatasku.jpg', [1200, 600]],
-  ['/lehti-puhe.jpg', [1200, 600]],
-  ['/lehti-kortti.jpg', [1200, 600]],
-  ['/lehti-joulukassit.jpg', [1200, 600]],
-  ['/lehti-joulun-vihjekortti.jpg', [1200, 600]],
-  ['/lehti-synttaribistro.jpg', [1200, 600]],
-  ['/lehti-kylakassi.jpg', [1200, 600]]
+  ['/lehti-yllatyslippu.webp', [1138, 727]],
+  ['/lehti-osuus.webp', [1200, 600]],
+  ['/lehti-kutsu.webp', [1200, 600]],
+  ['/lehti-ilta.webp', [1200, 600]],
+  ['/lehti-rahatasku.webp', [1200, 600]],
+  ['/lehti-puhe.webp', [1200, 600]],
+  ['/lehti-kortti.webp', [1200, 600]],
+  ['/lehti-joulukassit.webp', [1200, 600]],
+  ['/lehti-joulun-vihjekortti.webp', [1200, 600]],
+  ['/lehti-synttaribistro.webp', [1200, 600]],
+  ['/lehti-kylakassi.webp', [1200, 600]]
 ]);
 
+// Serve optimized copies in the page while keeping original sharing-image URLs.
+function articleImageSource(src) {
+  const optimized = typeof src === 'string' ? src.replace(/\.jpg$/, '.webp') : src;
+  return heroImageSizes.has(optimized) ? optimized : src;
+}
+
 function articleCard(post) {
-  const src = coverPhotos.get(post.slug) ?? (post.showHero !== false && post.image);
+  const src = articleImageSource(coverPhotos.get(post.slug) ?? (post.showHero !== false && post.image));
   const image = src
     ? '<img src="' + html(src) + '" alt="" width="480" height="240" loading="lazy" decoding="async">' : '';
   return '<li><a href="' + blogPath(post.slug) + '" class="blog-card">' + image
@@ -123,10 +129,11 @@ function blogPost(article, others) {
   const group = categories.find(([id]) => id === (article.category ?? 'muut'));
   const related = others.filter(post => post.category === article.category && post.slug !== article.slug).slice(0, 2)
     .map(post => '<a href="' + blogPath(post.slug) + '">' + html(post.title) + '</a>').join('');
-  const imageSize = heroImageSizes.get(article.image);
+  const imageSource = articleImageSource(article.image);
+  const imageSize = heroImageSizes.get(imageSource);
   const sizeAttributes = imageSize ? ` width="${imageSize[0]}" height="${imageSize[1]}"` : '';
   const image = article.image && article.showHero !== false
-    ? '<img class="blog-image" src="' + html(article.image) + '"' + sizeAttributes + ' alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
+    ? '<img class="blog-image" src="' + html(imageSource) + '"' + sizeAttributes + ' alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
     : '';
   const lead = article.body.match(/^<p\b[^>]*>[\s\S]*?<\/p>/i)?.[0] ?? '';
   return page({

@@ -113,7 +113,9 @@ if (cloudflare) {
         if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
         if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
-        if (!html.includes('/nordic-editorial.css')) assets += '  <link rel="stylesheet" href="/nordic-editorial.css">\n';
+        // All pages use this single face resource; start it before the CSS dependency chain.
+        if (!html.includes('href="/manrope-variable-latin.woff2"')) assets += '  <link rel="preload" href="/manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin>\n';
+        if (path !== join(output, 'index.html') && !html.includes('/nordic-editorial.css')) assets += '  <link rel="stylesheet" href="/nordic-editorial.css">\n';
         html = html.replace(/(<meta name="theme-color" content=")[^"]+("\s*\/?>)/, '$1#fafbf7$2');
         await writeFile(path, html.replace('</head>', assets + '</head>'));
       }
