@@ -100,10 +100,34 @@ function articleImageSource(src) {
   return heroImageSizes.has(optimized) ? optimized : src;
 }
 
+// Only these reviewed card images have smaller delivery copies.
+const cardImageWidths = new Map([
+  ['/artikkeli-kirjekuori.webp', 867],
+  ['/artikkeli-joulupaketit.webp', 1040],
+  ['/lehti-synttaribistro.webp', 1200],
+  ['/artikkeli-syntymapaiva.webp', 1040],
+  ['/artikkeli-korttiteksti.webp', 1040],
+  ['/lehti-yllatyslippu.webp', 1138],
+  ['/lehti-joulun-vihjekortti.webp', 1200],
+  ['/lehti-ilta.webp', 1200],
+  ['/lehti-kutsu.webp', 1200],
+  ['/lehti-osuus.webp', 1200],
+  ['/lehti-rahatasku.webp', 1200]
+]);
+
+function cardImageAttributes(src) {
+  const width = cardImageWidths.get(src);
+  if (!width) return '';
+  const base = src.slice(0, -5);
+  const sources = `${base}-400.webp 400w, ${base}-720.webp 720w, ${src} ${width}w`;
+  // Lazy auto-sizes follows the actual auto-fit grid, including short groups.
+  return ` srcset="${html(sources)}" sizes="auto, (max-width: 583px) calc(100vw - 32px), (max-width: 907px) 50vw, 420px"`;
+}
+
 function articleCard(post) {
   const src = articleImageSource(coverPhotos.get(post.slug) ?? (post.showHero !== false && post.image));
   const image = src
-    ? '<img src="' + html(src) + '" alt="" width="480" height="240" loading="lazy" decoding="async">' : '';
+    ? '<img src="' + html(src) + '" alt="" width="480" height="240" loading="lazy" decoding="async"' + cardImageAttributes(src) + '>' : '';
   return '<li><a href="' + blogPath(post.slug) + '" class="blog-card">' + image
     + '<div>' + dateLine(post.date) + '<h3>' + html(post.title) + '</h3><p>' + html(post.description) + '</p></div></a></li>';
 }
