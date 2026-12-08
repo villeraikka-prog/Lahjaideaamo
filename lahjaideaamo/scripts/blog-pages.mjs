@@ -79,6 +79,21 @@ const coverPhotos = new Map([
   ['mita-korttiin-kun-lahja-myohastyy', '/artikkeli-kirjekuori.webp']
 ]);
 
+// Intrinsic dimensions of the reviewed local article illustrations.
+const heroImageSizes = new Map([
+  ['/lehti-yllatyslippu.jpg', [1138, 727]],
+  ['/lehti-osuus.jpg', [1200, 600]],
+  ['/lehti-kutsu.jpg', [1200, 600]],
+  ['/lehti-ilta.jpg', [1200, 600]],
+  ['/lehti-rahatasku.jpg', [1200, 600]],
+  ['/lehti-puhe.jpg', [1200, 600]],
+  ['/lehti-kortti.jpg', [1200, 600]],
+  ['/lehti-joulukassit.jpg', [1200, 600]],
+  ['/lehti-joulun-vihjekortti.jpg', [1200, 600]],
+  ['/lehti-synttaribistro.jpg', [1200, 600]],
+  ['/lehti-kylakassi.jpg', [1200, 600]]
+]);
+
 function articleCard(post) {
   const src = coverPhotos.get(post.slug) ?? (post.showHero !== false && post.image);
   const image = src
@@ -108,8 +123,10 @@ function blogPost(article, others) {
   const group = categories.find(([id]) => id === (article.category ?? 'muut'));
   const related = others.filter(post => post.category === article.category && post.slug !== article.slug).slice(0, 2)
     .map(post => '<a href="' + blogPath(post.slug) + '">' + html(post.title) + '</a>').join('');
+  const imageSize = heroImageSizes.get(article.image);
+  const sizeAttributes = imageSize ? ` width="${imageSize[0]}" height="${imageSize[1]}"` : '';
   const image = article.image && article.showHero !== false
-    ? '<img class="blog-image" src="' + html(article.image) + '" alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
+    ? '<img class="blog-image" src="' + html(article.image) + '"' + sizeAttributes + ' alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
     : '';
   const lead = article.body.match(/^<p\b[^>]*>[\s\S]*?<\/p>/i)?.[0] ?? '';
   return page({

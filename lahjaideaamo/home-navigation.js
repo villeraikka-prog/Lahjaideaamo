@@ -9,7 +9,8 @@
   function closeDiscovery() { if (discovery) discovery.open = false; }
   function setHomeMenu(open) {
     homeMenu.setAttribute('aria-expanded', String(open));
-    homeMenu.textContent = open ? 'Sulje valikko' : 'Valikko';
+    homeMenu.textContent = open ? 'Sulje' : 'Valikko';
+    homeMenu.setAttribute('aria-label', open ? 'Sulje valikko' : 'Valikko');
     homeNavigation.hidden = compactNavigation.matches && !open;
     if (!open) closeDiscovery();
   }

@@ -9,6 +9,7 @@ import { editorialAssets, hasEditorialRail, siteHeader, siteFooter } from './sit
 import { blogPages } from './blog-pages.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
+import { fillGuideVisuals, fillGuideBodyVisuals } from './guide-visuals.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
@@ -85,6 +86,7 @@ for (const slug of ['', ...guides]) {
     }
   }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
+  source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
   await writeFile(file, hostedHtml(fillGiftOffers(source)).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 

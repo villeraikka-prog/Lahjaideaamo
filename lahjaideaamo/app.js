@@ -972,24 +972,29 @@
   // Only actual product photographs use the tuote- prefix. Other photos illustrate the activity.
   const productDetails = {
     ...Object.fromEntries(shopOffers.map(offer => [offer.theme + '-' + offer.key, [offer.brand, 'tuote-tt-' + offer.key]])),
-    'askartelu-jaateloauto': ['Rolife', 'jaateloauto'], 'askartelu-sakura': ['Rolife', 'kirjakaappi'],
-    'askartelu-clover': ['Clover', 'silmukat'], 'askartelu-premium-0': ['LEGO', 'pienoismalli'],
-    'kalastus-rantavirveli': ['IFISH', 'kalavesi'], 'kalastus-ahven': ['Rapala', 'vieheet'],
-    'kalastus-junior': ['Abu Garcia', 'kalavesi'], 'kalastus-hyrrakela': ['Abu Garcia', 'kalavesi'],
-    'kalastus-onkisetti': ['Jasu', 'kalavesi'], 'kalastus-perhokurssi': ['Kymi Fishing', 'kela'],
+    'askartelu-jaateloauto': ['Rolife', 'tuote-qa-askartelu-jaateloauto'], 'askartelu-sakura': ['Rolife', 'tuote-qa-askartelu-sakura'],
+    'askartelu-clover': ['Clover', 'tuote-qa-askartelu-clover'], 'askartelu-premium-0': ['LEGO', 'tuote-qa-askartelu-premium-0'],
+    'kalastus-rantavirveli': ['IFISH', 'tuote-qa-kalastus-rantavirveli'], 'kalastus-ahven': ['Rapala', 'vieheet'],
+    'kalastus-junior': ['Abu Garcia', 'tuote-qa-kalastus-junior'], 'kalastus-hyrrakela': ['Abu Garcia', 'tuote-qa-kalastus-hyrrakela'],
+    'kalastus-onkisetti': ['Jasu', 'tuote-qa-kalastus-onkisetti'], 'kalastus-perhokurssi': ['Kymi Fishing', 'kela'],
     'kalastus-jigi': ['Kalastusretket Joensuu', 'vene'], 'kalastus-valoa': ['Nitecore', 'tuote-tt-nu21'],
-    'retkeily-4': ['Nitecore', 'tuote-tt-nu21'], 'vaatteet-usva': ['Globe Hope', 'laukku'],
+    'retkeily-4': ['Nitecore', 'tuote-tt-nu21'], 'vaatteet-usva': ["Globe Hope", "tuote-qa-globe-hope-usva"],
     'elamykset-filmikuvausretki': ['Kodak', 'tuote-funsaver'], 'kahvi-mutteripannu': ['Bialetti', 'tuote-moka'],
-    'kirjat-4': ['Gritin', 'lukuvalo'], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
-    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ['Otamatone', 'vinyyli'],
-    'pelaaminen-lisa-4': ['Nintendo', 'ohjain'], 'pelaaminen-dualsense': ['Sony', 'ohjain'],
-    'pelaaminen-premium-1': ['Logitech', 'tuote-g29'], 'koti-premium-0': ['Samsung', 'soundbar'],
-    'koti-premium-1': ['Anker Nebula', 'projektori'], 'koti-krysanteemi': ['LEGO Botanicals', 'taimi'],
-    'kauneus-naamio': ['Biodance', 'voide'], 'lautapelit-kissaflipperi': ['Exploding Kittens', 'noppapeli'],
-    'liikunta-pyora': ['leg&go', 'potkupyora'], 'liikunta-boulderointi': ['KiipeilyAreena', 'rantapolku'],
-    'ruoka-atlas': ['Marcato', 'pasta'], 'korut-sydan': ['Kalevala', 'riipus'],
-    'puutarha-kasvatussetti': ['Helsieni', 'taimi'], 'lemmikit-muotokuva': ['KOTKAS', 'koira']
+    'kirjat-4': ["Gritin", "tuote-qa-gritin"], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
+    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ["Otamatone", "tuote-qa-otamatone"],
+    'pelaaminen-lisa-4': ["Nintendo", "tuote-qa-nintendo-switch-sports"], 'pelaaminen-dualsense': ["Sony", "tuote-qa-dualsense"],
+    'pelaaminen-premium-1': ['Logitech', 'tuote-g29'], 'koti-premium-0': ["Samsung", "tuote-qa-samsung-hw-b450f"],
+    'koti-premium-1': ["Anker Nebula", "tuote-qa-nebula-capsule-3"], 'koti-krysanteemi': ["LEGO Botanicals", "tuote-qa-lego-10368"],
+    'kauneus-naamio': ["Biodance", "tuote-qa-biodance-4pack"], 'lautapelit-kissaflipperi': ["Exploding Kittens", "tuote-qa-cat-and-mouth"],
+    'liikunta-pyora': ["leg&go", "tuote-qa-legandgo-3in1"], 'liikunta-boulderointi': ['KiipeilyAreena', 'rantapolku'],
+    'ruoka-atlas': ["Marcato", "tuote-qa-atlas"], 'korut-sydan': ["Kalevala", "tuote-qa-kalevala"],
+    'puutarha-kasvatussetti': ["Helsieni", "tuote-qa-helsieni"], 'lemmikit-muotokuva': ['KOTKAS', 'koira']
   };
+  productDetails['liikunta-lisa-4'] = ['', 'paketti'];
+  const scenePhotos = [
+    [/^Aamiaisretki lempikahvilaan$|^Termomuki työmatkalle$/, 'retkikahvit'],
+    [/^Käsimylly tai teenhaudutin$|^Vedenkeitin tai kahvimylly$/, 'kortti-keittio']
+  ];
   const subjectPhotos = [
     [/suklaa|konvehti|herkkukassi/i, 'suklaa'], [/kuulok|levysoitin|vinyyli/i, 'vinyyli'],
     [/pelihiiri|pelikonsoli|peli-ilta|ohjain/i, 'ohjain'], [/muki|kahvi|teehetki|aamiainen/i, 'kuppi'],
@@ -1007,14 +1012,15 @@
   }
   function cardMedia(idea, linkImage = true) {
     const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
-    const photo = key.startsWith('tuote-') ? key : 'kortti-' + key;
+    const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
+    const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
     const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
     const img = '<img class="card-photo' + (key.startsWith('tuote-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp" width="506" height="405" loading="lazy" alt="">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
     return {brand, photo, html: '<div class="card-media">' + picture +
-      (brand ? '<span class="photo-caption">' + caption + '</span>' : '') + '</div>'};
+      '<span class="photo-caption">' + caption + '</span></div>'};
   }
   // The text and shop action remain usable if an image cannot load.
   function hideBrokenPhoto(event) {
@@ -1060,7 +1066,6 @@
       finderGuide.textContent = 'Lue opas: ' + guide[1];
     }
     const restoreShuffleFocus = document.activeElement === shuffleButton;
-    const shownPhotos = new Set();
     grid.innerHTML = lastSelection.map((idea, index) => {
       const isSurprise = idea === surprise;
       const media = cardMedia(idea);
@@ -1072,12 +1077,8 @@
       const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && childPicks.has(idea.id));
       const firstLabel = pickedForRecipient ? 'Poiminta ' + recipientLabels[recipient] : '';
       const flag = isSurprise ? 'Yllätysidea' : isLead ? firstLabel : '';
-      // A repeated illustration adds little information. Keep actual shop images and their links.
-      const textCard = !isSurprise && !idea.link && shownPhotos.has(media.photo);
-      if (!textCard) shownPhotos.add(media.photo);
       const cardStyle = isSurprise ? ' result-card--surprise' : isLead ? ' result-card--lead' : '';
-      return '<article data-kind="' + idea.types[0] + '" class="result-card' + cardStyle +
-        (textCard ? ' result-card--text' : '') + '">' + (textCard ? '' : media.html) +
+      return '<article data-kind="' + idea.types[0] + '" class="result-card' + cardStyle + '">' + media.html +
         '<div class="result-copy">' +
           (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3>' +
@@ -1269,6 +1270,8 @@
   if (Number.isSafeInteger(requestedCount) && requestedCount > 0) expandedCount = requestedCount;
   render();
   form.hidden = false;
+  const finderStartLink = document.querySelector('.hero-text-link');
+  if (finderStartLink) finderStartLink.href = '#gift-recipient';
   results.hidden = false;
   extraFilters.open = selection.today || Boolean(selection.type);
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());

@@ -24,3 +24,7 @@
   .nav-tools { grid-column: 1 / -1; }
 }
 @media print { .site-header, .footer { display: none !important; } }
+/* Avoid a navigation flash before the deferred script; keep links visible without JS. */
+@media (max-width: 1050px) and (scripting: enabled) {
+  .site-header #home-menu[aria-expanded="false"] + #home-navigation { display: none; }
+}
