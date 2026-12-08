@@ -909,7 +909,7 @@
     favoritesJump.hidden = navFavorites.hidden = !ids.length;
     railFavorites.hidden = false;
     railCount.textContent = String(ids.length);
-    railFavorites.firstChild.textContent = sharedIds.length ? 'Jaettu lista ' : 'Suosikit ';
+    railFavorites.querySelector('.favorites-label').textContent = sharedIds.length ? 'Jaettu lista' : 'Suosikit';
     copyFavorites.hidden = !ids.length;
     navFavorites.textContent = (sharedIds.length ? 'Jaettu lista' : 'Suosikit') + ' (' + ids.length + ')';
     favoritesTitle.textContent = sharedIds.length ? 'Jaettu lahjalista' : 'Suosikit';
