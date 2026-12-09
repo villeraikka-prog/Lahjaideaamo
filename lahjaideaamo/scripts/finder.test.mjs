@@ -22,6 +22,42 @@ const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ide
   merchantKey, diverseFirst, discoveryOrder, surpriseChoices} = loadFinder();
 const recipients = ['', ...Object.keys(recipientLabels)];
 const budgets = Object.keys(budgetLabels).map(Number);
+const sameConcept = new Map([
+  ['kalastus-ahven', 'lures'], ['kalastus-2', 'lures'],
+  ['kalastus-junior', 'fishing-set'], ['kalastus-rantavirveli', 'fishing-set'],
+  ['pelaaminen-1', 'game-credit'], ['pelaaminen-3', 'game-credit'],
+  ['lautapelit-7', 'board-game-weekend'], ['lautapelit-lisa-7', 'board-game-weekend']
+]);
+const conceptOf = idea => sameConcept.get(idea.id) || idea.id;
+
+// Exhaust possible first-card sets independently of the production ordering.
+// This distinguishes an unavoidable shop/concept conflict from a bad ranking.
+function bestShopCount(items, limit) {
+  const count = Math.min(limit, items.length);
+  const families = new Set(items.map(conceptOf));
+  const shops = new Set(items.map(merchantKey).filter(Boolean));
+  if (families.size === items.length) return Math.min(count, shops.size);
+  const goal = Math.min(count, families.size);
+  const choices = [...new Map(items.map(idea => {
+    const pair = {family: conceptOf(idea), shop: merchantKey(idea)};
+    return [JSON.stringify(pair), pair];
+  })).values()];
+  function possible(start, left, selectedFamilies, selectedShops, wanted) {
+    if (!left) return selectedFamilies.size === goal && selectedShops.size >= wanted;
+    if (choices.length - start < left || selectedFamilies.size + left < goal || selectedShops.size + left < wanted) return false;
+    for (let index = start; index <= choices.length - left; index++) {
+      const {family, shop} = choices[index];
+      const nextShops = new Set(selectedShops);
+      if (shop) nextShops.add(shop);
+      if (possible(index + 1, left - 1, new Set([...selectedFamilies, family]), nextShops, wanted)) return true;
+    }
+    return false;
+  }
+  for (let wanted = Math.min(count, shops.size); wanted >= 0; wanted--) {
+    if (possible(0, Math.min(count, choices.length), new Set(), new Set(), wanted)) return wanted;
+  }
+  return 0;
+}
 
 test('published additions target existing unlinked IDs and verified network channels', () => {
   const sandbox = {};
@@ -31,7 +67,28 @@ test('published additions target existing unlinked IDs and verified network chan
     assert.equal(baseline.ideasById.get(id).link, undefined, 'Existing link overwritten: ' + id);
     const url = new URL(offer.url);
     assert.equal(url.protocol, 'https:', id);
-    if (offer.network === 'TradeTracker') {
+    if (offer.network === 'Circlewise') {
+      const programs = {
+        4405: {advertiser: 'q0k191', sid: 'uwwpw9'},
+        5572: {advertiser: 'zd3ca3', sid: 'sp5fj5', host: 'hobbyhall.fi'},
+        5811: {advertiser: 'xhqz1l', sid: 'xkknlt', host: 'antikvaari.fi'},
+        5601: {advertiser: 'txa79v', sid: 'uips7a', host: 'djusie.com'}
+      };
+      const program = programs[offer.programId];
+      assert.ok(program, 'Unknown verified Circlewise program: ' + id);
+      assert.equal(offer.programSID, program.sid, id);
+      assert.equal(url.hostname, 'c.trackmytarget.com', id);
+      assert.equal(url.searchParams.get('i'), 'ig5rnu', id);
+      assert.equal(url.searchParams.get('a'), program.advertiser, id);
+      if (program.host) {
+        const target = new URL(url.searchParams.get('r'));
+        assert.equal(target.protocol, 'https:', id);
+        assert.equal(target.hostname.replace(/^www\./, ''), program.host, id);
+      } else {
+        // The verified leg&go product creative already selects the destination.
+        assert.equal(url.searchParams.get('r'), null, id);
+      }
+    } else if (offer.network === 'TradeTracker') {
       if (offer.campaignId === '22348') {
         assert.equal(url.hostname, 'affiliates.kokkiman.com', id);
         assert.equal(url.searchParams.get('c'), offer.campaignId, id);
@@ -87,6 +144,51 @@ test('TradeTracker additions price the complete tea gift and preserve category s
   assert.equal(lure.image, undefined);
 });
 
+test('Circlewise fills eight existing gifts with accurate prices, photos and physical gift filters', () => {
+  const sandbox = {};
+  vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
+  const entries = Object.entries(sandbox.additions);
+  const circlewise = entries.filter(([, offer]) => offer.network === 'Circlewise');
+  const exactPrices = {'lautapelit-miniatyyrit': 99.99, 'kalastus-4': 48.32,
+    'liikunta-pyora': 236, 'koti-7': 40};
+  const categories = ['lautapelit-lisa-3', 'musiikki-1', 'kalastus-ahven', 'liikunta-lumilauta'];
+  assert.deepEqual(circlewise.map(([id]) => id).sort(), [...Object.keys(exactPrices), ...categories].sort());
+  assert.equal(ideasById.size, 419);
+
+  const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => offer.network !== 'Circlewise'));
+  assert.equal(Object.keys(earlierAdditions).length, 221);
+  const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
+  for (const [id, idea] of prior.ideasById) {
+    if (idea.link) assert.equal(ideasById.get(id).link.url, idea.link.url, 'Earlier affiliate destination changed: ' + id);
+  }
+  for (const [id, price] of Object.entries(exactPrices)) {
+    const idea = ideasById.get(id);
+    assert.equal(idea.link.matchType, 'exact', id);
+    assert.equal(idea.maxPrice, price, id);
+    assert.equal(idea.quote.price, price, id);
+    assert.match(idea.image, /^(?:https:\/\/[^\s]+|\/(?!\/)[^\s]+)$/, 'Exact product needs its verified photo: ' + id);
+  }
+  for (const id of categories) {
+    const idea = ideasById.get(id), original = baseline.ideasById.get(id);
+    assert.equal(idea.link.matchType, 'category', id);
+    for (const field of ['price', 'maxPrice', 'tier', 'image']) {
+      assert.equal(idea[field], original[field], 'Selection must keep the original estimate/illustration: ' + id + ':' + field);
+    }
+  }
+  for (const [id] of circlewise) {
+    const idea = ideasById.get(id);
+    const filters = {interest: id.split('-')[0], budget: [15, 35, 75, 150, 300][idea.tier]};
+    assert.equal(idea.mode, undefined, 'Online product has no verified same-day availability: ' + id);
+    assert.ok(ideaPools(filters).targeted.some(item => item.id === id), id);
+    assert.ok(!ideaPools({...filters, today: true}).targeted.some(item => item.id === id), id);
+  }
+  const artwork = ideasById.get('koti-7');
+  assert.deepEqual([...artwork.types], ['esine']);
+  assert.doesNotMatch(artwork.title + ' ' + artwork.text, /sisustusneuvonta|konsultaatio/i);
+  assert.ok(ideaPools({interest: 'koti', budget: 75, type: 'esine'}).targeted.some(idea => idea.id === artwork.id));
+  assert.ok(!ideaPools({interest: 'koti', budget: 75, type: 'elamys'}).targeted.some(idea => idea.id === artwork.id));
+});
+
 test('all original active ideas remain selectable and results respect the selected theme and budget', () => {
   const selectable = new Set();
   assert.deepEqual([...ideasById.keys()], [...baseline.ideasById.keys()]);
@@ -104,7 +206,7 @@ test('all original active ideas remain selectable and results respect the select
   assert.deepEqual([...selectable].sort(), [...baseline.ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort());
 });
 
-test('gift shopping actions go to external stores, Hobby Hall links retain product and publisher', () => {
+test('gift shopping actions go to external stores, Hobby Hall links retain their destination and publisher', () => {
   for (const idea of ideasById.values()) {
     if (!idea.link) continue;
     assert.equal(idea.link.sponsored, true, 'An external shopping action needs a verified affiliate destination: ' + idea.id);
@@ -115,7 +217,8 @@ test('gift shopping actions go to external stores, Hobby Hall links retain produ
       assert.equal(url.searchParams.get('i'), 'ig5rnu');
       const target = new URL(url.searchParams.get('r'));
       assert.equal(target.host, 'hobbyhall.fi');
-      assert.ok(target.searchParams.get('id'));
+      if (idea.link.matchType === 'category') assert.ok(target.pathname.startsWith('/fi/'));
+      else assert.ok(target.searchParams.get('id'));
       assert.equal(idea.link.sponsored, true);
     }
   }
@@ -192,6 +295,28 @@ test('affiliate additions preserve existing links and identity, and only verifie
 });
 
 
+test('only verified exact offers can apply a nonempty list of known gift types', () => {
+  const original = baseline.ideasById.get('koti-7');
+  assert.deepEqual([...original.types], ['esine', 'elamys']);
+  const offer = {url: 'https://affiliate.example.test/artwork', label: 'Taidejuliste: testikauppa',
+    sponsored: true, checked: true, matchType: 'exact', price: 40, checkedOn: '9.12.2026',
+    typesOverride: ['esine']};
+  const withOffer = correction => loadFinder([offersSource,
+    'const ideaAffiliateLinks = ' + JSON.stringify({'koti-7': {...offer, ...correction}}) + ';', appSource].join('\n'));
+  const corrected = withOffer({});
+  assert.deepEqual([...corrected.ideasById.get(original.id).types], ['esine']);
+  assert.ok(corrected.ideaPools({interest: 'koti', budget: 75, type: 'esine'}).targeted.some(idea => idea.id === original.id));
+  assert.ok(!corrected.ideaPools({interest: 'koti', budget: 75, type: 'elamys'}).targeted.some(idea => idea.id === original.id));
+  for (const correction of [
+    {typesOverride: []}, {typesOverride: 'esine'}, {typesOverride: null},
+    {typesOverride: ['esine', 'unknown']}, {typesOverride: ['toString']},
+    {matchType: 'category'}, {matchType: 'supplies'}, {matchType: 'service'}, {checked: false}
+  ]) {
+    const idea = withOffer(correction).ideasById.get(original.id);
+    assert.deepEqual([...idea.types], [...original.types], JSON.stringify(correction));
+  }
+});
+
 test('postal products stay available without appearing as same-day or electronic gifts', () => {
   for (const id of ['retkeily-2', 'askartelu-3', 'pelaaminen-lisa-2', 'kauneus-lisa-2']) {
     const idea = ideasById.get(id);
@@ -220,9 +345,10 @@ test('strict searches offer only counted, explicit changes when results run low'
         const limit = interest === 'yllata' ? 4 : 3;
         const ordered = interest === 'yllata' ? discoveryOrder(items, items.length - 1) : items;
         assert.deepEqual([...ordered].map(idea => idea.id).sort(), [...items].map(idea => idea.id).sort());
-        const merchants = new Set(items.map(merchantKey).filter(Boolean));
         const firstMerchants = new Set(ordered.slice(0, limit).map(merchantKey).filter(Boolean));
-        assert.equal(firstMerchants.size, Math.min(merchants.size, limit), JSON.stringify(filters));
+        const families = new Set(items.map(conceptOf));
+        assert.equal(new Set(ordered.slice(0, limit).map(conceptOf)).size, Math.min(families.size, limit), JSON.stringify(filters));
+        assert.equal(firstMerchants.size, bestShopCount(items, limit), JSON.stringify(filters));
         const options = nearbyOptions(filters, items.length);
         if (items.length >= 3) { assert.equal(options.length, 0); continue; }
         cases.add(items.length);
@@ -288,6 +414,15 @@ test('merchant variety takes priority over type variety while all matching gifts
   assert.equal(new Set(first.map(idea => idea.types[0])).size, 3, 'Types still vary when distinct shops offer them');
 });
 
+test('different gift concepts retain three shops when another choice makes both possible', () => {
+  const original = [sampleIdea('kalastus-2', 'A'), sampleIdea('kalastus-ahven', 'B'),
+    sampleIdea('ruoka-1', 'A'), sampleIdea('kirjat-1', 'C')];
+  const ordered = diverseFirst(original, 3, idea => idea.types[0]);
+  assert.equal(new Set(ordered.slice(0, 3).map(merchantKey)).size, 3);
+  assert.equal(new Set(ordered.slice(0, 3).map(conceptOf)).size, 3);
+  assert.deepEqual([...ordered].map(idea => idea.id).sort(), original.map(idea => idea.id).sort());
+});
+
 test('a sparse merchant pool keeps every gift and does not invent a retailer for unlinked ideas', () => {
   const oneShop = [sampleIdea('ruoka-1', 'A'), sampleIdea('ruoka-2', 'A'), sampleIdea('ruoka-3', 'A')];
   assert.deepEqual([...diverseFirst(oneShop, 3, idea => idea.types[0])], oneShop);
@@ -337,6 +472,10 @@ test('two lure gifts remain available, with only one among the first three', () 
     const lureIds = ['kalastus-ahven', 'kalastus-2'];
     assert.ok(lureIds.every(id => ids.includes(id)));
     assert.equal(ids.slice(0, 3).filter(id => lureIds.includes(id)).length, 1);
+    const first = ids.slice(0, 3).map(id => ideasById.get(id));
+    assert.equal(new Set(first.map(conceptOf)).size, 3);
+    assert.equal(new Set(first.map(merchantKey).filter(Boolean)).size, 2,
+      'Three shops would require both lure concepts; the third different gift stays unlinked');
   }
 });
 
