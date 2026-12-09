@@ -1127,17 +1127,33 @@
     const responsive = widths ? ' srcset="' + widths.map((width, index) => '/' + photo +
       (index === widths.length - 1 ? '' : index === 0 ? '-small' : '-medium') + '.webp ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
     const imageSrc = (idea.image || '/' + photo + '.webp').replaceAll('&', '&amp;').replaceAll('"', '&quot;');
-    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + ' width="506" height="405" loading="lazy" alt="">';
+    const fallbackPhoto = key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo;
+    const fallback = idea.image ? ' data-fallback-src="/' + fallbackPhoto + '.webp"' : '';
+    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback + ' width="506" height="405" loading="lazy" alt="">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
     return {brand, photo, html: '<div class="card-media">' + picture +
       '<span class="photo-caption">' + caption + '</span></div>'};
   }
-  // The text and shop action remain usable if an image cannot load.
+  // Keep the card illustrated if a merchant image temporarily fails. A local
+  // fallback is explicitly labelled as illustration and is attempted only once.
   function hideBrokenPhoto(event) {
     if (!event.target.matches?.('img.card-photo')) return;
     const media = event.target.closest('.card-media');
+    if (!media) return;
+    const fallback = event.target.dataset.fallbackSrc;
+    if (fallback) {
+      delete event.target.dataset.fallbackSrc;
+      event.target.removeAttribute('srcset');
+      event.target.removeAttribute('sizes');
+      event.target.classList.remove('card-photo--product');
+      const caption = media.querySelector('.photo-caption');
+      if (caption) caption.textContent = 'Kuvituskuva';
+      event.target.src = fallback;
+      return;
+    }
+    // Text and shopping actions remain usable even if the local image fails.
     media.hidden = true;
     const card = media.closest('.result-card');
     if (card) card.classList.add('result-card--text');

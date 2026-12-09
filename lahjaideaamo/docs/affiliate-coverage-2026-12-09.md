@@ -54,9 +54,11 @@ Kaikki uudet linkit käyttävät hyväksytyn Adtraction-ohjelman omaa seurantali
 
 Lähde: https://help.adtraction.com/en/articles/13759480-influencer-guide
 
-- Lopullinen toiminnallinen testiajo: `npm test`, **69/69 testiä läpi**. Tarkistukset kattavat alkuperäiset ID:t ja URL:t, budjettisuodatuksen, ikärajat, suosikit, selaimen historian, jaetut listat, kuvat sekä hintamerkinnät.
+- Lopullinen toiminnallinen testiajo: `npm test`, **70/70 testiä läpi**. Tarkistukset kattavat alkuperäiset ID:t ja URL:t, budjettisuodatuksen, ikärajat, suosikit, selaimen historian, jaetut listat, kuvat sekä hintamerkinnät.
 - Korjattu 15 varmennetun postitustuotteen toimitustapamerkintä Tänään-suodatusta varten. Esimerkiksi Overcooked: Code in a Box luokitellaan fyysiseksi postitettavaksi paketiksi. Korjaukselle lisättiin regressiotarkistus.
+- Kaupan tuotekuvan latausvirhe vaihtaa korttiin paikallisen, aiheeseen sopivan kuvituskuvan ja kuvatekstiksi "Kuvituskuva". Varakuvaa yritetään kerran; teksti ja ostolinkki säilyvät myös sen epäonnistuessa. Virheenkäsittely tarkistettiin sekä tuloksissa että suosikkilistassa.
 - Cloudflare-tuotantorakennus onnistui: nykyinen sivusto ja 13 blogisivua rakentuivat.
+- Affiliate-erän julkaisu varmennettiin `Workers Builds: lahjaideaamo` -tarkistuksesta ja osoitteesta https://lahjaideaamo.fi/. Live-sivulla tarkistettiin uusi data, hinnat, tuotekuvia, suosikin tallentaminen, jaettu lista sekä postitettavan pelikoodin poistuminen Tänään-tuloksista.
 - `git diff --check` oli puhdas lopullisen QA-ajon yhteydessä.
 - **14 kaupan** edustava seurantalinkki avautui oikealle kauppasivulle ja säilytti Adtractionin seurantatunnisteen. Naantalin Kylpylä sisältyy tähän joukkoon.
 - **Elämyslahjojen ja Kahvikaverin** testissä oikea kohde ja seurantatunniste toteutuivat, mutta kauppasivu jäi pilviselaimen automaattiseen Cloudflare-varmistukseen. Tuotetiedot varmennettiin ensisijaisista sivuista ja tuotesyötteistä.
