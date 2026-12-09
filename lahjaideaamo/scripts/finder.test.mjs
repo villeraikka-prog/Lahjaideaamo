@@ -42,6 +42,7 @@ test('every recipient, interest and budget has three unique matching ideas', () 
 test('gift shopping actions go to external stores, Hobby Hall links retain product and publisher', () => {
   for (const idea of ideasById.values()) {
     if (!idea.link) continue;
+    assert.equal(idea.link.sponsored, true, 'An external shopping action needs a verified affiliate destination: ' + idea.id);
     const url = new URL(idea.link.url);
     assert.equal(url.protocol, 'https:');
     assert.ok(!url.host.includes('lahjaideaamo'));
@@ -54,6 +55,17 @@ test('gift shopping actions go to external stores, Hobby Hall links retain produ
     }
   }
   assert.equal(new URL(new URL(ideasById.get('askartelu-jaateloauto').link.url).searchParams.get('r')).searchParams.get('id'), '119855071');
+});
+
+test('ideas without a verified affiliate destination keep their identity without a shopping link', () => {
+  for (const id of ['ruoka-atlas', 'puutarha-kasvatussetti', 'korut-sydan', 'pelaaminen-premium-1',
+    'liikunta-boulderointi', 'liikunta-pyora', 'vaatteet-usva', 'lemmikit-muotokuva',
+    'kalastus-rantavirveli', 'kalastus-ahven', 'kalastus-junior', 'kalastus-jigi',
+    'kalastus-hyrrakela', 'kalastus-perhokurssi', 'kalastus-onkisetti']) {
+    const idea = ideasById.get(id);
+    assert.ok(idea?.title && idea.text, id);
+    assert.equal(idea.link, undefined, id);
+  }
 });
 
 
@@ -116,7 +128,7 @@ test('two lure gifts remain available, with only one among the first three', () 
   }
 });
 
-test('partner gifts keep their product destination, delivery budget and age restrictions', () => {
+test('partner gifts keep their product destination, product budget and age restrictions', () => {
   for (const offer of offers) {
     const idea = ideasById.get(offer.theme + '-' + offer.key);
     for (const [placement, href] of [['valitsin', idea.link.url], ['opas', offer.guideHref]]) {
@@ -137,13 +149,65 @@ test('partner gifts keep their product destination, delivery budget and age rest
       }
     }
     assert.equal(idea.link.sponsored, true);
-    assert.equal(idea.maxPrice, Math.round((offer.price + offer.postage) * 100) / 100);
+    assert.equal(idea.maxPrice, offer.price);
     assert.ok(readFileSync(new URL('../tuote-tt-' + offer.key + '.webp', import.meta.url)).length > 100);
   }
   const eligible = (interest, recipient, budget) => ideaPools({interest, recipient, budget}).targeted.map(idea => idea.id);
   assert.ok(eligible('askartelu', 'lapsi', 50).includes('askartelu-astro'));
-  assert.ok(!eligible('askartelu', 'lapsi', 50).includes('askartelu-jungle'));
+  assert.ok(eligible('askartelu', 'lapsi', 50).includes('askartelu-jungle'));
   assert.ok(!eligible('lautapelit', 'lapsi', 35).includes('lautapelit-horror'));
+});
+
+test('postage never changes product budget eligibility or the guide price', () => {
+  const inflatedSource = source.replace(/price:\s*(\d+(?:\.\d+)?)/g, 'postage: 9999, price: $1');
+  assert.notEqual(inflatedSource, source);
+  const inflatedSandbox = {document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
+  vm.runInNewContext(inflatedSource.slice(0, inflatedSource.indexOf('  function selectionUrl()')) +
+    'globalThis.finder = {ideaPools, ideasById}; })();', inflatedSandbox);
+  const finder = inflatedSandbox.finder;
+  const sushi = finder.ideasById.get('ruoka-sushi');
+  assert.equal(sushi.maxPrice, 11.9);
+  assert.equal(sushi.price, '11,90 €');
+  assert.ok(finder.ideaPools({interest: 'ruoka', budget: 15}).targeted.some(idea => idea.id === sushi.id));
+
+  const offer = offers.find(offer => offer.key === 'sushi');
+  const originalPostage = offer.postage;
+  try {
+    offer.postage = 9999;
+    const card = fillGiftOffers('<!-- gift-offer: sushi -->');
+    assert.match(card, /<span>11,90\s€<\/span>/);
+    assert.doesNotMatch(card, /postitettuna|toimituksineen|9999|10\s?010/);
+    assert.ok(card.includes(offer.guideHref.replaceAll('&', '&amp;')));
+    const article = fillGiftOffers('<!-- gift-offer: sushi -->', {article: true});
+    assert.match(article, /11,90\s€/);
+    assert.doesNotMatch(article, /postitettuna/);
+  } finally { if (originalPostage === undefined) delete offer.postage; else offer.postage = originalPostage; }
+});
+
+test('explicit product prices determine the correct budget band and use ordinary Hobby Hall prices', () => {
+  const prices = {
+    'retkeily-4': 39.95, 'kalastus-valoa': 39.95, 'kalastus-junior': 24.99,
+    'kirjat-taikatalvi': 8, 'kirjat-muumiperhe': 12, 'liikunta-pyora': 236,
+    'elamykset-filmikuvausretki': 34.69, 'kahvi-mutteripannu': 32.5,
+    'askartelu-jaateloauto': 49, 'koti-krysanteemi': 36.99,
+    'askartelu-premium-0': 318.99, 'koti-premium-0': 189,
+    'koti-premium-1': 601, 'pelaaminen-lisa-4': 59,
+    'elamykset-retkihuopa': 42.9, 'puutarha-kasvatussetti': 29, 'kauneus-naamio': 19.90
+  };
+  for (const [id, price] of Object.entries(prices)) {
+    const idea = ideasById.get(id);
+    assert.equal(idea.maxPrice, price, id);
+    assert.doesNotMatch(idea.price, /HH PLUS/);
+    assert.doesNotMatch(idea.note, /sisältää.*toimit|postikulut sisältyvät|Foto-Forma|8 € kahviin/i);
+  }
+  const eligible = (interest, budget) => ideaPools({interest, budget}).targeted.map(idea => idea.id);
+  assert.ok(eligible('kirjat', 15).includes('kirjat-muumiperhe'));
+  assert.ok(eligible('kauneus', 35).includes('kauneus-naamio'));
+  assert.ok(eligible('kahvi', 35).includes('kahvi-mutteripannu'));
+  assert.ok(eligible('elamykset', 35).includes('elamykset-filmikuvausretki'));
+  assert.ok(!eligible('elamykset', 15).includes('elamykset-filmikuvausretki'));
+  assert.ok(eligible('askartelu', 50).includes('askartelu-jaateloauto'));
+  assert.ok(!eligible('pelaaminen', 50).includes('pelaaminen-lisa-4'));
 });
 test('an unavailable gift stays identifiable in an old list and leaves new recommendations', () => {
   const idea = ideasById.get('kahvi-siirapit');

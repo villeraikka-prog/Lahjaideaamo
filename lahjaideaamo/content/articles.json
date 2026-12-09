@@ -7,7 +7,7 @@
     "hero_image_url": "/lehti-yllatyslippu.jpg",
     "hero_image_alt": "Tulostettava keikkakutsu, jossa on paikka artistin, keikkapaikan ja seuralaisen nimelle.",
     "category": "yhdessa",
-    "modified_at": "2026-12-03T19:41:36Z"
+    "modified_at": "2026-12-09T04:21:49Z"
   },
   {
     "slug": "yhteislahjan-jarjestaminen",
@@ -36,14 +36,14 @@
     "hero_image_url": "/lehti-ilta.jpg",
     "hero_image_alt": "Kotiteatterin kaksipuolisessa lipussa on komedia ja seikkailu.",
     "category": "yhdessa",
-    "modified_at": "2026-12-03T13:34:50Z"
+    "modified_at": "2026-12-09T04:27:55Z"
   },
   {
     "slug": "hauska-rahalahja",
     "title": "Hauska rahalahja – 13 tapaa paketoida tai antaa rahaa",
     "meta_description": "Tee rahalahjaan paperitasku, matkakassa tai aarrekartta. Mukana on 13 ohjetta, vaihtoehto käteiselle ja linkit Postin ja Verohallinnon ohjeisiin.",
     "published_at": "2026-12-01T06:30:42.948Z",
-    "modified_at": "2026-12-03T13:34:50Z",
+    "modified_at": "2026-12-09T04:27:55Z",
     "hero_image_url": "/lehti-rahatasku.jpg",
     "hero_image_alt": "Rahakuoren tasku kiinnitetään kolmelta sivulta. Yläreuna jää auki.",
     "category": "kaytanto"
@@ -93,7 +93,8 @@
     "published_at": "2026-12-02T15:13:27.126Z",
     "hero_image_url": "/lehti-synttaribistro.jpg",
     "hero_image_alt": "Kahden pastalautasen välissä on Päätepysäkin bistron ruokalista: täytepasta, muistikävely ja jäätelökeksi.",
-    "category": "yhdessa"
+    "category": "yhdessa",
+    "modified_at": "2026-12-09T04:21:49Z"
   },
   {
     "slug": "mita-vieda-kylaan-kukkien-sijaan",
@@ -103,7 +104,7 @@
     "hero_image_url": "/lehti-kylakassi.jpg",
     "hero_image_alt": "Leipäpussi, jossa lukee ”Huomisaamuksi”, ja uudelle naapurille piirretty kävelykartta rantaan.",
     "category": "juhlat",
-    "modified_at": "2026-12-03T19:41:36Z"
+    "modified_at": "2026-12-09T04:27:55Z"
   },
   {
     "slug": "joulurunot-korttiin",
