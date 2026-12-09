@@ -2618,11 +2618,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "exact-product",
+    "landingCheckedOn": "2026-12-09"
   },
   "elamykset-lisa-6": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=elamykset-lisa-6&url=https%3A%2F%2Fwww.getyourguide.com%2Fhelsinki-l13%2Fhelsinki-kallio-foodie-walking-tour-with-drinks-t1178484%2F",
-    "label": "Katso retki – GetYourGuide",
+    "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
     "programId": "126455",
     "matchType": "service",
@@ -2633,10 +2635,10 @@ const ideaAffiliateLinks = {
     "priceFrom": true,
     "image": "/elamys-kallio-ruokakierros.webp",
     "imageAlt": "Ruokakierroksen osallistujia maistamassa herkkuja kauppahallissa",
-    "imageCaption": "Palvelun esittelykuva: GetYourGuide",
+    "imageCaption": "Palvelun kuva",
     "titleOverride": "Kallion ruokakierros Helsingissä",
     "textOverride": "Vie uusista mauista innostuva lahjansaaja opastetulle kävelylle Kallioon. Kolmen tunnin kierroksella maistellaan suomalaisia ruokia ja tutustutaan kaupunginosaan yhdessä oppaan kanssa.",
-    "noteOverride": "Hinta yhdelle aikuiselle. Opastus englanniksi, ruoka- ja juomamaistiaiset sisältyvät. Tarkista erityisruokavalion sopivuus ja alkoholittomat vaihtoehdot ennen varausta. Valitse päivä yhdessä saajan kanssa.",
+    "noteOverride": "Hinta yhdelle aikuiselle. Opastus englanniksi, ruoka- ja juomamaistiaiset sisältyvät. Tarkista erityisruokavalion sopivuus ja alkoholittomat vaihtoehdot ennen varausta. Valitse päivä yhdessä saajan kanssa. Linkki avaa GetYourGuiden etusivun. Hae ”Kallio” ja valitse Secret Food Toursin ruokakierros.",
     "typesOverride": [
       "elamys"
     ],
@@ -2645,11 +2647,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   },
   "elamykset-premium-1": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=elamykset-premium-1&url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frunning-with-the-pack-5km-husky-ride-and-a-kennel-tour-t462648%2F",
-    "label": "Katso retki – GetYourGuide",
+    "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
     "programId": "126455",
     "matchType": "service",
@@ -2660,10 +2664,10 @@ const ideaAffiliateLinks = {
     "priceFrom": true,
     "image": "/elamys-bearhill-koiravaljakko.webp",
     "imageAlt": "Bearhill Huskyn koiria ja rekiä lumisella koiratarhalla",
-    "imageCaption": "Palvelun esittelykuva: GetYourGuide",
+    "imageCaption": "Palvelun kuva",
     "titleOverride": "Koiravaljakkoajelu kahdelle Rovaniemellä",
     "textOverride": "Kaksi aikuista pääsee Bearhill Huskyn talviselle valjakkoajelulle ja tutustumaan koiratarhaan. Koirien kanssa vietetty hetki ja yhteinen ajelu tekevät päivästä tavallista retkeä erityisemmän.",
-    "noteOverride": "Alkaen-hinta kahdelle aikuiselle. Talvivaihtoehdossa kokenut ajaja ohjaa 5 km:n valjakkoajelun; koko vierailu kestää noin 135 minuuttia. Lämmin juoma sisältyy. Pukeutukaa lämpimästi ja tarkistakaa valitun päivän hinta sekä noutopaikka.",
+    "noteOverride": "Alkaen-hinta kahdelle aikuiselle. Talvivaihtoehdossa kokenut ajaja ohjaa 5 km:n valjakkoajelun; koko vierailu kestää noin 135 minuuttia. Lämmin juoma sisältyy. Pukeutukaa lämpimästi ja tarkistakaa valitun päivän hinta sekä noutopaikka. Linkki avaa GetYourGuiden etusivun. Hae ”Running with the Pack” ja valitse Bearhill Huskyn 5 km:n retki.",
     "typesOverride": [
       "elamys"
     ],
@@ -2672,11 +2676,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   },
   "kalastus-7": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=kalastus-7&url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frovaniemi-summer-autumn-fishing-tour-in-lapland-bbq-t1494187%2F",
-    "label": "Katso retki – GetYourGuide",
+    "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
     "programId": "126455",
     "matchType": "service",
@@ -2687,10 +2693,10 @@ const ideaAffiliateLinks = {
     "priceFrom": true,
     "image": "/elamys-lappi-kalastusretki.webp",
     "imageAlt": "Kalastaja vavan kanssa metsäisen joen rannalla",
-    "imageCaption": "Palvelun esittelykuva: GetYourGuide",
+    "imageCaption": "Palvelun kuva",
     "titleOverride": "Opastettu kalastusretki Lapissa",
     "textOverride": "Anna kalastuksesta innostuneelle paikka kesän tai syksyn pienryhmäretkelle Rovaniemeltä. Opas vie vesien ääreen, ja retkeen kuuluu välineiden lisäksi grillattavaa ja lämmintä juotavaa.",
-    "noteOverride": "Hinta yhdelle aikuiselle, kesto noin 4 tuntia ja opastus englanniksi. Lähtö tarvitsee vähintään kaksi osallistujaa koko ryhmään. Tarkista valittu päivä, nouto ja mahdolliset kalastuslupavaatimukset ennen varausta.",
+    "noteOverride": "Hinta yhdelle aikuiselle, kesto noin 4 tuntia ja opastus englanniksi. Lähtö tarvitsee vähintään kaksi osallistujaa koko ryhmään. Tarkista valittu päivä, nouto ja mahdolliset kalastuslupavaatimukset ennen varausta. Linkki avaa GetYourGuiden etusivun. Hae ”Rovaniemi Summer Autumn Fishing” ja valitse Arctic GM Experiencesin retki.",
     "typesOverride": [
       "elamys"
     ],
@@ -2699,11 +2705,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   },
   "liikunta-lisa-7": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=liikunta-lisa-7&url=https%3A%2F%2Fwww.getyourguide.com%2Ffi-fi%2Fhelsinki-l13%2Fnuuksion-kansallispuisto-nuuksio-opastettu-melontaretki-t967270%2F",
-    "label": "Katso retki – GetYourGuide",
+    "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
     "programId": "126455",
     "matchType": "service",
@@ -2714,10 +2722,10 @@ const ideaAffiliateLinks = {
     "priceFrom": true,
     "image": "/elamys-nuuksio-melonta.webp",
     "imageAlt": "Kaksi melojaa kanootissa Nuuksion kalliorannan vierellä",
-    "imageCaption": "Palvelun esittelykuva: GetYourGuide",
+    "imageCaption": "Palvelun kuva",
     "titleOverride": "Melonnan ensikokeilu Nuuksiossa",
     "textOverride": "Kahden tunnin ohjattu kanoottiretki Haukkalammella alkaa melonnan perusteista. Natura Vivan opas ja valmiit välineet tekevät ensimmäisestä kokeilusta helposti lähestyttävän luontolahjan.",
-    "noteOverride": "Hinta yhdelle osallistujalle. Ikäraja 10 vuotta; opastus suomeksi tai englanniksi. Melontavälineet sisältyvät. Kyseessä on perusteisiin johdattava retki. Tarkista lähtöpäivä ja sovi se saajan kanssa.",
+    "noteOverride": "Hinta yhdelle osallistujalle. Ikäraja 10 vuotta; opastus suomeksi tai englanniksi. Melontavälineet sisältyvät. Kyseessä on perusteisiin johdattava retki. Tarkista lähtöpäivä ja sovi se saajan kanssa. Linkki avaa GetYourGuiden etusivun. Hae ”Nuuksio” ja valitse Natura Vivan melontaretki.",
     "typesOverride": [
       "elamys"
     ],
@@ -2726,11 +2734,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   },
   "elamykset-1": {
     "url": "https://tatrck.com/h/0Hu30_ch0dRl?model=cpa&s=elamykset-1&url=https%3A%2F%2Fwww.klook.com%2Factivity%2F138531-suomenlinna-museum-ticket-in-helsinki%2F",
-    "label": "Katso museolippu – Klook",
+    "label": "Etsi Klookista",
     "shop": "Klook",
     "programId": "161519",
     "matchType": "service",
@@ -2741,10 +2751,10 @@ const ideaAffiliateLinks = {
     "priceFrom": true,
     "image": "/elamys-suomenlinna-museo.webp",
     "imageAlt": "Suomenlinna-museon esittelykuva, historiallinen näkymä purjelaivoista ja linnoituksesta",
-    "imageCaption": "Museon esittelykuva: Klook",
+    "imageCaption": "Museon kuva",
     "titleOverride": "Museolippu Suomenlinnaan",
     "textOverride": "Historian ystävä saa pääsylipun Suomenlinna-museon näyttelyyn sekä linnoituksen tarinaa esittelevään 25 minuutin elokuvaan. Sopikaa vierailupäivä ja jättäkää aikaa myös saaren kiertelyyn.",
-    "noteOverride": "Alkaen-hinta yhdelle aikuiselle. Lippu on voimassa valittuna päivänä eikä sisällä lauttamatkaa. Museokortilla tai Helsinki Cardilla pääsee museoon jo valmiiksi, joten niiden omistajalle erillistä lippua ei tarvita.",
+    "noteOverride": "Alkaen-hinta yhdelle aikuiselle. Lippu on voimassa valittuna päivänä eikä sisällä lauttamatkaa. Museokortilla tai Helsinki Cardilla pääsee museoon jo valmiiksi, joten niiden omistajalle erillistä lippua ei tarvita. Linkki avaa Klookin etusivun. Hae ”Suomenlinna Museum ticket in Helsinki”.",
     "typesOverride": [
       "elamys"
     ],
@@ -2753,11 +2763,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   },
   "korut-rumpu": {
     "url": "https://tatrck.com/h/0Hu30_ch0gIC?model=cpa&s=korut-rumpu&url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259",
-    "label": "Katso VEVOR-kivirumpu – Hobby Hall",
+    "label": "Etsi Hobby Hallista",
     "shop": "Hobby Hall",
     "programId": "173196",
     "matchType": "exact",
@@ -2768,7 +2780,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Hobby Hallin VEVOR KD-C3022 -kivirumpu",
     "titleOverride": "VEVOR-kivirumpu omille löydöille",
     "textOverride": "Kivien keräilijälle rumpu, jolla omia löytöjä voi hioa sileiksi askarteluun tai kokoelmaan. Valitse hiontaan soveltuvat kivet valmistajan ohjeiden mukaan.",
-    "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Pigiau EU, MB.",
+    "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Pigiau EU, MB. Linkki avaa Hobby Hallin etusivun. Hae ”VEVOR KD-C3022”.",
     "typesOverride": [
       "esine"
     ],
@@ -2776,11 +2788,13 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   },
   "koti-lisa-6": {
     "url": "https://tatrck.com/h/0Hu30_ch0VNo?model=cpa&s=koti-lisa-6&url=https%3A%2F%2Froyaldesign.fi%2Fbubbles-vati-ovaali-35cm%3Fp%3D199514",
-    "label": "Lahjan osa: Mateus-tarjoiluvati – RoyalDesign",
+    "label": "Lahjan osa: etsi vati RoyalDesignista",
     "shop": "RoyalDesign",
     "programId": "128498",
     "matchType": "supplies",
@@ -2792,12 +2806,14 @@ const ideaAffiliateLinks = {
     "remainingPartsLabel": "juustot",
     "titleOverride": "Käsintehty Mateus-vati juustoillalle",
     "textOverride": "Täytä Portugalissa käsin valmistettu keraaminen vati saajan lempijuustoilla ja vie koko asetelma illanviettoon. Vati jää käyttöön vielä herkkujen jälkeenkin.",
-    "noteOverride": "Linkistä ostat harmaan 35 cm:n Mateus Bubbles -vadin, 99,50 € (tarkistettu 9.12.2026). Juustot eivät sisälly tuotteeseen: valitse ne erikseen saajan maun ja kokonaisbudjetin mukaan. Budjettiluokka on arvio itse koottavalle lahjalle.",
+    "noteOverride": "Harmaan 35 cm:n Mateus Bubbles -vadin tuotehinta on 99,50 € (tarkistettu 9.12.2026). Juustot eivät sisälly tuotteeseen: valitse ne erikseen saajan maun ja kokonaisbudjetin mukaan. Budjettiluokka on arvio itse koottavalle lahjalle. Linkki avaa RoyalDesignin etusivun. Hae ”Mateus Bubbles vati 35 cm” ja valitse harmaa.",
     "network": "Takeads",
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "modeOverride": null,
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-09"
   }
 };
 

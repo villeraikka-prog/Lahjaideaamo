@@ -223,6 +223,16 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   for (const idea of earlierLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
   assert.equal([...ideasById.values()].filter(idea => idea.link).length, 320);
 
+  const merchantHomeOffers = entries.filter(([, offer]) => offer.landingScope === 'merchant-home');
+  assert.equal(merchantHomeOffers.length, 7);
+  for (const [id, offer] of merchantHomeOffers) {
+    const idea = ideasById.get(id);
+    assert.equal(offer.landingCheckedOn, '2026-12-09', id);
+    assert.match(idea.link.label, /\betsi\b/i, id);
+    assert.match(idea.note, /Linkki avaa .+ etusivun\. Hae /, id);
+  }
+  assert.equal(sandbox.additions['lemmikit-3'].landingScope, 'exact-product');
+
   const mug = ideasById.get('lemmikit-3');
   assert.equal(prior.ideasById.get(mug.id).link, undefined);
   assert.equal(mug.title, 'Kuvamuki oman lemmikin kuvalla');
@@ -256,7 +266,7 @@ test('Takeads prices the stated participants and keeps a platter component separ
     assert.equal(idea.quote.price, price, id);
     assert.match(idea.price, /^alkaen /, id);
     assert.ok(existsSync(new URL('..' + idea.image, import.meta.url)), id);
-    assert.match(idea.imageCaption, /esittelykuva/, id);
+    assert.match(idea.imageCaption, /^(Palvelun|Museon) kuva$/, id);
     assert.equal(idea.mode, undefined, id);
   }
   const husky = ideasById.get('elamykset-premium-1');

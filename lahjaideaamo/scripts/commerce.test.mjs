@@ -64,6 +64,11 @@ test('Takeads guide links retain the issued CPA destination and the approved sit
     for (const id of ids) {
       assert.ok(guide.nodes.some(node => node.name === 'a' && node.attribs.href === additions[id].url), file + ': ' + id);
       assert.ok(guide.nodes.some(node => node.name === 'img' && node.attribs.src === additions[id].image && node.attribs.alt), file + ': ' + id);
+      const offerCard = guide.nodes.find(node => node.attribs?.['data-idea-id'] === id);
+      assert.ok(offerCard, file + ': ' + id);
+      assert.match(text(offerCard), /Linkki avaa .+ etusivun\. Hae /, file + ': ' + id);
+      const affiliateAction = walk(offerCard).find(node => node.name === 'a' && node.attribs.href === additions[id].url);
+      assert.match(text(affiliateAction), /^Etsi /, file + ': ' + id);
     }
   }
 });

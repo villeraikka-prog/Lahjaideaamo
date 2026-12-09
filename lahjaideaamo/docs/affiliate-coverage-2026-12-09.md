@@ -9,7 +9,7 @@
 - Linkillisiä yhteensä **320 / 419**; vielä linkittömiä **99**.
 - Aktiivisia ideoita on 418, joista **319 linkillisiä**. Yksi aiemmin loppuneeksi merkitty tuote säilyy vanhojen listojen tunnisteena.
 
-Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.js` ilman lisälinkkejä muodostavat vertailutason, ja `idea-affiliate-links.js` lisätään samalla tavalla kuin selaimessa. Raportti kuvaa tarkistettua työpuuta ennen julkaisua. Luku 320 sisältää myös valikoima-, palvelu- ja tarvikelinkkejä; se ei tarkoita 320 erillistä valmista tuotepakettia.
+Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.js` ilman lisälinkkejä muodostavat vertailutason, ja `idea-affiliate-links.js` lisätään samalla tavalla kuin selaimessa. Kattavuusluvut kuvaavat nykyistä työpuuta. Takeads-erän ensimmäinen julkaisu, PR #12 ja commit `b07a78eeb1d428e2ecf93ca34de20ca459ce2ac2`, on varmennettu livestä. Sen jälkeen valmistellut CTA-tekstit täsmentävät etusivulle päätyviä linkkejä; tämän korjauksen tuotantojulkaisu on vielä vahvistamatta. Luku 320 sisältää myös valikoima-, palvelu- ja tarvikelinkkejä; se ei tarkoita 320 erillistä valmista tuotepakettia.
 
 ## Erien alkuperä
 
@@ -18,7 +18,7 @@ Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.j
 | Adtraction 9.12.2026 | 218 | 16 | Hyväksytyt ohjelmat, alkuperäiset tuotesyötteiden linkit ja tilillä varmennettu syvälinkkimalli. |
 | TradeTracker 9.12.2026 | 3 | 2 | Linkit generoitu tilillä Lahjaideaamo valittuna; kaikkien kolmen ohjaus tarkistettu selaimessa. |
 | Circlewise 9.12.2026 | 8 | 4 | Linkit valittu tai generoitu tilillä oikealle sivustolle; kaikkien kahdeksan ohjaus tarkistettu selaimessa. |
-| Takeads 9.12.2026 | 8 | 5 | Kaikki kahdeksan linkkiä generoitu tilin käyttöliittymässä; tuote- ja varauslähteet varmennettu. Kaikkien kahdeksan seurantaohjauksen erillistä selaintestiä ei ole vahvistettu. |
+| Takeads 9.12.2026 | 8 | 5 | Kaikki kahdeksan linkkiä generoitu tilillä ja klikattu liven selaimessa: 8/8 oikea kauppa, 1 tuotesivu ja 7 etusivua. Tuote- ja varauslähteet varmennettu erikseen. |
 | **Yhteensä** | **237** | **26** | Kaikki alkuperäiset 83 URL:ia sekä Takeads-kierrosta edeltäneet 312 URL:ia ja 229 lisäystietuetta säilyvät. |
 
 Kauppojen yhteismäärä on lisälinkitysten normalisoitujen kauppiaiden määrä. Hobby Hall kuuluu sekä Circlewise- että Takeads-erään ja lasketaan yhteismäärään kerran. GetYourGuiden neljä eri elämystä ovat yhden kaupan tarjontaa. Verkostokohtaisia kauppamääriä ei summata päällekkäin.
@@ -72,22 +72,26 @@ Neljä tarkkaa tuotetta saavat varmennetun hinnan ja saman tuotteen kuvan. Nelj�
 
 ### Kahdeksan Takeads-lisäystä
 
-| Idea-ID | Kauppa | Linkin todellinen laajuus | Hinta |
-|---|---|---|---|
-| `lemmikit-3` | YourSurprise | Valkoinen 325 ml kuvamuki. Saajan lemmikin kuva ja haluttu teksti personoidaan tuotteeseen. Tarkka tuote ja tuotekuva. | 11,69 € tarjoushinta, normaalihinta 12,99 €; tarkistettu 9.12.2026. |
-| `elamykset-lisa-6` | GetYourGuide | Kallion kolmen tunnin ruokakierros Helsingissä. Englanninkielinen opastus sekä ruoka- ja juomamaistiaiset. | Alkaen 107,00 € yhdelle aikuiselle; tarkistettu 9.12.2026. |
-| `elamykset-premium-1` | GetYourGuide | Bearhillin talvinen 5 km koiravaljakkoajelu ja koiratarhavierailu kahdelle. Valjakkoa ajaa opas. | Alkaen 328,00 € kahdelle aikuiselle; varausvaihtoehto 13.1.2027, tarkistettu 9.12.2026. |
-| `kalastus-7` | GetYourGuide | Noin neljän tunnin kalastusretki Rovaniemeltä kesällä tai syksyllä. Välineet, opastus ja grillitarjoilu kuuluvat retkeen. | Alkaen 89,00 € yhdelle aikuiselle; varausvaihtoehto 21.7.2027, tarkistettu 9.12.2026. |
-| `liikunta-lisa-7` | GetYourGuide | Natura Vivan kahden tunnin ohjattu ensimelonta Nuuksion Haukkalammella. Melonnan perusteet ja välineet; ikäraja 10 vuotta. | Alkaen 69,00 € yhdelle osallistujalle; yhden aikuisen varausvaihtoehto 21.7.2027, tarkistettu 9.12.2026. |
-| `elamykset-1` | Klook | Suomenlinna-museon näyttelylippu ja 25 minuutin elokuva valittuna päivänä. Museokortin tai Helsinki Cardin haltija ei tarvitse erillislippua. | Alkaen 10,00 € yhdelle aikuiselle; tarkistettu 9.12.2026. |
-| `korut-rumpu` | Hobby Hall | VEVOR KD-C3022 -kivirumpu, 1,81 kg. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Myyjä: Pigiau EU, MB. Tarkka laite ja tuotekuva. | 106,57 €; tarkistettu 9.12.2026. |
-| `koti-lisa-6` | RoyalDesign | Lahjan osa: harmaa, Portugalissa käsin valmistettu Mateus Bubbles -vati, 35 cm. Juustot valitaan ja ostetaan erikseen. | Kortin hintateksti on **Vati 99,50 € + juustot**. 99,50 € koskee vain vatia; tarkistettu 9.12.2026. Juustoille ei ole annettu hintaa. Budjettiluokka säilyy itse koottavan lahjan arviona. |
+| Idea-ID | Kauppa | Varmennettu tuote, palvelu tai lahjan osa | Hinta | Selaimessa avautunut sivu |
+|---|---|---|---|---|
+| `lemmikit-3` | YourSurprise | Valkoinen 325 ml kuvamuki. Saajan lemmikin kuva ja haluttu teksti personoidaan tuotteeseen. Tarkka tuote ja tuotekuva. | 11,69 € tarjoushinta, normaalihinta 12,99 €; tarkistettu 9.12.2026. | YourSurprisen kuvamukin tuotesivu. |
+| `elamykset-lisa-6` | GetYourGuide | Kallion kolmen tunnin ruokakierros Helsingissä. Englanninkielinen opastus sekä ruoka- ja juomamaistiaiset. | Alkaen 107,00 € yhdelle aikuiselle; tarkistettu 9.12.2026. | GetYourGuiden etusivu. Hae Kallio; Secret Food Tours. |
+| `elamykset-premium-1` | GetYourGuide | Bearhillin talvinen 5 km koiravaljakkoajelu ja koiratarhavierailu kahdelle. Valjakkoa ajaa opas. | Alkaen 328,00 € kahdelle aikuiselle; varausvaihtoehto 13.1.2027, tarkistettu 9.12.2026. | GetYourGuiden etusivu. Hae Running with the Pack; Bearhill Huskyn 5 km retki. |
+| `kalastus-7` | GetYourGuide | Noin neljän tunnin kalastusretki Rovaniemeltä kesällä tai syksyllä. Välineet, opastus ja grillitarjoilu kuuluvat retkeen. | Alkaen 89,00 € yhdelle aikuiselle; varausvaihtoehto 21.7.2027, tarkistettu 9.12.2026. | GetYourGuiden etusivu. Hae Rovaniemi Summer Autumn Fishing; Arctic GM Experiences. |
+| `liikunta-lisa-7` | GetYourGuide | Natura Vivan kahden tunnin ohjattu ensimelonta Nuuksion Haukkalammella. Melonnan perusteet ja välineet; ikäraja 10 vuotta. | Alkaen 69,00 € yhdelle osallistujalle; yhden aikuisen varausvaihtoehto 21.7.2027, tarkistettu 9.12.2026. | GetYourGuiden etusivu. Hae Nuuksio; Natura Vivan melontaretki. |
+| `elamykset-1` | Klook | Suomenlinna-museon näyttelylippu ja 25 minuutin elokuva valittuna päivänä. Museokortin tai Helsinki Cardin haltija ei tarvitse erillislippua. | Alkaen 10,00 € yhdelle aikuiselle; tarkistettu 9.12.2026. | Klookin etusivu. Hae Suomenlinna Museum ticket in Helsinki. |
+| `korut-rumpu` | Hobby Hall | VEVOR KD-C3022 -kivirumpu, 1,81 kg. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Myyjä: Pigiau EU, MB. Tarkka laite ja tuotekuva. | 106,57 €; tarkistettu 9.12.2026. | Hobby Hallin etusivu. Hae VEVOR KD-C3022. |
+| `koti-lisa-6` | RoyalDesign | Lahjan osa: harmaa, Portugalissa käsin valmistettu Mateus Bubbles -vati, 35 cm. Juustot valitaan ja ostetaan erikseen. | Kortin hintateksti on **Vati 99,50 € + juustot**. 99,50 € koskee vain vatia; tarkistettu 9.12.2026. Juustoille ei ole annettu hintaa. Budjettiluokka säilyy itse koottavan lahjan arviona. | RoyalDesignin etusivu. Hae Mateus Bubbles vati 35 cm; valitse harmaa. |
 
 Erässä on **kaksi tarkkaa tuotetta, viisi koko nimetyn palvelulahjan kattavaa palvelua ja yksi lahjan osa**. Molemmilla tarkasti nimetyillä tuotteilla ja kaikilla viidellä palvelulla on niitä esittävä kuva. Mateus-kortti näyttää varmennetun osahinnan ja erikseen hankittavat juustot: **Vati 99,50 € + juustot**. Tämä ei muodosta koko lahjan hintatarjousta: `idea.quote` ei muutu kokonaishinnaksi, ja budjettiluokka sekä `maxPrice` (125 €) säilyvät itse koottavan lahjan arviona. Paikallisen keraamikon sijasta kuvauksessa kerrotaan valmistusmaaksi Portugali.
 
 Kalastusretken vähintään kaksi osallistujaa koskee koko ryhmän lähtöä; yhden aikuisen varaus on varmennettu. Huskyajelun 328 € koskee kahta aikuista, kun muiden palveluiden ilmoitettu hinta koskee yhtä osallistujaa. Nuuksion idea on rajattu ohjatuksi ensikokeiluksi. Suomenlinnan museolippu ei sisällä lauttamatkaa. Päiväkohtainen hinta ja saatavuus voivat muuttua.
 
-Kaikki kahdeksan Takeads-URL:ia on generoitu tilin käyttöliittymässä CPA-valinnalla. Varmennus kattaa tuote- ja varauslähteet sekä linkkien vastaavuuden julkaistavaksi valmisteltuun dataan. Kaikkien kahdeksan seurantaohjauksen erillistä selaintestausta ei ole vahvistettu. Ostotapahtumaa tai komission maksua ei testattu. Tämä raportti ei vahvista erän tuotantojulkaisua.
+Kaikki kahdeksan Takeads-URL:ia on generoitu tilin käyttöliittymässä CPA-valinnalla. Tuote- ja varauslähteet vahvistavat yllä nimetyn lahjan, sen sisällön ja hinnan. Linkin todellinen laskeutumissivu on erillinen havainto: **YourSurprise avaa kyseisen kuvamukin tuotesivun, seitsemän muuta linkkiä avaa oikean kaupan etusivun**. `exact`, `service` ja `supplies` kuvaavat ehdotuksen vastaavuutta lahjaideaan; ne eivät takaa suoraa tuotesivulle ohjautumista.
+
+Selaintarkistus tehtiin 9.12.2026 ensimmäisen julkaisun livessä klikkaamalla jaetun suosikkilistan kahdeksaa mainoslinkkiä. Kaikki kahdeksan päätyivät oikeaan kauppaan. Kuuden lopullisessa osoitteessa näkyi affiliate-parametreja; Hobby Hallin ja RoyalDesignin loppuosoitteissa niitä ei näkynyt. Osoitehavainto ei yksin osoita tai kumoa ostoksen attribuutiota. Ostotapahtumaa tai komission maksua ei testattu.
+
+CTA-korjauksessa etusivulle päätyvien linkkien painikkeet nimetään etsimiseksi ja niiden yhteydessä annetaan tuotteen tai retken hakunimi. Affiliate-URLit säilyvät samoina kuin selaimessa tarkistetussa julkaisussa. Ensimmäinen julkaisu on live; CTA-korjauksen lopullinen tuotantojulkaisu odottaa erillistä vahvistusta.
 
 ## Lisälinkkien laajuus
 
@@ -113,18 +117,20 @@ Tarvike- ja valikoimalinkit säilyttävät yleensä alkuperäisen lahjaidean hin
 - Kaupan tunnistus toimii verkostosta ja tracking-hostista riippumatta. Sekoitus, yllätysehdotukset ja Näytä lisää säilyttävät kaikki sopivat ideat. Kahden samankaltaisen viehelahjan ja peräkkäisten maistelujen järjestys on tarkistettu.
 - Adtraction-erässä tehtyjen 15 postitustuotteen Tänään-korjausten toiminta säilyy; esimerkiksi Overcooked: Code in a Box on fyysinen paketti.
 - Circlewise-erän lopullinen Cloudflare-rakennus onnistui: nykyinen sivusto ja 13 blogisivua rakentuivat. `git diff --check` oli puhdas lopullisen QA-ajon yhteydessä.
-- Takeads-erän Cloudflare-rakennus onnistui: nykyinen sivusto ja **13 blogisivua** rakentuivat. Tämä on rakennustarkistus ennen tuotantojulkaisun varmistusta.
+- Takeads-erän ensimmäinen julkaisu `b07a78eeb1d428e2ecf93ca34de20ca459ce2ac2` läpäisi Cloudflare Workers -rakennuksen ja tuotannon 16/16 tiedoston tarkistuksen. CTA-korjauksen lopullinen Cloudflare-rakennus on myös onnistunut: nykyinen sivusto ja **13 blogisivua** rakentuivat. CTA-korjauksen tuotantojulkaisua ei ole vielä vahvistettu.
 - Adtraction-erän **14 kaupan** edustava seurantaohjaus tarkistettiin kauppasivulle asti. **Elämyslahjojen ja Kahvikaverin** loppusivu jäi automaattiseen Cloudflare-varmistukseen, vaikka kohde ja seurantatunniste toteutuivat. Tuotetiedot varmennettiin ensisijaisista sivuista ja tuotesyötteistä.
 - Kaikki **kolme TradeTracker-linkkiä** ja **kahdeksan Circlewise-linkkiä** valittiin tai generoitiin tilillä oikealle sivustolle ja avattiin selaimessa oikeaan kohteeseen. Edustava Adtraction-ohjaustarkistus ei tarkoita kaikkien 218 linkin yksittäistä selaintestiä. Ostotapahtumaa tai komission maksua ei testattu.
-- Nykyinen lisälinkkidata: **130782 tavua**, gzip-pakkausarvio **24684 tavua**. Circlewise-erän lopussa vastaavat luvut olivat 120334 ja 22015 tavua. Data ladataan defer-skriptinä; kuvat latautuvat laiskasti yhtenäiseen kuvakehykseen.
+- Takeadsin **8/8 oikeaa kauppaa** varmennettiin aidolla mainoslinkin selainklikkauksella ensimmäisen julkaisun livessä. **1/8 avasi nimetyn tuotteen ja 7/8 kaupan etusivun**. Seitsemän etusivulinkin CTA ja hakuohje on täsmennetty työpuussa. Kaikki kahdeksan seuranta-URLia säilyvät muuttumattomina selainhavaintoon nähden.
+- Selaintarkistetun suosikkilistan kahdeksan kuvaa latautuivat ja näkyivät yhtenäisessä 66 × 66 pikselin koossa. Seitsemän on nimetyn tuotteen tai palvelun kuvia ja yksi aiempi selkeästi merkitty kuvituskuva.
+- Nykyinen lisälinkkidata: **131855 tavua**, gzip-pakkausarvio **24907 tavua**. Circlewise-erän lopussa vastaavat luvut olivat 120334 ja 22015 tavua. Data ladataan defer-skriptinä; kuvat latautuvat laiskasti yhtenäiseen kuvakehykseen.
 
 ## CSV:n tulkinta
 
 Samanniminen CSV sisältää kaikki 419 runtime-ideaa. `new-affiliate` tarkoittaa 9.12.2026 lisättyä linkkiä, `original-affiliate` säilytettyä alkuperäistä linkkiä ja `unlinked` vielä linkitöntä ideaa. `link_batch` erottaa Adtractionin 218, TradeTrackerin 3, Circlewisen 8 ja Takeadsin 8 linkitystä. Alkuperäisten linkkien batch on `original`; se ei väitä niiden lisäyspäivää tai ohjelmahyväksynnän päivää.
 
-`active` erottaa nykyiset suositukset vanhojen listojen tunnisteesta. `link_scope` ja `link_label` kertovat linkin todellisen kohteen. `gift_price` toistaa ideakortin hintatekstin. Komponenttilahjassa teksti voi sisältää varmennetun osahinnan ja vielä hinnoittelemattomat osat, jolloin se ei ole koko lahjan kokonaishinta. `checked_on` on linkin tarkistuspäivä. Hinnalla on erillinen `price_checked_on`, ja `price_basis` erottaa tarkistetun tuotteen, nimetyn kokonaisuuden, palvelupaketin tai erikseen hinnoitellun komponentin säilytetystä hinta-arviosta.
+`active` erottaa nykyiset suositukset vanhojen listojen tunnisteesta. `link_scope` kertoo varmennetun ehdotuksen vastaavuuden lahjaideaan, ja `link_label` toistaa nykyisen painiketekstin. `landing_scope` kertoo erikseen selaimessa todetun laskeutumisen: `exact-product` on nimetty tuotesivu ja `merchant-home` kaupan etusivu. `landing_checked_on` on tämän selainhavainnon päivämäärä. Uudet laskeutumissarakkeet on täytetty vain kahdeksalle Takeads-riville; muiden rivien tyhjä arvo ei tarkoita epäonnistunutta linkkiä. `gift_price` toistaa ideakortin hintatekstin. Komponenttilahjassa teksti voi sisältää varmennetun osahinnan ja vielä hinnoittelemattomat osat, jolloin se ei ole koko lahjan kokonaishinta. `checked_on` on linkin tarkistuspäivä. Hinnalla on erillinen `price_checked_on`, ja `price_basis` erottaa tarkistetun tuotteen, nimetyn kokonaisuuden, palvelupaketin tai erikseen hinnoitellun komponentin säilytetystä hinta-arviosta.
 
-`koti-lisa-6`-rivin `gift_price` on `Vati 99,50 € + juustot` ja `price_basis` on `verified-component-price-plus-unpriced-parts`. Päivä `price_checked_on = 9.12.2026` koskee vain vadin varmennettua hintaa. Juustot eivät sisälly hintaan, eikä CSV:n hintatekstistä muodostu varmennettua kokonaishintaa. Sovelluksen budjettiluokka perustuu edelleen itse koottavan lahjan arvioon. Tämän Takeads-päivityksen yhteydessä CSV:n arvoja muutettiin vain kahdeksassa uudessa linkityksessä. Muut 411 riviä säilyvät ennallaan.
+`koti-lisa-6`-rivin `gift_price` on `Vati 99,50 € + juustot` ja `price_basis` on `verified-component-price-plus-unpriced-parts`. Päivä `price_checked_on = 9.12.2026` koskee vain vadin varmennettua hintaa. Juustot eivät sisälly hintaan, eikä CSV:n hintatekstistä muodostu varmennettua kokonaishintaa. Sovelluksen budjettiluokka perustuu edelleen itse koottavan lahjan arvioon. Tämän Takeads-päivityksen yhteydessä CSV:n arvoja muutettiin vain kahdeksassa uudessa linkityksessä. Muiden 411 rivin aiempien sarakkeiden arvot säilyvät ennallaan; uudet laskeutumissarakkeet ovat niissä tyhjiä.
 
 ## Jäljellä olevat linkittömät ideat
 
