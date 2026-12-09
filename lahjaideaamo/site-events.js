@@ -1,0 +1,126 @@
+(() => {
+  'use strict';
+  const guides = ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle'];
+  const page = location.pathname.replace(/index\.html$/, '');
+  if (!['/', ...guides.map(slug => '/' + slug + '/')].includes(page) ||
+      !['lahjaideaamo.fi', 'localhost', '127.0.0.1'].includes(location.hostname) ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+
+  const sourceGuide = new URLSearchParams(location.search).get('opas');
+  const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget',
+    'type', 'today', 'matched_count', 'shown_count', 'reason']);
+  const events = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+    'gift_save', 'gift_remove', 'favorites_share']);
+  let finder = {};
+  let sent = 0;
+  const seen = new Set();
+  const observed = new Map();
+
+  function track(name, details = {}) {
+    if (!events.has(name) || sent >= 120) return;
+    const event = {version: 1, name, page};
+    if (guides.includes(sourceGuide)) event.source_guide = sourceGuide;
+    for (const [key, value] of Object.entries(details)) {
+      if (fields.has(key) && value !== undefined) event[key] = value;
+    }
+    sent++;
+    // No cookies, full referring URLs, visitor IDs or free-text form values.
+    // A failed measurement never blocks a gift link or the finder.
+    try {
+      fetch('/api/events', {
+        method: 'POST', headers: {'content-type': 'application/json'},
+        body: JSON.stringify(event), credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+      }).catch(() => {});
+    } catch { /* Measurement is optional. */ }
+  }
+
+  function cardDetails(card) {
+    const surface = card.closest('#favorites-list') ? 'favorites'
+      : card.classList.contains('result-card') ? 'finder' : 'guide';
+    return {
+      ...(surface === 'finder' ? finder : {}), surface,
+      idea_id: card.dataset.ideaId || (card.dataset.guideOffer ? 'opas-' + card.dataset.guideOffer : undefined),
+      placement: surface === 'guide'
+        ? (card.closest('[data-guide-placement="quick-picks"]') ? 'quick-picks' : 'guide-body') : surface
+    };
+  }
+
+  function cancel(record) {
+    clearTimeout(record.timer);
+    record.timer = null;
+  }
+
+  function schedule(record) {
+    if (record.timer || !record.visible || document.visibilityState !== 'visible') return;
+    const key = JSON.stringify(record.details);
+    if (seen.has(key)) return;
+    record.timer = setTimeout(() => {
+      record.timer = null;
+      if (!record.visible || !record.card.isConnected || document.visibilityState !== 'visible' || seen.has(key)) return;
+      seen.add(key);
+      track('gift_view', record.details);
+    }, 750);
+  }
+
+  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const record = observed.get(entry.target);
+      if (!record) continue;
+      record.visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      if (record.visible) schedule(record);
+      else cancel(record);
+    }
+  }, {threshold: [0, 0.5]}) : null;
+
+  function observe() {
+    if (!observer) return;
+    for (const [target, record] of observed) {
+      if (!target.isConnected) {
+        cancel(record);
+        observer.unobserve(target);
+        observed.delete(target);
+      }
+    }
+    for (const card of document.querySelectorAll('.result-card[data-idea-id], #favorites-list > li[data-idea-id], [data-guide-offer]')) {
+      // Observe the name/price region, which fits a small phone viewport even
+      // when the complete product card is taller than the screen.
+      const target = card.querySelector('.result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading') || card;
+      if (observed.has(target)) continue;
+      const details = cardDetails(card);
+      if (!details.idea_id) continue;
+      observed.set(target, {card, details, visible: false, timer: null});
+      observer.observe(target);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    for (const record of observed.values()) {
+      if (document.visibilityState === 'visible') schedule(record);
+      else cancel(record);
+    }
+  });
+  function affiliateClick(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target.closest?.('a[rel~="sponsored"]');
+    const card = link?.closest('.result-card, #favorites-list > li, [data-guide-offer]');
+    if (card) track('affiliate_click', cardDetails(card));
+  }
+  document.addEventListener('click', affiliateClick, {capture: true});
+  document.addEventListener('auxclick', affiliateClick, {capture: true});
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (!form.matches('[data-guide-finder]')) return;
+    const data = new FormData(form);
+    track('guide_finder_open', {surface: 'guide', recipient: 'teini',
+      interest: data.get('aihe') || 'yllata', budget: Number(data.get('budjetti'))});
+  }, {capture: true});
+
+  window.LahjaEvents = {
+    track, observe,
+    setFinderContext(selection) {
+      finder = {recipient: selection.recipient, interest: selection.interest, budget: selection.budget,
+        type: selection.type, today: Boolean(selection.today)};
+    }
+  };
+  observe();
+})();

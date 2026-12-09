@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test scripts/blog.test.mjs scripts/finder.test.mjs scripts/runtime.test.mjs scripts/santa.test.mjs scripts/voucher.test.mjs scripts/guide-metadata.test.mjs scripts/publication-gate.test.mjs scripts/commerce.test.mjs scripts/timed-guides.test.mjs"
+    "test": "node --test scripts/blog.test.mjs scripts/finder.test.mjs scripts/runtime.test.mjs scripts/santa.test.mjs scripts/voucher.test.mjs scripts/guide-metadata.test.mjs scripts/publication-gate.test.mjs scripts/commerce.test.mjs scripts/timed-guides.test.mjs scripts/events.test.mjs scripts/responsive-images.test.mjs",
+    "check:images": "node scripts/check-image-delivery.mjs"
   },
   "dependencies": {
     "@vercel/blob": "2.9.0",

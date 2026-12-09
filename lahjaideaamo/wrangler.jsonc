@@ -4,11 +4,15 @@
   "compatibility_date": "2026-12-03",
   "workers_dev": true,
   "preview_urls": false,
+  "observability": {
+    "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 },
+    "traces": { "enabled": false }
+  },
   "routes": [{ "pattern": "lahjaideaamo.fi/*", "zone_name": "lahjaideaamo.fi" }],
   "assets": {
     "directory": "dist/site",
     "binding": "ASSETS",
-    "run_worker_first": ["/aineeton-joululahja", "/aineeton-joululahja/*"],
+    "run_worker_first": ["/api/events", "/aineeton-joululahja", "/aineeton-joululahja/*"],
     "not_found_handling": "404-page"
   }
 }

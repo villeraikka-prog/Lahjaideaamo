@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {Miniflare, convertV4MiniflareOptions, Response as RuntimeResponse} from 'miniflare';
+import {collectEvent, validEvent} from '../worker/events.mjs';
+
+const origin = 'https://lahjaideaamo.fi';
+const event = {version: 1, name: 'affiliate_click', page: '/lahja-teinille/',
+  idea_id: 'askartelu-astro', surface: 'guide', placement: 'quick-picks'};
+const request = (body = event, init = {}) => new Request(origin + '/api/events', {
+  method: 'POST', headers: {origin, 'content-type': 'application/json', 'sec-fetch-site': 'same-origin'},
+  body: JSON.stringify(body), ...init
+});
+
+test('collector records a known event and no request identifiers or free text', async () => {
+  const logged = [];
+  const response = await collectEvent(request(event, {headers: {origin, 'content-type': 'application/json',
+    cookie: 'private=never-log', referer: origin + '/?nimi=private', 'cf-connecting-ip': '192.0.2.1'}}), row => logged.push(row));
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(logged, [{message: 'lahjaideaamo_event', ...event}]);
+  assert.doesNotMatch(JSON.stringify(logged), /never-log|192\.0\.2\.1|nimi=/);
+});
+
+test('event schema rejects personal text, unknown IDs, query strings and invalid counts', () => {
+  const results = {version: 1, name: 'finder_results', page: '/', surface: 'finder',
+    recipient: 'teini', interest: 'pelaaminen', budget: 75, type: 'esine', today: false,
+    matched_count: 7, shown_count: 4, reason: 'load', source_guide: 'lahja-teinille'};
+  assert.equal(validEvent(results), true);
+  for (const bad of [
+    {...event, message: 'A personal message'}, {...event, name: 'purchase'},
+    {...event, idea_id: 'visitor-name'}, {...event, page: '/?name=private'},
+    {...event, source_guide: 'https://example.com/private'}, {...event, recipient: 'Jane'},
+    {...results, matched_count: -1}, {...results, matched_count: 1001},
+    {...results, shown_count: 1.5}, {...results, budget: 999},
+    {...results, today: 'yes'}, {...results, type: 'unknown'}, {...results, reason: 'user text'},
+    {...event, idea_id: undefined}, null, [], 'free text'
+  ]) assert.equal(validEvent(bad), false, JSON.stringify(bad));
+});
+
+test('collector rejects cross-origin, wrong-method, malformed and oversized requests without logging', async () => {
+  const logged = [];
+  const log = row => logged.push(row);
+  assert.equal((await collectEvent(new Request(origin + '/api/events'), log)).status, 405);
+  assert.equal((await collectEvent(request(event, {headers: {origin: 'https://example.com', 'content-type': 'application/json'}}), log)).status, 403);
+  assert.equal((await collectEvent(request(event, {headers: {origin, 'content-type': 'application/json', 'sec-fetch-site': 'cross-site'}}), log)).status, 403);
+  assert.equal((await collectEvent(request(event, {headers: {'content-type': 'application/json'}}), log)).status, 403);
+  assert.equal((await collectEvent(new Request(origin + '/api/events?private=data', {method: 'POST', headers: {origin}, body: '{}'}), log)).status, 403);
+  assert.equal((await collectEvent(request(event, {headers: {origin, 'content-type': 'text/plain'}}), log)).status, 415);
+  assert.equal((await collectEvent(request(null, {body: '{broken'}), log)).status, 400);
+  assert.equal((await collectEvent(request(null, {body: 'x'.repeat(2049)}), log)).status, 413);
+  const stream = new ReadableStream({start(controller) {
+    controller.enqueue(new TextEncoder().encode('x'.repeat(2049))); controller.close();
+  }});
+  assert.equal((await collectEvent(request(null, {body: stream, duplex: 'half'}), log)).status, 413);
+  assert.deepEqual(logged, []);
+});
+
+test('production Worker routes real POST requests to the collector and leaves static assets alone', async t => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const modules = ['index.mjs', 'events.mjs', 'event-catalog.mjs'].map(file => ({
+    type: 'ESModule', path: path.join(root, 'worker', file),
+    contents: readFileSync(path.join(root, 'worker', file), 'utf8')
+  }));
+  let assetCalls = 0;
+  const runtime = new Miniflare(convertV4MiniflareOptions({rootPath: root, cf: false,
+    telemetry: {enabled: false}, workers: [{name: 'event-test', compatibilityDate: '2026-12-03', modules,
+      serviceBindings: {ASSETS: () => { assetCalls++; return new RuntimeResponse('static'); }}
+    }]
+  }));
+  t.after(() => runtime.dispose());
+  const worker = await runtime.getWorker('event-test');
+  // Miniflare's local transport accepts local Origin values. The collector's
+  // production-origin cases are exercised directly above without that proxy.
+  const localOrigin = 'http://localhost';
+  const response = await worker.fetch(localOrigin + '/api/events', {method: 'POST',
+    headers: {origin: localOrigin, 'content-type': 'application/json'}, body: JSON.stringify(event)});
+  assert.equal(response.status, 204);
+  assert.equal(assetCalls, 0);
+  assert.equal((await worker.fetch(origin + '/api/events')).status, 405);
+  assert.equal(await (await worker.fetch(origin + '/lahja-teinille/')).text(), 'static');
+  assert.equal(assetCalls, 1);
+});

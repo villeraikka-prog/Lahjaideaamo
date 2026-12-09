@@ -19,6 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="/teen-guide.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,10 +73,11 @@
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
   <!-- site-header -->
-  <main class="wrap guide-main" id="sisalto" tabindex="-1">
+  <main class="wrap guide-main teen-guide" id="sisalto" tabindex="-1">
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><a href="../lahja-teinille/">Lahja teinille</a><span aria-hidden="true">/</span><span aria-current="page">Lahja teinipojalle</span></nav>
     <header class="guide-hero">
       <h1>Lahja teinipojalle</h1>
+      <p class="guide-intro">Mihin nuori käyttää vapaa-aikansa: rakenteluun, peleihin, urheiluun vai kavereihin? Aloita siitä, mitä hän jo tekee. Alta löydät 13–17-vuotiaan lahjat iän mukaan.</p>
       <p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Ostoksesta voi kertyä Lahjaideaamolle palkkio.</p>
       <p class="guide-date">Päivitetty <time datetime="2026-12-09">9.12.2026</time></p>
     </header>
@@ -88,17 +90,38 @@
     </section>
     <div class="guide-content">
       <article>
-        <p class="guide-intro">Teinipojalta saa harvoin pitkää toivelistaa. Vastaus ”en mä tiedä” ei kuitenkaan tarkoita, ettei mikään kelpaa. Katso, mihin hän käyttää vapaa-aikansa: pelaako, urheileeko vai hengaileeko kavereiden kanssa. Lahja osuu, kun se liittyy johonkin, mitä hän jo tekee.</p>
         <nav class="guide-jumps" aria-label="Oppaan osiot"><a href="#13">13-vuotiaalle</a><a href="#14">14-vuotiaalle</a><a href="#15">15-vuotiaalle</a><a href="#16">16-vuotiaalle</a><a href="#17">17-vuotiaalle</a><a href="#joulu">Jouluksi</a></nav>
         <h2 id="13">Mitä lahjaksi 13-vuotiaalle pojalle?</h2>
-        <p>13-vuotias on usein vielä innoissaan rakentelusta ja keräilystä, vaikka ei sitä ääneen myöntäisi. Lahja, jonka voi koota tai asettaa hyllyyn, on turvallinen valinta.</p>
+        <p>Rakentelusta kiinnostuneelle sopii sarja, jonka aihe innostaa ja vaikeustaso tuntuu omalta. Avaruudesta pitävälle LEGO Creator -astronautti on 9 vuotta täyttäneille tarkoitettu vaihtoehto; pelifanille voi valita jotakin hänen tutusta pelistään.</p>
         <dl class="guide-list">
           <dt>Alle 20 €</dt><dd>Lompakko tai avaimenperä lempipelin tai -sarjan hahmolla. Ensimmäinen oma lompakko on tässä iässä yllättävän tervetullut.</dd>
           <dt>20–50 €</dt><dd>Rakennussarja hänen lempipelistään tai avaruusaiheinen setti. Kokoaminen vie illan, ja valmis malli jää huoneeseen.</dd>
           <dt>Yli 50 €</dt><dd>Kokeilukerta harrastukseen, josta hän on puhunut, kuten kiipeily, karting tai sähly. Kysy vanhemmilta, mitä on jo kokeiltu.</dd>
         </dl>
-        <!-- gift-offer: sonic -->
+        <div class="guide-shop-offer" data-guide-offer="astro" data-idea-id="askartelu-astro" data-price-checked="2026-12-03">
+          <img src="/tuote-tt-astro.webp" width="640" height="500" loading="lazy" decoding="async" alt="LEGO Creator 31152 -astronautti">
+          <div><p class="guide-offer-price"><strong>LEGO Creator 31152 -astronautti</strong><span>42,90 €</span></p><p>Avaruudesta pitävälle rakentajalle: LEGO Creator 31152 sopii 9 vuotta täyttäneille. Samoista palikoista voi rakentaa astronautin ja kaksi muuta vaihtoehtoista mallia, yhden kerrallaan.</p><p class="guide-offer-action"><a href="https://tc.tradetracker.net/?c=10451&amp;m=12&amp;a=525413&amp;r=opas-astro&amp;u=%2Ftuote%2Flego-creator-31152-astronautti-avaruudessa%2F" rel="sponsored" referrerpolicy="origin">Katso lahja – Lelut24 (mainoslinkki)</a></p><small>Hinta tarkistettu 3.12.2026.</small></div>
+        </div>
         <!-- gift-offer: korttitasku -->
+        <section class="teen-finder" aria-labelledby="lisaa-teinilahjoja">
+          <div class="teen-finder-copy"><h2 id="lisaa-teinilahjoja">Katso lisää lahjoja teinille</h2><p>Saaja on valmiina. Valitse budjetti ja halutessasi kiinnostuksen kohde.</p></div>
+          <form class="teen-finder-form" action="/#tulokset" method="get" data-guide-finder aria-label="Rajaa teinilahjoja">
+            <input type="hidden" name="saaja" value="teini">
+            <input type="hidden" name="opas" value="lahja-teinipojalle">
+            <label for="opas-budjetti">Budjetti
+              <select id="opas-budjetti" name="budjetti">
+                <optgroup label="Enimmäisbudjetti"><option value="50" selected>Alle 50 €</option></optgroup>
+                <optgroup label="Hintaluokat"><option value="15">Alle 15 €</option><option value="35">15–35 €</option><option value="75">36–75 €</option><option value="150">76–150 €</option><option value="300">Yli 150 €</option></optgroup>
+              </select>
+            </label>
+            <label for="opas-aihe">Kiinnostus (valinnainen)
+              <select id="opas-aihe" name="aihe">
+                <option value="yllata">Kaikki kiinnostukset</option><option value="pelaaminen">Videopelit</option><option value="askartelu">Käsillä tekeminen</option><option value="musiikki">Musiikki</option><option value="liikunta">Liikunta ja treeni</option><option value="kirjat">Kirjat</option><option value="vaatteet">Vaatteet ja tyyli</option><option value="kauneus">Kauneus</option><option value="lautapelit">Lautapelit</option><option value="elamykset">Elämykset</option><option value="retkeily">Retkeily</option><option value="ruoka">Kokkaus</option><option value="lemmikit">Lemmikit</option><option value="korut">Korut ja kivet</option><option value="koti">Sisustus ja kotiteatteri</option><option value="kalastus">Kalastus</option><option value="puutarha">Puutarha</option><option value="kahvi">Kahvi ja tee</option>
+              </select>
+            </label>
+            <button type="submit">Näytä ideat teinille</button>
+          </form>
+        </section>
         <h2 id="14">Mitä lahjaksi 14-vuotiaalle pojalle?</h2>
         <p>14-vuotiaalle kaverit ovat jo tärkeämpiä kuin perheen yhteiset menot. Lahja, johon saa ottaa kaverin mukaan, toimii paremmin kuin tavara.</p>
         <dl class="guide-list">
@@ -119,10 +142,13 @@
         <p>16-vuotiaalla on usein jo kesätyö, ajokorttihaaveet ja oma tyyli. Kysy suoraan, mitä hän tarvitsee, tai anna osuus isompaan hankintaan.</p>
         <ul>
           <li>Osuus ajokorttiin, mopoon tai kevariin.</li>
-          <li>Karaokemikrofoni tai kaiutin kaveri-iltoihin.</li>
+          <li>Kahden pelaajan pakopeli koti-iltaan, jos nuori pitää pulmista ja kauhutarinoista.</li>
           <li>Treenikortti salille, jos hän on alkanut käydä siellä.</li>
         </ul>
-        <!-- gift-offer: mikrofoni -->
+        <div class="guide-shop-offer" data-guide-offer="horror" data-idea-id="lautapelit-horror" data-price-checked="2026-12-03">
+          <img src="/tuote-tt-horror.webp" width="640" height="500" loading="lazy" decoding="async" alt="Escape Room Horror kahdelle">
+          <div><p class="guide-offer-price"><strong>Escape Room Horror kahdelle</strong><span>21,90 €</span></p><p>Kaksi noin tunnin kauhupakopeliä kahdelle 16 vuotta täyttäneelle. Sopii, kun molemmat nauttivat kauhusta ja aikarajalla ratkottavista pulmista.</p><p class="guide-offer-action"><a href="https://affiliates.mulletoi.com/c?c=13482&amp;m=12&amp;a=525413&amp;r=opas-horror&amp;u=%2Fproduct%2F27367%2Fescape-room-horror-pakohuonepeli" rel="sponsored" referrerpolicy="origin">Katso lahja – Mulletoi (mainoslinkki)</a></p><small>Hinta tarkistettu 3.12.2026.</small></div>
+        </div>
         <h2 id="17">Mitä lahjaksi 17-vuotiaalle pojalle?</h2>
         <p>17-vuotias on melkein aikuinen, ja lahjankin voi valita sen mukaan. Hyödyllinen lahja ilahduttaa nyt enemmän kuin pari vuotta sitten.</p>
         <dl class="guide-list">
