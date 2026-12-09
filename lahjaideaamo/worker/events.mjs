@@ -1,0 +1,81 @@
+import {eventIdeaIds} from './event-catalog.mjs';
+
+const pages = new Set(['/', '/lahja-teinille/', '/joululahja-teinille/', '/lahja-teinipojalle/']);
+const guideSlugs = new Set([...pages].filter(page => page !== '/').map(page => page.slice(1, -1)));
+const ideas = new Set(eventIdeaIds);
+const names = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+  'gift_save', 'gift_remove', 'favorites_share']);
+const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
+  'recipient', 'interest', 'budget', 'type', 'today', 'matched_count', 'shown_count', 'reason']);
+const enums = {
+  surface: new Set(['guide', 'finder', 'favorites']),
+  placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites']),
+  recipient: new Set(['', 'teini', 'lapsi', 'ystava', 'kumppani', 'vanhempi', 'tyokaveri']),
+  interest: new Set(['yllata', 'retkeily', 'ruoka', 'musiikki', 'kirjat', 'puutarha', 'korut', 'pelaaminen',
+    'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
+  type: new Set(['', 'esine', 'elamys', 'syotava', 'aineeton', 'itse', 'kortti']),
+  reason: new Set(['load', 'filter', 'recovery', 'history', 'shuffle', 'more']),
+  budget: new Set([15, 35, 50, 75, 150, 300])
+};
+const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_remove']);
+
+export function validEvent(event) {
+  if (!event || Array.isArray(event) || typeof event !== 'object' ||
+      Object.keys(event).some(key => !fields.has(key)) || event.version !== 1 ||
+      !names.has(event.name) || !pages.has(event.page) || !enums.surface.has(event.surface)) return false;
+  if ('source_guide' in event && !guideSlugs.has(event.source_guide)) return false;
+  if ('idea_id' in event && !ideas.has(event.idea_id)) return false;
+  if (itemEvents.has(event.name) && !ideas.has(event.idea_id)) return false;
+  for (const [key, options] of Object.entries(enums)) {
+    if (key in event && !options.has(event[key])) return false;
+  }
+  for (const key of ['matched_count', 'shown_count']) {
+    if (key in event && (!Number.isInteger(event[key]) || event[key] < 0 || event[key] > 1000)) return false;
+  }
+  if ('today' in event && typeof event.today !== 'boolean') return false;
+  if (event.name === 'finder_results' && (!Number.isInteger(event.matched_count) ||
+      !Number.isInteger(event.shown_count) || !enums.reason.has(event.reason))) return false;
+  if (event.name === 'guide_finder_open' && (event.recipient !== 'teini' ||
+      !enums.budget.has(event.budget) || !enums.interest.has(event.interest))) return false;
+  return true;
+}
+
+const respond = status => new Response(null, {status, headers: {
+  'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'allow': 'POST'
+}});
+
+export async function collectEvent(request, log = event => console.log(event)) {
+  if (request.method !== 'POST') return respond(405);
+  const url = new URL(request.url);
+  if (url.search || request.headers.get('origin') !== url.origin ||
+      (request.headers.has('sec-fetch-site') && request.headers.get('sec-fetch-site') !== 'same-origin')) return respond(403);
+  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return respond(415);
+  if (Number(request.headers.get('content-length')) > 2048) return respond(413);
+  // Bound streamed bodies too; Content-Length is optional and not trusted.
+  const reader = request.body?.getReader();
+  if (!reader) return respond(400);
+  const chunks = [];
+  let bytes = 0;
+  try {
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > 2048) {
+        await reader.cancel();
+        return respond(413);
+      }
+      chunks.push(value);
+    }
+    const buffer = new Uint8Array(bytes);
+    let offset = 0;
+    for (const chunk of chunks) { buffer.set(chunk, offset); offset += chunk.byteLength; }
+    const event = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(buffer));
+    if (!validEvent(event)) return respond(400);
+    // Only the validated event is logged, never headers, URLs or the raw body.
+    log({message: 'lahjaideaamo_event', ...event});
+    return respond(204);
+  } catch {
+    return respond(400);
+  }
+}

@@ -1354,7 +1354,7 @@
       : canStore ? 'Suosikkisi säilyvät tässä selaimessa. Kopioi linkki, kun haluat jakaa nämä ideat tai avata ne toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
     favoritesList.innerHTML = ids.map(id => {
       const idea = ideasById.get(id);
-      return '<li>' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
+      return '<li data-idea-id="' + idea.id + '">' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
         '<p>' + idea.text + '</p>' +
         (idea.unavailableSince ? '<p class="saved-catalog-status">Ei enää lahjavalitsimen valikoimassa</p>' : '') +
         ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
@@ -1371,6 +1371,7 @@
     }
     copyFavorites.textContent = 'Kopioi listan linkki';
     favoritesFallback.hidden = true;
+    window.LahjaEvents?.observe();
   }
 
   function refreshFavoriteViews(focusFrom = document.activeElement) {
@@ -1394,6 +1395,7 @@
   function toggleSaved(event) {
     const button = event.target.closest('button[data-idea]');
     if (!button) return;
+    const saveSurface = button.closest?.('#favorites-list') ? 'favorites' : 'finder';
     const idea = ideasById.get(button.dataset.idea);
     const saved = !savedIds.includes(idea.id);
     pendingFavoriteChanges.set(idea.id, saved);
@@ -1409,6 +1411,9 @@
     }
     refreshFavoriteViews(button);
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
+    window.LahjaEvents?.track(saved ? 'gift_save' : 'gift_remove', {
+      idea_id: idea.id, surface: saveSurface
+    });
   }
 
   window.addEventListener('storage', event => {
@@ -1459,7 +1464,8 @@
     [/pelihiiri|pelikonsoli|peli-ilta|ohjain/i, 'ohjain'], [/muki|kahvi|teehetki|aamiainen/i, 'kuppi'],
     [/vene|kajakki|melonta/i, 'vene'], [/viehe|uistin/i, 'vieheet'], [/kela/i, 'kela'],
     [/neulo|neule|lankaa|huivi/i, 'lanka'], [/savi|keramiik|askartelu|painanta/i, 'tyopoyta'],
-    [/kirja|lukemiseen/i, 'kirjat'], [/kaulakoru|riipus/i, 'riipus'], [/peli|nopp/i, 'noppapeli'],
+    [/kangaskassi|kirjailtu/i, 'laukku'],
+    [/kirja(?!il)|lukemiseen/i, 'kirjat'], [/kaulakoru|riipus/i, 'riipus'], [/peli|nopp/i, 'noppapeli'],
     [/retki|teltta|mökki|polku/i, 'rantapolku'], [/maust|keitti|kokk/i, 'keittio']
   ];
   function ideaKind(idea) {
@@ -1478,29 +1484,33 @@
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
     const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
+    // The verified Terra Mini offer has no stored product photo. Use an existing
+    // earring example with an explicit label, never a necklace or a claimed match.
+    const illustration = !idea.image && idea.id === 'korut-3' ? {
+      src: '/tuote-tt-roihu.webp',
+      caption: 'Esimerkkikuva korvakoruista',
+      alt: 'Esimerkkikuva: puiset korvakorut. Kuvassa ei ole linkin Terra Mini -mallia.'
+    } : null;
     const servicePhoto = Boolean(idea.image) && idea.link?.matchType === 'service';
-    const productPhoto = !servicePhoto && (Boolean(idea.image) || key.startsWith('tuote-'));
+    const productPhoto = !illustration && !servicePhoto && (Boolean(idea.image) || key.startsWith('tuote-'));
     const illustrativeLink = idea.link?.matchType && idea.link.matchType !== 'exact';
-    const caption = ((idea.image && idea.imageCaption) || (servicePhoto ? 'Kuva palvelusta' :
+    const caption = (illustration?.caption || (idea.image && idea.imageCaption) || (servicePhoto ? 'Kuva palvelusta' :
       productPhoto && !illustrativeLink ? 'Tuotekuva' : 'Kuvituskuva'))
       .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    // Match the rendered card widths; keep the original photograph for large/high-DPR displays.
-    const responsivePhotos = {
-      'tuote-qa-helsieni': [360, 640, 900],
-      'kortti-rantapolku': [320, 506], 'kortti-keittio': [320, 506],
-      'kortti-kirjat': [320, 412], 'kortti-kuppi': [320, 412]
-    };
-    const widths = !idea.image && responsivePhotos[photo];
+    // Explicit catalogue images and older illustrations share the same delivery
+    // data as guide images. Saved thumbnails request the smallest source as well.
+    const originalSrc = idea.image || illustration?.src || '/' + photo + '.webp';
+    const delivery = window.GIFT_IMAGE_VARIANTS?.[originalSrc];
     const sizes = !linkImage ? '66px' : productPhoto
       ? '(max-width: 600px) calc(100vw - 86px), (max-width: 760px) calc((100vw - 56px) / 2 - 38px), (max-width: 1050px) calc((100vw - 104px) / 2 - 38px), (max-width: 1200px) calc((100vw - 128px) / 4 - 38px), (max-width: 1360px) calc((100vw - 146px) / 4 - 38px), 266px'
       : '(max-width: 600px) calc(100vw - 42px), (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 4 - 2px), (max-width: 1360px) calc((100vw - 146px) / 4 - 2px), 302px';
-    const responsive = widths ? ' srcset="' + widths.map((width, index) => '/' + photo +
-      (index === widths.length - 1 ? '' : index === 0 ? '-small' : '-medium') + '.webp ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
-    const imageSrc = (idea.image || '/' + photo + '.webp').replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+    const responsive = delivery ? ' srcset="' + delivery.variants.map(([width, url]) => url + ' ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
+    const imageSrc = (delivery ? (linkImage ? delivery.src : delivery.variants[0][1]) : originalSrc).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
     const fallbackPhoto = key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo;
     const fallback = idea.image ? ' data-fallback-src="/' + fallbackPhoto + '.webp"' : '';
-    const imageAlt = (idea.imageAlt || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback + ' width="506" height="405" loading="lazy" alt="' + imageAlt + '">';
+    const imageAlt = (illustration?.alt || idea.imageAlt || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback +
+      ' width="' + (delivery?.width || 506) + '" height="' + (delivery?.height || 405) + '" loading="lazy" decoding="async" alt="' + imageAlt + '">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '"' + affiliateReferrerPolicy(idea.link.url) + ' ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
@@ -1534,8 +1544,9 @@
   grid.addEventListener('error', hideBrokenPhoto, true);
   favoritesList.addEventListener('error', hideBrokenPhoto, true);
 
-  function render() {
+  function render(reason = 'load') {
     const {interest, budget, recipient, today, type} = selection;
+    window.LahjaEvents?.setFinderContext(selection);
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
     const firstIdeas = targeted.slice(0, categoryLimit);
@@ -1575,7 +1586,7 @@
       const firstLabel = pickedForRecipient ? 'Poiminta ' + recipientLabels[recipient] : '';
       const flag = isSurprise ? 'Yllätysidea' : isLead ? firstLabel : '';
       const cardStyle = isSurprise ? ' result-card--surprise' : isLead ? ' result-card--lead' : '';
-      return '<article data-kind="' + idea.types[0] + '" class="result-card' + cardStyle + '">' + media.html +
+      return '<article data-idea-id="' + idea.id + '" data-kind="' + idea.types[0] + '" class="result-card' + cardStyle + '">' + media.html +
         '<div class="result-copy">' +
           (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3>' +
@@ -1623,6 +1634,11 @@
     copyButton.textContent = copyLabel;
     copyFallback.hidden = true;
     status.textContent = '';
+    window.LahjaEvents?.track('finder_results', {
+      surface: 'finder', recipient, interest, budget, type, today,
+      matched_count: strictCount, shown_count: lastSelection.length, reason
+    });
+    window.LahjaEvents?.observe();
     return surprise;
   }
 
@@ -1639,7 +1655,7 @@
     }
   }
 
-  function updateFilters() {
+  function updateFilters(reason = 'filter') {
     const data = new FormData(form);
     selection = {
       interest: data.get('interest'), budget: Number(data.get('budget')),
@@ -1648,7 +1664,7 @@
     rotation = 0;
     expandedCount = 0;
     showTypeCounts();
-    render();
+    render(reason === 'recovery' ? 'recovery' : 'filter');
     const url = selectionUrl();
     url.hash = 'tulokset';
     history.replaceState(null, '', url);
@@ -1671,7 +1687,7 @@
     typeFilter.value = next.type;
     todayFilter.checked = next.today;
     form.elements.budget.value = String(next.budget);
-    updateFilters();
+    updateFilters('recovery');
     title.focus();
   });
 
@@ -1679,7 +1695,7 @@
     const {targeted, other} = ideaPools(selection);
     const count = selection.interest === 'yllata' ? other.length : surpriseChoices(other, targeted.slice(0, categoryLimit)).length;
     rotation = (rotation + (selection.interest === 'yllata' && count > categoryLimit + 1 ? categoryLimit + 1 : 1)) % count;
-    const surprise = render();
+    const surprise = render('shuffle');
     history.replaceState(null, '', selectionUrl());
     renderedSearch = location.search;
     status.textContent = selection.interest !== 'yllata' && surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
@@ -1688,7 +1704,7 @@
   moreButton.addEventListener('click', () => {
     const previousCount = lastSelection.length;
     expandedCount = previousCount + 3;
-    render();
+    render('more');
     history.replaceState(null, '', selectionUrl());
     renderedSearch = location.search;
     grid.querySelectorAll('h3')[previousCount]?.focus();
@@ -1699,6 +1715,9 @@
   async function copyContent(text, button, label, liveStatus, fallback, field) {
     try {
       await navigator.clipboard.writeText(text);
+      if (button === copyFavorites) window.LahjaEvents?.track('favorites_share', {
+        surface: 'favorites', shown_count: (sharedIds.length ? sharedIds : savedIds).length
+      });
       fallback.hidden = true;
       button.textContent = label;
       liveStatus.textContent = label;
@@ -1772,7 +1791,7 @@
     sharedIds = validIds((params.get('ideat') || '').split(','));
     favoritesOpened = location.hash === '#suosikit';
     renderFavorites();
-    render();
+    render(initial ? 'load' : 'history');
     extraFilters.open = selection.today || Boolean(selection.type);
     showTypeCounts();
     for (const button of document.querySelectorAll('[data-filter]')) {

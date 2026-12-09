@@ -1,0 +1,332 @@
+[
+  {
+    "source": "gift-placeholder-yleinen-1-3.jpg",
+    "sourceBytes": 281303,
+    "sourceSha256": "8fe9e1b1286cccf9581c4e43b911c0e94869c43349cde3d37bb1a682e912164e",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-yleinen-1-3-320.webp",
+        "bytes": 23752
+      },
+      {
+        "file": "responsive-gift-placeholder-yleinen-1-3-640.webp",
+        "bytes": 81896
+      },
+      {
+        "file": "responsive-gift-placeholder-yleinen-1-3-960.webp",
+        "bytes": 162944
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-yleinen-2-2.png",
+    "sourceBytes": 700545,
+    "sourceSha256": "a315c9f032a4f9fcb879de0f05a0f33c038b726f4d84f2aa37be5b7c0b9344a3",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-yleinen-2-2-320.webp",
+        "bytes": 22398
+      },
+      {
+        "file": "responsive-gift-placeholder-yleinen-2-2-600.webp",
+        "bytes": 89666
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-yleinen-3-6.jpg",
+    "sourceBytes": 609601,
+    "sourceSha256": "705854385e58cbf5552ca091f0e752f682c9c58ca51e4ac0534a91a5fb5e05db",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-yleinen-3-6-320.webp",
+        "bytes": 33950
+      },
+      {
+        "file": "responsive-gift-placeholder-yleinen-3-6-640.webp",
+        "bytes": 119996
+      },
+      {
+        "file": "responsive-gift-placeholder-yleinen-3-6-960.webp",
+        "bytes": 230334
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-kirjat-3.webp",
+    "sourceBytes": 274518,
+    "sourceSha256": "4a942c5797b3601d823220a0df4d61852a308439262017cd02a2e5387d947145",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-kirjat-3-320.webp",
+        "bytes": 18358
+      },
+      {
+        "file": "responsive-gift-placeholder-kirjat-3-640.webp",
+        "bytes": 50856
+      },
+      {
+        "file": "responsive-gift-placeholder-kirjat-3-960.webp",
+        "bytes": 92714
+      }
+    ]
+  },
+  {
+    "source": "tuote-utenu-ikkunalintulauta.jpg",
+    "sourceBytes": 467016,
+    "sourceSha256": "4ff00e18382a40c370a6124448592b09b754ce591114f03cf53bc537a67756ad",
+    "variants": [
+      {
+        "file": "responsive-tuote-utenu-ikkunalintulauta-320.webp",
+        "bytes": 2562
+      },
+      {
+        "file": "responsive-tuote-utenu-ikkunalintulauta-640.webp",
+        "bytes": 6450
+      },
+      {
+        "file": "responsive-tuote-utenu-ikkunalintulauta-960.webp",
+        "bytes": 10732
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-korut-7.jpg",
+    "sourceBytes": 267442,
+    "sourceSha256": "e23b1c9b6b50ddb487d21d057350b45b9dea6d763b89461314aea487dcaa4dc3",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-korut-7-320.webp",
+        "bytes": 25180
+      },
+      {
+        "file": "responsive-gift-placeholder-korut-7-640.webp",
+        "bytes": 83110
+      },
+      {
+        "file": "responsive-gift-placeholder-korut-7-960.webp",
+        "bytes": 158900
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-liikunta-lisa-3.png",
+    "sourceBytes": 612173,
+    "sourceSha256": "dfc64ea5c67d2660ee4e29da3300701a11b1f1c7e144791f159f19fb3626f0bc",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-liikunta-lisa-3-320.webp",
+        "bytes": 7706
+      },
+      {
+        "file": "responsive-gift-placeholder-liikunta-lisa-3-640.webp",
+        "bytes": 18160
+      },
+      {
+        "file": "responsive-gift-placeholder-liikunta-lisa-3-960.webp",
+        "bytes": 31066
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-lautapelit-pelipoyta.png",
+    "sourceBytes": 577246,
+    "sourceSha256": "07b502fd2655c618c931751face829a27e03fa0b232fb6a62d4974999aa4b4ab",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-lautapelit-pelipoyta-320.webp",
+        "bytes": 21152
+      },
+      {
+        "file": "responsive-gift-placeholder-lautapelit-pelipoyta-600.webp",
+        "bytes": 62362
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-koti-lisa-5.jpg",
+    "sourceBytes": 475362,
+    "sourceSha256": "40694ffe81554b8e484446028376d1d2e0e4a14bd0098a759daf419b9128a658",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-koti-lisa-5-320.webp",
+        "bytes": 28934
+      },
+      {
+        "file": "responsive-gift-placeholder-koti-lisa-5-640.webp",
+        "bytes": 87556
+      },
+      {
+        "file": "responsive-gift-placeholder-koti-lisa-5-960.webp",
+        "bytes": 153698
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-elamykset-4.jpg",
+    "sourceBytes": 390847,
+    "sourceSha256": "0a1278dc71482a8b04e01534c805c92d992eba8ae52a88530fe27535d05bd7eb",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-elamykset-4-320.webp",
+        "bytes": 5448
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-4-640.webp",
+        "bytes": 14874
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-4-960.webp",
+        "bytes": 25822
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-elamykset-lisa-0.jpg",
+    "sourceBytes": 816639,
+    "sourceSha256": "064d57480dedc0ab0d8f56c3443f5133b5c67d377c7aeb6b6f356221dffaff2e",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-0-320.webp",
+        "bytes": 16244
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-0-640.webp",
+        "bytes": 50300
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-0-960.webp",
+        "bytes": 92698
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-elamykset-lisa-2.jpg",
+    "sourceBytes": 331712,
+    "sourceSha256": "41e002dca822d770aeff669b355c0f1643f6ffa2167729331533f1da1e1ac062",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-2-320.webp",
+        "bytes": 19122
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-2-600.webp",
+        "bytes": 57402
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-elamykset-lisa-4.webp",
+    "sourceBytes": 302372,
+    "sourceSha256": "1b9f92f6c4a1cbcac426a7e581bddc1e439295d97660de0454c0c2d06a357447",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-4-320.webp",
+        "bytes": 18748
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-4-640.webp",
+        "bytes": 52952
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-4-960.webp",
+        "bytes": 102804
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-elamykset-lisa-7.webp",
+    "sourceBytes": 396516,
+    "sourceSha256": "18e7718cc5f96975784ebcf62259b970b8225d3d8abc31c7b9c33c20b3a2c700",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-7-320.webp",
+        "bytes": 13768
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-7-640.webp",
+        "bytes": 47248
+      },
+      {
+        "file": "responsive-gift-placeholder-elamykset-lisa-7-960.webp",
+        "bytes": 96562
+      }
+    ]
+  },
+  {
+    "source": "tuote-matkapojat-kiitos-katri-helena.png",
+    "sourceBytes": 1751292,
+    "sourceSha256": "7f58c8d76ba4fa5f1defb3450e385125eda56bd01425c30eeb5ce7fb58a47b3e",
+    "variants": [
+      {
+        "file": "responsive-tuote-matkapojat-kiitos-katri-helena-320.webp",
+        "bytes": 10846
+      },
+      {
+        "file": "responsive-tuote-matkapojat-kiitos-katri-helena-640.webp",
+        "bytes": 34784
+      },
+      {
+        "file": "responsive-tuote-matkapojat-kiitos-katri-helena-960.webp",
+        "bytes": 66062
+      }
+    ]
+  },
+  {
+    "source": "tuote-panda-joulupaketti.png",
+    "sourceBytes": 1343825,
+    "sourceSha256": "19d389a45994e259974d87e96a3ef62cd722317b8cec1920c8f27a498da8d513",
+    "variants": [
+      {
+        "file": "responsive-tuote-panda-joulupaketti-320.webp",
+        "bytes": 21040
+      },
+      {
+        "file": "responsive-tuote-panda-joulupaketti-640.webp",
+        "bytes": 67928
+      },
+      {
+        "file": "responsive-tuote-panda-joulupaketti-960.webp",
+        "bytes": 137314
+      }
+    ]
+  },
+  {
+    "source": "tuote-younameit-grillaussetti.png",
+    "sourceBytes": 511082,
+    "sourceSha256": "0489459b614c202d5f8b3e048a1ddeb54033324071452e162ec0cf1c1851cc77",
+    "variants": [
+      {
+        "file": "responsive-tuote-younameit-grillaussetti-320.webp",
+        "bytes": 9272
+      },
+      {
+        "file": "responsive-tuote-younameit-grillaussetti-640.webp",
+        "bytes": 25324
+      },
+      {
+        "file": "responsive-tuote-younameit-grillaussetti-700.webp",
+        "bytes": 29288
+      }
+    ]
+  },
+  {
+    "source": "opas-younameit-kakkulapiosetti.png",
+    "sourceBytes": 276319,
+    "sourceSha256": "8882858dc5bb1d22f86c2821a956bddadefceeeed95b101d42ce346867d0fb9f",
+    "variants": [
+      {
+        "file": "responsive-opas-younameit-kakkulapiosetti-320.webp",
+        "bytes": 14638
+      },
+      {
+        "file": "responsive-opas-younameit-kakkulapiosetti-640.webp",
+        "bytes": 39304
+      },
+      {
+        "file": "responsive-opas-younameit-kakkulapiosetti-700.webp",
+        "bytes": 49670
+      }
+    ]
+  }
+]

@@ -12,6 +12,8 @@ import { publicationPlan } from '../lib/blog-publication-gate.mjs';
 import { fillGiftOffers } from './gift-offers.mjs';
 import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
+import { writeEventCatalog } from './event-catalog.mjs';
+import { fillResponsiveImages } from './responsive-images.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
@@ -109,13 +111,18 @@ if (cloudflare) {
         if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
         if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
+        const eventPages = ['', 'lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle'];
+        if (eventPages.some(slug => path === join(output, slug, 'index.html')) && !html.includes('site-events.js')) {
+          assets += '  <script defer src="/site-events.js"></script>\n';
+        }
         // All pages use this single face resource; start it before the CSS dependency chain.
         if (!html.includes('href="/manrope-variable-latin.woff2"')) assets += '  <link rel="preload" href="/manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin>\n';
         if (path !== join(output, 'index.html') && !html.includes('/nordic-editorial.css')) assets += '  <link rel="stylesheet" href="/nordic-editorial.css">\n';
         html = html.replace(/(<meta name="theme-color" content=")[^"]+("\s*\/?>)/, '$1#fafbf7$2');
-        await writeFile(path, html.replace('</head>', assets + '</head>'));
+        await writeFile(path, fillResponsiveImages(html.replace('</head>', assets + '</head>')));
       }
     }
   }
 }
+await writeEventCatalog(root, output);
 console.log('Built ' + generated.size + ' blog pages and the existing Lahjaideaamo site.');

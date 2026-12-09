@@ -8,6 +8,10 @@ import {Miniflare, convertV4MiniflareOptions, Response as RuntimeResponse} from 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const workerPath = path.join(root, 'worker/index.mjs');
 const workerSource = readFileSync(workerPath, 'utf8');
+const eventModules = ['events.mjs', 'event-catalog.mjs'].map(file => ({
+  type: 'ESModule', path: path.join(root, 'worker', file),
+  contents: readFileSync(path.join(root, 'worker', file), 'utf8')
+}));
 const expiresAt = '2027-01-23T00:00:00+02:00';
 const deadline = Date.parse(expiresAt);
 const origin = 'https://lahjaideaamo.fi';
@@ -70,14 +74,14 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
               const now = Number(await (await env.QA_CLOCK.fetch('https://clock.invalid/')).text());
               return serveTimedGuide(request, env, now);
             }};`},
-          {type: 'ESModule', path: workerPath, contents: workerSource}
+          {type: 'ESModule', path: workerPath, contents: workerSource}, ...eventModules
         ],
         serviceBindings: {ASSETS: assets, QA_CLOCK: () => new RuntimeResponse(String(fixture.now))}
       },
       {
         name: 'timed-guide-production',
         compatibilityDate: '2026-12-03',
-        modules: [{type: 'ESModule', path: workerPath, contents: workerSource}],
+        modules: [{type: 'ESModule', path: workerPath, contents: workerSource}, ...eventModules],
         serviceBindings: {ASSETS: assets}
       }
     ]

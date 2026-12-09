@@ -1,3 +1,5 @@
+import {collectEvent} from './events.mjs';
+
 const timedGuidePaths = new Set([
   '/aineeton-joululahja',
   '/aineeton-joululahja/',
@@ -49,6 +51,7 @@ export async function serveTimedGuide(request, env, now = Date.now()) {
 
 export default {
   fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/events') return collectEvent(request);
     return serveTimedGuide(request, env);
   }
 };
