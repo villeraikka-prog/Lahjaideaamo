@@ -876,8 +876,11 @@
     return [...ideas.slice(start), ...ideas.slice(0, start)];
   }
 
-  const merchantName = name => String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/^www\./, '').replace(/\.(?:fi|com|de|eu|net|co\.uk)\/?$/, '').replace(/[^a-z0-9]/g, '');
+  const merchantName = name => {
+    const key = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/^www\./, '').replace(/\.(?:fi|com|de|eu|net|co\.uk)\/?$/, '').replace(/[^a-z0-9]/g, '');
+    return key === 'havuwatches' ? 'havu' : key;
+  };
   function merchantDomain(link) {
     try {
       let destination = new URL(link.url);
@@ -972,7 +975,7 @@
     const theme = themedIdeas[interest];
     if (theme) {
       const byGift = variedFirst(ranked(theme), idea => giftFamilies.get(idea.id) || idea.id);
-      const targeted = diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]);
+      const targeted = curatedFirst(diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]), idea => idea.types[0], categoryLimit, recipient);
       const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
       const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
         .filter(idea => !destinations.has(originalDestination(idea)));
@@ -1092,9 +1095,99 @@
     return [...first, ...remaining];
   }
 
-  function discoveryOrder(pool, offset) {
+  const giftQuality = typeof window !== 'undefined' ? window.GIFT_QUALITY_MAP || {} : {};
+  const hasGiftQuality = Object.keys(giftQuality).length > 0;
+  const curationCache = new Map();
+  // Editorial scores describe the whole gift, including personal/DIY ideas.
+  // They never change eligibility, prices, links, IDs or the set behind Show more.
+  function curatedFirst(ordered, groupBy, visibleCount = categoryLimit, recipient = '') {
+    if (ordered.length < categoryLimit || !hasGiftQuality) return ordered;
+    const cacheKey = recipient + ':' + visibleCount + ':' + ordered.map(idea => idea.id + '/' + groupBy(idea)).join('|');
+    if (curationCache.has(cacheKey)) return curationCache.get(cacheKey);
+    const details = ordered.map((idea, index) => {
+      const review = giftQuality[idea.id];
+      const score = Number.isInteger(review?.score) && review.score >= 1 && review.score <= 5 ? review.score : 3;
+      const personal = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && isChildPick(idea));
+      // A context-dependent gift has its context when explicitly curated for
+      // this recipient. Routine 1–2-point gifts do not receive this preference.
+      return {idea, index, score, preference: score === 3 && personal ? 4 : Math.min(4, score),
+        family: review?.family || giftFamilies.get(idea.id) || idea.id,
+        concept: review?.concept || giftFamilies.get(idea.id) || idea.id,
+        legacy: giftFamilies.get(idea.id) || idea.id, shop: merchantKey(idea), group: groupBy(idea)};
+    });
+    const axes = ['family', 'concept', 'legacy', 'shop', 'group'];
+    const diversity = items => axes.map(key => new Set(items.map(item => item[key]).filter(Boolean)).size);
+    const baseline = details.slice(0, categoryLimit);
+    const floors = diversity(baseline);
+    const visibleFloors = diversity(details.slice(0, visibleCount));
+    const minScore = Math.min(...baseline.map(item => item.score));
+    const totalScore = baseline.reduce((sum, item) => sum + item.score, 0);
+    const metrics = items => {
+      const counts = diversity(items);
+      return {counts, weak: items.filter(item => item.score <= 2).length,
+        min: Math.min(...items.map(item => item.score)), preference: Math.min(...items.map(item => item.preference)),
+        sum: items.reduce((sum, item) => sum + item.score, 0)};
+    };
+    // Prefer no weak gift, then three strong gifts, then more distinct choices.
+    // Treat 4 and 5 alike for tie-breaking so rotating equally good gifts works.
+    const value = m => [-m.weak, m.preference, m.counts[0], m.counts[3], m.counts[1], m.counts[4]];
+    const better = (a, b) => {
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i];
+      return false;
+    };
+    let best = baseline;
+    let bestMetrics = metrics(best);
+    let bestValue = value(bestMetrics);
+    let fourth = details[categoryLimit];
+    const availableDiversity = diversity(details);
+    const upper = [0, [...details].sort((a, b) => b.preference - a.preference)[2].preference,
+      ...[0, 3, 1, 4].map(axis => Math.min(categoryLimit, availableDiversity[axis]))];
+    // An optimistic bound rules out whole branches before allocating sets.
+    // Adding more cards cannot reduce a partial weak count or raise its minimum.
+    const canBeat = (weak, minimum) => better([-weak, Math.min(upper[1], minimum), ...upper.slice(2)], bestValue);
+    // Only three principal cards are planned. An optional fourth must preserve
+    // the existing visible shop/topic diversity; there is no four-card search.
+    function fourthFor(items) {
+      if (visibleCount <= categoryLimit || details.length <= categoryLimit) return null;
+      const options = details.filter(candidate => !items.includes(candidate) && diversity([...items, candidate])
+        .every((count, axis) => count >= visibleFloors[axis]));
+      return options.find(candidate => candidate.score >= 4) || options.find(candidate => candidate.score >= 3) || options[0];
+    }
+    const candidates = details.filter(item => item.score >= minScore);
+    search: for (let a = 0; a < candidates.length - 2 && better(upper, bestValue); a++) {
+      const x = candidates[a], xWeak = Number(x.score <= 2);
+      if (!canBeat(xWeak, x.preference)) continue;
+      for (let b = a + 1; b < candidates.length - 1; b++) {
+        const y = candidates[b], pairWeak = xWeak + Number(y.score <= 2), pairMin = Math.min(x.preference, y.preference);
+        if (!canBeat(pairWeak, pairMin)) continue;
+        for (let c = b + 1; c < candidates.length; c++) {
+          const z = candidates[c];
+          if (x.score + y.score + z.score < totalScore || !canBeat(pairWeak + Number(z.score <= 2), Math.min(pairMin, z.preference))) continue;
+          const items = [x, y, z], m = metrics(items), nextValue = value(m);
+          if (m.min < minScore || m.weak > bestMetrics.weak || !better(nextValue, bestValue) ||
+            !m.counts.every((count, axis) => count >= floors[axis])) continue;
+          const extra = fourthFor(items);
+          if (visibleCount > categoryLimit && details.length > categoryLimit && !extra) continue;
+          best = items; bestMetrics = m; bestValue = nextValue; fourth = extra;
+          if (!better(upper, bestValue)) break search;
+        }
+      }
+    }
+    if (visibleCount > categoryLimit) fourth = fourthFor(best) || fourth;
+    best = [...best].sort((a, b) => b.preference - a.preference || a.index - b.index);
+    const first = [...best.map(item => item.idea)];
+    if (visibleCount > categoryLimit && fourth) first.push(fourth.idea);
+    const picked = new Set(first);
+    const result = [...first, ...ordered.filter(idea => !picked.has(idea))];
+    // Bound memory during long browsing sessions; repeated filter counts reuse work.
+    if (curationCache.size >= 48) curationCache.delete(curationCache.keys().next().value);
+    curationCache.set(cacheKey, result);
+    return result;
+  }
+
+  function discoveryOrder(pool, offset, recipient = '') {
     const topic = idea => idea.id.split('-')[0];
-    return diverseFirst(variedFirst(rotateIdeas(pool, offset), topic, categoryLimit + 1), categoryLimit + 1, topic);
+    return curatedFirst(diverseFirst(variedFirst(rotateIdeas(pool, offset), topic, categoryLimit + 1), categoryLimit + 1, topic), topic, categoryLimit + 1, recipient);
   }
 
   function surpriseChoices(ideas, mainIdeas) {
@@ -1386,7 +1479,7 @@
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
     const firstIdeas = targeted.slice(0, categoryLimit);
-    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, firstIdeas), rotation) : discoveryOrder(other, rotation);
+    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, firstIdeas), rotation) : discoveryOrder(other, rotation, recipient);
     const surprise = hasCategory
       ? (targeted.length >= categoryLimit ? alternatives[0] : undefined)
       : alternatives[categoryLimit];
