@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
 
@@ -36,6 +37,33 @@ test('shopping-option links use an affiliate route with a sponsored disclosure',
       if (!/^https?:/.test(href)) continue;
       assert.match(link.attribs.rel || '', /\bsponsored\b/, file + ': ' + href);
       assert.match(href, /trackmytarget\.com|kaalimato\.com\/\?a=|[?&](?:tag|awinaffid)=|[?&]a=525413\b/, file + ': ' + href);
+    }
+  }
+});
+
+test('Takeads guide links retain the issued CPA destination and the approved site origin', () => {
+  const additions = createRequire(import.meta.url)('../idea-affiliate-links.js');
+  const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
+  const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';
+  const dogGuide = pages.find(page => page.file === 'lahja-koiranomistajalle/index.html');
+  assert.ok(dogGuide.nodes.some(node => node.name === 'a' && node.attribs.href === issuedLink));
+  assert.ok(dogGuide.nodes.some(node => node.name === 'img' && node.attribs.src === '/tuote-yoursurprise-kuvamuki.webp' && /esimerkki/.test(node.attribs.alt)));
+  for (const {file, nodes} of pages) for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\/tatrck\.com\//.test(node.attribs?.href || ''))) {
+    assert.ok(issuedLinks.has(link.attribs.href), file);
+    assert.equal(link.attribs.referrerpolicy, 'origin', file);
+    assert.match(link.attribs.rel || '', /\bsponsored\b/, file);
+    assert.doesNotMatch(link.attribs.rel || '', /\bnoreferrer\b/, file);
+  }
+  for (const [file, ids] of Object.entries({
+    'aineeton-lahja/index.html': ['elamykset-1', 'elamykset-lisa-6'],
+    'lahja-kalastajalle/index.html': ['kalastus-7'],
+    'lahja-kahdelle/index.html': ['elamykset-premium-1'],
+    'lahja-urheilijalle/index.html': ['liikunta-lisa-7']
+  })) {
+    const guide = pages.find(page => page.file === file);
+    for (const id of ids) {
+      assert.ok(guide.nodes.some(node => node.name === 'a' && node.attribs.href === additions[id].url), file + ': ' + id);
+      assert.ok(guide.nodes.some(node => node.name === 'img' && node.attribs.src === additions[id].image && node.attribs.alt), file + ': ' + id);
     }
   }
 });

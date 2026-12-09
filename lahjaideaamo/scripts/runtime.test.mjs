@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {parseDocument} from 'htmlparser2';
 import {finderOptions} from './finder-options.mjs';
 
 const appSource = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
@@ -407,6 +408,42 @@ test('exact product enrichment uses the verified image and price without changin
   assert.match(recipient.get('#favorites-list').innerHTML, /Usva-laukku: testikauppa/);
 });
 
+test('Takeads keeps the approved origin referrer on product-image and CTA links in results, favorites and shared lists', async () => {
+  const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';
+  const walk = node => [node, ...(node.children || []).flatMap(walk)];
+  const inspectLinks = (html, expectedCount) => {
+    const nodes = walk(parseDocument(html));
+    const links = nodes.filter(node => node.name === 'a' && node.attribs?.href === issuedLink);
+    assert.equal(links.length, expectedCount);
+    for (const link of links) {
+      assert.equal(link.attribs.referrerpolicy, 'origin');
+      assert.match(link.attribs.rel, /\bsponsored\b/);
+      assert.doesNotMatch(link.attribs.rel, /\bnoreferrer\b/);
+    }
+    const photo = nodes.find(node => node.name === 'img' && node.attribs.src === '/tuote-yoursurprise-kuvamuki.webp');
+    assert.ok(photo, 'The same verified mug image appears in every view');
+    assert.match(photo.attribs.alt, /esimerkki lemmikin ja perheen kuvilla/);
+    return {nodes, links};
+  };
+
+  const page = boot({query: '?aihe=lemmikit&budjetti=15&tyyppi=esine&maara=50#tulokset'});
+  assert.ok(page.state().lastSelection.includes('lemmikit-3'));
+  const result = inspectLinks(page.get('#idea-results').innerHTML, 2);
+  assert.equal(result.links.filter(link => walk(link).some(node => node.name === 'img')).length, 1);
+  await page.save('lemmikit-3');
+  await page.save('kirjat-4');
+  inspectLinks(page.get('#favorites-list').innerHTML, 1);
+  await page.get('#copy-favorites').emit('click');
+  await new Promise(resolve => setImmediate(resolve));
+  const sharedUrl = new URL(page.copied.at(-1));
+  const recipient = boot({query: sharedUrl.search + sharedUrl.hash});
+  assert.deepEqual(recipient.state().sharedIds, ['lemmikit-3', 'kirjat-4']);
+  const shared = inspectLinks(recipient.get('#favorites-list').innerHTML, 1);
+  const unrelated = shared.nodes.filter(node => node.name === 'a' && /^https:\/\//.test(node.attribs.href) && node.attribs.href !== issuedLink);
+  assert.ok(unrelated.length, 'The shared list also exercises an existing affiliate network');
+  for (const link of unrelated) assert.equal(link.attribs.referrerpolicy, undefined);
+});
+
 test('a newly linked service displays its current merchant and corrected package details', () => {
   const affiliateAdditions = {
     'liikunta-boulderointi': {
@@ -424,6 +461,49 @@ test('a newly linked service displays its current merchant and corrected package
   assert.match(saved, /25,00 €/);
   assert.match(saved, /Riihimäki, vuokrakengät sisältyvät/);
   assert.doesNotMatch(saved, /Kalasataman|36 €/);
+});
+
+test('a whole service renders its from-price and safely labelled photo in results and shared lists, then labels any fallback as illustration', async () => {
+  const photo = 'https://images.example.test/bouldering.jpg';
+  const imageAlt = 'Kiipeilijät "seinällä" & <kiipeilyhallissa>';
+  const imageCaption = 'Kuva retkeltä: <GetYourGuide> & ystävät';
+  const affiliateAdditions = {
+    'liikunta-boulderointi': {
+      url: 'https://affiliate.example.test/bouldering', label: 'Boulderointi – Testikauppa',
+      sponsored: true, checked: true, matchType: 'service', priceScope: 'whole-gift',
+      price: 25, priceFrom: true, checkedOn: '9.12.2026', image: photo, imageAlt, imageCaption
+    }
+  };
+  const page = boot({query: '?aihe=liikunta&budjetti=35&maara=50&ideat=liikunta-boulderointi#tulokset', affiliateAdditions});
+  const walk = node => [node, ...(node.children || []).flatMap(walk)];
+  for (const selector of ['#idea-results', '#favorites-list']) {
+    const html = page.get(selector).innerHTML;
+    const nodes = walk(parseDocument(html));
+    const img = nodes.find(node => node.name === 'img' && node.attribs.src === photo);
+    assert.ok(img, selector);
+    assert.equal(img.attribs.alt, imageAlt);
+    assert.doesNotMatch(img.attribs.class, /card-photo--product/);
+    const media = img.parent.name === 'a' ? img.parent.parent : img.parent;
+    const caption = media.children.find(node => node.attribs?.class === 'photo-caption');
+    assert.equal(caption.children.map(node => node.data || '').join(''), imageCaption);
+    assert.equal(caption.children.length, 1, 'A supplied caption is text, never HTML');
+    assert.match(html, /alkaen 25,00 €/);
+
+    const liveCaption = {textContent: imageCaption};
+    const liveImage = {alt: imageAlt, dataset: {fallbackSrc: img.attribs['data-fallback-src']},
+      matches: name => name === 'img.card-photo',
+      closest: () => ({querySelector: () => liveCaption}),
+      removeAttribute() {}, classList: {remove() {}}};
+    await page.get(selector).emit('error', {target: liveImage});
+    assert.equal(liveImage.src, img.attribs['data-fallback-src']);
+    assert.equal(liveImage.alt, '');
+    assert.equal(liveCaption.textContent, 'Kuvituskuva');
+  }
+  const noPhoto = boot({query: '?ideat=liikunta-boulderointi#suosikit', affiliateAdditions: {
+    'liikunta-boulderointi': {...affiliateAdditions['liikunta-boulderointi'], image: undefined}
+  }}).get('#favorites-list').innerHTML;
+  assert.match(noPhoto, /Kuvituskuva/);
+  assert.doesNotMatch(noPhoto, /Kuva retkeltä|Kuva palvelusta/);
 });
 
 test('merchant image errors use a labelled local illustration once before hiding media in results and favorites', async () => {
@@ -465,6 +545,7 @@ test('merchant image errors use a labelled local illustration once before hiding
     const sourceAssignments = [];
     let source = merchantImage;
     const img = {
+      alt: 'Verified merchant product photo',
       dataset: {fallbackSrc: fallback},
       matches: name => name === 'img.card-photo' && imageClasses.has('card-photo'),
       closest: name => name === '.card-media' ? media : null,
@@ -476,6 +557,7 @@ test('merchant image errors use a labelled local illustration once before hiding
 
     await container.emit('error', {target: img});
     assert.equal(img.src, fallback);
+    assert.equal(img.alt, '', 'An illustration must not retain the failed product photo description');
     assert.equal(Object.hasOwn(img.dataset, 'fallbackSrc'), false);
     assert.equal(attributes.has('srcset'), false);
     assert.equal(attributes.has('sizes'), false);

@@ -102,6 +102,25 @@ test('published additions target existing unlinked IDs and verified network chan
         assert.equal(url.searchParams.get('tt'), '25224_12_525413_', id);
         assert.ok(url.searchParams.get('r').startsWith('/harrastukset-ja-vapaa-aika/'), id);
       }
+    } else if (offer.network === 'Takeads') {
+      const programs = {
+        '171816': {path: '/h/0Hu30_ch0fye', host: 'yoursurprise.fi'},
+        '126455': {path: '/h/0Hu30_ch0Utt', host: 'getyourguide.com'},
+        '161519': {path: '/h/0Hu30_ch0dRl', host: 'klook.com'},
+        '173196': {path: '/h/0Hu30_ch0gIC', host: 'hobbyhall.fi'},
+        '128498': {path: '/h/0Hu30_ch0VNo', host: 'royaldesign.fi'}
+      };
+      const program = programs[offer.programId];
+      assert.ok(program, id);
+      assert.equal(url.hostname, 'tatrck.com', id);
+      assert.equal(url.pathname, program.path, id);
+      assert.equal(url.searchParams.get('model'), 'cpa', id);
+      assert.equal(url.searchParams.get('s'), id, id);
+      const target = new URL(url.searchParams.get('url'));
+      assert.equal(target.protocol, 'https:', id);
+      assert.equal(target.hostname.replace(/^www\./, ''), program.host, id);
+      if (id === 'lemmikit-3') assert.equal(target.pathname, '/juoma-astiat/kuvamukit/valkoinen-muki', id);
+      else assert.ok(target.href.includes(offer.sourceSKU), id);
     } else {
       assert.equal(url.searchParams.get('as'), '2135692721', id);
       assert.equal(url.searchParams.get('t'), '2', id);
@@ -155,7 +174,7 @@ test('Circlewise fills eight existing gifts with accurate prices, photos and phy
   assert.deepEqual(circlewise.map(([id]) => id).sort(), [...Object.keys(exactPrices), ...categories].sort());
   assert.equal(ideasById.size, 419);
 
-  const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => offer.network !== 'Circlewise'));
+  const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => !['Circlewise', 'Takeads'].includes(offer.network)));
   assert.equal(Object.keys(earlierAdditions).length, 221);
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   for (const [id, idea] of prior.ideasById) {
@@ -187,6 +206,77 @@ test('Circlewise fills eight existing gifts with accurate prices, photos and phy
   assert.doesNotMatch(artwork.title + ' ' + artwork.text, /sisustusneuvonta|konsultaatio/i);
   assert.ok(ideaPools({interest: 'koti', budget: 75, type: 'esine'}).targeted.some(idea => idea.id === artwork.id));
   assert.ok(!ideaPools({interest: 'koti', budget: 75, type: 'elamys'}).targeted.some(idea => idea.id === artwork.id));
+});
+
+test('Takeads fills existing gifts and preserves all earlier destinations', () => {
+  const sandbox = {};
+  vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
+  const entries = Object.entries(sandbox.additions);
+  assert.deepEqual(entries.filter(([, offer]) => offer.network === 'Takeads').map(([id]) => id).sort(), ['lemmikit-3', 'elamykset-lisa-6', 'elamykset-premium-1', 'kalastus-7', 'liikunta-lisa-7', 'elamykset-1', 'korut-rumpu', 'koti-lisa-6'].sort());
+  const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => offer.network !== 'Takeads'));
+  assert.equal(Object.keys(earlierAdditions).length, 229);
+  const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
+  assert.equal(prior.ideasById.size, 419);
+  assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
+  const earlierLinked = [...prior.ideasById.values()].filter(idea => idea.link);
+  assert.equal(earlierLinked.length, 312);
+  for (const idea of earlierLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
+  assert.equal([...ideasById.values()].filter(idea => idea.link).length, 320);
+
+  const mug = ideasById.get('lemmikit-3');
+  assert.equal(prior.ideasById.get(mug.id).link, undefined);
+  assert.equal(mug.title, 'Kuvamuki oman lemmikin kuvalla');
+  assert.doesNotMatch(mug.title + ' ' + mug.text + ' ' + mug.note, /avaimenperä/i);
+  assert.equal(mug.link.shop, 'YourSurprise');
+  assert.equal(mug.link.matchType, 'exact');
+  assert.equal(mug.maxPrice, 11.69);
+  assert.equal(mug.quote.price, 11.69);
+  assert.equal(mug.quote.checked, '9.12.2026');
+  assert.deepEqual([...mug.types], ['esine']);
+  assert.equal(mug.mode, undefined);
+  assert.equal(mug.image, '/tuote-yoursurprise-kuvamuki.webp');
+  assert.ok(existsSync(new URL('..' + mug.image, import.meta.url)));
+  assert.match(mug.imageAlt, /esimerkki/);
+  assert.match(mug.note, /325 ml/);
+  assert.ok(ideaPools({interest: 'lemmikit', budget: 15, type: 'esine'}).targeted.some(idea => idea.id === mug.id));
+  assert.ok(!ideaPools({interest: 'lemmikit', budget: 35, type: 'esine'}).targeted.some(idea => idea.id === mug.id));
+  assert.ok(!ideaPools({interest: 'lemmikit', budget: 15, today: true}).targeted.some(idea => idea.id === mug.id));
+});
+
+test('Takeads prices the stated participants and keeps a platter component separate from the gift budget', () => {
+  for (const [id, price, shop] of [
+    ['elamykset-lisa-6', 107, 'GetYourGuide'], ['elamykset-premium-1', 328, 'GetYourGuide'],
+    ['kalastus-7', 89, 'GetYourGuide'], ['liikunta-lisa-7', 69, 'GetYourGuide'],
+    ['elamykset-1', 10, 'Klook']
+  ]) {
+    const idea = ideasById.get(id);
+    assert.equal(idea.link.shop, shop, id);
+    assert.equal(idea.link.matchType, 'service', id);
+    assert.equal(idea.maxPrice, price, id);
+    assert.equal(idea.quote.price, price, id);
+    assert.match(idea.price, /^alkaen /, id);
+    assert.ok(existsSync(new URL('..' + idea.image, import.meta.url)), id);
+    assert.match(idea.imageCaption, /esittelykuva/, id);
+    assert.equal(idea.mode, undefined, id);
+  }
+  const husky = ideasById.get('elamykset-premium-1');
+  assert.match(husky.note, /kahdelle aikuiselle/);
+  assert.ok(!ideaPools({interest: 'elamykset', budget: 150}).targeted.some(idea => idea.id === husky.id));
+  assert.ok(ideaPools({interest: 'elamykset', budget: 300}).targeted.some(idea => idea.id === husky.id));
+  assert.equal(ideasById.get('liikunta-lisa-7').minAge, 10);
+
+  const rock = ideasById.get('korut-rumpu');
+  assert.equal(rock.maxPrice, 106.57);
+  assert.match(rock.note, /Hioma-aineet ja hiottavat kivet hankitaan erikseen/);
+  assert.ok(existsSync(new URL('..' + rock.image, import.meta.url)));
+  const platter = ideasById.get('koti-lisa-6');
+  assert.equal(platter.link.matchType, 'supplies');
+  assert.equal(platter.maxPrice, baseline.ideasById.get(platter.id).maxPrice);
+  assert.equal(platter.price, 'Vati 99,50 € + juustot');
+  assert.equal(platter.quote, baseline.ideasById.get(platter.id).quote);
+  assert.match(platter.link.label, /^Lahjan osa:/);
+  assert.match(platter.note, /Juustot eivät sisälly/);
+  assert.equal(platter.image, undefined);
 });
 
 test('all original active ideas remain selectable and results respect the selected theme and budget', () => {
@@ -248,7 +338,7 @@ test('affiliate additions preserve existing links and identity, and only verifie
     'retkeily-0': {...verified, matchType: 'supplies', price: 999, image: '/wrong-material.jpg'},
     'ruoka-5': {...verified, matchType: 'service', price: 2, image: '/wrong-service.jpg'},
     'koti-5': {...verified, matchType: 'service', priceScope: 'whole-gift', price: 250,
-      image: '/wrong-service.jpg', noteOverride: 'Kaksi paikkaa, materiaalit sisältyvät.', minAge: 18},
+      noteOverride: 'Kaksi paikkaa, materiaalit sisältyvät.', minAge: 18},
     'vaatteet-usva': {...verified, matchType: 'exact', price: 42.5, image: 'https://images.example.test/usva.jpg'},
     'kirjat-4': {...verified, matchType: 'exact', price: 999},
     'musiikki-0': {...verified, matchType: 'category', checked: false},
@@ -294,6 +384,48 @@ test('affiliate additions preserve existing links and identity, and only verifie
   assert.ok(sharedDestinationIds.includes('vaatteet-usva'));
 });
 
+
+test('a verified whole service may have a from-price and its own photo while components keep their original estimate and illustration', () => {
+  const id = 'koti-5';
+  const original = baseline.ideasById.get(id);
+  const offer = {url: 'https://affiliate.example.test/workshop', label: 'Keramiikkapaja – Testikauppa',
+    sponsored: true, checked: true, matchType: 'service', priceScope: 'whole-gift',
+    price: 125, priceFrom: true, checkedOn: '9.12.2026', image: 'https://images.example.test/workshop.jpg',
+    imageAlt: 'Osallistujat muovailevat savea', imageCaption: 'Kuva työpajasta: Testikauppa'};
+  const withOffer = correction => loadFinder([offersSource,
+    'const ideaAffiliateLinks = ' + JSON.stringify({[id]: {...offer, ...correction}}) + ';', appSource].join('\n'));
+  const finder = withOffer({});
+  const service = finder.ideasById.get(id);
+  assert.equal(service.price, 'alkaen 125,00 €');
+  assert.equal(service.maxPrice, 125);
+  assert.equal(service.quote.price, 125);
+  assert.equal(service.image, offer.image);
+  assert.equal(service.imageAlt, offer.imageAlt);
+  assert.equal(service.imageCaption, offer.imageCaption);
+  assert.ok(finder.ideaPools({interest: 'koti', budget: 150}).targeted.some(idea => idea.id === id));
+  assert.ok(!finder.ideaPools({interest: 'koti', budget: 75}).targeted.some(idea => idea.id === id));
+  assert.equal(withOffer({image: '/workshop.webp'}).ideasById.get(id).image, '/workshop.webp');
+  for (const priceFrom of [undefined, false, 'true']) {
+    assert.equal(withOffer({priceFrom}).ideasById.get(id).price, '125,00 €');
+  }
+  for (const correction of [{priceScope: undefined}, {priceScope: 'component'}, {checkedOn: undefined}]) {
+    const component = withOffer(correction).ideasById.get(id);
+    assert.equal(component.price, original.price);
+    assert.equal(component.image, original.image);
+    assert.equal(component.imageAlt, undefined);
+    assert.equal(component.imageCaption, undefined);
+  }
+  for (const correction of [
+    {matchType: 'category'}, {matchType: 'supplies'}, {image: 'javascript:alert(1)'},
+    {image: '//images.example.test/workshop.jpg'}, {image: 'http://images.example.test/workshop.jpg'},
+    {image: undefined}, {checkedOn: '   '}
+  ]) {
+    const idea = withOffer(correction).ideasById.get(id);
+    assert.equal(idea.image, original.image);
+    assert.equal(idea.imageAlt, undefined);
+    assert.equal(idea.imageCaption, undefined);
+  }
+});
 
 test('only verified exact offers can apply a nonempty list of known gift types', () => {
   const original = baseline.ideasById.get('koti-7');

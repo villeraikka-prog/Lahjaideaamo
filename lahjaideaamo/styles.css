@@ -459,6 +459,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Keep the whole product or magazine cover in view, including on narrow cards. */
 .card-photo.card-photo--product { object-fit: contain; background: #fff; }
+.card-photo[src="/elamys-nuuksio-melonta.webp"],
+.guide-shop-offer img[src="/elamys-nuuksio-melonta.webp"] { object-position: center 78%; }
 .guide-shop-offer {
   display: grid;
   grid-template-columns: clamp(5rem, 19%, 9rem) minmax(0, 1fr);
