@@ -16,6 +16,15 @@
 .voucher-page .voucher-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .voucher-page .voucher-message-help { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .voucher-page .voucher-message-help output { flex-shrink: 0; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.voucher-page .voucher-export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.voucher-page .voucher-export-actions button { min-height: 44px; margin: 0; }
+.voucher-page .voucher-secondary { padding: .65rem .9rem; border: 1px solid #b7bed1; border-radius: 9px; color: var(--ink); background: #fff; }
+.voucher-page .voucher-secondary:hover { border-color: var(--accent); background: #f2f1fc; }
+.voucher-page .voucher-export-actions button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.voucher-page .voucher-export-actions button[aria-disabled="true"] { cursor: wait; opacity: .65; }
+.voucher-page #voucher-export-status { font-weight: 600; }
+.voucher-page #voucher-export-status[data-state="error"] { color: #943b38; }
+.voucher-page :is(#voucher-export-status, #voucher-preset-status):empty { margin: 0; }
 
 /* The downloads work without JavaScript; choosing an editor theme is progressive. */
 .voucher-page .voucher-templates { margin-bottom: 2rem; }
@@ -80,6 +89,26 @@
 .voucher-page .voucher-preview.is-compact dd { font-size: 2.5cqw; }
 .voucher-page .voucher-preview.is-multiline .voucher-message { font-size: 2.145cqw; line-height: 1.25; }
 
+/* Measured line breaks and sizes are shared with PDF/PNG. They scale together
+   on screen; the print values remain in physical millimetres. */
+.voucher-page .guide-main .voucher-preview.has-fitted-text :is(.voucher-gift, .voucher-message, dd) {
+  font-size: var(--voucher-text-screen);
+  line-height: var(--voucher-text-leading);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.voucher-page .voucher-preview .voucher-heading { padding-inline: 10.81081081cqw; }
+.voucher-page .voucher-preview .voucher-heading > p { font-size: 2.38363363cqw; }
+.voucher-page .voucher-preview .voucher-heading h2 { margin-top: 5.4054054cqw; font-size: 7.1509009cqw; }
+.voucher-page .voucher-preview .voucher-card-body { padding: 6.75675676cqw 10.81081081cqw 0; }
+.voucher-page .voucher-preview :is(.voucher-card-label, dt) { font-size: 2.14527027cqw; }
+.voucher-page .voucher-preview .voucher-gift-block { min-height: 20.27027027cqw; }
+.voucher-page .voucher-preview .voucher-card-body .voucher-gift { margin-top: 1.35135135cqw; }
+.voucher-page .voucher-preview .voucher-message { margin-top: 2.09459459cqw; }
+.voucher-page .voucher-preview dl { gap: 8.1081081cqw; min-height: 16.89189189cqw; }
+.voucher-page .voucher-preview dd { margin-top: 1.35135135cqw; }
+.voucher-page .voucher-preview .voucher-signature { padding-inline: 10.81081081cqw; font-size: 1.66854354cqw; }
+
 .voucher-page .voucher-help { max-width: 72ch; }
 .voucher-page .voucher-help a { color: var(--blue); text-underline-offset: 4px; }
 .voucher-page .voucher-use-example { display: block; min-height: 44px; margin-top: .5rem; padding: .45rem .85rem; border: 1px solid currentColor; border-radius: .3rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
@@ -132,4 +161,8 @@
   .voucher-page .voucher-preview.is-compact .voucher-message,
   .voucher-page .voucher-preview.is-compact dd { font-size: 10.5pt; }
   .voucher-page .voucher-preview.is-multiline .voucher-message { font-size: 9pt; }
+  .voucher-page .guide-main .voucher-preview.has-fitted-text :is(.voucher-gift, .voucher-message, dd) {
+    font-size: var(--voucher-text-print);
+    line-height: var(--voucher-text-leading);
+  }
 }

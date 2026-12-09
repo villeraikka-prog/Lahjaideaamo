@@ -1,5 +1,6 @@
 import { editorialAssets, siteHeader, siteFooter } from './site-header.mjs';
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
+import { enhanceCardTexts } from './blog-texts.mjs';
 
 const cover = siteOrigin + '/lahjahetki-jako.jpg';
 const formatDate = new Intl.DateTimeFormat('fi-FI', { dateStyle: 'medium', timeZone: 'Europe/Helsinki' });
@@ -7,7 +8,7 @@ const html = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&l
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const dateLine = date => '<time datetime="' + html(date) + '">' + formatDate.format(new Date(date)) + '</time>';
 
-function page({ title, path, description, content, article }) {
+function page({ title, path, description, content, article, cardTextActions = false }) {
   const canonical = siteOrigin + path;
   const type = article ? 'article' : 'website';
   const image = article?.image ? new URL(article.image, siteOrigin).href : cover;
@@ -41,6 +42,7 @@ function page({ title, path, description, content, article }) {
   <link rel="icon" href="/ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/blog.css">
+  ${cardTextActions ? '<script defer src="/card-texts.js"></script>\n  <script defer src="/blog-texts.js"></script>' : ''}
   ${editorialAssets}
   <script defer src="/web-analytics.js"></script>
   <script type="application/ld+json">${JSON.stringify(breadcrumb).replaceAll('<', '\\u003c')}</script>
@@ -149,10 +151,64 @@ function blogIndex(posts) {
         : featureCard || '<p><a href="/lahjaoppaat/">Selaa lahjaoppaita</a> tai kokeile <a href="/#valitsin">lahjavalitsinta</a>.</p>') });
 }
 
-function blogPost(article, others) {
+// Two next steps chosen for the reader's task. Keep the article's original
+// editorial links as well; future articles do not inherit arbitrary neighbours.
+const nextSteps = new Map([
+  ['keikkalippu-lahjaksi', [
+    ['/musiikinystavalle/', 'Muut lahjat musiikinystävälle'],
+    ['/tulostettava-lahjakortti/?pohja=hetki#voucher-editor', 'Kirjoita oma lahjakortti keikkailtaan']
+  ]],
+  ['yhteislahjan-jarjestaminen', [
+    ['/yhteislahjalaskuri/', 'Laske yhteislahjan osuudet'],
+    ['/tulostettava-lahjakortti/#voucher-editor', 'Kirjoita kortti yhteiselle lahjalle']
+  ]],
+  ['kutsussa-ei-lahjoja', [
+    ['/blog/50-v-kortti/#mita-50-vuotiskorttiin-kirjoitetaan', 'Muotoile henkilökohtainen onnittelu'],
+    ['/blog/onnittelut-80-vuotiaalle-naiselle/#onnittelut-juhlapuheessa', 'Sano onnittelut lyhyessä puheessa']
+  ]],
+  ['koti-ilta-lahjaksi', [
+    ['/lahja-kahdelle/', 'Lisää lahjaideoita kahdelle'],
+    ['/tulostettava-lahjakortti/?pohja=hetki#voucher-editor', 'Tee kutsu yhteiseen iltaan']
+  ]],
+  ['hauska-rahalahja', [
+    ['/yhteislahjalaskuri/', 'Laske rahalahjan osuudet'],
+    ['/blog/yhteislahjan-jarjestaminen/', 'Sovi porukan rahankeruu']
+  ]],
+  ['onnittelut-80-vuotiaalle-naiselle', [
+    ['/merkkipaivalahja/', 'Valitse lahja 80-vuotiaalle'],
+    ['/tulostettava-lahjakortti/?pohja=syntymapaiva#voucher-editor', 'Täytä syntymäpäivän korttipohja']
+  ]],
+  ['50-v-kortti', [
+    ['/50-vuotislahja/', 'Valitse 50-vuotislahja'],
+    ['/tulostettava-lahjakortti/?pohja=syntymapaiva#voucher-editor', 'Täytä syntymäpäivän korttipohja']
+  ]],
+  ['joululahjat-kahteen-osoitteeseen', [
+    ['/blog/mita-korttiin-kun-lahja-myohastyy/', 'Kirjoita tervehdys matkalla olevasta lahjasta'],
+    ['/joululahja-isovanhemmille/#kaukana', 'Lahja kaukana asuville isovanhemmille']
+  ]],
+  ['mita-korttiin-kun-lahja-myohastyy', [
+    ['/tulostettava-lahjakortti/?pohja=joulu#voucher-editor', 'Kirjoita tervehdys joulupohjaan'],
+    ['/viime-hetken-lahja/#tanaan', 'Lahja, jonka voit antaa tänään']
+  ]],
+  ['syntymapaiva-ystavalle-kympilla', [
+    ['/tulostettava-lahjakortti/?pohja=syntymapaiva#voucher-editor', 'Tee kutsu syntymäpäiväiltaan'],
+    ['/lahja-alle-20-euroa/', 'Lisää lahjaideoita alle 20 eurolla']
+  ]],
+  ['mita-vieda-kylaan-kukkien-sijaan', [
+    ['/tuliaiset-kylaan/', 'Valitse tuliainen vierailun mukaan'],
+    ['/blog/kutsussa-ei-lahjoja/', 'Kun kutsussa toivotaan juhlia ilman lahjoja']
+  ]],
+  ['joulurunot-korttiin', [
+    ['/tulostettava-lahjakortti/?pohja=joulu#voucher-editor', 'Täytä jouluinen korttipohja'],
+    ['/joululahjaideat/', 'Valitse joululahja saajan mukaan']
+  ]]
+]);
+
+function blogPost(article) {
   const group = categories.find(([id]) => id === (article.category ?? 'muut'));
-  const related = others.filter(post => post.category === article.category && post.slug !== article.slug).slice(0, 2)
-    .map(post => '<a href="' + blogPath(post.slug) + '">' + html(post.title) + '</a>').join('');
+  const related = (nextSteps.get(article.slug) || [])
+    .map(([href, label]) => '<a href="' + html(href) + '">' + html(label) + '</a>').join('');
+  const enhanced = enhanceCardTexts(article.body, article.slug);
   const imageSource = articleImageSource(article.image);
   const imageSize = heroImageSizes.get(imageSource);
   const sizeAttributes = imageSize ? ` width="${imageSize[0]}" height="${imageSize[1]}"` : '';
@@ -161,15 +217,15 @@ function blogPost(article, others) {
     : '';
   const lead = article.body.match(/^<p\b[^>]*>[\s\S]*?<\/p>/i)?.[0] ?? '';
   return page({
-    path: blogPath(article.slug), title: article.title, description: article.description, article,
+    path: blogPath(article.slug), title: article.title, description: article.description, article, cardTextActions: enhanced.enabled,
     content: `${trail(article)}
     <article class="blog-post">
       <header class="guide-hero"><h1>${html(article.title)}</h1><p class="guide-date"><a href="/blog/#${group[0]}">${group[1]}</a> · ${article.modified ? 'Päivitetty ' + dateLine(article.modified) : 'Julkaistu ' + dateLine(article.date)}</p></header>
       ${lead ? '<div class="blog-lead">' + lead + '</div>' : ''}
       ${image}
-      <div class="blog-prose">${article.body.slice(lead.length)}</div>
+      <div class="blog-prose">${enhanced.body.slice(lead.length)}</div>
     </article>
-    <nav class="blog-post-links" aria-label="Lisää luettavaa">${related}<a href="/blog/">Kaikki artikkelit</a></nav>`
+    <nav class="blog-post-links" aria-label="Seuraavaksi">${related}<a href="/blog/">Kaikki artikkelit</a></nav>`
   });
 }
 
@@ -181,7 +237,7 @@ export function blogPages(posts) {
   for (const article of sorted) {
     const path = blogPath(article.slug);
     if (pages.has(path)) throw new Error('Duplicate article URL: ' + path);
-    pages.set(path, { body: blogPost(article, sorted), date: article.modified ?? article.date });
+    pages.set(path, { body: blogPost(article), date: article.modified ?? article.date });
   }
   return pages;
 }

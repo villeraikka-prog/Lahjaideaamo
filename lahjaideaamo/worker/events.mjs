@@ -1,12 +1,17 @@
-import {eventIdeaIds} from './event-catalog.mjs';
+import {eventIdeaIds, eventCardTexts} from './event-catalog.mjs';
 
-const pages = new Set(['/', '/lahja-teinille/', '/joululahja-teinille/', '/lahja-teinipojalle/']);
-const guideSlugs = new Set([...pages].filter(page => page !== '/').map(page => page.slice(1, -1)));
+const giftPages = new Set(['/', '/lahja-teinille/', '/joululahja-teinille/', '/lahja-teinipojalle/']);
+const voucherPage = '/tulostettava-lahjakortti/';
+const pages = new Set([...giftPages, voucherPage, ...Object.values(eventCardTexts)]);
+const guideSlugs = new Set([...giftPages].filter(page => page !== '/').map(page => page.slice(1, -1)));
 const ideas = new Set(eventIdeaIds);
 const names = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
-  'gift_save', 'gift_remove', 'favorites_share']);
+  'gift_save', 'gift_remove', 'favorites_share', 'voucher_export', 'card_text_copy', 'card_text_open']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
-  'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason']);
+  'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason',
+  'format', 'template', 'snippet_id']);
+const voucherFields = new Set(['version', 'name', 'page', 'surface', 'format', 'template']);
+const cardFields = new Set(['version', 'name', 'page', 'surface', 'snippet_id']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
   placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites']),
@@ -23,7 +28,21 @@ const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_r
 export function validEvent(event) {
   if (!event || Array.isArray(event) || typeof event !== 'object' ||
       Object.keys(event).some(key => !fields.has(key)) || event.version !== 1 ||
-      !names.has(event.name) || !pages.has(event.page) || !enums.surface.has(event.surface)) return false;
+      !names.has(event.name) || !pages.has(event.page)) return false;
+  // Tool events can carry only fixed format/template values or a reviewed public
+  // example ID. A user's card content can never become an accepted field value.
+  if (event.name === 'voucher_export') {
+    return Object.keys(event).every(key => voucherFields.has(key)) && event.page === voucherPage &&
+      event.surface === 'voucher' && ['pdf', 'png'].includes(event.format) &&
+      ['joulu', 'syntymapaiva', 'hetki'].includes(event.template);
+  }
+  if (event.name === 'card_text_copy' || event.name === 'card_text_open') {
+    return Object.keys(event).every(key => cardFields.has(key)) && event.surface === 'article' &&
+      typeof event.snippet_id === 'string' && Object.hasOwn(eventCardTexts, event.snippet_id) &&
+      eventCardTexts[event.snippet_id] === event.page;
+  }
+  if (!giftPages.has(event.page) || !enums.surface.has(event.surface) ||
+      ['format', 'template', 'snippet_id'].some(key => key in event)) return false;
   if ('source_guide' in event && !guideSlugs.has(event.source_guide)) return false;
   if ('idea_id' in event && !ideas.has(event.idea_id)) return false;
   if (itemEvents.has(event.name) && !ideas.has(event.idea_id)) return false;

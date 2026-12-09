@@ -2,7 +2,10 @@
   'use strict';
   const guides = ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle'];
   const page = location.pathname.replace(/index\.html$/, '');
-  if (!['/', ...guides.map(slug => '/' + slug + '/')].includes(page) ||
+  const giftPages = ['/', ...guides.map(slug => '/' + slug + '/')];
+  const articlePages = (window.LahjaCardTexts?.entries || []).map(entry => '/blog/' + entry.article + '/');
+  const voucherPage = '/tulostettava-lahjakortti/';
+  if (![...giftPages, voucherPage, ...articlePages].includes(page) ||
       !['lahjaideaamo.fi', 'localhost', '127.0.0.1'].includes(location.hostname) ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
@@ -10,7 +13,8 @@
   const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
   const events = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
-    'gift_save', 'gift_remove', 'favorites_share']);
+    'gift_save', 'gift_remove', 'favorites_share', 'voucher_export', 'card_text_copy', 'card_text_open']);
+  const cardEvents = new Set(['card_text_copy', 'card_text_open']);
   let finder = {};
   let sent = 0;
   const seen = new Set();
@@ -19,9 +23,20 @@
   function track(name, details = {}) {
     if (!events.has(name) || sent >= 120) return;
     const event = {version: 1, name, page};
-    if (guides.includes(sourceGuide)) event.source_guide = sourceGuide;
-    for (const [key, value] of Object.entries(details)) {
-      if (fields.has(key) && value !== undefined) event[key] = value;
+    if (name === 'voucher_export') {
+      if (page !== voucherPage || !['pdf', 'png'].includes(details.format) ||
+          !['joulu', 'syntymapaiva', 'hetki'].includes(details.template)) return;
+      Object.assign(event, {surface: 'voucher', format: details.format, template: details.template});
+    } else if (cardEvents.has(name)) {
+      const snippet = window.LahjaCardTexts?.get(details.snippet_id);
+      if (!snippet || page !== '/blog/' + snippet.article + '/') return;
+      Object.assign(event, {surface: 'article', snippet_id: snippet.id});
+    } else {
+      if (!giftPages.includes(page)) return;
+      if (guides.includes(sourceGuide)) event.source_guide = sourceGuide;
+      for (const [key, value] of Object.entries(details)) {
+        if (fields.has(key) && value !== undefined) event[key] = value;
+      }
     }
     sent++;
     // No cookies, full referring URLs, visitor IDs or free-text form values.

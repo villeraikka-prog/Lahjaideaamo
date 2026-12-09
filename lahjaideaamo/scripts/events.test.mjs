@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import vm from 'node:vm';
 import {Miniflare, convertV4MiniflareOptions, Response as RuntimeResponse} from 'miniflare';
 import {collectEvent, validEvent} from '../worker/events.mjs';
+import cardTexts from '../card-texts.js';
 
 const origin = 'https://lahjaideaamo.fi';
 const event = {version: 1, name: 'affiliate_click', page: '/lahja-teinille/',
@@ -53,6 +55,89 @@ test('event schema rejects personal text, unknown IDs, query strings and invalid
     {...results, today: 'yes'}, {...results, type: 'unknown'}, {...results, reason: 'user text'},
     {...event, idea_id: undefined}, null, [], 'free text'
   ]) assert.equal(validEvent(bad), false, JSON.stringify(bad));
+});
+
+test('card events accept only reviewed public IDs and fixed export choices on their own pages', async () => {
+  const snippet = cardTexts.entries[0];
+  const copy = {version: 1, name: 'card_text_copy', page: '/blog/' + snippet.article + '/',
+    surface: 'article', snippet_id: snippet.id};
+  const exported = {version: 1, name: 'voucher_export', page: '/tulostettava-lahjakortti/',
+    surface: 'voucher', format: 'pdf', template: 'joulu'};
+  const logged = [];
+  for (const body of [copy, {...copy, name: 'card_text_open'}, exported, {...exported, format: 'png'}]) {
+    assert.equal((await collectEvent(request(body), row => logged.push(row))).status, 204);
+  }
+  assert.equal(logged.length, 4);
+  assert.doesNotMatch(JSON.stringify(logged), new RegExp(snippet.text.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  for (const bad of [
+    {...copy, snippet_id: 'Aino ja Åke'}, {...copy, snippet_id: '__proto__'},
+    {...copy, snippet_id: [snippet.id]}, {...copy, page: '/'},
+    {...copy, page: '/tulostettava-lahjakortti/'}, {...copy, text: snippet.text},
+    {...copy, format: 'pdf'}, {...copy, source_guide: 'lahja-teinille'},
+    {...exported, template: 'Hyvää syntymäpäivää'}, {...exported, format: 'jpg'},
+    {...exported, page: '/'}, {...exported, surface: 'article'},
+    {...exported, name: 'gift_save', idea_id: event.idea_id},
+    {...exported, snippet_id: snippet.id}, {...event, format: 'pdf'},
+    {...event, page: copy.page}, {...event, surface: 'voucher'}
+  ]) assert.equal(validEvent(bad), false, JSON.stringify(bad));
+});
+
+function client({pathname = '/tulostettava-lahjakortti/', search = '?nimi=private&opas=lahja-teinille',
+  hostname = 'lahjaideaamo.fi', privacy = {}} = {}) {
+  const sent = [];
+  const window = {LahjaCardTexts: cardTexts};
+  vm.runInNewContext(readFileSync(new URL('../site-events.js', import.meta.url), 'utf8'), {
+    window, navigator: privacy, location: {pathname, hostname, search}, URLSearchParams,
+    document: {addEventListener() {}, querySelectorAll: () => []},
+    fetch: (url, options) => { sent.push({url, options, event: JSON.parse(options.body)}); return Promise.resolve(); },
+    setTimeout, clearTimeout
+  });
+  return {api: window.LahjaEvents, sent};
+}
+
+test('browser export measurement drops card text, full URLs and unrelated context before sending', () => {
+  const {api, sent} = client();
+  api.track('voucher_export', {surface: 'voucher', format: 'pdf', template: 'hetki',
+    message: 'Aino, tämä on vain sinulle.', recipient: 'Aino', source_guide: 'lahja-teinille',
+    filename: 'Ainon lahja.pdf', url: 'https://lahjaideaamo.fi/?nimi=private'});
+  assert.deepEqual(sent[0].event, {version: 1, name: 'voucher_export', page: '/tulostettava-lahjakortti/',
+    surface: 'voucher', format: 'pdf', template: 'hetki'});
+  assert.equal(sent[0].url, '/api/events');
+  assert.equal(sent[0].options.credentials, 'omit');
+  assert.equal(sent[0].options.referrerPolicy, 'no-referrer');
+  api.track('voucher_export', {format: 'pdf', template: 'Aino'});
+  api.track('gift_save', {surface: 'favorites', idea_id: event.idea_id});
+  assert.equal(sent.length, 1);
+});
+
+test('browser article measurement cannot substitute private text or a different article example', () => {
+  const snippet = cardTexts.entries[0];
+  const different = cardTexts.entries.find(entry => entry.article !== snippet.article);
+  assert.ok(different);
+  const {api, sent} = client({pathname: '/blog/' + snippet.article + '/'});
+  api.track('card_text_copy', {surface: 'article', snippet_id: snippet.id, text: snippet.text});
+  api.track('card_text_open', {snippet_id: snippet.id});
+  assert.deepEqual(sent.map(row => row.event), ['card_text_copy', 'card_text_open'].map(name => ({
+    version: 1, name, page: '/blog/' + snippet.article + '/', surface: 'article', snippet_id: snippet.id
+  })));
+  api.track('card_text_copy', {snippet_id: different.id});
+  api.track('card_text_copy', {snippet_id: 'private message'});
+  api.track('voucher_export', {format: 'png', template: 'joulu'});
+  assert.equal(sent.length, 2);
+});
+
+test('card measurement respects privacy signals, page limits and production host', () => {
+  for (const options of [{privacy: {globalPrivacyControl: true}}, {privacy: {doNotTrack: '1'}},
+    {pathname: '/tietoa/'}, {hostname: 'preview.example.com'}]) {
+    const result = client(options);
+    assert.equal(result.api, undefined);
+    assert.equal(result.sent.length, 0);
+  }
+  const {api, sent} = client({pathname: '/', search: '?opas=lahja-teinille&nimi=private'});
+  api.track('gift_save', {surface: 'finder', idea_id: event.idea_id});
+  assert.equal(sent[0].event.source_guide, 'lahja-teinille');
+  assert.equal(sent[0].event.page, '/');
+  assert.doesNotMatch(sent[0].options.body, /private|nimi/);
 });
 
 test('collector rejects cross-origin, wrong-method, malformed and oversized requests without logging', async () => {

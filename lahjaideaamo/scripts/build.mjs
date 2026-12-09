@@ -15,6 +15,7 @@ import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs'
 import { writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
 import { fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
+import cardTexts from '../card-texts.js';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
@@ -114,7 +115,8 @@ if (cloudflare) {
         if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
         if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
-        const eventPages = ['', 'lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle'];
+        const eventPages = ['', 'lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle',
+          'tulostettava-lahjakortti', ...new Set(cardTexts.entries.map(entry => 'blog/' + entry.article))];
         if (eventPages.some(slug => path === join(output, slug, 'index.html')) && !html.includes('site-events.js')) {
           assets += '  <script defer src="/site-events.js"></script>\n';
         }

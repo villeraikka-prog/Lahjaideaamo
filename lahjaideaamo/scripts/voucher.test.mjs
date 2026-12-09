@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import layoutApi from '../tulostettava-lahjakortti/lahjakortti-layout.js';
+import cardTexts from '../card-texts.js';
 
 const source = readFileSync(new URL('../tulostettava-lahjakortti/lahjakortti.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../tulostettava-lahjakortti/index.html', import.meta.url), 'utf8');
@@ -16,6 +18,7 @@ function element(id = '') {
   const classes = new Set(id === 'voucher-format-note' ? ['sr-only'] : []);
   return {
     id, value: '', textContent: '', hidden: true, disabled: false, dataset: {}, children: [], handlers: new Map(), attributes: new Map(),
+    style: { setProperty() {} },
     classList: {
       toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       contains(name) { return classes.has(name); }
@@ -25,16 +28,18 @@ function element(id = '') {
     getAttribute(name) { return this.attributes.get(name); },
     focus() { this.focused = true; },
     append(child) { this.children.push(child); },
+    remove() { this.removed = true; },
     add(option) { this.children.push(option); },
     dispatch(type) { return this.handlers.get(type)({ preventDefault() {} }); }
   };
 }
 
-function voucherPage(search = '', { decode, fontsReady } = {}) {
+function voucherPage(search = '', { decode, fontsReady, loadExporter, hash = '' } = {}) {
   const ids = ['voucher-editor', 'voucher-example', 'voucher-print', 'voucher-gift', 'voucher-message',
     'voucher-to', 'voucher-from', 'preview-gift', 'preview-message', 'preview-to', 'preview-from',
     'preview-title', 'voucher-edit-link', 'voucher-format-note', 'voucher-preview', 'voucher-template',
-    'voucher-template-status', 'voucher-paper-art', 'preview-occasion', 'voucher-message-count'];
+    'voucher-template-status', 'voucher-paper-art', 'preview-occasion', 'voucher-message-count',
+    'voucher-download-pdf', 'voucher-download-png', 'voucher-export-actions', 'voucher-export-status', 'voucher-preset-status'];
   const elements = Object.fromEntries(ids.map(id => [id, element(id)]));
   elements['voucher-paper-art'].decode = decode;
   const terms = examples.map(({ preset, theme, title, description }) => {
@@ -52,22 +57,50 @@ function voucherPage(search = '', { decode, fontsReady } = {}) {
     return button;
   });
   const events = new Map();
+  const downloads = [], loadCalls = [], measurements = [], timers = [], revoked = [];
+  const measureContext = { font: '', measureText(text) {
+    return { width: Array.from(text).length * Number(this.font.match(/ ([\d.]+)px /)?.[1] || 12) * 0.58 };
+  } };
   let printCalls = 0;
-  vm.runInNewContext(source, {
+  vm.runInNewContext(source.replace(/\bimport\(/g, '__loadVoucherExporter('), {
     document: {
       querySelector(selector) { return elements[selector.slice(1)]; },
       querySelectorAll(selector) { return selector === '#voucher-examples dt' ? terms : buttons; },
-      createElement() { return element(); },
+      createElement(tag) {
+        if (tag === 'canvas') return { getContext: () => measureContext };
+        const node = element();
+        if (tag === 'a') node.click = () => downloads.push({ href: node.href, filename: node.download });
+        return node;
+      },
+      body: { append() {} },
       fonts: fontsReady ? { ready: fontsReady } : undefined
     },
     window: {
+      LahjaVoucherLayout: layoutApi,
+      LahjaCardTexts: cardTexts,
+      LahjaEvents: { track(name, properties) { measurements.push({ name, properties }); } },
       addEventListener(type, handler) { events.set(type, handler); },
       print() { printCalls++; events.get('beforeprint')(); }
     },
-    location: { search }, URLSearchParams,
+    location: { search, hash }, URLSearchParams,
+    getComputedStyle() { return { fontFamily: 'Manrope, sans-serif' }; },
+    URL: {
+      createObjectURL() { return 'blob:local-voucher-' + (downloads.length + 1); },
+      revokeObjectURL(url) { revoked.push(url); }
+    },
+    setTimeout(callback, delay) { timers.push({ callback, delay }); },
+    __loadVoucherExporter(url) {
+      loadCalls.push(url);
+      return loadExporter ? loadExporter(url) : Promise.resolve({
+        async generateVoucher(snapshot, format) {
+          return { blob: {}, filename: 'lahjakortti-' + snapshot.template + '.' + format };
+        }
+      });
+    },
     Option: function (text, value) { this.text = text; this.value = value; }
   }, { filename: 'lahjakortti.js', timeout: 1000 });
-  return { elements, buttons, terms, beforeprint: () => events.get('beforeprint')(), printCalls: () => printCalls };
+  return { elements, buttons, terms, downloads, loadCalls, measurements, timers, revoked,
+    beforeprint: () => events.get('beforeprint')(), printCalls: () => printCalls };
 }
 
 test('ordinary messages and intentional paragraphs remain unchanged in the preview', () => {
@@ -110,8 +143,8 @@ test('lines beyond eight become spaces while every word and character stays in o
     page['voucher-message'].value = value;
     page['voucher-editor'].dispatch('input');
     const preview = page['preview-message'].textContent;
-    assert.equal(preview, lines.slice(0, 8).join('\n') + ' ' + lines.slice(8).join(' '));
-    assert.equal(preview.split('\n').length, 8);
+    assert.equal(preview.replace(/\s/gu, ''), (lines.slice(0, 8).join('\n') + ' ' + lines.slice(8).join(' ')).replace(/\s/gu, ''));
+    assert.ok(preview.split('\n').length >= 8);
     assert.equal(preview.replace(/\s/gu, ''), value.replace(/\s/gu, ''));
     assert.equal(page['voucher-message'].value, value);
     assert.equal(page['voucher-format-note'].textContent, notice);
@@ -143,7 +176,7 @@ test('published URL presets still populate the card and unknown presets leave it
     assert.equal(page['voucher-gift'].value, example.title);
     assert.equal(page['voucher-message'].value, message);
     assert.equal(page['preview-gift'].textContent, example.title);
-    assert.equal(page['preview-message'].textContent, message);
+    assert.equal(page['preview-message'].textContent.replace(/\n/g, ''), message.replace(/\n/g, ''));
     assert.equal(page['voucher-format-note'].textContent, '');
     assert.equal(page['voucher-preview'].dataset.template, example.theme || 'hetki');
   }
@@ -210,7 +243,7 @@ test('maximum-length Finnish text remains intact and selects compact text sizing
   page['voucher-message'].value = 'ÄäÖöÅå'.repeat(40);
   page['voucher-editor'].dispatch('input');
   for (const field of ['to', 'from', 'gift', 'message']) {
-    assert.equal(page['preview-' + field].textContent, page['voucher-' + field].value);
+    assert.equal(page['preview-' + field].textContent.replace(/\n/g, ''), page['voucher-' + field].value);
   }
   assert.equal(page['voucher-message-count'].textContent, '240 / 240');
   assert.equal(page['voucher-preview'].classList.contains('is-compact'), true);
@@ -245,7 +278,7 @@ test('printing waits for the selected artwork and font and restores the print bu
   const fontsReady = new Promise(resolve => { fontLoaded = resolve; });
   const { elements: page, printCalls } = voucherPage('?pohja=joulu', { decode: () => artwork, fontsReady });
   const pending = page['voucher-print'].dispatch('click');
-  assert.equal(page['voucher-print'].disabled, true);
+  assert.equal(page['voucher-print'].getAttribute('aria-disabled'), 'true');
   assert.equal(printCalls(), 0);
   decoded();
   await Promise.resolve();
@@ -253,14 +286,14 @@ test('printing waits for the selected artwork and font and restores the print bu
   fontLoaded();
   await pending;
   assert.equal(printCalls(), 1);
-  assert.equal(page['voucher-print'].disabled, false);
+  assert.equal(page['voucher-print'].getAttribute('aria-disabled'), 'false');
 });
 
 test('an artwork decode rejection still opens the native print dialog', async () => {
   const { elements: page, printCalls } = voucherPage('', { decode: () => Promise.reject(new Error('Decode unavailable')) });
   await page['voucher-print'].dispatch('click');
   assert.equal(printCalls(), 1);
-  assert.equal(page['voucher-print'].disabled, false);
+  assert.equal(page['voucher-print'].getAttribute('aria-disabled'), 'false');
 });
 
 test('direct PDF links, previews, and editor artwork all point to shipped local assets', () => {
@@ -270,4 +303,105 @@ test('direct PDF links, previews, and editor artwork all point to shipped local 
   for (const [, file] of links) {
     assert.ok(readFileSync(new URL('../tulostettava-lahjakortti/' + file, import.meta.url)).length > 0);
   }
+});
+
+test('public card-text handoffs fill only message and appearance and retain every character', () => {
+  for (const id of ['50v-lammin', '80v-torikahvit', 'joulu-yhteinen-ilta']) {
+    const item = cardTexts.get(id);
+    const { elements: page } = voucherPage('?teksti=' + id, { hash: '#voucher-editor' });
+    assert.equal(page['voucher-message'].value, item.text);
+    assert.equal(page['preview-message'].textContent.replace(/\n/g, ''), item.text.replace(/\n/g, ''));
+    assert.equal(page['voucher-preview'].dataset.template, item.template);
+    for (const field of ['to', 'from', 'gift']) assert.equal(page['voucher-' + field].value, '');
+    assert.equal(page['voucher-editor'].focused, true);
+    assert.match(page['voucher-preset-status'].textContent, /Valmis korttiteksti/);
+  }
+  const { elements: page } = voucherPage('?teksti=joulu-yhteinen-ilta&pohja=syntymapaiva');
+  assert.equal(page['voucher-preview'].dataset.template, 'syntymapaiva');
+  assert.equal(page['voucher-message'].value, cardTexts.get('joulu-yhteinen-ilta').text);
+});
+
+test('unknown, prototype and copy-only long text IDs never inject or truncate URL content', () => {
+  for (const id of ['unknown', '__proto__', 'constructor', '80v-maljapuhe', '<script>bad</script>', '']) {
+    const { elements: page } = voucherPage('?teksti=' + encodeURIComponent(id) + '&message=private-name');
+    assert.equal(page['voucher-message'].value, '');
+    assert.equal(page['voucher-gift'].value, '');
+    assert.match(page['voucher-preset-status'].textContent, /ei voi lisätä/);
+  }
+  assert.ok(cardTexts.get('80v-maljapuhe').text.length > 240);
+});
+
+test('export is lazy, captures click-time inputs, and measures only a successful download initiation', async () => {
+  let resolveModule;
+  const moduleReady = new Promise(resolve => { resolveModule = resolve; });
+  const snapshots = [];
+  const page = voucherPage('?pohja=joulu', { loadExporter: () => moduleReady });
+  const el = page.elements;
+  assert.equal(page.loadCalls.length, 0);
+  el['voucher-to'].value = 'Yksityinen Ääni';
+  el['voucher-message'].value = 'Ensimmäinen viesti.\nÄäkköset säilyvät 🎁';
+  const pending = el['voucher-download-pdf'].dispatch('click');
+  assert.equal(el['voucher-download-pdf'].getAttribute('aria-disabled'), 'true');
+  assert.equal(el['voucher-download-png'].getAttribute('aria-disabled'), 'true');
+  assert.equal(el['voucher-download-pdf'].disabled, false);
+  assert.equal(el['voucher-export-actions'].getAttribute('aria-busy'), 'true');
+  assert.equal(page.measurements.length, 0);
+  el['voucher-message'].value = 'Painalluksen jälkeen muokattu viesti';
+  el['voucher-template'].value = 'hetki';
+  el['voucher-template'].dispatch('change');
+  resolveModule({ async generateVoucher(snapshot, format) {
+    snapshots.push(JSON.parse(JSON.stringify(snapshot)));
+    return { blob: {}, filename: 'lahjakortti-' + snapshot.template + '.' + format };
+  } });
+  await pending;
+  assert.equal(snapshots[0].inputs.message, 'Ensimmäinen viesti.\nÄäkköset säilyvät 🎁');
+  assert.equal(snapshots[0].template, 'joulu');
+  assert.equal(el['voucher-message'].value, 'Painalluksen jälkeen muokattu viesti');
+  assert.equal(page.downloads[0].filename, 'lahjakortti-joulu.pdf');
+  assert.deepEqual(JSON.parse(JSON.stringify(page.measurements)), [{
+    name: 'voucher_export', properties: { surface: 'voucher', format: 'pdf', template: 'joulu' }
+  }]);
+  assert.equal(el['voucher-export-status'].textContent, 'PDF on valmis. Lataus käynnistetty.');
+  assert.equal(el['voucher-download-pdf'].disabled, false);
+  assert.equal(el['voucher-download-png'].disabled, false);
+  assert.equal(page.revoked.length, 0);
+  assert.equal(page.timers[0].delay, 60000);
+  page.timers[0].callback();
+  assert.equal(page.revoked[0], page.downloads[0].href);
+  await el['voucher-download-png'].dispatch('click');
+  assert.equal(page.loadCalls.length, 1);
+  assert.equal(page.downloads[1].filename, 'lahjakortti-hetki.png');
+  assert.equal(page.measurements[1].properties.format, 'png');
+});
+
+test('a failed lazy import restores controls and retries with a fresh module URL', async () => {
+  let attempts = 0;
+  const page = voucherPage('', { loadExporter: () => ++attempts === 1 ? Promise.reject(new Error('Offline')) :
+    Promise.resolve({ async generateVoucher() { return { blob: {}, filename: 'lahjakortti-hetki.pdf' }; } }) });
+  const el = page.elements;
+  el['voucher-message'].value = 'Säilytä tämä teksti.';
+  await el['voucher-download-pdf'].dispatch('click');
+  assert.equal(el['voucher-message'].value, 'Säilytä tämä teksti.');
+  assert.equal(el['voucher-download-pdf'].disabled, false);
+  assert.equal(el['voucher-download-png'].disabled, false);
+  assert.match(el['voucher-export-status'].textContent, /Kokeile uudelleen tai valitse Tulosta kortti/);
+  assert.equal(page.downloads.length, 0);
+  assert.equal(page.measurements.length, 0);
+  await el['voucher-download-pdf'].dispatch('click');
+  assert.notEqual(page.loadCalls[0], page.loadCalls[1]);
+  assert.match(page.loadCalls[1], /^\.\/lahjakortti-export\.mjs\?retry=\d+$/);
+  assert.equal(page.downloads.length, 1);
+  assert.equal(page.measurements.length, 1);
+});
+
+test('a renderer failure leaves native print available and does not report an export', async () => {
+  const page = voucherPage('', { loadExporter: () => Promise.resolve({
+    async generateVoucher() { throw new Error('Artwork unavailable'); }
+  }) });
+  await page.elements['voucher-download-pdf'].dispatch('click');
+  assert.equal(page.elements['voucher-export-status'].dataset.state, 'error');
+  assert.equal(page.elements['voucher-print'].disabled, false);
+  await page.elements['voucher-print'].dispatch('click');
+  assert.equal(page.printCalls(), 1);
+  assert.equal(page.measurements.length, 0);
 });

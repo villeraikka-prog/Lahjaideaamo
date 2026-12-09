@@ -47,6 +47,20 @@
 .blog-lead p { margin: 0; }
 .blog-section { border-top: 1px solid var(--line); padding-top: .9rem; }
 .blog-post-links { border-top: 1px solid var(--line); padding-top: 1rem; }
+.blog-text { margin-block: 1rem 1.4rem; }
+.blog-text blockquote { margin-block: 0; }
+.blog-text-item { margin-block: .8rem 1.2rem; }
+.blog-text-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-top: .3rem; font: 600 .875rem/1.4 var(--sans); }
+.blog-text-actions button, .blog-text-open { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+.blog-text-actions button { padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.blog-text-actions button:hover { border-color: var(--accent); }
+.blog-text-actions button[hidden] { display: none; }
+.blog-text-actions :is(button, a):focus-visible, .blog-text-fallback textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.blog-text-limit, .blog-text-status { margin: .35rem 0 0; color: var(--muted); font: 400 .8125rem/1.55 var(--sans); }
+.blog-text-status:empty { margin: 0; }
+.blog-text-fallback { margin-top: .65rem; font-family: var(--sans); }
+.blog-text-fallback label { display: block; margin-bottom: .35rem; font-size: .875rem; }
+.blog-text-fallback textarea { display: block; box-sizing: border-box; width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; line-height: 1.5; resize: vertical; }
 @media (min-width: 700px) {
   .blog-section li:only-child .blog-card:has(img) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); max-width: 52rem; align-items: center; }
 }
