@@ -1,7 +1,24 @@
 (() => {
   const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [76, 125], [126, 150], [151, 280], [281, 650]];
   const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 50: 'Alle 50 €', 75: '36–75 €', 150: '76–150 €', 300: 'Yli 150 €'};
+  const maxBudgetLabels = Object.fromEntries(Object.keys(budgetLabels).map(budget => [budget, 'Enintään ' + budget + ' €']));
   const budgetTiers = {15: 0, 35: 1, 75: 2, 150: 3, 300: 4};
+  // Existing shared searches keep their original price bands. Campaign tags
+  // alone must not opt a new visitor out of the maximum-budget experience.
+  function budgetModeForUrl(params) {
+    const explicit = params.get('budjettimalli');
+    if (explicit === 'max' || explicit === 'band') return explicit;
+    return ['saaja', 'aihe', 'budjetti', 'tanaan', 'tyyppi', 'vaihto', 'maara', 'ideat', 'tilanne', 'lahjatyyppi', 'kierros']
+      .some(key => params.has(key)) ? 'band' : 'max';
+  }
+  function budgetLabel({budget, budgetMode}) {
+    return (budgetMode === 'max' ? maxBudgetLabels : budgetLabels)[budget];
+  }
+  function matchesBudget(idea, {budget, budgetMode = 'band'}) {
+    if (budgetMode !== 'max') return budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget];
+    return Object.hasOwn(maxBudgetLabels, budget) && Number.isFinite(idea.budgetCeiling) &&
+      idea.budgetCeiling >= 0 && idea.budgetCeiling <= budget;
+  }
   const budgetGuides = {
     50: ['joululahja-alle-50-euroa/#alle-50', 'Lisää lahjaideoita alle 50 eurolla'],
     300: ['lahja-kahdelle/#yli-150', 'Lahja kahdelle yli 150 eurolla']
@@ -677,6 +694,7 @@
   const favoritesFallback = document.querySelector('#favorites-fallback');
   const favoritesLink = document.querySelector('#favorites-link');
   const storageKey = 'lahjaideaamo.suosikit.v1';
+  const sharedFavorites = window.LahjaFavorites;
   const categoryLimit = 3;
   const query = new URLSearchParams(location.search);
   let renderedSearch = location.search;
@@ -691,6 +709,10 @@
     // A one-value range is a published starting price.
     const [low, high = low] = priceRange ?? priceRanges[priceIndex];
     const maxPrice = quote?.price ?? high;
+    // A whole-gift estimate uses its upper end. A starting price or a priced
+    // component alone cannot establish what the complete gift costs.
+    const budgetCeiling = Number.isFinite(quote?.price) && quote.price >= 0 ? quote.price
+      : priceRange?.length !== 1 && Number.isFinite(low) && Number.isFinite(high) && low >= 0 && high >= low ? high : null;
     const price = quote
       ? priceFormat.format(quote.price) + ' €'
       : low === high ? (priceRange?.length === 1 ? 'alkaen ' : '') + priceFormat.format(low) + ' €' : 'noin ' + low + '–' + high + ' €';
@@ -699,7 +721,7 @@
       ? maxPrice < 15 ? 0 : maxPrice <= 35 ? 1 : maxPrice <= 75 ? 2 : maxPrice <= 150 ? 3 : 4
       : Math.floor(priceIndex / 2);
     const priceNote = quote?.checked ? note + ' Tuotehinta tarkistettu ' + quote.checked + '.' : note;
-    return {id, title, text, types, note: priceNote, price, maxPrice, quote, tier, mode, link};
+    return {id, title, text, types, note: priceNote, price, maxPrice, budgetCeiling, quote, tier, mode, link};
   }
 
   // Idea IDs are shared in links. Keep each existing entry in the same slot.
@@ -818,6 +840,7 @@
       }
       idea.quote = {price: offer.price, checked: offer.checkedOn};
       idea.maxPrice = offer.price;
+      idea.budgetCeiling = offer.priceFrom === true ? null : offer.price;
       idea.price = (offer.priceFrom === true ? 'alkaen ' : '') + priceFormat.format(offer.price) + ' €';
       idea.tier = offer.price < 15 ? 0 : offer.price <= 35 ? 1 : offer.price <= 75 ? 2 : offer.price <= 150 ? 3 : 4;
       idea.note += (offer.matchType === 'service' ? ' Palvelun hinta tarkistettu ' : ' Tuotehinta tarkistettu ') + offer.checkedOn + '.';
@@ -830,6 +853,7 @@
       typeof offer.remainingPartsLabel === 'string' && offer.remainingPartsLabel.trim()) {
       idea.price = offer.componentLabel.trim() + ' ' + priceFormat.format(offer.price) + ' € + ' + offer.remainingPartsLabel.trim();
       idea.link.priceScope = 'component';
+      idea.budgetCeiling = null;
     }
     const wholeServiceImage = offer.matchType === 'service' && offer.priceScope === 'whole-gift' &&
       typeof offer.checkedOn === 'string' && offer.checkedOn.trim();
@@ -848,12 +872,19 @@
       ...[...ideasById.values()].filter(idea => idea.preferredRecipients?.includes(recipient))
     ]
   ]));
-  const validIds = ids => [...new Set(ids.filter(id => ideasById.has(id)))];
+  // Guide-only gifts are available to saved/shared lists without changing the
+  // finder's eligibility, curated pools or existing stable product IDs.
+  const favoriteIdeasById = new Map(ideasById);
+  for (const idea of window.GUIDE_FAVORITE_IDEAS || []) {
+    if (/^guide-[a-z0-9-]+$/.test(idea.id) && !favoriteIdeasById.has(idea.id)) favoriteIdeasById.set(idea.id, idea);
+  }
+  const validIds = ids => [...new Set(ids.filter(id => favoriteIdeasById.has(id)))];
   let sharedIds = validIds((query.get('ideat') || '').split(','));
   let savedIds = [];
   let canStore = true;
   const pendingFavoriteChanges = new Map();
   function readStoredFavorites() {
+    if (sharedFavorites) return validIds(sharedFavorites.get().ids);
     const stored = JSON.parse(localStorage.getItem(storageKey));
     return Array.isArray(stored) ? validIds(stored) : [];
   }
@@ -867,6 +898,7 @@
   }
   try {
     savedIds = readStoredFavorites();
+    if (sharedFavorites) canStore = sharedFavorites.get().canStore;
   } catch {
     canStore = false;
   }
@@ -957,8 +989,8 @@
   const isChildPick = idea => idea.recipients
     ? idea.preferredRecipients.includes('lapsi') : childPicks.has(idea.id);
 
-  function ideaPools({interest, budget, today, type, recipient}) {
-    const matches = idea => !idea.unavailableSince && (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
+  function ideaPools({interest, budget, budgetMode = 'band', today, type, recipient}) {
+    const matches = idea => !idea.unavailableSince && matchesBudget(idea, {budget, budgetMode}) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
       (recipient !== 'lapsi' || !(idea.minAge >= 12)) &&
       (recipient !== 'teini' || !(idea.minAge >= 18)) &&
@@ -979,6 +1011,10 @@
       const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
       const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
         .filter(idea => !destinations.has(originalDestination(idea)));
+      if (budgetMode === 'max') {
+        targeted = preferWholeGiftTies(targeted, recipient);
+        return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
+      }
       const prior = curationFallbacks.get(targeted);
       if (prior) {
         // Keep every formerly selectable surprise in its original rotation.
@@ -1243,9 +1279,46 @@
     return result;
   }
 
-  function discoveryOrder(pool, offset, recipient = '') {
+  // Broader maximum budgets must not inherit a compulsory low-cost DIY card
+  // merely to fill a third gift type. In an otherwise equal choice, prefer a
+  // concrete whole gift while retaining editorial quality, recipient fit and
+  // the visible shop/gift variety. Every displaced idea stays under Show more.
+  function preferWholeGiftTies(ordered, recipient, visibleCount = categoryLimit, groupBy) {
+    if (!hasGiftQuality || ordered.length <= visibleCount) return ordered;
+    const concrete = idea => Number.isFinite(idea.budgetCeiling) && idea.link?.priceScope !== 'component' &&
+      Boolean(idea.quote || (idea.link?.checked && !idea.link.matchType && !/^(?:noin|alkaen) /.test(idea.price)));
+    const score = idea => giftQuality[idea.id]?.score || 3;
+    const recipientRank = idea => (recipientIdeas[recipient]?.includes(idea) ? 6 : 0)
+      + (recipient === 'lapsi' && isChildPick(idea) ? 12 : 0);
+    const diversity = items => {
+      const keys = [idea => giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id,
+        idea => giftQuality[idea.id]?.concept || giftFamilies.get(idea.id) || idea.id,
+        idea => giftFamilies.get(idea.id) || idea.id, merchantKey];
+      if (groupBy) keys.push(groupBy);
+      return keys.map(key => new Set(items.map(key).filter(Boolean)).size);
+    };
+    const result = [...ordered];
+    for (let index = 0; index < visibleCount; index++) {
+      const current = result[index];
+      if (concrete(current)) continue;
+      const floors = [categoryLimit, visibleCount].map(count => diversity(result.slice(0, count)));
+      const replacement = result.findIndex((candidate, candidateIndex) => {
+        if (candidateIndex < visibleCount || !concrete(candidate) || score(candidate) < score(current) ||
+          recipientRank(candidate) < recipientRank(current)) return false;
+        const proposed = result.slice(0, visibleCount);
+        proposed[index] = candidate;
+        return [categoryLimit, visibleCount].every((count, visibleIndex) => diversity(proposed.slice(0, count))
+          .every((value, axis) => value >= floors[visibleIndex][axis]));
+      });
+      if (replacement >= 0) [result[index], result[replacement]] = [result[replacement], result[index]];
+    }
+    return result;
+  }
+
+  function discoveryOrder(pool, offset, recipient = '', budgetMode = 'band') {
     const topic = idea => idea.id.split('-')[0];
-    return curatedFirst(diverseFirst(variedFirst(rotateIdeas(pool, offset), topic, categoryLimit + 1), categoryLimit + 1, topic), topic, categoryLimit + 1, recipient);
+    const ordered = curatedFirst(diverseFirst(variedFirst(rotateIdeas(pool, offset), topic, categoryLimit + 1), categoryLimit + 1, topic), topic, categoryLimit + 1, recipient);
+    return budgetMode === 'max' ? preferWholeGiftTies(ordered, recipient, categoryLimit + 1, topic) : ordered;
   }
 
   function surpriseChoices(ideas, mainIdeas) {
@@ -1274,6 +1347,14 @@
     };
     if (filters.type) add({type: ''}, 'Kaikki lahjatyypit');
     if (filters.today) add({today: false}, 'Myös myöhemmin annettavat');
+    if (filters.budgetMode === 'max') {
+      if (!options.length && filters.type && filters.today) add({type: '', today: false}, 'Kaikki lahjatyypit ja toimitusajat');
+      if (!options.length && filters.interest !== 'yllata') {
+        add({interest: 'yllata'}, 'Kaikki kiinnostukset · ' + budgetLabel(filters));
+      }
+      // The visitor's maximum stays in force in every suggested recovery.
+      return options;
+    }
     const budgets = Object.keys(budgetLabels).map(Number)
       .filter(budget => budget !== filters.budget)
       .sort((a, b) => Math.abs(a - filters.budget) - Math.abs(b - filters.budget));
@@ -1299,6 +1380,8 @@
     const url = new URL(location.href);
     url.searchParams.set('aihe', selection.interest);
     url.searchParams.set('budjetti', String(selection.budget));
+    if (selection.budgetMode === 'max') url.searchParams.set('budjettimalli', 'max');
+    else url.searchParams.delete('budjettimalli');
     url.searchParams.delete('tilanne');
     if (selection.recipient) url.searchParams.set('saaja', selection.recipient);
     else url.searchParams.delete('saaja');
@@ -1353,7 +1436,7 @@
       ? 'Tämä linkki näyttää jakajan valitsemat ideat. Tallenna haluamasi omaan listaasi.'
       : canStore ? 'Suosikkisi säilyvät tässä selaimessa. Kopioi linkki, kun haluat jakaa nämä ideat tai avata ne toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
     favoritesList.innerHTML = ids.map(id => {
-      const idea = ideasById.get(id);
+      const idea = favoriteIdeasById.get(id);
       return '<li data-idea-id="' + idea.id + '">' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
         '<p>' + idea.text + '</p>' +
         (idea.unavailableSince ? '<p class="saved-catalog-status">Ei enää lahjavalitsimen valikoimassa</p>' : '') +
@@ -1396,18 +1479,28 @@
     const button = event.target.closest('button[data-idea]');
     if (!button) return;
     const saveSurface = button.closest?.('#favorites-list') ? 'favorites' : 'finder';
-    const idea = ideasById.get(button.dataset.idea);
-    const saved = !savedIds.includes(idea.id);
-    pendingFavoriteChanges.set(idea.id, saved);
-    let latestIds = savedIds;
-    try { latestIds = readStoredFavorites(); } catch { /* Keep this tab's in-memory list. */ }
-    savedIds = applyFavoriteChanges(latestIds);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(savedIds));
-      pendingFavoriteChanges.clear();
-      canStore = true;
-    } catch {
-      canStore = false;
+    const idea = favoriteIdeasById.get(button.dataset.idea);
+    if (!idea) return;
+    let saved;
+    if (sharedFavorites) {
+      const change = sharedFavorites.toggle(idea.id);
+      saved = change.saved;
+      savedIds = validIds(change.ids);
+      canStore = change.canStore;
+    } else {
+      // Keep the existing finder usable if its optional shared store fails to load.
+      saved = !savedIds.includes(idea.id);
+      pendingFavoriteChanges.set(idea.id, saved);
+      let latestIds = savedIds;
+      try { latestIds = readStoredFavorites(); } catch { /* Keep this tab's in-memory list. */ }
+      savedIds = applyFavoriteChanges(latestIds);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(savedIds));
+        pendingFavoriteChanges.clear();
+        canStore = true;
+      } catch {
+        canStore = false;
+      }
     }
     refreshFavoriteViews(button);
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
@@ -1416,7 +1509,14 @@
     });
   }
 
-  window.addEventListener('storage', event => {
+  if (sharedFavorites) sharedFavorites.subscribe(state => {
+    if (state.reason === 'local') return; // The click handler preserves its own focus.
+    savedIds = validIds(state.ids);
+    canStore = state.canStore;
+    refreshFavoriteViews();
+    if (state.reason === 'storage') favoritesStatus.textContent = 'Suosikkilista päivitettiin toisesta välilehdestä.';
+  });
+  else window.addEventListener('storage', event => {
     if (event.key !== storageKey && event.key !== null) return;
     try {
       if (event.storageArea && event.storageArea !== localStorage) return;
@@ -1545,12 +1645,12 @@
   favoritesList.addEventListener('error', hideBrokenPhoto, true);
 
   function render(reason = 'load') {
-    const {interest, budget, recipient, today, type} = selection;
-    window.LahjaEvents?.setFinderContext(selection);
+    const {interest, budget, budgetMode, recipient, today, type} = selection;
+    window.LahjaEvents?.setFinderContext({...selection, budget_mode: budgetMode});
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
     const firstIdeas = targeted.slice(0, categoryLimit);
-    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, firstIdeas), rotation) : discoveryOrder(other, rotation, recipient);
+    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, firstIdeas), rotation) : discoveryOrder(other, rotation, recipient, budgetMode);
     const surprise = hasCategory
       ? (targeted.length >= categoryLimit ? alternatives[0] : undefined)
       : alternatives[categoryLimit];
@@ -1566,8 +1666,8 @@
     else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita alkuun';
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
     const interestLabel = (recipient || !ideaCount) && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
-    kicker.textContent = [interestLabel, budgetLabels[budget], typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
-    const guide = interestGuides[interest] || (!hasCategory && budgetGuides[budget]);
+    kicker.textContent = [interestLabel, budgetLabel(selection), typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
+    const guide = interestGuides[interest] || (!hasCategory && budgetMode !== 'max' && budgetGuides[budget]);
     finderGuide.hidden = !guide;
     if (guide) {
       finderGuide.setAttribute('href', guide[0]);
@@ -1635,7 +1735,7 @@
     copyFallback.hidden = true;
     status.textContent = '';
     window.LahjaEvents?.track('finder_results', {
-      surface: 'finder', recipient, interest, budget, type, today,
+      surface: 'finder', recipient, interest, budget, budget_mode: budgetMode, type, today,
       matched_count: strictCount, shown_count: lastSelection.length, reason
     });
     window.LahjaEvents?.observe();
@@ -1655,12 +1755,22 @@
     }
   }
 
+  function syncBudgetControl(budgetMode) {
+    form.elements.budgetMode.value = budgetMode;
+    const labels = budgetMode === 'max' ? maxBudgetLabels : budgetLabels;
+    // The label supplies the meaning; keep the amount fully visible on phones.
+    for (const option of form.elements.budget.options) option.textContent = budgetMode === 'max' ? option.value + ' €' : labels[option.value];
+    document.querySelector('#gift-budget-label').textContent = budgetMode === 'max' ? 'Paljonko enintään?' : 'Hintaluokka';
+  }
+
   function updateFilters(reason = 'filter') {
     const data = new FormData(form);
     selection = {
       interest: data.get('interest'), budget: Number(data.get('budget')),
+      budgetMode: data.get('budgetMode') === 'band' ? 'band' : 'max',
       type: data.get('type'), today: data.get('today') === '1', recipient: data.get('recipient')
     };
+    syncBudgetControl(selection.budgetMode);
     rotation = 0;
     expandedCount = 0;
     showTypeCounts();
@@ -1686,7 +1796,9 @@
     const next = recoveryOptions[Number(button.dataset.option)].filters;
     typeFilter.value = next.type;
     todayFilter.checked = next.today;
+    form.elements.interest.value = next.interest;
     form.elements.budget.value = String(next.budget);
+    form.elements.budgetMode.value = next.budgetMode || 'band';
     updateFilters('recovery');
     title.focus();
   });
@@ -1771,6 +1883,7 @@
     const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';
     const queryBudget = Number(params.get('budjetti'));
     const budget = Object.hasOwn(budgetLabels, queryBudget) ? queryBudget : 35;
+    const budgetMode = budgetModeForUrl(params);
     const queryType = params.get('tyyppi');
     const queryRecipient = params.get('saaja');
     const recipient = Object.hasOwn(recipientLabels, queryRecipient) ? queryRecipient : '';
@@ -1779,8 +1892,9 @@
     form.elements.interest.value = interest;
     form.elements.budget.value = String(budget);
     form.elements.recipient.value = recipient;
+    syncBudgetControl(budgetMode);
 
-    selection = {interest, budget, today: todayFilter.checked, type: typeFilter.value, recipient};
+    selection = {interest, budget, budgetMode, today: todayFilter.checked, type: typeFilter.value, recipient};
     const offset = Number(params.get('vaihto'));
     const extraCount = ideaPools(selection).other.length;
     if (initial && !location.search) emptyQueryRotation = Math.floor(Math.random() * Math.min(extraCount, categoryLimit + 1));
@@ -1792,7 +1906,7 @@
     favoritesOpened = location.hash === '#suosikit';
     renderFavorites();
     render(initial ? 'load' : 'history');
-    extraFilters.open = selection.today || Boolean(selection.type);
+    extraFilters.open = selection.today || Boolean(selection.type) || budgetMode === 'band';
     showTypeCounts();
     for (const button of document.querySelectorAll('[data-filter]')) {
       button.setAttribute('aria-pressed', String(form.elements[button.dataset.filter]?.value === button.value));

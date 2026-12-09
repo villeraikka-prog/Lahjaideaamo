@@ -6,7 +6,7 @@ const ideas = new Set(eventIdeaIds);
 const names = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
   'gift_save', 'gift_remove', 'favorites_share']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
-  'recipient', 'interest', 'budget', 'type', 'today', 'matched_count', 'shown_count', 'reason']);
+  'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
   placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites']),
@@ -15,7 +15,8 @@ const enums = {
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
   type: new Set(['', 'esine', 'elamys', 'syotava', 'aineeton', 'itse', 'kortti']),
   reason: new Set(['load', 'filter', 'recovery', 'history', 'shuffle', 'more']),
-  budget: new Set([15, 35, 50, 75, 150, 300])
+  budget: new Set([15, 35, 50, 75, 150, 300]),
+  budget_mode: new Set(['max', 'band'])
 };
 const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_remove']);
 

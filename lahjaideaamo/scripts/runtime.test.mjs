@@ -12,11 +12,13 @@ const offersSource = readFileSync(new URL('../trade-gifts.js', import.meta.url),
 const additionsFile = new URL('../idea-affiliate-links.js', import.meta.url);
 const additionsSource = existsSync(additionsFile) ? readFileSync(additionsFile, 'utf8') : '';
 const navigationSource = readFileSync(new URL('../home-navigation.js', import.meta.url), 'utf8');
+const favoritesStoreSource = readFileSync(new URL('../favorites-store.js', import.meta.url), 'utf8');
+const guideFavoritesSource = readFileSync(new URL('../guide-favorites-catalog.js', import.meta.url), 'utf8');
 const storageKey = 'lahjaideaamo.suosikit.v1';
 
 // Run the actual event handlers without a browser. This models only the DOM
 // operations the finder uses; layout and native keyboard behavior need browser QA.
-function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, withNavigation = false, compactNavigation = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
+function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, withNavigation = false, withSharedFavorites = true, compactNavigation = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
   let url = new URL('https://lahjaideaamo.fi/' + query);
   const elements = new Map();
   const windowListeners = new Map();
@@ -126,6 +128,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     recipient: select('recipient', finderOptions.recipient),
     interest: select('interest', finderOptions.interest),
     budget: select('budget', [[15, 'Alle 15 €'], [35, '15–35 €'], [50, 'Alle 50 €'], [75, '36–75 €'], [150, '76–150 €'], [300, 'Yli 150 €']]),
+    budgetMode: select('budgetMode', [['max', 'Enimmäissumma'], ['band', 'Tarkka hintaluokka']]),
     type: select('type', [['', 'Kaikki tyypit'], ['esine', 'Tavara'], ['kortti', 'Lahjakortti'], ['elamys', 'Elämys'], ['itse', 'Itse tehty'], ['syotava', 'Syötävä'], ['aineeton', 'Aineeton']]),
     today: get('#today-filter')
   };
@@ -166,6 +169,9 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     }}}
   };
   vm.createContext(sandbox);
+  sandbox.window.localStorage = localStorage;
+  if (withSharedFavorites) vm.runInContext(favoritesStoreSource, sandbox);
+  vm.runInContext(guideFavoritesSource, sandbox);
   if (withNavigation) vm.runInContext(navigationSource, sandbox);
   if (withQuality) vm.runInContext(qualitySource, sandbox);
   if (withOffers) vm.runInContext(offersSource, sandbox);
@@ -195,6 +201,49 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
   };
 }
 
+test('guide-only gifts survive finder saves, shared links and a fresh recipient context', async () => {
+  const guideId = 'guide-vm-karting-two';
+  const initial = [guideId, 'askartelu-astro'];
+  const page = boot({query: '#suosikit', store: new Map([[storageKey, JSON.stringify(initial)]])});
+  const inspectCard = html => {
+    assert.match(html, /VM Karting kahdelle, Vantaa/);
+    assert.match(html, /44,00 € \/ 2 henkilöä/);
+    assert.match(html, /karting-ajo-kahdelle/);
+    assert.doesNotMatch(html, /9\.12\.2026|Tuotehinta tarkistettu|paikan päältä ostettava 2 € huppu/);
+  };
+  inspectCard(page.get('#favorites-list').innerHTML);
+  assert.ok(!page.finder().matchingIds.includes(guideId), 'A saved guide package must not enter the finder pool');
+  await page.save('pelaaminen-6');
+  assert.deepEqual(JSON.parse(page.store.get(storageKey)), [...initial, 'pelaaminen-6']);
+  await page.get('#copy-favorites').emit('click');
+  const link = new URL(page.copied.at(-1));
+  const receiver = boot({query: link.search + link.hash});
+  assert.deepEqual(receiver.state().sharedIds, [...initial, 'pelaaminen-6']);
+  inspectCard(receiver.get('#favorites-list').innerHTML);
+  await receiver.save(guideId);
+  assert.deepEqual(receiver.state().savedIds, [guideId]);
+});
+
+test('shared store preserves other valid IDs and refreshes the home list on pageshow', async () => {
+  const store = new Map([[storageKey, '["askartelu-astro","future-valid-product"]']]);
+  const page = boot({store});
+  await page.save('pelaaminen-6');
+  assert.deepEqual(JSON.parse(store.get(storageKey)), ['askartelu-astro', 'future-valid-product', 'pelaaminen-6']);
+  assert.ok(!page.state().savedIds.includes('future-valid-product'), 'Unknown gifts are kept in storage without rendering invented cards');
+  store.set(storageKey, '["guide-vm-karting-two"]');
+  await page.navigate(page.url, 'pageshow');
+  assert.deepEqual(page.state().savedIds, ['guide-vm-karting-two']);
+  assert.match(page.get('#favorites-list').innerHTML, /VM Karting kahdelle/);
+});
+
+test('finder saving still works if the shared-store script fails to load', async () => {
+  const page = boot({withSharedFavorites: false});
+  await page.save('askartelu-astro');
+  assert.deepEqual(page.state().savedIds, ['askartelu-astro']);
+  await page.save('askartelu-astro');
+  assert.deepEqual(page.state().savedIds, []);
+});
+
 test('compact navigation closes when keyboard focus leaves it without moving focus; desktop navigation remains visible', async () => {
   for (const compactNavigation of [true, false]) {
     const page = boot({withNavigation: true, compactNavigation});
@@ -217,6 +266,83 @@ test('compact navigation closes when keyboard focus leaves it without moving foc
     assert.equal(discovery.open, false);
     assert.equal(page.document.activeElement, outside, 'The next keyboard target must retain focus');
     assert.equal(menu.getAttribute('aria-expanded'), 'false');
+  }
+});
+
+test('new visits and campaign tags start with a maximum; old filter URLs keep price bands', () => {
+  for (const query of ['', '?utm_source=newsletter', '?unrelated=example', '?budjettimalli=max&budjetti=75&saaja=teini']) {
+    const page = boot({query});
+    assert.equal(page.state().selection.budgetMode, 'max', query);
+    assert.equal(page.form.elements.budgetMode.value, 'max');
+    assert.equal(page.get('#gift-budget-label').textContent, 'Paljonko enintään?');
+    assert.equal(page.form.elements.budget.options.find(option => option.value === '300').textContent, '300 €');
+  }
+  for (const query of ['?budjetti=75', '?saaja=teini', '?aihe=pelaaminen', '?tyyppi=esine', '?tanaan=1', '?ideat=kirjat-4', '?vaihto=2', '?maara=6']) {
+    const page = boot({query});
+    assert.equal(page.state().selection.budgetMode, 'band', query);
+    assert.equal(page.form.elements.budgetMode.value, 'band');
+    assert.equal(page.get('#gift-budget-label').textContent, 'Hintaluokka');
+    assert.equal(page.form.elements.budget.options.find(option => option.value === '300').textContent, 'Yli 150 €');
+  }
+});
+
+test('maximum-budget sharing, reload and history preserve filters and the ordered results', async () => {
+  const page = boot({query: '?budjettimalli=max&saaja=teini&aihe=pelaaminen&budjetti=75#tulokset'});
+  await page.get('#shuffle-button').emit('click');
+  await page.get('#more-button').emit('click');
+  const maximum = page.state();
+  await page.get('#copy-button').emit('click');
+  await new Promise(resolve => setImmediate(resolve));
+  const shareUrl = new URL(page.copied.at(-1).split('\n').at(-1));
+  assert.equal(shareUrl.searchParams.get('budjettimalli'), 'max');
+  assert.equal(shareUrl.searchParams.get('budjetti'), '75');
+  assert.match(page.copied.at(-1), /Enintään 75 €/);
+  const reloaded = boot({query: shareUrl.search + shareUrl.hash});
+  assert.deepEqual(reloaded.state(), maximum);
+  assert.ok(maximum.lastSelection.every(id => page.idea(id).budgetCeiling <= 75));
+
+  page.form.elements.budgetMode.value = 'band';
+  await page.form.emit('change');
+  const bandUrl = page.url;
+  const band = page.state();
+  assert.equal(new URL(bandUrl).searchParams.has('budjettimalli'), false);
+  assert.equal(band.selection.budgetMode, 'band');
+  assert.ok(band.lastSelection.every(id => page.idea(id).tier === 2));
+  const writes = page.historyCalls.length;
+  await page.navigate(shareUrl.href);
+  assert.deepEqual(page.state(), maximum);
+  assert.equal(page.form.elements.budgetMode.value, 'max');
+  await page.navigate(bandUrl);
+  assert.deepEqual(page.state(), band);
+  assert.equal(page.form.elements.budgetMode.value, 'band');
+  assert.equal(page.historyCalls.length, writes, 'History traversal must not create new history entries');
+});
+
+test('the 50-euro maximum includes exactly 50 while its old URL retains strictly-under-50 results', () => {
+  for (const mode of ['band', 'max']) {
+    const page = boot({query: '?aihe=yllata&budjetti=50' + (mode === 'max' ? '&budjettimalli=max' : '')});
+    const candidates = page.finder().matchingIds.map(id => page.idea(id));
+    assert.ok(candidates.every(idea => mode === 'max' ? idea.budgetCeiling <= 50 : idea.maxPrice < 50));
+    assert.equal(page.get('#results-kicker').textContent, mode === 'max' ? 'Enintään 50 €' : 'Alle 50 €');
+  }
+});
+
+test('accepting a recovery suggestion never widens the maximum or changes the recipient', async () => {
+  const query = '?budjettimalli=max&saaja=teini&aihe=pelaaminen&budjetti=15&tyyppi=esine&tanaan=1#tulokset';
+  const initial = boot({query});
+  assert.equal(initial.state().lastSelection.length, 0);
+  const count = initial.get('#recovery-actions').buttons.length;
+  assert.ok(count > 0);
+  for (let index = 0; index < count; index++) {
+    const page = boot({query});
+    const action = page.get('#recovery-actions').buttons[index];
+    await page.get('#recovery-actions').emit('click', {target: action});
+    assert.ok(page.state().lastSelection.length > 0);
+    assert.equal(page.state().selection.budgetMode, 'max');
+    assert.equal(page.state().selection.budget, 15);
+    assert.equal(page.state().selection.recipient, 'teini');
+    assert.equal(new URL(page.url).searchParams.get('budjettimalli'), 'max');
+    assert.ok(page.state().lastSelection.every(id => page.idea(id).budgetCeiling <= 15));
   }
 });
 
@@ -397,7 +523,7 @@ test('a missing optional trade catalog leaves the teenage finder usable', () => 
 
 test('invalid URL values fall back safely and zero results offer a recovery action', () => {
   const page = boot({query: '?aihe=constructor&budjetti=Infinity&saaja=__proto__&tyyppi=__proto__&tanaan=true&vaihto=-1&maara=NaN'});
-  assert.deepEqual(page.state().selection, {interest: 'yllata', budget: 35, recipient: '', type: '', today: false});
+  assert.deepEqual(page.state().selection, {interest: 'yllata', budget: 35, budgetMode: 'band', recipient: '', type: '', today: false});
   const empty = boot({query: '?aihe=yllata&budjetti=35&tyyppi=aineeton&tanaan=1&saaja=lapsi'});
   assert.equal(empty.state().lastSelection.length, 0);
   assert.equal(empty.get('#result-empty').hidden, false);

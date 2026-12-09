@@ -60,18 +60,14 @@
               <label class="finder-field" for="gift-interest"><span>Mistä hän pitää</span>
                 <select id="gift-interest" name="interest"><!-- interest-options --></select>
               </label>
-              <label class="finder-field" for="gift-budget"><span>Budjetti</span>
+              <label class="finder-field" for="gift-budget"><span id="gift-budget-label">Paljonko enintään?</span>
                 <select id="gift-budget" name="budget">
-                  <optgroup label="Enimmäisbudjetti">
-                    <option value="50">Alle 50 €</option>
-                  </optgroup>
-                  <optgroup label="Hintaluokat">
-                    <option value="15">Alle 15 €</option>
-                    <option value="35" selected>15–35 €</option>
-                    <option value="75">36–75 €</option>
-                    <option value="150">76–150 €</option>
-                    <option value="300">Yli 150 €</option>
-                  </optgroup>
+                  <option value="15">15 €</option>
+                  <option value="35" selected>35 €</option>
+                  <option value="50">50 €</option>
+                  <option value="75">75 €</option>
+                  <option value="150">150 €</option>
+                  <option value="300">300 €</option>
                 </select>
               </label>
               <button class="button button-primary finder-submit" type="submit" aria-controls="tulokset"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Löydä lahjaideat</button>
@@ -79,6 +75,12 @@
             <details class="finder-options">
               <summary>Tarkemmat rajaukset</summary>
               <div class="finder-extra">
+                <label class="finder-type finder-budget-mode" for="gift-budget-mode">Budjetin rajaus
+                  <select id="gift-budget-mode" name="budgetMode" aria-describedby="gift-budget-help">
+                    <option value="max" selected>Enimmäissumma</option>
+                    <option value="band">Tarkka hintaluokka</option>
+                  </select>
+                </label>
                 <label class="finder-type" for="gift-type">Lahjatyyppi
                   <select id="gift-type" name="type">
                     <option value="">Kaikki tyypit</option>
@@ -94,6 +96,7 @@
                   <input id="today-filter" type="checkbox" name="today" value="1">
                   <span>Tarvitsen lahjan tänään</span>
                 </label>
+                <p class="finder-budget-help" id="gift-budget-help">Enimmäissumma näyttää myös edullisemmat lahjat. Hintaluokka rajaa tiettyyn hintaväliin.</p>
               </div>
             </details>
           </form>

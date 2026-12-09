@@ -35,7 +35,7 @@ const source = [offersSource, additionsSource, qualitySource, appSource].join('\
 function loadFinder(script = source) {
   const sandbox = {window: {}, document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
   vm.runInNewContext(script.slice(0, script.indexOf('  function selectionUrl()')) +
-    'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, recipientIdeas, isChildPick, ideasById, merchantKey, diverseFirst, discoveryOrder, surpriseChoices}; })();', sandbox);
+    'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, maxBudgetLabels, budgetModeForUrl, matchesBudget, makeIdea, recipientLabels, recipientIdeas, isChildPick, ideasById, merchantKey, diverseFirst, discoveryOrder, surpriseChoices}; })();', sandbox);
   return sandbox.finder;
 }
 const baseline = loadFinder([offersSource, appSource].join('\n'));
@@ -51,6 +51,123 @@ const sameConcept = new Map([
   ['kahvi-7', 'barista-course'], ['kahvi-lisa-7', 'barista-course']
 ]);
 const conceptOf = idea => idea.giftFamily || (!idea.recipients && sameConcept.get(idea.id)) || idea.id;
+
+test('legacy price-band searches preserve their full ordered candidate lists', () => {
+  const rows = [];
+  for (const interest of ['yllata', ...Object.keys(themedIdeas)]) for (const budget of budgets) for (const recipient of recipients) {
+    const pools = ideaPools({interest, budget, recipient});
+    rows.push([interest, budget, recipient, pools.targeted.map(idea => idea.id), pools.other.map(idea => idea.id)]);
+  }
+  // Recorded before introducing maximum budgets: every ordered main and
+  // surprise candidate in all 756 existing theme/budget/recipient searches.
+  assert.equal(rows.length, 756);
+  assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
+    '9bb469b59414a2631adee50fcf57128a428c175f7453c01dec6366d58da50ad7');
+});
+
+test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
+  const {matchesBudget, makeIdea} = loadFinder();
+  for (const budget of budgets) {
+    for (const price of [0, budget - .01, budget, budget + .01, budget + 1000]) {
+      assert.equal(matchesBudget({budgetCeiling: price}, {budget, budgetMode: 'max'}), price <= budget, budget + '/' + price);
+    }
+    for (const price of [undefined, null, NaN, Infinity, -1, String(budget)]) {
+      assert.equal(matchesBudget({budgetCeiling: price}, {budget, budgetMode: 'max'}), false);
+    }
+  }
+  const sample = range => makeIdea(['Gift', 'Whole gift', ['esine'], '', undefined, undefined, range], 'test', 2);
+  assert.equal(sample([29, 39]).budgetCeiling, 39, 'A bounded estimate uses its upper end');
+  assert.equal(matchesBudget(sample([29, 39]), {budget: 35, budgetMode: 'max'}), false);
+  assert.equal(matchesBudget(sample([29, 39]), {budget: 50, budgetMode: 'max'}), true);
+  assert.equal(sample([29]).budgetCeiling, null, 'A starting price is not an upper bound');
+  assert.equal(sample([39, 29]).budgetCeiling, null);
+  assert.equal(sample([-1, 29]).budgetCeiling, null);
+  assert.equal(sample([29, Infinity]).budgetCeiling, null);
+  assert.equal(sample(undefined).budgetCeiling, 24, 'The existing whole-gift estimate stays usable');
+});
+
+test('a 300-euro maximum is finite and every main or surprise candidate stays within its cap', () => {
+  for (const budget of budgets) for (const interest of ['yllata', ...Object.keys(themedIdeas)]) for (const recipient of ['', 'lapsi', 'teini']) {
+    const pools = ideaPools({interest, budget, budgetMode: 'max', recipient});
+    for (const idea of [...pools.targeted, ...pools.other]) {
+      assert.ok(Number.isFinite(idea.budgetCeiling) && idea.budgetCeiling >= 0 && idea.budgetCeiling <= budget, idea.id + '/' + budget);
+      assert.doesNotMatch(idea.price, /^alkaen /, idea.id);
+      assert.notEqual(idea.link?.priceScope, 'component', idea.id);
+    }
+  }
+  assert.ok(ideaPools({interest: 'yllata', budget: 300}).other.some(idea => idea.maxPrice > 300),
+    'The old over-150 band still includes its expensive gifts');
+  assert.ok(ideaPools({interest: 'yllata', budget: 300, budgetMode: 'max'}).other.length > 3);
+});
+
+test('maximum-budget recovery preserves recipient and cap when relaxing another filter', () => {
+  for (const filters of [
+    {interest: 'pelaaminen', budget: 15, recipient: 'teini', type: 'esine', today: true},
+    {interest: 'pelaaminen', budget: 15, recipient: 'teini', type: 'itse', today: true},
+    {interest: 'koti', budget: 15, recipient: 'lapsi', type: '', today: true}
+  ]) {
+    filters.budgetMode = 'max';
+    const before = ideaPools(filters).targeted.length;
+    const options = nearbyOptions(filters, before);
+    assert.ok(options.length, JSON.stringify(filters));
+    for (const option of options) {
+      assert.equal(option.filters.budget, filters.budget);
+      assert.equal(option.filters.budgetMode, 'max');
+      assert.equal(option.filters.recipient, filters.recipient);
+      const pools = ideaPools(option.filters);
+      const candidates = option.filters.interest === 'yllata' ? pools.other : pools.targeted;
+      assert.equal(option.count, candidates.length);
+      assert.ok(option.count > before);
+      assert.ok([...candidates, ...pools.other].every(idea => idea.budgetCeiling <= filters.budget));
+    }
+  }
+});
+
+test('maximum-budget ties favour concrete whole gifts without losing quality, recipient fit or candidates', () => {
+  const beforeTies = loadFinder(source.replace(
+    'function preferWholeGiftTies(ordered, recipient, visibleCount = categoryLimit, groupBy) {',
+    'function preferWholeGiftTies(ordered, recipient, visibleCount = categoryLimit, groupBy) { return ordered;'));
+  const afterTies = loadFinder();
+  const cases = [
+    {recipient: 'teini', interest: 'pelaaminen', budget: 75},
+    {recipient: 'ystava', interest: 'retkeily', budget: 75},
+    {recipient: 'lapsi', interest: 'askartelu', budget: 35},
+    {recipient: 'ystava', interest: 'kauneus', budget: 35},
+    {recipient: 'ystava', interest: 'vaatteet', budget: 35},
+    {recipient: '', interest: 'yllata', budget: 300}
+  ];
+  const ids = ideas => Array.from(ideas, idea => idea.id).sort();
+  const rank = (finder, recipient, idea) => (finder.recipientIdeas[recipient]?.includes(idea) ? 6 : 0)
+    + (recipient === 'lapsi' && finder.isChildPick(idea) ? 12 : 0);
+  for (const filters of cases) {
+    filters.budgetMode = 'max';
+    const before = beforeTies.ideaPools(filters), after = afterTies.ideaPools(filters);
+    assert.deepEqual(ids(after.targeted), ids(before.targeted));
+    assert.deepEqual(ids(after.other), ids(before.other));
+    for (const offset of filters.interest === 'yllata' ? [0, 1, 2] : [0]) {
+      const count = filters.interest === 'yllata' ? 4 : 3;
+      const oldOrder = count === 4 ? beforeTies.discoveryOrder(before.other, offset, filters.recipient, 'max') : before.targeted;
+      const newOrder = count === 4 ? afterTies.discoveryOrder(after.other, offset, filters.recipient, 'max') : after.targeted;
+      assert.deepEqual(ids(newOrder), ids(oldOrder));
+      for (let index = 0; index < count; index++) {
+        assert.ok(giftQuality[newOrder[index].id].score >= giftQuality[oldOrder[index].id].score);
+        assert.ok(rank(afterTies, filters.recipient, newOrder[index]) >= rank(beforeTies, filters.recipient, oldOrder[index]));
+      }
+      for (const visible of [3, count]) for (const key of [
+        idea => giftQuality[idea.id].family, idea => giftQuality[idea.id].concept, merchantKey,
+        ...(count === 4 ? [idea => idea.id.split('-')[0]] : [])
+      ]) {
+        assert.ok(new Set(newOrder.slice(0, visible).map(key)).size >= new Set(oldOrder.slice(0, visible).map(key)).size);
+      }
+    }
+  }
+  const gaming = afterTies.ideaPools({...cases[0], budgetMode: 'max'}).targeted;
+  assert.ok(gaming.slice(0, 3).some(idea => idea.id === 'pelaaminen-lisa-4'));
+  assert.ok(gaming.slice(3).some(idea => idea.id === 'pelaaminen-0'), 'A DIY gift remains available under Show more');
+  assert.ok(afterTies.ideaPools({...cases[2], budgetMode: 'max'}).targeted.slice(0, 3).every(idea => idea.id !== 'askartelu-0'));
+  assert.ok(afterTies.ideaPools({...cases[3], budgetMode: 'max'}).targeted.slice(0, 3).some(idea => idea.id === 'kauneus-0'),
+    'A stronger personal gift is not replaced merely because another choice has a fixed price');
+});
 
 test('editorial metadata covers every active gift without changing saved identities', () => {
   const active = [...ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort();
@@ -717,6 +834,8 @@ test('a verified whole service may have a from-price and its own photo while com
   assert.equal(service.price, 'alkaen 125,00 €');
   assert.equal(service.maxPrice, 125);
   assert.equal(service.quote.price, 125);
+  assert.equal(service.budgetCeiling, null);
+  assert.ok(!finder.ideaPools({interest: 'koti', budget: 150, budgetMode: 'max'}).targeted.some(idea => idea.id === id));
   assert.equal(service.image, offer.image);
   assert.equal(service.imageAlt, offer.imageAlt);
   assert.equal(service.imageCaption, offer.imageCaption);
@@ -757,6 +876,8 @@ test('a rent contribution labels the paid part without pricing or illustrating t
   const idea = enriched.ideasById.get(id);
   assert.equal(idea.price, 'Osuus mökkivuokrasta 100,00 € + ruoat ja mahdollinen vuokran loppuosuus');
   assert.equal(idea.link.priceScope, 'component');
+  assert.equal(idea.budgetCeiling, null);
+  assert.ok(!enriched.ideaPools({interest: 'lautapelit', budget: 300, budgetMode: 'max'}).targeted.some(idea => idea.id === id));
   assert.equal(idea.maxPrice, original.maxPrice);
   assert.equal(idea.tier, original.tier);
   assert.equal(idea.quote, original.quote);
@@ -1156,7 +1277,7 @@ test('partner gifts keep their product destination, product budget and age restr
 test('postage never changes product budget eligibility or the guide price', () => {
   const inflatedSource = source.replace(/price:\s*(\d+(?:\.\d+)?)/g, 'postage: 9999, price: $1');
   assert.notEqual(inflatedSource, source);
-  const inflatedSandbox = {document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
+  const inflatedSandbox = {window: {}, document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
   vm.runInNewContext(inflatedSource.slice(0, inflatedSource.indexOf('  function selectionUrl()')) +
     'globalThis.finder = {ideaPools, ideasById}; })();', inflatedSandbox);
   const finder = inflatedSandbox.finder;

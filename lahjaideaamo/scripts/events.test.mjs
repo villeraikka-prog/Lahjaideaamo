@@ -24,17 +24,32 @@ test('collector records a known event and no request identifiers or free text', 
   assert.doesNotMatch(JSON.stringify(logged), /never-log|192\.0\.2\.1|nimi=/);
 });
 
+test('guide saves and maximum-budget searches use the same bounded production schema', async () => {
+  const logged = [];
+  const guideSave = {version: 1, name: 'gift_save', page: '/joululahja-teinille/',
+    idea_id: 'guide-vm-karting-two', surface: 'guide'};
+  assert.equal((await collectEvent(request(guideSave), row => logged.push(row))).status, 204);
+  const open = {version: 1, name: 'guide_finder_open', page: '/joululahja-teinille/',
+    surface: 'guide', recipient: 'teini', interest: 'pelaaminen', budget: 75, budget_mode: 'max'};
+  assert.equal((await collectEvent(request(open), row => logged.push(row))).status, 204);
+  assert.deepEqual(logged, [{message: 'lahjaideaamo_event', ...guideSave}, {message: 'lahjaideaamo_event', ...open}]);
+  assert.equal(validEvent({...open, budget_mode: 'private text'}), false);
+});
+
 test('event schema rejects personal text, unknown IDs, query strings and invalid counts', () => {
   const results = {version: 1, name: 'finder_results', page: '/', surface: 'finder',
     recipient: 'teini', interest: 'pelaaminen', budget: 75, type: 'esine', today: false,
     matched_count: 7, shown_count: 4, reason: 'load', source_guide: 'lahja-teinille'};
   assert.equal(validEvent(results), true);
+  assert.equal(validEvent({...results, budget_mode: 'max'}), true);
+  assert.equal(validEvent({...results, budget_mode: 'band'}), true);
   for (const bad of [
     {...event, message: 'A personal message'}, {...event, name: 'purchase'},
     {...event, idea_id: 'visitor-name'}, {...event, page: '/?name=private'},
     {...event, source_guide: 'https://example.com/private'}, {...event, recipient: 'Jane'},
     {...results, matched_count: -1}, {...results, matched_count: 1001},
     {...results, shown_count: 1.5}, {...results, budget: 999},
+    {...results, budget_mode: 'private text'},
     {...results, today: 'yes'}, {...results, type: 'unknown'}, {...results, reason: 'user text'},
     {...event, idea_id: undefined}, null, [], 'free text'
   ]) assert.equal(validEvent(bad), false, JSON.stringify(bad));

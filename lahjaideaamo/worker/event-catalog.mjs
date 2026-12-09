@@ -49,6 +49,7 @@ export const eventIdeaIds = [
   "elamykset-premium-2",
   "elamykset-retkihuopa",
   "elamykset-taika",
+  "guide-vm-karting-two",
   "kahvi-0",
   "kahvi-1",
   "kahvi-2",

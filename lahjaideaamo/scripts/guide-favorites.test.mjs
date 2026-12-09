@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseDocument} from 'htmlparser2';
+import {fillGiftOffers} from './gift-offers.mjs';
+import {fillGuideFavorites, favoriteAssets, guideFavoriteIdeas} from './guide-favorites.mjs';
+import quality from '../gift-quality.js';
+
+const read = slug => readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+const walk = node => [node, ...(node.children || []).flatMap(walk)];
+
+test('all quick picks and product cards receive working hidden-until-enhanced controls', () => {
+  for (const [slug, count] of [['lahja-teinille', 8], ['joululahja-teinille', 8], ['lahja-teinipojalle', 5]]) {
+    const source = fillGiftOffers(read(slug));
+    const result = fillGuideFavorites(source, slug);
+    const nodes = walk(parseDocument(result));
+    const buttons = nodes.filter(node => node.name === 'button' && node.attribs?.['data-favorite-id']);
+    assert.equal(buttons.length, count, slug);
+    for (const button of buttons) {
+      assert.equal(button.attribs.type, 'button');
+      assert.equal(button.attribs['aria-pressed'], 'false');
+      assert.ok(button.attribs['data-favorite-title']);
+      assert.ok(Object.hasOwn(button.parent.attribs, 'hidden'), 'No dead button without JS');
+    }
+    const sponsored = html => walk(parseDocument(html)).filter(node => node.name === 'a' && node.attribs?.rel?.includes('sponsored')).map(node => node.attribs.href);
+    assert.deepEqual(sponsored(result), sponsored(source), 'All commercial destinations remain exact');
+    assert.equal(fillGuideFavorites(result, slug), result, 'Build processing is idempotent');
+  }
+});
+
+test('two-player karting is a separate stable identity and cannot collide with single-player catalogue gift', () => {
+  assert.equal(guideFavoriteIdeas.length, 1);
+  const idea = guideFavoriteIdeas[0];
+  assert.equal(idea.id, 'guide-vm-karting-two');
+  assert.equal(quality[idea.id], undefined);
+  assert.equal(idea.maxPrice, 44);
+  assert.match(idea.link.url, /karting-ajo-kahdelle/);
+  const built = fillGuideFavorites(fillGiftOffers(read('joululahja-teinille')), 'joululahja-teinille');
+  assert.match(built, /data-guide-offer="karting-two" data-favorite-id="guide-vm-karting-two" data-idea-id="guide-vm-karting-two"/);
+});
+
+test('a replaced product, package price or conflicting ID fails instead of saving the wrong gift', () => {
+  const christmas = fillGiftOffers(read('joululahja-teinille'));
+  assert.throws(() => fillGuideFavorites(christmas.replaceAll('karting-ajo-kahdelle', 'karting-ajo-aikuinen'), 'joululahja-teinille'), /product differs/);
+  assert.throws(() => fillGuideFavorites(christmas.replace('44 € / 2 henkilöä', '25 € / 2 henkilöä'), 'joululahja-teinille'), /price or package differs/);
+  const general = fillGiftOffers(read('lahja-teinille'));
+  assert.throws(() => fillGuideFavorites(general.replace('data-idea-id="askartelu-1"', 'data-idea-id="kirjat-1"'), 'lahja-teinille'), /Conflicting/);
+});
+
+test('enhancement assets are scoped and the home catalogue/store execute before app.js', () => {
+  const home = favoriteAssets('<head><script src="app.js" defer></script></head>', '');
+  assert.ok(home.indexOf('/favorites-store.js') < home.indexOf('src="app.js"'));
+  assert.ok(home.indexOf('/guide-favorites-catalog.js') < home.indexOf('src="app.js"'));
+  assert.equal(favoriteAssets(home, ''), home);
+  const plain = '<head></head><body></body>';
+  assert.equal(favoriteAssets(plain, 'lahja-opettajalle'), plain);
+  assert.match(favoriteAssets(plain, 'lahja-teinille'), /guide-favorites.css/);
+});
