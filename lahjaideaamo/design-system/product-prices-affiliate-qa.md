@@ -35,8 +35,14 @@ The Naturelle Biodance four-mask pack uses its existing separated €19.90 produ
 - Independent output audit: all 150 rendered product cards match their product-price data; all 92 previous unique affiliate URLs remain and two are added; 217 CSS/image/font/PDF/voucher files are byte-identical to the baseline.
 - Product-image elements, existing guide anchors/internal links and resource references are preserved. No new layout CSS, image assets, runtime scripts or dependencies are introduced.
 
-The substantive update date is 9 December on the 59 static pages affected by direct copy edits, changed rendered product cards or the homepage's dynamic price changes. Original publication dates and delivery/event dates remain unchanged. Two directly edited blog entries and three entries with changed rendered product prices have explicit modification times; the other seven blog entries are unchanged.
+The substantive update date is 9 December on the 59 static pages affected by direct copy edits, changed rendered product cards or the homepage's dynamic price changes. Original publication dates and delivery/event dates remain unchanged. Three directly edited blog entries and three entries with changed rendered product prices have explicit modification times; the other six blog entries are unchanged.
 
 ## Release channel
 
 Production uses **Cloudflare Workers Builds: lahjaideaamo**. The repository's other Cloudflare Pages project and legacy Vercel status do not represent this deployment. Verify the Workers build for the merge SHA and live pricing/affiliate destinations after release.
+
+## Live follow-up
+
+The production finder shows the €11.90 sushi mat in the under-€15 group; saving and removing a favorite works. The Italian Riviera section retains only its existing affiliate shopping destination. All 63 partner-catalog entries remain product-priced.
+
+The live check also caught a remaining tandem-delivery fee sentence and a postal-fee reference in the birthday-card article. These are removed in the follow-up. The commerce scan now includes all local blog source files and those wording variants. All three commerce checks and the Cloudflare build pass after the copy correction. No runtime, styling, image or affiliate destination changed in the follow-up.
