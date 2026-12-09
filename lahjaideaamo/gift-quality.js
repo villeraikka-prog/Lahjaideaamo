@@ -167,7 +167,7 @@ const giftQualityMap = {
   "puutarha-lemmikinkylvo": { score: 4, family: "grow-kit", concept: "grow-kit" },
   "puutarha-lisa-0": { score: 2, family: "plant-labels", concept: "plant-labels" },
   "puutarha-lisa-3": { score: 4, family: "resurrection-plant", concept: "resurrection-plant" },
-  "puutarha-lisa-4": { score: 1, family: "garden-crop-cover", concept: "garden-crop-cover" },
+  "puutarha-lisa-4": { score: 4, family: "bird-feeder", concept: "window-mounted-bird-feeder" },
   "puutarha-lisa-6": { score: 2, family: "automatic-watering", concept: "automatic-watering" },
 
   // korut

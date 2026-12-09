@@ -4363,26 +4363,28 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "puutarha-lisa-4": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3033988&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/HORTUS-Kasvutunneli-400-cm/3033988",
-    "label": "Katso tuote – Proshop",
-    "shop": "Proshop",
-    "network": "Adtraction",
-    "programId": "1875158453",
-    "sponsored": true,
-    "checked": true,
-    "checkedOn": "9.12.2026",
     "matchType": "exact",
     "priceScope": "whole-gift",
     "replacesPlaceholder": true,
-    "sourceUrl": "https://www.proshop.fi/Puutarhatyoekalut/HORTUS-Kasvutunneli-400-cm/3033988",
-    "productTitle": "HORTUS-kasvutunneli, 4 m",
-    "price": 10.73,
-    "titleOverride": "HORTUS-kasvutunneli, 4 m",
-    "textOverride": "Neljän metrin mittainen matala kasvutunneli kasvimaalle. Metallikaaret ja kuitukangas muodostavat suojan taimien päälle.",
-    "noteOverride": "Koko on noin 400 × 45 × 45 cm. Valitse saajalle, jolla on sopiva kasvupaikka.",
+    "network": "Adtraction",
+    "programId": "1099569212",
+    "shop": "Coolstuff",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "sourceSKU": "15453",
+    "sourceUrl": "https://www.coolstuff.fi/koti-puutarha/puutarha/utenu-lintulauta-ikkunaan-pid-15453",
+    "productTitle": "Lintulauta ikkunaan - Utenu",
+    "price": 9.95,
+    "titleOverride": "Utenu-lintulauta ikkunaan",
+    "textOverride": "Läpinäkyvä lintulauta kiinnitetään ikkunan ulkopuolelle kahdella imukupilla, jotta pikkulintuja voi seurata sisältä. Valitse se aikuiselle, jolla on ruokintaan sopiva ikkuna ja halu huolehtia täyttämisestä sekä puhdistuksesta. Linnunruoka hankitaan erikseen.",
+    "noteOverride": "Pakkaus sisältää läpinäkyvän muovisen lintulaudan ja kaksi imukuppia. Laudalle mahtuu enintään 450 g linnunruokaa. Aikuisrajaus on toimituksellinen; valmistajan numeroikäsuositusta ei ole aineistossa vahvistettu.",
+    "label": "Katso Utenu-lintulauta Coolstuffilla",
     "typesOverride": [
       "esine"
     ],
+    "modeOverride": null,
+    "minAge": 18,
     "recipients": [
       "kumppani",
       "ystava",
@@ -4392,14 +4394,13 @@ const ideaAffiliateLinks = {
       "vanhempi",
       "ystava"
     ],
-    "minAge": 18,
-    "modeOverride": null,
-    "image": "/gift-placeholder-puutarha-lisa-4.png",
-    "imageAlt": "HORTUS-kasvutunneli, 4 m",
+    "giftFamily": "bird-feeder",
+    "image": "/tuote-utenu-ikkunalintulauta.jpg",
+    "imageAlt": "Läpinäkyvä Utenu-ikkunalintulauta ja kaksi imukuppia",
     "imageCaption": "Tuotekuva",
-    "sourceSKU": "3033988",
-    "availability": "in_stock"
+    "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&url=www.coolstuff.fi/koti-puutarha/puutarha/utenu-lintulauta-ikkunaan-pid-15453"
   },
+
   "puutarha-lisa-6": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3075338&fid=2143&url=https://www.proshop.fi/Puutarhan-kastelu/Gardena-Lomakastelusetti/3075338",
     "label": "Katso tuote – Proshop",
