@@ -1,3 +1,5 @@
+> Tämä dokumentti säilyttää aiempien linkityserien tarkistushistorian. Uusin 83 placeholderin korvaus ja 100 % aktiivinen linkkikattavuus on kuvattu dokumentissa [Placeholderien korvaus 9.12.2026](placeholder-replacements-2026-12-09.md). Alla olevat 336/419-luvut koskevat tätä muutosta edeltänyttä versiota.
+
 # Lahjavalitsimen affiliate-kattavuus – 9.12.2026
 
 ## Julkaistun version tulos

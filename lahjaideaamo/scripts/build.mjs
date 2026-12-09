@@ -60,7 +60,7 @@ await mkdir(output, { recursive: true });
 
 const rootFiles = await readdir(root, { withFileTypes: true });
 await Promise.all([
-  ...rootFiles.filter(entry => entry.isFile() && /^[-\w]+\.(?:html|js|css|woff2|svg|jpg|webp|txt)$/.test(entry.name))
+  ...rootFiles.filter(entry => entry.isFile() && /^[-\w]+\.(?:html|js|css|woff2|svg|jpg|png|webp|txt)$/.test(entry.name))
     .map(entry => cp(join(root, entry.name), join(output, entry.name))),
   ...guides.map(guide => cp(join(root, guide), join(output, guide), { recursive: true })),
   ...Array.from(generated, async ([path, { body }]) => {

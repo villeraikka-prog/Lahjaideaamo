@@ -15,13 +15,15 @@ These rules apply to the nested Lahjaideaamo site, not the other site in this re
 
 - Commercial calls to action should use the site's existing, verified affiliate destinations.
 - Do not place an untracked competitor shopping link or retailer-price comparison next to an affiliate recommendation. This applies even when the competitor's price is equal or lower.
-- Do not invent affiliate IDs, label an untracked link as an affiliate link, or replace a product URL with a different product merely to obtain a tracked link.
+- Do not invent affiliate IDs or label an untracked link as an affiliate link. When replacing an unlinked placeholder with a different gift, update the title, description, price, image and selection metadata to describe the actual linked gift.
 - Keep clear affiliate disclosures and appropriate sponsored link attributes.
 - Ordinary factual sources, documentation, image credits and required attribution are separate from shopping calls to action and should remain when relevant.
 
 ## Gift-finder affiliate coverage
 
-- Fill missing affiliate links on existing ideas before a separate curation or replacement pass. Preserve existing idea IDs, saved/shared lists and working affiliate URLs.
+- Unlinked finder ideas are placeholders. Replace them with verified affiliate gifts that suit the interest category, recipient and actual price band; an exact match to the placeholder's old product, activity or wording is not required. For example, an unlinked swimming ticket can become suitable sporting equipment in the sport category.
+- Fill these unlinked slots before a separate curation pass over already linked ideas. Preserve stable idea IDs, saved/shared list functionality and all existing working affiliate URLs. Updating a placeholder's complete gift concept is authorized.
+- A replacement must receive its own accurate gift type, recipient restrictions, price, image and availability metadata. Do not inherit an old activity's same-day delivery flag or age suitability for a physical product.
 - Match each gift to suitable approved merchants across the available programs. Do not force one advertiser into unrelated gift ideas or pursue an advertiser-specific quantity target.
 - A tracked product deeplink can attribute other eligible purchases at that merchant. Use the verified channel/program link or original feed URL; never imply that every transaction is unconditionally commissionable.
 - Distinguish a purchasable gift, a genuine selection page and optional materials/components. A component link must say what it buys and must not present its price as the whole gift's price.

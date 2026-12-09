@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import offers from '../trade-gifts.js';
+import affiliateAdditions from '../idea-affiliate-links.js';
 import { fillGiftOffers } from './gift-offers.mjs';
 
 const offersSource = readFileSync(new URL('../trade-gifts.js', import.meta.url), 'utf8');
@@ -13,7 +14,9 @@ const additionsSource = existsSync(additionsFile) ? readFileSync(additionsFile, 
 const stageOneIds = new Set(['yleinen-2-7', 'vaatteet-lisa-5', 'elamykset-5', 'lautapelit-lisa-7', 'kalastus-hyrrakela']);
 const stageThreeIds = new Set(['korut-lisa-6', 'kauneus-varit', 'koti-lisa-4', 'elamykset-2', 'elamykset-3',
   'kalastus-rantavirveli', 'musiikki-lisa-6', 'kahvi-lisa-5', 'korut-6', 'liikunta-valmennus', 'kahvi-lisa-7']);
-const currentGapFillIds = new Set([...stageOneIds, ...stageThreeIds]);
+const placeholderIds = new Set(Object.entries(affiliateAdditions)
+  .filter(([, offer]) => offer.replacesPlaceholder === true).map(([id]) => id));
+const currentGapFillIds = new Set([...stageOneIds, ...stageThreeIds, ...placeholderIds]);
 const source = [offersSource, additionsSource, appSource].join('\n');
 // Exercise the same catalog and selection function as the browser, before DOM event wiring.
 function loadFinder(script = source) {
@@ -34,7 +37,7 @@ const sameConcept = new Map([
   ['lautapelit-7', 'board-game-weekend'], ['lautapelit-lisa-7', 'board-game-weekend'],
   ['kahvi-7', 'barista-course'], ['kahvi-lisa-7', 'barista-course']
 ]);
-const conceptOf = idea => sameConcept.get(idea.id) || idea.id;
+const conceptOf = idea => idea.giftFamily || (!idea.recipients && sameConcept.get(idea.id)) || idea.id;
 
 // Exhaust possible first-card sets independently of the production ordering.
 // This distinguishes an unavoidable shop/concept conflict from a bad ranking.
@@ -95,7 +98,25 @@ test('published additions target existing unlinked IDs and verified network chan
         assert.equal(url.searchParams.get('r'), null, id);
       }
     } else if (offer.network === 'TradeTracker') {
-      if (offer.campaignId === '22348') {
+      if (offer.replacesPlaceholder && offer.campaignId !== '25224') {
+        const programs = {
+          '22348': {host: 'affiliates.kokkiman.com', target: 'kokkiman.com', media: '2577521'},
+          '13482': {host: 'affiliates.mulletoi.com', target: 'mulletoi.com', media: '2577519'},
+          '13367': {host: 'affiliates.lelufantti.com', target: 'lelufantti.com', media: '2577523'},
+          '13366': {host: 'affiliates.inessa.fi', target: 'inessa.fi', media: '2577518'},
+          '10451': {host: 'tc.tradetracker.net', target: 'lelut24.fi', media: '2440851'},
+          '35259': {host: 'tc.tradetracker.net', target: 'havuwatches.com', media: '12'}
+        };
+        const program = programs[offer.campaignId];
+        assert.ok(program, 'Unknown verified campaign: ' + id);
+        assert.equal(url.hostname, program.host, id);
+        assert.equal(url.searchParams.get('c'), offer.campaignId, id);
+        assert.equal(url.searchParams.get('a'), '525413', id);
+        assert.equal(url.searchParams.get('m'), program.media, id);
+        const target = new URL(url.searchParams.get('u'), 'https://' + program.target);
+        assert.equal(target.hostname.replace(/^www\./, ''), program.target, id);
+        assert.ok(target.pathname !== '/', 'Product destination required: ' + id);
+      } else if (offer.campaignId === '22348') {
         assert.equal(url.hostname, 'affiliates.kokkiman.com', id);
         assert.equal(url.searchParams.get('c'), offer.campaignId, id);
         assert.equal(url.searchParams.get('a'), '525413', id);
@@ -106,7 +127,11 @@ test('published additions target existing unlinked IDs and verified network chan
         assert.equal(url.hostname, 'www.virtasenkauppa.fi', id);
         assert.equal(url.pathname, '/tradetracker/', id);
         assert.equal(url.searchParams.get('tt'), '25224_12_525413_', id);
-        assert.ok(url.searchParams.get('r').startsWith('/harrastukset-ja-vapaa-aika/'), id);
+        if (offer.replacesPlaceholder) {
+          assert.equal(new URL(url.searchParams.get('r'), 'https://www.virtasenkauppa.fi').href, offer.sourceUrl, id);
+        } else {
+          assert.ok(url.searchParams.get('r').startsWith('/harrastukset-ja-vapaa-aika/'), id);
+        }
       }
     } else if (offer.network === 'Takeads') {
       const programs = {
@@ -273,7 +298,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   const priorLinked = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(priorLinked.length, 320);
   for (const idea of priorLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
-  assert.equal([...ideasById.values()].filter(idea => idea.link && !stageThreeIds.has(idea.id)).length, 325);
+  assert.equal([...ideasById.values()].filter(idea => idea.link && !stageThreeIds.has(idea.id) && !placeholderIds.has(idea.id)).length, 325);
   assert.deepEqual(entries.filter(([id]) => stageOneIds.has(id)).map(([id]) => id).sort(), [...stageOneIds].sort());
 
   for (const [id, price, tier] of [
@@ -323,7 +348,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions);
-  const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id)));
+  const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !placeholderIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 242);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
     '7c81a488ef892ae1cf1cd8579e4b186db44a647bfbf3931e413125d9f8a9e9ba', 'Previous 242 enrichment records changed');
@@ -334,7 +359,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(priorLinked.length, 325);
   for (const idea of priorLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
   assert.deepEqual(entries.filter(([id]) => stageThreeIds.has(id)).map(([id]) => id).sort(), [...stageThreeIds].sort());
-  assert.equal([...ideasById.values()].filter(idea => idea.link).length, 325 + stageThreeIds.size);
+  assert.equal([...ideasById.values()].filter(idea => idea.link && !placeholderIds.has(idea.id)).length, 325 + stageThreeIds.size);
   for (const id of stageThreeIds) assert.equal(prior.ideasById.get(id).link, undefined, id);
 
   for (const [id, price, budget] of [
@@ -629,6 +654,135 @@ test('only verified exact offers can apply a nonempty list of known gift types',
   }
 });
 
+test('complete placeholder replacements use the new type, recipient and price without inheriting the old activity', () => {
+  const replacement = {url: 'https://affiliate.example.test/gift', label: 'Katso tuote', shop: 'Testikauppa',
+    sponsored: true, checked: true, checkedOn: '9.12.2026', matchType: 'exact', replacesPlaceholder: true,
+    titleOverride: 'Aikuisten kalastusväline', textOverride: 'Varmennettu tuote aikuiselle.',
+    noteOverride: 'Yksi tuote.', price: 90, typesOverride: ['esine'], modeOverride: null,
+    sourceUrl: 'https://shop.example.test/gift', image: '/assets/test-gift.webp',
+    recipients: ['ystava', 'vanhempi'], preferredRecipients: ['vanhempi'], minAge: 18};
+  const withOffer = (id, correction = {}) => loadFinder([offersSource,
+    'const ideaAffiliateLinks = ' + JSON.stringify({[id]: {...replacement, ...correction}}) + ';', appSource].join('\n'));
+  const adult = withOffer('kalastus-junior');
+  const idea = adult.ideasById.get('kalastus-junior');
+  assert.equal(idea.id, 'kalastus-junior');
+  assert.equal(idea.title, replacement.titleOverride);
+  assert.equal(idea.maxPrice, 90);
+  assert.equal(idea.mode, undefined);
+  for (const recipient of ['lapsi', 'teini', 'kumppani', 'tyokaveri']) {
+    assert.ok(!adult.ideaPools({interest: 'kalastus', budget: 150, recipient}).targeted.some(x => x.id === idea.id), recipient);
+  }
+  assert.ok(adult.ideaPools({interest: 'kalastus', budget: 150, recipient: 'vanhempi'}).targeted.some(x => x.id === idea.id));
+
+  // This ID was previously excluded from children's results by a legacy set.
+  const child = withOffer('ruoka-premium-2', {recipients: ['lapsi', 'teini'], preferredRecipients: ['lapsi'], minAge: 6});
+  assert.ok(child.ideaPools({interest: 'ruoka', budget: 150, recipient: 'lapsi'}).targeted.some(x => x.id === 'ruoka-premium-2'));
+  assert.ok(!child.ideaPools({interest: 'ruoka', budget: 150, recipient: 'vanhempi'}).targeted.some(x => x.id === 'ruoka-premium-2'));
+
+  const service = withOffer('elamykset-lisa-2', {matchType: 'service', priceScope: 'whole-gift', typesOverride: ['elamys']});
+  assert.deepEqual([...service.ideasById.get('elamykset-lisa-2').types], ['elamys']);
+  const enrichment = withOffer('kalastus-junior', {replacesPlaceholder: false}).ideasById.get('kalastus-junior');
+  assert.equal(enrichment.recipients, undefined, 'Historical enrichment does not replace recipient selections');
+  assert.equal(enrichment.link.url, replacement.url, 'Historical enrichment remains supported');
+});
+
+test('malformed placeholder replacements leave the whole original idea unchanged', () => {
+  const id = 'kahvi-keramiikka'; // A former child pick with a same-day activity.
+  const replacement = {url: 'https://affiliate.example.test/gift', label: 'Katso tuote', shop: 'Testikauppa',
+    sponsored: true, checked: true, checkedOn: '9.12.2026', matchType: 'exact', replacesPlaceholder: true,
+    titleOverride: 'Aikuisten kahviväline', textOverride: 'Uusi fyysinen tuote aikuiselle.', noteOverride: 'Yksi tuote.',
+    price: 30, typesOverride: ['esine'], recipients: ['vanhempi'], preferredRecipients: ['vanhempi'],
+    sourceUrl: 'https://shop.example.test/gift', image: '/assets/test-gift.webp', minAge: 18};
+  const original = JSON.stringify(baseline.ideasById.get(id));
+  for (const invalid of [
+    {matchType: 'category'}, {matchType: 'supplies'}, {matchType: 'service'},
+    {matchType: 'category', priceScope: 'whole-gift'}, {matchType: 'supplies', priceScope: 'whole-gift'},
+    {matchType: 'service', priceScope: 'component'},
+    {recipients: undefined}, {recipients: []}, {recipients: ['unknown']}, {recipients: ['toString']},
+    {typesOverride: undefined}, {typesOverride: []}, {typesOverride: ['unknown']}, {typesOverride: ['toString']},
+    {titleOverride: ''}, {textOverride: '  '}, {noteOverride: undefined},
+    {price: 0}, {price: -1}, {price: '30'}, {price: Infinity}, {checkedOn: ''}, {checkedOn: true},
+    {sourceUrl: undefined}, {sourceUrl: 'http://shop.example.test/gift'},
+    {image: undefined}, {image: '//unverified.example.test/gift.jpg'},
+    {minAge: -1}, {minAge: '18'}, {preferredRecipients: 'vanhempi'}, {preferredRecipients: ['lapsi']}
+  ]) {
+    const map = {[id]: {...replacement, ...invalid}};
+    const finder = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(map) + ';', appSource].join('\n'));
+    assert.equal(JSON.stringify(finder.ideasById.get(id)), original, JSON.stringify(invalid));
+  }
+});
+
+test('replacement delivery clears old promises and requires evidence for electronic services', () => {
+  const replacement = {url: 'https://affiliate.example.test/gift', label: 'Katso tuote', shop: 'Testikauppa',
+    sponsored: true, checked: true, checkedOn: '9.12.2026', matchType: 'exact', replacesPlaceholder: true,
+    titleOverride: 'Varmennettu uusi lahja', textOverride: 'Kuvaus uudesta lahjasta.', noteOverride: 'Yksi lahja.',
+    price: 30, typesOverride: ['esine'], recipients: ['vanhempi'], minAge: 18,
+    sourceUrl: 'https://shop.example.test/gift', image: '/assets/test-gift.webp'};
+  const withOffer = (id, correction = {}) => loadFinder([offersSource,
+    'const ideaAffiliateLinks = ' + JSON.stringify({[id]: {...replacement, ...correction}}) + ';', appSource].join('\n'));
+  const deliveryEvidence = {sourceUrl: 'https://shop.example.test/delivery', checkedOn: '9.12.2026'};
+  for (const modeOverride of [undefined, null, 'Kutsu tänään', 'Sähköinen']) {
+    const finder = withOffer('kahvi-keramiikka', {modeOverride, deliveryEvidence});
+    assert.equal(finder.ideasById.get('kahvi-keramiikka').mode, undefined);
+    assert.ok(!finder.ideaPools({interest: 'kahvi', budget: 35, recipient: 'vanhempi', today: true})
+      .targeted.some(idea => idea.id === 'kahvi-keramiikka'));
+  }
+  const service = {matchType: 'service', priceScope: 'whole-gift', typesOverride: ['elamys'], modeOverride: 'Sähköinen'};
+  // One ID had no mode; the other claimed the old gift was homemade.
+  for (const id of ['elamykset-4', 'elamykset-lisa-0']) {
+    const finder = withOffer(id, {...service, deliveryEvidence});
+    assert.equal(finder.ideasById.get(id).mode, 'Sähköinen');
+    assert.ok(finder.ideaPools({interest: 'elamykset', budget: 35, recipient: 'vanhempi', today: true})
+      .targeted.some(idea => idea.id === id));
+  }
+  for (const evidence of [undefined, null, [], {}, {sourceUrl: 'https://shop.example.test/delivery'},
+    {...deliveryEvidence, checkedOn: ''}, {...deliveryEvidence, checkedOn: true},
+    {...deliveryEvidence, sourceUrl: 'http://shop.example.test/delivery'}]) {
+    const idea = withOffer('elamykset-lisa-0', {...service, deliveryEvidence: evidence}).ideasById.get('elamykset-lisa-0');
+    assert.equal(idea.link.url, replacement.url, 'The verified gift remains purchasable without a delivery promise');
+    assert.equal(idea.mode, undefined, JSON.stringify(evidence));
+  }
+});
+
+test('placeholder replacement preserves all 336 established offers and every stable ID', () => {
+  assert.equal(placeholderIds.size, 83, 'Every remaining unlinked placeholder must be replaced');
+  const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !placeholderIds.has(id)));
+  assert.equal(Object.keys(earlierAdditions).length, 253);
+  assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
+    '2f996aa1d57e90bb86061c1ac17d86ab7320c437eb1306967490cf6b6bd7a773', 'Established enrichment records changed');
+  const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
+  assert.equal(prior.ideasById.size, 419);
+  assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
+  const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
+  assert.equal(linkedBefore.length, 336);
+  for (const idea of linkedBefore) assert.equal(JSON.stringify(ideasById.get(idea.id)), JSON.stringify(idea), idea.id);
+  const electronicIds = new Set(['elamykset-4', 'elamykset-lisa-0', 'elamykset-lisa-1',
+    'elamykset-lisa-2', 'elamykset-lisa-4', 'elamykset-lisa-7']);
+  for (const id of placeholderIds) {
+    const old = prior.ideasById.get(id), idea = ideasById.get(id), offer = affiliateAdditions[id];
+    assert.equal(old.link, undefined, 'Only an unlinked placeholder may change: ' + id);
+    assert.equal(idea.link.url, offer.url, id);
+    assert.equal(idea.maxPrice, offer.price, id);
+    if (electronicIds.has(id)) {
+      assert.equal(offer.matchType, 'service', id);
+      assert.equal(offer.priceScope, 'whole-gift', id);
+      assert.equal(offer.modeOverride, 'Sähköinen', id);
+      assert.equal(new URL(offer.deliveryEvidence.sourceUrl).protocol, 'https:', id);
+      assert.ok(typeof offer.deliveryEvidence.checkedOn === 'string' && offer.deliveryEvidence.checkedOn.trim(), id);
+      assert.equal(idea.mode, 'Sähköinen', 'Verified electronic service delivery: ' + id);
+    } else {
+      assert.equal(idea.mode, undefined, 'No inherited same-day promise: ' + id);
+    }
+    assert.deepEqual([...idea.types], offer.typesOverride, id);
+    assert.deepEqual([...idea.recipients], offer.recipients, id);
+    assert.ok(idea.title && idea.text && idea.note, id);
+    assert.ok(offer.sourceUrl?.startsWith('https://'), id);
+    assert.ok(idea.image?.startsWith('/') && existsSync(new URL('..' + idea.image, import.meta.url)), 'Missing verified local image: ' + id);
+    assert.equal(idea.quote.checked, '9.12.2026', id);
+    assert.ok(['exact', 'service'].includes(offer.matchType), 'A replacement must name the purchasable gift: ' + id);
+  }
+});
+
 test('postal products stay available without appearing as same-day or electronic gifts', () => {
   for (const id of ['retkeily-2', 'askartelu-3', 'pelaaminen-lisa-2', 'kauneus-lisa-2']) {
     const idea = ideasById.get(id);
@@ -791,16 +945,32 @@ test('a coffee tasting is followed by a different activity before another tastin
   assert.doesNotMatch(other[0].title, /maistelu/i);
 });
 
-test('two lure gifts remain available, with only one among the first three', () => {
+test('two lure gifts remain available while first cards use the distinct concepts allowed by the filters', () => {
+  const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !placeholderIds.has(id)));
+  const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   for (const recipient of ['', 'teini', 'lapsi']) {
-    const ids = ideaPools({interest: 'kalastus', budget: 35, recipient}).targeted.map(idea => idea.id);
+    const filters = {interest: 'kalastus', budget: 35, recipient};
     const lureIds = ['kalastus-ahven', 'kalastus-2'];
-    assert.ok(lureIds.every(id => ids.includes(id)));
-    assert.equal(ids.slice(0, 3).filter(id => lureIds.includes(id)).length, 1);
-    const first = ids.slice(0, 3).map(id => ideasById.get(id));
-    assert.equal(new Set(first.map(conceptOf)).size, 3);
-    assert.equal(new Set(first.map(merchantKey).filter(Boolean)).size, 2,
-      'Three shops would require both lure concepts; the third different gift stays unlinked');
+    // Preserve the original sparse-shop regression case independently of new gifts.
+    const previous = prior.ideaPools(filters).targeted;
+    assert.ok(lureIds.every(id => previous.some(idea => idea.id === id)));
+    assert.equal(previous.slice(0, 3).filter(idea => lureIds.includes(idea.id)).length, 1);
+    assert.equal(new Set(previous.slice(0, 3).map(conceptOf)).size, 3);
+    assert.equal(new Set(previous.slice(0, 3).map(prior.merchantKey).filter(Boolean)).size, 2,
+      'The original pool had two shops without repeating the lure concept');
+
+    const current = ideaPools(filters).targeted;
+    assert.ok(lureIds.every(id => current.some(idea => idea.id === id)));
+    const first = current.slice(0, 3);
+    const availableFamilies = new Set(current.map(conceptOf)).size;
+    if (availableFamilies >= 3) {
+      assert.ok(first.filter(idea => lureIds.includes(idea.id)).length <= 1,
+        'Other eligible concepts take precedence over a second lure gift');
+    }
+    assert.equal(new Set(first.map(conceptOf)).size, Math.min(3, availableFamilies),
+      'Strict recipient filters may leave fewer than three gift concepts');
+    assert.equal(new Set(first.map(merchantKey).filter(Boolean)).size, bestShopCount(current, 3),
+      'New linked gifts may make another distinct shop available');
   }
 });
 
@@ -871,11 +1041,15 @@ test('explicit product prices determine the correct budget band and use ordinary
     'elamykset-retkihuopa': 42.9, 'puutarha-kasvatussetti': 29, 'kauneus-naamio': 19.90
   };
   for (const [id, price] of Object.entries(prices)) {
-    const idea = ideasById.get(id);
+    // A replaced placeholder keeps its old explicit price in the source catalog;
+    // the verified new gift has its own separately checked price below.
+    const idea = placeholderIds.has(id) ? baseline.ideasById.get(id) : ideasById.get(id);
     assert.equal(idea.maxPrice, price, id);
     assert.doesNotMatch(idea.price, /HH PLUS/);
     assert.doesNotMatch(idea.note, /sisältää.*toimit|postikulut sisältyvät|Foto-Forma|8 € kahviin/i);
   }
+  assert.equal(ideasById.get('kalastus-junior').maxPrice, 24.9, 'Current Mulletoi avokelasetti price');
+  assert.equal(ideasById.get('puutarha-kasvatussetti').maxPrice, 22.9, 'Current basil/tomato/rucola growing set price');
   const eligible = (interest, budget) => ideaPools({interest, budget}).targeted.map(idea => idea.id);
   assert.ok(eligible('kirjat', 15).includes('kirjat-muumiperhe'));
   assert.ok(eligible('kauneus', 35).includes('kauneus-naamio'));
