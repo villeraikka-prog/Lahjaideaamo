@@ -158,7 +158,8 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
   if (affiliateAdditions) vm.runInContext('const ideaAffiliateLinks = ' + JSON.stringify(affiliateAdditions) + ';', sandbox);
   else if (withAdditions && additionsSource) vm.runInContext(additionsSource, sandbox);
   // Read-only state access makes URL roundtrips comparable without reimplementing selection.
-  const snapshot = 'globalThis.snapshot = () => ({selection, rotation, expandedCount, lastSelection: lastSelection.map(idea => idea.id), savedIds: [...savedIds], sharedIds: [...sharedIds], canStore});';
+  const snapshot = 'globalThis.snapshot = () => ({selection, rotation, expandedCount, lastSelection: lastSelection.map(idea => idea.id), savedIds: [...savedIds], sharedIds: [...sharedIds], canStore});' +
+    'globalThis.inspectFinder = () => { const {targeted, other} = ideaPools(selection); return {merchants: lastSelection.map(merchantKey), matchingIds: (selection.interest === "yllata" ? other : targeted).map(idea => idea.id), surpriseIds: surpriseChoices(other, targeted.slice(0, categoryLimit)).map(idea => idea.id)}; };';
   vm.runInContext(appSource.replace(/\}\)\(\);\s*$/, snapshot + '})();'), sandbox);
   const emitWindow = async (name, event = {}) => {
     for (const callback of windowListeners.get(name) || []) await callback(event);
@@ -167,6 +168,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     get, form, document, copied, store, filterButtons, historyCalls,
     get url() { return url.href; },
     state: () => JSON.parse(JSON.stringify(sandbox.snapshot())),
+    finder: () => JSON.parse(JSON.stringify(sandbox.inspectFinder())),
     async navigate(nextUrl, event = 'popstate') { url = new URL(nextUrl, url); await emitWindow(event); },
     storageEvent: (key = storageKey) => emitWindow('storage', {key, storageArea: localStorage}),
     async save(id) {
@@ -200,6 +202,51 @@ test('Back and Forward restore filters, results, expanded count and navigation s
   await page.navigate(forwardUrl);
   assert.deepEqual(page.state(), forward);
   assert.equal(page.form.elements.recipient.value, 'teini');
+});
+
+test('rendered general results keep four different merchants while shuffling and Show more retains every match', async () => {
+  const page = boot({query: '?aihe=yllata&budjetti=35'});
+  const expected = page.finder().matchingIds;
+  for (let count = 0; count < 6; count++) {
+    assert.equal(page.state().lastSelection.length, 4);
+    assert.equal(page.finder().merchants.filter(Boolean).length, 4);
+    assert.equal(new Set(page.finder().merchants).size, 4);
+    assert.ok(page.state().lastSelection.every(id => expected.includes(id)));
+    await page.get('#shuffle-button').emit('click');
+  }
+  let clicks = 0;
+  while (!page.get('#more-button').hidden && clicks++ < expected.length) await page.get('#more-button').emit('click');
+  assert.equal(page.get('#more-button').hidden, true);
+  assert.deepEqual([...page.state().lastSelection].sort(), [...expected].sort());
+  assert.equal(new Set(page.state().lastSelection).size, expected.length);
+});
+
+test('themed results keep three shops, cycle distinct surprise gifts, and expose every strict match', async () => {
+  const page = boot({query: '?aihe=retkeily&budjetti=35'});
+  const expected = page.finder().matchingIds;
+  const choices = page.finder().surpriseIds;
+  const main = page.state().lastSelection.slice(0, 3);
+  assert.ok(choices.length > 1);
+  assert.equal(new Set(page.finder().merchants.slice(0, 3)).size, 3);
+  const seen = new Set();
+  for (let count = 0; count < choices.length; count++) {
+    const current = page.state().lastSelection;
+    assert.deepEqual(current.slice(0, 3), main);
+    assert.ok(choices.includes(current[3]));
+    assert.equal(new Set(page.finder().merchants).size, 4);
+    assert.ok(!seen.has(current[3]), 'Shuffle must advance before repeating a surprise');
+    seen.add(current[3]);
+    await page.get('#shuffle-button').emit('click');
+  }
+  assert.equal(seen.size, choices.length);
+  assert.equal(page.state().lastSelection[3], choices[0]);
+  let clicks = 0;
+  while (!page.get('#more-button').hidden && clicks++ < expected.length) await page.get('#more-button').emit('click');
+  assert.equal(page.get('#more-button').hidden, true);
+  const expanded = page.state().lastSelection;
+  assert.ok(expected.every(id => expanded.includes(id)));
+  assert.equal(expanded.length, expected.length + 1);
+  assert.equal(new Set(expanded).size, expanded.length);
 });
 
 test('Back to the initial unparameterized page retains its original random selection', async () => {
