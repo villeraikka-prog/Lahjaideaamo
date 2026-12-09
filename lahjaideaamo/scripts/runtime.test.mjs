@@ -163,6 +163,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
   else if (withAdditions && additionsSource) vm.runInContext(additionsSource, sandbox);
   // Read-only state access makes URL roundtrips comparable without reimplementing selection.
   const snapshot = 'globalThis.snapshot = () => ({selection, rotation, expandedCount, lastSelection: lastSelection.map(idea => idea.id), savedIds: [...savedIds], sharedIds: [...sharedIds], canStore});' +
+    'globalThis.inspectIdea = id => ideasById.get(id);' +
     'globalThis.inspectFinder = () => { const {targeted, other} = ideaPools(selection); return {merchants: lastSelection.map(merchantKey), matchingIds: (selection.interest === "yllata" ? other : targeted).map(idea => idea.id), surpriseIds: surpriseChoices(other, targeted.slice(0, categoryLimit)).map(idea => idea.id)}; };';
   vm.runInContext(appSource.replace(/\}\)\(\);\s*$/, snapshot + '})();'), sandbox);
   const emitWindow = async (name, event = {}) => {
@@ -172,6 +173,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     get, form, document, copied, store, filterButtons, historyCalls,
     get url() { return url.href; },
     state: () => JSON.parse(JSON.stringify(sandbox.snapshot())),
+    idea: id => JSON.parse(JSON.stringify(sandbox.inspectIdea(id))),
     finder: () => JSON.parse(JSON.stringify(sandbox.inspectFinder())),
     async navigate(nextUrl, event = 'popstate') { url = new URL(nextUrl, url); await emitWindow(event); },
     storageEvent: (key = storageKey) => emitWindow('storage', {key, storageArea: localStorage}),
@@ -410,7 +412,7 @@ test('supplies and category links retain original gift estimates and illustratio
   assert.match(html, /rel="sponsored"/);
   assert.doesNotMatch(html, /999,00|incorrect\.jpg|Tuotehinta tarkistettu 9\.12\.2026/);
   assert.match(page.get('#price-note').textContent, /Hinnat ovat arvioita/);
-  assert.doesNotMatch(page.get('#price-note').textContent, /tarkistettiin 3\.12\.2026/);
+  assert.doesNotMatch(page.get('#price-note').textContent, /tarkistettu|tarkistettiin|\d{1,2}\.\d{1,2}\.\d{4}/i);
   const saved = page.get('#favorites-list').innerHTML;
   assert.match(saved, /tuote-qa-helsieni/);
   assert.match(saved, /Kasvatustarvikkeiden valikoima/);
@@ -427,7 +429,7 @@ test('exact product enrichment uses the verified image and price without changin
   const html = page.get('#favorites-list').innerHTML;
   assert.match(html, /Globe Hopen Usva-olkalaukku/);
   assert.match(html, /139,00 €/);
-  assert.match(html, /Tuotehinta tarkistettu 9\.12\.2026/);
+  assert.doesNotMatch(html, /Tuotehinta tarkistettu|9\.12\.2026/);
   assert.match(html, /src="https:\/\/images\.example\.test\/usva\.jpg\?size=600&amp;format=jpg"/);
   assert.match(html, /card-photo--product/);
   assert.match(html, /Tuotekuva/);
@@ -438,6 +440,67 @@ test('exact product enrichment uses the verified image and price without changin
   const recipient = boot({query: sharedUrl.search + sharedUrl.hash, affiliateAdditions});
   assert.deepEqual(recipient.state().sharedIds, ['vaatteet-usva']);
   assert.match(recipient.get('#favorites-list').innerHTML, /Usva-laukku: testikauppa/);
+});
+
+test('internal notes and price-check dates stay out of results, favorites, shared cards and copied gift text', async () => {
+  const id = 'vaatteet-usva';
+  const note = 'Sisäinen lisähuomio testilahjasta.';
+  const checkedOn = '9.12.2026';
+  const url = 'https://affiliate.example.test/usva?gift=bag&source=finder';
+  const label = 'Usva-laukku: testikauppa';
+  const affiliateAdditions = {
+    [id]: {url, label, sponsored: true, checked: true, matchType: 'exact', price: 139,
+      checkedOn, noteOverride: note, image: 'https://images.example.test/usva.jpg'}
+  };
+  const walk = node => [node, ...(node.children || []).flatMap(walk)];
+  const text = node => walk(node).filter(child => child.type === 'text').map(child => child.data).join('');
+
+  for (const clipboardFails of [false, true]) {
+    const page = boot({query: '?aihe=vaatteet&budjetti=150&maara=50#tulokset', affiliateAdditions, clipboardFails});
+    const idea = page.idea(id);
+    const initialSelection = page.state().lastSelection;
+    assert.ok(initialSelection.includes(id));
+    assert.ok(idea.note.includes(note));
+    assert.ok(idea.note.includes(checkedOn));
+    assert.deepEqual(idea.quote, {price: 139, checked: checkedOn});
+
+    const inspectPublicMarkup = html => {
+      const document = parseDocument(html);
+      const visibleText = text(document);
+      for (const retained of [idea.title, idea.text, idea.price]) assert.ok(visibleText.includes(retained), retained);
+      assert.ok(!html.includes(note));
+      assert.doesNotMatch(html, /Tuotehinta tarkistettu|Palvelun hinta tarkistettu|9\.12\.2026/);
+      const cta = walk(document).find(node => node.name === 'a' && node.attribs?.href === url && text(node).includes(label));
+      assert.ok(cta, 'The same labelled affiliate destination stays available');
+      assert.match(cta.attribs.rel, /\bsponsored\b/);
+      assert.equal(cta.attribs['aria-label'], label + ' (mainoslinkki)');
+    };
+
+    inspectPublicMarkup(page.get('#idea-results').innerHTML);
+    assert.match(page.get('#price-note').textContent, /Budjetti tarkoittaa tuotteen tai lahjan hintaa/);
+    assert.doesNotMatch(page.get('#price-note').textContent, /tarkistettu|tarkistettiin|\d{1,2}\.\d{1,2}\.\d{4}/i);
+    await page.save(id);
+    inspectPublicMarkup(page.get('#favorites-list').innerHTML);
+    assert.deepEqual(page.state().savedIds, [id]);
+
+    await page.get('#copy-button').emit('click');
+    await new Promise(resolve => setImmediate(resolve));
+    const copied = clipboardFails ? page.get('#copy-text').value : page.copied.at(-1);
+    for (const retained of [idea.title, idea.text, idea.price]) assert.ok(copied.includes(retained), retained);
+    assert.ok(!copied.includes(note));
+    assert.doesNotMatch(copied, /Tuotehinta tarkistettu|Palvelun hinta tarkistettu|9\.12\.2026/);
+    assert.equal(new URL(copied.split('\n').at(-1)).hash, '#tulokset');
+
+    await page.get('#copy-favorites').emit('click');
+    await new Promise(resolve => setImmediate(resolve));
+    const sharedUrl = new URL(clipboardFails ? page.get('#favorites-link').value : page.copied.at(-1));
+    const recipient = boot({query: sharedUrl.search + sharedUrl.hash, affiliateAdditions});
+    assert.deepEqual(recipient.state().sharedIds, [id]);
+    inspectPublicMarkup(recipient.get('#favorites-list').innerHTML);
+    assert.deepEqual(page.state().lastSelection, initialSelection);
+    assert.deepEqual(page.idea(id), idea, 'Presentation and sharing do not change the underlying gift data');
+    assert.deepEqual(recipient.idea(id), idea);
+  }
 });
 
 test('Takeads keeps the approved origin referrer on product-image and CTA links in results, favorites and shared lists', async () => {
@@ -476,7 +539,7 @@ test('Takeads keeps the approved origin referrer on product-image and CTA links 
   for (const link of unrelated) assert.equal(link.attribs.referrerpolicy, undefined);
 });
 
-test('a newly linked service displays its current merchant and corrected package details', () => {
+test('a newly linked service displays its current merchant and price while keeping its note internal', () => {
   const affiliateAdditions = {
     'liikunta-boulderointi': {
       url: 'https://affiliate.example.test/bouldering', label: 'Boulderointi 1–4 hengelle – Testikauppa',
@@ -491,7 +554,9 @@ test('a newly linked service displays its current merchant and corrected package
   assert.match(results, /Testikauppa · Palveluvaihtoehto/);
   assert.doesNotMatch(results, /KiipeilyAreena/);
   assert.match(saved, /25,00 €/);
-  assert.match(saved, /Riihimäki, vuokrakengät sisältyvät/);
+  assert.doesNotMatch(results, /Riihimäki, vuokrakengät sisältyvät/);
+  assert.doesNotMatch(saved, /Riihimäki, vuokrakengät sisältyvät/);
+  assert.match(page.idea('liikunta-boulderointi').note, /Riihimäki, vuokrakengät sisältyvät/);
   assert.doesNotMatch(saved, /Kalasataman|36 €/);
 });
 
@@ -502,9 +567,11 @@ test('a rent contribution stays explicitly partial in results and shared gift li
   for (const selector of ['#idea-results', '#favorites-list']) {
     const html = page.get(selector).innerHTML;
     assert.match(html, /Osuus mökkivuokrasta 100,00 € \+ ruoat ja mahdollinen vuokran loppuosuus/);
-    assert.match(html, /lahjakortti käy osamaksuksi mökkivuokraan/);
-    assert.match(html, /Budjettiluokka on arvio itse koottavalle lahjalle/);
+    assert.match(html, /Anna saajalle 100 € osuus Koivuniemen tilan mökkivuokrasta/);
+    assert.match(html, /Osuus lahjasta: 100 € mökkivuokraan – Elämyslahjat/);
+    assert.doesNotMatch(html, /lahjakortti käy osamaksuksi mökkivuokraan|Budjettiluokka on arvio itse koottavalle lahjalle/);
   }
+  assert.match(page.idea('lautapelit-lisa-7').note, /lahjakortti käy osamaksuksi mökkivuokraan/);
 });
 
 test('a whole service renders its from-price and safely labelled photo in results and shared lists, then labels any fallback as illustration', async () => {
