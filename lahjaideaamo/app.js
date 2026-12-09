@@ -759,6 +759,12 @@
       const correction = offer[field + 'Override'];
       if (typeof correction === 'string' && correction.trim()) idea[field] = correction;
     }
+    // An exact product can resolve an either/or idea to its actual gift type.
+    // Invalid metadata and selection/material links keep the original types.
+    if (offer.matchType === 'exact' && Array.isArray(offer.typesOverride) && offer.typesOverride.length &&
+      offer.typesOverride.every(type => typeof type === 'string' && Object.hasOwn(typeLabels, type))) {
+      idea.types = [...new Set(offer.typesOverride)];
+    }
     if (Number.isFinite(offer.minAge) && offer.minAge > 0) idea.minAge = offer.minAge;
     // A verified postal product cannot inherit the generic idea's same-day
     // pickup or electronic-delivery flag.
@@ -934,29 +940,88 @@
   }
 
   // Change ordering only: strict filters, counts and every matching idea survive.
-  // Prefer one gift per known shop, then unlinked ideas, before repeating a shop.
-  // Gift families and types/topics break ties within that merchant preference.
+  // Show different gift concepts first, and as many different shops as those
+  // concepts allow. A second shop's lure is still the same kind of gift.
   function diverseFirst(ordered, limit, groupBy) {
     const remaining = [...ordered];
     const first = [];
     const merchants = new Set(), groups = new Set(), families = new Set();
+    const details = new Map(ordered.map(idea => [idea, {
+      family: giftFamilies.get(idea.id) || idea.id, shop: merchantKey(idea), group: groupBy(idea)
+    }]));
+    const familyOf = idea => details.get(idea).family;
+    const allFamilies = new Set(ordered.map(familyOf));
+    const familyTarget = Math.min(limit, allFamilies.size);
+    const needsPlanning = allFamilies.size < ordered.length;
+    // A small matching check prevents an early choice from using the only
+    // concept that another shop can offer. At most four cards are selected.
+    function achievableShops(candidate, shopsByFamily, availableShops) {
+      const nextFamilies = new Set([...families, familyOf(candidate)]);
+      const nextMerchants = new Set(merchants);
+      const candidateShop = details.get(candidate).shop;
+      if (candidateShop) nextMerchants.add(candidateShop);
+      const slots = Math.min(limit, ordered.length) - first.length - 1;
+      const neededFamilies = familyTarget - nextFamilies.size;
+      if (neededFamilies > slots) return -1;
+      const remainingFamilyCount = shopsByFamily.size - [...nextFamilies].filter(family => shopsByFamily.has(family)).length;
+      if (remainingFamilyCount < neededFamilies) return -1;
+      const newShopCount = availableShops.size - [...nextMerchants].filter(shop => availableShops.has(shop)).length;
+      const assigned = new Map();
+      function assign(family, visited) {
+        for (const shop of shopsByFamily.get(family)) {
+          if (nextMerchants.has(shop) || visited.has(shop)) continue;
+          visited.add(shop);
+          if (!assigned.has(shop) || assign(assigned.get(shop), visited)) {
+            assigned.set(shop, family);
+            return true;
+          }
+        }
+        return false;
+      }
+      let matched = 0;
+      const matchingLimit = Math.min(neededFamilies, newShopCount);
+      for (const family of shopsByFamily.keys()) {
+        if (matched === matchingLimit) break;
+        if (nextFamilies.has(family)) continue;
+        if (assign(family, new Set())) matched++;
+      }
+      return nextMerchants.size + Math.min(newShopCount, slots, matched + slots - neededFamilies);
+    }
     while (remaining.length && first.length < limit) {
+      // Reuse this graph for every candidate in the current slot. Selecting a
+      // candidate excludes its whole family and shop, so no rescan is needed.
+      const shopsByFamily = new Map(), availableShops = new Set();
+      if (needsPlanning) for (const idea of remaining) {
+        const {family, shop} = details.get(idea);
+        if (!shopsByFamily.has(family)) shopsByFamily.set(family, new Set());
+        if (shop) {
+          shopsByFamily.get(family).add(shop);
+          availableShops.add(shop);
+        }
+      }
       const score = idea => {
-        const merchant = merchantKey(idea);
+        const {shop: merchant, group} = details.get(idea);
         const merchantRank = merchant ? (merchants.has(merchant) ? 2 : 0) : 1;
-        return merchantRank * 4 + (families.has(giftFamilies.get(idea.id) || idea.id) ? 2 : 0)
-          + (groups.has(groupBy(idea)) ? 1 : 0);
+        const achievable = needsPlanning ? achievableShops(idea, shopsByFamily, availableShops) : 0;
+        if (achievable < 0) return Infinity;
+        return -achievable * 16 + (families.has(familyOf(idea)) ? 8 : 0) + merchantRank * 2
+          + (groups.has(group) ? 1 : 0);
       };
       let best = 0;
-      for (let index = 1; index < remaining.length && score(remaining[best]) > 0; index++) {
-        if (score(remaining[index]) < score(remaining[best])) best = index;
+      let bestScore = score(remaining[best]);
+      for (let index = 1; index < remaining.length; index++) {
+        const candidateScore = score(remaining[index]);
+        if (candidateScore < bestScore) {
+          best = index;
+          bestScore = candidateScore;
+        }
       }
       const [idea] = remaining.splice(best, 1);
       first.push(idea);
-      const merchant = merchantKey(idea);
+      const {shop: merchant, group} = details.get(idea);
       if (merchant) merchants.add(merchant);
-      groups.add(groupBy(idea));
-      families.add(giftFamilies.get(idea.id) || idea.id);
+      groups.add(group);
+      families.add(familyOf(idea));
     }
     return [...first, ...remaining];
   }

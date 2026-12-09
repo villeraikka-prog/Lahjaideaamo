@@ -4,11 +4,11 @@
 
 - **419 alkuperäistä idea-ID:tä** säilyy.
 - **Kaikki 83 alkuperäistä affiliate-URL:ia** säilyvät muuttumattomina.
-- **221 lisälinkitystä** nykyisiin ideoihin: 218 Adtractionista ja 3 TradeTrackerista.
-- Linkillisiä yhteensä **304 / 419**; vielä linkittömiä **115**.
-- Aktiivisia ideoita on 418, joista **303 linkillisiä**. Yksi aiemmin loppuneeksi merkitty tuote säilyy vanhojen listojen tunnisteena.
+- **229 lisälinkitystä** nykyisiin ideoihin: 218 Adtractionista, 3 TradeTrackerista ja 8 Circlewisesta.
+- Linkillisiä yhteensä **312 / 419**; vielä linkittömiä **107**.
+- Aktiivisia ideoita on 418, joista **311 linkillisiä**. Yksi aiemmin loppuneeksi merkitty tuote säilyy vanhojen listojen tunnisteena.
 
-Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.js` ilman lisälinkkejä muodostavat vertailutason, ja `idea-affiliate-links.js` lisätään samalla tavalla kuin selaimessa. Raportti kuvaa tarkistettua työpuuta ennen julkaisua. Luku 304 sisältää myös valikoima-, palvelu- ja tarvikelinkkejä; se ei tarkoita 304 erillistä valmista tuotepakettia.
+Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.js` ilman lisälinkkejä muodostavat vertailutason, ja `idea-affiliate-links.js` lisätään samalla tavalla kuin selaimessa. Raportti kuvaa tarkistettua työpuuta ennen julkaisua. Luku 312 sisältää myös valikoima-, palvelu- ja tarvikelinkkejä; se ei tarkoita 312 erillistä valmista tuotepakettia.
 
 ## Erien alkuperä
 
@@ -16,7 +16,8 @@ Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.j
 |---|---:|---:|---|
 | Adtraction 9.12.2026 | 218 | 16 | Hyväksytyt ohjelmat, alkuperäiset tuotesyötteiden linkit ja tilillä varmennettu syvälinkkimalli. |
 | TradeTracker 9.12.2026 | 3 | 2 | Linkit generoitu tilillä Lahjaideaamo valittuna; kaikkien kolmen ohjaus tarkistettu selaimessa. |
-| **Yhteensä** | **221** | **18** | Alkuperäisten 83 linkin osoitteita ei muutettu. |
+| Circlewise 9.12.2026 | 8 | 4 | Linkit valittu tai generoitu tilillä oikealle sivustolle; kaikkien kahdeksan ohjaus tarkistettu selaimessa. |
+| **Yhteensä** | **229** | **22** | Alkuperäiset 83 URL:ia ja kaikki 221 aiempaa lisälinkitystä säilyvät muuttumattomina. |
 
 ### Adtraction-erän säilyvä kattavuus
 
@@ -48,63 +49,79 @@ Luvut on laskettu nykyisestä sovelluksen runtimesta. `trade-gifts.js` ja `app.j
 | `koti-3` | Kokkiman | Tarkka valkoinen 40 cl WARM-muki; sama tuote kuvassa. Otsikko täsmennetty Turussa valmistettuun tuotteeseen. | 31,90 €; tarkistettu 9.12.2026. |
 | `kalastus-2` | Virtasenkauppa | Viehevalikoima. Saajan kadonneen vieheen malli, väri ja paino varmistetaan ennen valintaa. | Alkuperäinen noin 16–24 € arvio; ei väite tietyn viehemallin hinnasta tai saatavuudesta. |
 
+### Kahdeksan Circlewise-lisäystä
+
+| Idea-ID | Kauppa | Linkin todellinen laajuus | Hinta |
+|---|---|---|---|
+| `lautapelit-miniatyyrit` | Hobby Hall | Kill Team -aloituspakkaus kahdelle: kaksi joukkuetta ja 14 miniatyyriä. Tarkka tuote ja tuotekuva. | 99,99 €; tarkistettu 9.12.2026. |
+| `lautapelit-lisa-3` | Hobby Hall | Dragon Shield -korttisuojien valikoima. Korttikoko, määrä ja säilytystila tarkistetaan pelin mukaan. | Alkuperäinen noin 25–35 € arvio säilyy; ei väite jokaisen pakkauksen hinnasta. |
+| `musiikki-1` | Antikvaari | Käytettyjen LP- ja vinyylilevyjen valikoima. Albumi ja kuntoluokitus valitaan saajan mukaan. | Alkuperäinen noin 7–14 € arvio säilyy; kappalekohtainen hinta ja saatavuus vaihtelevat. |
+| `kalastus-4` | Hobby Hall | Kelluva teleskooppihaavi, kumipinnoitettu verkko ja noin 89 cm enimmäispituus. Tarkka tuote ja tuotekuva. | 48,32 € normaali hinta; tarkistettu 9.12.2026. |
+| `kalastus-ahven` | Hobby Hall | Rapala-vieheiden valikoima. Lahjan vieheet ostetaan erikseen ja valitaan saajan vavan mukaan. | Alkuperäinen noin 16–24 € arvio säilyy; tarkistettu 12 € esimerkkiviehe tukee kahden vieheen 24 € kokonaisuutta. |
+| `liikunta-lumilauta` | Hobby Hall | Lumilautojen ja siteiden valikoima. Koko ja yhteensopivuus valitaan saajan kanssa; osat voivat olla erikseen ostettavia. | Alkuperäinen noin 281–650 € arvio säilyy; ei väite yhden tietyn yhteensopivan paketin hinnasta. |
+| `liikunta-pyora` | leg&go | Balance Bike 3in1 -potkupyörä. Tarkka tuote ja tuotekuva; lisäosat ovat erillisiä. | 236,00 €; tarkistettu 9.12.2026. |
+| `koti-7` | Djusie | Jassir Kurosen Door to Harmony, 50 × 70 cm taidejuliste. Tarkka tuote ja tuotekuva. | 40,00 €; tarkistettu 9.12.2026. |
+
+Neljä tarkkaa tuotetta saavat varmennetun hinnan ja saman tuotteen kuvan. Neljä valikoimalinkkiä säilyttää aiemman hinta-arvion eikä saa valikoimaa esittävää kuvaa tietyn tuotteen kuvana. Kaikki kahdeksan säilyttävät nykyisen idea-ID:nsä. `koti-7` täsmentyy alkuperäisen vaihtoehtoisen ajatuksen taideteokseksi: lahjatyyppi on `esine`, joten julistetta ei tarjota sisustusneuvontana tai elämyksenä.
+
 ## Lisälinkkien laajuus
 
-| Tyyppi | Adtraction | TradeTracker | Yhteensä |
-|---|---:|---:|---:|
-| Tarvike tai lahjan osa | 66 | 0 | 66 |
-| Tarkka tuote tai tuotekokonaisuus | 70 | 1 | 71 |
-| Todellinen tuote-/palveluvalikoima | 31 | 2 | 33 |
-| Palvelu tai palveluosuus | 51 | 0 | 51 |
-| **Yhteensä** | **218** | **3** | **221** |
+| Tyyppi | Adtraction | TradeTracker | Circlewise | Yhteensä |
+|---|---:|---:|---:|---:|
+| Tarvike tai lahjan osa | 66 | 0 | 0 | 66 |
+| Tarkka tuote tai tuotekokonaisuus | 70 | 1 | 4 | 75 |
+| Todellinen tuote-/palveluvalikoima | 31 | 2 | 4 | 37 |
+| Palvelu tai palveluosuus | 51 | 0 | 0 | 51 |
+| **Yhteensä** | **218** | **3** | **8** | **229** |
 
-Tarvikelinkki nimeää sen osan, jonka linkin takaa voi hankkia. Esimerkiksi siemenkirjeen linkki johtaa merkintäkyniin, taidelahjan linkki kehykseen ja mansikkamaan linkki istutuslaatikkoon. Siemenet, taideteos tai taimet eivät sisälly näihin tarvikkeisiin. Palvelulinkki voi kattaa yhden palveluosan, kuten lemmikkiyöreissun majoituksen.
+Tarvikelinkki nimeää sen osan, jonka linkin takaa voi hankkia. Esimerkiksi siemenkirjeen linkki johtaa merkintäkyniin, idean `yleinen-4-6` taidelahjan linkki kehykseen ja mansikkamaan linkki istutuslaatikkoon. Siemenet, taideteos tai taimet eivät sisälly näihin tarvikkeisiin. Palvelulinkki voi kattaa yhden palveluosan, kuten lemmikkiyöreissun majoituksen.
 
 Tarvike- ja valikoimalinkit säilyttävät yleensä alkuperäisen lahjaidean hinta-arvion. Nimetty ja varmennettu kokonaisuus voi saada oman tarkistetun kokonaishinnan: `kahvi-astiasto` on 79 € kannu ja 64,90 € kuppipakkaus, yhteensä 143,90 €. Budjettiluokka perustuu tähän koko nimettyyn tuotekokonaisuuteen. Hinnat koskevat tuotteita; toimituksia tai muita lisäkuluja ei lasketa mukaan.
 
 ## Toiminnallinen QA
 
-- Lopullinen testiajo: `npm test`, **78/78 testiä läpi**. Mukana ovat alkuperäiset ID:t ja URL:t, budjetit, ikäsopivuus, Tänään-suodatin, suosikit, historia, jaetut listat, kuvat sekä hintamerkinnät.
+- Lopullinen testiajo: `npm test`, **81/81 testiä läpi**. Mukana ovat alkuperäiset ID:t ja URL:t, budjetit, ikäsopivuus, Tänään-suodatin, suosikit, historia, jaetut listat, kuvat sekä hintamerkinnät.
 - Uusi TradeTracker-tarkistus kattaa teekokonaisuuden 143,90 € budjetin, mukin oikean tuotekuvan ja viehelinkin valikoimarajauksen.
-- Teemahaun ensimmäisissä kolmessa ideassa suositaan eri kauppoja; yleishaussa tavoite on neljä. Vaihtelu käyttää vain valittuihin ehtoihin sopivia ideoita. Jos sopivia kauppoja on vähemmän, uusia kauppoja tai suodattimien ulkopuolisia lahjoja ei keksitä.
+- Circlewise-tarkistus kattaa neljän tuotteen hinnat ja kuvat, neljän valikoiman säilyvät arviot sekä taidejulisteen rajauksen fyysisiin lahjoihin. Kahdeksan verkkokaupasta hankittavaa lahjaa eivät peri aiemman yleisidean Tänään-merkintää.
+- Teemahaun ensimmäisissä kolmessa ideassa suositaan eri lahjakonsepteja ja niiden sisällä mahdollisimman montaa eri kauppaa; yleishaussa tavoite on neljä ideaa. Vaihtelu käyttää vain valittuihin ehtoihin sopivia ideoita. Jos samaan joukkoon ei voi saada sekä erilaisia lahjoja että kolmea kauppaa, samaa lahjakonseptia ei toisteta kauppojen määrän vuoksi.
 - Kaupan tunnistus toimii verkostosta ja tracking-hostista riippumatta. Sekoitus, yllätysehdotukset ja Näytä lisää säilyttävät kaikki sopivat ideat. Kahden samankaltaisen viehelahjan ja peräkkäisten maistelujen järjestys on tarkistettu.
 - Adtraction-erässä tehtyjen 15 postitustuotteen Tänään-korjausten toiminta säilyy; esimerkiksi Overcooked: Code in a Box on fyysinen paketti.
-- Cloudflare-rakennus onnistui: nykyinen sivusto ja 13 blogisivua rakentuivat. `git diff --check` oli puhdas lopullisen QA-ajon yhteydessä.
+- Circlewise-erän lopullinen Cloudflare-rakennus onnistui: nykyinen sivusto ja 13 blogisivua rakentuivat. `git diff --check` oli puhdas lopullisen QA-ajon yhteydessä.
 - Adtraction-erän **14 kaupan** edustava seurantaohjaus tarkistettiin kauppasivulle asti. **Elämyslahjojen ja Kahvikaverin** loppusivu jäi automaattiseen Cloudflare-varmistukseen, vaikka kohde ja seurantatunniste toteutuivat. Tuotetiedot varmennettiin ensisijaisista sivuista ja tuotesyötteistä.
-- Kaikki **kolme uutta TradeTracker-linkkiä** generoitiin tilillä oikealle sivustolle ja avattiin selaimessa oikeaan kohteeseen. Edustava Adtraction-ohjaustarkistus ei tarkoita kaikkien 218 linkin yksittäistä selaintestiä. Ostotapahtumaa tai komission maksua ei testattu.
-- Lisälinkkidata: **113434 tavua**, gzip-pakkausarvio **20240 tavua**. Data ladataan defer-skriptinä; kuvat latautuvat laiskasti yhtenäiseen kuvakehykseen.
+- Kaikki **kolme TradeTracker-linkkiä** ja **kahdeksan Circlewise-linkkiä** valittiin tai generoitiin tilillä oikealle sivustolle ja avattiin selaimessa oikeaan kohteeseen. Edustava Adtraction-ohjaustarkistus ei tarkoita kaikkien 218 linkin yksittäistä selaintestiä. Ostotapahtumaa tai komission maksua ei testattu.
+- Lisälinkkidata: **120334 tavua**, gzip-pakkausarvio **22015 tavua**. Data ladataan defer-skriptinä; kuvat latautuvat laiskasti yhtenäiseen kuvakehykseen.
 
 ## CSV:n tulkinta
 
-Samanniminen CSV sisältää kaikki 419 runtime-ideaa. `new-affiliate` tarkoittaa 9.12.2026 lisättyä linkkiä, `original-affiliate` säilytettyä alkuperäistä linkkiä ja `unlinked` vielä linkitöntä ideaa. `link_batch` erottaa Adtractionin 218 linkitystä TradeTrackerin kolmesta. Alkuperäisten linkkien batch on `original`; se ei väitä niiden lisäyspäivää tai ohjelmahyväksynnän päivää.
+Samanniminen CSV sisältää kaikki 419 runtime-ideaa. `new-affiliate` tarkoittaa 9.12.2026 lisättyä linkkiä, `original-affiliate` säilytettyä alkuperäistä linkkiä ja `unlinked` vielä linkitöntä ideaa. `link_batch` erottaa Adtractionin 218, TradeTrackerin 3 ja Circlewisen 8 linkitystä. Alkuperäisten linkkien batch on `original`; se ei väitä niiden lisäyspäivää tai ohjelmahyväksynnän päivää.
 
 `active` erottaa nykyiset suositukset vanhojen listojen tunnisteesta. `link_scope` ja `link_label` kertovat linkin todellisen kohteen. `gift_price` on ideakortissa näkyvä tuotteen tai lahjaidean hinta, ei tarvikelinkin tuotteen hinta. `checked_on` on linkin tarkistuspäivä. Hinnalla on erillinen `price_checked_on`, ja `price_basis` erottaa tarkistetun tuotteen, nimetyn kokonaisuuden tai palvelupaketin säilytetystä hinta-arviosta.
 
 ## Jäljellä olevat linkittömät ideat
 
-Tämä luettelo kuvaa jäljellä olevan työn. Se ei ole poistettavien ideoiden lista eikä väite siitä, että kaikki 115 aukkoa voitaisiin täyttää nykyisistä TradeTracker-ohjelmista. Nimettyä tuotetta tai palvelua ei vaihdeta eri tuotteeseen linkin saamiseksi. Aidosti maksuttomiin tekoihin ei lisätä asiaan kuulumatonta ostolinkkiä kattavuusluvun kasvattamiseksi.
+Tämä luettelo kuvaa jäljellä olevan työn. Se ei ole poistettavien ideoiden lista eikä väite siitä, että kaikki 107 aukkoa voitaisiin täyttää nykyisistä varmennetuista affiliate-ohjelmista. Nimettyä tuotetta tai palvelua ei vaihdeta eri tuotteeseen linkin saamiseksi. Aidosti maksuttomiin tekoihin ei lisätä asiaan kuulumatonta ostolinkkiä kattavuusluvun kasvattamiseksi.
 
 | Teema | Puuttuvia |
 |---|---:|
 | askartelu | 2 |
 | elamykset | 12 |
 | kahvi | 6 |
-| kalastus | 12 |
+| kalastus | 10 |
 | kauneus | 4 |
 | kirjat | 6 |
 | korut | 9 |
-| koti | 5 |
-| lautapelit | 6 |
+| koti | 4 |
+| lautapelit | 4 |
 | lemmikit | 4 |
-| liikunta | 8 |
-| musiikki | 8 |
+| liikunta | 6 |
+| musiikki | 7 |
 | pelaaminen | 2 |
 | puutarha | 7 |
 | retkeily | 2 |
 | ruoka | 5 |
 | vaatteet | 6 |
 | yleinen | 11 |
-| **Yhteensä** | **115** |
+| **Yhteensä** | **107** |
 
 | ID | Idea |
 |---|---|
@@ -127,7 +144,6 @@ Tämä luettelo kuvaa jäljellä olevan työn. Se ei ole poistettavien ideoiden 
 | `ruoka-premium-1` | Pastakurssi kahdelle |
 | `ruoka-premium-2` | Illallinen keittiön tiskillä kahdelle |
 | `musiikki-0` | Soittolista yhteisistä muistoista |
-| `musiikki-1` | Käytetty levy |
 | `musiikki-3` | Kierros levykaupassa |
 | `musiikki-5` | Lippu suosikkiartistin keikalle |
 | `musiikki-7` | Käytetty levysoitin tai festaripäivä |
@@ -158,9 +174,7 @@ Tämä luettelo kuvaa jäljellä olevan työn. Se ei ole poistettavien ideoiden 
 | `korut-lisa-6` | Hopeasormus omasta luonnoksesta |
 | `pelaaminen-1` | Pieni pelisaldo |
 | `pelaaminen-3` | Pelilahjakortti |
-| `liikunta-pyora` | Ensimmäinen oma potkupyörä |
 | `liikunta-kausikortti` | Kausikortti lempijoukkueen katsomoon |
-| `liikunta-lumilauta` | Lumilauta ensimmäiselle omalle kaudelle |
 | `liikunta-valmennus` | Kolme tuntia oman lajin valmentajan kanssa |
 | `liikunta-lisa-0` | Frisbeegolf lainakiekoilla |
 | `liikunta-lisa-3` | Sulkapallovuoro kahdelle |
@@ -183,13 +197,10 @@ Tämä luettelo kuvaa jäljellä olevan työn. Se ei ole poistettavien ideoiden 
 | `kauneus-varit` | Kasvomaalaaja juhliin |
 | `kauneus-lisa-4` | Lahjakortti saajan omalle parturille |
 | `lautapelit-2` | Käytetty lautapeli |
-| `lautapelit-miniatyyrit` | Miniatyyripelin kahden armeijan aloituslaatikko |
 | `lautapelit-pelipoyta` | Pöytälevy keskeneräiselle kampanjalle |
-| `lautapelit-lisa-3` | Korttisuojat suosikkipeliin |
 | `lautapelit-lisa-5` | Ilta lautapelikahvilassa |
 | `lautapelit-lisa-7` | Lautapeliviikonloppu mökillä |
 | `koti-0` | Sisustuslöytö kirpparilta |
-| `koti-7` | Taide-esine tai sisustusneuvonta |
 | `koti-lisa-4` | Kukkia kolmelle viikolle |
 | `koti-lisa-5` | Astian maalaus keramiikkastudiolla |
 | `koti-lisa-6` | Käsintehty tarjoiluvati juustoillalle |
@@ -209,11 +220,9 @@ Tämä luettelo kuvaa jäljellä olevan työn. Se ei ole poistettavien ideoiden 
 | `elamykset-lisa-6` | Opastettu ruokakierros |
 | `elamykset-lisa-7` | Junaretki uuteen kaupunkiin |
 | `elamykset-premium-1` | Koiravaljakkoajelu kahdelle |
-| `kalastus-4` | Kelluva haavi rantakalastukseen |
 | `kalastus-5` | Kalastuskaupan lahjakortti |
 | `kalastus-7` | Paikka opastetulla kalastusretkellä |
 | `kalastus-rantavirveli` | IFISH X-Wand ensimmäisiin heittoihin |
-| `kalastus-ahven` | Rapalan ahvenvieheet |
 | `kalastus-junior` | Abu Garcia Abumatic Junior |
 | `kalastus-jigi` | Opastettu jigireissu Joensuussa |
 | `kalastus-hyrrakela` | Abu Garcia MAX X -hyrräkelasetti |
