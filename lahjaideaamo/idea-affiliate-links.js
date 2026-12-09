@@ -1602,17 +1602,42 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "lautapelit-lisa-4": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2963826&fid=2143&url=https://www.proshop.fi/Tyoekalut/Raaco-Lokerikko-6-12/2963826",
-    "label": "12 lokeron rasia, tarkista mitat — Proshop",
-    "shop": "Proshop",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "preferredRecipients": [],
+    "network": "Adtraction",
+    "programId": "1954025328",
     "sponsored": true,
     "checked": true,
-    "matchType": "exact",
     "checkedOn": "9.12.2026",
-    "sourceSKU": "2963826",
-    "productTitle": "Raaco Lokerikko 6-12",
-    "price": 9.55,
-    "image": "https://www.proshop.fi/Images/600x800/2963826_a320c29d52c0.jpg"
+    "shop": "Partyking",
+    "sourceSKU": "77837-1",
+    "sourceUrl": "https://www.partyking.fi/sling-puck-lautapeli-77837.html",
+    "productTitle": "Sling Puck Lautapeli",
+    "price": 14.9,
+    "titleOverride": "Sling Puck -kaksinpeli",
+    "textOverride": "Puinen kaksinpeli, jossa nappulat singotaan keskiaukosta vastustajan puolelle. Mukana on pelilauta ja kymmenen nappulaa. Pakkauksen ikäsuositus on 6+.",
+    "noteOverride": "Pelilauta on 35 × 22 × 2,5 cm. Mukana on viisi mustaa ja viisi valkoista nappulaa. Peli tarvitsee pöydän ja kaksi pelaajaa. Tuotekuvan pakkauksessa näkyvät kahden pelaajan merkintä ja ikäsuositus 6+.",
+    "label": "Katso Sling Puck Partykingillä",
+    "typesOverride": [
+      "esine"
+    ],
+    "minAge": 6,
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "tabletop-dexterity-game",
+    "imageAlt": "Sling Puckin puinen pelilauta, kymmenen nappulaa ja pakkaus",
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&url=www.partyking.fi/sling-puck-lautapeli-77837.html",
+    "image": "/tuote-sling-puck.jpg",
+    "imageCaption": "Tuotekuva"
   },
   "puutarha-omenapuu": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2922408&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/Gardena-NatureLine-teraevae-lapio/2922408",
@@ -2463,18 +2488,41 @@ const ideaAffiliateLinks = {
     "noteOverride": "Valikoimassa on esimerkiksi kuvitettuja Harry Potter -painoksia. Etsi saajan suosikkiteos ja tarkista painos sekä kieli ennen ostoa."
   },
   "musiikki-4": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3062801&fid=2143&url=https://www.proshop.fi/Levysoitin/Lenco-TTA-3IN1-cleaning-brush-for-vinyl-record-carbon-fibre-Levysoitin/3062801",
-    "label": "Katso Lenco-vinyylien puhdistussetti",
-    "shop": "Proshop",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "preferredRecipients": [],
+    "network": "Adtraction",
+    "programId": "1954025328",
     "sponsored": true,
     "checked": true,
-    "matchType": "exact",
     "checkedOn": "9.12.2026",
-    "sourceSKU": "3062801",
-    "productTitle": "Lenco TTA-3IN1 – vinyylien puhdistussetti",
-    "price": 21.91,
-    "image": "https://www.proshop.fi/Images/600x800/3062801_6147a3b93cf6.jpg",
-    "noteOverride": "Sisältää hiilikuituharjan, antistaattisen liinan ja 10 ml puhdistusnestettä. Tilattavissa; varastoon saapumisen arvio 16.12.2026."
+    "shop": "Partyking",
+    "sourceSKU": "102282-1",
+    "sourceUrl": "https://www.partyking.fi/mm-tongue-drum-102282.html",
+    "productTitle": "MM Tongue Drum",
+    "price": 34.9,
+    "titleOverride": "MM Tongue Drum -kielirumpu",
+    "textOverride": "Kahdeksansävelisellä kielirummulla voi kokeilla omia melodioita tai seurata mukana tulevaa sävelmävihkoa. Setissä ovat kapulat, sormisoittimet ja kantopussi.",
+    "noteOverride": "Rumpu on 16 × 16 × 8 cm ja painaa 520 g. Mukana on kaksi kapulaa, neljä sormiin tulevaa soittopalikkaa, tarrat, sävelmävihko ja kantopussi. Vihkon kieltä, virityksen sävellajia ja valmistajan numeroikäsuositusta ei ole vahvistettu kerätyssä aineistossa. Rajaus teineihin ja aikuisiin on toimituksellinen.",
+    "label": "Katso kielirumpu Partykingillä",
+    "typesOverride": [
+      "esine"
+    ],
+    "minAge": null,
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "tongue-drum",
+    "imageAlt": "Musta MM Tongue Drum -kielirumpu ja kaksi kapulaa",
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&url=www.partyking.fi/mm-tongue-drum-102282.html",
+    "image": "/tuote-mm-tongue-drum.jpg",
+    "imageCaption": "Tuotekuva"
   },
   "lemmikit-7": {
     "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.naantalispa.fi%2Ftarjous%2Flomalle-lemmikin-kanssa%2F",
