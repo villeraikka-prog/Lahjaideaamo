@@ -7,14 +7,17 @@ import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
 import { finderOptions } from './finder-options.mjs';
 import { editorialAssets, hasEditorialRail, siteHeader, siteFooter } from './site-header.mjs';
 import { blogPages } from './blog-pages.mjs';
+import { publicationPlan } from '../lib/blog-publication-gate.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
-import { fillGuideVisuals, fillGuideBodyVisuals } from './guide-visuals.mjs';
+import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage } from './guide-visuals.mjs';
+import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 const origin = new URL(siteOrigin);
+const guideDates = guideModificationDates(sitemap, origin.origin);
 const guides = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, link]) => {
   const url = new URL(link);
   if (url.origin !== origin.origin || !/^(?:\/|\/[a-z0-9-]+\/)$/u.test(url.pathname)) {
@@ -35,22 +38,14 @@ const deliveries = cloudflare
   ? JSON.parse(await readFile(join(root, 'content', 'cloudflare-publications.json'), 'utf8'))
   : production && storageConfigured ? await readDeliveries() : [];
 const editorialIndex = JSON.parse(await readFile(join(root, 'content', 'articles.json'), 'utf8'));
-const reviewedSlugs = new Set(editorialIndex.map(article => article.slug));
+const { articles, pendingDeliveries } = publicationPlan(editorialIndex, deliveries);
+if (pendingDeliveries.length) console.log('Holding ' + pendingDeliveries.length + ' external blog deliveries for a separate publication decision.');
 const canonicalPages = new Set([
   '/', '/blog/', '/yhteislahjan-muistilista.svg', '/musiikinystavalle/yllatyslippu.pdf', ...guides.map(guide => '/' + guide + '/'),
-  ...editorialIndex.map(article => blogPath(article.slug)),
-  ...deliveries.map(({ article }) => blogPath(article.slug))
+  ...articles.map(article => blogPath(article.slug))
 ]);
 const posts = [];
-for (const { id, article } of deliveries) {
-  if (reviewedSlugs.has(article.slug)) continue;
-  try {
-    posts.push(prepareArticle(article, { canonicalPages }));
-  } catch {
-    console.warn('Omitting an invalid blog delivery with ID ' + id + '.');
-  }
-}
-for (const article of editorialIndex) {
+for (const article of articles) {
   const content_html = await readFile(join(root, 'content', article.slug + '.html'), 'utf8');
   posts.push({ ...prepareArticle({ ...article, content_html: fillGiftOffers(content_html, {article: true}) }, { canonicalPages }), category: article.category });
 }
@@ -87,6 +82,7 @@ for (const slug of ['', ...guides]) {
   }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
   source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
+  source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: guideArticleImage(slug), origin: origin.origin });
   await writeFile(file, hostedHtml(fillGiftOffers(source)).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 
