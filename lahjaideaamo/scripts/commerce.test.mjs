@@ -15,11 +15,16 @@ const text = node => ['script', 'style'].includes(node.name) ? '' : node.type ==
   ? node.data : (node.children || []).map(text).join(' ');
 const pages = files.map(file => ({file, nodes: walk(parseDocument(readFileSync(path.join(root, file), 'utf8')))}));
 
-test('guide price copy does not add shipping charges to the gift budget', () => {
+test('guide and article copy omits shipping charges from gift advice', () => {
+  const shippingCosts = /toimituskulu|postikulu|postimaksu|kuljetusmaksu|noutomaksu|postitettuna|toimituksineen|toimituksesta\s+veloitetaan/iu;
   for (const {file, nodes} of pages) {
     const main = nodes.find(node => node.name === 'main');
     if (!main) continue;
-    assert.doesNotMatch(text(main), /toimituskulu|postikulu|postitettuna|toimituksineen/iu, file);
+    assert.doesNotMatch(text(main), shippingCosts, file);
+  }
+  for (const file of readdirSync(path.join(root, 'content')).filter(file => file.endsWith('.html'))) {
+    const article = parseDocument(readFileSync(path.join(root, 'content', file), 'utf8'));
+    assert.doesNotMatch(text(article), shippingCosts, 'content/' + file);
   }
 });
 
