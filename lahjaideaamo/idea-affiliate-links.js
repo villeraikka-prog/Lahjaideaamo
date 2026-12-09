@@ -2411,6 +2411,54 @@ const ideaAffiliateLinks = {
     "matchType": "service",
     "checkedOn": "9.12.2026",
     "noteOverride": "Linkki koskee yöreissun majoitusta. Varmista Deluxe King -lemmikkihuoneen saatavuus ja hinta valituille päiville. Lahjakortilla varattaessa lemmikkimaksu veloitetaan erikseen."
+  },
+  "kahvi-astiasto": {
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=&u=%2Fbrand%2F506%2Ftonfisk-design",
+    "label": "Kannu ja kaksi kuppia: Kokkiman",
+    "shop": "Kokkiman",
+    "network": "TradeTracker",
+    "campaignId": "22348",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "category",
+    "checkedOn": "9.12.2026",
+    "price": 143.9,
+    "priceScope": "whole-gift",
+    "textOverride": "Kokoa yhteisiin teehetkiin Tonfiskin WARM-kannu ja kaksi käsintehtyä kuppia. Posliini ja pähkinäpuu yhdistyvät Turussa valmistetussa kattauksessa.",
+    "noteOverride": "Valitse 0,6 litran valkoinen kannu (79 €) ja kahden 16 cl WARM-kupin pakkaus (64,90 €). Yhteensä 143,90 €; tuotteet lisätään ostoskoriin erikseen.",
+    "modeOverride": null
+  },
+  "koti-3": {
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=&u=%2Fproduct%2F9753%2Ftonfisk-design-warm-lattekuppi-valkoinen-40-cl",
+    "label": "Katso WARM-muki: Kokkiman",
+    "shop": "Kokkiman",
+    "network": "TradeTracker",
+    "campaignId": "22348",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "9.12.2026",
+    "sourceSKU": "10790",
+    "productTitle": "Tonfisk Design WARM Lattekuppi, valkoinen 40 cl",
+    "price": 31.9,
+    "image": "https://www.kokkiman.com/tuotekuvat/1200x1200/tonfisk-design-warm-lattekuppi-valkoinen-40-cl-3.jpg",
+    "titleOverride": "Turkulaisen keraamikon WARM-muki",
+    "textOverride": "Tonfiskin käsintehty 40 cl muki aamukahville tai pitkälle teehetkelle. Valkoista posliinia kiertävä pähkinäpuu tekee otteesta miellyttävän.",
+    "noteOverride": "Posliiniosan voi pestä koneessa; irrotettava puuosa puhdistetaan kostealla liinalla.",
+    "modeOverride": null
+  },
+  "kalastus-2": {
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fharrastukset-ja-vapaa-aika%2Fkalastus-ja-pilkkiminen%2Fvieheet",
+    "label": "Viehevalikoima: Virtasenkauppa",
+    "shop": "Virtasenkauppa",
+    "network": "TradeTracker",
+    "campaignId": "25224",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "category",
+    "checkedOn": "9.12.2026",
+    "noteOverride": "Varmista kadonneen vieheen malli, väri ja paino ennen valintaa. Valikoimalinkki ei takaa jokaisen mallin saatavuutta.",
+    "modeOverride": null
   }
 };
 

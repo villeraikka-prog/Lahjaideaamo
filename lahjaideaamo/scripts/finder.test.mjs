@@ -14,15 +14,16 @@ const source = [offersSource, additionsSource, appSource].join('\n');
 function loadFinder(script = source) {
   const sandbox = {document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
   vm.runInNewContext(script.slice(0, script.indexOf('  function selectionUrl()')) +
-    'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById}; })();', sandbox);
+    'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById, merchantKey, diverseFirst, discoveryOrder, surpriseChoices}; })();', sandbox);
   return sandbox.finder;
 }
 const baseline = loadFinder([offersSource, appSource].join('\n'));
-const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById} = loadFinder();
+const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById,
+  merchantKey, diverseFirst, discoveryOrder, surpriseChoices} = loadFinder();
 const recipients = ['', ...Object.keys(recipientLabels)];
 const budgets = Object.keys(budgetLabels).map(Number);
 
-test('published additions target existing unlinked IDs and the verified Adtraction channel', () => {
+test('published additions target existing unlinked IDs and verified network channels', () => {
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   for (const [id, offer] of Object.entries(sandbox.additions)) {
@@ -30,8 +31,24 @@ test('published additions target existing unlinked IDs and the verified Adtracti
     assert.equal(baseline.ideasById.get(id).link, undefined, 'Existing link overwritten: ' + id);
     const url = new URL(offer.url);
     assert.equal(url.protocol, 'https:', id);
-    assert.equal(url.searchParams.get('as'), '2135692721', id);
-    assert.equal(url.searchParams.get('t'), '2', id);
+    if (offer.network === 'TradeTracker') {
+      if (offer.campaignId === '22348') {
+        assert.equal(url.hostname, 'affiliates.kokkiman.com', id);
+        assert.equal(url.searchParams.get('c'), offer.campaignId, id);
+        assert.equal(url.searchParams.get('a'), '525413', id);
+        assert.equal(url.searchParams.get('m'), '12', id);
+        assert.match(url.searchParams.get('u'), /^\/(?:brand|product)\//, id);
+      } else {
+        assert.equal(offer.campaignId, '25224', id);
+        assert.equal(url.hostname, 'www.virtasenkauppa.fi', id);
+        assert.equal(url.pathname, '/tradetracker/', id);
+        assert.equal(url.searchParams.get('tt'), '25224_12_525413_', id);
+        assert.ok(url.searchParams.get('r').startsWith('/harrastukset-ja-vapaa-aika/'), id);
+      }
+    } else {
+      assert.equal(url.searchParams.get('as'), '2135692721', id);
+      assert.equal(url.searchParams.get('t'), '2', id);
+    }
     assert.equal(ideasById.get(id).link.url, offer.url, id);
     if (offer.matchType === 'exact' || offer.priceScope === 'whole-gift') {
       assert.ok(Number.isFinite(offer.price) && offer.price > 0, id);
@@ -48,6 +65,26 @@ test('shop picks share a grid, keep their tracking links and have useful image t
   assert.ok(html.includes(`alt="${first.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')}"`));
   assert.ok(html.includes(`href="${first.guideHref.replaceAll('&', '&amp;')}"`));
   assert.ok(!fillGiftOffers(`<!-- gift-offer: ${first.key} -->`).includes('guide-offer-grid'));
+});
+
+test('TradeTracker additions price the complete tea gift and preserve category scope', () => {
+  const tea = ideasById.get('kahvi-astiasto');
+  assert.equal(tea.maxPrice, 143.9);
+  assert.equal(tea.link.matchType, 'category');
+  assert.ok(tea.note.includes('79 €') && tea.note.includes('64,90 €') && tea.note.includes('erikseen'));
+  assert.ok(ideaPools({interest: 'kahvi', budget: 150, recipient: ''}).targeted.some(idea => idea.id === tea.id));
+  assert.ok(!ideaPools({interest: 'kahvi', budget: 75, recipient: ''}).targeted.some(idea => idea.id === tea.id));
+  const mug = ideasById.get('koti-3');
+  assert.equal(mug.maxPrice, 31.9);
+  assert.equal(mug.link.shop, 'Kokkiman');
+  assert.match(mug.title, /Turkulaisen/);
+  assert.match(mug.image, /warm-lattekuppi/);
+  assert.equal(mug.mode, undefined);
+  const lure = ideasById.get('kalastus-2');
+  assert.equal(lure.link.matchType, 'category');
+  assert.equal(lure.title, baseline.ideasById.get(lure.id).title);
+  assert.equal(lure.price, baseline.ideasById.get(lure.id).price);
+  assert.equal(lure.image, undefined);
 });
 
 test('all original active ideas remain selectable and results respect the selected theme and budget', () => {
@@ -180,6 +217,12 @@ test('strict searches offer only counted, explicit changes when results run low'
         assert.ok(items.every(item => (!today || item.mode) && (!type || item.types.includes(type))));
         if (budget === 50) assert.ok(items.every(item => item.maxPrice < 50));
         if (themedIdeas[interest]) assert.ok(items.every(item => themedIdeas[interest].includes(item)));
+        const limit = interest === 'yllata' ? 4 : 3;
+        const ordered = interest === 'yllata' ? discoveryOrder(items, items.length - 1) : items;
+        assert.deepEqual([...ordered].map(idea => idea.id).sort(), [...items].map(idea => idea.id).sort());
+        const merchants = new Set(items.map(merchantKey).filter(Boolean));
+        const firstMerchants = new Set(ordered.slice(0, limit).map(merchantKey).filter(Boolean));
+        assert.equal(firstMerchants.size, Math.min(merchants.size, limit), JSON.stringify(filters));
         const options = nearbyOptions(filters, items.length);
         if (items.length >= 3) { assert.equal(options.length, 0); continue; }
         cases.add(items.length);
@@ -196,16 +239,88 @@ test('strict searches offer only counted, explicit changes when results run low'
   assert.deepEqual([...cases].sort(), [0, 1, 2]);
 });
 
-test('first choices vary by type, and young children’s gifts do not appear for adults or teens', () => {
+test('young children’s gifts do not appear for teens and old product destinations stay deduplicated', () => {
   for (const interest of Object.keys(themedIdeas)) for (const budget of budgets) {
     const {targeted} = ideaPools({interest, budget, recipient: 'teini'});
     assert.ok(!targeted.some(i => ['kirjat-kuvakirjat', 'liikunta-pyora'].includes(i.id)));
-    const kinds = new Set(targeted.map(i => i.types[0]));
-    assert.equal(new Set(targeted.slice(0, 3).map(i => i.types[0])).size, Math.min(kinds.size, 3));
   }
   const {other} = ideaPools({interest: 'yllata', budget: 50});
   const urls = other.filter(i => i.link && !i.link.matchType).map(i => i.link.url);
   assert.equal(new Set(urls).size, urls.length);
+});
+
+test('merchant identity follows the shop across affiliate networks and branded redirect hosts', () => {
+  const key = (url, shop) => merchantKey({link: {url, shop}});
+  assert.equal(key('https://go.adt242.com/t/t?url=https%3A%2F%2Fwww.proshop.fi%2Fgift'), 'proshop');
+  assert.equal(key('https://tc.tradetracker.net/?c=123&u=%2Fgift', 'Proshop'), 'proshop');
+  assert.equal(key('https://www.awin1.com/cread.php?ued=https%3A%2F%2Fwww.proshop.fi%2Fgift'), 'proshop');
+  assert.equal(key('https://deals.akkukauppa.com/c?c=4055&u=%2Fgift'), 'akkukauppa');
+  assert.equal(key('https://tc.tradetracker.net/?c=4055&u=%2Fgift', 'Akkukauppa.com'), 'akkukauppa');
+  assert.equal(key('https://c.trackmytarget.com/?r=https%3A%2F%2Fhobbyhall.fi%2Fgift'), 'hobbyhall');
+  assert.equal(key('https://another-tracker.example/link', 'Hobby Hall'), 'hobbyhall');
+  assert.equal(key('https://id.elamyslahjat.fi/t/t?a=1'), 'elamyslahjat');
+  assert.equal(key('https://tc.tradetracker.net/?c=14528', 'TEMPUR'), 'tempur');
+  assert.equal(key('https://dot.naantalispa.fi/t/t?a=1'), 'naantalinkylpyla');
+  assert.equal(key('https://tc.tradetracker.net/?c=unknown'), '');
+  assert.equal(key('https://go.adt242.com/t/t?a=unknown'), '');
+  assert.equal(merchantKey({}), '');
+  assert.equal(key('invalid URL'), '');
+  for (const idea of ideasById.values()) {
+    if (idea.link) assert.ok(merchantKey(idea), 'Published merchant could not be identified: ' + idea.id);
+  }
+});
+
+const sampleIdea = (id, shop, type = 'esine') => ({id, types: [type], ...(shop ? {
+  link: {shop, url: 'https://tc.tradetracker.net/?c=test&u=%2F' + id}
+} : {})});
+
+test('merchant variety takes priority over type variety while all matching gifts remain available', () => {
+  const original = [sampleIdea('ruoka-1', 'A'), sampleIdea('ruoka-2', 'A', 'elamys'),
+    sampleIdea('ruoka-3', 'A', 'kortti'), sampleIdea('ruoka-4', 'B'), sampleIdea('ruoka-5', 'C')];
+  const ordered = diverseFirst(original, 3, idea => idea.types[0]);
+  assert.deepEqual([...ordered.slice(0, 3)].map(merchantKey), ['a', 'b', 'c']);
+  assert.deepEqual([...ordered].map(idea => idea.id).sort(), original.map(idea => idea.id).sort());
+  assert.deepEqual(original.map(idea => idea.id), ['ruoka-1', 'ruoka-2', 'ruoka-3', 'ruoka-4', 'ruoka-5']);
+
+  const varied = [...original, sampleIdea('ruoka-6', 'B', 'elamys'), sampleIdea('ruoka-7', 'C', 'kortti')];
+  const first = diverseFirst(varied, 3, idea => idea.types[0]).slice(0, 3);
+  assert.equal(new Set(first.map(merchantKey)).size, 3);
+  assert.equal(new Set(first.map(idea => idea.types[0])).size, 3, 'Types still vary when distinct shops offer them');
+});
+
+test('a sparse merchant pool keeps every gift and does not invent a retailer for unlinked ideas', () => {
+  const oneShop = [sampleIdea('ruoka-1', 'A'), sampleIdea('ruoka-2', 'A'), sampleIdea('ruoka-3', 'A')];
+  assert.deepEqual([...diverseFirst(oneShop, 3, idea => idea.types[0])], oneShop);
+  const unlinked = [sampleIdea('ruoka-4'), sampleIdea('ruoka-5', undefined, 'itse')];
+  const mixed = diverseFirst([...oneShop, ...unlinked], 3, idea => idea.types[0]);
+  assert.equal(mixed[0], oneShop[0]);
+  assert.ok(mixed.slice(1, 3).every(idea => !idea.link));
+  assert.deepEqual([...mixed].map(idea => idea.id).sort(), [...oneShop, ...unlinked].map(idea => idea.id).sort());
+  assert.equal(new Set(mixed.map(idea => idea.id)).size, mixed.length);
+});
+
+test('general discovery varies shops and topics after every rotation without losing candidates', () => {
+  const original = [sampleIdea('retkeily-1', 'A'), sampleIdea('ruoka-1', 'A'),
+    sampleIdea('kirjat-1', 'A'), sampleIdea('korut-1', 'A'), sampleIdea('retkeily-2', 'B'),
+    sampleIdea('ruoka-2', 'B'), sampleIdea('kirjat-2', 'C'), sampleIdea('korut-2', 'D')];
+  const initial = discoveryOrder(original, 0).slice(0, 4);
+  assert.equal(new Set(initial.map(merchantKey)).size, 4);
+  assert.equal(new Set(initial.map(idea => idea.id.split('-')[0])).size, 4);
+  for (let offset = 0; offset < original.length; offset++) {
+    const ordered = discoveryOrder(original, offset);
+    assert.equal(new Set(ordered.slice(0, 4).map(merchantKey)).size, 4);
+    assert.deepEqual([...ordered].map(idea => idea.id).sort(), original.map(idea => idea.id).sort());
+  }
+});
+
+test('surprises use another eligible shop when possible and fall back without widening filters', () => {
+  const main = [sampleIdea('ruoka-1', 'A'), sampleIdea('ruoka-2', 'B')];
+  const alternatives = [sampleIdea('kahvi-1', 'A'), sampleIdea('kahvi-2', 'C'),
+    sampleIdea('kahvi-3', 'C'), sampleIdea('kahvi-4'), sampleIdea('kahvi-5', 'B')];
+  assert.deepEqual([...surpriseChoices(alternatives, main)].map(idea => idea.id), ['kahvi-2', 'kahvi-3']);
+  assert.deepEqual([...surpriseChoices([alternatives[0], alternatives[3]], main)].map(idea => idea.id), ['kahvi-4']);
+  assert.deepEqual([...surpriseChoices([alternatives[0], alternatives[4]], main)], [alternatives[0], alternatives[4]]);
+  assert.deepEqual([...surpriseChoices([], main)], []);
 });
 
 

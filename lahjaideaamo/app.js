@@ -713,7 +713,7 @@
   function shopIdea(offer) {
     const {key, theme, title, text, note, href, price, shop} = offer;
     const slot = price < 15 ? 0 : price <= 35 ? 2 : price <= 75 ? 4 : price <= 150 ? 6 : 8;
-    const link = {label: 'Katso kaupassa: ' + shop, url: href, sponsored: true, checked: true};
+    const link = {label: 'Katso kaupassa: ' + shop, url: href, sponsored: true, checked: true, shop};
     const type = offer.type || (key === 'fillari' ? 'aineeton' : 'esine');
     const idea = makeIdea([title, text, [type], note, null, link, offer.fromPrice ? [price] : [price, price]], theme + '-' + key, slot);
     if (offer.unavailableSince) {
@@ -812,6 +812,41 @@
     return [...ideas.slice(start), ...ideas.slice(0, start)];
   }
 
+  const merchantName = name => String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/^www\./, '').replace(/\.(?:fi|com|de|eu|net|co\.uk)\/?$/, '').replace(/[^a-z0-9]/g, '');
+  function merchantDomain(link) {
+    try {
+      let destination = new URL(link.url);
+      // Older Circlewise/Awin links and newer Adtraction/TradeTracker links
+      // can reach the same shop through different tracking domains.
+      for (let depth = 0; depth < 3; depth++) {
+        const target = ['url', 'u', 'ued', 'r'].map(key => destination.searchParams.get(key))
+          .find(value => /^https?:\/\//i.test(value || ''));
+        if (!target) break;
+        destination = new URL(target);
+      }
+      const host = destination.hostname.toLowerCase();
+      // An opaque network URL is not evidence that two ideas share a shop.
+      if (/(^|\.)(?:adt\d+\.com|adtraction\.com|tradetracker\.net|trackmytarget\.com|awin1\.com|tidd\.ly)$/.test(host)) return '';
+      return host.replace(/^(?:www\d*|affiliates?|deals|partner|in|on|to|at|id|do|dot|pin)\./, '');
+    } catch { return ''; }
+  }
+  const merchantNamesByDomain = new Map();
+  for (const idea of ideasById.values()) {
+    const domain = idea.link?.shop && merchantDomain(idea.link);
+    if (domain) merchantNamesByDomain.set(domain, merchantName(idea.link.shop));
+  }
+  const merchantKeys = new WeakMap();
+  function merchantKey(idea) {
+    const link = idea.link;
+    if (!link) return '';
+    if (!merchantKeys.has(link)) {
+      const domain = merchantDomain(link);
+      merchantKeys.set(link, merchantName(link.shop) || merchantNamesByDomain.get(domain) || merchantName(domain));
+    }
+    return merchantKeys.get(link);
+  }
+
   // A recipient's shortlist gives relevant ideas priority. The selected hobby supplies the full pool.
   const relatedInterests = {
     kalastus: ['retkeily'], retkeily: ['kalastus', 'liikunta'], ruoka: ['kahvi', 'puutarha'],
@@ -865,7 +900,7 @@
     const theme = themedIdeas[interest];
     if (theme) {
       const byGift = variedFirst(ranked(theme), idea => giftFamilies.get(idea.id) || idea.id);
-      const targeted = variedFirst(byGift, idea => idea.types[0]);
+      const targeted = diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]);
       const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
       const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
         .filter(idea => !destinations.has(originalDestination(idea)));
@@ -896,6 +931,47 @@
       if (first.length === limit) break;
     }
     return [...first, ...ordered.filter(idea => !first.includes(idea))];
+  }
+
+  // Change ordering only: strict filters, counts and every matching idea survive.
+  // Prefer one gift per known shop, then unlinked ideas, before repeating a shop.
+  // Gift families and types/topics break ties within that merchant preference.
+  function diverseFirst(ordered, limit, groupBy) {
+    const remaining = [...ordered];
+    const first = [];
+    const merchants = new Set(), groups = new Set(), families = new Set();
+    while (remaining.length && first.length < limit) {
+      const score = idea => {
+        const merchant = merchantKey(idea);
+        const merchantRank = merchant ? (merchants.has(merchant) ? 2 : 0) : 1;
+        return merchantRank * 4 + (families.has(giftFamilies.get(idea.id) || idea.id) ? 2 : 0)
+          + (groups.has(groupBy(idea)) ? 1 : 0);
+      };
+      let best = 0;
+      for (let index = 1; index < remaining.length && score(remaining[best]) > 0; index++) {
+        if (score(remaining[index]) < score(remaining[best])) best = index;
+      }
+      const [idea] = remaining.splice(best, 1);
+      first.push(idea);
+      const merchant = merchantKey(idea);
+      if (merchant) merchants.add(merchant);
+      groups.add(groupBy(idea));
+      families.add(giftFamilies.get(idea.id) || idea.id);
+    }
+    return [...first, ...remaining];
+  }
+
+  function discoveryOrder(pool, offset) {
+    const topic = idea => idea.id.split('-')[0];
+    return diverseFirst(variedFirst(rotateIdeas(pool, offset), topic, categoryLimit + 1), categoryLimit + 1, topic);
+  }
+
+  function surpriseChoices(ideas, mainIdeas) {
+    const merchants = new Set(mainIdeas.map(merchantKey).filter(Boolean));
+    const differentShops = ideas.filter(idea => merchantKey(idea) && !merchants.has(merchantKey(idea)));
+    if (differentShops.length) return differentShops;
+    const unlinked = ideas.filter(idea => !merchantKey(idea));
+    return unlinked.length ? unlinked : ideas;
   }
 
   function matchingCount(filters) {
@@ -1162,18 +1238,15 @@
   grid.addEventListener('error', hideBrokenPhoto, true);
   favoritesList.addEventListener('error', hideBrokenPhoto, true);
 
-  function discoveryOrder(pool, offset) {
-    return variedFirst(rotateIdeas(pool, offset), idea => idea.id.split('-')[0], categoryLimit + 1);
-  }
   function render() {
     const {interest, budget, recipient, today, type} = selection;
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
-    const alternatives = hasCategory ? rotateIdeas(other, rotation) : discoveryOrder(other, rotation);
+    const firstIdeas = targeted.slice(0, categoryLimit);
+    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, firstIdeas), rotation) : discoveryOrder(other, rotation);
     const surprise = hasCategory
       ? (targeted.length >= categoryLimit ? alternatives[0] : undefined)
       : alternatives[categoryLimit];
-    const firstIdeas = targeted.slice(0, categoryLimit);
     if (hasCategory && surprise) firstIdeas.push(surprise);
     const ideas = hasCategory
       ? [...firstIdeas, ...targeted.slice(categoryLimit)]
@@ -1218,7 +1291,7 @@
         '<div class="result-bottom">' + ideaLink(idea) + saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
-    shuffleButton.hidden = !ideaCount || other.length < 2 || (hasCategory && !surprise);
+    shuffleButton.hidden = !ideaCount || alternatives.length < 2 || (hasCategory && !surprise);
     const surpriseActions = hasCategory && grid.querySelector('.result-card--surprise .result-bottom');
     if (surpriseActions) surpriseActions.append(shuffleButton);
     else moreButton.after(shuffleButton);
@@ -1309,7 +1382,8 @@
   });
 
   shuffleButton.addEventListener('click', () => {
-    const count = ideaPools(selection).other.length;
+    const {targeted, other} = ideaPools(selection);
+    const count = selection.interest === 'yllata' ? other.length : surpriseChoices(other, targeted.slice(0, categoryLimit)).length;
     rotation = (rotation + (selection.interest === 'yllata' && count > categoryLimit + 1 ? categoryLimit + 1 : 1)) % count;
     const surprise = render();
     history.replaceState(null, '', selectionUrl());
