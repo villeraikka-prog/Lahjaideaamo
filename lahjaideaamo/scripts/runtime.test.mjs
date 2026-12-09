@@ -463,6 +463,18 @@ test('a newly linked service displays its current merchant and corrected package
   assert.doesNotMatch(saved, /Kalasataman|36 €/);
 });
 
+test('a rent contribution stays explicitly partial in results and shared gift lists', () => {
+  const page = boot({query: '?aihe=lautapelit&budjetti=150&maara=50&ideat=lautapelit-lisa-7#tulokset'});
+  assert.ok(page.state().lastSelection.includes('lautapelit-lisa-7'));
+  assert.match(page.get('#idea-results').innerHTML, /Elämyslahjat · Osuus lahjasta/);
+  for (const selector of ['#idea-results', '#favorites-list']) {
+    const html = page.get(selector).innerHTML;
+    assert.match(html, /Osuus mökkivuokrasta 100,00 € \+ ruoat ja mahdollinen vuokran loppuosuus/);
+    assert.match(html, /lahjakortti käy osamaksuksi mökkivuokraan/);
+    assert.match(html, /Budjettiluokka on arvio itse koottavalle lahjalle/);
+  }
+});
+
 test('a whole service renders its from-price and safely labelled photo in results and shared lists, then labels any fallback as illustration', async () => {
   const photo = 'https://images.example.test/bouldering.jpg';
   const imageAlt = 'Kiipeilijät "seinällä" & <kiipeilyhallissa>';
