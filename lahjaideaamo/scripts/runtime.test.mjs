@@ -4,8 +4,10 @@ import {existsSync, readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {parseDocument} from 'htmlparser2';
 import {finderOptions} from './finder-options.mjs';
+import giftQuality from '../gift-quality.js';
 
 const appSource = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+const qualitySource = readFileSync(new URL('../gift-quality.js', import.meta.url), 'utf8');
 const offersSource = readFileSync(new URL('../trade-gifts.js', import.meta.url), 'utf8');
 const additionsFile = new URL('../idea-affiliate-links.js', import.meta.url);
 const additionsSource = existsSync(additionsFile) ? readFileSync(additionsFile, 'utf8') : '';
@@ -13,7 +15,7 @@ const storageKey = 'lahjaideaamo.suosikit.v1';
 
 // Run the actual event handlers without a browser. This models only the DOM
 // operations the finder uses; layout and native keyboard behavior need browser QA.
-function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
+function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
   let url = new URL('https://lahjaideaamo.fi/' + query);
   const elements = new Map();
   const windowListeners = new Map();
@@ -155,6 +157,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     }}}
   };
   vm.createContext(sandbox);
+  if (withQuality) vm.runInContext(qualitySource, sandbox);
   if (withOffers) vm.runInContext(offersSource, sandbox);
   if (affiliateAdditions) vm.runInContext('const ideaAffiliateLinks = ' + JSON.stringify(affiliateAdditions) + ';', sandbox);
   else if (withAdditions && additionsSource) vm.runInContext(additionsSource, sandbox);
@@ -258,6 +261,35 @@ test('Back to the initial unparameterized page retains its original random selec
   await page.form.emit('change');
   await page.navigate('/');
   assert.deepEqual(page.state(), initial);
+});
+
+test('every home opening is gift-like and two shuffle clicks introduce different main gifts', async () => {
+  const starts = new Set();
+  for (const random of [0, .25, .5, .75]) {
+    const page = boot({random});
+    const expected = page.finder().matchingIds;
+    const seen = new Set();
+    for (let click = 0; click < 3; click++) {
+      const ids = page.state().lastSelection.slice(0, 3);
+      assert.ok(page.state().lastSelection.every(id => giftQuality[id].score >= 4), 'The fourth card must not inherit a displaced weak gift');
+      assert.ok(ids.every(id => giftQuality[id].score >= 4));
+      assert.ok(ids.every(id => expected.includes(id)));
+      const key = [...ids].sort().join('|');
+      assert.ok(!seen.has(key), 'Shuffle must change the main gifts, not just reorder them');
+      if (!click) starts.add(key);
+      seen.add(key);
+      await page.get('#shuffle-button').emit('click');
+    }
+  }
+  assert.ok(starts.size > 1, 'Random openings must not lock to a single best trio');
+});
+
+test('a missing optional quality file leaves filtering and saved gifts usable', async () => {
+  const page = boot({withQuality: false, query: '?aihe=koti&budjetti=35&ideat=koti-2#suosikit'});
+  assert.ok(page.state().lastSelection.length >= 3);
+  assert.deepEqual(page.state().sharedIds, ['koti-2']);
+  await page.save('koti-2');
+  assert.deepEqual(page.state().savedIds, ['koti-2']);
 });
 
 test('history traversal replaces the shared list while keeping personal favorites', async () => {
