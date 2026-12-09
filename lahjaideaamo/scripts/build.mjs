@@ -14,6 +14,7 @@ import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage } from './gui
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 import { writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
+import { fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
@@ -60,6 +61,7 @@ if (relative(root, output) !== join('dist', 'site') || await realpath(output) !=
 await rm(output, { recursive: true });
 await mkdir(output, { recursive: true });
 
+await writeGuideFavoritesCatalog(root);
 const rootFiles = await readdir(root, { withFileTypes: true });
 await Promise.all([
   ...rootFiles.filter(entry => entry.isFile() && /^[-\w]+\.(?:html|js|css|woff2|svg|jpg|png|webp|txt)$/.test(entry.name))
@@ -85,7 +87,8 @@ for (const slug of ['', ...guides]) {
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
   source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
   source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: guideArticleImage(slug), origin: origin.origin });
-  await writeFile(file, hostedHtml(fillGiftOffers(source)).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
+  source = fillGuideFavorites(fillGiftOffers(source), slug);
+  await writeFile(file, favoriteAssets(hostedHtml(source), slug).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 
 const blogUrls = Array.from(generated, ([path, { date }]) => {

@@ -1,0 +1,14 @@
+/* A secondary action beside the existing commercial card content. */
+.guide-favorite-control[hidden] { display: none !important; }
+.guide-favorite-control { grid-column: 1 / -1; display: grid; justify-items: start; gap: 6px; min-width: 0; margin-top: 10px; }
+.teen-pick > .guide-favorite-control { width: 100%; margin-top: 0; }
+.guide-main .guide-save-idea { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 600 .875rem/1.5 var(--sans); text-align: center; cursor: pointer; touch-action: manipulation; }
+.guide-main .guide-save-idea svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.guide-main .guide-save-idea:hover { border-color: var(--accent); background: var(--lavender, var(--panel)); color: var(--accent-deep, var(--accent)); }
+.guide-main .guide-save-idea[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-deep, var(--accent)); background: var(--lavender, var(--panel)); }
+.guide-main .guide-save-idea[aria-pressed="true"] svg { fill: currentColor; }
+.guide-main .guide-save-idea:focus-visible { outline: 3px solid var(--accent-deep, var(--accent)); outline-offset: 3px; }
+.guide-main .guide-save-idea:active { filter: brightness(.95); }
+.guide-main .guide-favorite-status { margin: 0; max-width: 65ch; color: var(--ink); font-size: .8125rem; line-height: 1.55; overflow-wrap: anywhere; }
+.guide-main .guide-favorite-status:empty { display: none; }
+@media print { .guide-favorite-control { display: none; } }

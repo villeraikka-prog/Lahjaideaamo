@@ -67,6 +67,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 #home-menu { min-height: 44px; min-width: 75px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 24px; color: var(--ink); background: var(--surface); font-size: 13px; font-weight: 700; }
 
 /* The introduction and the three decisions stay together. */
+.home-page .finder-budget-mode { min-width: 0; }
+.home-page .finder-budget-help { grid-column: 1 / -1; flex-basis: 100%; margin: 0; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
 .home-page main { width: 100%; max-width: none; margin: 0; padding: 0; }
 .home-page .finder-section { padding-top: 40px; }
 .home-page .home-hero { position: relative; display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); grid-template-areas: 'copy image' 'form form'; gap: 30px 60px; padding: 0; margin: 0; border: 0; align-items: center; }

@@ -7,7 +7,7 @@
       navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
   const sourceGuide = new URLSearchParams(location.search).get('opas');
-  const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget',
+  const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
   const events = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
     'gift_save', 'gift_remove', 'favorites_share']);
@@ -107,18 +107,25 @@
   }
   document.addEventListener('click', affiliateClick, {capture: true});
   document.addEventListener('auxclick', affiliateClick, {capture: true});
+  document.addEventListener('lahja:guide-favorite', event => {
+    const {ideaId, saved} = event.detail || {};
+    if (typeof ideaId !== 'string' || typeof saved !== 'boolean') return;
+    track(saved ? 'gift_save' : 'gift_remove', {idea_id: ideaId, surface: 'guide'});
+  });
   document.addEventListener('submit', event => {
     const form = event.target;
     if (!form.matches('[data-guide-finder]')) return;
     const data = new FormData(form);
     track('guide_finder_open', {surface: 'guide', recipient: 'teini',
-      interest: data.get('aihe') || 'yllata', budget: Number(data.get('budjetti'))});
+      interest: data.get('aihe') || 'yllata', budget: Number(data.get('budjetti')),
+      budget_mode: data.get('budjettimalli') === 'max' ? 'max' : 'band'});
   }, {capture: true});
 
   window.LahjaEvents = {
     track, observe,
     setFinderContext(selection) {
       finder = {recipient: selection.recipient, interest: selection.interest, budget: selection.budget,
+        budget_mode: selection.budgetMode === 'max' ? 'max' : 'band',
         type: selection.type, today: Boolean(selection.today)};
     }
   };
