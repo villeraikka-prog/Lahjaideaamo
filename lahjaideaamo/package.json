@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test scripts/blog.test.mjs scripts/finder.test.mjs scripts/runtime.test.mjs scripts/santa.test.mjs scripts/voucher.test.mjs scripts/guide-metadata.test.mjs scripts/publication-gate.test.mjs scripts/commerce.test.mjs"
+    "test": "node --test scripts/blog.test.mjs scripts/finder.test.mjs scripts/runtime.test.mjs scripts/santa.test.mjs scripts/voucher.test.mjs scripts/guide-metadata.test.mjs scripts/publication-gate.test.mjs scripts/commerce.test.mjs scripts/timed-guides.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "2.9.0",
@@ -11,5 +11,8 @@
     "entities": "7.0.1",
     "htmlparser2": "12.0.0",
     "sanitize-html": "2.18.2"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261207.1"
   }
 }
