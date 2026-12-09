@@ -16,9 +16,18 @@ const qualitySource = readFileSync(new URL('../gift-quality.js', import.meta.url
 const stageOneIds = new Set(['yleinen-2-7', 'vaatteet-lisa-5', 'elamykset-5', 'lautapelit-lisa-7', 'kalastus-hyrrakela']);
 const stageThreeIds = new Set(['korut-lisa-6', 'kauneus-varit', 'koti-lisa-4', 'elamykset-2', 'elamykset-3',
   'kalastus-rantavirveli', 'musiikki-lisa-6', 'kahvi-lisa-5', 'korut-6', 'liikunta-valmennus', 'kahvi-lisa-7']);
+// Approved content batch 1 replaces four already-linked gifts. Keep these explicit
+// exceptions separate from the 83 original unlinked placeholders.
+const curationBatchOneIds = new Set(['yleinen-2-7', 'lautapelit-lisa-1', 'kauneus-4', 'korut-4']);
 const placeholderIds = new Set(Object.entries(affiliateAdditions)
-  .filter(([, offer]) => offer.replacesPlaceholder === true).map(([id]) => id));
-const currentGapFillIds = new Set([...stageOneIds, ...stageThreeIds, ...placeholderIds]);
+  .filter(([id, offer]) => offer.replacesPlaceholder === true && !curationBatchOneIds.has(id)).map(([id]) => id));
+const replacementIds = new Set([...placeholderIds, ...curationBatchOneIds]);
+const currentGapFillIds = new Set([...stageOneIds, ...stageThreeIds, ...replacementIds]);
+function sortedObjectFields(value) {
+  if (Array.isArray(value)) return value.map(sortedObjectFields);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortedObjectFields(value[key])]));
+}
 const source = [offersSource, additionsSource, qualitySource, appSource].join('\n');
 // Exercise the same catalog and selection function as the browser, before DOM event wiring.
 function loadFinder(script = source) {
@@ -247,7 +256,7 @@ test('Circlewise fills eight existing gifts with accurate prices, photos and phy
   assert.equal(ideasById.size, 419);
 
   const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => !['Circlewise', 'Takeads'].includes(offer.network)));
-  assert.equal(Object.keys(earlierAdditions).length, 221);
+  assert.equal(Object.keys(earlierAdditions).length, 218); // 221 minus three approved later curations.
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   for (const [id, idea] of prior.ideasById) {
     if (idea.link) assert.equal(ideasById.get(id).link.url, idea.link.url, 'Earlier affiliate destination changed: ' + id);
@@ -286,14 +295,14 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   const entries = Object.entries(sandbox.additions).filter(([id]) => !currentGapFillIds.has(id));
   assert.deepEqual(entries.filter(([, offer]) => offer.network === 'Takeads').map(([id]) => id).sort(), ['lemmikit-3', 'elamykset-lisa-6', 'elamykset-premium-1', 'kalastus-7', 'liikunta-lisa-7', 'elamykset-1', 'korut-rumpu', 'koti-lisa-6'].sort());
   const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => offer.network !== 'Takeads'));
-  assert.equal(Object.keys(earlierAdditions).length, 229);
+  assert.equal(Object.keys(earlierAdditions).length, 226);
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
   const earlierLinked = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(earlierLinked.length, 312);
+  assert.equal(earlierLinked.length, 309);
   for (const idea of earlierLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
-  assert.equal([...ideasById.values()].filter(idea => idea.link && !currentGapFillIds.has(idea.id)).length, 320);
+  assert.equal([...ideasById.values()].filter(idea => idea.link && !currentGapFillIds.has(idea.id)).length, 317);
 
   const merchantHomeOffers = entries.filter(([, offer]) => offer.landingScope === 'merchant-home');
   assert.equal(merchantHomeOffers.length, 7);
@@ -330,20 +339,21 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !currentGapFillIds.has(id)));
-  assert.equal(Object.keys(earlierAdditions).length, 237);
+  assert.equal(Object.keys(earlierAdditions).length, 234);
+  // Frozen baseline 95f680f, excluding only the three named later curations.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'f2ec1286ab531528269f0fcb3365e0abeb7abd291128859fdfcda35f36714100', 'Previous 237 enrichment records changed');
+    'b85eea48fbb41a9ac686f956e057d6fede26972351b719747ccba26cfaae4c68', 'Untouched 234 enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
   const priorLinked = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(priorLinked.length, 320);
+  assert.equal(priorLinked.length, 317);
   for (const idea of priorLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
-  assert.equal([...ideasById.values()].filter(idea => idea.link && !stageThreeIds.has(idea.id) && !placeholderIds.has(idea.id)).length, 325);
+  assert.equal([...ideasById.values()].filter(idea => idea.link && !stageThreeIds.has(idea.id) && !replacementIds.has(idea.id)).length, 321);
   assert.deepEqual(entries.filter(([id]) => stageOneIds.has(id)).map(([id]) => id).sort(), [...stageOneIds].sort());
 
   for (const [id, price, tier] of [
-    ['yleinen-2-7', 45, 2], ['vaatteet-lisa-5', 52, 2], ['elamykset-5', 22.95, 1], ['kalastus-hyrrakela', 210.33, 4]
+    ['vaatteet-lisa-5', 52, 2], ['elamykset-5', 22.95, 1], ['kalastus-hyrrakela', 210.33, 4]
   ]) {
     const idea = ideasById.get(id);
     assert.equal(prior.ideasById.get(id).link, undefined, id);
@@ -351,7 +361,8 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
     assert.equal(idea.quote.price, price, id);
     assert.equal(idea.tier, tier, id);
   }
-  for (const id of ['yleinen-2-7', 'vaatteet-lisa-5']) {
+  // yleinen-2-7 is now an approved physical gift, checked with the replacements below.
+  for (const id of ['vaatteet-lisa-5']) {
     const idea = ideasById.get(id);
     assert.equal(idea.mode, undefined, id);
     assert.ok(existsSync(new URL('..' + idea.image, import.meta.url)), id);
@@ -389,18 +400,19 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions);
-  const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !placeholderIds.has(id)));
-  assert.equal(Object.keys(earlierAdditions).length, 242);
+  const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !replacementIds.has(id)));
+  assert.equal(Object.keys(earlierAdditions).length, 238);
+  // Frozen baseline 95f680f, excluding only the four approved curations.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '7c81a488ef892ae1cf1cd8579e4b186db44a647bfbf3931e413125d9f8a9e9ba', 'Previous 242 enrichment records changed');
+    '7ea958d9b3dfdbfcbda6dde5f8e5127d780a67c7c303e296af5417a117383c1a', 'Untouched 238 enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
   const priorLinked = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(priorLinked.length, 325);
+  assert.equal(priorLinked.length, 321);
   for (const idea of priorLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
   assert.deepEqual(entries.filter(([id]) => stageThreeIds.has(id)).map(([id]) => id).sort(), [...stageThreeIds].sort());
-  assert.equal([...ideasById.values()].filter(idea => idea.link && !placeholderIds.has(idea.id)).length, 325 + stageThreeIds.size);
+  assert.equal([...ideasById.values()].filter(idea => idea.link && !replacementIds.has(idea.id)).length, 321 + stageThreeIds.size);
   for (const id of stageThreeIds) assert.equal(prior.ideasById.get(id).link, undefined, id);
 
   for (const [id, price, budget] of [
@@ -785,23 +797,32 @@ test('replacement delivery clears old promises and requires evidence for electro
   }
 });
 
-test('placeholder replacement preserves all 336 established offers and every stable ID', () => {
+test('83 placeholder replacements and four approved curations preserve untouched offers and every stable ID', () => {
   assert.equal(placeholderIds.size, 83, 'Every remaining unlinked placeholder must be replaced');
-  const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !placeholderIds.has(id)));
-  assert.equal(Object.keys(earlierAdditions).length, 253);
+  assert.equal(replacementIds.size, 87);
+  const curatedAdditions = Object.fromEntries([...curationBatchOneIds].map(id => [id, affiliateAdditions[id]]));
+  // Full records, including IDs and URLs, pinned to the approved 2026-12-09 batch metadata.
+  assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(curatedAdditions))).digest('hex'),
+    '555dc79cc4806dbb73561c8b39f01d8df5b1db993290f489f842272f5359f15d', 'Approved batch-one offers changed');
+  const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
+  assert.equal(Object.keys(earlierAdditions).length, 249);
+  // The original 253 records minus exactly the four approved curations; all others stay frozen.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '2f996aa1d57e90bb86061c1ac17d86ab7320c437eb1306967490cf6b6bd7a773', 'Established enrichment records changed');
+    '23dd86a8804c564f0341aa4b4eaf102632494e0eefef7e19293cd0972d094e6a', 'Untouched established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(linkedBefore.length, 336);
+  assert.equal(linkedBefore.length, 332);
   for (const idea of linkedBefore) assert.equal(JSON.stringify(ideasById.get(idea.id)), JSON.stringify(idea), idea.id);
   const electronicIds = new Set(['elamykset-4', 'elamykset-lisa-0', 'elamykset-lisa-1',
     'elamykset-lisa-2', 'elamykset-lisa-4', 'elamykset-lisa-7']);
-  for (const id of placeholderIds) {
+  for (const id of replacementIds) {
     const old = prior.ideasById.get(id), idea = ideasById.get(id), offer = affiliateAdditions[id];
-    assert.equal(old.link, undefined, 'Only an unlinked placeholder may change: ' + id);
+    if (!curationBatchOneIds.has(id)) {
+      assert.equal(old.link, undefined, 'Only an unlinked placeholder or approved curation may change: ' + id);
+    }
+    assert.equal(offer.replacesPlaceholder, true, id);
     assert.equal(idea.link.url, offer.url, id);
     assert.equal(idea.maxPrice, offer.price, id);
     if (electronicIds.has(id)) {
