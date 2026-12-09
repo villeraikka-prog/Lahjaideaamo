@@ -378,3 +378,69 @@ test('a newly linked service displays its current merchant and corrected package
   assert.match(saved, /Riihimäki, vuokrakengät sisältyvät/);
   assert.doesNotMatch(saved, /Kalasataman|36 €/);
 });
+
+test('merchant image errors use a labelled local illustration once before hiding media in results and favorites', async () => {
+  const merchantImage = 'https://images.example.test/usva-fallback.jpg';
+  const affiliateAdditions = {
+    'vaatteet-usva': {
+      url: 'https://affiliate.example.test/usva', label: 'Usva-laukku: testikauppa',
+      sponsored: true, checked: true, matchType: 'exact', price: 139,
+      checkedOn: '9.12.2026', image: merchantImage
+    }
+  };
+  const page = boot({
+    query: '?aihe=vaatteet&budjetti=150&maara=100#tulokset',
+    store: new Map([[storageKey, '["vaatteet-usva"]']]), affiliateAdditions
+  });
+
+  for (const [selector, wrapperSelector, textClass] of [
+    ['#idea-results', '.result-card', 'result-card--text'],
+    ['#favorites-list', 'li', 'saved-without-photo']
+  ]) {
+    const container = page.get(selector);
+    const markup = [...container.innerHTML.matchAll(/<img\b[^>]*>/g)]
+      .map(([tag]) => tag).find(tag => tag.includes('src="' + merchantImage + '"'));
+    assert.ok(markup, selector + ' renders the merchant image');
+    const fallback = markup.match(/\bdata-fallback-src="([^"]+)"/)?.[1];
+    assert.equal(fallback, '/kortti-huivi.webp', selector + ' renders a local illustration fallback');
+
+    const imageClasses = new Set(markup.match(/\bclass="([^"]+)"/)[1].split(/\s+/));
+    assert.ok(imageClasses.has('card-photo--product'));
+    const attributes = new Map([['srcset', merchantImage + ' 1x'], ['sizes', '66px']]);
+    const wrapperClasses = new Set();
+    const wrapper = {classList: {add: name => wrapperClasses.add(name)}};
+    const caption = {textContent: 'Tuotekuva'};
+    const media = {
+      hidden: false,
+      querySelector: name => name === '.photo-caption' ? caption : null,
+      closest: name => name === wrapperSelector ? wrapper : null
+    };
+    const sourceAssignments = [];
+    let source = merchantImage;
+    const img = {
+      dataset: {fallbackSrc: fallback},
+      matches: name => name === 'img.card-photo' && imageClasses.has('card-photo'),
+      closest: name => name === '.card-media' ? media : null,
+      removeAttribute: name => attributes.delete(name),
+      classList: {remove: name => imageClasses.delete(name)},
+      get src() { return source; },
+      set src(value) { source = value; sourceAssignments.push(value); }
+    };
+
+    await container.emit('error', {target: img});
+    assert.equal(img.src, fallback);
+    assert.equal(Object.hasOwn(img.dataset, 'fallbackSrc'), false);
+    assert.equal(attributes.has('srcset'), false);
+    assert.equal(attributes.has('sizes'), false);
+    assert.equal(imageClasses.has('card-photo--product'), false);
+    assert.equal(imageClasses.has('card-photo'), true);
+    assert.equal(caption.textContent, 'Kuvituskuva');
+    assert.equal(media.hidden, false);
+    assert.equal(wrapperClasses.size, 0);
+
+    await container.emit('error', {target: img});
+    assert.equal(media.hidden, true);
+    assert.deepEqual([...wrapperClasses], [textClass]);
+    assert.deepEqual(sourceAssignments, [fallback], 'A failed local illustration must not trigger another image request');
+  }
+});
