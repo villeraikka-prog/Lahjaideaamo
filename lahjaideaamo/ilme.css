@@ -116,7 +116,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .results-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .home-page .commercial-note { max-width: none; margin: 16px 0 22px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .home-page #idea-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; }
-.home-page .result-card, .home-page .result-card.result-card--surprise { display: flex; flex-direction: column; grid-column: auto; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); overflow: hidden; box-shadow: none; }
+.home-page .result-card, .home-page .result-card.result-card--surprise { display: flex; flex-direction: column; align-items: stretch; grid-column: auto; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); overflow: hidden; box-shadow: none; }
 .home-page .result-card .card-media { position: relative; width: 100%; height: auto; min-height: 0; aspect-ratio: 4/3; border-radius: 0; overflow: hidden; background: #f2f3f5; }
 .home-page .result-card .card-photo { border-radius: 0; }
 .home-page .result-card .card-photo--product { background: #f5f5f2; mix-blend-mode: multiply; padding: 18px; object-fit: contain; }
@@ -127,12 +127,12 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .result-card .card-price { margin: 4px 0 12px; color: var(--accent); font-size: 17px; font-weight: 800; }
 .home-page .result-card .result-story { padding: 0 20px; }
 .home-page .result-card .result-story p { color: var(--ink); font-size: 16px; line-height: 1.65; }
-.home-page .result-card .result-story .idea-check { margin-top: 10px; color: var(--muted); font-size: 14px; }
 .home-page .result-card .result-bottom { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: auto; padding: 20px; }
-.home-page .result-bottom .shopping-option a { display: flex; justify-content: center; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--accent); font-size: 12px; font-weight: 700; text-decoration: none; }
-.home-page .result-bottom .shopping-option a:hover { background: var(--accent); color: white; border-color: var(--accent); }
-.home-page .result-bottom .shopping-option a span { display: none; }
-.home-page .shopping-option small { margin-top: 5px; color: var(--muted); font-size: 10px; text-align: center; }
+.home-page :is(.result-bottom, .favorites-list) .shopping-option a { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: var(--radius-control); background: var(--accent); color: #fff; font-size: 15px; line-height: 1.35; font-weight: 700; text-align: center; text-decoration: none; overflow-wrap: anywhere; touch-action: manipulation; }
+.home-page :is(.result-bottom, .favorites-list) .shopping-option a:is(:hover, :active) { background: var(--accent-deep); color: #fff; border-color: var(--accent-deep); text-decoration: none; }
+.home-page :is(.result-bottom, .favorites-list) .shopping-option a:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+.home-page :is(.result-bottom, .favorites-list) .shopping-option a span { display: inline-block; flex-shrink: 0; font-size: 17px; line-height: 1; }
+.home-page .shopping-option small { margin-top: 6px; color: var(--muted); font-size: 11px; text-align: center; }
 .home-page .result-bottom .save-idea { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none; }
 .home-page .result-bottom .save-idea::before { content: ''; width: 15px; height: 15px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z' stroke='%2362697c' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat; }
 .home-page .result-bottom .save-idea:hover { color: var(--accent); background: var(--panel); }
@@ -156,7 +156,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .saved-without-photo .saved-copy { grid-column: 1 / -1; }
 .home-page .saved-copy strong { font: 700 17px/1.4 var(--display); }
 .home-page .saved-copy p { font-size: 13px; }
-.home-page .favorites-list .shopping-option a { background: var(--accent); font-size: 12px; border-radius: 8px; }
+.home-page .favorites-list .shopping-option { margin-top: 14px; }
 .home-page .favorites-list .shopping-option small { text-align: left; }
 
 /* Browse the interests behind a gift. */
@@ -228,7 +228,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .home-page #idea-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .home-page .result-card h3 { font-size: 22px; }
   .home-page .result-card .result-story p { font-size: 16px; }
-  .home-page .result-bottom .shopping-option a { font-size: 14px; }
   .home-finishing { gap: 40px; padding: 40px; }
   .footer-inner { gap: 28px; }
 }
@@ -265,7 +264,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .home-page .result-card .result-story { padding-inline: 15px; }
   .home-page .result-card .result-bottom { padding: 18px 15px; }
   .home-page .result-card .result-story p { font-size: 16px; }
-  .home-page .result-bottom .shopping-option a { font-size: 12px; }
   .home-page .result-actions { gap: 8px 18px; }
   .home-discovery { padding-block: 55px; }
   .home-section-heading { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 20px; }
@@ -312,7 +310,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .home-page .result-card .result-story { padding-inline: 22px; }
   .home-page .result-card .result-story p { font-size: 16px; }
   .home-page .result-card .result-bottom { padding: 20px 22px; }
-  .home-page .result-bottom .shopping-option a { font-size: 14px; }
   .home-page .result-bottom .save-idea { font-size: 13px; }
   .home-page .result-actions .button { width: 100%; }
   .home-page .result-actions .shuffle-button { flex: 1; }

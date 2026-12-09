@@ -145,7 +145,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .card-price { display: block; margin: 8px 0; color: var(--ink); font-size: 15px; font-weight: 720; font-variant-numeric: tabular-nums; }
 .result-card p { margin: 0; color: var(--ink); line-height: 1.48; font-size: 14px; }
 .result-card .result-label { margin: 5px 0; color: var(--muted); font-size: 12px; }
-.result-card .idea-check { margin-top: 7px; color: var(--muted); font-size: 13px; }
 .result-bottom { margin-top: auto; display: flex; flex-wrap: wrap; align-items: start; gap: 3px 12px; padding: 12px clamp(14px, 1.7vw, 22px) 14px; }
 .result-bottom .save-idea { border: 0; background: transparent; padding-inline: 3px; text-decoration: underline; text-underline-offset: 3px; }
 .result-bottom .save-idea[aria-pressed="true"] { color: var(--ink); font-weight: 800; }

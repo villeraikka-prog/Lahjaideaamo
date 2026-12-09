@@ -30,6 +30,11 @@ These rules apply to the nested Lahjaideaamo site, not the other site in this re
 - Old approximate prices are not fixed selection limits. A verified product or complete service price may correct the budget band; include the participants explicitly promised by the gift.
 - Do not check product availability again in this or future correction batches. The owner explicitly instructed this on 2026-12-09. Reuse the product evidence already collected and retain its original observation date; do not reopen product pages, feeds or checkout flows to recheck stock, order buttons or availability wording. Do not describe reused evidence as a fresh availability check. Local application QA and affiliate-link creation are separate from product availability checks.
 
+## Finder card presentation
+
+- Finder cards and saved/shared gift cards show the main description only. Do not render the secondary `idea.note` paragraph or price-check dates, or append them to copied gift summaries. Keep the underlying evidence and its original date in the catalogue for internal maintenance.
+- Keep the merchant action clearly visible and tasteful: use the existing solid indigo accent with white readable text, a generous touch target and visible keyboard focus. Preserve the exact affiliate destination, descriptive link label and clear Mainoslinkki disclosure. Save and shuffle remain secondary actions.
+
 ## Release
 
 Production uses **Cloudflare Workers Builds: lahjaideaamo**. The repository's other Cloudflare Pages project and legacy Vercel integration are not this site's production deployment.

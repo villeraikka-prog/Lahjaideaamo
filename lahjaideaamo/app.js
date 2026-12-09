@@ -1297,7 +1297,7 @@
     favoritesList.innerHTML = ids.map(id => {
       const idea = ideasById.get(id);
       return '<li>' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
-        '<p>' + idea.text + ' ' + idea.note + '</p>' + ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
+        '<p>' + idea.text + '</p>' + ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
     }).join('');
     if (!ids.length) favoritesNote.textContent = 'Lista on vielä tyhjä. Paina lahjaidean Tallenna-painiketta, niin löydät sen täältä.';
     if (sharedIds.length) {
@@ -1523,7 +1523,7 @@
           '<span class="card-price">' + idea.price + '</span></div>' +
         '<div class="result-story">' +
           (isSurprise && hasCategory && topic ? '<p class="surprise-source">Poiminta ' + topic.audience + '</p>' : '') +
-          '<p>' + idea.text + '</p><p class="idea-check">' + idea.note + '</p></div>' +
+          '<p>' + idea.text + '</p></div>' +
         '<div class="result-bottom">' + ideaLink(idea) + saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
@@ -1553,8 +1553,6 @@
     const estimateLabel = hasQuotes || hasShopPrices ? 'Muiden ideoiden hinnat ovat arvioita.' : 'Hinnat ovat arvioita.';
     priceNote.textContent = [
       'Budjetti tarkoittaa tuotteen tai lahjan hintaa.',
-      hasQuotes && 'Hinnan tarkistuspäivä näkyy ehdotuksessa.',
-      hasShopPrices && 'Tuotehinnat ja määräaikaisten tilausten hinnat tarkistettiin 3.12.2026.',
       lastSelection.some(idea => !idea.quote && !hasLegacyShopPrice(idea)) && estimateLabel
     ].filter(Boolean).join(' ');
     const remaining = ideaCount - lastSelection.length;
@@ -1665,7 +1663,7 @@
       const delivery = selection.today && idea.mode ? ' · ' + idea.mode : '';
       const prefix = index === categoryLimit && grid.querySelector('.result-card--surprise') ? 'Yllätysidea: ' : (index + 1) + '. ';
       return prefix + idea.title + ' (' + idea.price + ')\n' +
-        idea.text + ' ' + idea.note + delivery;
+        idea.text + delivery;
     });
     lines.unshift(title.textContent + ' · ' + kicker.textContent);
     copyContent(lines.join('\n\n') + '\n\n' + url.href, copyButton, 'Ideat ja linkki kopioitu', status, copyFallback, copyText);
