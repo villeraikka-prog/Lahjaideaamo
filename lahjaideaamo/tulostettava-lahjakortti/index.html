@@ -20,6 +20,8 @@
   <link rel="icon" href="../ideaamo-merkki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="lahjakortti.css">
+  <script src="/card-texts.js" defer></script>
+  <script src="lahjakortti-layout.js" defer></script>
   <script src="lahjakortti.js" defer></script>
   <script type="application/ld+json">
 {
@@ -54,7 +56,7 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tulostettava lahjakorttipohja</span></nav>
     <header class="guide-hero">
       <h1>Tulostettava lahjakorttipohja</h1>
-      <p>Lataa tyhjä A4-pohja, jonka voit täyttää käsin, tai kirjoita oma tekstisi alla olevaan korttiin. Molemmat ovat ilmaisia ja toimivat ilman tiliä.</p>
+      <p>Kirjoita oma tekstisi ja lataa valmis kortti PDF:nä. Voit myös ladata tyhjän A4-pohjan käsin täytettäväksi. Molemmat ovat ilmaisia ja toimivat ilman tiliä.</p>
       <div class="voucher-actions" id="lataa-pdf">
         <a class="guide-cta" href="lahjakorttipohja-a4.pdf" download>Lataa tyhjä lahjakorttipohja (PDF)</a>
         <a class="voucher-edit-link" id="voucher-edit-link" href="#voucher-editor" hidden>Täytä omalla tekstillä</a>
@@ -96,6 +98,7 @@
     </section>
     <form class="voucher-editor" id="voucher-editor" aria-labelledby="editor-title" tabindex="-1" hidden>
       <h2 id="editor-title">Täytä lahjakortti</h2>
+      <p id="voucher-preset-status" role="status" aria-live="polite"></p>
       <label for="voucher-template">Kortin ilme</label>
       <select id="voucher-template" aria-describedby="voucher-template-help">
         <option value="joulu">Joulu</option>
@@ -112,13 +115,19 @@
         <label>Saajalle <input id="voucher-to" maxlength="48"></label>
         <label>Lahjan antaja <input id="voucher-from" maxlength="48"></label>
       </div>
-      <label>Lahja <input id="voucher-gift" maxlength="64" placeholder="Esim. yhteinen retkipäivä"></label>
+      <label>Lahja <input id="voucher-gift" maxlength="64" placeholder="Esim. yhteinen retkipäivä" aria-describedby="voucher-gift-help"></label>
+      <p id="voucher-gift-help">Kirjoita halutessasi, mitä lahjaksi annat. Voit jättää kohdan myös käsin täytettäväksi.</p>
       <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="4" maxlength="240" aria-describedby="voucher-message-help voucher-message-count voucher-format-note"></textarea></label>
       <div class="voucher-message-help"><p id="voucher-message-help">Enintään 240 merkkiä. Pitkä teksti pienenee kortissa.</p><output id="voucher-message-count" for="voucher-message">0 / 240</output></div>
       <p id="voucher-format-note" class="sr-only" role="status" aria-live="polite"></p>
-      <button class="guide-cta" type="button" id="voucher-print">Tulosta tai tallenna PDF</button>
-      <p>Painike avaa selaimen tulostuksen. Valitse A4, pystysuunta ja 100 % koko. Oman tekstin voi tallentaa PDF:ksi tulostusikkunassa.</p>
-      <p>Lomakkeen teksti pysyy tällä sivulla. Voit jättää kentät tyhjiksi ja täyttää kortin käsin.</p>
+      <div class="voucher-export-actions" id="voucher-export-actions" role="group" aria-label="Lataa tai tulosta kortti">
+        <button class="guide-cta" type="button" id="voucher-download-pdf">Lataa oma kortti (PDF)</button>
+        <button class="voucher-secondary" type="button" id="voucher-print">Tulosta kortti</button>
+        <button class="voucher-secondary" type="button" id="voucher-download-png">Lataa kuvana (PNG)</button>
+      </div>
+      <p id="voucher-export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p>PDF sisältää kortin ja leikkausmerkit A4-arkilla. PNG-kuvan voit lähettää viestissä. Tulosta kortti avaa selaimen tulostuksen.</p>
+      <p>Tekstisi käsitellään vain tässä selaimessa. Voit jättää kentät tyhjiksi ja täyttää kortin käsin.</p>
     </form>
     <section class="voucher-preview" id="voucher-preview" data-template="hetki" aria-labelledby="preview-title">
       <img class="voucher-paper-art" id="voucher-paper-art" src="pohja-hetki.svg" width="1480" height="2100" alt="" aria-hidden="true">
@@ -159,10 +168,10 @@
       </dl>
       <p>Etsitkö vielä, mitä kortilla antaisi? Katso <a href="../lahja-teinille/#lahjakortti">lahjakortti-ideat teinille</a> tai <a href="../lahja-kahdelle/">lahjat kahdelle</a>.</p>
       <h2>Miten lahjakortin saa PDF-tiedostoksi?</h2>
-      <p><a href="#lataa-pdf">Tyhjän pohjan voi ladata suoraan</a>. Jos haluat mukaan oman tekstisi, täytä kortti ja paina <strong>Tulosta tai tallenna PDF</strong>. Valitse tulostusikkunasta <strong>Tallenna PDF-tiedostona</strong>. Jos mukaan tulee sivun osoite tai päivämäärä, poista selaimen ylä- ja alatunnisteet tulostusasetuksista.</p>
+      <p>Täytä kortti ja paina <strong>Lataa oma kortti (PDF)</strong>. Valmis PDF syntyy selaimessasi ja sisältää kirjoittamasi tekstit. <a href="#lataa-pdf">Tyhjän pohjan voi ladata suoraan</a> myös ilman täyttämistä.</p>
       <h2>Miten nämä kolme korttipohjaa tulostetaan?</h2>
       <p>Valitse A4-paperi, pystysuunta ja mittakaavaksi 100 % tai todellinen koko. Leikkaa kortti ulkoreunaa pitkin; valmiissa PDF:ssä apuna ovat leikkausmerkit. Kortin koko on 148 × 210 mm, eikä sitä taiteta. Myös tavallinen kopiopaperi käy.</p>
-      <p>Tumma teksti ja selkeät kuviot toimivat mustavalkotulostuksessa. Jos selaimen tulosteesta jää väriä pois, salli tulostusasetusten taustagrafiikat. Puhelimessa PDF-tallennus löytyy selaimen tai laitteen tulostus- ja jakovalinnoista; vaihtoehtojen nimet vaihtelevat.</p>
+      <p>Tumma teksti ja selkeät kuviot toimivat mustavalkotulostuksessa. Jos käytät <strong>Tulosta kortti</strong> -painiketta ja värejä jää pois, salli tulostusasetusten taustagrafiikat. Poista selaimen ylä- ja alatunnisteet, jos mukaan tulee sivun osoite tai päivämäärä. Latauspainikkeesta saatavassa PDF:ssä näitä tulostusasetuksia ei tarvita.</p>
     </section>
     <section class="voucher-help">
       <h2>Katso myös</h2>

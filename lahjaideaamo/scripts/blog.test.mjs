@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
+import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
+import { parseDocument } from 'htmlparser2';
+import { findAll, getElementsByTagName } from 'domutils';
 import { webhookHandler } from '../api/blog-webhook.mjs';
 import { nextDelivery } from '../lib/blog-deliveries.mjs';
 import { prepareArticle } from '../lib/blog-article.mjs';
 import { blogPages } from './blog-pages.mjs';
+import { enhanceCardTexts, snippetText } from './blog-texts.mjs';
+import cardTexts from '../card-texts.js';
 
 const secret = 'unit-test-only-token';
 const env = {
@@ -195,4 +201,195 @@ test('article navigation keeps the same destinations as the finder and marks the
   assert.match(siteHeader('/blog/esimerkki/'), /href="\/blog\/" aria-current="location"/);
   assert.match(siteHeader('/lahjaoppaat/'), /href="\/lahjaoppaat\/" aria-current="page"/);
   assert.ok(blogPages([]).get('/blog/').body.includes(siteHeader('/blog/')));
+});
+
+const editorialPosts = JSON.parse(readFileSync(new URL('../content/articles.json', import.meta.url), 'utf8'))
+  .map(article => ({...prepareArticle({...article,
+    content_html: readFileSync(new URL('../content/' + article.slug + '.html', import.meta.url), 'utf8')}), category: article.category}));
+const editorialPages = blogPages(editorialPosts);
+const nodesWith = (document, attribute) => findAll(node => node.type === 'tag' && Object.hasOwn(node.attribs, attribute), document.children);
+
+test('reviewed public text IDs reject unknown and prototype keys and remain immutable', () => {
+  assert.equal(cardTexts.entries.length, 38);
+  assert.equal(new Set(cardTexts.entries.map(entry => entry.id)).size, 38);
+  assert.ok(Object.isFrozen(cardTexts) && Object.isFrozen(cardTexts.entries));
+  for (const id of ['', '__proto__', 'constructor', 'toString', 'unknown', null, undefined, {}, ['50v-lammin']]) assert.equal(cardTexts.get(id), null);
+  for (const entry of cardTexts.entries) {
+    assert.ok(Object.isFrozen(entry));
+    assert.match(entry.id, /^[a-z0-9-]+$/);
+    assert.equal(cardTexts.get(entry.id), entry);
+  }
+});
+
+test('three articles render complete copy examples, safe handoff URLs and their original editorial links and anchors', () => {
+  let copies = 0, handoffs = 0;
+  for (const article of editorialPosts) {
+    const body = editorialPages.get('/blog/' + article.slug + '/').body;
+    const original = parseDocument(article.body), generated = parseDocument(body);
+    for (const node of nodesWith(original, 'id')) assert.ok(nodesWith(generated, 'id').some(next => next.attribs.id === node.attribs.id));
+    for (const node of getElementsByTagName('a', original, true)) {
+      assert.ok(getElementsByTagName('a', generated, true).some(next => next.attribs.href === node.attribs.href), node.attribs.href);
+    }
+    const entries = cardTexts.entries.filter(entry => entry.article === article.slug);
+    assert.equal(body.includes('src="/card-texts.js"'), entries.length > 0);
+    assert.equal(body.includes('src="/blog-texts.js"'), entries.length > 0);
+    const cards = nodesWith(generated, 'data-card-text');
+    assert.equal(cards.length, entries.length);
+    for (const card of cards) {
+      const entry = cardTexts.get(card.attribs['data-card-text']);
+      assert.equal(entry.article, article.slug);
+      const quote = getElementsByTagName('blockquote', card, true)[0];
+      const originalText = quote ? snippetText(quote) : snippetText({children: card.children.filter(node => node.type === 'text')});
+      assert.equal(originalText, entry.text, entry.id);
+      const buttons = nodesWith(card, 'data-card-copy');
+      assert.equal(buttons.length, 1);
+      assert.ok(Object.hasOwn(buttons[0].attribs, 'hidden'), 'A failed optional script must not leave a dead copy button');
+      copies++;
+      const open = nodesWith(card, 'data-card-open');
+      assert.equal(open.length, entry.template && entry.text.length <= 240 ? 1 : 0);
+      if (open.length) {
+        const url = new URL(open[0].attribs.href, 'https://lahjaideaamo.fi');
+        assert.equal(url.pathname, '/tulostettava-lahjakortti/');
+        assert.equal(url.hash, '#voucher-editor');
+        assert.deepEqual([...url.searchParams], [['teksti', entry.id]]);
+        handoffs++;
+      }
+    }
+  }
+  assert.equal(copies, 38);
+  assert.equal(handoffs, 37);
+  assert.equal(cardTexts.get('80v-maljapuhe').text.length, 283);
+  assert.match(editorialPages.get('/blog/onnittelut-80-vuotiaalle-naiselle/').body, /240 merkin rajaa pidempi/);
+  assert.doesNotMatch(editorialPages.get('/blog/').body, /blog-texts\.js|card-texts\.js/);
+});
+
+test('a stale public example fails the build instead of copying text different from the visible article', () => {
+  const article = editorialPosts.find(post => post.slug === '50-v-kortti');
+  assert.throws(() => enhanceCardTexts(article.body.replace('Paljon onnea 50-vuotispäivänäsi!', 'Uusi teksti!'), article.slug), /50v-lammin/);
+});
+
+test('enhancing a list example retains its existing anchor and class without duplicate attributes', () => {
+  const article = editorialPosts.find(post => post.slug === 'onnittelut-80-vuotiaalle-naiselle');
+  const source = article.body.replace('<li>Onnea 80-vuotiaalle!', '<li class="existing" id="own-anchor">Onnea 80-vuotiaalle!');
+  const enhanced = enhanceCardTexts(source, article.slug).body;
+  const item = nodesWith(parseDocument(enhanced), 'data-card-text').find(node => node.attribs['data-card-text'] === '80v-torikahvit');
+  assert.equal(item.attribs.id, 'own-anchor');
+  assert.equal(item.attribs.class, 'existing blog-text-item');
+  assert.match(enhanced, /<li class="existing blog-text-item" id="own-anchor" data-card-text="80v-torikahvit">/);
+});
+
+test('all twelve articles have two task-specific next steps whose local destinations exist', () => {
+  const linksFor = slug => {
+    const document = parseDocument(editorialPages.get('/blog/' + slug + '/').body);
+    const navigation = findAll(node => node.name === 'nav' && node.attribs.class === 'blog-post-links', document.children)[0];
+    return getElementsByTagName('a', navigation, true).map(node => node.attribs.href);
+  };
+  for (const article of editorialPosts) {
+    const links = linksFor(article.slug);
+    assert.equal(links.length, 3);
+    assert.equal(links[2], '/blog/');
+    assert.equal(new Set(links).size, 3);
+    for (const href of links) {
+      const path = new URL(href, 'https://lahjaideaamo.fi').pathname;
+      assert.ok(editorialPages.has(path) || existsSync(new URL('..' + path + 'index.html', import.meta.url)), href);
+    }
+  }
+  assert.ok(linksFor('50-v-kortti').includes('/50-vuotislahja/'));
+  assert.ok(linksFor('onnittelut-80-vuotiaalle-naiselle').includes('/merkkipaivalahja/'));
+  assert.ok(linksFor('joulurunot-korttiin').includes('/joululahjaideat/'));
+  assert.ok(linksFor('yhteislahjan-jarjestaminen').includes('/yhteislahjalaskuri/'));
+  assert.ok(linksFor('koti-ilta-lahjaksi').includes('/lahja-kahdelle/'));
+});
+
+const copySource = readFileSync(new URL('../blog-texts.js', import.meta.url), 'utf8');
+function copyHarness({id = 'joulu-yhteinen-ilta', clipboard = 'ok', path, measurementThrows = false} = {}) {
+  const entry = cardTexts.get(id);
+  const listeners = new Map(), writes = [], tracked = [];
+  const status = {textContent: ''}, fallback = {hidden: true};
+  let focused;
+  const field = {value: '', selected: false, focus() {focused = field;}, select() {this.selected = true;}};
+  const card = {dataset: {cardText: id}, querySelector: selector => ({
+    '[data-card-status]': status, '[data-card-fallback]': fallback, '[data-card-field]': field
+  })[selector]};
+  const button = {hidden: true, attrs: {}, closest: selector => selector === '[data-card-text]' ? card : selector === '[data-card-copy]' ? button : null,
+    setAttribute(name, value) {this.attrs[name] = value;}, removeAttribute(name) {delete this.attrs[name];}};
+  const link = {href: '/tulostettava-lahjakortti/?teksti=' + id + '#voucher-editor',
+    closest: selector => selector === '[data-card-text]' ? card : selector === 'a[data-card-open]' ? link : null,
+    getAttribute(name) {return name === 'href' ? this.href : null;}};
+  focused = button;
+  const document = {querySelectorAll: selector => selector === '[data-card-copy]' ? [button] : [],
+    addEventListener(type, handler) {if (!listeners.has(type)) listeners.set(type, []); listeners.get(type).push(handler);}};
+  const navigator = clipboard === 'missing' ? {} : {clipboard: {async writeText(text) {
+    if (clipboard === 'denied') throw new Error('NotAllowedError');
+    writes.push(text);
+  }}};
+  const window = {LahjaCardTexts: cardTexts, LahjaEvents: {track(name, fields) {
+    if (measurementThrows) throw new Error('Optional analytics failed');
+    tracked.push(JSON.parse(JSON.stringify({name, fields})));
+  }}};
+  vm.runInNewContext(copySource, {window, document, navigator, location: {pathname: path || '/blog/' + (entry?.article || '50-v-kortti') + '/'}});
+  return {button, link, status, fallback, field, writes, tracked, focused: () => focused,
+    async fire(target, options = {}) {
+      const event = {type: 'click', button: 0, defaultPrevented: false, target, ...options};
+      for (const listener of listeners.get(event.type) || []) await listener(event);
+    }};
+}
+
+test('copy keeps poem line breaks and the complete 283-character speech and reports only public IDs', async () => {
+  for (const id of ['joulu-yhteinen-ilta', '80v-maljapuhe']) {
+    const ui = copyHarness({id});
+    assert.equal(ui.button.hidden, false);
+    await ui.fire(ui.button);
+    assert.deepEqual(ui.writes, [cardTexts.get(id).text]);
+    assert.equal(ui.status.textContent, 'Teksti kopioitu leikepöydälle.');
+    assert.equal(ui.focused(), ui.button);
+    assert.equal(ui.fallback.hidden, true);
+    assert.deepEqual(ui.tracked, [{name: 'card_text_copy', fields: {surface: 'article', snippet_id: id}}]);
+  }
+});
+
+test('denied or unavailable clipboard exposes the full text for manual copy with focus and selection', async () => {
+  for (const clipboard of ['denied', 'missing']) {
+    const ui = copyHarness({id: '80v-maljapuhe', clipboard});
+    await ui.fire(ui.button);
+    assert.equal(ui.field.value, cardTexts.get('80v-maljapuhe').text);
+    assert.equal(ui.field.value.length, 283);
+    assert.equal(ui.fallback.hidden, false);
+    assert.equal(ui.focused(), ui.field);
+    assert.equal(ui.field.selected, true);
+    assert.match(ui.status.textContent, /Teksti on valittu/);
+    assert.deepEqual(ui.writes, []);
+    assert.deepEqual(ui.tracked, []);
+  }
+});
+
+test('unknown or cross-article IDs cannot enable copy and optional measurement failure cannot undo a successful copy', async () => {
+  for (const options of [{id: '__proto__'}, {id: 'private words'}, {id: '50v-lammin', path: '/blog/joulurunot-korttiin/'}]) {
+    const ui = copyHarness(options);
+    assert.equal(ui.button.hidden, true);
+    await ui.fire(ui.button);
+    assert.deepEqual(ui.writes, []);
+    assert.deepEqual(ui.tracked, []);
+  }
+  const ui = copyHarness({measurementThrows: true});
+  await ui.fire(ui.button);
+  assert.equal(ui.status.textContent, 'Teksti kopioitu leikepöydälle.');
+  assert.equal(ui.fallback.hidden, true);
+});
+
+test('only an actual allowed handoff link click reports opening a card; rejected, long and tampered links do not', async () => {
+  const ui = copyHarness();
+  await ui.fire(ui.link, {defaultPrevented: true});
+  await ui.fire(ui.link, {type: 'auxclick', button: 2});
+  assert.deepEqual(ui.tracked, []);
+  await ui.fire(ui.link);
+  await ui.fire(ui.link, {type: 'auxclick', button: 1});
+  assert.equal(ui.tracked.length, 2);
+  assert.ok(ui.tracked.every(event => event.name === 'card_text_open' && event.fields.snippet_id === 'joulu-yhteinen-ilta'));
+  ui.link.href += '&message=private';
+  await ui.fire(ui.link);
+  assert.equal(ui.tracked.length, 2);
+  const long = copyHarness({id: '80v-maljapuhe'});
+  await long.fire(long.link);
+  assert.deepEqual(long.tracked, []);
 });

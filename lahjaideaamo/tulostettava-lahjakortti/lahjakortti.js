@@ -9,11 +9,14 @@
   const occasion = document.querySelector('#preview-occasion');
   const messageCount = document.querySelector('#voucher-message-count');
   const templateButtons = document.querySelectorAll('.voucher-template-select');
-  const templates = new Map([
-    ['joulu', { label: 'Joulu', occasion: 'Jouluinen ajatus', artwork: 'pohja-joulu.svg' }],
-    ['syntymapaiva', { label: 'Syntymäpäivä', occasion: 'Onnea sinulle', artwork: 'pohja-syntymapaiva.svg' }],
-    ['hetki', { label: 'Yhteinen hetki', occasion: 'Aikaa yhdessä', artwork: 'pohja-hetki.svg' }]
-  ]);
+  const layoutApi = window.LahjaVoucherLayout;
+  const templates = new Map(Object.entries(layoutApi.templates));
+  const measureContext = document.createElement('canvas').getContext('2d');
+  const pdfDownload = document.querySelector('#voucher-download-pdf');
+  const pngDownload = document.querySelector('#voucher-download-png');
+  const exportActions = document.querySelector('#voucher-export-actions');
+  const exportStatus = document.querySelector('#voucher-export-status');
+  const presetStatus = document.querySelector('#voucher-preset-status');
   const fields = ['to', 'from', 'gift', 'message'].map((name) => ({
     input: document.querySelector('#voucher-' + name),
     preview: document.querySelector('#preview-' + name)
@@ -49,27 +52,39 @@
     description.append(button);
   }
 
-  function formatMessageForPreview(value) {
-    const original = value.trim().replace(/\r\n?|\u2028|\u2029/g, '\n');
-    // Keep every word while preventing blank lines from filling the printed card.
-    const lines = original.replace(/\n(?:[^\S\n]*\n){2,}/g, '\n\n').split('\n');
-    const text = lines.slice(0, 8).join('\n') + (lines.length > 8 ? ' ' + lines.slice(8).join(' ') : '');
-    return { text, compacted: text !== original };
+  function readInputs() {
+    return Object.fromEntries(['to', 'from', 'gift', 'message'].map(name =>
+      [name, document.querySelector('#voucher-' + name).value]));
   }
 
   function updatePreview() {
-    const formatted = formatMessageForPreview(message.value);
+    const inputs = readInputs();
+    const formatted = layoutApi.formatMessage(inputs.message);
+    const family = getComputedStyle(previewCard).fontFamily;
+    let layout;
+    try {
+      if (measureContext) layout = layoutApi.createLayout(inputs, layoutApi.canvasMeasure(measureContext, family));
+    } catch { /* Keep the editable text visible; export explains a fit failure. */ }
     for (const { input, preview } of fields) {
-      preview.textContent = input === message ? formatted.text : input.value.trim();
+      const name = input.id.replace('voucher-', '');
+      const field = layout?.fields[name];
+      preview.textContent = field ? field.lines.join('\n') : input === message ? formatted.text : input.value.trim();
+      if (field) {
+        preview.style.setProperty('--voucher-text-screen', (field.size / 148 * 100) + 'cqw');
+        preview.style.setProperty('--voucher-text-print', field.size + 'mm');
+        preview.style.setProperty('--voucher-text-leading', String(field.leading));
+      }
     }
     const compact = message.value.trim().length > 170 || formatted.text.split('\n').length > 5 ||
       gift.value.trim().length > 42 || fields.slice(0, 2).some(({ input }) => input.value.trim().length > 30);
     previewCard.classList.toggle('is-compact', compact);
     previewCard.classList.toggle('is-multiline', formatted.text.split('\n').length > 5);
+    previewCard.classList.toggle('has-fitted-text', Boolean(layout));
     messageCount.textContent = message.value.length + ' / 240';
     const notice = formatted.compacted ? 'Rivinvaihtoja on tiivistetty, jotta viesti mahtuu korttiin.' : '';
     formatNote.classList.toggle('sr-only', !formatted.compacted);
     if (formatNote.textContent !== notice) formatNote.textContent = notice;
+    return { inputs, template: templates.has(templatePicker.value) ? templatePicker.value : 'hetki', fontFamily: family };
   }
 
   editor.addEventListener('input', updatePreview);
@@ -104,22 +119,104 @@
     button.hidden = false;
   }
 
+  let exporterPromise;
+  let exportAttempts = 0;
+  let exporting = false;
+  function loadExporter() {
+    if (!exporterPromise) {
+      // A rejected dynamic import can remain cached. Retry a failed load under
+      // another static URL; neither this query nor the filename contains inputs.
+      const suffix = exportAttempts++ ? '?retry=' + exportAttempts : '';
+      exporterPromise = import('./lahjakortti-export.mjs' + suffix).catch(error => {
+        exporterPromise = null;
+        throw error;
+      });
+    }
+    return exporterPromise;
+  }
+
+  async function downloadCard(format) {
+    if (exporting) return;
+    // Copy primitive values at the click, before module, image or font loading.
+    const snapshot = updatePreview();
+    exporting = true;
+    pdfDownload.setAttribute('aria-disabled', 'true');
+    pngDownload.setAttribute('aria-disabled', 'true');
+    exportActions.setAttribute('aria-busy', 'true');
+    exportStatus.dataset.state = 'busy';
+    exportStatus.textContent = 'Valmistellaan ' + format.toUpperCase() + '-tiedostoa…';
+    let objectUrl;
+    let initiated = false;
+    try {
+      const exporter = await loadExporter();
+      const result = await exporter.generateVoucher(snapshot, format);
+      objectUrl = URL.createObjectURL(result.blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = result.filename;
+      link.hidden = true;
+      document.body.append(link);
+      try { link.click(); initiated = true; }
+      finally { link.remove(); }
+      exportStatus.dataset.state = 'success';
+      exportStatus.textContent = format.toUpperCase() + ' on valmis. Lataus käynnistetty.';
+      try {
+        window.LahjaEvents?.track('voucher_export', { surface: 'voucher', format, template: snapshot.template });
+      } catch { /* Measurement must not change a successful download. */ }
+    } catch (error) {
+      exportStatus.dataset.state = 'error';
+      exportStatus.textContent = (error instanceof RangeError ? error.message + ' ' : '') +
+        format.toUpperCase() + '-tiedoston luonti ei onnistunut. Kokeile uudelleen tai valitse Tulosta kortti.';
+    } finally {
+      if (objectUrl) {
+        // Browsers may consume the object URL after the click has returned.
+        if (initiated) setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        else URL.revokeObjectURL(objectUrl);
+      }
+      exporting = false;
+      pdfDownload.setAttribute('aria-disabled', 'false');
+      pngDownload.setAttribute('aria-disabled', 'false');
+      exportActions.setAttribute('aria-busy', 'false');
+    }
+  }
+  pdfDownload.addEventListener('click', () => downloadCard('pdf'));
+  pngDownload.addEventListener('click', () => downloadCard('png'));
+
+  let printing = false;
   print.addEventListener('click', async () => {
+    if (printing) return;
+    printing = true;
     updatePreview();
-    print.disabled = true;
+    print.setAttribute('aria-disabled', 'true');
     try {
       // Local artwork and the self-hosted typeface should be ready before print.
       if (paperArt.decode) await paperArt.decode().catch(() => {});
       if (document.fonts) await document.fonts.ready;
       window.print();
     } finally {
-      print.disabled = false;
+      printing = false;
+      print.setAttribute('aria-disabled', 'false');
     }
   });
   window.addEventListener('beforeprint', updatePreview);
-  selectTemplate(templates.has(params.get('pohja')) ? params.get('pohja') : presetTemplate);
-  if (example.value) applyExample();
+  const textId = params.get('teksti');
+  const publicText = textId ? window.LahjaCardTexts?.get(textId) : null;
+  const usableText = publicText && typeof publicText.text === 'string' &&
+    publicText.text.length <= layoutApi.limits.message && templates.has(publicText.template);
+  selectTemplate(templates.has(params.get('pohja')) ? params.get('pohja') : usableText ? publicText.template : presetTemplate);
+  if (usableText) {
+    example.value = '';
+    message.value = publicText.text;
+    presetStatus.textContent = 'Valmis korttiteksti on lisätty viestiin. Voit muokata sitä ja lisätä oman lahjasi.';
+    updatePreview();
+  } else if (textId !== null) {
+    example.value = '';
+    presetStatus.textContent = 'Tätä valmista tekstiä ei voi lisätä korttiin. Kirjoita oma viesti tai valitse esimerkki alta.';
+    updatePreview();
+  } else if (example.value) applyExample();
   else updatePreview();
   editor.hidden = false;
   document.querySelector('#voucher-edit-link').hidden = false;
+  if (textId !== null && location.hash === '#voucher-editor') editor.focus();
+  if (document.fonts) document.fonts.ready.then(updatePreview).catch(() => {});
 })();
