@@ -96,7 +96,7 @@
       ['Maidonvaahdotin ja kahvipavut', 'Paketissa voi olla vaahdotin, pussillinen papuja ja ohje saajan lempikahviin.', ["esine"], 'Katso, toimiiko vaahdotin hänen käyttämällään maidolla tai kaurajuomalla.'],
       ['Kahvien sokkomaistelu', 'Tilaa muutama pieni pussi eri paahtoja. Maistelkaa, erotatteko suosikkinne toisistaan.', ["syotava"], 'Jauhata pussit samalle karkeudelle, jos käytätte samaa keitintä.'],
       ['Vedenkeitin tai kahvimylly', 'Lämpötilasäädöstä on iloa erilaisia teelaatuja juovalle. Myllyssä tärkeämpää on tasainen jauhatus.', ["esine"], 'Kysy, mitä nykyisestä laitteesta puuttuu.'],
-      ['Kahvikurssi tai osuus espressokoneeseen', 'Valitse kurssi, jossa pääsee säätämään espressoa ja vaahdottamaan maitoa, tai kootkaa porukalla saajan toivoma kone.', ["esine","elamys"], 'Espressokone tarvitsee pöytätilaa, huoltoa ja usein erillisen myllyn.']
+      ['Kahvikurssi tai osuus espressokoneeseen', 'Valitse kurssi, jossa pääsee säätämään espressoa ja vaahdottamaan maitoa, tai kootkaa porukalla saajan toivoma kone.', ["elamys"], 'Espressokone tarvitsee pöytätilaa, huoltoa ja usein erillisen myllyn.']
     ]},
     vaatteet: {audience:'vaatteista pitävälle', items:[
       ['Kirppariasuste', 'Huivi, metallinen pinssi tai hyväkuntoinen nahkavyö löytyy usein käytettynä.', ["esine"], 'Tarkista solki, tahrat ja kuidut ennen ostoa.'],
@@ -176,7 +176,7 @@
       ['Sakset tai siveltimiä', 'Kangassaksia arvostaa ompelija. Vesiväreille ja öljyväreille taas kannattaa valita eri siveltimet.', ["esine"], 'Tarkista saksien kätisyys tai siveltimen käyttötarkoitus.'],
       ['Keramiikka- tai kirjontakurssi', 'Valitkaa erikoistekniikka, jota kumpikaan ei ole kokeillut tai jonka perusteet saaja haluaa oppia.', ["elamys"], 'Erittele osallistumismaksu ja mahdolliset materiaalit.'],
       ['Uusi väline ompeluun tai piirtämiseen', 'Kysy, kaipaako saaja esimerkiksi leikkuualustaa, valopöytää tai tuttua välinekokoaan.', ["esine"], 'Jos saajalla on valmis työkalusarja, selvitä yhteensopivuus.'],
-      ['Käsityöpaja tai osuus ompelukoneeseen', 'Valitse paja, jossa saaja pääsee kokeilemaan uutta tekniikkaa, tai osallistukaa porukalla toivotun ompelukoneen hankintaan.', ["esine","elamys"], 'Tarkista, kuuluvatko pajan materiaalit hintaan.']
+      ['Käsityöpaja tai osuus ompelukoneeseen', 'Valitse paja, jossa saaja pääsee kokeilemaan uutta tekniikkaa, tai osallistukaa porukalla toivotun ompelukoneen hankintaan.', ["elamys"], 'Tarkista, kuuluvatko pajan materiaalit hintaan.']
     ]}
   };
   const wildcard = [
@@ -975,10 +975,22 @@
     const theme = themedIdeas[interest];
     if (theme) {
       const byGift = variedFirst(ranked(theme), idea => giftFamilies.get(idea.id) || idea.id);
-      const targeted = curatedFirst(diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]), idea => idea.types[0], categoryLimit, recipient);
+      let targeted = curatedFirst(diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]), idea => idea.types[0], categoryLimit, recipient);
       const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
       const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
         .filter(idea => !destinations.has(originalDestination(idea)));
+      const prior = curationFallbacks.get(targeted);
+      if (prior) {
+        // Keep every formerly selectable surprise in its original rotation.
+        // Dropping a third main-card shop must not admit a weaker fourth card.
+        const priorMain = prior.slice(0, categoryLimit);
+        const priorChoices = surpriseChoices(orderSurprises(adjacent, priorMain), priorMain);
+        const retained = surpriseChoices(priorChoices, targeted.slice(0, categoryLimit));
+        if (retained.length === priorChoices.length && retained.every((idea, index) => idea === priorChoices[index])) {
+          return {targeted, other: priorChoices};
+        }
+        targeted = prior;
+      }
       return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
     }
     const all = Object.values(themedIdeas).flat();
@@ -1098,6 +1110,7 @@
   const giftQuality = typeof window !== 'undefined' ? window.GIFT_QUALITY_MAP || {} : {};
   const hasGiftQuality = Object.keys(giftQuality).length > 0;
   const curationCache = new Map();
+  const curationFallbacks = new WeakMap();
   // Editorial scores describe the whole gift, including personal/DIY ideas.
   // They never change eligibility, prices, links, IDs or the set behind Show more.
   function curatedFirst(ordered, groupBy, visibleCount = categoryLimit, recipient = '') {
@@ -1108,9 +1121,11 @@
       const review = giftQuality[idea.id];
       const score = Number.isInteger(review?.score) && review.score >= 1 && review.score <= 5 ? review.score : 3;
       const personal = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && isChildPick(idea));
+      const recipientRank = (recipientIdeas[recipient]?.includes(idea) ? 6 : 0)
+        + (recipient === 'lapsi' && isChildPick(idea) ? 12 : 0);
       // A context-dependent gift has its context when explicitly curated for
       // this recipient. Routine 1–2-point gifts do not receive this preference.
-      return {idea, index, score, preference: score === 3 && personal ? 4 : Math.min(4, score),
+      return {idea, index, score, recipientRank, preference: score === 3 && personal ? 4 : Math.min(4, score),
         family: review?.family || giftFamilies.get(idea.id) || idea.id,
         concept: review?.concept || giftFamilies.get(idea.id) || idea.id,
         legacy: giftFamilies.get(idea.id) || idea.id, shop: merchantKey(idea), group: groupBy(idea)};
@@ -1147,10 +1162,12 @@
     const canBeat = (weak, minimum) => better([-weak, Math.min(upper[1], minimum), ...upper.slice(2)], bestValue);
     // Only three principal cards are planned. An optional fourth must preserve
     // the existing visible shop/topic diversity; there is no four-card search.
-    function fourthFor(items) {
+    function fourthFor(items, requiredFloors = visibleFloors, minimumFourth = null) {
       if (visibleCount <= categoryLimit || details.length <= categoryLimit) return null;
-      const options = details.filter(candidate => !items.includes(candidate) && diversity([...items, candidate])
-        .every((count, axis) => count >= visibleFloors[axis]));
+      const options = details.filter(candidate => !items.includes(candidate) &&
+        (!minimumFourth || (candidate.score >= minimumFourth.score && candidate.preference >= minimumFourth.preference &&
+          candidate.recipientRank >= minimumFourth.recipientRank)) && diversity([...items, candidate])
+        .every((count, axis) => count >= requiredFloors[axis]));
       return options.find(candidate => candidate.score >= 4) || options.find(candidate => candidate.score >= 3) || options[0];
     }
     const candidates = details.filter(item => item.score >= minScore);
@@ -1174,11 +1191,52 @@
       }
     }
     if (visibleCount > categoryLimit) fourth = fourthFor(best) || fourth;
+    let beforeShopTradeoff;
+    // A third shop must not force a routine gift or a repeated gift family.
+    // First keep the established winner, then allow three shops to become two
+    // only when quality or gift variety improves without losing its other merits.
+    if (bestMetrics.counts[3] === 3 && (bestMetrics.weak > 0 || bestMetrics.preference < upper[1] ||
+      bestMetrics.counts[0] < upper[2])) {
+      const protectedMetrics = bestMetrics;
+      const protectedBest = best;
+      const protectedRanks = best.map(item => item.recipientRank).sort((a, b) => b - a);
+      const protectedFourth = fourth;
+      const protectedVisible = visibleCount > categoryLimit && fourth ? diversity([...best, fourth]) : visibleFloors;
+      const relaxedFloors = protectedMetrics.counts.map((count, axis) => axis === 3 ? 2 : count);
+      const alternatives = details.filter(item => item.score >= protectedMetrics.min && item.preference >= protectedMetrics.preference);
+      relaxed: for (let a = 0; a < alternatives.length - 2 && better(upper, bestValue); a++) {
+        const x = alternatives[a], xWeak = Number(x.score <= 2);
+        if (!canBeat(xWeak, x.preference)) continue;
+        for (let b = a + 1; b < alternatives.length - 1; b++) {
+          const y = alternatives[b], pairWeak = xWeak + Number(y.score <= 2), pairMin = Math.min(x.preference, y.preference);
+          if (!canBeat(pairWeak, pairMin)) continue;
+          for (let c = b + 1; c < alternatives.length; c++) {
+            const z = alternatives[c];
+            if (x.score + y.score + z.score < protectedMetrics.sum ||
+              !canBeat(pairWeak + Number(z.score <= 2), Math.min(pairMin, z.preference))) continue;
+            const items = [x, y, z], m = metrics(items), nextValue = value(m);
+            if (m.weak > protectedMetrics.weak || !better(nextValue, bestValue) ||
+              !m.counts.every((count, axis) => count >= relaxedFloors[axis]) ||
+              items.map(item => item.recipientRank).sort((a, b) => b - a).some((rank, index) => rank < protectedRanks[index])) continue;
+            const extra = fourthFor(items, protectedVisible, protectedFourth);
+            if (visibleCount > categoryLimit && details.length > categoryLimit && !extra) continue;
+            best = items; bestMetrics = m; bestValue = nextValue; fourth = extra;
+            beforeShopTradeoff = protectedBest;
+            if (!better(upper, bestValue)) break relaxed;
+          }
+        }
+      }
+    }
     best = [...best].sort((a, b) => b.preference - a.preference || a.index - b.index);
     const first = [...best.map(item => item.idea)];
     if (visibleCount > categoryLimit && fourth) first.push(fourth.idea);
     const picked = new Set(first);
     const result = [...first, ...ordered.filter(idea => !picked.has(idea))];
+    if (beforeShopTradeoff && visibleCount === categoryLimit) {
+      const priorFirst = [...beforeShopTradeoff].sort((a, b) => b.preference - a.preference || a.index - b.index).map(item => item.idea);
+      const priorPicked = new Set(priorFirst);
+      curationFallbacks.set(result, [...priorFirst, ...ordered.filter(idea => !priorPicked.has(idea))]);
+    }
     // Bound memory during long browsing sessions; repeated filter counts reuse work.
     if (curationCache.size >= 48) curationCache.delete(curationCache.keys().next().value);
     curationCache.set(cacheKey, result);
@@ -1297,7 +1355,9 @@
     favoritesList.innerHTML = ids.map(id => {
       const idea = ideasById.get(id);
       return '<li>' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
-        '<p>' + idea.text + '</p>' + ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
+        '<p>' + idea.text + '</p>' +
+        (idea.unavailableSince ? '<p class="saved-catalog-status">Ei enää lahjavalitsimen valikoimassa</p>' : '') +
+        ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
     }).join('');
     if (!ids.length) favoritesNote.textContent = 'Lista on vielä tyhjä. Paina lahjaidean Tallenna-painiketta, niin löydät sen täältä.';
     if (sharedIds.length) {

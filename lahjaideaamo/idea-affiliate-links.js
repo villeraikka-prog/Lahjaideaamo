@@ -25,6 +25,8 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3082598"
   },
   "retkeily-2": {
+    "textOverride": "Retkipyyhe sopii järveen pulahtavalle retkikaverille. Valitse pieni varustelahja saajalle, joka on toivonut omaa pyyhettä retkille.",
+    "titleOverride": "RYZVOX-retkipyyhe, 120 × 80 cm",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3541443&fid=2143&url=https://www.proshop.fi/Retkeily/RYZVOX-Ultralight-Towel-L-120-80-cm/3541443",
     "label": "Retkipyyhe: RYZVOX 120 × 80 cm — Proshop",
     "shop": "Proshop",
@@ -91,6 +93,9 @@ const ideaAffiliateLinks = {
     "productTitle": "PocketBook Verse Lite - eBook reader - Linux 3.10.65 - 8 GB - 6\"\""
   },
   "puutarha-2": {
+    "noteOverride": "Linkitetty Gardena-työkalukäsine on kokoa M. Varmista saajan käsinekoko.",
+    "textOverride": "Pieni käyttölahja puutarhahommista pitävälle. Tämä malli on kokoa M, joten varmista saajan käsinekoko.",
+    "titleOverride": "Gardena-työkalukäsineet, koko M",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2922497&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/Gardena-Tyoekalukaesineet-M/2922497",
     "label": "Puutarhakäsineet: Gardena, koko M — Proshop",
     "shop": "Proshop",
@@ -157,6 +162,8 @@ const ideaAffiliateLinks = {
     "productTitle": "Lenovo Legion K510 Mechanical TKL Mini Pro - Pelinäppäimistö - Pohjoismainen - Musta"
   },
   "liikunta-1": {
+    "textOverride": "Wozinskyn juoksuvyö sopii lenkkeilijälle, joka kantaa puhelintaan kädessä. Varmista, että saajan puhelin mahtuu vyöhön kuorineen.",
+    "titleOverride": "Wozinsky WRBBK1 -juoksuvyö",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3436311&fid=2143&url=https://www.proshop.fi/Urheilu-Fitness/Wozinsky-Waist-Bag-Running-Belt-Black-WRBBK1/3436311",
     "label": "Juoksuvyö: Wozinsky WRBBK1 — Proshop",
     "shop": "Proshop",
@@ -170,6 +177,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Wozinsky Waist Bag Running Belt Black (WRBBK1)"
   },
   "liikunta-2": {
+    "noteOverride": "Linkitetty Contigo Ashland -pullo on 720 ml:n Macaroon-versio.",
+    "textOverride": "Contigon juomapullo kulkee mukana treeneissä. Se on käytännöllinen pieni muistaminen treenikaverille, joka on toivonut uutta pulloa.",
+    "titleOverride": "Contigo Ashland -juomapullo, 720 ml",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3243724&fid=2143&url=https://www.proshop.fi/Keittioetarvikkeet/Contigo-Ashland-tritan-renew-Macaroon-720ml/3243724",
     "label": "Juomapullo: Contigo Ashland 720 ml — Proshop",
     "shop": "Proshop",
@@ -184,6 +194,8 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "liikunta-4": {
+    "textOverride": "Trigger Point MB1 -hierontapallo sopii lahjaksi saajalle, joka on toivonut omaa hierontavälinettä. Varmista toive etukäteen, sillä väline on henkilökohtainen valinta.",
+    "titleOverride": "Trigger Point MB1 -hierontapallo",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3388033&fid=2143&url=https://www.proshop.fi/Urheilu-Fitness/Trigger-Point-Therapy-MB1-Massage-ball-Green/3388033",
     "label": "Hierontapallo: Trigger Point MB1 — Proshop",
     "shop": "Proshop",
@@ -197,6 +209,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Trigger Point Therapy MB1 Massage ball Green"
   },
   "liikunta-6": {
+    "noteOverride": "Varmista saajalta toivottu kellomalli ja ominaisuudet.",
+    "textOverride": "Musta Amazfit Bip 6 on lahja liikkujalle, joka on toivonut urheilukelloa. Varmista etukäteen, että juuri tämä malli vastaa saajan toiveita.",
+    "titleOverride": "Amazfit Bip 6 -urheilukello",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3357737&fid=2143&url=https://www.proshop.fi/Aelykellot-Urheilukellot-Aktiivisuusrannekkeet/Amazfit-Bip-6-Black/3357737",
     "label": "Urheilukello: Amazfit Bip 6, musta — Proshop",
     "shop": "Proshop",
@@ -210,6 +225,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Amazfit Bip 6 - Black"
   },
   "kahvi-3": {
+    "noteOverride": "Linkitetty tuote on Kikkerland Lotus -teenhaudutin. Valitse irtoteetä käyttävälle saajalle.",
+    "textOverride": "Kikkerlandin Lotus-teenhaudutin on pieni muistaminen irtoteen ystävälle. Valitse saajalle, joka hauduttaa mieluiten oman kupillisen.",
+    "titleOverride": "Kikkerland Lotus -teenhaudutin",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3313890&fid=2143&url=https://www.proshop.fi/Keittioetarvikkeet/Kikkerland-Lotus-Tea-Infuser/3313890",
     "label": "Teenhaudutin: Kikkerland Lotus — Proshop",
     "shop": "Proshop",
@@ -223,6 +241,8 @@ const ideaAffiliateLinks = {
     "productTitle": "Kikkerland Lotus Tea Infuser"
   },
   "kahvi-6": {
+    "textOverride": "Zassenhaus Brasilia on lahja kahvinystävälle, joka ostaa kokonaisia papuja. Varmista, että juuri tämä mylly sopii saajan kahvirutiiniin.",
+    "titleOverride": "Zassenhaus Brasilia -kahvimylly",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3037735&fid=2143&url=https://www.proshop.fi/Kahvi-ja-Espresso/Zassenhaus-Brasilia-kahvimylly-luonnollinen-pyoekki/3037735",
     "label": "Kahvimylly: Zassenhaus Brasilia — Proshop",
     "shop": "Proshop",
@@ -340,6 +360,9 @@ const ideaAffiliateLinks = {
     "noteOverride": "Pandemic Legacy Season 1 Blue on englanninkielinen, ikäsuositus 13+. Varaa sama porukka koko kampanjaan; pelin osia muokataan pysyvästi."
   },
   "koti-4": {
+    "noteOverride": "Valitse peitto saajan kodin tyylin mukaan.",
+    "textOverride": "Finlaysonin Spot the Dog -torkkupeitto lukuiltoihin ja sohvalla vietettyihin hetkiin. Valitse peitto saajan kodin tyyliä ajatellen.",
+    "titleOverride": "Finlayson Spot the Dog -torkkupeitto",
     "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=62748566421891&fid=1071&url=https://www.finlayson.fi/products/spot-the-dog-torkkupeitto",
     "label": "Katso viltti – Finlayson",
     "shop": "Finlayson",
@@ -353,6 +376,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Finlayson Spot the Dog torkkupeitto"
   },
   "koti-6": {
+    "noteOverride": "Tarkista valaisimen liitäntä ennen ostoa.",
+    "textOverride": "Philips Hue Go Bluetooth -valaisin kodin valaistuksesta innostuneelle. Valitkaa yhdessä paikka, jossa saaja haluaa käyttää uutta valoa.",
+    "titleOverride": "Philips Hue Go Bluetooth -valaisin",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2799750&fid=2143&url=https://www.proshop.fi/Smart-Home-Aelykoti/Philips-Hue-Go-Bluetooth/2799750",
     "label": "Pieni valaisin: Philips Hue Go Bluetooth — Proshop",
     "shop": "Proshop",
@@ -389,6 +415,8 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3080841"
   },
   "lemmikit-4": {
+    "textOverride": "Trixie Poker Box 1 -aktivointipeli tuo koirakotiin yhteistä puuhattavaa. Kysy omistajalta, sopiiko pulmapeli hänen koiransa leikkitapaan.",
+    "titleOverride": "Trixie Poker Box 1 -aktivointipeli koiralle",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3043583&fid=2143&url=https://www.proshop.fi/Koirat/Trixie-Dog-Activity-Poker-Box-1-strategy-game-31-31-cm/3043583",
     "label": "Aktivointilelu: Trixie Poker Box 1 — Proshop",
     "shop": "Proshop",
@@ -402,6 +430,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Trixie Dog Activity Poker Box 1 strategy game 31 × 31 cm"
   },
   "lemmikit-6": {
+    "noteOverride": "Pedin tallennettu koko on 74 × 70 × 32 cm. Sovi sopivuus lemmikin omistajan kanssa.",
+    "textOverride": "Beige, ovaali peti lemmikin omaksi lepopaikaksi. Valitse Dogmanin Classy Memory Foam -malli yhdessä omistajan kanssa, jotta koko sopii lemmikille.",
+    "titleOverride": "Dogman Classy Memory Foam -peti, L",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3180087&fid=2143&url=https://www.proshop.fi/Koirat/Dogman-Pet-Bed-Classy-Memory-Foam-Oval-Beige-Large-74x70x32cm/3180087",
     "label": "Lemmikin peti: Dogman Classy Memory Foam, L — Proshop",
     "shop": "Proshop",
@@ -442,6 +473,8 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "askartelu-1": {
+    "textOverride": "Neljä väriä uuteen piirustusprojektiin. POSCA PC-1M -maalitussit ovat pieni lahja kuvittamisesta ja askartelusta pitävälle.",
+    "titleOverride": "POSCA PC-1M -maalitussit, 4 väriä",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3393321&fid=2143&url=https://www.proshop.fi/Kirjoitus-ja-piirustustarvikkeet/POSCA-PC-1M-Paint-Marker-Set-4-eri-vaeriae/3393321",
     "label": "Erikoiskynät: POSCA PC-1M, 4 väriä — Proshop",
     "shop": "Proshop",
@@ -456,6 +489,9 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "askartelu-2": {
+    "noteOverride": "Valitse värit saajan käyttämän maalaustavan mukaan.",
+    "textOverride": "Faber-Castellin 24 vesiväriä maalaamisesta innostuneelle. Värilajitelmasta voi valita sävyt seuraavaan omaan kuvaan.",
+    "titleOverride": "Faber-Castellin 24 vesiväriä",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3295816&fid=2143&url=https://www.proshop.fi/Harrastustarvikkeet/Faber-Castell-Watercolour-24ct-cardboard-box/3295816",
     "label": "Maalitarvikkeet: Faber-Castell, 24 vesiväriä — Proshop",
     "shop": "Proshop",
@@ -478,7 +514,9 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3325677",
     "price": 23.83,
-    "image": "https://www.proshop.fi/Images/600x800/3325677_b93dc1100617.jpg",
+    "image": "/tuote-creativ-punch-needle-kassi.jpg",
+    "imageAlt": "Creativ Companyn punch needle -kangaskassipakkauksen tuotekuva",
+    "imageCaption": "Tuotekuva",
     "productTitle": "Creativ Company Craft Kit Punch Needle - Tote Bag",
     "titleOverride": "Kirjottava kangaskassi – punch needle -pakkaus",
     "textOverride": "Koristele kangaskassi punch needle -kirjonnalla. Paketissa ovat kassi, lanka, neula ja kirjontakehys sekä malli, ohjeet ja viimeistelytarvikkeet. Pikkutarkasta tekemisestä pitävälle oma projekti, jonka lopputulosta voi käyttää.",
@@ -486,6 +524,9 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "askartelu-4": {
+    "noteOverride": "Tarkista saksien kätisyys.",
+    "textOverride": "13-senttiset Fiskars Classic -ompelusakset ompelijan tarvikekoriin. Pieni työväline on harkittu lahja, kun juuri tällaiselle mallille on käyttöä.",
+    "titleOverride": "Fiskars Classic -ompelusakset, 13 cm",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3426978&fid=2143&url=https://www.proshop.fi/Harrastustarvikkeet/Fiskars-Classic-sysaks-13-cm/3426978",
     "label": "Ompelusakset: Fiskars Classic 13 cm — Proshop",
     "shop": "Proshop",
@@ -499,6 +540,8 @@ const ideaAffiliateLinks = {
     "productTitle": "Fiskars Classic sysaks 13 cm"
   },
   "askartelu-6": {
+    "textOverride": "Wacom Intuos Small -piirtopöytä saajalle, joka haluaa tehdä kuvia tietokoneella. Sovi hänen kanssaan, että malli sopii tietokoneeseen ja omaan piirustustapaan.",
+    "titleOverride": "Wacom Intuos Small -piirtopöytä",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2659392&fid=2143&url=https://www.proshop.fi/Piirtopoeydaet-digitoijat/Wacom-Intuos-Luova-Kynae-Pieni/2659392",
     "label": "Piirtämisen väline: Wacom Intuos Small — Proshop",
     "shop": "Proshop",
@@ -535,6 +578,9 @@ const ideaAffiliateLinks = {
     "productTitle": "SKULE 28"
   },
   "retkeily-7": {
+    "noteOverride": "Tarkista makuupussin sopivuus saajan pituuteen ja aiottuihin käyttöolosuhteisiin.",
+    "textOverride": "Marmotin makuupussi voi olla toivottu varuste kesäretkistä haaveilevalle. Varmista saajalta sopiva pituus ja aiottu käyttölämpötila.",
+    "titleOverride": "Marmot Nanowave 45 REG -makuupussi",
     "url": "https://in.partioaitta.fi/t/t?a=1487388055&as=2135692721&t=2&tk=1&cupa_sku=PAR_889169429149&fid=2195&url=https://www.partioaitta.fi/marmot-tekokuitumakuupussi-unisex-nanowave-45-reg-makuupussi-brick-1006688/",
     "label": "Katso kesämakuupussi – Partioaitta",
     "shop": "Partioaitta",
@@ -574,6 +620,8 @@ const ideaAffiliateLinks = {
     "productTitle": "ABISKO LITE 2"
   },
   "vaatteet-1": {
+    "textOverride": "Finlaysonin Elefantti-merinosukat ovat pieni lahja kuoseista pitävälle. Malvan sävy kannattaa sovittaa saajan käyttämiin väreihin.",
+    "titleOverride": "Finlayson Elefantti -merinosukat, malva",
     "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=58376493859203&fid=1071&url=https://www.finlayson.fi/products/elefantti-naisten-merinosukat-1",
     "label": "Katso kuviolliset sukat – Finlayson",
     "shop": "Finlayson",
@@ -587,6 +635,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Finlayson Elefantti naisten merinosukat Malva"
   },
   "vaatteet-4": {
+    "noteOverride": "Valitse koko saajan käyttämän yöasun mukaan.",
+    "textOverride": "Finlaysonin mustasininen Palma-pyjama koti-iltoihin. Kurkkaa saajan yöasusta koko, jotta lahja osuu kohdalleen.",
+    "titleOverride": "Finlayson Palma -pyjama",
     "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=56396984156547&fid=1071&url=https://www.finlayson.fi/products/palma-pyjama",
     "label": "Katso pyjama – Finlayson",
     "shop": "Finlayson",
@@ -633,6 +684,9 @@ const ideaAffiliateLinks = {
     "sourceSKU": "57013948023171"
   },
   "koti-1": {
+    "noteOverride": "Valitse keittiötekstiili saajan kodin värien ja tyylin mukaan.",
+    "textOverride": "Kaksi Annukka-keittiöpyyhettä pieneksi tuliaiseksi ruoanlaiton ystävälle. Mukaan voi kirjoittaa kiitoksen yhteisestä illallisesta.",
+    "titleOverride": "Finlayson Annukka -keittiöpyyhkeet, 2 kpl",
     "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=62837918794115&fid=1071&url=https://www.finlayson.fi/products/annukka-keittiopyyhe-2-kpl-1",
     "label": "Katso keittiöpyyhkeet – Finlayson",
     "shop": "Finlayson",
@@ -646,6 +700,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Finlayson Annukka keittiöpyyhe 2 kpl"
   },
   "koti-2": {
+    "noteOverride": "Valitse muki saajan oman maun mukaan.",
+    "textOverride": "Finlaysonin Doghill-muki saajan omiin kahvi- ja teehetkiin. Valitse lahjaksi muki, jonka tyyli tuntuu hänelle omalta.",
+    "titleOverride": "Finlayson Doghill -muki",
     "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=62746145161603&fid=1071&url=https://www.finlayson.fi/products/doghill-muki",
     "label": "Katso muki – Finlayson",
     "shop": "Finlayson",
@@ -659,6 +716,9 @@ const ideaAffiliateLinks = {
     "productTitle": "Finlayson Doghill muki"
   },
   "kalastus-6": {
+    "noteOverride": "Sovita neuletta tarvittaessa niiden aluskerrosten päälle, joita saaja käyttää retkillä.",
+    "textOverride": "Miesten Rockcraft-villapaita retkien välikerrokseksi. Valitse Royal Robbinsin neule saajalle, jonka koon ja vaatetyylin tunnet.",
+    "titleOverride": "Royal Robbins Rockcraft -villapaita",
     "url": "https://in.partioaitta.fi/t/t?a=1487388055&as=2135692721&t=2&tk=1&cupa_sku=PAR_840265880869&fid=2195&url=https://www.partioaitta.fi/royal-robbins-villapaita-miehet-m-rockcraft-wool-pullover-asphalt-htr-y12600148/",
     "label": "Katso lämmin välikerros – Partioaitta",
     "shop": "Partioaitta",
@@ -1154,6 +1214,9 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3087048"
   },
   "musiikki-2": {
+    "noteOverride": "Varmista, että saaja kerää LP-levyjä ja tarvitsee niihin sisäpusseja.",
+    "textOverride": "Haman sisäpussit ovat pieni käyttölahja LP-levyjä keräävälle. Kymmenen kappaleen pakkaus sopii kokoelman vanhojen pussien uusimiseen.",
+    "titleOverride": "Haman LP-levyjen sisäpussit, 10 kpl",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2981062&fid=2143&url=https://www.proshop.fi/Tallennus-lisaevarusteet/Hama-LP-Inner-Sleeves-CDDVD-sleeve/2981062",
     "label": "LP-levyjen sisäpussit: Hama, 10 kpl — Proshop",
     "shop": "Proshop",
@@ -1232,6 +1295,9 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3421658"
   },
   "korut-1": {
+    "noteOverride": "Pieni matkakorurasia, jonka tallennetut mitat ovat 10,7 × 10,4 × 3 cm. White Marble on tuotteen version nimi; aineistossa ei ole vahvistusta marmorimateriaalille.",
+    "textOverride": "Simiun pieni matkakorurasia pitää matkalle valitut korut yhdessä paikassa. Se sopii saajalle, joka ottaa lempikorujaan mukaan viikonloppureissuille.",
+    "titleOverride": "Simiu JEWTRA -matkakorurasia",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3453318&fid=2143&url=https://www.proshop.fi/Sisustus/Simiu-JEWTRA-Jewelry-Travel-Box-in-White-Marble-107-x-104-x-3cm/3453318",
     "label": "Pieni matkakorurasia: Simiu JEWTRA — Proshop",
     "shop": "Proshop",
@@ -1317,6 +1383,8 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift"
   },
   "kahvi-7": {
+    "textOverride": "Lahjoita kahvinystävälle paikka noin 2,5 tunnin suomenkieliselle baristakurssille Helsingissä. Ryhmässä on vähintään kuusi osallistujaa.",
+    "titleOverride": "Baristakurssi yhdelle Helsingissä",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fbaristan-taidot-helsinki-yhdelle%2F",
     "label": "Baristakurssi yhdelle – Helsinki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1432,6 +1500,9 @@ const ideaAffiliateLinks = {
     "noteOverride": "Paketti on kolmelle ja kestää noin 75 minuuttia. Sotaan sijoittuva pakohuone sopii järjestäjän mukaan parhaiten kouluikäisistä ylöspäin. Tila ei ole esteetön; varmista myös pelin kieli."
   },
   "ruoka-7": {
+    "noteOverride": "Ostokohde on Ravintola Cavernan iltabuffet kahdelle Helsingissä. Juomien sisältymistä ei tässä tallennetussa aineistossa vahvisteta. Palvelun hinta tarkistettu 9.12.2026.",
+    "textOverride": "Viettäkää yhteinen illallinen Ravintola Cavernassa Helsingissä. Lahja kattaa iltabuffetin kahdelle.",
+    "titleOverride": "Cavernan iltabuffet kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Filtabuffet-kahdelle-ravintola-caverna-helsinki-shorts%2F",
     "label": "Iltabuffet kahdelle – Helsinki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1515,6 +1586,8 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "askartelu-7": {
+    "titleOverride": "Käsityöpaja uuden tekniikan kokeiluun",
+    "textOverride": "Valitse Elämyslahjojen valikoimasta paja, jossa saaja pääsee kokeilemaan uutta tekniikkaa. Varmista valitun pajan hinta ja materiaalien sisältyminen siihen.",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Fkurssit%2Fluovat-elamykset%2F",
     "label": "Valitse käsityöpaja – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1685,6 +1758,9 @@ const ideaAffiliateLinks = {
     "productTitle": "POSCA Soft Colors - 8-piece acrylic marker set"
   },
   "korut-2": {
+    "noteOverride": "Kyseessä on National Geographicin kivi- ja mineraalisetti, ei koru. Yksittäisiä mineraalilajeja tai ikärajaa ei lisätä tämän copy-korjauksen perusteella.",
+    "textOverride": "National Geographicin setissä on 15 näytettä tutkittavaksi ja vertailtavaksi. Pieni kokoelma voi ilahduttaa kivistä kiinnostunutta keräilijää.",
+    "titleOverride": "15 kivi- ja mineraalinäytettä",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3149162&fid=2143&url=https://www.proshop.fi/Lelut/National-Geographic-KiviMineraali-setti/3149162",
     "label": "15 kivi- ja mineraalinäytettä — Proshop",
     "shop": "Proshop",
@@ -1770,6 +1846,9 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "vaatteet-3": {
+    "noteOverride": "Valitse saajalle sopiva koko ja tarkista istuvuus, jos pipo tulee kypärän alle.",
+    "textOverride": "Musta merinopipo ulkoilijan lahjapakettiin. Valitse Buffin pipo saajalle, joka käyttää mielellään tummia asusteita.",
+    "titleOverride": "Buff Merino -pipo, musta",
     "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fbuff%2Fvaatteet%2Fpaahineet%2Fpipot%2Fmerino-hat-black%2F%3Fht%3Dpa-697b3742b2c63acb981ebee4%257C6925a93f31bfdee87a2b3046%257C%2Fnaisten-vaatteet%2Fpaahineet%2F%257C29%257C",
     "label": "Katso merinopipo – Scandinavian Outdoor",
     "shop": "Scandinavian Outdoor",
@@ -1934,6 +2013,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Sovi kuvauspaikka etukäteen. Valmiiden paperivedosten sisältymistä ei luvata."
   },
   "koti-5": {
+    "textOverride": "Varatkaa yhteinen keramiikkapaja Espoossa ja tehkää kumpikin oma muki tai maljakko. Opetus on englanniksi. Alle 18-vuotias osallistuu aikuisen kanssa, ja lapsen on oltava vähintään 7-vuotias.",
+    "titleOverride": "Keramiikkapaja kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkeraamikan-maistiaiskurssi-espoo-kahdelle%2F",
     "label": "Keramiikkapaja kahdelle, 2 h – Espoo – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1946,6 +2027,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Opetus englanniksi; myös italia/kroatia mahdollisia. Ikäraja 18; vähintään 7-vuotias voi osallistua aikuisen kanssa. Työt valmistuvat myöhemmin noudettaviksi."
   },
   "elamykset-lisa-5": {
+    "textOverride": "Kokeilkaa salsaa tunnin yksityisopetuksessa Helsingissä. Sama lahja kattaa 1–4 osallistujaa, joten mukaan voi ottaa pienen porukan.",
+    "titleOverride": "Salsan yksityistunti 1–4 hengelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fsalsan-yksityistunti-salsa-academy%2F",
     "label": "Salsan yksityistunti 1–4 hengelle, 60 min – Helsinki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1967,9 +2050,13 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "priceScope": "whole-gift",
     "price": 200,
-    "noteOverride": "Paketti on kaksi tuntia, vaikka alkuperäisen idean otsikko mainitsee tunnin. Tila ei ole täysin esteetön. Järjestäjän suositus yli 4-vuotiaille."
+    "titleOverride": "Pelihalli kahdeksi tunniksi omalle porukalle",
+    "textOverride": "Varatkaa porukalle kahden tunnin peli-ilta vanhan ajan pelihallissa ja sopikaa lyhyt turnaus, jossa kaikkien ei tarvitse tuntea samoja pelejä.",
+    "noteOverride": "Paketti sisältää kahden tunnin peli-illan. Tila ei ole täysin esteetön. Järjestäjän suositus yli 4-vuotiaille."
   },
   "yleinen-4-3": {
+    "textOverride": "Anna 1–6 hengelle kaksi yötä Minivilla Peikonpesässä talviviikonloppuna. Lahjakortti on voimassa kuusi kuukautta ostosta. Kohde sopii rauhalliseen lomailuun, ei juhlintaan.",
+    "titleOverride": "Talviviikonloppu mökissä 1–6 hengelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fminivilla-peikonpesa-shorts%2F",
     "label": "Minivilla Peikonpesä 1–6 hengelle, talviviikonloppu 2 yötä – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1982,6 +2069,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Pikadiilin voimassaolo on kuusi kuukautta ostosta; tarkista valittavat viikonloput. Myyjän sijaintitiedoissa Hämeenlinna/Loppi/Renko eroavat, joten kaupunkia ei nimetä CTA:ssa. Kohde ei sovi juhlintaan."
   },
   "korut-5": {
+    "titleOverride": "SÖLV-hopeasormuspaja yhdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fhopeasormustyoepaja-soelv-helsinki-yhdelle1%2F",
     "label": "SÖLV-korupaja yhdelle: oma hopeasormus – Helsinki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -1993,7 +2081,7 @@ const ideaAffiliateLinks = {
     "price": 169,
     "noteOverride": "Ikäraja 14 vuotta. Pääkieli englanti; muista kielistä ja valmiin sormuksen saamisesta sovitaan järjestäjän kanssa.",
     "minAge": 14,
-    "textOverride": "Korupajassa saaja suunnittelee ja muotoilee oman sormuksensa vahamallin. Kultasepät valavat mallin hopeaksi ja viimeistelevät sormuksen työpajan jälkeen."
+    "textOverride": "SÖLV-pajassa saaja muotoilee sormuksensa vahamallin, jonka kultasepät valavat ja viimeistelevät myöhemmin hopeasormukseksi. Helsingin työpaja on yhdelle, pääosin englanniksi ja vähintään 14-vuotiaille."
   },
   "musiikki-lisa-4": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fonline-akateemiset-laulutunti%2F",
@@ -2018,6 +2106,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Valitse saajalle tuttu tai hänen hyväksymänsä hoitola ja tarkista vapaat ajat."
   },
   "liikunta-3": {
+    "textOverride": "Yhteinen kiipeilykokeilu Oulussa sisältää kaksi osallistujaa ja varusteet. Alle 14-vuotiaat tarvitsevat aikuisen valvonnan, ja itsevarmistavilla seinillä painoraja on 25–125 kg.",
+    "titleOverride": "Kiipeilykokeilu kahdelle Oulussa",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkiipeily-kokeilu-kahdelle%2F",
     "label": "Kiipeilykokeilu kahdelle varusteineen – Oulu – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2042,6 +2132,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Riihimäen Rocklandsin 1–4 hengen käynti vuokrakenkineen. Varmista salilta aloittelijan perehdytys; erillistä ohjattua tuntia ei luvata."
   },
   "liikunta-5": {
+    "textOverride": "Lahja sisältää 50 minuutin urheiluhieronnan yhdelle Helsingissä. Se sopii saajalle, joka on itse toivonut hierontaa.",
+    "titleOverride": "Urheiluhieronta yhdelle, 50 min",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Furheiluhieronta-50min%2F",
     "label": "Urheiluhieronta 50 min yhdelle – Helsinki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2054,6 +2146,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Anna saajan varata hänelle sopiva aika. Paketti on yhdelle."
   },
   "liikunta-7": {
+    "textOverride": "60 minuutin tapaaminen personal trainerin kanssa saajan oman harjoittelun tueksi. Tapaaminen järjestetään Helsingissä tai etänä, ja tavoite sovitaan valmentajan kanssa.",
+    "titleOverride": "Personal trainer -tapaaminen, 60 min",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fyksittaeinen-personal-trainer-tapaaminen-uusimaa%2F",
     "label": "Personal trainer -tapaaminen 60 min – Helsinki tai etänä – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2066,6 +2160,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Sopikaa tapaamisen tavoite ja toteutustapa valmentajan kanssa. Tämä on personal trainer -palvelu; tietyn muun urheilulajin erikoisvalmennusta ei luvata."
   },
   "yleinen-1-5": {
+    "textOverride": "Viettäkää kahden tunnin saunaretki Sipoonjoen perinnesaunalla Sipoossa. Lahja sisältää kaksi paikkaa savusaunan yleisellä vuorolla.",
+    "titleOverride": "Savusaunan yleinen vuoro kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fsipoonjoen-perinnesauna-savusauna-kahdelle%2F",
     "label": "Savusaunan yleinen vuoro kahdelle, 2 h – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2078,6 +2174,7 @@ const ideaAffiliateLinks = {
     "price": 58
   },
   "yleinen-3-5": {
+    "titleOverride": "Ohjattu melontaretki kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkanootti-keski-yo%2F",
     "label": "Ohjattu kanoottiretki kahdelle, noin 3 h – Rovaniemi – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2088,9 +2185,11 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift",
     "price": 230,
     "noteOverride": "Retki järjestetään kesä–elokuussa englanniksi. Osallistutte yhteiselle lähdölle, ette yksityisretkelle. Varmistakaa sopiva lähtöpäivä.",
-    "textOverride": "Lähtekää oppaan kanssa kanoottiretkelle. Alussa käydään läpi melonnan perusteet, joten retki sopii myös lajin kokeiluun."
+    "textOverride": "Lähtekää kahdestaan ohjatulle kanoottiretkelle Rovaniemelle. Melonnan perusteista alkava retki järjestetään kesä–elokuussa englanniksi osana ryhmää."
   },
   "kauneus-lisa-6": {
+    "textOverride": "Sekoittakaa ja pullottakaa omat tuoksut pääkaupunkiseudun parfyyminvalmistuspajassa. Lahja sisältää kaksi osallistujapaikkaa, ja ohjaus on englanniksi.",
+    "titleOverride": "Oman tuoksun suunnittelupaja kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fparfyymi-workshop%2F",
     "label": "Oman parfyymin valmistuspaja kahdelle – pääkaupunkiseutu – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2103,6 +2202,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Ohjaus englanniksi. Paketti kattaa kaksi osallistujaa; varmista sopiva paja-aika ja järjestäjän osallistumisehdot ennen ostoa."
   },
   "korut-kivihionta": {
+    "titleOverride": "Kivihiontapäivä kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fjalokivien-valmistuksen-tarina%2F",
     "label": "Spektroliitin hiontapäivä kahdelle – Ylämaa – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2113,9 +2213,11 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift",
     "price": 270,
     "noteOverride": "Päivä toteutetaan lumettomana aikana Ylämaalla. Työstettävät kivet etsitään louhokselta; omien rantakivien työstämistä ei luvata.",
-    "textOverride": "Etsikää louhokselta omat spektroliitit ja työstäkää niistä korut oppaan avulla."
+    "textOverride": "Etsikää Ylämaan louhokselta omat spektroliitit ja työstäkää niistä korut oppaan avulla. Kahden hengen kivihiontapäivä järjestetään lumettomana aikana."
   },
   "askartelu-5": {
+    "textOverride": "Tehkää yhdessä keramiikkaa Lahdessa 2–6 hengen ryhmässä. Lahja kattaa kaksi kurssipaikkaa, ja työt noudetaan myöhemmin. Alle 14-vuotias osallistuu huoltajan kanssa.",
+    "titleOverride": "Keramiikan käsinrakennuskurssi kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkeramiikkakurssi-1-kasinrakennus%2F",
     "label": "Keramiikan käsinrakennuskurssi: kaksi osallistujapaikkaa – Lahti – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -2761,8 +2863,8 @@ const ideaAffiliateLinks = {
     "image": "/elamys-kallio-ruokakierros.webp",
     "imageAlt": "Ruokakierroksen osallistujia maistamassa herkkuja kauppahallissa",
     "imageCaption": "Palvelun kuva",
-    "titleOverride": "Kallion ruokakierros Helsingissä",
-    "textOverride": "Vie uusista mauista innostuva lahjansaaja opastetulle kävelylle Kallioon. Kolmen tunnin kierroksella maistellaan suomalaisia ruokia ja tutustutaan kaupunginosaan yhdessä oppaan kanssa.",
+    "titleOverride": null,
+    "textOverride": "Secret Food Toursin kolmen tunnin ruokakierros Helsingin Kalliossa on lahja yhdelle aikuiselle. Englanninkieliseen kierrokseen kuuluvat ruoka- ja juomamaistiaiset.",
     "noteOverride": "Hinta yhdelle aikuiselle. Opastus englanniksi, ruoka- ja juomamaistiaiset sisältyvät. Tarkista erityisruokavalion sopivuus ja alkoholittomat vaihtoehdot ennen varausta. Valitse päivä yhdessä saajan kanssa. Linkki avaa GetYourGuiden etusivun. Hae ”Kallio” ja valitse Secret Food Toursin ruokakierros.",
     "typesOverride": [
       "elamys"
@@ -2790,8 +2892,8 @@ const ideaAffiliateLinks = {
     "image": "/elamys-bearhill-koiravaljakko.webp",
     "imageAlt": "Bearhill Huskyn koiria ja rekiä lumisella koiratarhalla",
     "imageCaption": "Palvelun kuva",
-    "titleOverride": "Koiravaljakkoajelu kahdelle Rovaniemellä",
-    "textOverride": "Kaksi aikuista pääsee Bearhill Huskyn talviselle valjakkoajelulle ja tutustumaan koiratarhaan. Koirien kanssa vietetty hetki ja yhteinen ajelu tekevät päivästä tavallista retkeä erityisemmän.",
+    "titleOverride": null,
+    "textOverride": "Running with the Pack vie kaksi aikuista Bearhill Huskyn talviselle 5 km:n valjakkoajelulle Rovaniemellä. Kokenut ajaja ohjaa valjakkoa; mukana on vierailu koiratarhalla.",
     "noteOverride": "Alkaen-hinta kahdelle aikuiselle. Talvivaihtoehdossa kokenut ajaja ohjaa 5 km:n valjakkoajelun; koko vierailu kestää noin 135 minuuttia. Lämmin juoma sisältyy. Pukeutukaa lämpimästi ja tarkistakaa valitun päivän hinta sekä noutopaikka. Linkki avaa GetYourGuiden etusivun. Hae ”Running with the Pack” ja valitse Bearhill Huskyn 5 km:n retki.",
     "typesOverride": [
       "elamys"
@@ -2819,8 +2921,8 @@ const ideaAffiliateLinks = {
     "image": "/elamys-lappi-kalastusretki.webp",
     "imageAlt": "Kalastaja vavan kanssa metsäisen joen rannalla",
     "imageCaption": "Palvelun kuva",
-    "titleOverride": "Opastettu kalastusretki Lapissa",
-    "textOverride": "Anna kalastuksesta innostuneelle paikka kesän tai syksyn pienryhmäretkelle Rovaniemeltä. Opas vie vesien ääreen, ja retkeen kuuluu välineiden lisäksi grillattavaa ja lämmintä juotavaa.",
+    "titleOverride": null,
+    "textOverride": "Arctic GM Experiencesin Rovaniemi Summer Autumn Fishing -retki kestää noin neljä tuntia. Alkaen-hinta koskee yhtä aikuista, ja opastus on englanniksi. Lähtö tarvitsee yhteensä vähintään kaksi osallistujaa.",
     "noteOverride": "Hinta yhdelle aikuiselle, kesto noin 4 tuntia ja opastus englanniksi. Lähtö tarvitsee vähintään kaksi osallistujaa koko ryhmään. Tarkista valittu päivä, nouto ja mahdolliset kalastuslupavaatimukset ennen varausta. Linkki avaa GetYourGuiden etusivun. Hae ”Rovaniemi Summer Autumn Fishing” ja valitse Arctic GM Experiencesin retki.",
     "typesOverride": [
       "elamys"
@@ -2848,8 +2950,8 @@ const ideaAffiliateLinks = {
     "image": "/elamys-nuuksio-melonta.webp",
     "imageAlt": "Kaksi melojaa kanootissa Nuuksion kalliorannan vierellä",
     "imageCaption": "Palvelun kuva",
-    "titleOverride": "Melonnan ensikokeilu Nuuksiossa",
-    "textOverride": "Kahden tunnin ohjattu kanoottiretki Haukkalammella alkaa melonnan perusteista. Natura Vivan opas ja valmiit välineet tekevät ensimmäisestä kokeilusta helposti lähestyttävän luontolahjan.",
+    "titleOverride": null,
+    "textOverride": "Kahden tunnin melonnan ensikokeilu Haukkalammella yhdelle vähintään 10-vuotiaalle osallistujalle. Natura Vivan retki sisältää melontavälineet, ja opastus on suomeksi tai englanniksi.",
     "noteOverride": "Hinta yhdelle osallistujalle. Ikäraja 10 vuotta; opastus suomeksi tai englanniksi. Melontavälineet sisältyvät. Kyseessä on perusteisiin johdattava retki. Tarkista lähtöpäivä ja sovi se saajan kanssa. Linkki avaa GetYourGuiden etusivun. Hae ”Nuuksio” ja valitse Natura Vivan melontaretki.",
     "typesOverride": [
       "elamys"
@@ -2877,8 +2979,8 @@ const ideaAffiliateLinks = {
     "image": "/elamys-suomenlinna-museo.webp",
     "imageAlt": "Suomenlinna-museon esittelykuva, historiallinen näkymä purjelaivoista ja linnoituksesta",
     "imageCaption": "Museon kuva",
-    "titleOverride": "Museolippu Suomenlinnaan",
-    "textOverride": "Historian ystävä saa pääsylipun Suomenlinna-museon näyttelyyn sekä linnoituksen tarinaa esittelevään 25 minuutin elokuvaan. Sopikaa vierailupäivä ja jättäkää aikaa myös saaren kiertelyyn.",
+    "titleOverride": "Suomenlinna-museon lippu",
+    "textOverride": "Suomenlinna Museum -lippu yhdelle aikuiselle valittuna päivänä sisältää näyttelyn ja 25 minuutin elokuvan. Museokortti tai Helsinki Card kattaa pääsyn jo valmiiksi; lauttamatka ei sisälly.",
     "noteOverride": "Alkaen-hinta yhdelle aikuiselle. Lippu on voimassa valittuna päivänä eikä sisällä lauttamatkaa. Museokortilla tai Helsinki Cardilla pääsee museoon jo valmiiksi, joten niiden omistajalle erillistä lippua ei tarvita. Linkki avaa Klookin etusivun. Hae ”Suomenlinna Museum ticket in Helsinki”.",
     "typesOverride": [
       "elamys"
@@ -2903,8 +3005,8 @@ const ideaAffiliateLinks = {
     "price": 106.57,
     "image": "/tuote-vevor-kivirumpu.webp",
     "imageAlt": "Hobby Hallin VEVOR KD-C3022 -kivirumpu",
-    "titleOverride": "VEVOR-kivirumpu omille löydöille",
-    "textOverride": "Kivien keräilijälle rumpu, jolla omia löytöjä voi hioa sileiksi askarteluun tai kokoelmaan. Valitse hiontaan soveltuvat kivet valmistajan ohjeiden mukaan.",
+    "titleOverride": "VEVOR KD-C3022 -kivirumpu omille löydöille",
+    "textOverride": "Kivirumpu omien löytöjen hiomiseen askartelua tai kokoelmaa varten. Hioma-aineet ja hiottavat kivet hankitaan erikseen; valitse hiontaan soveltuvat kivet valmistajan ohjeiden mukaan.",
     "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Pigiau EU, MB. Linkki avaa Hobby Hallin etusivun. Hae ”VEVOR KD-C3022”.",
     "typesOverride": [
       "esine"
@@ -2929,8 +3031,8 @@ const ideaAffiliateLinks = {
     "price": 99.5,
     "componentLabel": "Vati",
     "remainingPartsLabel": "juustot",
-    "titleOverride": "Käsintehty Mateus-vati juustoillalle",
-    "textOverride": "Täytä Portugalissa käsin valmistettu keraaminen vati saajan lempijuustoilla ja vie koko asetelma illanviettoon. Vati jää käyttöön vielä herkkujen jälkeenkin.",
+    "titleOverride": "Mateus Bubbles -vati juustoillalle",
+    "textOverride": "Täytä harmaa, ovaali 35 cm:n Mateus Bubbles -vati saajan lempijuustoilla. Juustot hankitaan erikseen; vati jää käyttöön herkuttelun jälkeen.",
     "noteOverride": "Harmaan 35 cm:n Mateus Bubbles -vadin tuotehinta on 99,50 € (tarkistettu 9.12.2026). Juustot eivät sisälly tuotteeseen: valitse ne erikseen saajan maun ja kokonaisbudjetin mukaan. Budjettiluokka on arvio itse koottavalle lahjalle. Linkki avaa RoyalDesignin etusivun. Hae ”Mateus Bubbles vati 35 cm” ja valitse harmaa.",
     "network": "Takeads",
     "sponsored": true,
@@ -3011,7 +3113,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Teatteri Tuikkeen Kotiopettajattaren romaani -sokkoteatterin esittelykuva",
     "imageCaption": "Esityksen kuva",
     "titleOverride": "Sokkoteatteri-ilta Teatteri Tuikkeessa Helsingissä",
-    "textOverride": "Anna teatterin ja kirjallisuuden ystävälle pääsy Kotiopettajattaren romaani -sokkoteatteriin. Suomenkielinen esitys koetaan silmät peitettyinä, ja lahjakortti on yhdelle aikuiselle.",
+    "textOverride": "Anna teatterin ja kirjallisuuden ystävälle pääsy Kotiopettajattaren romaani -sokkoteatteriin. Suomenkielinen esitys koetaan silmät peitettyinä, ja lahjakortti on yhdelle aikuiselle. Näytöksiä 12.3.–3.4.2027.",
     "noteOverride": "Noin tunnin esitys aikuisille Helsingissä. Näytöksiä 12.3.–3.4.2027: tarkista vapaa esitysaika ennen ostamista. Kortti käy vain tähän esitykseen eikä ole vaihdettavissa toiseen. Kampanjahinta, normaalihinta 27 €.",
     "minAge": 18,
     "network": "Adtraction",
@@ -3121,7 +3223,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Interfloran avoimen kukkatuotteen esimerkkikuva leikkokukista; kukat valitaan paikallisen valikoiman mukaan",
     "imageCaption": "Esimerkkikuva",
     "titleOverride": "Kukkia kolmelle viikolle",
-    "textOverride": "Ilahduta kolmella pienellä sesonkikimpulla, yksi kullekin viikolle. Valitse Interfloran 35 euron avoin kukkatuote ja kerro väri- ja kimpputoiveesi.",
+    "textOverride": "Ilahduta kolmella pienellä sesonkikimpulla, yksi kullekin viikolle. Valitse Interfloran 35 euron avoin kukkatuote ja kerro väri- ja kimpputoiveesi. Tee kolme tilausta erikseen halutuille viikoille.",
     "noteOverride": "Kolmen kukkatuotteen yhteishinta on 105 €. Tee tilaukset erikseen halutuille viikoille; kyse ei ole automaattisesta kukkatilauksesta. Kysy kotiin sopivat kukat, jos saajalla on lemmikkejä tai tuoksuherkkyyttä.",
     "quantity": 3,
     "unitPrice": 35,
@@ -3235,7 +3337,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "SLURP-kahvielämyksen esittelykuva kahvilahjasta",
     "imageCaption": "Palvelun kuva",
     "titleOverride": "Pienpaahtimoiden kahvilahja kahdeksi kuukaudeksi",
-    "textOverride": "Anna SLURP-kahvielämys: neljä 200 gramman pienpaahtimokahvia kahden kuukauden aikana. Saaja valitsee omaan keittimeensä sopivan valmistustavan, makumaailman sekä pavut tai jauhatuksen.",
+    "textOverride": "Anna SLURP-kahvielämys: neljä 200 gramman pienpaahtimokahvia kahden kuukauden aikana. Saaja valitsee omaan keittimeensä sopivan valmistustavan, makumaailman sekä pavut tai jauhatuksen. Kahvilahja päättyy automaattisesti.",
     "noteOverride": "Lahjakortti lunastetaan Elämyslahjojen asiakaspalvelun kautta. Kahvielämys päättyy automaattisesti; kyse ei ole yhden paahtimon vapaasta eurokortista.",
     "participants": 1,
     "quantity": 4,
@@ -5921,7 +6023,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Merieläimet neulahuovuttamalla",
     "price": 16.55,
     "titleOverride": "Merieläimet neulahuovuttamalla",
-    "textOverride": "Creativ Companyn neulahuovutuspaketilla villasta syntyy pieniä koristeita ja värikkäitä merieläimiä. Mukana ovat villa, neulat, pidike, huovutusalusta ja mallit.",
+    "textOverride": "Creativ Companyn neulahuovutuspaketilla villasta syntyy pieniä koristeita ja värikkäitä merieläimiä. Mukana ovat villa, neulat, pidike, huovutusalusta ja mallit. Lapsen kanssa projekti tehdään aikuisen ohjauksessa.",
     "noteOverride": "Neulat ovat teräviä, joten lapsi tarvitsee aikuisen ohjauksen. Tilattavissa tukkurilta; kaupan toimitusarvio on 5–9 arkipäivää.",
     "typesOverride": [
       "esine"
@@ -6438,7 +6540,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Kymmenen minuuttia kartingradalla",
     "price": 25,
     "titleOverride": "Kymmenen minuuttia kartingradalla",
-    "textOverride": "Anna yksi 10 minuutin ajo VM Karting Centerin sisäradalla Vantaalla. Lahjaan kuuluvat ajoperehdytys ja kypärän käyttö.",
+    "textOverride": "Anna yhdelle 10 minuutin ajo VM Karting Centerin sisäradalla Vantaalla. Mukana ovat ajoperehdytys ja kypärän käyttö. Ajajan on oltava vähintään 135 cm pitkä; kypärähuppu otetaan mukaan tai hankitaan erikseen.",
     "noteOverride": "Yhdelle ajajalle, vähimmäispituus 135 cm. Lainakypärän kanssa tarvitaan oma kypärähuppu tai paikan päältä ostettava 2 € huppu. Varaa ajankohta ja tarkista vapaat ajat. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
     "typesOverride": [
       "elamys"
@@ -6618,7 +6720,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Virtuaalilento Helsingin yllä perheelle",
     "price": 36,
     "titleOverride": "Virtuaalilento Helsingin yllä perheelle",
-    "textOverride": "Flying Cineman liikkuvassa katsomossa koetaan noin 15 minuutin virtuaalimatka Helsingin tai Suomen maisemiin. Lahja sisältää elämyksen kahdelle aikuiselle ja kahdelle lapselle.",
+    "textOverride": "Flying Cineman liikkuvassa katsomossa koetaan noin 15 minuutin virtuaalimatka Helsingin tai Suomen maisemiin. Lahja sisältää elämyksen kahdelle aikuiselle ja kahdelle vähintään 5-vuotiaalle lapselle.",
     "noteOverride": "Helsinki, Katajanokanlaituri 2 B. Lapsen on oltava vähintään 5-vuotias. Valittavana Helsinki- tai Suomi-elokuva; tarkista esitysajat ennen käyntiä. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
     "typesOverride": [
       "elamys"
@@ -6661,7 +6763,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Yhteinen pakopeli perheelle",
     "price": 99,
     "titleOverride": "Yhteinen pakopeli perheelle",
-    "textOverride": "Exit Room Helsingin Family & Kids Escape -lahja antaa 2–6 hengen porukalle yhteisen arvoituksen ratkottavaksi. Noin 70 minuutin kokonaisuuteen kuuluvat ohjeistus ja pelin aikainen tuki.",
+    "textOverride": "Exit Room Helsingin Family & Kids Escape -lahja antaa 2–6 hengen porukalle yhteisen arvoituksen ratkottavaksi. Noin 70 minuutin kokonaisuuteen kuuluvat ohjeistus ja pelin aikainen tuki. Lahja on käytettävissä ma–la, pois lukien pyhäpäivät.",
     "noteOverride": "Valitse lukutaitoisille lapsille ja aikuisille sopiva Family-huone tai 8–13-vuotiaiden Kids-versio. Käytettävissä maanantaista lauantaihin, ei sunnuntaisin tai pyhäpäivinä. Varaa aika etukäteen. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
     "typesOverride": [
       "elamys"

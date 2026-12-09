@@ -122,7 +122,7 @@ const tradeGiftOffers = (() => {
     {
       key: "aku", theme: "kirjat", shop: "Lehtitukku", brand: "Aku Ankka",
       title: "Kolme kuukautta Aku Ankkaa",
-      text: "Kirjoita kuoreen lempihahmosi nimi ja pyydä saajaa valitsemaan omansa. Lukemista tulee kotiin vielä pitkään sen jälkeen, kun lahjapaperit on kerätty pois.",
+      text: "Kirjoita määräaikaisen Aku Ankka -lahjatilauksen kuoreen lempihahmosi nimi ja pyydä saajaa valitsemaan omansa. Lukemista tulee kotiin vielä lahjapäivän jälkeenkin.",
       note: "Valitse määräaikainen lahjatilaus, 3 kk.",
       url: "https://www.lehtitukku.fi/fi/aku-ankka",
       price: 39
@@ -130,7 +130,7 @@ const tradeGiftOffers = (() => {
     {
       key: "retki", theme: "retkeily", shop: "Lehtitukku", brand: "Retki",
       title: "Viisi Retki-lehteä ja yhteinen retkipäivä",
-      text: "Jätä korttiin tilaa kohteen nimelle. Saaja saa poimia lehdestä reitin, sinä lupaat hoitaa ensimmäisen retken eväät.",
+      text: "Määräaikainen Retki-lahjatilaus tarjoaa seuraavan retken reitin. Saaja saa valita kohteen, sinä lupaat hoitaa ensimmäisen yhteisen retken eväät.",
       note: "Valitse määräaikainen lahjatilaus, 5 numeroa.",
       url: "https://www.lehtitukku.fi/fi/retki",
       price: 39
@@ -138,7 +138,7 @@ const tradeGiftOffers = (() => {
     {
       key: "pelit", theme: "pelaaminen", shop: "Lehtitukku", brand: "Pelit",
       title: "Pelit-lehden kuusi numeroa",
-      text: "Pelaajalle, joka lukee mielellään peleistä myös ruudun ulkopuolella. Pyydä ympyröimään ensimmäisestä numerosta peli, jota kokeilette yhdessä.",
+      text: "Määräaikainen Pelit-lahjatilaus pelaajalle, joka lukee mielellään peleistä myös ruudun ulkopuolella. Pyydä ympyröimään lehdestä peli, jota kokeilette yhdessä.",
       note: "Valitse määräaikainen lahjatilaus, 6 numeroa.",
       url: "https://www.lehtitukku.fi/fi/pelit",
       price: 39.9
@@ -146,7 +146,7 @@ const tradeGiftOffers = (() => {
     {
       key: "goal-suomi", theme: "liikunta", shop: "Lehtitukku", brand: "GOAL",
       title: "Puoli vuotta futisluettavaa",
-      text: "Kun suosikkiseuran paita on jo kaapissa, futislehti tuo uutta juteltavaa seuraavaan otteluiltaan. Korttiin voi liittää oman veikkauksen viikonlopun tuloksesta.",
+      text: "Kun suosikkiseuran paita on jo kaapissa, määräaikainen futislehden lahjatilaus tuo juteltavaa otteluiltaan. Korttiin voi liittää oman veikkauksen viikonlopun tuloksesta.",
       note: "Valitse määräaikainen lahjatilaus, 6 kk.",
       url: "https://www.lehtitukku.fi/fi/goal-suomi",
       price: 31.5
@@ -154,7 +154,7 @@ const tradeGiftOffers = (() => {
     {
       key: "hevoshullu", theme: "kirjat", shop: "Lehtitukku", brand: "Hevoshullu",
       title: "Hevoshullu tallipäivien väliin",
-      text: "Hevosista ja sarjakuvista innostuvalle lukijalle riittää postiosoite. Ensimmäisen lehden voi lukea yhdessä ja arvailla, kuka tuntee hevoset parhaiten.",
+      text: "Hevosista ja sarjakuvista innostuvalle kolmen kuukauden määräaikainen Hevoshullu-lahjatilaus. Ensimmäisen lehden voi lukea yhdessä ja arvailla, kuka tuntee hevoset parhaiten.",
       note: "Valitse määräaikainen lahjatilaus, 3 kk.",
       url: "https://www.lehtitukku.fi/fi/hevoshullu",
       price: 45
@@ -162,7 +162,7 @@ const tradeGiftOffers = (() => {
     {
       key: "kotipuutarha", theme: "puutarha", shop: "Lehtitukku", brand: "Kotipuutarha",
       title: "Neljä Kotipuutarhaa ensi kesän suunnitelmiin",
-      text: "Anna lehtien mukana tyhjä siemenpussi. Pyydä kirjoittamaan siihen yksi kasvi, jota saaja haluaa tänä vuonna kokeilla.",
+      text: "Anna määräaikaisen Kotipuutarha-lahjatilauksen mukana tyhjä siemenpussi. Pyydä kirjoittamaan siihen yksi kasvi, jota saaja haluaa tänä vuonna kokeilla.",
       note: "Valitse määräaikainen lahjatilaus, 4 numeroa.",
       url: "https://www.lehtitukku.fi/fi/kotipuutarha",
       price: 39
@@ -170,7 +170,7 @@ const tradeGiftOffers = (() => {
     {
       key: "fillari", theme: "liikunta", shop: "Lehtitukku", brand: "Fillari",
       title: "Vuosi Fillaria pyöräilijän ruudulle",
-      text: "Pyörävalon tai uuden osan ostaminen vaatii tietoa kalustosta. Fillarin digivuoden voi antaa sillekin, jonka pyörähyllystä löytyy jo kaikkea.",
+      text: "Anna Fillarin digivuosi määräaikaisena lahjatilauksena pyöräilijälle, jonka varustehyllystä löytyy jo kaikkea. Saaja voi poimia luettavaa oman harrastuksensa mukaan.",
       note: "Valitse määräaikainen lahjatilaus, 12 kk diginä.",
       url: "https://www.lehtitukku.fi/fi/fillari",
       price: 69
@@ -178,7 +178,7 @@ const tradeGiftOffers = (() => {
     {
       key: "soundi", theme: "musiikki", shop: "Lehtitukku", brand: "Soundi",
       title: "Soundin vuosikerta levylautasen viereen",
-      text: "Jos levykaupassa vierähtää aina tunti, Soundista löytyy seuraava kuunneltava. Pyydä lahjansaajaa lähettämään jokaisesta numerosta yksi biisivinkki.",
+      text: "Anna levynystävälle Soundi määräaikaisena lahjatilauksena. Pyydä lahjansaajaa lähettämään jokaisesta numerosta yksi biisivinkki.",
       note: "Valitse määräaikainen lahjatilaus, 11 numeroa.",
       url: "https://www.lehtitukku.fi/fi/soundi",
       price: 132.9
@@ -186,7 +186,7 @@ const tradeGiftOffers = (() => {
     {
       key: "episodi", theme: "koti", shop: "Lehtitukku", brand: "Episodi",
       title: "Elokuvavuosi Episodin seurassa",
-      text: "Nimetkää ensimmäinen perjantai leffakerhon illaksi. Saaja valitsee elokuvan lehdestä ja sinä tuot naposteltavat.",
+      text: "Anna määräaikainen Episodi-lahjatilaus ja nimetkää ensimmäinen perjantai leffakerhon illaksi. Saaja valitsee elokuvan lehdestä, sinä tuot naposteltavat.",
       note: "Valitse määräaikainen lahjatilaus, 12 numeroa.",
       url: "https://www.lehtitukku.fi/fi/episodi",
       price: 144.8
