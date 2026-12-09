@@ -342,9 +342,9 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !currentGapFillIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 232);
-  // Frozen baseline 95f680f, excluding only the five named later curations.
+  // Reviewed baseline includes the batch-eight askartelu-3 copy clarification; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'cac406b9db4cbb92f1f0917f11e819fc5994c39606e1f1c0256a7699bcc558f8', 'Untouched 232 enrichment records changed');
+    '8b6196f94eeff8b23cbe064e5c288dc154f58deeeb214bdf18879b58c30a757b', 'Reviewed 232 enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
@@ -404,9 +404,9 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 236);
-  // Frozen baseline 95f680f, excluding only the six approved curations.
+  // Reviewed baseline includes the batch-eight askartelu-3 copy clarification; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'ab4a469ca854869a92e2af5a5dfff28d79ab7277f8ff4d0318deee675e342c40', 'Untouched 236 enrichment records changed');
+    'a91f2ccc519771396c4e483e140c0b8db38dacb83f6cbfc609cee707800fe35c', 'Reviewed 236 enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
@@ -811,9 +811,9 @@ test('83 placeholder replacements and six approved curations preserve untouched 
     '15029dbb1ff0013e60fbad615c7e883c50e10ff4877b906b59bb149c2420ae48', 'Approved batch-two offers changed');
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 247);
-  // The original 253 records minus exactly the six approved curations; all others stay frozen.
+  // The original 253 records minus six approved curations, with the reviewed batch-eight copy clarification.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '68ec9d58a17a61b2b4bbc86c5d85e1ac428ded83b9ac08899d1a469867a7a8a1', 'Untouched established enrichment records changed');
+    '1732ee0afae49d796e491b4450c169391c88f421093db90b9d103e8311afc81b', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);

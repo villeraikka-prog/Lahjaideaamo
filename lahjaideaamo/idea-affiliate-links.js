@@ -480,6 +480,9 @@ const ideaAffiliateLinks = {
     "price": 23.83,
     "image": "https://www.proshop.fi/Images/600x800/3325677_b93dc1100617.jpg",
     "productTitle": "Creativ Company Craft Kit Punch Needle - Tote Bag",
+    "titleOverride": "Kirjottava kangaskassi – punch needle -pakkaus",
+    "textOverride": "Koristele kangaskassi punch needle -kirjonnalla. Paketissa ovat kassi, lanka, neula ja kirjontakehys sekä malli, ohjeet ja viimeistelytarvikkeet. Pikkutarkasta tekemisestä pitävälle oma projekti, jonka lopputulosta voi käyttää.",
+    "noteOverride": "Creativ Companyn pakkaus sisältää kangaskassin, langan, liiman, punch needle -neulan, kirjontakehyksen, siveltimen, kirjontakankaan, mallin ja ohjeet. Ohjeiden suomenkielisyyttä, kassin kuitumateriaalia tai tarkkaa suositusikää ei ole vahvistettu. Alkuperäinen tuotetieto ja hinta on tallennettu 9.12.2026.",
     "modeOverride": null
   },
   "askartelu-4": {
