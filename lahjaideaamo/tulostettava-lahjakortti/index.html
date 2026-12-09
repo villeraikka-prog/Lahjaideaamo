@@ -61,30 +61,80 @@
         <a class="voucher-edit-link" href="#voucher-ideas">Katso valmiit korttitekstit</a>
       </div>
     </header>
+    <section class="voucher-templates" aria-labelledby="voucher-templates-title">
+      <h2 id="voucher-templates-title">Kolme pohjaa, sinun sanasi</h2>
+      <p>Valitse kortin ilme tai lataa tyhjä pohja käsin täytettäväksi. Kaikki kolme tulostuvat yhdelle A4-arkille. Leikattu kortti on 148 × 210 mm eli A5-kokoinen. Korttia ei taiteta.</p>
+      <div class="voucher-template-grid">
+        <article class="voucher-template">
+          <img src="esikatselu-joulu.webp" alt="Joulupohja: sininen tähti, mintunvihreä reuna ja tyhjät kirjoitusrivit" width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Joulu</h3>
+            <p>Pieni ajatus jouluksi.</p>
+            <button type="button" class="voucher-template-select" data-template="joulu" aria-pressed="false" hidden>Valitse joulupohja</button>
+            <a href="lahjakortti-joulu-a4.pdf" download>Lataa joulupohja (PDF)</a>
+          </div>
+        </article>
+        <article class="voucher-template">
+          <img src="esikatselu-syntymapaiva.webp" alt="Syntymäpäiväpohja: voinkeltainen yläosa, kolme sinistä kynttilää ja tyhjät kirjoitusrivit" width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Syntymäpäivä</h3>
+            <p>Onnea saajan omalla tavalla.</p>
+            <button type="button" class="voucher-template-select" data-template="syntymapaiva" aria-pressed="false" hidden>Valitse syntymäpäiväpohja</button>
+            <a href="lahjakortti-syntymapaiva-a4.pdf" download>Lataa syntymäpäiväpohja (PDF)</a>
+          </div>
+        </article>
+        <article class="voucher-template">
+          <img src="esikatselu-yhteinen-hetki.webp" alt="Yhteisen hetken pohja: laventelinvärinen yläosa, kaksi toisiinsa liittyvää rengasta ja kirjoitusrivit" width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Yhteinen hetki</h3>
+            <p>Aikaa, jonka järjestät sinä.</p>
+            <button type="button" class="voucher-template-select" data-template="hetki" aria-pressed="true" hidden>Valitse yhteinen hetki</button>
+            <a href="lahjakortti-yhteinen-hetki-a4.pdf" download>Lataa yhteinen hetki (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
     <form class="voucher-editor" id="voucher-editor" aria-labelledby="editor-title" tabindex="-1" hidden>
       <h2 id="editor-title">Täytä lahjakortti</h2>
-      <label for="voucher-example">Aloita mallista</label>
+      <label for="voucher-template">Kortin ilme</label>
+      <select id="voucher-template" aria-describedby="voucher-template-help">
+        <option value="joulu">Joulu</option>
+        <option value="syntymapaiva">Syntymäpäivä</option>
+        <option value="hetki" selected>Yhteinen hetki</option>
+      </select>
+      <p id="voucher-template-help">Voit vaihtaa ilmettä myös kirjoittamisen jälkeen. Omat tekstisi säilyvät.</p>
+      <p id="voucher-template-status" class="sr-only" role="status" aria-live="polite"></p>
+      <label for="voucher-example">Valmis teksti avuksi</label>
       <select id="voucher-example">
-        <option value="">Tyhjä pohja</option>
+        <option value="">Kirjoitan itse</option>
       </select>
       <div class="voucher-names">
         <label>Saajalle <input id="voucher-to" maxlength="48"></label>
         <label>Lahjan antaja <input id="voucher-from" maxlength="48"></label>
       </div>
       <label>Lahja <input id="voucher-gift" maxlength="64" placeholder="Esim. yhteinen retkipäivä"></label>
-      <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="3" maxlength="240" aria-describedby="voucher-format-note"></textarea></label>
+      <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="4" maxlength="240" aria-describedby="voucher-message-help voucher-message-count voucher-format-note"></textarea></label>
+      <div class="voucher-message-help"><p id="voucher-message-help">Enintään 240 merkkiä. Pitkä teksti pienenee kortissa.</p><output id="voucher-message-count" for="voucher-message">0 / 240</output></div>
       <p id="voucher-format-note" class="sr-only" role="status" aria-live="polite"></p>
       <button class="guide-cta" type="button" id="voucher-print">Tulosta tai tallenna PDF</button>
+      <p>Painike avaa selaimen tulostuksen. Valitse A4, pystysuunta ja 100 % koko. Oman tekstin voi tallentaa PDF:ksi tulostusikkunassa.</p>
       <p>Lomakkeen teksti pysyy tällä sivulla. Voit jättää kentät tyhjiksi ja täyttää kortin käsin.</p>
     </form>
-    <section class="voucher-preview" aria-labelledby="preview-title">
-      <h2 id="preview-title" tabindex="-1">Lahjakortti</h2>
-      <p class="voucher-gift" id="preview-gift"></p>
-      <p class="voucher-message" id="preview-message"></p>
-      <dl>
-        <div><dt>Saajalle</dt><dd id="preview-to"></dd></div>
-        <div><dt>Lahjan antaja</dt><dd id="preview-from"></dd></div>
-      </dl>
+    <section class="voucher-preview" id="voucher-preview" data-template="hetki" aria-labelledby="preview-title">
+      <img class="voucher-paper-art" id="voucher-paper-art" src="pohja-hetki.svg" width="1480" height="2100" alt="" aria-hidden="true">
+      <header class="voucher-heading">
+        <p id="preview-occasion">Aikaa yhdessä</p>
+        <h2 id="preview-title" tabindex="-1">Lahjakortti</h2>
+      </header>
+      <div class="voucher-card-body">
+        <div class="voucher-gift-block"><span class="voucher-card-label">Lahja</span><p class="voucher-gift" id="preview-gift"></p></div>
+        <div class="voucher-message-block"><span class="voucher-card-label">Viesti ja päiväehdotus</span><p class="voucher-message" id="preview-message"></p><div class="voucher-writing-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+        <dl>
+          <div><dt>Saajalle</dt><dd id="preview-to"></dd></div>
+          <div><dt>Lahjan antaja</dt><dd id="preview-from"></dd></div>
+        </dl>
+      </div>
+      <p class="voucher-signature">lahjaideaamo.fi</p>
     </section>
     <section class="voucher-help" aria-labelledby="voucher-ideas">
       <h2 id="voucher-ideas">Lahjakortin teksti – valmiit esimerkit</h2>
@@ -93,20 +143,26 @@
         <dt>Aamiainen kotona</dt><dd>”Minä hoidan aamiaisen ja tiskit. Valitse sunnuntai ja kerro, mitä haluat pöytään.”</dd>
         <dt data-malli="retki">Yhteinen retkipäivä</dt><dd>”Valitse lähiretken kohde. Minä tuon eväät ja termarin. Kävisikö ensi lauantai tai sunnuntai?”</dd>
         <dt>Apua muuttopäivään</dt><dd>”Tulen kantamaan laatikoita kahdeksi tunniksi ja tuon kahvit. Sovi kanssani päivä, kun tiedät muuttoajan.”</dd>
-        <dt>Elokuvailta kahdelle</dt><dd>”Valitse elokuva ja ilta. Minä maksan meidän lippumme ja hoidan varauksen.”</dd>
-        <dt>Syntymäpäiväksi</dt><dd>”Paljon onnea! Tarjoan synttärikahvit siinä paikassa, josta olet puhunut. Kävisikö ensi lauantai?”</dd>
+        <dt data-malli="leffa">Elokuvailta kahdelle</dt><dd>”Valitse elokuva ja ilta. Minä maksan meidän lippumme ja hoidan varauksen.”</dd>
+        <dt data-malli="syntymapaiva" data-pohja="syntymapaiva">Syntymäpäiväksi</dt><dd>”Paljon onnea! Tarjoan synttärikahvit siinä paikassa, josta olet puhunut. Kävisikö ensi lauantai?”</dd>
         <dt data-malli="illallinen">Yhteinen illallinen</dt><dd>”Valitse pääruoka. Minä hankin ainekset, teen jälkiruoan ja hoidan tiskit.”</dd>
         <dt>Hääparille</dt><dd>”Onnea teille molemmille! Tarjoamme teille illallisen ensimmäisenä hääpäivänänne. Valitkaa paikka, niin hoidamme varauksen.”</dd>
         <dt data-malli="haaillallinen">Illallinen kahdelle</dt><dd>”Onnea teille molemmille! Valitkaa ilta, niin varaamme teille pöydän ja tarjoamme illallisen kahdelle alkuruoasta jälkiruokaan.”</dd>
         <dt data-malli="hotellilahja">100 euroa hotelliyöhön</dt><dd>”Onnea yhteiselle matkalle! Annamme 100 euroa hotelliyöhönne. Valitkaa hotelli ja päivä itse. Siirrämme satasen teille varausta varten.”</dd>
         <dt data-malli="haapaivaaamiainen">Ensimmäisen hääpäivän aamiainen</dt><dd>”Hyvää ensimmäistä hääpäivää jo etukäteen! Tuomme teille tuoreet sämpylät, kahvin ja mansikat. Kertokaa, minä aamuna tuomme aamiaisen ovelle.”</dd>
-        <dt>Joululomalle kaverin kanssa</dt><dd>”Valitse kaveri ja yksi päivä joululomalta. Minä maksan teille keilavuoron ja kengät sekä haen teidät kotiin.”</dd>
+        <dt data-malli="joulu" data-pohja="joulu">Joululomalle kaverin kanssa</dt><dd>”Valitse kaveri ja yksi päivä joululomalta. Minä maksan teille keilavuoron ja kengät sekä haen teidät kotiin.”</dd>
+        <dt data-malli="keilaus">Keilaus kaverin kanssa</dt><dd>”Valitse kaveri ja kaksi mahdollista päivää. Minä varaan teille keilaradan, maksan myös kengät ja järjestän kyydin.”</dd>
+        <dt data-malli="keikka">Keikkailta yhdessä</dt><dd>”Lähdetään keikalle! Minä tarjoan liput meille kahdelle. Valitaan yhdessä keikka, johon molemmat pääsevät, ja sovitaan myös kotimatka.”</dd>
+        <dt data-malli="yhteislahja">Yhteinen lahja omaan haaveeseen</dt><dd>”Annamme yhdessä 60 euroa valitsemaasi hankintaan. Kerro, mitä olet suunnitellut, niin sovimme lahjan käytöstä yhdessä.”</dd>
         <dt>Raha osaksi isompaa hankintaa</dt><dd>”Tässä 30 euroa siihen kameraan, jota olet katsellut. Kun löydät sopivan, lähden mielelläni mukaan katsomaan sitä.”</dd>
         <dt>Kiitokseksi</dt><dd>”Kiitos, että ehdit auttaa viime viikolla. Nyt on minun vuoroni. Varaa kalenterista yksi lounastauko, niin minä tarjoan.”</dd>
       </dl>
       <p>Etsitkö vielä, mitä kortilla antaisi? Katso <a href="../lahja-teinille/#lahjakortti">lahjakortti-ideat teinille</a> tai <a href="../lahja-kahdelle/">lahjat kahdelle</a>.</p>
       <h2>Miten lahjakortin saa PDF-tiedostoksi?</h2>
       <p><a href="#lataa-pdf">Tyhjän pohjan voi ladata suoraan</a>. Jos haluat mukaan oman tekstisi, täytä kortti ja paina <strong>Tulosta tai tallenna PDF</strong>. Valitse tulostusikkunasta <strong>Tallenna PDF-tiedostona</strong>. Jos mukaan tulee sivun osoite tai päivämäärä, poista selaimen ylä- ja alatunnisteet tulostusasetuksista.</p>
+      <h2>Miten nämä kolme korttipohjaa tulostetaan?</h2>
+      <p>Valitse A4-paperi, pystysuunta ja mittakaavaksi 100 % tai todellinen koko. Leikkaa kortti ulkoreunaa pitkin; valmiissa PDF:ssä apuna ovat leikkausmerkit. Kortin koko on 148 × 210 mm, eikä sitä taiteta. Myös tavallinen kopiopaperi käy.</p>
+      <p>Tumma teksti ja selkeät kuviot toimivat mustavalkotulostuksessa. Jos selaimen tulosteesta jää väriä pois, salli tulostusasetusten taustagrafiikat. Puhelimessa PDF-tallennus löytyy selaimen tai laitteen tulostus- ja jakovalinnoista; vaihtoehtojen nimet vaihtelevat.</p>
     </section>
     <section class="voucher-help">
       <h2>Katso myös</h2>

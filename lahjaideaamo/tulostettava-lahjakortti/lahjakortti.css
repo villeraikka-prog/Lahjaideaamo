@@ -1,109 +1,135 @@
-.voucher-editor,
-.voucher-preview,
-.voucher-help {
-  max-width: 42rem;
-  margin: 0 0 2rem;
-}
+.voucher-page .voucher-editor,
+.voucher-page .voucher-help { margin: 0 0 2rem; }
+.voucher-page .voucher-editor { display: grid; gap: 12px; padding: 1.5rem; border: 1px solid var(--line); background: var(--surface); }
+.voucher-page .voucher-editor[hidden],
+.voucher-page .voucher-edit-link[hidden],
+.voucher-page .voucher-template-select[hidden] { display: none; }
+.voucher-page .voucher-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.voucher-page .voucher-edit-link { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-underline-offset: 4px; }
+.voucher-page .voucher-editor h2, .voucher-page .voucher-editor p { margin: 0; }
+.voucher-page .voucher-editor label { display: block; font-weight: 700; }
+.voucher-page .voucher-editor :is(select, input, textarea) { box-sizing: border-box; display: block; width: 100%; margin-top: 4px; padding: .65rem .8rem; border: 1px solid #b7bed1; border-radius: 9px; color: var(--ink); background: white; font: inherit; }
+.voucher-page .voucher-editor select { margin: 0; }
+.voucher-page .voucher-editor textarea { resize: vertical; }
+.voucher-page .voucher-editor button { justify-self: start; font: inherit; font-weight: 700; cursor: pointer; }
+.voucher-page .voucher-editor p { color: var(--muted); }
+.voucher-page .voucher-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.voucher-page .voucher-message-help { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.voucher-page .voucher-message-help output { flex-shrink: 0; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
 
-.voucher-editor {
-  display: grid;
-  gap: 12px;
-  padding: clamp(1rem, 3vw, 2rem);
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
+/* The downloads work without JavaScript; choosing an editor theme is progressive. */
+.voucher-page .voucher-templates { margin-bottom: 2rem; }
+.voucher-page .voucher-templates > h2 { margin: 0 0 .65rem; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.035em; }
+.voucher-page .voucher-templates > p { max-width: 75ch; margin: 0 0 1.5rem; color: var(--muted); }
+.voucher-page .voucher-template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.voucher-page .voucher-template { display: grid; grid-template-columns: minmax(80px, .7fr) minmax(0, 1.3fr); gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.voucher-page .voucher-template img { display: block; width: 100%; height: auto; border: 1px solid #dde1eb; box-shadow: 0 4px 12px #2027430b; }
+.voucher-page .voucher-template h3 { margin: 0 0 5px; font-size: 1.05rem; line-height: 1.35; letter-spacing: -.025em; }
+.voucher-page .voucher-template p { margin: 0 0 12px; font-size: .8125rem; line-height: 1.6; color: var(--muted); }
+.voucher-page .voucher-template-select { display: block; width: 100%; min-height: 44px; margin-bottom: 4px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent); font: 650 .8125rem/1.45 var(--sans); text-align: left; cursor: pointer; }
+.voucher-page .voucher-template-select:hover { border-color: var(--accent); }
+.voucher-page .voucher-template-select[aria-pressed="true"] { border-color: var(--accent); background: #e7e5fb; color: #2837b1; }
+.voucher-page .voucher-template-select[aria-pressed="true"]::before { content: "✓ "; }
+.voucher-page .voucher-template a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: .75rem; line-height: 1.5; text-underline-offset: 3px; }
 
-.voucher-editor[hidden] { display: none; }
-.voucher-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
-.voucher-edit-link { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-underline-offset: 4px; }
-.voucher-edit-link[hidden] { display: none; }
-.voucher-editor h2, .voucher-editor p { margin: 0; }
-.voucher-editor label { display: block; font-weight: 700; }
-
-.voucher-editor :is(select, input, textarea) {
-  display: block;
+/* The artwork uses millimetres. Container units scale the same 148 x 210 card
+   on screen; explicit print units retain the layout on an A4 sheet. */
+.voucher-page .guide-main .voucher-preview {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
   box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 30.47619% 62.38095% 7.14286%;
   width: 100%;
-  margin: 4px 0 0;
-  padding: .55rem .65rem;
-  border: 1px solid var(--ink);
+  max-width: 480px;
+  aspect-ratio: 148 / 210;
+  min-width: 0;
+  margin: 0 auto 2rem;
+  padding: 0;
+  border: 0;
   border-radius: 0;
-  background: white;
-  color: var(--ink);
-  font: inherit;
-}
-
-.voucher-editor select { margin: 0; }
-.voucher-editor textarea { resize: vertical; }
-.voucher-editor button { justify-self: start; cursor: pointer; font: inherit; font-weight: 700; }
-.voucher-editor p { color: var(--muted); }
-
-.voucher-names,
-.voucher-preview dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.voucher-preview {
-  box-sizing: border-box;
-  padding: clamp(1rem, 4vw, 2.5rem);
-  border: 4px double var(--ink);
-  background: var(--surface);
+  background: #fff;
+  color: #202743;
+  box-shadow: 0 12px 40px -24px #20274344;
   overflow-wrap: anywhere;
+  font-family: var(--sans);
 }
+.voucher-page .voucher-preview .voucher-paper-art { position: absolute; z-index: -1; inset: 0; display: block; width: 100%; height: 100%; }
+.voucher-page .voucher-preview .voucher-heading { padding: 13.7cqw 10.81cqw 0; }
+.voucher-page .voucher-preview .voucher-heading > p { margin: 0; color: #202743; font-size: 2.383cqw; line-height: 1.4; }
+.voucher-page .voucher-preview .voucher-heading h2 { margin: 5.4cqw 0 0; color: #202743; font: 700 7.15cqw/1.1 var(--sans); letter-spacing: -.035em; }
+.voucher-page .voucher-preview .voucher-card-body { display: flex; flex-direction: column; min-height: 0; padding: 6.76cqw 10.81cqw 0; }
+.voucher-page .voucher-preview .voucher-card-label,
+.voucher-page .voucher-preview dt { display: block; font-size: 2.145cqw; font-weight: 700; line-height: 1.4; }
+.voucher-page .voucher-preview .voucher-gift-block { min-height: 20.27cqw; }
+.voucher-page .voucher-preview .voucher-card-body .voucher-gift { margin: 1.35cqw 0 0; color: #202743; font: 700 3.81cqw/1.25 var(--sans); }
+.voucher-page .voucher-preview .voucher-gift:empty { min-height: 9.19cqw; border-bottom: 1px solid #b7bed1; }
+.voucher-page .voucher-preview .voucher-message-block { flex: 1; min-height: 0; }
+.voucher-page .voucher-preview .voucher-message { margin: 2.1cqw 0 0; min-height: 0; font-size: 2.86cqw; line-height: 1.4; white-space: pre-wrap; }
+.voucher-page .voucher-preview .voucher-message:empty { display: none; }
+.voucher-page .voucher-preview .voucher-writing-lines { display: grid; grid-template-rows: repeat(4, 8.11cqw); }
+.voucher-page .voucher-preview .voucher-writing-lines span { border-bottom: 1px solid #b7bed1; }
+.voucher-page .voucher-preview .voucher-message:not(:empty) + .voucher-writing-lines { display: none; }
+.voucher-page .voucher-preview dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8.11cqw; min-height: 16.9cqw; margin: 0; }
+.voucher-page .voucher-preview dd { margin: 1.35cqw 0 0; color: #202743; font-size: 2.86cqw; line-height: 1.4; }
+.voucher-page .voucher-preview dd:empty { min-height: 8.1cqw; border-bottom: 1px solid #b7bed1; }
+.voucher-page .voucher-preview .voucher-signature { align-self: center; margin: 0; padding-inline: 10.81cqw; color: #596175; font-size: 1.67cqw; line-height: 1.4; }
+.voucher-page .voucher-preview.is-compact .voucher-card-body .voucher-gift { font-size: 3.33cqw; }
+.voucher-page .voucher-preview.is-compact .voucher-message,
+.voucher-page .voucher-preview.is-compact dd { font-size: 2.5cqw; }
+.voucher-page .voucher-preview.is-multiline .voucher-message { font-size: 2.145cqw; line-height: 1.25; }
 
-.voucher-preview h2 {
-  margin: 0 0 1.25rem;
-  font: 700 clamp(1.75rem, 6vw, 3rem)/1.05 var(--serif);
-}
-
-.voucher-gift { font: 700 1.25rem/1.2 var(--serif); }
-.voucher-message { min-height: 3em; white-space: pre-wrap; }
-.voucher-preview dt { font-size: .9rem; }
-.voucher-preview dd { margin: .35rem 0 0; }
-.voucher-preview :is(dd, .voucher-gift):empty { min-height: 1.4em; border-bottom: 1px solid currentColor; }
-.voucher-message:empty { border-bottom: 1px solid currentColor; }
-.voucher-help a { color: var(--blue); text-underline-offset: 4px; }
-.voucher-use-example {
-  display: block;
-  min-height: 44px;
-  margin-top: .5rem;
-  padding: .45rem .85rem;
-  border: 1px solid currentColor;
-  border-radius: .3rem;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-.voucher-use-example:hover { background: var(--ink); color: var(--surface); }
+.voucher-page .voucher-help { max-width: 72ch; }
+.voucher-page .voucher-help a { color: var(--blue); text-underline-offset: 4px; }
+.voucher-page .voucher-use-example { display: block; min-height: 44px; margin-top: .5rem; padding: .45rem .85rem; border: 1px solid currentColor; border-radius: .3rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.voucher-page .voucher-use-example:hover { background: var(--ink); color: var(--surface); }
 
 @media screen and (min-width: 860px) {
-  .voucher-page .guide-main {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    column-gap: 24px;
-    align-items: start;
-  }
-
+  .voucher-page .guide-main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
   .voucher-page .guide-main > * { grid-column: 1 / -1; }
   .voucher-page .guide-main > .voucher-editor { grid-column: 1; }
-  .voucher-editor:not([hidden]) ~ .voucher-preview { grid-column: 2; }
+  .voucher-page .voucher-editor:not([hidden]) ~ .voucher-preview { grid-column: 2; }
 }
-
+@media screen and (max-width: 1050px) {
+  .voucher-page .voucher-template { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .voucher-page .voucher-template img { width: 108px; margin: 0 auto; }
+}
+@media screen and (max-width: 620px) {
+  .voucher-page .voucher-template-grid { grid-template-columns: 1fr; gap: 12px; }
+  .voucher-page .voucher-template { grid-template-columns: 94px minmax(0, 1fr); gap: 18px; }
+  .voucher-page .voucher-template img { width: 94px; }
+  .voucher-page .voucher-template-select { width: auto; min-width: min(100%, 172px); }
+  .voucher-page .voucher-template a { font-size: .8125rem; }
+}
 @media screen and (max-width: 430px) {
-  .voucher-names { grid-template-columns: minmax(0, 1fr); }
+  .voucher-page .voucher-names { grid-template-columns: minmax(0, 1fr); }
 }
 
-@page { size: A4 portrait; margin: 18mm; }
-
+@page { size: A4 portrait; margin: 15mm; }
 @media print {
-  .voucher-page,
-  .voucher-page .voucher-preview { background: #fff; color: #000; }
+  .voucher-page { background: #fff; color: #202743; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .voucher-page > :not(main),
   .voucher-page main > :not(.voucher-preview) { display: none !important; }
-  .voucher-page main { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 0; }
-  .voucher-page .voucher-preview { width: 100%; max-width: none; margin: 0; padding: 10mm; break-inside: avoid; }
-  .voucher-page .voucher-preview h2 { font-size: 26pt; }
+  .voucher-page .guide-main { display: block; box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 0; }
+  .voucher-page .guide-main .voucher-preview { width: 148mm; height: 210mm; max-width: none; margin: 28.5mm auto 0; padding: 0; break-inside: avoid; box-shadow: none; }
+  .voucher-page .voucher-preview .voucher-heading { padding: 20.276mm 16mm 0; }
+  .voucher-page .voucher-preview .voucher-heading > p { font-size: 10pt; }
+  .voucher-page .voucher-preview .voucher-heading h2 { margin-top: 8mm; font-size: 30pt; }
+  .voucher-page .voucher-preview .voucher-card-body { padding: 10mm 16mm 0; }
+  .voucher-page .voucher-preview .voucher-card-label,
+  .voucher-page .voucher-preview dt { font-size: 9pt; }
+  .voucher-page .voucher-preview .voucher-gift-block { min-height: 30mm; }
+  .voucher-page .voucher-preview .voucher-card-body .voucher-gift { margin-top: 2mm; font-size: 16pt; }
+  .voucher-page .voucher-preview .voucher-gift:empty { min-height: 13.6mm; }
+  .voucher-page .voucher-preview .voucher-message { margin-top: 3.1mm; font-size: 12pt; }
+  .voucher-page .voucher-preview .voucher-writing-lines { grid-template-rows: repeat(4, 12mm); }
+  .voucher-page .voucher-preview dl { gap: 12mm; min-height: 25mm; }
+  .voucher-page .voucher-preview dd { margin-top: 2mm; font-size: 12pt; }
+  .voucher-page .voucher-preview dd:empty { min-height: 12mm; }
+  .voucher-page .voucher-preview .voucher-signature { padding-inline: 16mm; font-size: 7pt; }
+  .voucher-page .voucher-preview.is-compact .voucher-card-body .voucher-gift { font-size: 14pt; }
+  .voucher-page .voucher-preview.is-compact .voucher-message,
+  .voucher-page .voucher-preview.is-compact dd { font-size: 10.5pt; }
+  .voucher-page .voucher-preview.is-multiline .voucher-message { font-size: 9pt; }
 }

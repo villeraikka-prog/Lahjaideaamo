@@ -83,6 +83,11 @@ const bodyVisuals = new Map([
   }]
 ]);
 
+export function guideArticleImage(slug) {
+  const key = String(slug ?? '').replace(/^\/+|\/+$/g, '');
+  return (guideVisuals.get(key) || bodyVisuals.get(key))?.src;
+}
+
 export function fillGuideBodyVisuals(html, slug) {
   const key = String(slug ?? '').replace(/^\/+|\/+$/g, '');
   const visual = bodyVisuals.get(key);
