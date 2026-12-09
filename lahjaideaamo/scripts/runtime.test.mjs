@@ -296,3 +296,18 @@ test('favorite sharing and denied-clipboard fallback preserve the exact selected
   const recipient = boot({query: sharedUrl.search + sharedUrl.hash});
   assert.deepEqual(recipient.state().sharedIds, ['ruoka-atlas', 'kirjat-4']);
 });
+
+test('untracked shop actions disappear while saved ideas and their images remain usable', () => {
+  const ids = ['ruoka-atlas', 'puutarha-kasvatussetti', 'korut-sydan', 'pelaaminen-premium-1',
+    'liikunta-boulderointi', 'liikunta-pyora', 'vaatteet-usva', 'lemmikit-muotokuva',
+    'kalastus-rantavirveli', 'kalastus-ahven', 'kalastus-junior', 'kalastus-jigi',
+    'kalastus-hyrrakela', 'kalastus-perhokurssi', 'kalastus-onkisetti'];
+  const page = boot({store: new Map([[storageKey, JSON.stringify(ids)]])});
+  assert.deepEqual(page.state().savedIds, ids);
+  const html = page.get('#favorites-list').innerHTML;
+  assert.equal((html.match(/<img\b/g) || []).length, ids.length);
+  assert.equal((html.match(/data-idea=/g) || []).length, ids.length);
+  assert.doesNotMatch(html, /<a\b|class="shopping-option"/);
+  assert.match(html, /tuote-qa-helsieni/);
+  assert.match(html, /tuote-qa-legandgo-3in1/);
+});

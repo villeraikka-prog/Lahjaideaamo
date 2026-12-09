@@ -13,7 +13,7 @@ export function fillGiftOffers(html, {article = false} = {}) {
     const link = '<a rel="sponsored" href="' + href + '">' + escape(offer.shop) + ' – ' +
       escape(offer.title) + ' (mainoslinkki)</a>';
     const magazine = offer.shop === 'Lehtitukku';
-    const cost = (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.total) + (magazine ? '' : ' postitettuna');
+    const cost = (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.price);
     const action = magazine ? 'Katso lahjatilaus' : 'Katso tuote';
     if (article) return '<p>' + link + '. ' + escape(offer.note) + ' ' + cost + '. Hinta tarkistettu 3.12.2026.</p>';
     return '<div class="guide-shop-offer"><img src="/tuote-tt-' + key + '.webp" width="640" height="500" loading="lazy" alt="' + escape(offer.title) + '">' +
