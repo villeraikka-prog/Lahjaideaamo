@@ -779,12 +779,27 @@
       }
       idea.quote = {price: offer.price, checked: offer.checkedOn};
       idea.maxPrice = offer.price;
-      idea.price = priceFormat.format(offer.price) + ' €';
+      idea.price = (offer.priceFrom === true ? 'alkaen ' : '') + priceFormat.format(offer.price) + ' €';
       idea.tier = offer.price < 15 ? 0 : offer.price <= 35 ? 1 : offer.price <= 75 ? 2 : offer.price <= 150 ? 3 : 4;
       idea.note += (offer.matchType === 'service' ? ' Palvelun hinta tarkistettu ' : ' Tuotehinta tarkistettu ') + offer.checkedOn + '.';
     }
-    if (offer.matchType === 'exact' && typeof offer.image === 'string' && (/^https:\/\//.test(offer.image) || /^\/(?!\/)/.test(offer.image))) {
+    // A verified component price is labelled separately; it never becomes the
+    // price quote or numeric budget for the complete, self-assembled gift.
+    if (offer.matchType === 'supplies' && offer.priceScope === 'component' &&
+      Number.isFinite(offer.price) && offer.price > 0 && offer.checkedOn &&
+      typeof offer.componentLabel === 'string' && offer.componentLabel.trim() &&
+      typeof offer.remainingPartsLabel === 'string' && offer.remainingPartsLabel.trim()) {
+      idea.price = offer.componentLabel.trim() + ' ' + priceFormat.format(offer.price) + ' € + ' + offer.remainingPartsLabel.trim();
+    }
+    const wholeServiceImage = offer.matchType === 'service' && offer.priceScope === 'whole-gift' &&
+      typeof offer.checkedOn === 'string' && offer.checkedOn.trim();
+    if ((offer.matchType === 'exact' || wholeServiceImage) && typeof offer.image === 'string' &&
+      (/^https:\/\//.test(offer.image) || /^\/(?!\/)/.test(offer.image))) {
       idea.image = offer.image;
+      if (typeof offer.imageAlt === 'string') idea.imageAlt = offer.imageAlt;
+      if (typeof offer.imageCaption === 'string' && offer.imageCaption.trim().length <= 120) {
+        idea.imageCaption = offer.imageCaption.trim();
+      }
     }
   }
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
@@ -1106,12 +1121,18 @@
       '">' + saveLabel(saved) + '</button>';
   }
 
+  function affiliateReferrerPolicy(url) {
+    // Takeads uses the origin Referer to verify the approved traffic source.
+    try { return new URL(url).hostname === 'tatrck.com' ? ' referrerpolicy="origin"' : ''; }
+    catch { return ''; }
+  }
+
   function ideaLink(idea) {
     if (idea.unavailableSince) return '';
     if (!idea.link) return '';
     const rel = idea.link.sponsored ? ' rel="sponsored" aria-label="' + idea.link.label + ' (mainoslinkki)"' : '';
     return '<p class="shopping-option"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
-      '"' + rel + '>' + idea.link.label + '<span aria-hidden="true"> ↗</span></a>' +
+      '"' + rel + affiliateReferrerPolicy(idea.link.url) + '>' + idea.link.label + '<span aria-hidden="true"> ↗</span></a>' +
       (idea.link.sponsored ? '<small>Mainoslinkki</small>' : '') + '</p>';
   }
 
@@ -1252,9 +1273,12 @@
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
     const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
-    const productPhoto = Boolean(idea.image) || key.startsWith('tuote-');
+    const servicePhoto = Boolean(idea.image) && idea.link?.matchType === 'service';
+    const productPhoto = !servicePhoto && (Boolean(idea.image) || key.startsWith('tuote-'));
     const illustrativeLink = idea.link?.matchType && idea.link.matchType !== 'exact';
-    const caption = productPhoto && !illustrativeLink ? 'Tuotekuva' : 'Kuvituskuva';
+    const caption = ((idea.image && idea.imageCaption) || (servicePhoto ? 'Kuva palvelusta' :
+      productPhoto && !illustrativeLink ? 'Tuotekuva' : 'Kuvituskuva'))
+      .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     // Match the rendered card widths; keep the original photograph for large/high-DPR displays.
     const responsivePhotos = {
       'tuote-qa-helsieni': [360, 640, 900],
@@ -1270,8 +1294,9 @@
     const imageSrc = (idea.image || '/' + photo + '.webp').replaceAll('&', '&amp;').replaceAll('"', '&quot;');
     const fallbackPhoto = key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo;
     const fallback = idea.image ? ' data-fallback-src="/' + fallbackPhoto + '.webp"' : '';
-    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback + ' width="506" height="405" loading="lazy" alt="">';
-    const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
+    const imageAlt = (idea.imageAlt || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback + ' width="506" height="405" loading="lazy" alt="' + imageAlt + '">';
+    const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '"' + affiliateReferrerPolicy(idea.link.url) + ' ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
     return {brand, photo, html: '<div class="card-media">' + picture +
@@ -1288,6 +1313,7 @@
       delete event.target.dataset.fallbackSrc;
       event.target.removeAttribute('srcset');
       event.target.removeAttribute('sizes');
+      event.target.alt = '';
       event.target.classList.remove('card-photo--product');
       const caption = media.querySelector('.photo-caption');
       if (caption) caption.textContent = 'Kuvituskuva';
