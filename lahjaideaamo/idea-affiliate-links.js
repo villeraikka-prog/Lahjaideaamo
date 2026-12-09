@@ -289,18 +289,40 @@ const ideaAffiliateLinks = {
     "productTitle": "Asmodee SKULL Nordic"
   },
   "lautapelit-lisa-1": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2683495&fid=2143&url=https://www.proshop.fi/Lautapelit/Tactic-Playing-Cards-Golden-Class-assorted/2683495",
-    "label": "Pelikortit: Tactic Golden Class — Proshop",
-    "shop": "Proshop",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "preferredRecipients": [],
+    "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "matchType": "exact",
     "checkedOn": "9.12.2026",
-    "sourceSKU": "2683495",
-    "price": 6.9,
-    "image": "https://www.proshop.fi/Images/600x800/2683495_bff53800f938.jpg",
-    "productTitle": "Tactic Playing Cards Golden Class - assorted",
-    "modeOverride": null
+    "shop": "Coolstuff",
+    "sourceSKU": "17176",
+    "sourceUrl": "https://www.coolstuff.fi/lelut-pelit/palapelit/huzzle-games-metallipulmat-mahdoton-pid-18374?variant=17176",
+    "productTitle": "Huzzle Quartet – Vaikeusaste 6",
+    "price": 14.9,
+    "titleOverride": "Huzzle Quartet -metallipulma",
+    "textOverride": "Quartetin neljä metalliosaa pitää saada erilleen tarkoin liikkein. Tämä on pieni lahja saajalle, joka palaa mielellään vaikean pulman pariin yhä uudelleen.",
+    "noteOverride": "Vaikeustaso 6/6. Suosittelemme tätä mallia 14 vuotta täyttäneelle pulmien ystävälle. Pakkauksen johdanto on englanniksi. Valitse kaupassa Quartet.",
+    "label": "Katso Huzzle Quartet Coolstuffilla",
+    "typesOverride": [
+      "esine"
+    ],
+    "minAge": 14,
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "mechanical-puzzle",
+    "imageAlt": "Huzzle Cast Quartet -metallipulman pakkaus",
+    "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&url=www.coolstuff.fi/lelut-pelit/palapelit/huzzle-games-metallipulmat-mahdoton-pid-18374?variant=17176",
+    "image": "/tuote-huzzle-quartet.jpg",
+    "imageCaption": "Tuotekuva"
   },
   "lautapelit-lisa-6": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2845459&fid=2143&url=https://www.proshop.fi/Lautapelit/Pandemic-Legacy-Blue-Season-1-ENG-lautapeli/2845459",
@@ -1220,14 +1242,40 @@ const ideaAffiliateLinks = {
     "productTitle": "Simiu JEWTRA - Jewelry Travel Box in White Marble - 10.7 x 10.4 x 3cm"
   },
   "korut-4": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3453318&fid=2143&url=https://www.proshop.fi/Sisustus/Simiu-JEWTRA-Jewelry-Travel-Box-in-White-Marble-107-x-104-x-3cm/3453318",
-    "label": "Lahjan korurasia: Simiu JEWTRA, 10,7 cm — Proshop",
-    "shop": "Proshop",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "preferredRecipients": [],
+    "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "matchType": "supplies",
     "checkedOn": "9.12.2026",
-    "sourceSKU": "3453318"
+    "shop": "Kulta-Center",
+    "sourceSKU": "078689",
+    "sourceUrl": "https://www.kulta-center.com/fi/korurasia-iso-sydan-078689",
+    "productTitle": "Korurasia, iso sydän 078689",
+    "price": 59,
+    "titleOverride": "Soiva sydänkorurasia",
+    "textOverride": "Sydämenmuotoinen soiva rasia koruille ja pienille muistoille. Valitse se saajalle, joka pitää koristeellisista rasioista ja säilyttää mielellään tärkeitä esineitä näkyvillä.",
+    "noteOverride": "Rasia on metalliseosta ja kooltaan 10 × 4,5 × 10 cm. Hintaan kuuluu yksi rasia; koruja ei ole mukana.",
+    "label": "Katso soiva korurasia Kulta-Centerissä",
+    "typesOverride": [
+      "esine"
+    ],
+    "minAge": 13,
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "jewellery-box",
+    "imageAlt": "Soiva sydänkorurasia, jonka kannessa on vaaleanpunaisia kukkakoristeita",
+    "url": "https://at.kulta-center.com/t/t?a=1498456315&as=2135692721&t=2&tk=1&url=www.kulta-center.com/fi/korurasia-iso-sydan-078689",
+    "image": "/tuote-soiva-sydankorurasia.jpg",
+    "imageCaption": "Tuotekuva"
   },
   "kahvi-lisa-0": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2725128&fid=2143&url=https://www.proshop.fi/Kahvi-ja-Espresso/Melitta-Coffee-filter-Gourmet-Intense-1X4-Valkoinen-80-pcs/2725128",
@@ -1743,13 +1791,39 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "kauneus-4": {
-    "url": "https://dot.beautycos.fi/t/t?a=1818415698&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.beautycos.fi%2F",
-    "label": "Etsi suosikkituote – Beautycos",
-    "shop": "Beautycos",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "preferredRecipients": [],
+    "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "checkedOn": "9.12.2026",
+    "shop": "Nordicfeel",
+    "sourceSKU": "196147",
+    "sourceUrl": "https://www.nordicfeel.com/fi/product/lenoites-heatless-curls-in-mulberry-silk-small-196147",
+    "productTitle": "Lenoites Heatless Curls in Mulberry Silk Small Black",
+    "price": 49,
+    "titleOverride": "Lenoitesin silkkinen kiharrusnauhasetti",
+    "textOverride": "Hiustenmuotoilua kokeilevalle silkkipintainen kiharrusnauha, klipsi ja kaksi satiinista hiuslenkkiä. Hiukset kierretään nauhan ympärille ja annetaan muotoutua ilman lämpölaitetta.",
+    "noteOverride": "Pieni musta malli on tarkoitettu ohuemmille tai lyhyemmille hiuksille. Kauppa suosittelee vähintään hartiapituutta. Tarkista saajan hiusten pituus ja oma kiinnostus ennen valintaa.",
+    "label": "Katso kiharrusnauhasetti Nordicfeelissä",
+    "typesOverride": [
+      "esine"
+    ],
+    "minAge": 18,
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "hair-styler",
+    "imageAlt": "Lenoites Small Black -kiharrusnauha, hiusklipsi ja kaksi hiuslenkkiä",
+    "url": "https://at.nordicfeel.com/t/t?a=997227857&as=2135692721&t=2&tk=1&url=www.nordicfeel.com/fi/product/lenoites-heatless-curls-in-mulberry-silk-small-196147",
+    "image": "/tuote-lenoites-small-black.jpg",
+    "imageCaption": "Tuotekuva"
   },
   "kauneus-6": {
     "url": "https://dot.beautycos.fi/t/t?a=1818415698&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.beautycos.fi%2Fhiusten-hoito%2Felektroniset-laitteet",
@@ -2816,26 +2890,40 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-09"
   },
   "yleinen-2-7": {
-    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fkorjauspalvelu%2Fpalvelutuotteet%2Fkorjausompelupalvelut%2Fkorjaus-sauma-40-cm-994177214%2F",
-    "label": "Katso sauman korjaus – Scandinavian Outdoor",
-    "shop": "Scandinavian Outdoor",
-    "programId": "1119705540",
-    "matchType": "service",
+    "matchType": "exact",
     "priceScope": "whole-gift",
-    "sourceSKU": "994177214",
-    "productTitle": "Ratkenneen sauman korjaus, alle 40 cm, ei vedenpitäville vaatteille",
-    "price": 45,
-    "image": "/palvelu-scandi-sauman-korjaus.webp",
-    "imageAlt": "Scandinavian Outdoorin korjauspalvelun esimerkkikuva takin saumasta",
-    "imageCaption": "Kuvituskuva",
-    "titleOverride": "Lempivaatteen ratkenneen sauman korjaus",
-    "textOverride": "Sovi saajan kanssa lempivaatteen korjaamisesta ja anna lahjaksi alle 40 cm:n ratkenneen sauman korjaus. Palvelu ostetaan Scandinavian Outdoorin verkkokaupasta ja vaate lähetetään korjattavaksi.",
-    "noteOverride": "Palvelu sopii alle 40 cm:n saumaan, ei vedenpitäville vaatteille. Varmista työn sopivuus ennen tilausta. Palvelu tilataan omana tilauksenaan; korjaukseen varataan aikaa.",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "preferredRecipients": [],
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "shop": "Coolstuff",
+    "sourceSKU": "22879",
+    "sourceUrl": "https://www.coolstuff.fi/p/diy-dubai-suklaasetti",
+    "productTitle": "DIY Dubai Suklaasetti",
+    "price": 49.95,
+    "titleOverride": "Dubai-suklaasetti omaan suklaailtaan",
+    "textOverride": "Anna suklaan ystävälle ainekset ja välineet oman Dubai-suklaan tekemiseen. Mukana ovat maitosuklaa, pistaasitäyte, paahdettu kadayif, muotti ja valmistusvälineet. Setin voi avata myös yhteiseen kokeiluiltaan.",
+    "noteOverride": "Sisältää maitoa, soijaa, pistaasipähkinää ja gluteenia. Saattaa sisältää muita pähkinöitä. Tuotesivulla parasta ennen 30.4.2027; tarkista erä ja saajan ruokavalio.",
+    "label": "Katso Dubai-suklaasetti Coolstuffilla",
+    "typesOverride": [
+      "esine",
+      "syotava"
+    ],
+    "minAge": 18,
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "chocolate-making-kit",
+    "imageAlt": "DIY Dubai -suklaasetin DIBYS-pakkaus",
+    "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&url=www.coolstuff.fi/p/diy-dubai-suklaasetti",
+    "image": "/tuote-dubai-suklaasetti.jpg",
+    "imageCaption": "Tuotekuva"
   },
   "vaatteet-lisa-5": {
     "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fkorjauspalvelu%2Fpalvelutuotteet%2Fsuutaripalvelut%2Fsuutari-huolto-hoito-nauhat-ja-pohjall%2F",
