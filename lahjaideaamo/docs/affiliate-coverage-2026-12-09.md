@@ -1,6 +1,6 @@
 # Lahjavalitsimen affiliate-kattavuus – 9.12.2026
 
-## Tarkistetun työpuun tulos
+## Julkaistun version tulos
 
 - **419 alkuperäistä idea-ID:tä** säilyy.
 - **Kaikki 83 alkuperäistä affiliate-URL:ia** sekä **kaikki tätä erää edeltäneet 320 URL:ia ja 237 lisäystietuetta** säilyvät muuttumattomina.
@@ -10,7 +10,7 @@
 
 Luvut on laskettu sovelluksen lopullisesta runtimesta. `trade-gifts.js` ja `app.js` ilman lisälinkkejä muodostavat alkuperäisen 83 linkin vertailutason, ja `idea-affiliate-links.js` lisätään samalla tavalla kuin selaimessa. Tämän erän julkaisua edeltävä vertailu on commit `ece8a83719eeab5477b5246b811be84121aae186` (Takeadsin CTA-korjaus, PR #13), joka on jo varmennettu livestä. Kattavuus 336 sisältää myös valikoima-, palvelu- ja tarvikelinkkejä; se ei tarkoita 336 erillistä valmista tuotepakettia.
 
-**Uuden 16 linkityksen erän tuotantojulkaisun varmennus odottaa.** `npm test` on läpäissyt **92/92 testiä**, ja Cloudflare-rakennus on onnistunut. Paikallista Playwright-selaintestiä ei voitu ajaa: selainbinääri puuttuu ja virallinen lataus palautti ympäristössä HTTP 403 -virheen. Renderöityjen sivujen viimeinen tarkistus tehdään Cloudflare-julkaisusta. Alla tämän erän paikallinen tulos erotetaan aiempien, jo julkaistujen erien auditointihistoriasta.
+**Erä on julkaistu ja varmennettu livestä.** [PR #14](https://github.com/villeraikka-prog/Lahjaideaamo/pull/14), commit `c818c0f8cd830f677135176c0756fade83d9c673`, läpäisi **Workers Builds: lahjaideaamo** -julkaisun (versio `e778f9e4-fe4a-4233-b4ca-a0808fb383de`). `npm test` läpäisi **92/92 testiä**. Pilviselaimessa varmennettiin kaikki 16 uutta valitsinkorttia ja 16 opaskorttia kahdeksalla sivulla: kuvat latautuivat, sponsorilinkit näkyivät ja uuden suosikin tallennus säilyi uudelleenlatauksessa. Näkymä oli 1363 × 936 pikseliä; vaakaylivuotoa ei havaittu. Erillistä mobiiliselainajoa ei voitu tehdä: paikallinen selainbinääri puuttui, virallinen lataus palautti ympäristössä HTTP 403 -virheen eikä pilviselain tarjonnut näkymäkoon vaihtoa. Alla säilytetään myös aiempien erien auditointihistoria.
 
 ## Nykyinen kattavuus verkostoittain
 
@@ -161,7 +161,7 @@ Tarvike- ja valikoimalinkit säilyttävät yleensä alkuperäisen lahjaidean hin
 
 ## Toiminnallinen QA ja julkaisutila
 
-- **Nykyinen erä:** `npm test`, **92/92 testiä läpi**, ja Cloudflare-rakennus onnistunut. Valitsimen 419 ID:tä, kaikki 320 aiempaa URL:ia sekä 237 aiempaa lisäystietuetta säilyvät. Paikallinen kuvallinen Playwright-QA jäi ympäristön selainlatauksen estoon; pilviselaimen tuotantotarkistus ja uuden erän tuotantojulkaisun varmennus odottavat.
+- **Nykyinen erä:** `npm test`, **92/92 testiä läpi**, ja Cloudflare-rakennus onnistunut. Valitsimen 419 ID:tä, kaikki 320 aiempaa URL:ia sekä 237 aiempaa lisäystietuetta säilyvät. Paikallinen kuvallinen Playwright-QA jäi ympäristön selainlatauksen estoon. Cloudflare Workers -julkaisu ja pilviselaimen työpöytätarkistus on varmennettu: 16/16 uuden valitsinkortin URL vastasi tilillä annettua osoitetta, 16/16 valitsinkuvaa ja 16/16 opaskuvaa latautui, suosikin tallennus säilyi uudelleenlatauksessa. Erillinen mobiiliselainajo jäi tekemättä.
 - Uuden erän testit kattavat todellisiin hintoihin perustuvat budjetit, koko lahjan osallistujamäärät, SÖLVin 14 vuoden ja kasvomaalauksen 4 vuoden ikärajat, Tuikkeen aikuisrajauksen sekä mökkivuokraosuuden erottamisen kokonaislahjasta. Postitettavat tuotteet ja huollot eivät peri perusteetonta Tänään-merkintää.
 - `kahvi-7` ja `kahvi-lisa-7` on ryhmitelty samaan lahjaperheeseen. Tämä ei muuta vanhaa rikastustietuetta tai affiliate-URLia. Molemmat kurssit säilyvät saatavilla, mutta samankaltaista konseptia ei nosteta ensiriville kahdesti muiden vaihtoehtojen sijaan.
 - Teemahaun ensimmäisissä kolmessa ideassa suositaan eri lahjakonsepteja ja niiden sisällä mahdollisimman montaa eri kauppaa; yleishaussa tavoite on neljä ideaa. Vaihtelu käyttää vain valittuihin ehtoihin sopivia ideoita. Sekoitus, yllätysehdotukset ja Näytä lisää säilyttävät kaikki sopivat ideat.
