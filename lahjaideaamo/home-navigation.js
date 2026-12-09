@@ -72,7 +72,10 @@
     }
   });
   homeNavigation.addEventListener('focusout', event => {
-    if (event.relatedTarget && !homeNavigation.contains(event.relatedTarget)) closeDiscovery();
+    if (event.relatedTarget && !homeNavigation.contains(event.relatedTarget)) {
+      if (compactNavigation.matches) setHomeMenu(false);
+      else closeDiscovery();
+    }
   });
   compactNavigation.addEventListener('change', sizeHomeMenu);
   sizeHomeMenu();

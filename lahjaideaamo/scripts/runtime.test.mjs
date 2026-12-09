@@ -11,14 +11,16 @@ const qualitySource = readFileSync(new URL('../gift-quality.js', import.meta.url
 const offersSource = readFileSync(new URL('../trade-gifts.js', import.meta.url), 'utf8');
 const additionsFile = new URL('../idea-affiliate-links.js', import.meta.url);
 const additionsSource = existsSync(additionsFile) ? readFileSync(additionsFile, 'utf8') : '';
+const navigationSource = readFileSync(new URL('../home-navigation.js', import.meta.url), 'utf8');
 const storageKey = 'lahjaideaamo.suosikit.v1';
 
 // Run the actual event handlers without a browser. This models only the DOM
 // operations the finder uses; layout and native keyboard behavior need browser QA.
-function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
+function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, withNavigation = false, compactNavigation = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
   let url = new URL('https://lahjaideaamo.fi/' + query);
   const elements = new Map();
   const windowListeners = new Map();
+  const documentListeners = new Map();
   const copied = [];
   const historyCalls = [];
   let document;
@@ -83,6 +85,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
       return id ? this.buttons.filter(button => button.dataset.idea === id) : this.buttons;
     }
     closest(selector) { return selector.startsWith('button') ? this : null; }
+    contains(element) { return this === element || [...this.children.values()].some(child => child.contains(element)); }
     append() {}
     after() {}
     scrollIntoView() {}
@@ -102,6 +105,10 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
   }));
   document = {
     activeElement: null,
+    addEventListener(name, callback) {
+      if (!documentListeners.has(name)) documentListeners.set(name, []);
+      documentListeners.get(name).push(callback);
+    },
     querySelector: get,
     getElementById: id => get('#' + id),
     querySelectorAll: selector => selector === '[data-filter]' ? filterButtons : [],
@@ -139,7 +146,9 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     document, location, localStorage, URL, URLSearchParams, Date,
     Math: Object.assign(Object.create(Math), {random: () => random}),
     requestAnimationFrame: callback => callback(),
-    window: {addEventListener(name, callback) {
+    window: {matchMedia(query) {
+      return {matches: query === '(max-width: 1050px)' && compactNavigation, addEventListener() {}};
+    }, addEventListener(name, callback) {
       if (!windowListeners.has(name)) windowListeners.set(name, []);
       windowListeners.get(name).push(callback);
     }},
@@ -157,6 +166,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     }}}
   };
   vm.createContext(sandbox);
+  if (withNavigation) vm.runInContext(navigationSource, sandbox);
   if (withQuality) vm.runInContext(qualitySource, sandbox);
   if (withOffers) vm.runInContext(offersSource, sandbox);
   if (affiliateAdditions) vm.runInContext('const ideaAffiliateLinks = ' + JSON.stringify(affiliateAdditions) + ';', sandbox);
@@ -184,6 +194,31 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
     }
   };
 }
+
+test('compact navigation closes when keyboard focus leaves it without moving focus; desktop navigation remains visible', async () => {
+  for (const compactNavigation of [true, false]) {
+    const page = boot({withNavigation: true, compactNavigation});
+    const menu = page.get('#home-menu');
+    const nav = page.get('#home-navigation');
+    const discovery = nav.querySelector('.nav-discover');
+    if (compactNavigation) await menu.emit('click');
+    discovery.open = true;
+
+    const inside = nav.querySelector('a');
+    inside.focus();
+    await nav.emit('focusout', {relatedTarget: inside});
+    assert.equal(nav.hidden, false, 'Moving between navigation links must not close the menu');
+    assert.equal(discovery.open, true);
+
+    const outside = page.form.elements.recipient;
+    outside.focus();
+    await nav.emit('focusout', {relatedTarget: outside});
+    assert.equal(nav.hidden, compactNavigation, 'Leaving the compact menu must close it; desktop links must stay visible');
+    assert.equal(discovery.open, false);
+    assert.equal(page.document.activeElement, outside, 'The next keyboard target must retain focus');
+    assert.equal(menu.getAttribute('aria-expanded'), 'false');
+  }
+});
 
 test('Back and Forward restore filters, results, expanded count and navigation state', async () => {
   const original = '?aihe=kahvi&budjetti=35&saaja=kumppani&tyyppi=esine&vaihto=1&maara=6#tulokset';
@@ -381,6 +416,33 @@ test('favorite sharing and denied-clipboard fallback preserve the exact selected
   const sharedUrl = new URL(page.get('#favorites-link').value);
   const recipient = boot({query: sharedUrl.search + sharedUrl.hash});
   assert.deepEqual(recipient.state().sharedIds, ['ruoka-atlas', 'kirjat-4']);
+});
+
+test('retired favorites and shared gifts keep their IDs with a catalogue status and no shopping action', () => {
+  const retiredId = 'kahvi-siirapit';
+  const activeId = 'kirjat-4';
+  const ids = [retiredId, activeId];
+  const catalogueStatus = 'Ei enää lahjavalitsimen valikoimassa';
+  const walk = node => [node, ...(node.children || []).flatMap(walk)];
+  const text = node => walk(node).filter(child => child.type === 'text').map(child => child.data).join('');
+
+  for (const shared of [false, true]) {
+    const page = boot(shared
+      ? {query: '?ideat=' + ids.join(',') + '#suosikit'}
+      : {query: '#suosikit', store: new Map([[storageKey, JSON.stringify(ids)]])});
+    assert.deepEqual(page.state()[shared ? 'sharedIds' : 'savedIds'], ids);
+    const cards = walk(parseDocument(page.get('#favorites-list').innerHTML)).filter(node => node.name === 'li');
+    const cardFor = id => cards.find(card => walk(card).some(node => node.name === 'button' && node.attribs?.['data-idea'] === id));
+    const retired = cardFor(retiredId);
+    const active = cardFor(activeId);
+    assert.ok(retired && active, 'Both stable gift identities remain present');
+    assert.ok(text(retired).includes(catalogueStatus));
+    assert.ok(!text(retired).includes(page.idea(retiredId).note), 'Internal notes stay hidden');
+    assert.ok(!text(retired).includes(page.idea(retiredId).unavailableSince), 'Historical dates stay hidden');
+    assert.equal(walk(retired).some(node => node.name === 'a'), false, 'A retired gift has no CTA or linked image');
+    assert.ok(!text(active).includes(catalogueStatus));
+    assert.ok(walk(active).some(node => node.name === 'a'), 'The active gift keeps its shopping action');
+  }
 });
 
 test('untracked shop actions disappear while saved ideas and their images remain usable', () => {
