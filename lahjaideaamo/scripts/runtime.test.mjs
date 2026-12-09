@@ -1,16 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {finderOptions} from './finder-options.mjs';
 
 const appSource = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const offersSource = readFileSync(new URL('../trade-gifts.js', import.meta.url), 'utf8');
+const additionsFile = new URL('../idea-affiliate-links.js', import.meta.url);
+const additionsSource = existsSync(additionsFile) ? readFileSync(additionsFile, 'utf8') : '';
 const storageKey = 'lahjaideaamo.suosikit.v1';
 
 // Run the actual event handlers without a browser. This models only the DOM
 // operations the finder uses; layout and native keyboard behavior need browser QA.
-function boot({query = '', store = new Map(), storage = {}, withOffers = true, random = 0, clipboardFails = false} = {}) {
+function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
   let url = new URL('https://lahjaideaamo.fi/' + query);
   const elements = new Map();
   const windowListeners = new Map();
@@ -153,6 +155,8 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, r
   };
   vm.createContext(sandbox);
   if (withOffers) vm.runInContext(offersSource, sandbox);
+  if (affiliateAdditions) vm.runInContext('const ideaAffiliateLinks = ' + JSON.stringify(affiliateAdditions) + ';', sandbox);
+  else if (withAdditions && additionsSource) vm.runInContext(additionsSource, sandbox);
   // Read-only state access makes URL roundtrips comparable without reimplementing selection.
   const snapshot = 'globalThis.snapshot = () => ({selection, rotation, expandedCount, lastSelection: lastSelection.map(idea => idea.id), savedIds: [...savedIds], sharedIds: [...sharedIds], canStore});';
   vm.runInContext(appSource.replace(/\}\)\(\);\s*$/, snapshot + '})();'), sandbox);
@@ -302,7 +306,7 @@ test('untracked shop actions disappear while saved ideas and their images remain
     'liikunta-boulderointi', 'liikunta-pyora', 'vaatteet-usva', 'lemmikit-muotokuva',
     'kalastus-rantavirveli', 'kalastus-ahven', 'kalastus-junior', 'kalastus-jigi',
     'kalastus-hyrrakela', 'kalastus-perhokurssi', 'kalastus-onkisetti'];
-  const page = boot({store: new Map([[storageKey, JSON.stringify(ids)]])});
+  const page = boot({store: new Map([[storageKey, JSON.stringify(ids)]]), withAdditions: false});
   assert.deepEqual(page.state().savedIds, ids);
   const html = page.get('#favorites-list').innerHTML;
   assert.equal((html.match(/<img\b/g) || []).length, ids.length);
@@ -310,4 +314,67 @@ test('untracked shop actions disappear while saved ideas and their images remain
   assert.doesNotMatch(html, /<a\b|class="shopping-option"/);
   assert.match(html, /tuote-qa-helsieni/);
   assert.match(html, /tuote-qa-legandgo-3in1/);
+});
+
+test('supplies and category links retain original gift estimates and illustrations in results and shared lists', () => {
+  const url = 'https://affiliate.example.test/materials?source=finder&item=paper';
+  const affiliateAdditions = {
+    'retkeily-0': {url, label: 'Tarvikkeet: eväsrasia', sponsored: true, checked: true, matchType: 'supplies', price: 999, image: '/incorrect.jpg', checkedOn: '9.12.2026'},
+    'puutarha-kasvatussetti': {url, label: 'Kasvatustarvikkeiden valikoima', sponsored: true, checked: true, matchType: 'category', price: 1, image: '/different-kit.jpg', checkedOn: '9.12.2026'}
+  };
+  const page = boot({query: '?aihe=retkeily&budjetti=15&tyyppi=itse&ideat=puutarha-kasvatussetti#tulokset', affiliateAdditions});
+  const html = page.get('#idea-results').innerHTML;
+  assert.ok(page.state().lastSelection.includes('retkeily-0'));
+  assert.match(html, /Tarvikkeita lahjaideaan/);
+  assert.match(html, /Tarvikkeet: eväsrasia/);
+  assert.match(html, /rel="sponsored"/);
+  assert.doesNotMatch(html, /999,00|incorrect\.jpg|Tuotehinta tarkistettu 9\.12\.2026/);
+  assert.match(page.get('#price-note').textContent, /Hinnat ovat arvioita/);
+  assert.doesNotMatch(page.get('#price-note').textContent, /tarkistettiin 3\.12\.2026/);
+  const saved = page.get('#favorites-list').innerHTML;
+  assert.match(saved, /tuote-qa-helsieni/);
+  assert.match(saved, /Kasvatustarvikkeiden valikoima/);
+  assert.match(saved, /Kuvituskuva/);
+  assert.doesNotMatch(saved, /different-kit\.jpg|>1,00 €</);
+  assert.deepEqual(page.state().sharedIds, ['puutarha-kasvatussetti']);
+});
+
+test('exact product enrichment uses the verified image and price without changing a saved idea', async () => {
+  const affiliateAdditions = {
+    'vaatteet-usva': {url: 'https://affiliate.example.test/usva', label: 'Usva-laukku: testikauppa', sponsored: true, checked: true, matchType: 'exact', price: 139, checkedOn: '9.12.2026', image: 'https://images.example.test/usva.jpg?size=600&format=jpg'}
+  };
+  const page = boot({store: new Map([[storageKey, '["vaatteet-usva"]']]), affiliateAdditions, clipboardFails: true});
+  const html = page.get('#favorites-list').innerHTML;
+  assert.match(html, /Globe Hopen Usva-olkalaukku/);
+  assert.match(html, /139,00 €/);
+  assert.match(html, /Tuotehinta tarkistettu 9\.12\.2026/);
+  assert.match(html, /src="https:\/\/images\.example\.test\/usva\.jpg\?size=600&amp;format=jpg"/);
+  assert.match(html, /card-photo--product/);
+  assert.match(html, /Tuotekuva/);
+  assert.doesNotMatch(html, /usva\.jpg[^" ]*\.webp/);
+  await page.get('#copy-favorites').emit('click');
+  await new Promise(resolve => setImmediate(resolve));
+  const sharedUrl = new URL(page.get('#favorites-link').value);
+  const recipient = boot({query: sharedUrl.search + sharedUrl.hash, affiliateAdditions});
+  assert.deepEqual(recipient.state().sharedIds, ['vaatteet-usva']);
+  assert.match(recipient.get('#favorites-list').innerHTML, /Usva-laukku: testikauppa/);
+});
+
+test('a newly linked service displays its current merchant and corrected package details', () => {
+  const affiliateAdditions = {
+    'liikunta-boulderointi': {
+      url: 'https://affiliate.example.test/bouldering', label: 'Boulderointi 1–4 hengelle – Testikauppa',
+      shop: 'Testikauppa', sponsored: true, checked: true, matchType: 'service',
+      priceScope: 'whole-gift', price: 25, checkedOn: '9.12.2026',
+      noteOverride: 'Riihimäki, vuokrakengät sisältyvät.'
+    }
+  };
+  const page = boot({query: '?aihe=liikunta&budjetti=35&ideat=liikunta-boulderointi#tulokset', affiliateAdditions});
+  const results = page.get('#idea-results').innerHTML;
+  const saved = page.get('#favorites-list').innerHTML;
+  assert.match(results, /Testikauppa · Palveluvaihtoehto/);
+  assert.doesNotMatch(results, /KiipeilyAreena/);
+  assert.match(saved, /25,00 €/);
+  assert.match(saved, /Riihimäki, vuokrakengät sisältyvät/);
+  assert.doesNotMatch(saved, /Kalasataman|36 €/);
 });

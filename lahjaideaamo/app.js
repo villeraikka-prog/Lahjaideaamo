@@ -742,6 +742,45 @@
     ]
   ]));
   const ideasById = new Map([...generalIdeas.flat(), ...Object.values(themedIdeas).flat()].map(idea => [idea.id, idea]));
+  // Enrich existing ideas in place so saved/shared IDs and recipient selections keep
+  // their identity. A new partner must never replace an existing affiliate link.
+  const affiliateAdditions = typeof ideaAffiliateLinks === 'undefined' ? {} : ideaAffiliateLinks || {};
+  for (const [id, offer] of Object.entries(affiliateAdditions)) {
+    const idea = ideasById.get(id);
+    if (!idea || idea.link || !offer || offer.sponsored !== true || offer.checked !== true ||
+      !['exact', 'category', 'supplies', 'service'].includes(offer.matchType) ||
+      typeof offer.label !== 'string' || !offer.label.trim()) continue;
+    try { if (new URL(offer.url).protocol !== 'https:') continue; } catch { continue; }
+    idea.link = {url: offer.url, label: offer.label, sponsored: true, checked: true,
+      shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
+    // Keep the idea's ID and concept while making its practical details match
+    // the linked package (participants, venue, language and order availability).
+    for (const field of ['title', 'text', 'note']) {
+      const correction = offer[field + 'Override'];
+      if (typeof correction === 'string' && correction.trim()) idea[field] = correction;
+    }
+    if (Number.isFinite(offer.minAge) && offer.minAge > 0) idea.minAge = offer.minAge;
+    // A verified postal product cannot inherit the generic idea's same-day
+    // pickup or electronic-delivery flag.
+    if (offer.modeOverride === null) idea.mode = undefined;
+    // Only a verified whole gift can replace the original price estimate. A
+    // materials/category link or a service component does not price the gift.
+    const wholeGift = offer.matchType === 'exact' || offer.priceScope === 'whole-gift';
+    if (wholeGift && Number.isFinite(offer.price) && offer.price > 0 && offer.checkedOn) {
+      if (idea.quote?.checked) {
+        const oldCheck = ' Tuotehinta tarkistettu ' + idea.quote.checked + '.';
+        if (idea.note.endsWith(oldCheck)) idea.note = idea.note.slice(0, -oldCheck.length);
+      }
+      idea.quote = {price: offer.price, checked: offer.checkedOn};
+      idea.maxPrice = offer.price;
+      idea.price = priceFormat.format(offer.price) + ' €';
+      idea.tier = offer.price < 15 ? 0 : offer.price <= 35 ? 1 : offer.price <= 75 ? 2 : offer.price <= 150 ? 3 : 4;
+      idea.note += (offer.matchType === 'service' ? ' Palvelun hinta tarkistettu ' : ' Tuotehinta tarkistettu ') + offer.checkedOn + '.';
+    }
+    if (offer.matchType === 'exact' && typeof offer.image === 'string' && (/^https:\/\//.test(offer.image) || /^\/(?!\/)/.test(offer.image))) {
+      idea.image = offer.image;
+    }
+  }
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
     recipient, picks.trim().split(/\s+/).map(id => ideasById.get(id)).filter(Boolean)
   ]));
@@ -805,9 +844,15 @@
     return [...ideas.filter(idea => !similar(idea)), ...ideas.filter(similar)];
   }
 
+  // A shared supplies/category destination does not make two gift ideas identical.
+  // Preserve the established product deduplication without hiding ideas we enrich.
+  const originalDestination = idea => idea.link?.matchType ? undefined : idea.link?.url;
+
   function ideaPools({interest, budget, today, type, recipient}) {
     const matches = idea => !idea.unavailableSince && (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
+      (recipient !== 'lapsi' || !(idea.minAge >= 12)) &&
+      (recipient !== 'teini' || !(idea.minAge >= 18)) &&
       (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
       (recipient !== 'lapsi' || !olderPicks.has(idea.id)) &&
       (!recipient || recipient === 'lapsi' || !forChildren.has(idea.id)) &&
@@ -821,9 +866,9 @@
     if (theme) {
       const byGift = variedFirst(ranked(theme), idea => giftFamilies.get(idea.id) || idea.id);
       const targeted = variedFirst(byGift, idea => idea.types[0]);
-      const destinations = new Set(targeted.filter(idea => idea.link).map(idea => idea.link.url));
+      const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
       const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
-        .filter(idea => !idea.link || !destinations.has(idea.link.url));
+        .filter(idea => !destinations.has(originalDestination(idea)));
       return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
     }
     const all = Object.values(themedIdeas).flat();
@@ -831,9 +876,10 @@
     const candidates = ranked([...new Set([...personal, ...all, ...generalIdeas.flat()])]);
     const destinations = new Set();
     const other = candidates.filter(idea => {
-      if (!idea.link) return true;
-      if (destinations.has(idea.link.url)) return false;
-      destinations.add(idea.link.url);
+      const destination = originalDestination(idea);
+      if (!destination) return true;
+      if (destinations.has(destination)) return false;
+      destinations.add(destination);
       return true;
     });
     return {targeted: [], other};
@@ -878,6 +924,15 @@
     }
     if (!options.length && filters.type && filters.today) {
       add({type: '', today: false}, 'Kaikki lahjatyypit ja toimitusajat');
+    }
+    // Verified prices can leave a narrow type/time combination with no larger
+    // pool in its old band. Offer the combined change explicitly, never apply it.
+    if (!options.length && (filters.type || filters.today)) {
+      for (const budget of budgets) {
+        const label = ['Budjetti ' + budgetLabels[budget], filters.type && 'kaikki lahjatyypit',
+          filters.today && 'myös myöhemmin annettavat'].filter(Boolean).join(' · ');
+        if (add({budget, type: '', today: false}, label)) break;
+      }
     }
     return options;
   }
@@ -1042,6 +1097,9 @@
     [/retki|teltta|mökki|polku/i, 'rantapolku'], [/maust|keitti|kokk/i, 'keittio']
   ];
   function ideaKind(idea) {
+    if (idea.link?.matchType === 'category') return 'Tuotevalikoima';
+    if (idea.link?.matchType === 'supplies') return 'Tarvikkeita lahjaideaan';
+    if (idea.link?.matchType === 'service') return 'Palveluvaihtoehto';
     if (idea.id === 'liikunta-lisa-4') return 'Paitavalikoima';
     if (idea.link && (idea.id === 'liikunta-boulderointi' || idea.id === 'lemmikit-muotokuva')) return 'Elämyksen hinnasto';
     if (idea.link && idea.types.includes('esine')) return 'Tuote';
@@ -1049,23 +1107,27 @@
     return ideaLabels[idea.types[0]];
   }
   function cardMedia(idea, linkImage = true) {
-    const [brand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
+    const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
+    const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
     const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
-    const caption = key.startsWith('tuote-') ? 'Tuotekuva' : 'Kuvituskuva';
+    const productPhoto = Boolean(idea.image) || key.startsWith('tuote-');
+    const illustrativeLink = idea.link?.matchType && idea.link.matchType !== 'exact';
+    const caption = productPhoto && !illustrativeLink ? 'Tuotekuva' : 'Kuvituskuva';
     // Match the rendered card widths; keep the original photograph for large/high-DPR displays.
     const responsivePhotos = {
       'tuote-qa-helsieni': [360, 640, 900],
       'kortti-rantapolku': [320, 506], 'kortti-keittio': [320, 506],
       'kortti-kirjat': [320, 412], 'kortti-kuppi': [320, 412]
     };
-    const widths = responsivePhotos[photo];
-    const sizes = !linkImage ? '66px' : key.startsWith('tuote-')
+    const widths = !idea.image && responsivePhotos[photo];
+    const sizes = !linkImage ? '66px' : productPhoto
       ? '(max-width: 600px) calc(100vw - 86px), (max-width: 760px) calc((100vw - 56px) / 2 - 38px), (max-width: 1050px) calc((100vw - 104px) / 2 - 38px), (max-width: 1200px) calc((100vw - 128px) / 4 - 38px), (max-width: 1360px) calc((100vw - 146px) / 4 - 38px), 266px'
       : '(max-width: 600px) calc(100vw - 42px), (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 4 - 2px), (max-width: 1360px) calc((100vw - 146px) / 4 - 2px), 302px';
     const responsive = widths ? ' srcset="' + widths.map((width, index) => '/' + photo +
       (index === widths.length - 1 ? '' : index === 0 ? '-small' : '-medium') + '.webp ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
-    const img = '<img class="card-photo' + (key.startsWith('tuote-') ? ' card-photo--product' : '') + '" src="/' + photo + '.webp"' + responsive + ' width="506" height="405" loading="lazy" alt="">';
+    const imageSrc = (idea.image || '/' + photo + '.webp').replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+    const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + ' width="506" height="405" loading="lazy" alt="">';
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '" ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
@@ -1161,13 +1223,14 @@
     priceNote.hidden = !ideaCount;
     document.getElementById('result-disclosure').hidden = !lastSelection.some(idea => idea.link?.sponsored);
     const hasQuotes = lastSelection.some(idea => idea.quote);
-    const hasShopPrices = lastSelection.some(idea => idea.link?.checked);
+    const hasLegacyShopPrice = idea => idea.link?.checked && !idea.link.matchType;
+    const hasShopPrices = lastSelection.some(hasLegacyShopPrice);
     const estimateLabel = hasQuotes || hasShopPrices ? 'Muiden ideoiden hinnat ovat arvioita.' : 'Hinnat ovat arvioita.';
     priceNote.textContent = [
       'Budjetti tarkoittaa tuotteen tai lahjan hintaa.',
-      hasQuotes && 'Tuotteen tarkistuspäivä näkyy ehdotuksessa.',
+      hasQuotes && 'Hinnan tarkistuspäivä näkyy ehdotuksessa.',
       hasShopPrices && 'Tuotehinnat ja määräaikaisten tilausten hinnat tarkistettiin 3.12.2026.',
-      lastSelection.some(idea => !idea.quote && !idea.link?.checked) && estimateLabel
+      lastSelection.some(idea => !idea.quote && !hasLegacyShopPrice(idea)) && estimateLabel
     ].filter(Boolean).join(' ');
     const remaining = ideaCount - lastSelection.length;
     moreButton.hidden = remaining === 0;

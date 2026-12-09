@@ -19,6 +19,15 @@ These rules apply to the nested Lahjaideaamo site, not the other site in this re
 - Keep clear affiliate disclosures and appropriate sponsored link attributes.
 - Ordinary factual sources, documentation, image credits and required attribution are separate from shopping calls to action and should remain when relevant.
 
+## Gift-finder affiliate coverage
+
+- Fill missing affiliate links on existing ideas before a separate curation or replacement pass. Preserve existing idea IDs, saved/shared lists and working affiliate URLs.
+- Match each gift to suitable approved merchants across the available programs. Do not force one advertiser into unrelated gift ideas or pursue an advertiser-specific quantity target.
+- A tracked product deeplink can attribute other eligible purchases at that merchant. Use the verified channel/program link or original feed URL; never imply that every transaction is unconditionally commissionable.
+- Distinguish a purchasable gift, a genuine selection page and optional materials/components. A component link must say what it buys and must not present its price as the whole gift's price.
+- Old approximate prices are not fixed selection limits. A verified product or complete service price may correct the budget band; include the participants explicitly promised by the gift.
+- A feed marked out of stock can still be an orderable supplier item. Verify the merchant's order button and availability wording, and label special-order items accurately.
+
 ## Release
 
 Production uses **Cloudflare Workers Builds: lahjaideaamo**. The repository's other Cloudflare Pages project and legacy Vercel integration are not this site's production deployment.
