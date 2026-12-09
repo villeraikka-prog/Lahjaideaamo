@@ -3175,6 +3175,3379 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "checkedOn": "9.12.2026"
+  },
+  "yleinen-0-3": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28139%2Fhukka-saunajoy-hierontakivi",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/28139/hukka-saunajoy-hierontakivi",
+    "productTitle": "Hukka Saunajoy -hierontakivi",
+    "price": 19.9,
+    "titleOverride": "Hukka Saunajoy -hierontakivi",
+    "textOverride": "Vuolukivinen hierontakivi saunan ystävälle. Kädessä pidettävä kivi mahtuu mukaan myös mökkisaunaan.",
+    "noteOverride": "Kivi lämmitetään lauteilla, ei kiukaalla. Tarkista sopiva lämpö ennen käyttöä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-0-3.jpg",
+    "imageAlt": "Hukka Saunajoy -hierontakivi",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-28139",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "yleinen-0-6": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F2658%2Fihmissusi-valokuvapidike",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/2658/ihmissusi-valokuvapidike",
+    "productTitle": "Ihmissusi-pidike omalle valokuvalle",
+    "price": 4.9,
+    "titleOverride": "Ihmissusi-pidike omalle valokuvalle",
+    "textOverride": "Hauska valokuvapidike, jossa oma kuva saa ihmissuden vartalon. Lisää siihen yhteinen otos ja anna pieni muisto työpöydälle.",
+    "noteOverride": "Hinta koskee pidikettä. Oma valokuva lisätään erikseen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini",
+      "tyokaveri"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-0-6.jpg",
+    "imageAlt": "Ihmissusi-pidike omalle valokuvalle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-2658",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "yleinen-1-3": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25154%2Ftwister-piknikhuopa-fleece",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/25154/twister-piknikhuopa-fleece",
+    "productTitle": "Twister-piknikhuopa",
+    "price": 29.9,
+    "titleOverride": "Twister-piknikhuopa",
+    "textOverride": "Piknikhuopa, jonka päällä voi pelata Twisteriä eväiden jälkeen. Fleecepinta ja vettä hylkivä alapinta palvelevat myös tavallisella puistoretkellä.",
+    "noteOverride": "Valitse saajalle, joka viihtyy ulkona ja yhteisten pelien parissa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini",
+      "lapsi"
+    ],
+    "minAge": 8,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-1-3.jpg",
+    "imageAlt": "Twister-piknikhuopa",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-25154",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "yleinen-1-7": {
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=grmaster&fid=2378&url=https://www.kahvikaveri.fi/p/suklaa-lahjapakkauksessa-laurence-choco-master-pieces-3-x-80-g/",
+    "label": "Katso tuote – Kahvikaveri",
+    "shop": "Kahvikaveri",
+    "network": "Adtraction",
+    "programId": "1893886424",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kahvikaveri.fi/p/suklaa-lahjapakkauksessa-laurence-choco-master-pieces-3-x-80-g/",
+    "productTitle": "Laurence Choco Master -suklaalahjapakkaus",
+    "price": 13.94,
+    "titleOverride": "Laurence Choco Master -suklaalahjapakkaus",
+    "textOverride": "Kolmen 80 gramman suklaalevyn pakkaus herkuttelijalle. Pieni lahja sopii myös kiitokseksi tai yhteiseen kahvihetkeen.",
+    "noteOverride": "Tarkista ainesosat ja allergeenit saajan ruokavalion mukaan.",
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "tyokaveri",
+      "vanhempi"
+    ],
+    "minAge": 6,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-1-7.jpg",
+    "imageAlt": "Laurence Choco Master -suklaalahjapakkaus",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "grmaster",
+    "availability": "in_stock"
+  },
+  "yleinen-2-0": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F21146%2Fmagneettinen-tiimalasi",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/21146/magneettinen-tiimalasi",
+    "productTitle": "Magneettinen tiimalasi",
+    "price": 22.9,
+    "titleOverride": "Magneettinen tiimalasi",
+    "textOverride": "Lasinen tiimalasi, jonka magneettinen hiekka muodostaa kuvioita puisella alustalla. Pieni katseenvangitsija työpöydälle tai kirjahyllyyn.",
+    "noteOverride": "Noin minuutin tiimalasi on koriste-esine. Lasiosan vuoksi se sopii varovaisesti käsiteltäväksi.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "tyokaveri",
+      "ystava",
+      "teini"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-2-0.jpg",
+    "imageAlt": "Magneettinen tiimalasi",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-21146",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "yleinen-2-2": {
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=57986975629699&fid=1071&url=https://www.finlayson.fi/products/reino-kylpypyyhe",
+    "label": "Katso tuote – Finlayson",
+    "shop": "Finlayson",
+    "network": "Adtraction",
+    "programId": "1712983670",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.finlayson.fi/products/reino-kylpypyyhe",
+    "productTitle": "Finlayson Reino -kylpypyyhe, ruskea",
+    "price": 49.95,
+    "titleOverride": "Finlayson Reino -kylpypyyhe, ruskea",
+    "textOverride": "Reino-kuosinen kylpypyyhe saunaan, suihkun jälkeen tai uimareissulle. Reilunkokoinen 80 × 160 cm pyyhe on käytännöllinen lahja.",
+    "noteOverride": "Pakkauksessa on yksi ruskea kylpypyyhe.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 6,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-2-2.png",
+    "imageAlt": "Finlayson Reino -kylpypyyhe, ruskea",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "57986975629699",
+    "availability": "in_stock"
+  },
+  "yleinen-2-4": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F12939%2Frento-saunasanko-tervanruskea",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/12939/rento-saunasanko-tervanruskea",
+    "productTitle": "Rento-saunasanko, tervanruskea",
+    "price": 49.9,
+    "titleOverride": "Rento-saunasanko, tervanruskea",
+    "textOverride": "Alumiininen saunasanko ja bambukahva tuovat saunailtaan uuden käyttöesineen. Tervanruskea väri sopii saajalle, joka pitää rauhallisista sävyistä.",
+    "noteOverride": "Hinta koskee sankoa. Löylykauha hankitaan erikseen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-2-4.jpg",
+    "imageAlt": "Rento-saunasanko, tervanruskea",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-12939",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "yleinen-3-4": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F16988%2Fobh-nordica-big-popper-popcorn-laite",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/16988/obh-nordica-big-popper-popcorn-laite",
+    "productTitle": "OBH Nordica Big Popper -popcornlaite",
+    "price": 67.9,
+    "titleOverride": "OBH Nordica Big Popper -popcornlaite",
+    "textOverride": "Popcornlaite kotileffojen ystävälle. Läpinäkyvää kantta voi käyttää tarjoilukulhona, ja laite valmistaa kerralla enintään 4,5 litraa popcornia.",
+    "noteOverride": "Maissinjyvät ja muut ainekset hankitaan erikseen. Aikuinen käyttää kuumenevaa laitetta.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-3-4.jpg",
+    "imageAlt": "OBH Nordica Big Popper -popcornlaite",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-16988",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "yleinen-3-6": {
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=56700516270467&fid=1071&url=https://www.finlayson.fi/products/reino-torkkupeitto",
+    "label": "Katso tuote – Finlayson",
+    "shop": "Finlayson",
+    "network": "Adtraction",
+    "programId": "1712983670",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.finlayson.fi/products/reino-torkkupeitto",
+    "productTitle": "Finlayson Reino -torkkupeitto, pinkki",
+    "price": 79.95,
+    "titleOverride": "Finlayson Reino -torkkupeitto, pinkki",
+    "textOverride": "Pinkki Reino-kuosinen torkkupeitto sohvalle tai nojatuoliin. 130 × 170 cm peitto on villan ja polyamidin sekoitetta.",
+    "noteOverride": "Hoito-ohjeena on käsinpesu kylmällä vedellä; huomioi tämä lahjaa valitessa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-3-6.jpg",
+    "imageAlt": "Finlayson Reino -torkkupeitto, pinkki",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "56700516270467",
+    "availability": "in_stock"
+  },
+  "yleinen-4-0": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3426237&fid=2143&url=https://www.proshop.fi/Kamerat/Fujifilm-Instax-mini-LiPlay-Plus-Beige/3426237",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Kamerat/Fujifilm-Instax-mini-LiPlay-Plus-Beige/3426237",
+    "productTitle": "Fujifilm Instax mini LiPlay Plus -kamera",
+    "price": 212.04,
+    "titleOverride": "Fujifilm Instax mini LiPlay Plus -kamera",
+    "textOverride": "Beige hybridikamera tallentaa digikuvia ja tulostaa valitut otokset Instax mini -kuviksi. Sopii muistojen kerääjälle, joka haluaa kuvia myös käteen.",
+    "noteOverride": "Instax mini -filmi hankitaan erikseen. Kamerassa on ladattava akku.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-yleinen-4-0.jpg",
+    "imageAlt": "Fujifilm Instax mini LiPlay Plus -kamera",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3426237",
+    "availability": "in_stock"
+  },
+  "retkeily-lisa-7": {
+    "url": "https://in.partioaitta.fi/t/t?a=1487388055&as=2135692721&t=2&tk=1&cupa_sku=PAR_8809759231947&fid=2195&url=https://www.partioaitta.fi/helinox-retkituoli-chair-zero-high-back-black-2140922/",
+    "label": "Katso tuote – Partioaitta",
+    "shop": "Partioaitta",
+    "network": "Adtraction",
+    "programId": "1465938053",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.partioaitta.fi/helinox-retkituoli-chair-zero-high-back-black-2140922/",
+    "productTitle": "Helinox Chair Zero High-Back -retkituoli",
+    "price": 179.95,
+    "titleOverride": "Helinox Chair Zero High-Back -retkituoli",
+    "textOverride": "Korkeaselkänojainen, kokoon taittuva retkituoli taukopaikalle tai leiriin. Musta tuoli on lahja retkeilijälle, joka arvostaa omaa istumapaikkaa.",
+    "noteOverride": "Valmistajan ilmoittama enimmäiskuorma on 120 kg.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-retkeily-lisa-7.jpg",
+    "imageAlt": "Helinox Chair Zero High-Back -retkituoli",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "PAR_8809759231947",
+    "availability": "in_stock"
+  },
+  "retkeily-premium-0": {
+    "url": "https://in.partioaitta.fi/t/t?a=1487388055&as=2135692721&t=2&tk=1&cupa_sku=PAR_0858941006939&fid=2195&url=https://www.partioaitta.fi/jetboil-kaasukeitin-stash-08l-titan-2094745/",
+    "label": "Katso tuote – Partioaitta",
+    "shop": "Partioaitta",
+    "network": "Adtraction",
+    "programId": "1465938053",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.partioaitta.fi/jetboil-kaasukeitin-stash-08l-titan-2094745/",
+    "productTitle": "Jetboil Stash 0,8 l -retkikeitin",
+    "price": 179.95,
+    "titleOverride": "Jetboil Stash 0,8 l -retkikeitin",
+    "textOverride": "Pieneen tilaan pakkautuva kaasukeitin ja 0,8 litran kattila retkiruokien valmistukseen. Osat kulkevat kattilan sisällä.",
+    "noteOverride": "Retkikaasu ja sytytysväline hankitaan erikseen. Valitse aikuiselle, joka osaa käyttää retkikeitintä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-retkeily-premium-0.jpg",
+    "imageAlt": "Jetboil Stash 0,8 l -retkikeitin",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "PAR_0858941006939",
+    "availability": "in_stock"
+  },
+  "ruoka-3": {
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=ZagPear750g&fid=2378&url=https://www.kahvikaveri.fi/p/perinteinen-italialainen-joulukakku-olivieri-1882-classic-panettone-500-g-2/",
+    "label": "Katso tuote – Kahvikaveri",
+    "shop": "Kahvikaveri",
+    "network": "Adtraction",
+    "programId": "1893886424",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kahvikaveri.fi/p/perinteinen-italialainen-joulukakku-olivieri-1882-classic-panettone-500-g-2/",
+    "productTitle": "Zaghis-päärynä-suklaapanettone, 750 g",
+    "price": 20.99,
+    "titleOverride": "Zaghis-päärynä-suklaapanettone, 750 g",
+    "textOverride": "Italialainen panettone, jossa on päärynää ja suklaata. 750 gramman leivonnainen sopii kahvipöytään ja jaettavaksi.",
+    "noteOverride": "Sisältää muun muassa vehnää, maitoa ja kananmunaa. Tarkista koko ainesosaluettelo.",
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "ystava",
+      "tyokaveri"
+    ],
+    "minAge": 6,
+    "modeOverride": null,
+    "image": "/gift-placeholder-ruoka-3.jpg",
+    "imageAlt": "Zaghis-päärynä-suklaapanettone, 750 g",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "ZagPear750g",
+    "availability": "in_stock"
+  },
+  "ruoka-leivontapaja": {
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F26968%2Fmahtava-3in1-donitsi--cupcake--ja-kakkutikkarikone",
+    "label": "Katso tuote – Kokkiman",
+    "shop": "Kokkiman",
+    "network": "TradeTracker",
+    "programId": "22348",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kokkiman.com/product/26968/mahtava-3in1-donitsi--cupcake--ja-kakkutikkarikone",
+    "productTitle": "Donitsi-, cupcake- ja kakkutikkarikone",
+    "price": 69.9,
+    "titleOverride": "Donitsi-, cupcake- ja kakkutikkarikone",
+    "textOverride": "Vaihdettavilla paistolevyillä varustettu laite pienten leivonnaisten tekemiseen. Samalla koneella valmistuvat donitsit, cupcaket ja kakkutikkarit.",
+    "noteOverride": "Ainekset ja koristelut hankitaan erikseen. Kuumenevaa laitetta käyttää aikuinen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-ruoka-leivontapaja.jpg",
+    "imageAlt": "Donitsi-, cupcake- ja kakkutikkarikone",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-26968",
+    "campaignId": "22348",
+    "availability": "in_stock"
+  },
+  "ruoka-lisa-6": {
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F15378%2Fcole--mason-kivimortteli-18-cm",
+    "label": "Katso tuote – Kokkiman",
+    "shop": "Kokkiman",
+    "network": "TradeTracker",
+    "programId": "22348",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kokkiman.com/product/15378/cole--mason-kivimortteli-18-cm",
+    "productTitle": "Cole & Mason -graniittimortteli, 18 cm",
+    "price": 64.9,
+    "titleOverride": "Cole & Mason -graniittimortteli, 18 cm",
+    "textOverride": "Musta graniittimortteli mausteiden ja yrttien hienontamiseen. Kunnollisen kokoinen kulho sopii kotikokille, joka tekee mausteseokset itse.",
+    "noteOverride": "18 cm mortteli on painava keittiöväline; valitse sille tukeva käyttöpaikka.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "ystava"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-ruoka-lisa-6.jpg",
+    "imageAlt": "Cole & Mason -graniittimortteli, 18 cm",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-15378",
+    "campaignId": "22348",
+    "availability": "in_stock"
+  },
+  "ruoka-premium-1": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3437643&fid=2143&url=https://www.proshop.fi/Muut-pienet-keittioekoneet/Ninja-DZ400EU-fryer/3437643",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Muut-pienet-keittioekoneet/Ninja-DZ400EU-fryer/3437643",
+    "productTitle": "Ninja DZ400EU -airfryer, 9,5 l",
+    "price": 199.76,
+    "titleOverride": "Ninja DZ400EU -airfryer, 9,5 l",
+    "textOverride": "Kahdella korilla varustettu kuumailmakeitin kotikokille. Koreissa voi valmistaa eri ruokia ja sovittaa niiden valmistumisen samaan aikaan.",
+    "noteOverride": "Tarkista, että keittiössä on tilaa 9,5 litran laitteelle.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-ruoka-premium-1.jpg",
+    "imageAlt": "Ninja DZ400EU -airfryer, 9,5 l",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3437643",
+    "availability": "in_stock"
+  },
+  "ruoka-premium-2": {
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F28579%2Ffiskars-norden-valurautapata-ovaali-5-l",
+    "label": "Katso tuote – Kokkiman",
+    "shop": "Kokkiman",
+    "network": "TradeTracker",
+    "programId": "22348",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kokkiman.com/product/28579/fiskars-norden-valurautapata-ovaali-5-l",
+    "productTitle": "Fiskars Norden -valurautapata, 5 l",
+    "price": 249,
+    "titleOverride": "Fiskars Norden -valurautapata, 5 l",
+    "textOverride": "Ovaali kannellinen valurautapata haudutettaville ruoille. Viiden litran pata sopii kaikille liesityypeille, myös induktiolle, sekä uuniin.",
+    "noteOverride": "Irrota puinen alusta ennen uuniin laittoa. Padalle suositellaan käsinpesua.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-ruoka-premium-2.jpg",
+    "imageAlt": "Fiskars Norden -valurautapata, 5 l",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-28579",
+    "campaignId": "22348",
+    "availability": "in_stock"
+  },
+  "kahvi-2": {
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=BiaPressSmartB&fid=2378&url=https://www.kahvikaveri.fi/p/ranskalainen-kahvinkeitin-bialetti-smart-black-1-l/",
+    "label": "Katso tuote – Kahvikaveri",
+    "shop": "Kahvikaveri",
+    "network": "Adtraction",
+    "programId": "1893886424",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kahvikaveri.fi/p/ranskalainen-kahvinkeitin-bialetti-smart-black-1-l/",
+    "productTitle": "Bialetti Smart Black -pressopannu, 1 l",
+    "price": 39.9,
+    "titleOverride": "Bialetti Smart Black -pressopannu, 1 l",
+    "textOverride": "Litrainen musta pressopannu kahvin valmistamiseen ilman sähköistä kahvinkeitintä. Lasinen pannu sopii saajalle, joka pitää rauhallisesta kahvihetkestä.",
+    "noteOverride": "Jauhettu kahvi hankitaan erikseen. Pannua käytetään kuuman veden kanssa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kahvi-2.jpg",
+    "imageAlt": "Bialetti Smart Black -pressopannu, 1 l",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "BiaPressSmartB",
+    "availability": "in_stock"
+  },
+  "kahvi-kuppipaja": {
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=FelMatchaWh-Set&fid=2378&url=https://www.kahvikaveri.fi/p/fellow-matte-white-matcha-teesetti/",
+    "label": "Katso tuote – Kahvikaveri",
+    "shop": "Kahvikaveri",
+    "network": "Adtraction",
+    "programId": "1893886424",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kahvikaveri.fi/p/fellow-matte-white-matcha-teesetti/",
+    "productTitle": "Fellow-matchavälineet, Matte White",
+    "price": 95.99,
+    "titleOverride": "Fellow-matchavälineet, Matte White",
+    "textOverride": "Kuuden osan välinepakkaus matchan valmistukseen. Mukana ovat kulho, bambuvispilä, vispiläteline, mittalusikka, siivilä ja tarjotin.",
+    "noteOverride": "Matchajauhe hankitaan erikseen. Lahja sisältää välineet, ei teetä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kahvi-kuppipaja.jpg",
+    "imageAlt": "Fellow-matchavälineet, Matte White",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "FelMatchaWh-Set",
+    "availability": "in_stock"
+  },
+  "kahvi-keramiikka": {
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=CHEMclassic3cup&fid=2378&url=https://www.kahvikaveri.fi/p/kahvinkeitin-chemex-classic-3-kuppia/",
+    "label": "Katso tuote – Kahvikaveri",
+    "shop": "Kahvikaveri",
+    "network": "Adtraction",
+    "programId": "1893886424",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kahvikaveri.fi/p/kahvinkeitin-chemex-classic-3-kuppia/",
+    "productTitle": "Chemex Classic -kahvinkeitin, 3 kupille",
+    "price": 41.99,
+    "titleOverride": "Chemex Classic -kahvinkeitin, 3 kupille",
+    "textOverride": "Lasinen 450 millilitran Chemex suodatinkahvin käsin valmistamiseen. Sopii kahviharrastajalle, joka nauttii pienen pannullisen tekemisestä rauhassa.",
+    "noteOverride": "Kahvi ja sopivat Chemex-suodatinpaperit hankitaan erikseen. Ei sähkökäyttöinen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kahvi-keramiikka.jpg",
+    "imageAlt": "Chemex Classic -kahvinkeitin, 3 kupille",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "CHEMclassic3cup",
+    "availability": "in_stock"
+  },
+  "kahvi-lisa-1": {
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=Travel-N60&fid=2378&url=https://www.kahvikaveri.fi/p/teelajitelma-acorus-travel-60-kpl/",
+    "label": "Katso tuote – Kahvikaveri",
+    "shop": "Kahvikaveri",
+    "network": "Adtraction",
+    "programId": "1893886424",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.kahvikaveri.fi/p/teelajitelma-acorus-travel-60-kpl/",
+    "productTitle": "ACORUS Travel -teelajitelma, 60 pussia",
+    "price": 10.99,
+    "titleOverride": "ACORUS Travel -teelajitelma, 60 pussia",
+    "textOverride": "Kuusi teetä ja hauduketta samassa rasiassa, kymmenen pussia kutakin. Lajitelmasta saa vaihtelua työpäivän taukoihin ja koti-iltoihin.",
+    "noteOverride": "Mukana on sekä teetä että yrttihaudukkeita. Kaikki maut eivät ole kofeiinittomia.",
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "tyokaveri",
+      "ystava",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kahvi-lisa-1.jpg",
+    "imageAlt": "ACORUS Travel -teelajitelma, 60 pussia",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "Travel-N60",
+    "availability": "in_stock"
+  },
+  "puutarha-5": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F8972%2Foma-kaktus-kasvatuspaketti",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/8972/oma-kaktus-kasvatuspaketti",
+    "productTitle": "Oma kaktus -kasvatuspaketti",
+    "price": 21.9,
+    "titleOverride": "Oma kaktus -kasvatuspaketti",
+    "textOverride": "Viisi kaktuksen siemenlajiketta ja kasvatusvälineet pienessä paketissa. Lahja sopii kasvattajalle, joka seuraa mielellään kasvin hidasta alkuvaihetta.",
+    "noteOverride": "Pakkauksessa on viisi ruukkua, kasvualusta ja nimikyltit. Valmiita kaktuksia ei ole mukana.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava",
+      "tyokaveri"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-5.jpg",
+    "imageAlt": "Oma kaktus -kasvatuspaketti",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-8972",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "puutarha-7": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3348826&fid=2143&url=https://www.proshop.fi/Puutarhan-kastelu/Gardena-AquaBloom-Set-L/3348826",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Puutarhan-kastelu/Gardena-AquaBloom-Set-L/3348826",
+    "productTitle": "Gardena AquaBloom L -kastelusetti",
+    "price": 160.05,
+    "titleOverride": "Gardena AquaBloom L -kastelusetti",
+    "textOverride": "Aurinkopaneelilla toimiva kastelusetti parvekkeen, terassin tai kasvulavan kasveille. Valittavana on 14 kasteluohjelmaa.",
+    "noteOverride": "Varmista ennen ostoa, että kastelupisteet ja letkujen mitat sopivat saajan kasveille.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-7.jpg",
+    "imageAlt": "Gardena AquaBloom L -kastelusetti",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3348826",
+    "giftFamily": "garden-automatic-watering",
+    "availability": "in_stock"
+  },
+  "puutarha-kasvatussetti": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F11008%2Fkasvien-kasvatussetti-insinoorille%3Fvariation_id%3D9507",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/11008/kasvien-kasvatussetti-insinoorille?variation_id=9507",
+    "productTitle": "Basilikan, tomaatin ja rucolan kasvatussetti",
+    "price": 22.9,
+    "titleOverride": "Basilikan, tomaatin ja rucolan kasvatussetti",
+    "textOverride": "Siemeniä ja geelimäinen kasvualusta pienimuotoiseen kasvatuskokeiluun. Mukana tulevat ruukut, geelin valmistusaineet ja ravinnepelletit.",
+    "noteOverride": "Valitse tuotesivulta vaihtoehto ”Basilika, tomaatti ja rucola”. Siemenet tarvitsevat hoitoa ja sopivat kasvuolot.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava",
+      "tyokaveri"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-kasvatussetti.jpg",
+    "imageAlt": "Basilikan, tomaatin ja rucolan kasvatussetti",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-11008-9507",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "puutarha-lisa-0": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25401%2Fmonivuotiset-taimikyltit-kasvimaalle",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/25401/monivuotiset-taimikyltit-kasvimaalle",
+    "productTitle": "Liitutaulupintaiset taimikyltit, 12 kpl",
+    "price": 7.9,
+    "titleOverride": "Liitutaulupintaiset taimikyltit, 12 kpl",
+    "textOverride": "Koivuiset taimikyltit auttavat muistamaan, mitä ruukkuun tai kasvimaalle tuli kylvettyä. Pakkauksessa on 12 kylttiä ja liitu.",
+    "noteOverride": "Kasvit ja siemenet eivät sisälly pakkaukseen. Kyltit voi kirjoittaa uudelleen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "tyokaveri",
+      "lapsi"
+    ],
+    "minAge": 8,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-lisa-0.jpg",
+    "imageAlt": "Liitutaulupintaiset taimikyltit, 12 kpl",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-25401",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "puutarha-lisa-3": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F6330%2Fjerikon-ruusu-ihmekasvi",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/6330/jerikon-ruusu-ihmekasvi",
+    "productTitle": "Jerikonruusu",
+    "price": 6.9,
+    "titleOverride": "Jerikonruusu",
+    "textOverride": "Kuivana kerälle vetäytyvä kasvi, joka avautuu vedessä. Pieni seurattava kasvi ikkunalaudalle tai kasveista kiinnostuneen työpöydälle.",
+    "noteOverride": "Lahja sisältää kasvin. Tarvitset sille sopivan astian ja vettä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "minAge": 8,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-lisa-3.jpg",
+    "imageAlt": "Jerikonruusu",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-6330",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "puutarha-lisa-4": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3033988&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/HORTUS-Kasvutunneli-400-cm/3033988",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Puutarhatyoekalut/HORTUS-Kasvutunneli-400-cm/3033988",
+    "productTitle": "HORTUS-kasvutunneli, 4 m",
+    "price": 10.73,
+    "titleOverride": "HORTUS-kasvutunneli, 4 m",
+    "textOverride": "Neljän metrin mittainen matala kasvutunneli kasvimaalle. Metallikaaret ja kuitukangas muodostavat suojan taimien päälle.",
+    "noteOverride": "Koko on noin 400 × 45 × 45 cm. Valitse saajalle, jolla on sopiva kasvupaikka.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "ystava"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-lisa-4.png",
+    "imageAlt": "HORTUS-kasvutunneli, 4 m",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3033988",
+    "availability": "in_stock"
+  },
+  "puutarha-lisa-6": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3075338&fid=2143&url=https://www.proshop.fi/Puutarhan-kastelu/Gardena-Lomakastelusetti/3075338",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Puutarhan-kastelu/Gardena-Lomakastelusetti/3075338",
+    "productTitle": "Gardena-lomakastelusetti",
+    "price": 109.43,
+    "titleOverride": "Gardena-lomakastelusetti",
+    "textOverride": "Pumppu, letkut ja 10,5 litran vesisäiliö ruukkukasvien kasteluun. Setti on tarkoitettu enintään 36 kasvin kastelun järjestämiseen.",
+    "noteOverride": "Setti tarvitsee sähköä. Kastelu kannattaa kokeilla kasveille sopivaksi ennen poissaoloa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 18,
+    "modeOverride": null,
+    "image": "/gift-placeholder-puutarha-lisa-6.jpg",
+    "imageAlt": "Gardena-lomakastelusetti",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3075338",
+    "giftFamily": "garden-automatic-watering",
+    "availability": "in_stock"
+  },
+  "koti-0": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F30375%2Finnovagoods-magla-laavalamppu-vihrea",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/30375/innovagoods-magla-laavalamppu-vihrea",
+    "productTitle": "InnovaGoods Magla -laavalamppu, vihreä",
+    "price": 18.9,
+    "titleOverride": "InnovaGoods Magla -laavalamppu, vihreä",
+    "textOverride": "Vihreä 34 cm korkea laavalamppu tuo liikkuvaa valoa huoneeseen. Koristelamppu sopii tunnelmavaloista pitävälle.",
+    "noteOverride": "Lamppu lämpenee käytössä. Aseta se vakaalle pinnalle ja noudata käyttöohjetta.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-koti-0.jpg",
+    "imageAlt": "InnovaGoods Magla -laavalamppu, vihreä",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-30375",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "koti-lisa-5": {
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=57009825972611&fid=1071&url=https://www.finlayson.fi/products/puutarhajuhla-satiinipussilakanasetti",
+    "label": "Katso tuote – Finlayson",
+    "shop": "Finlayson",
+    "network": "Adtraction",
+    "programId": "1712983670",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.finlayson.fi/products/puutarhajuhla-satiinipussilakanasetti",
+    "productTitle": "Finlayson Puutarhajuhla -satiinipussilakanasetti",
+    "price": 96.95,
+    "titleOverride": "Finlayson Puutarhajuhla -satiinipussilakanasetti",
+    "textOverride": "Petroolin ja keltaisen sävyinen puuvillasatiininen setti kukkakuosien ystävälle. Mukana ovat 150 × 210 cm pussilakana ja 50 × 60 cm tyynyliina.",
+    "noteOverride": "Tarkista peiton ja tyynyn koko. Peitto ja tyyny eivät sisälly settiin.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "kumppani"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-koti-lisa-5.jpg",
+    "imageAlt": "Finlayson Puutarhajuhla -satiinipussilakanasetti",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "57009825972611",
+    "availability": "in_stock"
+  },
+  "lemmikit-2": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3288440&fid=2143&url=https://www.proshop.fi/Kissat/Catit-Vesper-Tunnel-Graa-68x97x28-cm/3288440",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Kissat/Catit-Vesper-Tunnel-Graa-68x97x28-cm/3288440",
+    "productTitle": "Catit Vesper -leikkitunneli kissalle",
+    "price": 30.63,
+    "titleOverride": "Catit Vesper -leikkitunneli kissalle",
+    "textOverride": "Harmaa koottava leikkitunneli, jossa on irrotettava makuutyyny ja pallolelu. Lahja kissanomistajalle, joka haluaa kotiin uuden piilon lemmikille.",
+    "noteOverride": "Koko noin 68 × 97 × 28 cm. Tilattavissa toimittajalta; kaupan toimitusarvio on 5–9 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "vanhempi"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-lemmikit-2.jpg",
+    "imageAlt": "Catit Vesper -leikkitunneli kissalle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3288440",
+    "availability": "supplier_orderable"
+  },
+  "lemmikit-harrastus": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3043557&fid=2143&url=https://www.proshop.fi/Koirat/Trixie-Fun-Agility-basic-tunnel-oe-60-cm5-m-Sininen/3043557",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Koirat/Trixie-Fun-Agility-basic-tunnel-oe-60-cm5-m-Sininen/3043557",
+    "productTitle": "Trixie Fun Agility -tunneli, 5 m",
+    "price": 68,
+    "titleOverride": "Trixie Fun Agility -tunneli, 5 m",
+    "textOverride": "Viisimetrinen harjoittelutunneli koiran kanssa tekemiseen. Sinisen tunnelin halkaisija on 60 cm, ja mukana tulee kuljetuslaukku.",
+    "noteOverride": "Varmista harjoittelutila. Tilattavissa toimittajalta; kaupan toimitusarvio on 5–9 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-lemmikit-harrastus.jpg",
+    "imageAlt": "Trixie Fun Agility -tunneli, 5 m",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3043557",
+    "availability": "supplier_orderable"
+  },
+  "lemmikit-lisa-0": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3043573&fid=2143&url=https://www.proshop.fi/Koirat/Trixie-Dog-Activity-Flip-Board-Strategy-Game-23cm/3043573",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Koirat/Trixie-Dog-Activity-Flip-Board-Strategy-Game-23cm/3043573",
+    "productTitle": "Trixie Flip Board -aktivointipeli koiralle",
+    "price": 11.67,
+    "titleOverride": "Trixie Flip Board -aktivointipeli koiralle",
+    "textOverride": "Pienen koiran aktivointilauta, jonka kansien ja liukuvien osien alle piilotetaan nameja. Lahja yhteisiin harjoitteluhetkiin lemmikin kanssa.",
+    "noteOverride": "Lauta on 23 cm leveä. Herkut hankitaan erikseen ja peliä käytetään valvotusti.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "tyokaveri"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-lemmikit-lisa-0.jpg",
+    "imageAlt": "Trixie Flip Board -aktivointipeli koiralle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3043573",
+    "availability": "in_stock"
+  },
+  "musiikki-0": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3401205&fid=2143&url=https://www.proshop.fi/Musiikki-instumentit-DJ-laitteet/Suzuki-Harpmaster-MR-200-Harmonica-in-key-C/3401205",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Musiikki-instumentit-DJ-laitteet/Suzuki-Harpmaster-MR-200-Harmonica-in-key-C/3401205",
+    "productTitle": "Suzuki Harpmaster -huuliharppu C-vireessä",
+    "price": 28.87,
+    "titleOverride": "Suzuki Harpmaster -huuliharppu C-vireessä",
+    "textOverride": "Kymmenreikäinen huuliharppu ensimmäisten melodioiden tai tuttujen blueskuvioiden harjoitteluun. Mukana tulee säilytyskotelo.",
+    "noteOverride": "C-vireinen diatoninen malli. Tilattavissa tukkurilta; kaupan toimitusarvio on 8–12 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 10,
+    "modeOverride": null,
+    "image": "/gift-placeholder-musiikki-0.jpg",
+    "imageAlt": "Suzuki Harpmaster -huuliharppu C-vireessä",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3401205",
+    "giftFamily": "music-harmonica",
+    "availability": "supplier_orderable"
+  },
+  "musiikki-3": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25241%2Frakenna-oma-ukulele",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/25241/rakenna-oma-ukulele",
+    "productTitle": "Ukulele koottavaksi omin käsin",
+    "price": 39.9,
+    "titleOverride": "Ukulele koottavaksi omin käsin",
+    "textOverride": "Rakennussarjasta syntyy oma ukulele. Puupinnan voi jättää sellaiseksi tai koristella saajan maun mukaan.",
+    "noteOverride": "Pakkaus sisältää soittimen puuosat ja kielet. Soitin kootaan itse; mahdolliset koristelumaalit hankitaan erikseen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-musiikki-3.webp",
+    "imageAlt": "Ukulele koottavaksi omin käsin",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-25241",
+    "campaignId": "13482",
+    "giftFamily": "music-build-ukulele",
+    "availability": "in_stock"
+  },
+  "musiikki-5": {
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28868%2Ftactic-tiskijukka-leffamusaa-lautapeli",
+    "label": "Katso tuote – Lelufantti",
+    "shop": "Lelufantti",
+    "network": "TradeTracker",
+    "programId": "13367",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lelufantti.com/product/28868/tactic-tiskijukka-leffamusaa-lautapeli",
+    "productTitle": "Tiskijukka Leffamusaa -musiikkipeli",
+    "price": 8.9,
+    "titleOverride": "Tiskijukka Leffamusaa -musiikkipeli",
+    "textOverride": "Elokuvamusiikista pitävän peli-iltaan: yksi soittaa kuvaukseen sopivan kappaleen ja muut yrittävät tunnistaa sen. Peli sopii 2–8 pelaajalle.",
+    "noteOverride": "Ikäsuositus 10+. Peliaika noin 20 minuuttia tai enemmän. Varaa pelihetkeen myös tapa soittaa musiikkia.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 10,
+    "modeOverride": null,
+    "image": "/gift-placeholder-musiikki-5.webp",
+    "imageAlt": "Tiskijukka Leffamusaa -musiikkipeli",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-28868",
+    "campaignId": "13367",
+    "giftFamily": "music-movie-party-game",
+    "availability": "in_stock"
+  },
+  "musiikki-7": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3333030&fid=2143&url=https://www.proshop.fi/Levysoitin/Audio-Technica-AT-LP60X-Taeysin-automaattinen-Hihnaveto-Levysoitin-musta/3333030",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Levysoitin/Audio-Technica-AT-LP60X-Taeysin-automaattinen-Hihnaveto-Levysoitin-musta/3333030",
+    "productTitle": "Audio-Technica AT-LP60X -levysoitin",
+    "price": 169,
+    "titleOverride": "Audio-Technica AT-LP60X -levysoitin",
+    "textOverride": "Täysautomaattinen levysoitin saajalle, joka haluaa kuunnella vinyylejä kotona. Sisäinen esivahvistin helpottaa liittämistä olemassa olevaan äänentoistoon.",
+    "noteOverride": "Kaiuttimet eivät sisälly hintaan. Tarkista saajan äänentoiston liitännät. Tilattavissa tukkurilta; arvio 5–9 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 14,
+    "modeOverride": null,
+    "image": "/gift-placeholder-musiikki-7.webp",
+    "imageAlt": "Audio-Technica AT-LP60X -levysoitin",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3333030",
+    "giftFamily": "music-vinyl-player",
+    "availability": "supplier_orderable"
+  },
+  "musiikki-lisa-3": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3302923&fid=2143&url=https://www.proshop.fi/LEGO/LEGO-Creator-31172-Levysoitin-ja-kukkia/3302923",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/LEGO/LEGO-Creator-31172-Levysoitin-ja-kukkia/3302923",
+    "productTitle": "LEGO-levysoitin musiikinharrastajan hyllyyn",
+    "price": 27.99,
+    "titleOverride": "LEGO-levysoitin musiikinharrastajan hyllyyn",
+    "textOverride": "LEGO Creator 31172 Levysoitin ja kukkia yhdistää musiikkiaiheen ja rakentelun. Valmis pienoismalli sopii levyhyllyn koristeeksi.",
+    "noteOverride": "Rakennussarja on 8 vuotta täyttäneille. Kyseessä on koristeellinen pienoismalli, joka ei soita levyjä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini",
+      "ystava"
+    ],
+    "minAge": 8,
+    "modeOverride": null,
+    "image": "/gift-placeholder-musiikki-lisa-3.jpg",
+    "imageAlt": "LEGO-levysoitin musiikinharrastajan hyllyyn",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3302923",
+    "giftFamily": "music-lego-display",
+    "availability": "in_stock"
+  },
+  "musiikki-premium-1": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3355198&fid=2143&url=https://www.proshop.fi/Levysoitin/Hercules-DJ-Control-Mix-Ultra-Levysoitin/3355198",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Levysoitin/Hercules-DJ-Control-Mix-Ultra-Levysoitin/3355198",
+    "productTitle": "Hercules DJControl Mix Ultra -DJ-ohjain",
+    "price": 193.15,
+    "titleOverride": "Hercules DJControl Mix Ultra -DJ-ohjain",
+    "textOverride": "Kompakti DJ-ohjain omien miksausten harjoitteluun puhelimella tai tabletilla. Kaksi virtuaalista soitinpuolta ja miksaussäätimet tuovat kokeiluun käsituntuman.",
+    "noteOverride": "Tarvitsee yhteensopivan iOS- tai Android-laitteen ja djay-sovelluksen. Tarkista laitevaatimukset; musiikkipalvelun tilaus voi maksaa erikseen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 14,
+    "modeOverride": null,
+    "image": "/gift-placeholder-musiikki-premium-1.webp",
+    "imageAlt": "Hercules DJControl Mix Ultra -DJ-ohjain",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3355198",
+    "giftFamily": "music-dj-controller",
+    "availability": "in_stock"
+  },
+  "kirjat-3": {
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=63413488845187&fid=1071&url=https://www.finlayson.fi/products/elainten-saaren-tutkimusretket-ahnastuksen-kukistus-kirja",
+    "label": "Katso tuote – Finlayson",
+    "shop": "Finlayson",
+    "network": "Adtraction",
+    "programId": "1712983670",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.finlayson.fi/products/elainten-saaren-tutkimusretket-ahnastuksen-kukistus-kirja",
+    "productTitle": "Eläinten saaren tutkimusretket -lastenkirja",
+    "price": 27.95,
+    "titleOverride": "Eläinten saaren tutkimusretket -lastenkirja",
+    "textOverride": "Ahnastuksen kukistus vie lukijan tunturipöllö Paavon ja muiden eläinten tutkimusretkelle. Luontoaiheinen tarina sopii yhteiseen lukuhetkeen.",
+    "noteOverride": "Painettu lastenkirja. Finlaysonin ja Korkeasaaren yhteistyössä tehty tarina käsittelee luonnon muuttumista eläinhahmojen kautta.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "minAge": 5,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kirjat-3.webp",
+    "imageAlt": "Eläinten saaren tutkimusretket -lastenkirja",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "63413488845187",
+    "giftFamily": "books-child-nature-story",
+    "availability": "in_stock"
+  },
+  "kirjat-5": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3332517&fid=2143&url=https://www.proshop.fi/Fanituotteet/Nemesis-Now-Harry-Potter-Dobby-Bookend/3332517",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Fanituotteet/Nemesis-Now-Harry-Potter-Dobby-Bookend/3332517",
+    "productTitle": "Dobby-kirjatuki Harry Potter -hyllyyn",
+    "price": 63.65,
+    "titleOverride": "Dobby-kirjatuki Harry Potter -hyllyyn",
+    "textOverride": "Dobbyn hahmoinen kirjatuki pitää luettavaa esillä ja tuo Tylypahkan tunnelmaa hyllyyn. Valinta saajalle, jonka lempitarinoihin Harry Potter kuuluu.",
+    "noteOverride": "Pakkaus sisältää yhden kirjatuen. Tilattavissa tukkurilta; kaupan toimitusarvio on 7–11 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kirjat-5.webp",
+    "imageAlt": "Dobby-kirjatuki Harry Potter -hyllyyn",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3332517",
+    "giftFamily": "books-potter-bookend",
+    "availability": "supplier_orderable"
+  },
+  "kirjat-6": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27954%2Fnakymaton-kirjahylly",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/27954/nakymaton-kirjahylly",
+    "productTitle": "Näkymätön hylly lempikirjoille",
+    "price": 19.9,
+    "titleOverride": "Näkymätön hylly lempikirjoille",
+    "textOverride": "Seinään kiinnitettävä kirjahylly jää alimman kirjan sisään piiloon. Kirjapino näyttää leijuvan seinällä ja tekee lempiteoksista osan sisustusta.",
+    "noteOverride": "Kirjat eivät sisälly hintaan. Varmista seinään sopiva kiinnitys ja hyllyn mitat ennen hankintaa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kirjat-6.webp",
+    "imageAlt": "Näkymätön hylly lempikirjoille",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-27954",
+    "campaignId": "13482",
+    "giftFamily": "books-invisible-wall-shelf",
+    "availability": "in_stock"
+  },
+  "kirjat-lisa-0": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29304%2Fliiskattu-kisu-kirjanmerkki",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/29304/liiskattu-kisu-kirjanmerkki",
+    "productTitle": "Kissa kirjan väliin: Liiskattu Kisu -kirjanmerkki",
+    "price": 17.9,
+    "titleOverride": "Kissa kirjan väliin: Liiskattu Kisu -kirjanmerkki",
+    "textOverride": "Kissamainen kirjanmerkki jää odottamaan seuraavaa lukukertaa sivujen väliin. Pieni lahja lukijalle, joka pitää eläimistä ja lempeästä hassuttelusta.",
+    "noteOverride": "PVC-muovinen kirjanmerkki. Sopii pienenä muistamisena tai saajan toivoman kirjan rinnalle.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "lapsi"
+    ],
+    "minAge": 6,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kirjat-lisa-0.webp",
+    "imageAlt": "Kissa kirjan väliin: Liiskattu Kisu -kirjanmerkki",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-29304",
+    "campaignId": "13482",
+    "giftFamily": "books-cat-bookmark",
+    "availability": "in_stock"
+  },
+  "kirjat-lisa-5": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3138920&fid=2143&url=https://www.proshop.fi/Vihkot-Lomakkeet-Muistikirjat/Moleskine-Muistikirja-taskukoko/3138920",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Vihkot-Lomakkeet-Muistikirjat/Moleskine-Muistikirja-taskukoko/3138920",
+    "productTitle": "Kolme Moleskine-vihkoa omille tarinoille",
+    "price": 13.43,
+    "titleOverride": "Kolme Moleskine-vihkoa omille tarinoille",
+    "textOverride": "Taskukokoiset Cahier-vihkot kulkevat mukana, kun mieleen tulee tarinan alku, repliikki tai lukuvinkki. Kolmen vihkon paketista voi varata kullekin oman aiheen.",
+    "noteOverride": "Pakkaus sisältää kolme 9 × 14 cm:n vihkoa, joissa on 64 sivua kussakin.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 10,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kirjat-lisa-5.jpg",
+    "imageAlt": "Kolme Moleskine-vihkoa omille tarinoille",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3138920",
+    "giftFamily": "books-writing-notebooks",
+    "availability": "in_stock"
+  },
+  "kirjat-lisa-6": {
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28839%2Foppiilo--porahtiko-peppusi-karhu-aanikirja",
+    "label": "Katso tuote – Lelufantti",
+    "shop": "Lelufantti",
+    "network": "TradeTracker",
+    "programId": "13367",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lelufantti.com/product/28839/oppiilo--porahtiko-peppusi-karhu-aanikirja",
+    "productTitle": "Pörähtikö peppusi, karhu? -ääninappikirja",
+    "price": 10.9,
+    "titleOverride": "Pörähtikö peppusi, karhu? -ääninappikirja",
+    "textOverride": "Painetun kirjan napit, eläinhahmot ja riimit tuovat ääniä taaperon lukuhetkeen. Hauska yhdessä tutkittava kirja perheen pienimmälle.",
+    "noteOverride": "Fyysinen ääninapeilla varustettu kirja. Pakkauksen ikäsuositus on 1–3 vuotta; ääniä tutkitaan yhdessä aikuisen kanssa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "minAge": 1,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kirjat-lisa-6.webp",
+    "imageAlt": "Pörähtikö peppusi, karhu? -ääninappikirja",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-28839",
+    "campaignId": "13367",
+    "giftFamily": "books-toddler-sound-book",
+    "availability": "in_stock"
+  },
+  "korut-0": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28479%2Fgalaksi-rannekoru",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/28479/galaksi-rannekoru",
+    "productTitle": "Galaksi-rannekoru kivien ja avaruuden ystävälle",
+    "price": 14.9,
+    "titleOverride": "Galaksi-rannekoru kivien ja avaruuden ystävälle",
+    "textOverride": "Luonnonkivihelmistä koottu rannekoru tuo aurinkokunnan värit ranteeseen. Pieni asuste saajalle, joka pitää kivien sävyistä ja avaruusaiheista.",
+    "noteOverride": "Helmien sävyt vaihtelevat luonnonkivissä. Tarkista rannekorun sopivuus ja materiaalit saajan mieltymysten mukaan.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-korut-0.webp",
+    "imageAlt": "Galaksi-rannekoru kivien ja avaruuden ystävälle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-28479",
+    "campaignId": "13482",
+    "giftFamily": "jewelry-natural-stone-bracelet",
+    "availability": "in_stock"
+  },
+  "korut-7": {
+    "url": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=&u=%2Fproducts%2Fkide-korvakoru",
+    "label": "Katso tuote – Havu Watches",
+    "shop": "Havu Watches",
+    "network": "TradeTracker",
+    "programId": "35259",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.havuwatches.com/products/kide-korvakoru",
+    "productTitle": "HAVU Kide -korvakorut koivusta ja hopeasta",
+    "price": 37,
+    "titleOverride": "HAVU Kide -korvakorut koivusta ja hopeasta",
+    "textOverride": "Näyttävä geometrinen kuvio on leikattu vaaleasta suomalaisesta koivuvanerista. Sterlinghopeiset metalliosat viimeistelevät Suomessa valmistetut korvakorut.",
+    "noteOverride": "Tarvitsevat korvalävistykset. Korujen koko on noin 5,4 × 5,1 cm, joten tarkista saajan mieltymys näyttäviin koruihin.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-korut-7.jpg",
+    "imageAlt": "HAVU Kide -korvakorut koivusta ja hopeasta",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "10056",
+    "campaignId": "35259",
+    "giftFamily": "jewelry-wood-statement-earrings",
+    "availability": "in_stock"
+  },
+  "korut-sydan": {
+    "url": "https://at.ivalo.com/t/t?a=2052140535&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fivalo.com%2Ffi%2Fproducts%2Fgabriel-earcuff-korvakoru-kullanvarinen",
+    "label": "Katso tuote – Ivalo",
+    "shop": "Ivalo",
+    "network": "Adtraction",
+    "programId": "2052140531",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://ivalo.com/fi/products/gabriel-earcuff-korvakoru-kullanvarinen",
+    "productTitle": "Gabriel-korvamansetti ilman lävistystä",
+    "price": 72,
+    "titleOverride": "Gabriel-korvamansetti ilman lävistystä",
+    "textOverride": "April Pleasen Gabriel tuo korvaan kahden renkaan muodon ilman korvareikää. Kullattu messinkikoru sopii saajalle, joka haluaa kokeilla korvakorutyyliä ilman lävistystä.",
+    "noteOverride": "Hinta koskee yhtä korvamansettia. Materiaali on messinkiä, jonka pinnassa on 18 karaatin kultaus.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-korut-sydan.webp",
+    "imageAlt": "Gabriel-korvamansetti ilman lävistystä",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "APRIL-GABRI-3-NON-PO",
+    "giftFamily": "jewelry-nonpiercing-earcuff",
+    "availability": "in_stock"
+  },
+  "korut-kaiverrus": {
+    "url": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=&u=%2Fproducts%2Faava-38mm",
+    "label": "Katso tuote – Havu Watches",
+    "shop": "Havu Watches",
+    "network": "TradeTracker",
+    "programId": "35259",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.havuwatches.com/products/aava-38mm",
+    "productTitle": "HAVU Aava -rannekello, 38 mm",
+    "price": 177,
+    "titleOverride": "HAVU Aava -rannekello, 38 mm",
+    "textOverride": "Visakoivuinen kellotaulu ja pähkinäpuinen ranneke tekevät Aavasta puun sävyistä pitävän arkikellon. Mallissa on sveitsiläinen kvartsikoneisto.",
+    "noteOverride": "Kellotaulun leveys on 38 mm. Varmista rannekkeen sopivuus ja se, että saaja pitää perinteisestä viisarikellosta.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-korut-kaiverrus.webp",
+    "imageAlt": "HAVU Aava -rannekello, 38 mm",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "10044",
+    "campaignId": "35259",
+    "giftFamily": "jewelry-wood-quartz-watch",
+    "availability": "in_stock"
+  },
+  "korut-lisa-3": {
+    "url": "https://at.ivalo.com/t/t?a=2052140535&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fivalo.com%2Ffi%2Fproducts%2Falban-sormus-emerald",
+    "label": "Katso tuote – Ivalo",
+    "shop": "Ivalo",
+    "network": "Adtraction",
+    "programId": "2052140531",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://ivalo.com/fi/products/alban-sormus-emerald",
+    "productTitle": "Alban-sormus vihreällä kristallilla",
+    "price": 49,
+    "titleOverride": "Alban-sormus vihreällä kristallilla",
+    "textOverride": "April Pleasen sirossa Alban-sormuksessa vihreä kristalli yhdistyy ketjumaiseen muotoon. Kullattu messinki tuo lämpimän sävyn pieneen arkikoruun.",
+    "noteOverride": "Valitse sormuskoko 50–51, 52–53, 54–55 tai 56–57. Kivi on kristalli; materiaali on 18 karaatin kullattua messinkiä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-korut-lisa-3.webp",
+    "imageAlt": "Alban-sormus vihreällä kristallilla",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "50ALB-4-EMER-PO",
+    "giftFamily": "jewelry-green-crystal-ring",
+    "availability": "in_stock"
+  },
+  "korut-lisa-4": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3313857&fid=2143&url=https://www.proshop.fi/Sisustus/Kikkerland-Bonsai-Jewelry-Tree/3313857",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Sisustus/Kikkerland-Bonsai-Jewelry-Tree/3313857",
+    "productTitle": "Bonsai-korupuu päivittäin käytetyille koruille",
+    "price": 16.3,
+    "titleOverride": "Bonsai-korupuu päivittäin käytetyille koruille",
+    "textOverride": "Kikkerlandin puunmuotoinen teline pitää sormukset ja muut pienet korut näkyvillä. Käytännöllinen lahja saajalle, jolla on jo omat lempikorunsa.",
+    "noteOverride": "Korut eivät sisälly hintaan. Tilattavissa tukkurilta; kaupan toimitusarvio on 7–11 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-korut-lisa-4.webp",
+    "imageAlt": "Bonsai-korupuu päivittäin käytetyille koruille",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3313857",
+    "giftFamily": "jewelry-bonsai-display-stand",
+    "availability": "supplier_orderable"
+  },
+  "pelaaminen-1": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3439076&fid=2143&url=https://www.proshop.fi/Lisaevarusteet-hiirelle-ja-naeppaeimistoelle/Deltaco-keyboard-and-mouse-pad-size-XL/3439076",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Lisaevarusteet-hiirelle-ja-naeppaeimistoelle/Deltaco-keyboard-and-mouse-pad-size-XL/3439076",
+    "productTitle": "XL-kokoinen alusta pelihiirelle ja näppäimistölle",
+    "price": 20.44,
+    "titleOverride": "XL-kokoinen alusta pelihiirelle ja näppäimistölle",
+    "textOverride": "Deltacon 90 × 40 cm:n alusta kokoaa hiiren ja näppäimistön samalle kangaspinnalle. Laaja hiirimatto sopii saajalle, joka kaipaa lisää liikkumatilaa pelipöydälle.",
+    "noteOverride": "Mittaa pöydän vapaa tila ennen ostoa. Tilattavissa tukkurilta; kaupan toimitusarvio on 5–9 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "lapsi"
+    ],
+    "minAge": 8,
+    "modeOverride": null,
+    "image": "/gift-placeholder-pelaaminen-1.webp",
+    "imageAlt": "XL-kokoinen alusta pelihiirelle ja näppäimistölle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3439076",
+    "giftFamily": "gaming-large-desk-mat",
+    "availability": "supplier_orderable"
+  },
+  "pelaaminen-3": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3112642&fid=2143&url=https://www.proshop.fi/Pelit-lisaevarusteet/Cable-Guys-Boba-Fett-Book-of-Boba-Fett-Puhelin-and-Controller-Holder-Miscellaneous-Lisaevarusteet-pelikonsoleille/3112642",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Pelit-lisaevarusteet/Cable-Guys-Boba-Fett-Book-of-Boba-Fett-Puhelin-and-Controller-Holder-Miscellaneous-Lisaevarusteet-pelikonsoleille/3112642",
+    "productTitle": "Boba Fett -teline peliohjaimelle",
+    "price": 16.03,
+    "titleOverride": "Boba Fett -teline peliohjaimelle",
+    "textOverride": "Cable Guys -hahmo pitää peliohjaimen tai puhelimen paikallaan pelitauon ajan. Star Wars -aiheinen lahja tuo saajan suosikkimaailmaa pelipöydälle.",
+    "noteOverride": "Kyseessä on pidike, ei peliohjain tai laturi. Tarkista ohjaimen sopivuus. Tilattavissa tukkurilta; arvio 7–11 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-pelaaminen-3.jpg",
+    "imageAlt": "Boba Fett -teline peliohjaimelle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3112642",
+    "giftFamily": "gaming-controller-display",
+    "availability": "supplier_orderable"
+  },
+  "vaatteet-0": {
+    "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F3014298-6295-ruskea-kashmirista-neulottu-pipo",
+    "label": "Katso tuote – Lindex",
+    "shop": "Lindex",
+    "network": "Adtraction",
+    "programId": "1200829636",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lindex.com/fi/p/3014298-6295-ruskea-kashmirista-neulottu-pipo",
+    "productTitle": "Ruskea kashmirpipo viileisiin päiviin",
+    "price": 49.99,
+    "titleOverride": "Ruskea kashmirpipo viileisiin päiviin",
+    "textOverride": "Lindexin neulottu pipo on kokonaan kashmiria. Rauhallinen ruskea sävy on helppo yhdistää saajan talvitakkiin ja huiviin.",
+    "noteOverride": "Aikuisten asuste, mitat noin 20 × 23 cm. Tarkista saajan värimieltymys ja noudata materiaalin hoito-ohjetta.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-vaatteet-0.webp",
+    "imageAlt": "Ruskea kashmirpipo viileisiin päiviin",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3014298-6295",
+    "giftFamily": "clothing-cashmere-beanie",
+    "availability": "orderable"
+  },
+  "vaatteet-5": {
+    "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F3013725-7909-punainen-pyjamasetti",
+    "label": "Katso tuote – Lindex",
+    "shop": "Lindex",
+    "network": "Adtraction",
+    "programId": "1200829636",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lindex.com/fi/p/3013725-7909-punainen-pyjamasetti",
+    "productTitle": "Puuvillainen sydänpyjama koti-iltoihin",
+    "price": 39.99,
+    "titleOverride": "Puuvillainen sydänpyjama koti-iltoihin",
+    "textOverride": "Naisten pyjamasettiin kuuluu pitkähihainen yläosa ja housut. Punainen sydänkuvio ja puuvillakangas sopivat saajalle, joka pitää pehmeästä yöasusta.",
+    "noteOverride": "Materiaali 100 % puuvillaa. Koot XS–XXL; tarkista valitun koon saatavuus ja saajan käyttämä koko.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-vaatteet-5.webp",
+    "imageAlt": "Puuvillainen sydänpyjama koti-iltoihin",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3013725-7909",
+    "giftFamily": "clothing-cotton-pajamas",
+    "availability": "orderable_size_selection"
+  },
+  "vaatteet-7": {
+    "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F3012738-211-neutraali-hienoneulepusero-kashmirsekoitteesta%3Fhl%3Dfi",
+    "label": "Katso tuote – Lindex",
+    "shop": "Lindex",
+    "network": "Adtraction",
+    "programId": "1200829636",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lindex.com/fi/p/3012738-211-neutraali-hienoneulepusero-kashmirsekoitteesta?hl=fi",
+    "productTitle": "Kashmir-merinoneule saajan toivekoon mukaan",
+    "price": 119.99,
+    "titleOverride": "Kashmir-merinoneule saajan toivekoon mukaan",
+    "textOverride": "Lindexin naisten pyöreäkauluksinen neule yhdistää kashmirin ja merinovillan. Hillitty pusero sopii lahjaksi, kun saajan toivoma malli ja koko ovat tiedossa.",
+    "noteOverride": "Materiaali 50 % kashmiria ja 50 % merinovillaa. Koot XS–XL; varmista koko ja käsinpesuohjeen sopivuus saajan arkeen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-vaatteet-7.webp",
+    "imageAlt": "Kashmir-merinoneule saajan toivekoon mukaan",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3012738-211",
+    "giftFamily": "clothing-cashmere-merino-sweater",
+    "availability": "orderable_size_selection"
+  },
+  "vaatteet-farkkupaja": {
+    "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F3014646-1131-ruskea-viikonloppulaukku",
+    "label": "Katso tuote – Lindex",
+    "shop": "Lindex",
+    "network": "Adtraction",
+    "programId": "1200829636",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lindex.com/fi/p/3014646-1131-ruskea-viikonloppulaukku",
+    "productTitle": "Viikonloppulaukku lyhyille reissuille",
+    "price": 49.99,
+    "titleOverride": "Viikonloppulaukku lyhyille reissuille",
+    "textOverride": "Ruskea vetoketjullinen laukku kuljettaa vaatteet yökylään tai viikonlopun matkalle. Sisätaskuun saa pienet tavarat erilleen muusta pakkauksesta.",
+    "noteOverride": "Mitat 46 × 30 × 22 cm. Laukku on tekstiiliä; lentomatkalle lähdettäessä tarkista lentoyhtiön omat käsimatkatavaramitat.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 13,
+    "modeOverride": null,
+    "image": "/gift-placeholder-vaatteet-farkkupaja.webp",
+    "imageAlt": "Viikonloppulaukku lyhyille reissuille",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3014646-1131",
+    "giftFamily": "clothing-weekend-bag",
+    "availability": "orderable"
+  },
+  "vaatteet-lisa-6": {
+    "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F8459050-7909-punainen-tossut-turkisjaljitelmaa",
+    "label": "Katso tuote – Lindex",
+    "shop": "Lindex",
+    "network": "Adtraction",
+    "programId": "1200829636",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lindex.com/fi/p/8459050-7909-punainen-tossut-turkisjaljitelmaa",
+    "productTitle": "Pörröiset kotitossut punaisena",
+    "price": 29.99,
+    "titleOverride": "Pörröiset kotitossut punaisena",
+    "textOverride": "Turkisjäljitelmästä tehdyt Lindex-tossut tuovat väriä koti-iltoihin. Kumipohjainen malli sopii saajalle, joka viihtyy kotona tossuissa.",
+    "noteOverride": "Koot 36/37, 38/39 ja 40/41. Varmista oikea koko, valitun koon saatavuus ja pohjan sopivuus saajan käyttöön.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-vaatteet-lisa-6.webp",
+    "imageAlt": "Pörröiset kotitossut punaisena",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "8459050-7909",
+    "giftFamily": "clothing-faux-fur-slippers",
+    "availability": "orderable_size_selection"
+  },
+  "kauneus-kampaus": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3326205&fid=2143&url=https://www.proshop.fi/Hiustenkuivaaja/Babyliss-Hiustenkuivaaja-Hydro-Fusion-Hairdryer-Brush-1000-W/3326205",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Hiustenkuivaaja/Babyliss-Hiustenkuivaaja-Hydro-Fusion-Hairdryer-Brush-1000-W/3326205",
+    "productTitle": "BaByliss Hydro Fusion -kuumailmaharja",
+    "price": 79.9,
+    "titleOverride": "BaByliss Hydro Fusion -kuumailmaharja",
+    "textOverride": "Kuivaava ja muotoileva hiusharja saajalle, joka laittaa hiuksensa mielellään kotona. Hydro Fusion -malli yhdistää harjauksen ja lämpimän ilmavirran.",
+    "noteOverride": "1000 watin sähkölaite aikuiselle tai vanhemmalle teinille. Varmista, että harjan koko ja käyttötapa sopivat saajan hiuksille.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kauneus-kampaus.jpg",
+    "imageAlt": "BaByliss Hydro Fusion -kuumailmaharja",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3326205",
+    "giftFamily": "beauty-hot-air-hair-brush",
+    "availability": "in_stock"
+  },
+  "kauneus-maskipaja": {
+    "url": "https://dot.beautycos.fi/t/t?a=1818415700&as=2135692721&t=2&tk=1&cupa_sku=079625019254&fid=1709&url=https://www.beautycos.fi/real-techniques-sheer-glow-set-5pc-kpl-5-88033389161670383",
+    "label": "Katso tuote – Beautycos",
+    "shop": "Beautycos",
+    "network": "Adtraction",
+    "programId": "1818415695",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.beautycos.fi/real-techniques-sheer-glow-set-5pc-kpl-5-88033389161670383",
+    "productTitle": "Real Techniques Sheer Glow -meikkivälinesetti",
+    "price": 17.5,
+    "titleOverride": "Real Techniques Sheer Glow -meikkivälinesetti",
+    "textOverride": "Viiden osan pakkauksessa on kolme meikkisivellintä, ripsentaivutin ja pieni peili. Käyttöön sopiva lahja saajalle, joka pitää meikkaamisesta.",
+    "noteOverride": "Pakkaus sisältää viisi välinettä, joista kolme on siveltimiä. Meikkituotteet eivät sisälly hintaan.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 14,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kauneus-maskipaja.jpg",
+    "imageAlt": "Real Techniques Sheer Glow -meikkivälinesetti",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "079625019254",
+    "giftFamily": "beauty-makeup-tools-set",
+    "availability": "in_stock"
+  },
+  "kauneus-lisa-4": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2910682&fid=2143&url=https://www.proshop.fi/Hiustenleikkuukoneet-ja-trimmerit/REMINGTON-Partatrimmeri-Tyyli-B5/2910682",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Hiustenleikkuukoneet-ja-trimmerit/REMINGTON-Partatrimmeri-Tyyli-B5/2910682",
+    "productTitle": "Remington B5 -partatrimmeri",
+    "price": 32.76,
+    "titleOverride": "Remington B5 -partatrimmeri",
+    "textOverride": "Partaansa itse siistivälle B5 tarjoaa 17 pituusasetusta lyhyestä sängestä pidempään partaan. Käytännöllinen lahja tutun parturirutiinin rinnalle.",
+    "noteOverride": "Leikkuupituudet 0,4–18 mm. Sopii lahjaksi, kun saaja on toivonut partatrimmeriä tai hoitaa partansa jo itse.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi"
+    ],
+    "minAge": 16,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kauneus-lisa-4.webp",
+    "imageAlt": "Remington B5 -partatrimmeri",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "2910682",
+    "giftFamily": "beauty-beard-trimmer",
+    "availability": "in_stock"
+  },
+  "lautapelit-2": {
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28989%2Fbrain-games-sea-battle-laivanupotus-lautapeli",
+    "label": "Katso tuote – Lelufantti",
+    "shop": "Lelufantti",
+    "network": "TradeTracker",
+    "programId": "13367",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.lelufantti.com/product/28989/brain-games-sea-battle-laivanupotus-lautapeli",
+    "productTitle": "Sea Battle -laivanupotus kahdelle",
+    "price": 7.9,
+    "titleOverride": "Sea Battle -laivanupotus kahdelle",
+    "textOverride": "Kahden pelaajan klassikossa etsitään vastustajan laivojen sijainnit ruudukosta. Pieni peli sopii yhteiseen hetkeen lapsen, kaverin tai sisaruksen kanssa.",
+    "noteOverride": "Kaksi pelaajaa. Pelin säännöt voi opetella lapsen kanssa yhdessä aikuisen kanssa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "ystava"
+    ],
+    "minAge": 6,
+    "modeOverride": null,
+    "image": "/gift-placeholder-lautapelit-2.webp",
+    "imageAlt": "Sea Battle -laivanupotus kahdelle",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-28989",
+    "campaignId": "13367",
+    "giftFamily": "boardgames-sea-battle",
+    "availability": "in_stock"
+  },
+  "lautapelit-pelipoyta": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2921540&fid=2143&url=https://www.proshop.fi/Lautapelit/Lautapelit-Quest-for-El-Dorado-Pohjoismainen-Eng/2921540",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Lautapelit/Lautapelit-Quest-for-El-Dorado-Pohjoismainen-Eng/2921540",
+    "productTitle": "Quest for El Dorado -lautapeli",
+    "price": 35.42,
+    "titleOverride": "Quest for El Dorado -lautapeli",
+    "textOverride": "Retkikunnat kilpailevat kohti El Doradoa samalla, kun pelaajat rakentavat omia korttipakkojaan. Reiner Knizian seikkailupeli sopii strategiapelin ystävän peli-iltaan.",
+    "noteOverride": "2–4 pelaajaa, ikäsuositus 10+, peliaika noin 45 minuuttia. Pohjoismaisessa painoksessa on suomenkieliset säännöt.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 10,
+    "modeOverride": null,
+    "image": "/gift-placeholder-lautapelit-pelipoyta.png",
+    "imageAlt": "Quest for El Dorado -lautapeli",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "2921540",
+    "giftFamily": "boardgames-el-dorado",
+    "availability": "in_stock"
+  },
+  "lautapelit-lisa-5": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27337%2Fdinner-in-paris---illallinen-pariisissa-lautapeli",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/27337/dinner-in-paris---illallinen-pariisissa-lautapeli",
+    "productTitle": "Dinner in Paris -lautapeli",
+    "price": 54.9,
+    "titleOverride": "Dinner in Paris -lautapeli",
+    "textOverride": "Illallinen Pariisissa vie pelaajat rakentamaan ravintoloita samalle aukiolle. Raaka-aineiden kerääminen ja rajallisesta tilasta kilpaileminen tuovat peli-iltaan suunnittelua.",
+    "noteOverride": "2–4 pelaajaa, ikäsuositus 10+ ja peliaika noin 40 minuuttia.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "minAge": 10,
+    "modeOverride": null,
+    "image": "/gift-placeholder-lautapelit-lisa-5.webp",
+    "imageAlt": "Dinner in Paris -lautapeli",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-27337",
+    "campaignId": "13482",
+    "giftFamily": "boardgames-dinner-in-paris",
+    "availability": "in_stock"
+  },
+  "askartelu-lisa-0": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3326241&fid=2143&url=https://www.proshop.fi/Askartelu-ja-taidetarvikkeet/Creativ-Company-Craft-Kit-Needle-Felting-Animals-in-Water/3326241",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Askartelu-ja-taidetarvikkeet/Creativ-Company-Craft-Kit-Needle-Felting-Animals-in-Water/3326241",
+    "productTitle": "Merieläimet neulahuovuttamalla",
+    "price": 16.55,
+    "titleOverride": "Merieläimet neulahuovuttamalla",
+    "textOverride": "Creativ Companyn neulahuovutuspaketilla villasta syntyy pieniä koristeita ja värikkäitä merieläimiä. Mukana ovat villa, neulat, pidike, huovutusalusta ja mallit.",
+    "noteOverride": "Neulat ovat teräviä, joten lapsi tarvitsee aikuisen ohjauksen. Tilattavissa tukkurilta; kaupan toimitusarvio on 5–9 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini",
+      "ystava"
+    ],
+    "minAge": 8,
+    "modeOverride": null,
+    "image": "/gift-placeholder-askartelu-lisa-0.jpg",
+    "imageAlt": "Merieläimet neulahuovuttamalla",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "3326241",
+    "giftFamily": "craft-needle-felting-sea-animals",
+    "availability": "supplier_orderable"
+  },
+  "askartelu-premium-2": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F26500%2Fimpressionistin-vesivarimaalaussetti",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/26500/impressionistin-vesivarimaalaussetti",
+    "productTitle": "Vesivärimaalauspaketti omaan maalaushetkeen",
+    "price": 26.9,
+    "titleOverride": "Vesivärimaalauspaketti omaan maalaushetkeen",
+    "textOverride": "Maalaamisesta kiinnostuneelle paketissa on A4-vesivärilehtiö, 12 väriä, paletti ja kolme sivellintä. Yksi lahja antaa tarvikkeet ensimmäisiin kokeiluihin.",
+    "noteOverride": "Lehtiössä on 15 arkkia ja värituubeissa 12 ml kussakin. Varaa työskentelyyn vettä ja suojaa maalauspöytä.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 12,
+    "modeOverride": null,
+    "image": "/gift-placeholder-askartelu-premium-2.webp",
+    "imageAlt": "Vesivärimaalauspaketti omaan maalaushetkeen",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "MCF-26500",
+    "campaignId": "13482",
+    "giftFamily": "craft-watercolour-starter-set",
+    "availability": "in_stock"
+  },
+  "liikunta-kausikortti": {
+    "url": "https://ion.treenikauppa.fi/t/t?a=1961822221&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.treenikauppa.fi%2Fpure-harjoitusverkko-golfiin-square.html",
+    "label": "Katso tuote – Treenikauppa",
+    "shop": "Treenikauppa",
+    "network": "Adtraction",
+    "programId": "1961822218",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.treenikauppa.fi/pure-harjoitusverkko-golfiin-square.html",
+    "productTitle": "Golflyöntien harjoitusverkko kotiin",
+    "price": 159,
+    "titleOverride": "Golflyöntien harjoitusverkko kotiin",
+    "textOverride": "Anna golfista innostuneelle Pure Square -harjoitusverkko omia lyöntitoistoja varten. Paketissa tulevat verkko, maalitaulu, maakiilat ja kantolaukku.",
+    "noteOverride": "Verkon koko on 210 × 210 × 120 cm. Varmista ennen ostoa, että saajalla on sopiva harjoittelupaikka. Mailat ja pallot hankitaan erikseen.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "vanhempi"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-liikunta-kausikortti.jpg",
+    "imageAlt": "Pure Square -golfharjoitusverkko ja maalitaulu",
+    "imageCaption": "Tuotekuva",
+    "availability": "in_stock"
+  },
+  "liikunta-lisa-0": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F13131%2Fcasall-jump-rope-foam-handle-hyppynaru",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/13131/casall-jump-rope-foam-handle-hyppynaru",
+    "productTitle": "Casall-hyppynaru treenikassiin",
+    "price": 12.9,
+    "titleOverride": "Casall-hyppynaru treenikassiin",
+    "textOverride": "Kolmemetrinen Casall Jump rope foam handle -hyppynaru on pieni lahja liikkujalle, joka ottaa naruhypyt osaksi harjoittelua. Vaahtomuovikahvat kuuluvat tähän malliin.",
+    "noteOverride": "Tarkista, että 300 cm pitkä naru sopii saajalle ja että hyppäämiselle on tilaa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-liikunta-lisa-0.jpg",
+    "imageAlt": "Casall-hyppynaru vaahtomuovikahvoilla",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "liikunta-lisa-3": {
+    "url": "https://ion.treenikauppa.fi/t/t?a=1961822221&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.treenikauppa.fi%2Fstiga-sonic-v2-pingismailasetti.html",
+    "label": "Katso tuote – Treenikauppa",
+    "shop": "Treenikauppa",
+    "network": "Adtraction",
+    "programId": "1961822218",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.treenikauppa.fi/stiga-sonic-v2-pingismailasetti.html",
+    "productTitle": "Pingismailat ja pallot kahdelle",
+    "price": 25.9,
+    "titleOverride": "Pingismailat ja pallot kahdelle",
+    "textOverride": "Stiga Sonic V2 -setissä on kaksi mailaa ja kolme palloa yhteisiä pingispelejä varten. Sopiva lahja, kun saajalla on jo pelipöytä käytettävissä.",
+    "noteOverride": "Hinta sisältää kaksi mailaa ja kolme palloa. Pöytä, verkko ja mahdollinen pelivuoro eivät sisälly.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-liikunta-lisa-3.png",
+    "imageAlt": "Stiga Sonic V2 -pakkauksen kaksi mailaa ja kolme palloa",
+    "imageCaption": "Tuotekuva",
+    "availability": "in_stock"
+  },
+  "liikunta-lisa-5": {
+    "url": "https://ion.treenikauppa.fi/t/t?a=1961822221&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.treenikauppa.fi%2Fgymstick-powerslider-pro-230cm.html",
+    "label": "Katso tuote – Treenikauppa",
+    "shop": "Treenikauppa",
+    "network": "Adtraction",
+    "programId": "1961822218",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.treenikauppa.fi/gymstick-powerslider-pro-230cm.html",
+    "productTitle": "Luistelutreeniä omalla liukulaudalla",
+    "price": 69.9,
+    "titleOverride": "Luistelutreeniä omalla liukulaudalla",
+    "textOverride": "Gymstick Powerslider Pro tuo luisteluliikkeet kotiharjoitteluun. Rullattavan laudan mukana tulevat kenkien päälle puettavat liukusukat ja kantokassi.",
+    "noteOverride": "230 × 50 cm lauta tarvitsee vapaan harjoittelutilan. Sovi saajan kanssa, mahtuuko se käyttöön ja sopiiko liukuharjoittelu hänen lajiinsa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-liikunta-lisa-5.jpg",
+    "imageAlt": "Gymstick Powerslider Pro -luistelulauta",
+    "imageCaption": "Tuotekuva",
+    "availability": "in_stock"
+  },
+  "kalastus-5": {
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fpilkkijakkarareppu-35-l-nordland-100939",
+    "label": "Katso tuote – Virtasenkauppa",
+    "shop": "Virtasenkauppa",
+    "network": "TradeTracker",
+    "programId": "25224",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.virtasenkauppa.fi/pilkkijakkarareppu-35-l-nordland-100939",
+    "productTitle": "Pilkkireppu, jonka päälle voi istahtaa",
+    "price": 39.9,
+    "titleOverride": "Pilkkireppu, jonka päälle voi istahtaa",
+    "textOverride": "Nordlandin 35 litran pilkkijakkararepussa yhdistyvät kalasäiliö, pehmustettu istuin ja reppu. Anna se talvikalastajalle, joka kantaa välineensä itse jäälle.",
+    "noteOverride": "Tilavuus 35 litraa. Varmista, että tällainen reppu sopii saajan tapaan pilkkiä ja kuljettaa varusteita.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "ystava"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-5.jpg",
+    "imageAlt": "Keltamusta Nordland-pilkkijakkarareppu",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "25224",
+    "availability": "in_stock"
+  },
+  "kalastus-junior": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F14251%2Fperuskalastajan-avokelasetti",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/14251/peruskalastajan-avokelasetti",
+    "productTitle": "Ensimmäinen avokelasetti",
+    "price": 24.9,
+    "titleOverride": "Ensimmäinen avokelasetti",
+    "textOverride": "Mulletoin peruskalastajan setissä tulevat teleskooppivapa, avokela, siima ja kalastustarvikkeita. Se sopii helppoa aloituspakettia etsivälle, joka haluaa kokeilla heittokalastusta.",
+    "noteOverride": "Setin mukana on vieheitä ja kohoja. Tämä on kalastusväline, joten nuoren kanssa käyttö kannattaa opetella yhdessä kokeneen kalastajan kanssa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-junior.jpg",
+    "imageAlt": "Mulletoin peruskalastajan avokelasetti tarvikkeineen",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "kalastus-jigi": {
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Favokelasarja-kossi-kuha-219-cm-10-25-g-kalastajan-kanava-90827",
+    "label": "Katso tuote – Virtasenkauppa",
+    "shop": "Virtasenkauppa",
+    "network": "TradeTracker",
+    "programId": "25224",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.virtasenkauppa.fi/avokelasarja-kossi-kuha-219-cm-10-25-g-kalastajan-kanava-90827",
+    "productTitle": "Kössi-kuha-setti jigikalastajalle",
+    "price": 74.9,
+    "titleOverride": "Kössi-kuha-setti jigikalastajalle",
+    "textOverride": "Kalastajan Kanavan Kössi-kuha-avokelasarja sisältää 219 cm vavan, 2000-kokoisen kelan ja valmiiksi puolatun siiman. Valitse se kuhan tai ison ahvenen jigauksesta innostuneelle.",
+    "noteOverride": "Vavan viehesuositus on 10–25 g. Jigit ja muut vieheet hankitaan erikseen. Tuote lähetetään maahantuojan varastosta, arvio 3–5 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "vanhempi"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-jigi.jpg",
+    "imageAlt": "Kössi-kuha-avokelasarjan vapa ja kela",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "25224",
+    "availability": "supplier_stock"
+  },
+  "kalastus-perhokurssi": {
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fkelluntarengas-airoilla-baddy-scandinavian-tackle-90751",
+    "label": "Katso tuote – Virtasenkauppa",
+    "shop": "Virtasenkauppa",
+    "network": "TradeTracker",
+    "programId": "25224",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.virtasenkauppa.fi/kelluntarengas-airoilla-baddy-scandinavian-tackle-90751",
+    "productTitle": "Kelluntarengas airoilla kalastajalle",
+    "price": 339,
+    "titleOverride": "Kelluntarengas airoilla kalastajalle",
+    "textOverride": "Scandinavian Tackle Baddy -kelluntarengas antaa kokeneelle kalastajalle oman paikan veden äärellä. Paketissa ovat kelluntarengas ja kaksiosaiset airot.",
+    "noteOverride": "Koko 150 × 116 cm, paino 12 kg ja enimmäiskuorma 150 kg. Sovi sopivuus ja tarvittavat muut vesivarusteet saajan kanssa. Lähetysarvio maahantuojalta 3–5 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "vanhempi"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-perhokurssi.jpg",
+    "imageAlt": "Scandinavian Tackle Baddy -kelluntarengas airoineen",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "25224",
+    "availability": "supplier_stock"
+  },
+  "kalastus-onkisetti": {
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29412%2Fkalastajan-selviytymissetti",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
+    "network": "TradeTracker",
+    "programId": "13482",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.mulletoi.com/product/29412/kalastajan-selviytymissetti",
+    "productTitle": "Kalastajan emalimuki ja retkiaterin",
+    "price": 24.9,
+    "titleOverride": "Kalastajan emalimuki ja retkiaterin",
+    "textOverride": "Kalateemaisessa lahjapakkauksessa on puolen litran emalimuki, retkiaterin ja avaimenperä. Sopiva muistaminen kalastajalle, jonka retkeen kuuluu evästauko rannalla.",
+    "noteOverride": "Retkiaterimessa on lusikka, haarukka, veitsitoiminto sekä pullon- ja purkinavaaja. Hinta koskee tätä tarvikepakkausta; kalastusvälineet eivät sisälly.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-onkisetti.jpg",
+    "imageAlt": "Kalateemainen emalimuki, retkiaterin ja avaimenperä",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "13482",
+    "availability": "in_stock"
+  },
+  "kalastus-lisa-4": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3506019&fid=2143&url=https://www.proshop.fi/Retkeily/Gerber-FreeHander-Nip-Clip-Fishing-Multi-Tool/3506019",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "network": "Adtraction",
+    "programId": "1875158453",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.proshop.fi/Retkeily/Gerber-FreeHander-Nip-Clip-Fishing-Multi-Tool/3506019",
+    "productTitle": "Siimatyökalu vieheiden vaihtoon",
+    "price": 56.01,
+    "titleOverride": "Siimatyökalu vieheiden vaihtoon",
+    "textOverride": "Gerber FreeHander Nip & Clip yhdistää siiman katkaisijan ja siimaa pitävän klipsin. Se on pieni varustepäivitys kalastajalle, joka vaihtaa vieheitä usein.",
+    "noteOverride": "Leikkurit ovat vaihdettavat. Tuote on tukkurin varastossa, ja kaupan toimitusarvio on 7–11 arkipäivää.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "vanhempi"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-lisa-4.jpg",
+    "imageAlt": "Gerber FreeHander Nip & Clip -siimatyökalu",
+    "imageCaption": "Tuotekuva",
+    "availability": "supplier_stock"
+  },
+  "kalastus-lisa-6": {
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fkahluuhousut-saappailla-geko-97600%3Ftuotevaihtoehto%3DG90049-43",
+    "label": "Katso tuote – Virtasenkauppa",
+    "shop": "Virtasenkauppa",
+    "network": "TradeTracker",
+    "programId": "25224",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.virtasenkauppa.fi/kahluuhousut-saappailla-geko-97600?tuotevaihtoehto=G90049-43",
+    "productTitle": "Geko-kahluuhousut saappailla",
+    "price": 25.9,
+    "titleOverride": "Geko-kahluuhousut saappailla",
+    "textOverride": "Rantakalastajalle Geko-kahluuhousut, joissa saappaat ovat kiinteä osa housuja. Olkaimia ja vyötäröä voi säätää sopivaan istuvuuteen.",
+    "noteOverride": "Sovi saappaan koko ennen ostoa. Tarkistuksessa saatavilla olivat koot 43, 45, 46 ja 47; linkki avaa koon 43. Myyjän mukaan saapas on napakka.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "ystava"
+    ],
+    "minAge": 0,
+    "modeOverride": null,
+    "image": "/gift-placeholder-kalastus-lisa-6.jpg",
+    "imageAlt": "Vihreät Geko-kahluuhousut kiinteillä mustilla saappailla",
+    "imageCaption": "Tuotekuva",
+    "campaignId": "25224",
+    "availability": "selected_variants_in_stock"
+  },
+  "elamykset-4": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkarting-ajo-aikuinen%2F",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "network": "Adtraction",
+    "programId": "2048058237",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/karting-ajo-aikuinen/",
+    "productTitle": "Kymmenen minuuttia kartingradalla",
+    "price": 25,
+    "titleOverride": "Kymmenen minuuttia kartingradalla",
+    "textOverride": "Anna yksi 10 minuutin ajo VM Karting Centerin sisäradalla Vantaalla. Lahjaan kuuluvat ajoperehdytys ja kypärän käyttö.",
+    "noteOverride": "Yhdelle ajajalle, vähimmäispituus 135 cm. Lainakypärän kanssa tarvitaan oma kypärähuppu tai paikan päältä ostettava 2 € huppu. Varaa ajankohta ja tarkista vapaat ajat. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "minAge": 0,
+    "modeOverride": "Sähköinen",
+    "image": "/gift-placeholder-elamykset-4.jpg",
+    "imageAlt": "VM Karting Centerin kartingauto ja sisärata",
+    "imageCaption": "Palvelun kuva",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "9.12.2026",
+      "rule": "Valitse eLahja ja maksa verkkopankissa: toimitetaan sähköpostiin automaattisesti maksun jälkeen. Laskulla vasta maksun saavuttua. Sähköinen lahjakortti voi olla päivän lahja, elämyskäynti varataan erikseen."
+    },
+    "availability": "bookable_gift_voucher"
+  },
+  "elamykset-lisa-0": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaasylippu-tytyriin-lohja%2F",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "network": "Adtraction",
+    "programId": "2048058237",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paasylippu-tytyriin-lohja/",
+    "productTitle": "Tutustuminen Tytyrin kaivosmaailmaan",
+    "price": 18,
+    "titleOverride": "Tutustuminen Tytyrin kaivosmaailmaan",
+    "textOverride": "Anna pääsylippu Tytyrin elämyskaivokseen Lohjalle. Maanalaisiin näyttelyihin ja kaivoksen historiaan tutustutaan omaan tahtiin.",
+    "noteOverride": "Hinta yhdelle kävijälle. Käynti aukioloaikoina; viimeinen sisäänpääsy tuntia ennen sulkemista. Mahdollisen seuralaisen lippu ostetaan erikseen. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "vanhempi",
+      "teini"
+    ],
+    "minAge": 0,
+    "modeOverride": "Sähköinen",
+    "image": "/gift-placeholder-elamykset-lisa-0.jpg",
+    "imageAlt": "Tytyrin peikkohahmo maanalaisessa kaivoskäytävässä",
+    "imageCaption": "Palvelun kuva",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "9.12.2026",
+      "rule": "Valitse eLahja ja maksa verkkopankissa: toimitetaan sähköpostiin automaattisesti maksun jälkeen. Laskulla vasta maksun saavuttua. Sähköinen lahjakortti voi olla päivän lahja, elämyskäynti varataan erikseen."
+    },
+    "availability": "bookable_gift_voucher"
+  },
+  "elamykset-lisa-1": {
+    "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop",
+    "label": "Katso lahjakortti – Naantalin Kylpylä",
+    "shop": "Naantalin Kylpylä",
+    "network": "Adtraction",
+    "programId": "1542329285",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://lahjakortti.naantalispa.fi/shop",
+    "productTitle": "Kahvi ja kakkupala Naantalissa",
+    "price": 11.8,
+    "titleOverride": "Kahvi ja kakkupala Naantalissa",
+    "textOverride": "Pieni kahvilahetki Cafe Romassa Naantalin Kylpylässä. Lahjakortti sisältää yhdelle kahvin tai Jing-teen ja päivän kakkupalan.",
+    "noteOverride": "Valitse lahjakorttikaupasta Kahvi tai Jing tee ja päivän kakkupala yhdelle. Voimassa 12 kuukautta, aattoja, juhlapyhiä ja suurtapahtumia lukuun ottamatta. PDF-lahjakortti saapuu sähköpostiin heti maksun jälkeen.",
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "tyokaveri"
+    ],
+    "minAge": 0,
+    "modeOverride": "Sähköinen",
+    "image": "/gift-placeholder-elamykset-lisa-1.jpg",
+    "imageAlt": "Cafe Roman kahvi- ja kakkulahjakortin palvelukuva",
+    "imageCaption": "Palvelun kuva",
+    "deliveryEvidence": {
+      "sourceUrl": "https://lahjakortti.naantalispa.fi/shop",
+      "checkedOn": "9.12.2026",
+      "rule": "Lahjakorttikauppa kertoo, että ostaja valitsee, maksaa ja saa lahjakortin saman tien sähköpostiinsa; PDF-toimitus 0 EUR. Palvelun käyntiaika erikseen."
+    },
+    "availability": "purchasable_gift_voucher"
+  },
+  "elamykset-lisa-2": {
+    "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop",
+    "label": "Katso lahjakortti – Naantalin Kylpylä",
+    "shop": "Naantalin Kylpylä",
+    "network": "Adtraction",
+    "programId": "1542329285",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://lahjakortti.naantalispa.fi/shop",
+    "productTitle": "Kolme tuntia kylpylässä kahdelle",
+    "price": 70,
+    "titleOverride": "Kolme tuntia kylpylässä kahdelle",
+    "textOverride": "Naantalin Kylpylän lahjakortti avaa sauna- ja allasosaston kahdelle kolmeksi tunniksi. Mukana ovat sisäaltaat, teemasaunat ja lämmin ulkoallas.",
+    "noteOverride": "Valitse Kylpyläkäynti kahdelle hengelle. Voimassa 12 kuukautta, aattoja, juhlapyhiä ja suurtapahtumia lukuun ottamatta. Lapsen kanssa toinen lippu on mukana tulevalle aikuiselle. PDF-lahjakortti saapuu sähköpostiin heti maksun jälkeen.",
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "vanhempi",
+      "lapsi"
+    ],
+    "minAge": 0,
+    "modeOverride": "Sähköinen",
+    "image": "/gift-placeholder-elamykset-lisa-2.jpg",
+    "imageAlt": "Naantalin Kylpylän allasosaston palvelukuva",
+    "imageCaption": "Palvelun kuva",
+    "deliveryEvidence": {
+      "sourceUrl": "https://lahjakortti.naantalispa.fi/shop",
+      "checkedOn": "9.12.2026",
+      "rule": "Lahjakorttikauppa kertoo, että ostaja valitsee, maksaa ja saa lahjakortin saman tien sähköpostiinsa; PDF-toimitus 0 EUR. Palvelun käyntiaika erikseen."
+    },
+    "availability": "purchasable_gift_voucher"
+  },
+  "elamykset-lisa-4": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvirtuaali-elokuva-elaemys-perheelle%2F",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "network": "Adtraction",
+    "programId": "2048058237",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/virtuaali-elokuva-elaemys-perheelle/",
+    "productTitle": "Virtuaalilento Helsingin yllä perheelle",
+    "price": 36,
+    "titleOverride": "Virtuaalilento Helsingin yllä perheelle",
+    "textOverride": "Flying Cineman liikkuvassa katsomossa koetaan noin 15 minuutin virtuaalimatka Helsingin tai Suomen maisemiin. Lahja sisältää elämyksen kahdelle aikuiselle ja kahdelle lapselle.",
+    "noteOverride": "Helsinki, Katajanokanlaituri 2 B. Lapsen on oltava vähintään 5-vuotias. Valittavana Helsinki- tai Suomi-elokuva; tarkista esitysajat ennen käyntiä. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "vanhempi",
+      "lapsi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "vanhempi"
+    ],
+    "minAge": 5,
+    "modeOverride": "Sähköinen",
+    "image": "/gift-placeholder-elamykset-lisa-4.webp",
+    "imageAlt": "Flying Cineman katsomo ja virtuaalimatkan maisema",
+    "imageCaption": "Palvelun kuva",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "9.12.2026",
+      "rule": "Valitse eLahja ja maksa verkkopankissa: toimitetaan sähköpostiin automaattisesti maksun jälkeen. Laskulla vasta maksun saavuttua. Sähköinen lahjakortti voi olla päivän lahja, elämyskäynti varataan erikseen."
+    },
+    "availability": "bookable_gift_voucher"
+  },
+  "elamykset-lisa-7": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Ffamily-kids-escape%2F",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "network": "Adtraction",
+    "programId": "2048058237",
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "9.12.2026",
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "replacesPlaceholder": true,
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/family-kids-escape/",
+    "productTitle": "Yhteinen pakopeli perheelle",
+    "price": 99,
+    "titleOverride": "Yhteinen pakopeli perheelle",
+    "textOverride": "Exit Room Helsingin Family & Kids Escape -lahja antaa 2–6 hengen porukalle yhteisen arvoituksen ratkottavaksi. Noin 70 minuutin kokonaisuuteen kuuluvat ohjeistus ja pelin aikainen tuki.",
+    "noteOverride": "Valitse lukutaitoisille lapsille ja aikuisille sopiva Family-huone tai 8–13-vuotiaiden Kids-versio. Käytettävissä maanantaista lauantaihin, ei sunnuntaisin tai pyhäpäivinä. Varaa aika etukäteen. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "vanhempi",
+      "lapsi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "vanhempi",
+      "teini"
+    ],
+    "minAge": 0,
+    "modeOverride": "Sähköinen",
+    "image": "/gift-placeholder-elamykset-lisa-7.webp",
+    "imageAlt": "Exit Room Helsingin Family & Kids Escape -pakopelin palvelukuva",
+    "imageCaption": "Palvelun kuva",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "9.12.2026",
+      "rule": "Valitse eLahja ja maksa verkkopankissa: toimitetaan sähköpostiin automaattisesti maksun jälkeen. Laskulla vasta maksun saavuttua. Sähköinen lahjakortti voi olla päivän lahja, elämyskäynti varataan erikseen."
+    },
+    "availability": "bookable_gift_voucher"
   }
 };
 

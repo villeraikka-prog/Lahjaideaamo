@@ -742,36 +742,75 @@
     ]
   ]));
   const ideasById = new Map([...generalIdeas.flat(), ...Object.values(themedIdeas).flat()].map(idea => [idea.id, idea]));
-  // Enrich existing ideas in place so saved/shared IDs and recipient selections keep
-  // their identity. A new partner must never replace an existing affiliate link.
+  // Enrich ideas in place so saved/shared IDs remain valid. An unlinked placeholder
+  // may become another suitable gift; an existing affiliate link never changes.
   const affiliateAdditions = typeof ideaAffiliateLinks === 'undefined' ? {} : ideaAffiliateLinks || {};
+  const isHttpsUrl = value => {
+    try { return typeof value === 'string' && new URL(value).protocol === 'https:'; }
+    catch { return false; }
+  };
   for (const [id, offer] of Object.entries(affiliateAdditions)) {
     const idea = ideasById.get(id);
     if (!idea || idea.link || !offer || offer.sponsored !== true || offer.checked !== true ||
       !['exact', 'category', 'supplies', 'service'].includes(offer.matchType) ||
       typeof offer.label !== 'string' || !offer.label.trim()) continue;
     try { if (new URL(offer.url).protocol !== 'https:') continue; } catch { continue; }
+    const replacesPlaceholder = offer.replacesPlaceholder === true;
+    const validTypes = Array.isArray(offer.typesOverride) && offer.typesOverride.length > 0 &&
+      offer.typesOverride.every(type => typeof type === 'string' && Object.hasOwn(typeLabels, type));
+    const validRecipients = Array.isArray(offer.recipients) && offer.recipients.length > 0 &&
+      offer.recipients.every(recipient => typeof recipient === 'string' && Object.hasOwn(recipientLabels, recipient));
+    // A replacement is atomic: partial or malformed data must not attach an adult
+    // product to an old child's activity, price, image or delivery promise.
+    if (replacesPlaceholder && (
+      !(offer.matchType === 'exact' || (offer.matchType === 'service' && offer.priceScope === 'whole-gift')) ||
+      !validTypes || !validRecipients ||
+      !['titleOverride', 'textOverride', 'noteOverride'].every(field => typeof offer[field] === 'string' && offer[field].trim()) ||
+      !Number.isFinite(offer.price) || offer.price <= 0 || typeof offer.checkedOn !== 'string' || !offer.checkedOn.trim() ||
+      !isHttpsUrl(offer.sourceUrl) || typeof offer.image !== 'string' ||
+      !(isHttpsUrl(offer.image) || /^\/(?!\/)/.test(offer.image)) ||
+      (offer.minAge != null && (!Number.isFinite(offer.minAge) || offer.minAge < 0)) ||
+      (offer.preferredRecipients !== undefined && (!Array.isArray(offer.preferredRecipients) ||
+        offer.preferredRecipients.some(recipient => !offer.recipients.includes(recipient))))
+    )) continue;
     idea.link = {url: offer.url, label: offer.label, sponsored: true, checked: true,
       shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
-    // Keep the idea's ID and concept while making its practical details match
-    // the linked package (participants, venue, language and order availability).
+    // Keep the stable ID while describing the actual linked gift, including a
+    // complete replacement of an unlinked placeholder's former concept.
     for (const field of ['title', 'text', 'note']) {
       const correction = offer[field + 'Override'];
       if (typeof correction === 'string' && correction.trim()) idea[field] = correction;
     }
-    // An exact product can resolve an either/or idea to its actual gift type.
-    // Invalid metadata and selection/material links keep the original types.
-    if (offer.matchType === 'exact' && Array.isArray(offer.typesOverride) && offer.typesOverride.length &&
-      offer.typesOverride.every(type => typeof type === 'string' && Object.hasOwn(typeLabels, type))) {
+    // Historical enrichment can price a documented bundle from a selection
+    // page. New replacements pass the stricter whole-gift check above.
+    const wholeGift = offer.matchType === 'exact' || offer.priceScope === 'whole-gift';
+    // Whole replacement services, as well as products, need their actual type.
+    // Selection/material links and invalid metadata keep the original types.
+    if ((offer.matchType === 'exact' || replacesPlaceholder) && validTypes) {
       idea.types = [...new Set(offer.typesOverride)];
     }
     if (Number.isFinite(offer.minAge) && offer.minAge > 0) idea.minAge = offer.minAge;
+    if (replacesPlaceholder) {
+      // The old activity's child/adult picks must not describe a different gift.
+      idea.recipients = [...new Set(offer.recipients)];
+      idea.preferredRecipients = Array.isArray(offer.preferredRecipients)
+        ? [...new Set(offer.preferredRecipients.filter(recipient => idea.recipients.includes(recipient)))] : [];
+      if (offer.minAge == null || offer.minAge === 0) delete idea.minAge;
+      if (typeof offer.giftFamily === 'string' && offer.giftFamily.trim()) idea.giftFamily = offer.giftFamily.trim();
+    }
     // A verified postal product cannot inherit the generic idea's same-day
     // pickup or electronic-delivery flag.
-    if (offer.modeOverride === null) idea.mode = undefined;
+    if (replacesPlaceholder) {
+      idea.mode = undefined;
+      const delivery = offer.deliveryEvidence;
+      if (offer.matchType === 'service' && offer.modeOverride === 'Sähköinen' &&
+        delivery && typeof delivery === 'object' && !Array.isArray(delivery) &&
+        isHttpsUrl(delivery.sourceUrl) && typeof delivery.checkedOn === 'string' && delivery.checkedOn.trim()) {
+        idea.mode = 'Sähköinen';
+      }
+    } else if (offer.modeOverride === null) idea.mode = undefined;
     // Only a verified whole gift can replace the original price estimate. A
     // materials/category link or a service component does not price the gift.
-    const wholeGift = offer.matchType === 'exact' || offer.priceScope === 'whole-gift';
     if (wholeGift && Number.isFinite(offer.price) && offer.price > 0 && offer.checkedOn) {
       if (idea.quote?.checked) {
         const oldCheck = ' Tuotehinta tarkistettu ' + idea.quote.checked + '.';
@@ -804,7 +843,10 @@
     }
   }
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
-    recipient, picks.trim().split(/\s+/).map(id => ideasById.get(id)).filter(Boolean)
+    recipient, [
+      ...picks.trim().split(/\s+/).map(id => ideasById.get(id)).filter(idea => idea && !idea.recipients),
+      ...[...ideasById.values()].filter(idea => idea.preferredRecipients?.includes(recipient))
+    ]
   ]));
   const validIds = ids => [...new Set(ids.filter(id => ideasById.has(id)))];
   let sharedIds = validIds((query.get('ideat') || '').split(','));
@@ -894,6 +936,10 @@
     ['lautapelit-7', 'peliviikonloppu'], ['lautapelit-lisa-7', 'peliviikonloppu'],
     ['kahvi-7', 'baristakurssi'], ['kahvi-lisa-7', 'baristakurssi']
   ]);
+  for (const idea of ideasById.values()) if (idea.recipients) {
+    giftFamilies.delete(idea.id);
+    if (idea.giftFamily) giftFamilies.set(idea.id, idea.giftFamily);
+  }
   // These themes sometimes describe the same activity in different gift categories.
   const repeatedActivities = [/maistelu/i, /lahjakortti/i, /kuvausretki|filmikuvaus/i, /peli-ilta/i];
   function orderSurprises(ideas, mainIdeas) {
@@ -905,19 +951,22 @@
   // A shared supplies/category destination does not make two gift ideas identical.
   // Preserve the established product deduplication without hiding ideas we enrich.
   const originalDestination = idea => idea.link?.matchType ? undefined : idea.link?.url;
+  const isChildPick = idea => idea.recipients
+    ? idea.preferredRecipients.includes('lapsi') : childPicks.has(idea.id);
 
   function ideaPools({interest, budget, today, type, recipient}) {
     const matches = idea => !idea.unavailableSince && (budget === 50 ? idea.maxPrice < 50 : idea.tier === budgetTiers[budget]) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
       (recipient !== 'lapsi' || !(idea.minAge >= 12)) &&
       (recipient !== 'teini' || !(idea.minAge >= 18)) &&
-      (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
-      (recipient !== 'lapsi' || !olderPicks.has(idea.id)) &&
-      (!recipient || recipient === 'lapsi' || !forChildren.has(idea.id)) &&
-      (!recipient || recipient === 'lapsi' || recipient === 'teini' || !forYoungAnglers.has(idea.id));
+      (idea.recipients ? (!recipient || idea.recipients.includes(recipient)) : (
+        (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
+        (recipient !== 'lapsi' || !olderPicks.has(idea.id)) &&
+        (!recipient || recipient === 'lapsi' || !forChildren.has(idea.id)) &&
+        (!recipient || recipient === 'lapsi' || recipient === 'teini' || !forYoungAnglers.has(idea.id))));
     const picks = recipientIdeas[recipient] || [];
     // A curated recipient match takes precedence over having a shop link.
-    const rank = idea => (recipient === 'lapsi' && childPicks.has(idea.id) ? 12 : 0)
+    const rank = idea => (recipient === 'lapsi' && isChildPick(idea) ? 12 : 0)
       + (picks.includes(idea) ? 6 : 0) + (idea.link ? 2 : 0) + (idea.quote ? 1 : 0);
     const ranked = ideas => ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
     const theme = themedIdeas[interest];
@@ -930,7 +979,7 @@
       return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
     }
     const all = Object.values(themedIdeas).flat();
-    const personal = [...new Set([...picks, ...all.filter(idea => recipient === 'lapsi' && childPicks.has(idea.id))])];
+    const personal = [...new Set([...picks, ...all.filter(idea => recipient === 'lapsi' && isChildPick(idea))])];
     const candidates = ranked([...new Set([...personal, ...all, ...generalIdeas.flat()])]);
     const destinations = new Set();
     const other = candidates.filter(idea => {
@@ -1369,7 +1418,7 @@
       const label = [media.brand, kind === 'Tuote' && media.brand ? '' : kind, today && occasion].filter(Boolean).join(' · ');
       const isLead = index === 0 && hasCategory && targeted.length > 1;
       const topic = catalog[idea.id.split('-')[0]];
-      const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && childPicks.has(idea.id));
+      const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && isChildPick(idea));
       const firstLabel = pickedForRecipient ? 'Poiminta ' + recipientLabels[recipient] : '';
       const flag = isSurprise ? 'Yllätysidea' : isLead ? firstLabel : '';
       const cardStyle = isSurprise ? ' result-card--surprise' : isLead ? ' result-card--lead' : '';
