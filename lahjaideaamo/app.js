@@ -785,11 +785,12 @@
     }
     // A verified component price is labelled separately; it never becomes the
     // price quote or numeric budget for the complete, self-assembled gift.
-    if (offer.matchType === 'supplies' && offer.priceScope === 'component' &&
+    if (['supplies', 'service'].includes(offer.matchType) && offer.priceScope === 'component' &&
       Number.isFinite(offer.price) && offer.price > 0 && offer.checkedOn &&
       typeof offer.componentLabel === 'string' && offer.componentLabel.trim() &&
       typeof offer.remainingPartsLabel === 'string' && offer.remainingPartsLabel.trim()) {
       idea.price = offer.componentLabel.trim() + ' ' + priceFormat.format(offer.price) + ' € + ' + offer.remainingPartsLabel.trim();
+      idea.link.priceScope = 'component';
     }
     const wholeServiceImage = offer.matchType === 'service' && offer.priceScope === 'whole-gift' &&
       typeof offer.checkedOn === 'string' && offer.checkedOn.trim();
@@ -890,7 +891,8 @@
     ['kalastus-ahven', 'vieheet'], ['kalastus-2', 'vieheet'],
     ['kalastus-junior', 'virvelisetti'], ['kalastus-rantavirveli', 'virvelisetti'],
     ['pelaaminen-1', 'pelisaldo'], ['pelaaminen-3', 'pelisaldo'],
-    ['lautapelit-7', 'peliviikonloppu'], ['lautapelit-lisa-7', 'peliviikonloppu']
+    ['lautapelit-7', 'peliviikonloppu'], ['lautapelit-lisa-7', 'peliviikonloppu'],
+    ['kahvi-7', 'baristakurssi'], ['kahvi-lisa-7', 'baristakurssi']
   ]);
   // These themes sometimes describe the same activity in different gift categories.
   const repeatedActivities = [/maistelu/i, /lahjakortti/i, /kuvausretki|filmikuvaus/i, /peli-ilta/i];
@@ -1259,6 +1261,7 @@
     [/retki|teltta|mökki|polku/i, 'rantapolku'], [/maust|keitti|kokk/i, 'keittio']
   ];
   function ideaKind(idea) {
+    if (idea.link?.matchType === 'service' && idea.link.priceScope === 'component') return 'Osuus lahjasta';
     if (idea.link?.matchType === 'category') return 'Tuotevalikoima';
     if (idea.link?.matchType === 'supplies') return 'Tarvikkeita lahjaideaan';
     if (idea.link?.matchType === 'service') return 'Palveluvaihtoehto';
