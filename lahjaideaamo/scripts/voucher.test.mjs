@@ -322,7 +322,7 @@ test('public card-text handoffs fill only message and appearance and retain ever
 });
 
 test('unknown, prototype and copy-only long text IDs never inject or truncate URL content', () => {
-  for (const id of ['unknown', '__proto__', 'constructor', '80v-maljapuhe', '<script>bad</script>', '']) {
+  for (const id of ['unknown', '__proto__', 'constructor', '80v-maljapuhe', '80v-juhlapuhe-aidille', '<script>bad</script>', '']) {
     const { elements: page } = voucherPage('?teksti=' + encodeURIComponent(id) + '&message=private-name');
     assert.equal(page['voucher-message'].value, '');
     assert.equal(page['voucher-gift'].value, '');

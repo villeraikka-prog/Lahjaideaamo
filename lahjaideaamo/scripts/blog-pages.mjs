@@ -175,7 +175,7 @@ const nextSteps = new Map([
     ['/blog/yhteislahjan-jarjestaminen/', 'Sovi porukan rahankeruu']
   ]],
   ['onnittelut-80-vuotiaalle-naiselle', [
-    ['/merkkipaivalahja/', 'Valitse lahja 80-vuotiaalle'],
+    ['/80-vuotislahja/', 'Valitse lahja 80-vuotiaalle'],
     ['/tulostettava-lahjakortti/?pohja=syntymapaiva#voucher-editor', 'Täytä syntymäpäivän korttipohja']
   ]],
   ['50-v-kortti', [

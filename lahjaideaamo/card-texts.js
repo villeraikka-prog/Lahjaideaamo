@@ -37,6 +37,13 @@
       "template": "syntymapaiva"
     },
     {
+      "id": "80v-lyhyt-onnittelu",
+      "article": "onnittelut-80-vuotiaalle-naiselle",
+      "label": "Lyhyt onnittelu 80-vuotiaalle",
+      "text": "Lämpimät onnittelut 80-vuotispäivänäsi! Toivon sinulle iloista juhlapäivää ja mukavia hetkiä läheistesi kanssa.",
+      "template": "syntymapaiva"
+    },
+    {
       "id": "80v-torikahvit",
       "article": "onnittelut-80-vuotiaalle-naiselle",
       "label": "Onnittelu ja kutsu torikahveille",
@@ -65,13 +72,20 @@
       "template": "syntymapaiva"
     },
     {
-    "id": "80v-maljapuhe",
-    "article": "onnittelut-80-vuotiaalle-naiselle",
-    "label": "Lyhyt maljapuhe 80-vuotiaalle",
-    "text": "”Olen Anni, Leenan kummityttö. Opin sinulta sienimetsässä kaksi asiaa. Ensimmäinen oli se, miten löydän takaisin autolle. Toinen oli se, että eväät saa syödä, vaikkei korissa olisi vielä mitään. Jälkimmäistä neuvoa olen noudattanut erityisen tunnollisesti. Nostetaan malja Leenalle!”",
-    "template": null
-  },
-  {
+      "id": "80v-maljapuhe",
+      "article": "onnittelut-80-vuotiaalle-naiselle",
+      "label": "Lyhyt maljapuhe 80-vuotiaalle",
+      "text": "”Olen Anni, Leenan kummityttö. Opin sinulta sienimetsässä kaksi asiaa. Ensimmäinen oli se, miten löydän takaisin autolle. Toinen oli se, että eväät saa syödä, vaikkei korissa olisi vielä mitään. Jälkimmäistä neuvoa olen noudattanut erityisen tunnollisesti. Nostetaan malja Leenalle!”",
+      "template": null
+    },
+    {
+      "id": "80v-juhlapuhe-aidille",
+      "article": "onnittelut-80-vuotiaalle-naiselle",
+      "label": "Juhlapuhe 80-vuotiaalle äidille",
+      "text": "Rakas äiti,\n\nMuistan aamun, jolloin olin menossa ensimmäiseen kesätyöhaastatteluuni. Takistani putosi nappi eteisen lattialle. Sinä hait ompelurasian, pyysit minua istumaan ja ompelit napin takaisin. Sitten sanoit, että puhu siellä siitä, mitä osaat. Ehdin bussille ja sain kesätyön.\n\nOmpelurasia on sittemmin päätynyt minulle. Kun avaan sen, muistan yhä, miten hyvältä tuntui, kun otit minut tosissasi. Kiitos, että olet kuunnellut minua silloinkin, kun olen tarvinnut kolme yritystä saadakseni asian sanottua.\n\nOlen iloinen, että saamme olla täällä sinun kanssasi tänään. Paljon onnea 80-vuotispäivänäsi, äiti! Nostetaan malja äidille.",
+      "template": null
+    },
+    {
       "id": "joulu-kynttila",
       "article": "joulurunot-korttiin",
       "label": "Kynttilä ikkunalla",

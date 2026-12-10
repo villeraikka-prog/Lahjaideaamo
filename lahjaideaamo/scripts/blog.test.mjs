@@ -213,8 +213,8 @@ const editorialPages = blogPages(editorialPosts);
 const nodesWith = (document, attribute) => findAll(node => node.type === 'tag' && Object.hasOwn(node.attribs, attribute), document.children);
 
 test('reviewed public text IDs reject unknown and prototype keys and remain immutable', () => {
-  assert.equal(cardTexts.entries.length, 38);
-  assert.equal(new Set(cardTexts.entries.map(entry => entry.id)).size, 38);
+  assert.equal(cardTexts.entries.length, 40);
+  assert.equal(new Set(cardTexts.entries.map(entry => entry.id)).size, 40);
   assert.ok(Object.isFrozen(cardTexts) && Object.isFrozen(cardTexts.entries));
   for (const id of ['', '__proto__', 'constructor', 'toString', 'unknown', null, undefined, {}, ['50v-lammin']]) assert.equal(cardTexts.get(id), null);
   for (const entry of cardTexts.entries) {
@@ -259,8 +259,8 @@ test('three articles render complete copy examples, safe handoff URLs and their 
       }
     }
   }
-  assert.equal(copies, 38);
-  assert.equal(handoffs, 37);
+  assert.equal(copies, 40);
+  assert.equal(handoffs, 38);
   assert.equal(cardTexts.get('80v-maljapuhe').text.length, 283);
   assert.match(editorialPages.get('/blog/onnittelut-80-vuotiaalle-naiselle/').body, /240 merkin rajaa pidempi/);
   assert.doesNotMatch(editorialPages.get('/blog/').body, /blog-texts\.js|card-texts\.js/);
@@ -298,7 +298,7 @@ test('all twelve articles have two task-specific next steps whose local destinat
     }
   }
   assert.ok(linksFor('50-v-kortti').includes('/50-vuotislahja/'));
-  assert.ok(linksFor('onnittelut-80-vuotiaalle-naiselle').includes('/merkkipaivalahja/'));
+  assert.ok(linksFor('onnittelut-80-vuotiaalle-naiselle').includes('/80-vuotislahja/'));
   assert.ok(linksFor('joulurunot-korttiin').includes('/joululahjaideat/'));
   assert.ok(linksFor('yhteislahjan-jarjestaminen').includes('/yhteislahjalaskuri/'));
   assert.ok(linksFor('koti-ilta-lahjaksi').includes('/lahja-kahdelle/'));
@@ -339,7 +339,7 @@ function copyHarness({id = 'joulu-yhteinen-ilta', clipboard = 'ok', path, measur
 }
 
 test('copy keeps poem line breaks and the complete 283-character speech and reports only public IDs', async () => {
-  for (const id of ['joulu-yhteinen-ilta', '80v-maljapuhe']) {
+  for (const id of ['joulu-yhteinen-ilta', '80v-maljapuhe', '80v-juhlapuhe-aidille']) {
     const ui = copyHarness({id});
     assert.equal(ui.button.hidden, false);
     await ui.fire(ui.button);
