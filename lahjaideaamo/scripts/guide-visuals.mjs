@@ -36,6 +36,30 @@ const bodyVisuals = new Map([
     anchor: 'toteutus', src: '/artikkeli-korttiteksti-720.webp', width: 720, height: 480,
     alt: 'Käsin kirjoitettu viesti avoimessa kortissa.',
     label: 'Kirjoita korttiin, mitä olet luvannut järjestää ja milloin.'
+  }],
+  ['lahja-tanaan', {
+    anchor: 'koti', src: '/lehti-synttaribistro-720.webp', width: 720, height: 360,
+    artwork: true,
+    alt: 'Kotibistron ruokalista kahdelle. Täytepastaa, yhteinen kävely ja jäätelöä.',
+    label: 'Suunnittele ruokalista päivänsankarin lempiruoista ja kirjoita se kutsuun.'
+  }],
+  ['tuliaiset-kylaan', {
+    anchor: 'tanaan', src: '/lehti-kylakassi.webp', width: 1200, height: 600,
+    artwork: true,
+    alt: 'Paperipussi, jossa lukee Huomisaamuksi, ja kartta rantaan.',
+    label: 'Jos kahvipöytä on jo täynnä, jätä leipomopussi seuraavaksi aamuksi.'
+  }],
+  ['rippilahja', {
+    anchor: 'raha', src: '/lehti-rahatasku-720.webp', width: 720, height: 360,
+    artwork: true,
+    alt: 'Korttiin kiinnitetty paperitasku, jossa lukee Matkakassa.',
+    label: 'Jos nuori säästää matkaan, kirjoita korttiin, mihin haluat osallistua.'
+  }],
+  ['haalahja', {
+    anchor: 'raha', src: '/lehti-kortti.webp', width: 1200, height: 600,
+    artwork: true,
+    alt: 'Onnittelukortti, johon voi kirjoittaa nimen, muiston ja terveiset.',
+    label: 'Kirjoittakaa korttiin kaikkien osallistujien nimet ja vaikka yksi yhteinen muisto.'
   }]
 ]);
 
@@ -50,7 +74,7 @@ export function fillGuideBodyVisuals(html, slug) {
   }
   const caption = visual.href ? '<a href="' + visual.href + '">' + visual.label + '</a>' : escapeAttribute(visual.label);
   const figure = '<figure class="guide-visual-note" data-guide-visual="' + visual.anchor + '">' +
-    '<img' + (visual.href ? '' : ' class="guide-scene-photo"') + ' src="' + visual.src + '" width="' + visual.width + '" height="' + visual.height + '" alt="' +
+    '<img' + (visual.href || visual.artwork ? '' : ' class="guide-scene-photo"') + ' src="' + visual.src + '" width="' + visual.width + '" height="' + visual.height + '" alt="' +
     escapeAttribute(visual.alt) + '" loading="lazy" decoding="async">' +
     '<figcaption>' + caption + '</figcaption></figure>';
   return html.replace(marker, figure);

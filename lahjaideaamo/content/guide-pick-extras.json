@@ -33,7 +33,7 @@
     "image": "opas-kuvitus-urheiluhieronta.webp",
     "imageAlt": "Hieroja käsittelee juoksijan pohjetta",
     "illustration": true,
-    "text": "50 minuutin käynti Helsingissä juoksijalle, joka on itse toivonut hierontaa. Lahja on yhdelle ja saaja varaa itselleen sopivan ajan."
+    "text": "50 minuuttia urheiluhierontaa Helsingissä. Sopii yhdelle juoksijalle, joka on itse toivonut hierontaa. Hän saa varata ajan, joka sopii omaan viikkoon."
   },
   "retropaidat": {
     "source": [
@@ -87,7 +87,7 @@
     "imageAlt": "Kirjekuori valmiina lahjatervehdykseen",
     "illustration": true,
     "title": "Scandicin hotellilahjakortti",
-    "text": "Lahjakortti sopii osaksi hotelliyön budjettia. Valitse ostomaaksi Suomi, jos saaja käyttää kortin Suomessa. PDF lähetetään valitsemaasi sähköpostiosoitteeseen.",
+    "text": "Lahjakortti sopii osaksi hotelliyön budjettia. Jos kortti käytetään Suomessa, osta se Suomen lahjakorttikaupasta. Voit tilata PDF:n omaan tai saajan sähköpostiin.",
     "label": "Katso hotellilahjakortit – Scandic",
     "note": "Kortilla voi maksaa paikan päällä. Se ei käy ennakkoon maksettavaan varaukseen."
   },
@@ -100,7 +100,7 @@
     "image": "opas-younameit-kakkulapiosetti.png",
     "imageAlt": "Kaiverrettu kakkulapio ja kakkuveitsi",
     "title": "Kakkulapio ja -veitsi kaiverruksella",
-    "text": "Hääparin nimin tai hääpäivällä kaiverrettu terässetti jää käyttöön juhlapäivän jälkeenkin. Kaiverrus sisältyy hintaan.",
+    "text": "Kaiverruta lapioon ja veitseen parin nimet tai hääpäivä. Samaa settiä voi käyttää vielä vuosipäiväkakkuun. Kaiverrus sisältyy hintaan.",
     "price": "44,90 €",
     "priceDate": "9.12.2026",
     "sourceOfferKey": "younameit-kakkulapiosetti"
@@ -112,7 +112,7 @@
     "imageAlt": "Floristin avoimen kukkatuotteen esimerkkikimppu",
     "illustration": true,
     "title": "Floristin kokoama kimppu",
-    "text": "Kerro, kenelle ja mihin juhlaan kimppu tulee. Paikallinen floristi valitsee kukat saatavilla olevista lajikkeista.",
+    "text": "Kerro, kenelle ja mihin juhlaan kimppu tulee. Paikallinen floristi sitoo kimpun kukista, joita hänellä on sillä hetkellä.",
     "label": "Katso floristin kukkatuote – Interflora"
   },
   "kukkalahetys-valikoima": {
@@ -196,7 +196,7 @@
     "imageAlt": "Tummansininen luukullinen joulukalenteri ja ihonhoitotuotteita",
     "illustration": true,
     "title": "Nivea Men -joulukalenteri",
-    "text": "24 luukkua esimerkiksi kasvovoidetta, huulivoidetta ja vartalonhoitotuotteita käyttävälle. Katso päivän hinta ja saatavuus kaupan sivulta."
+    "text": "Kalenterin 24 luukusta paljastuu muun muassa kasvo- ja huulivoiteita. Sopii sille, jonka kylppärissä Niveaa on jo valmiiksi. Katso hinta ja saatavuus kaupasta."
   },
   "elamykset-3": {
     "catalog": "elamykset-3",
@@ -209,18 +209,18 @@
   "elamykset-lisa-7": {
     "catalog": "elamykset-lisa-7",
     "note": "Valitse perhehuone, kun mukana on lukutaitoisia lapsia ja aikuisia. Kids-versio on 8–13-vuotiaille. Lahjakortti käy maanantaista lauantaihin pyhäpäiviä lukuun ottamatta.",
-    "text": "Exit Room Helsingin Family & Kids Escape antaa 2–6 hengelle yhteisen arvoituksen ratkottavaksi. Noin 70 minuutin kokonaisuuteen kuuluvat ohjeistus ja pelin aikainen tuki."
+    "text": "Exit Room Helsingin Family & Kids Escape antaa 2–6 hengelle yhteisen arvoituksen ratkottavaksi. Peli ja alun ohjeet vievät yhteensä noin 70 minuuttia. Pelin aikana saa tarvittaessa vihjeitä."
   },
   "elamykset-4": {
     "catalog": "elamykset-4",
-    "text": "Kymmenen minuutin ajo yhdelle VM Karting Centerin sisäradalla Vantaalla. Mukana ovat ajoperehdytys ja lainakypärä.",
+    "text": "Kymmenen minuuttia kartingia yhdelle Vantaan VM Karting Centerin sisäradalla. Radalla kerrotaan ensin, miten autolla ajetaan. Kypärän saa lainaan.",
     "note": "Vähimmäispituus on 135 cm. Ota oma kypärähuppu mukaan tai osta se radalta."
   },
   "koti-lisa-4": {
     "catalog": "koti-lisa-4",
     "illustration": true,
     "title": "Kolme kimppua kolmena eri viikkona",
-    "text": "Tilaa merkkipäivän jälkeenkin kukkia. Valitse 35 euron avoin kukkatuote ja kerro floristille, mistä väreistä saaja pitää. Hinta on kolmen kimpun yhteishinta.",
+    "text": "Ilahduta päivänsankaria vielä juhlan jälkeenkin. Valitse kolmeksi eri viikoksi 35 euron kimppu, jonka floristi kokoaa toivomissasi väreissä. Hinta kattaa kaikki kolme kimppua.",
     "note": "Tilaa jokainen kimppu erikseen ja valitse sille haluamasi toimituspäivä."
   },
   "reseptivihkot": {
@@ -251,7 +251,7 @@
     "imageAlt": "Pullo ihonhoitotuotetta ja pyyhkeitä",
     "illustration": true,
     "title": "Naturellen digitaalinen lahjakortti",
-    "text": "Ihonhoidosta pitävälle, joka valitsee tuotteensa itse. Koodi tulee tilausvahvistuksessa ostajan sähköpostiin.",
+    "text": "Anna ihonhoidosta pitävän poimia kaupasta omat suosikkinsa. Saat koodin tilausvahvistuksen mukana sähköpostiisi.",
     "note": "Kortin summa käytetään yhdellä tilauksella.",
     "price": "alkaen 20 €",
     "priceDate": "2.12.2026"
@@ -272,5 +272,65 @@
   "kahvi-keramiikka": {
     "catalog": "kahvi-keramiikka",
     "note": "Tarvitset myös Chemex-suodatinpapereita ja suodatinkahvia."
+  },
+  "askartelu-3": {
+    "catalog": "askartelu-3",
+    "text": "Tee kangaskassiin kuvio tuftausneulalla. Paketissa on kassin lisäksi malli, ohjeet ja tarvikkeet. Valmiin kassin voit antaa lahjaksi tai paketoida koko askartelusetin."
+  },
+  "koti-1": {
+    "catalog": "koti-1",
+    "text": "Kaksi kuviollista keittiöpyyhettä. Hyvä pieni lahja vaikkapa ensimmäiseen omaan keittiöön, jos tiedät, että saaja pitää Annukka-kuosista."
+  },
+  "kahvi-lisa-5": {
+    "catalog": "kahvi-lisa-5",
+    "text": "Kahdessa kuukaudessa postissa tulee neljä 200 gramman pussia pienpaahtimoiden kahvia. Saaja valitsee, millaisesta kahvista pitää ja haluaako pavut kokonaisina vai jauhettuina omalle keittimelleen. Tilauksen voi antaa huoletta lahjaksi, sillä se päättyy itsestään."
+  },
+  "yleinen-2-4": {
+    "catalog": "yleinen-2-4",
+    "text": "Tervanruskea alumiinikiulu, jossa on bambukahva. Sopii mökkisaunaan, jos vanha kiulu on alkanut kastella lattian ennen löylyjä."
+  },
+  "retkeily-lisa-7": {
+    "catalog": "retkeily-lisa-7",
+    "text": "Korkeaselkäinen taittotuoli retkelle tai leiriin. Siinä saa nojata kunnolla, vaikka taukopaikan ainoa penkki olisi märkä kanto."
+  },
+  "ruoka-lisa-6": {
+    "catalog": "ruoka-lisa-6",
+    "text": "Musta graniittimortteli mausteiden ja yrttien hienontamiseen. Tilava kulho sopii kokille, joka jauhaa mausteensa itse."
+  },
+  "kahvi-2": {
+    "catalog": "kahvi-2",
+    "text": "Litraisella pressopannulla tekee kahvit isommallekin pöydälle. Kaada kuuma vesi jauhetun kahvin päälle ja paina mäntä alas, kun kahvi on saanut hautua."
+  },
+  "kahvi-lisa-1": {
+    "catalog": "kahvi-lisa-1",
+    "text": "Rasiassa on kuutta eri teetä ja hauduketta, jokaista kymmenen pussia. Siitä voi poimia uuden maun vaikka joka työpäivän tauolle."
+  },
+  "puutarha-lisa-3": {
+    "catalog": "puutarha-lisa-3",
+    "text": "Kuivana Jerikonruusu näyttää pieneltä risupallolta. Vedessä se avautuu vähitellen. Kiva pieni kiitos sille, jonka työpöydällä kasvaa jo kaikkea."
+  },
+  "lemmikit-lisa-0": {
+    "catalog": "lemmikit-lisa-0",
+    "text": "Piilota namit kansien ja liukupalojen alle ja anna pienen koiran selvittää, miten ne saa esiin. Ensimmäisellä kerralla voit näyttää yhden luukun malliksi."
+  },
+  "kirjat-lisa-0": {
+    "catalog": "kirjat-lisa-0",
+    "text": "Kirjan välistä kurkistaa litteäksi jäänyt kissa. Se vartioi oikeaa sivua sillä aikaa, kun lukija käy hakemassa teetä."
+  },
+  "liikunta-lisa-0": {
+    "catalog": "liikunta-lisa-0",
+    "text": "Kolmimetrinen Casallin hyppynaru mahtuu treenikassiin. Pehmeistä kahvoista saa otteen, kun naru alkaa pyöriä vauhdilla."
+  },
+  "koti-popcornmaistelu": {
+    "catalog": "koti-popcornmaistelu",
+    "text": "Maistelkaa erilaisia poppareita silmät kiinni ja arvatkaa, mitä osui kohdalle. Vääräkin arvaus on parempi kuin paljastaa ilmeellä, mikä maku oli vuorossa."
+  },
+  "kahvi-sahkoinen-kahvikortti": {
+    "catalog": "kahvi-sahkoinen-kahvikortti",
+    "text": "Kahvin ystävä voi valita uuden paahdon tai kahvia omalle keittimelleen. Valitse 20 euron sähköinen lahjakortti ja tarkista toimitusaika tilatessa."
+  },
+  "korut-perhoskaulakoru": {
+    "catalog": "korut-perhoskaulakoru",
+    "text": "Pieni violetti perhonen sille, joka käyttää mielellään siroja koruja. Sujauta mukaan pari omaa sanaa ja tarkista, että ketjun pituus sopii saajalle."
   }
 }
