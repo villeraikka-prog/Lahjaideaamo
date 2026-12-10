@@ -29,12 +29,13 @@ function actions(entry) {
     + '<textarea id="copy-text-' + id + '" data-card-field readonly rows="4"></textarea></div>';
 }
 
-export function enhanceCardTexts(body, article) {
+export function enhanceCardTexts(body, article, featureFirst = false) {
   const entries = cardTexts.entries.filter(entry => entry.article === article);
   if (!entries.length) return {body, enabled: false};
   const document = parseDocument(body, {withStartIndices: true, withEndIndices: true});
   const candidates = findAll(node => node.type === 'tag' && ['blockquote', 'li'].includes(node.name), document.children);
   const replacements = [];
+  let featured = '';
   for (const entry of entries) {
     const matches = candidates.filter(node => snippetText(node) === entry.text);
     // A changed article needs an explicit catalogue review. A stale public ID
@@ -48,8 +49,15 @@ export function enhanceCardTexts(body, article) {
     const enhanced = node.name === 'li'
       ? original.replace(/^<li\b[^>]*>/, itemOpening).replace(/<\/li>$/, actions(entry) + '</li>')
       : '<div class="blog-text"' + attrs + '>' + original + actions(entry) + '</div>';
-    replacements.push({start: node.startIndex, end: node.endIndex + 1, enhanced});
+    if (featureFirst && !featured && node.name === 'blockquote') {
+      featured = '<section class="blog-featured-text" id="ensimmainen-korttiteksti" aria-labelledby="featured-text-title">'
+        + '<h2 id="featured-text-title">' + html(entry.label) + '</h2>' + enhanced + '</section>';
+      replacements.push({
+        start: node.startIndex, end: node.endIndex + 1,
+        enhanced: '<p><a href="#ensimmainen-korttiteksti">' + html(entry.label) + ' – ensimmäinen korttiteksti</a></p>'
+      });
+    } else replacements.push({start: node.startIndex, end: node.endIndex + 1, enhanced});
   }
   for (const {start, end, enhanced} of replacements.sort((a, b) => b.start - a.start)) body = body.slice(0, start) + enhanced + body.slice(end);
-  return {body, enabled: true};
+  return {body, enabled: true, featured};
 }

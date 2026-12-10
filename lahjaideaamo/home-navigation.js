@@ -56,6 +56,8 @@
         event.preventDefault();
         finderForm.elements.recipient.focus();
       }
+    } else if (control?.closest('.nav-favorites')) {
+      setHomeMenu(false);
     } else if (!event.target.closest('.site-header')) {
       if (compactNavigation.matches && !homeNavigation.hidden) setHomeMenu(false);
       closeDiscovery();

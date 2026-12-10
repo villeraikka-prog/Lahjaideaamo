@@ -189,7 +189,7 @@ test('removes a Finnish promotional credit and a provider badge, preserving a fa
 
 test('article navigation keeps the same destinations as the finder and marks the active section', async () => {
   const { siteHeader } = await import('./site-header.mjs');
-  const links = header => [...header.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const links = header => [...header.slice(header.indexOf('<nav ')).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   const home = siteHeader('/');
   for (const path of ['/lahjaoppaat/', '/joululahja-lapselle/', '/blog/', '/blog/esimerkki/', '/tulostettava-lahjakortti/', '/tietoa/']) {
     assert.deepEqual(links(siteHeader(path)).slice(0, 4), links(home).slice(0, 4));

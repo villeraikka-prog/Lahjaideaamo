@@ -96,3 +96,13 @@ export function fillGuideBodyVisuals(html, slug) {
   const figure = `<figure class="guide-visual-note" data-guide-visual="${visual.anchor}"><img src="${visual.src}" width="${visual.width}" height="${visual.height}" alt="${escapeAttribute(visual.alt)}" loading="lazy" decoding="async"><figcaption><a href="${visual.href}">${visual.label}</a></figcaption></figure>`;
   return html.replace(section, '$1\n' + figure);
 }
+
+// Put the guide's existing quick answers inside the text panel, ahead of the decorative cover.
+export function prioritizeGuidePicks(html) {
+  return html.replace(
+    /(<header class="guide-hero guide-cover"><div>[\s\S]*?)(<\/div>\s*<img\b[^>]*>\s*<\/header>)\s*(<section class="guide-picks"[^>]*>[\s\S]*?<\/section>)/i,
+    (_, copy, cover, picks) => copy + picks + cover.replace(/<img\b[^>]*>/i, image =>
+      image.includes(' loading=') ? image : image.replace('<img', '<img loading="lazy"').replace(/ fetchpriority="high"/, '')
+    )
+  );
+}

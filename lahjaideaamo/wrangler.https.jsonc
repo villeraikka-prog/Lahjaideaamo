@@ -1,0 +1,8 @@
+{
+  "name": "lahjaideaamo-https",
+  "main": "worker/https-redirect.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "http://lahjaideaamo.fi/*", "zone_name": "lahjaideaamo.fi" }]
+}

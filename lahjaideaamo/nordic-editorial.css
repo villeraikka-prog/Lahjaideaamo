@@ -356,9 +356,9 @@
   .guide-main,
   .editorial-page .guide-main { width: calc(100% - 32px); }
   .guide-main .guide-hero h1 { font-size: clamp(2rem, 8vw, 2.6rem); letter-spacing: -.045em; }
-  .guide-main .guide-hero.guide-cover { display: flex; flex-direction: column-reverse; gap: 0; padding: 0; border-radius: 16px; }
-  .guide-main .guide-cover img { width: 100%; height: 180px; min-height: 0; max-height: none; }
-  .guide-main .guide-cover > div { width: 100%; padding: 24px; }
+  .guide-main .guide-hero.guide-cover { display: flex; flex-direction: column; gap: 0; padding: 0; border-radius: 16px; }
+  .guide-main .guide-cover img { width: 100%; height: 132px; min-height: 0; max-height: none; }
+  .guide-main .guide-cover > div { width: 100%; padding: 18px; }
   .guide-main .guide-pick-list { grid-template-columns: 1fr; margin-top: 20px; }
   .guide-main .guide-pick-list a { min-height: 88px; padding: 18px 20px; }
   .guide-main .guide-pick-list strong { margin-top: 5px; }
@@ -426,4 +426,38 @@
   .guide-visual-note img { display: block; width: 100%; height: auto; object-fit: contain; }
   .guide-visual-note figcaption { padding: 16px 20px; font-size: .9375rem; }
   .guide-visual-note a { color: var(--accent-deep); font-weight: 650; }
+}
+
+@media screen {
+  .guide-main .guide-cover .guide-pick-list { grid-template-columns: 1fr; gap: 6px; margin-block: 9px 0; }
+  .guide-main .guide-cover .guide-pick-list a { min-height: 48px; padding: 8px 36px 8px 12px; }
+  .guide-main .guide-cover .guide-pick-list strong { margin-top: 2px; font-size: .9375rem; }
+  .guide-main .guide-finder-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent-deep); font-weight: 700; }
+  .guide-main .hub-nav .hub-mobile-shortcut { display: none; }
+  .blog-featured-text { max-width: 68ch; margin: 0 auto 22px; padding: 16px 20px; border-block: 1px solid var(--line); background: var(--lavender); }
+  .blog-featured-text h2 { margin: 0 0 10px; font-size: 1.15rem; }
+  .blog-featured-text blockquote { margin: 0; font-size: 1.05rem; }
+  .blog-featured-text blockquote p { margin: 0; }
+  .blog-toc { margin-block: 20px; padding-inline: 14px; border: 1px solid var(--line); border-radius: 10px; }
+  .blog-toc summary { min-height: 44px; display: list-item; padding-block: 10px; font-weight: 700; }
+  .guide-main :is(.split-panel, .draw-panel, .voucher-editor) { background: var(--surface); }
+  .voucher-page .voucher-actions .guide-cta { min-height: 48px; }
+  .voucher-page .voucher-actions .guide-cta:first-child { border: 1px solid var(--accent); background: transparent; color: var(--accent-deep); }
+  .voucher-page .voucher-actions .guide-cta:first-child:hover { background: var(--lavender); }
+}
+@media screen and (max-width: 640px) {
+  .guide-main .hub-nav .hub-mobile-shortcut { display: inline-flex; }
+  .guide-main .hub-features { grid-template-columns: 1fr; }
+  .guide-main .hub-features .hub-side { display: none; }
+  .guide-main .hub-lead img { height: 144px; }
+  .guide-main .hub-shelf a { min-height: 70px; padding: 10px; flex-direction: row; align-items: center; gap: 8px; }
+  .guide-main .hub-shelf img { width: 36px; }
+  .guide-main .hub-shelf small { margin-top: 2px; }
+  .guide-main .blog-post .guide-hero { padding-bottom: 12px; }
+  .guide-main .blog-post .blog-lead { margin-block: 0 14px; }
+  .blog-featured-text { padding: 12px 16px; }
+  .voucher-page .voucher-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .voucher-page .voucher-actions a { text-align: center; padding-inline: 10px; font-size: .875rem; }
+  .voucher-page .voucher-actions .voucher-edit-link { grid-column: 1 / -1; }
+  .voucher-page .guide-main > .guide-hero { margin-bottom: 16px; }
 }

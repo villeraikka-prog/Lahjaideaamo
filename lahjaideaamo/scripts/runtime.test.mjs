@@ -274,7 +274,7 @@ test('new visits and campaign tags start with a maximum; old filter URLs keep pr
     const page = boot({query});
     assert.equal(page.state().selection.budgetMode, 'max', query);
     assert.equal(page.form.elements.budgetMode.value, 'max');
-    assert.equal(page.get('#gift-budget-label').textContent, 'Paljonko enintään?');
+    assert.equal(page.get('#gift-budget-label').textContent, 'Enintään');
     assert.equal(page.form.elements.budget.options.find(option => option.value === '300').textContent, '300 €');
   }
   for (const query of ['?budjetti=75', '?saaja=teini', '?aihe=pelaaminen', '?tyyppi=esine', '?tanaan=1', '?ideat=kirjat-4', '?vaihto=2', '?maara=6']) {

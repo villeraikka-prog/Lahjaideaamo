@@ -183,3 +183,19 @@ test('production Worker routes real POST requests to the collector and leaves st
   assert.equal(await (await worker.fetch(origin + '/lahja-teinille/')).text(), 'static');
   assert.equal(assetCalls, 1);
 });
+
+test('QA funnel events admit only bounded viewport and public tool context', () => {
+  const valid = [
+    {name: 'finder_start', page: '/', surface: 'finder'},
+    {name: 'finder_first_result_view', page: '/', surface: 'finder', idea_id: event.idea_id, budget: 20},
+    {name: 'guide_finder_open', page: '/lahja-alle-20-euroa/', surface: 'guide', recipient: '', interest: 'yllata', budget: 20},
+    {name: 'voucher_preview', page: '/tulostettava-lahjakortti/', surface: 'voucher', template: 'hetki'}
+  ];
+  for (const context of valid) {
+    const row = {version: 1, viewport: 'compact', ...context};
+    assert.equal(validEvent(row), true);
+    assert.equal(validEvent({...row, viewport: '390x844'}), false);
+    assert.equal(validEvent({...row, text: 'private'}), false);
+  }
+  assert.equal(validEvent({version: 1, ...valid[3], format: 'png'}), false);
+});

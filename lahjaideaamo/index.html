@@ -44,25 +44,23 @@
   <main>
     <section class="finder-section wrap" id="valitsin" aria-labelledby="hero-title" tabindex="-1">
       <div class="home-hero">
-        <div class="hero-image"><img class="home-landscape" src="/lahja-nordic-hero.webp" srcset="/lahja-nordic-hero-small.webp 600w, /lahja-nordic-hero-medium.webp 800w, /lahja-nordic-hero.webp 1200w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 760px) calc((100vw - 62px) / 2), (max-width: 1050px) calc((100vw - 108px) * .508), (max-width: 1200px) calc((100vw - 116px) * .508), (max-width: 1360px) calc((100vw - 140px) * .508), 620px" width="1200" height="900" alt="Laventelin ja keltaisen sävyiset lahjapaketit sinisillä ruseteilla" fetchpriority="high"><span class="hero-image-note">Ajatuksella annettu.</span></div>
         <div class="finder-layout">
           <div class="finder-copy">
-          <h1 id="hero-title">Löydä lahja,<br>joka tuntuu omalta.</h1>
-          <p class="finder-intro">Löydä ajatuksella valittu lahja saajan, kiinnostusten ja budjettisi mukaan.</p>
-          <a class="hero-text-link" href="/lahjaoppaat/#saaja">Aloitetaan lahjan saajasta <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <h1 id="hero-title">Mitä hänelle lahjaksi?</h1>
+          <p class="finder-intro">Poimi lahja saajan, kiinnostusten ja budjetin mukaan.</p>
           </div>
           <form id="gift-form" aria-label="Lahjavalitsin" hidden>
-            <div class="finder-form-heading"><h2>Kenelle saisi olla?</h2><p>Kolme valintaa. Monta hyvää ideaa.</p></div>
             <div class="finder-fields">
               <label class="finder-field" for="gift-recipient"><span>Kenelle</span>
                 <select id="gift-recipient" name="recipient"><!-- recipient-options --></select>
               </label>
-              <label class="finder-field" for="gift-interest"><span>Mistä hän pitää</span>
+              <label class="finder-field" for="gift-interest"><span>Kiinnostus</span>
                 <select id="gift-interest" name="interest"><!-- interest-options --></select>
               </label>
-              <label class="finder-field" for="gift-budget"><span id="gift-budget-label">Paljonko enintään?</span>
+              <label class="finder-field" for="gift-budget"><span id="gift-budget-label">Enintään</span>
                 <select id="gift-budget" name="budget">
                   <option value="15">15 €</option>
+                  <option value="20">20 €</option>
                   <option value="35" selected>35 €</option>
                   <option value="50">50 €</option>
                   <option value="75">75 €</option>
@@ -102,22 +100,23 @@
           </form>
           <noscript><p><a href="lahjaoppaat/">Selaa lahjaoppaita</a></p></noscript>
         </div>
+        <nav class="home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
+          <a href="/lahjaoppaat/">Selaa lahjaoppaita</a>
+          <a href="/lahja-alle-20-euroa/">Alle 20 €</a>
+          <a href="/viime-hetken-lahja/">Lahja tänään</a>
+          <a id="seasonal-guide" href="/joululahjaideat/" hidden>Joululahjat</a>
+        </nav>
+        <!-- home-feature:start --><a class="hero-image" href="/lahja-kahdelle/">
+          <img class="home-landscape" src="/retkikahvit.webp" srcset="/retkikahvit-small.webp 440w, /retkikahvit.webp 640w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1050px) 46vw, 625px" width="640" height="318" alt="" fetchpriority="high" decoding="async">
+          <span class="hero-image-note">Lahja kahdelle <span aria-hidden="true">↗</span></span>
+        </a><!-- home-feature:end -->
       </div>
     </section>
-
-    <nav class="wrap home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
-      <span class="shortcuts-label">Tai aloita näistä</span>
-      <a id="seasonal-guide" href="joululahjaideat/" hidden>Joululahjaoppaat</a>
-      <a href="lahjaoppaat/">Kaikki lahjaoppaat</a>
-      <a href="lahja-teinille/">Lahjat 13–17-vuotiaalle</a>
-      <a href="lahja-alle-20-euroa/">Lahjat alle 20 €</a>
-      <a href="viime-hetken-lahja/">Lahja tänään</a>
-    </nav>
 
     <div class="wrap">
       <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
         <div class="results-heading">
-          <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p></div>
+          <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p><p id="results-count"></p></div>
           <div class="results-links"><a href="#gift-recipient">Rajaa lahjoja</a><a id="nav-favorites" href="#suosikit" hidden>Suosikit</a></div>
         </div>
         <div class="result-empty" id="result-empty" hidden>
@@ -134,6 +133,7 @@
           <button id="copy-button" class="copy-button" type="button">Kopioi ideat ja linkki</button>
           <a id="favorites-jump" href="#suosikit" hidden>Suosikit</a>
           <a id="finder-guide" hidden></a>
+          <a id="finder-voucher" href="/tulostettava-lahjakortti/#voucher-editor">Tee oma lahjakortti</a>
         </div>
         <p id="all-ideas-note" class="price-note" tabindex="-1" hidden>Kaikki tämän haun ideat näkyvät.</p>
         <p class="sr-only" id="result-status" role="status"></p>

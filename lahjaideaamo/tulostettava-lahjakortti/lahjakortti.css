@@ -114,11 +114,23 @@
 .voucher-page .voucher-use-example { display: block; min-height: 44px; margin-top: .5rem; padding: .45rem .85rem; border: 1px solid currentColor; border-radius: .3rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 .voucher-page .voucher-use-example:hover { background: var(--ink); color: var(--surface); }
 
+.voucher-workspace { margin-block: 0 42px; }
+.voucher-page .voucher-editor { margin-bottom: 0; }
+.voucher-output { min-width: 0; padding-block: 12px; }
+.voucher-output-controls { color: var(--muted); font-size: .875rem; line-height: 1.55; }
+.voucher-output-controls p { max-width: 60ch; }
+.voucher-output-controls p:empty { display: none; }
+.voucher-output .voucher-export-actions button { min-height: 44px; margin-block: 0; }
+.voucher-template-picker { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.voucher-template-picker img { display: block; width: clamp(52px, 13vw, 82px); height: auto; border: 1px solid var(--line); border-radius: 6px; }
+#voucher-template-help { margin-top: 6px; }
 @media screen and (min-width: 860px) {
-  .voucher-page .guide-main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
-  .voucher-page .guide-main > * { grid-column: 1 / -1; }
-  .voucher-page .guide-main > .voucher-editor { grid-column: 1; }
-  .voucher-page .voucher-editor:not([hidden]) ~ .voucher-preview { grid-column: 2; }
+  .voucher-workspace { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .voucher-output { padding-block: 0; }
+}
+@media screen and (max-width: 859px) {
+  .voucher-output .voucher-preview { width: min(250px, 100%); margin: 0 auto 16px; }
+  .voucher-output .voucher-export-actions { gap: 8px; justify-content: center; }
 }
 @media screen and (max-width: 1050px) {
   .voucher-page .voucher-template { grid-template-columns: minmax(0, 1fr); align-content: start; }
@@ -139,7 +151,10 @@
 @media print {
   .voucher-page { background: #fff; color: #202743; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .voucher-page > :not(main),
-  .voucher-page main > :not(.voucher-preview) { display: none !important; }
+  .voucher-page main > :not(.voucher-workspace),
+  .voucher-page .voucher-workspace > :not(.voucher-output),
+  .voucher-page .voucher-output > :not(.voucher-preview) { display: none !important; }
+  .voucher-page :is(.voucher-workspace, .voucher-output) { display: block; margin: 0; padding: 0; }
   .voucher-page .guide-main { display: block; box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 0; }
   .voucher-page .guide-main .voucher-preview { width: 148mm; height: 210mm; max-width: none; margin: 28.5mm auto 0; padding: 0; break-inside: avoid; box-shadow: none; }
   .voucher-page .voucher-preview .voucher-heading { padding: 20.276mm 16mm 0; }

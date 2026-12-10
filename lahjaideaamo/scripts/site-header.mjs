@@ -45,7 +45,7 @@ export function siteHeader(path) {
   }).join('\n        ');
   const home = path === '/';
   const favoriteControl = home ? '<button type="button" id="rail-favorites" aria-controls="suosikit" hidden>' + heart + '<span class="favorites-label">Suosikit</span> <span id="rail-count">0</span></button>'
-    : '<a href="/#suosikit">' + heart + 'Suosikit <span id="rail-count"></span></a>';
+    : '<a href="/#suosikit">' + heart + '<span class="favorites-label">Suosikit</span> <span id="rail-count"></span></a>';
   const discovery = `<details class="nav-discover"><summary>Selaa ideoita <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="nav-discover-panel">
       <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle lahja?</span>${filterGroup('recipient', home)}</div>
       <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Mistä hän pitää?</span>${filterGroup('interest', home)}</div>
@@ -53,8 +53,9 @@ export function siteHeader(path) {
     </div></details>`;
   return `<header class="site-header"><div class="topbar wrap">
       <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">${ribbon}<span>lahjaideaamo</span></a>
+      <div class="nav-favorites">${favoriteControl}</div>
       <button id="home-menu" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Valikko</button>
-      <nav id="home-navigation" aria-label="Päänavigaatio"><div class="nav-main">${links}</div>${discovery}<div class="nav-favorites">${favoriteControl}</div></nav>
+      <nav id="home-navigation" aria-label="Päänavigaatio"><div class="nav-main">${links}</div>${discovery}</nav>
     </div></header>`;
 }
 

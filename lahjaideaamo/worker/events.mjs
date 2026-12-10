@@ -1,17 +1,17 @@
 import {eventIdeaIds, eventCardTexts} from './event-catalog.mjs';
 
-const giftPages = new Set(['/', '/lahja-teinille/', '/joululahja-teinille/', '/lahja-teinipojalle/']);
+const giftPages = new Set(['/', '/lahja-teinille/', '/joululahja-teinille/', '/lahja-teinipojalle/', '/lahja-alle-20-euroa/', '/viime-hetken-lahja/']);
 const voucherPage = '/tulostettava-lahjakortti/';
 const pages = new Set([...giftPages, voucherPage, ...Object.values(eventCardTexts)]);
 const guideSlugs = new Set([...giftPages].filter(page => page !== '/').map(page => page.slice(1, -1)));
 const ideas = new Set(eventIdeaIds);
 const names = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
-  'gift_save', 'gift_remove', 'favorites_share', 'voucher_export', 'card_text_copy', 'card_text_open']);
+  'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
   'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason',
-  'format', 'template', 'snippet_id']);
-const voucherFields = new Set(['version', 'name', 'page', 'surface', 'format', 'template']);
-const cardFields = new Set(['version', 'name', 'page', 'surface', 'snippet_id']);
+  'format', 'template', 'snippet_id', 'viewport']);
+const voucherFields = new Set(['version', 'name', 'page', 'surface', 'format', 'template', 'viewport']);
+const cardFields = new Set(['version', 'name', 'page', 'surface', 'snippet_id', 'viewport']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
   placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites']),
@@ -20,20 +20,22 @@ const enums = {
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
   type: new Set(['', 'esine', 'elamys', 'syotava', 'aineeton', 'itse', 'kortti']),
   reason: new Set(['load', 'filter', 'recovery', 'history', 'shuffle', 'more']),
-  budget: new Set([15, 35, 50, 75, 150, 300]),
+  budget: new Set([15, 20, 35, 50, 75, 150, 300]),
   budget_mode: new Set(['max', 'band'])
 };
-const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_remove']);
+const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_remove', 'finder_first_result_view']);
 
 export function validEvent(event) {
   if (!event || Array.isArray(event) || typeof event !== 'object' ||
       Object.keys(event).some(key => !fields.has(key)) || event.version !== 1 ||
       !names.has(event.name) || !pages.has(event.page)) return false;
+  if ('viewport' in event && !['compact', 'wide'].includes(event.viewport)) return false;
   // Tool events can carry only fixed format/template values or a reviewed public
   // example ID. A user's card content can never become an accepted field value.
-  if (event.name === 'voucher_export') {
+  if (event.name === 'voucher_preview' || event.name === 'voucher_export') {
     return Object.keys(event).every(key => voucherFields.has(key)) && event.page === voucherPage &&
-      event.surface === 'voucher' && ['pdf', 'png'].includes(event.format) &&
+      event.surface === 'voucher' &&
+      (event.name === 'voucher_preview' ? !('format' in event) : ['pdf', 'png'].includes(event.format)) &&
       ['joulu', 'syntymapaiva', 'hetki'].includes(event.template);
   }
   if (event.name === 'card_text_copy' || event.name === 'card_text_open') {
@@ -55,8 +57,10 @@ export function validEvent(event) {
   if ('today' in event && typeof event.today !== 'boolean') return false;
   if (event.name === 'finder_results' && (!Number.isInteger(event.matched_count) ||
       !Number.isInteger(event.shown_count) || !enums.reason.has(event.reason))) return false;
-  if (event.name === 'guide_finder_open' && (event.recipient !== 'teini' ||
-      !enums.budget.has(event.budget) || !enums.interest.has(event.interest))) return false;
+  if (event.name === 'guide_finder_open' && (event.page === '/' || event.surface !== 'guide' ||
+      !enums.recipient.has(event.recipient) || !enums.budget.has(event.budget) || !enums.interest.has(event.interest))) return false;
+  if (['finder_start', 'finder_first_result_view'].includes(event.name) &&
+      (event.page !== '/' || event.surface !== 'finder')) return false;
   return true;
 }
 

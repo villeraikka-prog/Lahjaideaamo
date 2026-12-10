@@ -13,7 +13,7 @@ import { blogPages } from './blog-pages.mjs';
 import { publicationPlan } from '../lib/blog-publication-gate.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
-import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage } from './guide-visuals.mjs';
+import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage, prioritizeGuidePicks } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 import { writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
@@ -94,6 +94,14 @@ for (const slug of ['', ...guides]) {
   if (slug && hasEditorialRail('/' + slug + '/')) {
     source = source.replace('</head>', editorialAssets + '\n</head>').replace('<body>', '<body class="editorial-page">');
   } else if (!slug) {
+    const month = Number(new Intl.DateTimeFormat('en', {month: 'numeric', timeZone: 'Europe/Helsinki'}).format());
+    if (month >= 5 && month <= 9) {
+      source = source.replace(/<!-- home-feature:start -->[\s\S]*?<!-- home-feature:end -->/, `
+        <a class="hero-image" href="/retkeilijalle/">
+          <img class="home-landscape" src="/kortti-rantapolku.webp" srcset="/kortti-rantapolku-small.webp 320w, /kortti-rantapolku.webp 506w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1050px) 46vw, 625px" width="506" height="506" alt="" fetchpriority="high" decoding="async">
+          <span class="hero-image-note">Lahja retkeilijälle <span aria-hidden="true">↗</span></span>
+        </a>`.trim());
+    }
     for (const [name, options] of Object.entries(finderOptions)) {
       source = source.replace('<!-- ' + name + '-options -->', options.map(([value, label]) => `<option value="${value}">${label}</option>`).join(''));
     }
@@ -101,7 +109,7 @@ for (const slug of ['', ...guides]) {
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
   source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
   source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: guideArticleImage(slug), origin: origin.origin });
-  source = fillGuideFavorites(fillGiftOffers(source), slug);
+  source = prioritizeGuidePicks(fillGuideFavorites(fillGiftOffers(source), slug));
   await writeFile(file, favoriteAssets(hostedHtml(source), slug).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 
@@ -133,7 +141,7 @@ if (cloudflare) {
         if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
         if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
-        const eventPages = ['', 'lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle',
+        const eventPages = ['', 'lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-alle-20-euroa', 'viime-hetken-lahja',
           'tulostettava-lahjakortti', ...new Set(cardTexts.entries.map(entry => 'blog/' + entry.article))];
         if (eventPages.some(slug => path === join(output, slug, 'index.html')) && !html.includes('site-events.js')) {
           assets += '  <script defer src="/site-events.js"></script>\n';

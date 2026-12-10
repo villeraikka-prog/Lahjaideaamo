@@ -4,6 +4,8 @@
   const print = document.querySelector('#voucher-print');
   const previewCard = document.querySelector('#voucher-preview');
   const templatePicker = document.querySelector('#voucher-template');
+  const templateThumb = document.querySelector('#voucher-template-thumb');
+  const templateThumbnails = {joulu: 'esikatselu-joulu.webp', syntymapaiva: 'esikatselu-syntymapaiva.webp', hetki: 'esikatselu-yhteinen-hetki.webp'};
   const templateStatus = document.querySelector('#voucher-template-status');
   const paperArt = document.querySelector('#voucher-paper-art');
   const occasion = document.querySelector('#preview-occasion');
@@ -27,6 +29,7 @@
   const examples = new Map();
   const params = new URLSearchParams(location.search);
   const preset = params.get('malli');
+  const selectedGift = (params.get('lahja') || '').trim().slice(0, 64);
   let presetTemplate = 'hetki';
   for (const term of document.querySelectorAll('#voucher-examples dt')) {
     const description = term.nextElementSibling;
@@ -105,6 +108,7 @@
     templatePicker.value = key;
     previewCard.dataset.template = key;
     paperArt.src = template.artwork;
+    if (templateThumb) templateThumb.src = templateThumbnails[key];
     occasion.textContent = template.occasion;
     for (const button of templateButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.template === key));
@@ -115,7 +119,10 @@
 
   templatePicker.addEventListener('change', () => selectTemplate(templatePicker.value, true));
   for (const button of templateButtons) {
-    button.addEventListener('click', () => selectTemplate(button.dataset.template, true));
+    button.addEventListener('click', () => {
+      selectTemplate(button.dataset.template, true);
+      templatePicker.focus();
+    });
     button.hidden = false;
   }
 
@@ -214,8 +221,16 @@
     presetStatus.textContent = 'Tätä valmista tekstiä ei voi lisätä korttiin. Kirjoita oma viesti tai valitse esimerkki alta.';
     updatePreview();
   } else if (example.value) applyExample();
-  else updatePreview();
+  else {
+    if (selectedGift) {
+      gift.value = selectedGift;
+      presetStatus.textContent = 'Valitsemasi lahja on lisätty korttiin.';
+    }
+    updatePreview();
+  }
   editor.hidden = false;
+  const outputControls = document.querySelector('.voucher-output-controls');
+  if (outputControls) outputControls.hidden = false;
   document.querySelector('#voucher-edit-link').hidden = false;
   if (textId !== null && location.hash === '#voucher-editor') editor.focus();
   if (document.fonts) document.fonts.ready.then(updatePreview).catch(() => {});

@@ -1,7 +1,7 @@
 (() => {
   const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [76, 125], [126, 150], [151, 280], [281, 650]];
   const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 50: 'Alle 50 €', 75: '36–75 €', 150: '76–150 €', 300: 'Yli 150 €'};
-  const maxBudgetLabels = Object.fromEntries(Object.keys(budgetLabels).map(budget => [budget, 'Enintään ' + budget + ' €']));
+  const maxBudgetLabels = Object.fromEntries([...Object.keys(budgetLabels), 20].map(budget => [budget, 'Enintään ' + budget + ' €']));
   const budgetTiers = {15: 0, 35: 1, 75: 2, 150: 3, 300: 4};
   // Existing shared searches keep their original price bands. Campaign tags
   // alone must not opt a new visitor out of the maximum-budget experience.
@@ -1602,8 +1602,8 @@
     const originalSrc = idea.image || illustration?.src || '/' + photo + '.webp';
     const delivery = window.GIFT_IMAGE_VARIANTS?.[originalSrc];
     const sizes = !linkImage ? '66px' : productPhoto
-      ? '(max-width: 600px) calc(100vw - 86px), (max-width: 760px) calc((100vw - 56px) / 2 - 38px), (max-width: 1050px) calc((100vw - 104px) / 2 - 38px), (max-width: 1200px) calc((100vw - 128px) / 4 - 38px), (max-width: 1360px) calc((100vw - 146px) / 4 - 38px), 266px'
-      : '(max-width: 600px) calc(100vw - 42px), (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 4 - 2px), (max-width: 1360px) calc((100vw - 146px) / 4 - 2px), 302px';
+      ? '(max-width: 600px) 96px, (max-width: 760px) calc((100vw - 56px) / 2 - 38px), (max-width: 1050px) calc((100vw - 104px) / 2 - 38px), (max-width: 1200px) calc((100vw - 128px) / 3 - 38px), (max-width: 1360px) calc((100vw - 146px) / 3 - 38px), 266px'
+      : '(max-width: 600px) 112px, (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 3 - 2px), (max-width: 1360px) calc((100vw - 146px) / 3 - 2px), 302px';
     const responsive = delivery ? ' srcset="' + delivery.variants.map(([width, url]) => url + ' ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
     const imageSrc = (delivery ? (linkImage ? delivery.src : delivery.variants[0][1]) : originalSrc).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
     const fallbackPhoto = key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo;
@@ -1684,18 +1684,21 @@
       const topic = catalog[idea.id.split('-')[0]];
       const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && isChildPick(idea));
       const firstLabel = pickedForRecipient ? 'Poiminta ' + recipientLabels[recipient] : '';
-      const flag = isSurprise ? 'Yllätysidea' : isLead ? firstLabel : '';
+      const flag = isSurprise ? (hasCategory ? 'Yllätysidea eri aiheesta' : 'Yllätysidea') : isLead ? firstLabel : '';
       const cardStyle = isSurprise ? ' result-card--surprise' : isLead ? ' result-card--lead' : '';
-      return '<article data-idea-id="' + idea.id + '" data-kind="' + idea.types[0] + '" class="result-card' + cardStyle + '">' + media.html +
+      return '<article data-idea-id="' + idea.id + '" data-kind="' + idea.types[0] + '" class="result-card' + cardStyle + '">' +
         '<div class="result-copy">' +
           (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3>' +
-          '<p class="result-label">' + label + '</p>' +
-          '<span class="card-price">' + idea.price + '</span></div>' +
+          '<span class="card-price">' + idea.price + '</span>' +
+          '<p class="result-label">' + label + '</p></div>' + media.html +
         '<div class="result-story">' +
           (isSurprise && hasCategory && topic ? '<p class="surprise-source">Poiminta ' + topic.audience + '</p>' : '') +
           '<p>' + idea.text + '</p></div>' +
-        '<div class="result-bottom">' + ideaLink(idea) + saveButton(idea) + '</div></article>';
+        '<div class="result-bottom">' + (ideaLink(idea) ||
+          '<a class="result-voucher-link" href="/tulostettava-lahjakortti/?lahja=' +
+          encodeURIComponent(idea.title.slice(0, 64)) + '#voucher-editor">Tee kortti tälle lahjalle</a>') +
+          saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
     shuffleButton.hidden = !ideaCount || alternatives.length < 2 || (hasCategory && !surprise);
@@ -1704,6 +1707,8 @@
     else moreButton.after(shuffleButton);
     if (restoreShuffleFocus && !shuffleButton.hidden) shuffleButton.focus({preventScroll: true});
     const strictCount = hasCategory ? targeted.length : other.length;
+    const countLabel = document.getElementById('results-count');
+    if (countLabel) countLabel.textContent = strictCount ? strictCount + (strictCount === 1 ? ' sopiva idea' : ' sopivaa ideaa') : '';
     recoveryOptions = nearbyOptions(selection, strictCount);
     emptyNote.hidden = strictCount >= categoryLimit;
     if (!emptyNote.hidden) {
@@ -1759,18 +1764,24 @@
     form.elements.budgetMode.value = budgetMode;
     const labels = budgetMode === 'max' ? maxBudgetLabels : budgetLabels;
     // The label supplies the meaning; keep the amount fully visible on phones.
-    for (const option of form.elements.budget.options) option.textContent = budgetMode === 'max' ? option.value + ' €' : labels[option.value];
-    document.querySelector('#gift-budget-label').textContent = budgetMode === 'max' ? 'Paljonko enintään?' : 'Hintaluokka';
+    for (const option of form.elements.budget.options) {
+      option.hidden = option.disabled = !Object.hasOwn(labels, option.value);
+      if (!option.disabled) option.textContent = budgetMode === 'max' ? option.value + ' €' : labels[option.value];
+    }
+    const selected = form.elements.budget.value;
+    if (!Object.hasOwn(labels, selected)) form.elements.budget.value = '15';
+    document.querySelector('#gift-budget-label').textContent = budgetMode === 'max' ? 'Enintään' : 'Hintaluokka';
   }
 
   function updateFilters(reason = 'filter') {
+    const budgetMode = form.elements.budgetMode.value === 'band' ? 'band' : 'max';
+    syncBudgetControl(budgetMode);
     const data = new FormData(form);
     selection = {
       interest: data.get('interest'), budget: Number(data.get('budget')),
-      budgetMode: data.get('budgetMode') === 'band' ? 'band' : 'max',
+      budgetMode,
       type: data.get('type'), today: data.get('today') === '1', recipient: data.get('recipient')
     };
-    syncBudgetControl(selection.budgetMode);
     rotation = 0;
     expandedCount = 0;
     showTypeCounts();
@@ -1782,12 +1793,22 @@
     status.textContent = ideaCount ? title.textContent + '. Näytetään ' + lastSelection.length + ' ideaa.' : title.textContent + '.';
   }
 
+  let finderStarted = false;
+  function trackFinderStart() {
+    if (finderStarted) return;
+    finderStarted = true;
+    window.LahjaEvents?.track('finder_start', {surface: 'finder'});
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
+    trackFinderStart();
     title.focus({preventScroll: true});
     results.scrollIntoView();
   });
-  form.addEventListener('change', updateFilters);
+  form.addEventListener('change', () => {
+    trackFinderStart();
+    updateFilters();
+  });
   extraFilters.addEventListener('toggle', showTypeCounts);
 
   recoveryActions.addEventListener('click', event => {
@@ -1882,8 +1903,9 @@
     const queryInterest = params.get('aihe');
     const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';
     const queryBudget = Number(params.get('budjetti'));
-    const budget = Object.hasOwn(budgetLabels, queryBudget) ? queryBudget : 35;
     const budgetMode = budgetModeForUrl(params);
+    const budgets = budgetMode === 'max' ? maxBudgetLabels : budgetLabels;
+    const budget = Object.hasOwn(budgets, queryBudget) ? queryBudget : 35;
     const queryType = params.get('tyyppi');
     const queryRecipient = params.get('saaja');
     const recipient = Object.hasOwn(recipientLabels, queryRecipient) ? queryRecipient : '';
@@ -1927,8 +1949,6 @@
   window.addEventListener('hashchange', restoreHistoryState);
   restoreFinderFromUrl(true);
   form.hidden = false;
-  const finderStartLink = document.querySelector('.hero-text-link');
-  if (finderStartLink) finderStartLink.href = '#gift-recipient';
   results.hidden = false;
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());

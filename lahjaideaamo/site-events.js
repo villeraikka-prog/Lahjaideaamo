@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const guides = ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle'];
+  const guides = ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-alle-20-euroa', 'viime-hetken-lahja'];
   const page = location.pathname.replace(/index\.html$/, '');
   const giftPages = ['/', ...guides.map(slug => '/' + slug + '/')];
   const articlePages = (window.LahjaCardTexts?.entries || []).map(entry => '/blog/' + entry.article + '/');
@@ -13,17 +13,22 @@
   const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
   const events = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
-    'gift_save', 'gift_remove', 'favorites_share', 'voucher_export', 'card_text_copy', 'card_text_open']);
+    'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
   const cardEvents = new Set(['card_text_copy', 'card_text_open']);
   let finder = {};
   let sent = 0;
+  let firstResultSeen = false;
   const seen = new Set();
   const observed = new Map();
 
   function track(name, details = {}) {
     if (!events.has(name) || sent >= 120) return;
     const event = {version: 1, name, page};
-    if (name === 'voucher_export') {
+    if (typeof window.matchMedia === 'function') event.viewport = window.matchMedia('(max-width: 760px)').matches ? 'compact' : 'wide';
+    if (name === 'voucher_preview') {
+      if (page !== voucherPage || !['joulu', 'syntymapaiva', 'hetki'].includes(details.template)) return;
+      Object.assign(event, {surface: 'voucher', template: details.template});
+    } else if (name === 'voucher_export') {
       if (page !== voucherPage || !['pdf', 'png'].includes(details.format) ||
           !['joulu', 'syntymapaiva', 'hetki'].includes(details.template)) return;
       Object.assign(event, {surface: 'voucher', format: details.format, template: details.template});
@@ -74,6 +79,10 @@
       if (!record.visible || !record.card.isConnected || document.visibilityState !== 'visible' || seen.has(key)) return;
       seen.add(key);
       track('gift_view', record.details);
+      if (!firstResultSeen && record.card.matches('#idea-results > .result-card:first-child')) {
+        firstResultSeen = true;
+        track('finder_first_result_view', record.details);
+      }
     }, 750);
   }
 
@@ -135,6 +144,28 @@
       interest: data.get('aihe') || 'yllata', budget: Number(data.get('budjetti')),
       budget_mode: data.get('budjettimalli') === 'max' ? 'max' : 'band'});
   }, {capture: true});
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a.guide-finder-link');
+    if (!link || !giftPages.includes(page) || page === '/') return;
+    const url = new URL(link.href, location.origin);
+    if (url.origin !== location.origin || url.pathname !== '/' || url.hash !== '#tulokset') return;
+    track('guide_finder_open', {surface: 'guide', recipient: url.searchParams.get('saaja') || '',
+      interest: url.searchParams.get('aihe') || 'yllata', budget: Number(url.searchParams.get('budjetti')),
+      budget_mode: url.searchParams.get('budjettimalli') === 'max' ? 'max' : 'band',
+      today: url.searchParams.get('tanaan') === '1'});
+  }, {capture: true});
+  if (page === voucherPage && typeof IntersectionObserver === 'function') {
+    const preview = document.getElementById('voucher-preview');
+    if (preview) {
+      const previewObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || document.visibilityState !== 'visible') return;
+        track('voucher_preview', {template: preview.dataset.template});
+        previewObserver.disconnect();
+      }, {threshold: 0.5});
+      previewObserver.observe(preview);
+    }
+  }
 
   window.LahjaEvents = {
     track, observe,

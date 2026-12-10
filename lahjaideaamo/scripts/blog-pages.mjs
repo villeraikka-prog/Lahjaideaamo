@@ -208,22 +208,27 @@ function blogPost(article) {
   const group = categories.find(([id]) => id === (article.category ?? 'muut'));
   const related = (nextSteps.get(article.slug) || [])
     .map(([href, label]) => '<a href="' + html(href) + '">' + html(label) + '</a>').join('');
-  const enhanced = enhanceCardTexts(article.body, article.slug);
+  const enhanced = enhanceCardTexts(article.body, article.slug, true);
   const imageSource = articleImageSource(article.image);
   const imageSize = heroImageSizes.get(imageSource);
   const sizeAttributes = imageSize ? ` width="${imageSize[0]}" height="${imageSize[1]}"` : '';
   const image = article.image && article.showHero !== false
-    ? '<img class="blog-image" src="' + html(imageSource) + '"' + sizeAttributes + ' alt="' + html(article.imageAlt) + '" fetchpriority="high" decoding="async">'
+    ? '<img class="blog-image" src="' + html(imageSource) + '"' + sizeAttributes + ' alt="' + html(article.imageAlt) + '"' + (enhanced.featured ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">'
     : '';
   const lead = article.body.match(/^<p\b[^>]*>[\s\S]*?<\/p>/i)?.[0] ?? '';
+  const body = enhanced.body.slice(lead.length).replace(
+    /<h2 id="sisallysluettelo">Sisällysluettelo<\/h2>\s*(<ul>[\s\S]*?<\/ul>)/i,
+    '<details class="blog-toc" id="sisallysluettelo"><summary>Sisällysluettelo</summary>$1</details>'
+  );
   return page({
     path: blogPath(article.slug), title: article.title, description: article.description, article, cardTextActions: enhanced.enabled,
     content: `${trail(article)}
     <article class="blog-post">
       <header class="guide-hero"><h1>${html(article.title)}</h1><p class="guide-date"><a href="/blog/#${group[0]}">${group[1]}</a> · ${article.modified ? 'Päivitetty ' + dateLine(article.modified) : 'Julkaistu ' + dateLine(article.date)}</p></header>
       ${lead ? '<div class="blog-lead">' + lead + '</div>' : ''}
+      ${enhanced.featured || ''}
       ${image}
-      <div class="blog-prose">${enhanced.body.slice(lead.length)}</div>
+      <div class="blog-prose">${body}</div>
     </article>
     <nav class="blog-post-links" aria-label="Seuraavaksi">${related}<a href="/blog/">Kaikki artikkelit</a></nav>`
   });
