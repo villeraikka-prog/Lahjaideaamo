@@ -13,8 +13,9 @@ import { blogPages } from './blog-pages.mjs';
 import { publicationPlan } from '../lib/blog-publication-gate.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
+import { applyGuideSelection, checkGuideCoverage, guideSelection } from './guide-picks.mjs';
 import { fillPartnerOffers } from './partner-offers.mjs';
-import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage, prioritizeGuidePicks } from './guide-visuals.mjs';
+import { fillGuideBodyVisuals } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 import { writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
@@ -43,6 +44,7 @@ const guides = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, link]) => {
   }
   return url.pathname.slice(1, -1);
 }).filter(Boolean);
+checkGuideCoverage(guides);
 
 const production = process.env.VERCEL_ENV === 'production';
 const cloudflare = process.argv.includes('--cloudflare');
@@ -112,9 +114,11 @@ for (const slug of ['', ...guides]) {
     }
   }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
-  source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
-  source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: guideArticleImage(slug), origin: origin.origin });
-  source = prioritizeGuidePicks(fillGuideFavorites(fillPartnerOffers(fillGiftOffers(source, {slug}), slug), slug));
+  const selection = guideSelection(slug);
+  source = fillGuideBodyVisuals(source, slug);
+  source = fillGuideFavorites(fillPartnerOffers(fillGiftOffers(source, {slug}), slug), slug);
+  if (selection) source = applyGuideSelection(source, slug, selection);
+  source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: selection?.cover, origin: origin.origin });
   await writeFile(file, favoriteAssets(hostedHtml(source), slug).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 

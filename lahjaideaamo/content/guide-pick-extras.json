@@ -1,0 +1,197 @@
+{
+  "rockbros": {
+    "catalog": "kalastus-lisa-3",
+    "image": "kortti-rantapolku.webp",
+    "imageAlt": "Metsän halki kulkeva ulkoilureitti",
+    "illustration": true,
+    "title": "Rockbrosin polarisoivat ajolasit",
+    "text": "Pyöräilijälle, joka ajaa auringossa tai vaihtelevassa säässä. Lasien mukana on kehys vahvuuslinsseille. Tarkista istuvuus kypärän kanssa."
+  },
+  "juoksuvyo": {
+    "catalog": "liikunta-1",
+    "image": "kortti-otsalamppu.webp",
+    "imageAlt": "Otsalamppu ulkoiluvarusteena",
+    "illustration": true
+  },
+  "amazfit": {
+    "source": [
+      "lahja-juoksijalle",
+      "cupa_sku=3357737"
+    ],
+    "shop": "Proshop",
+    "image": "kortti-rantapolku-small.webp",
+    "imageAlt": "Rantapolku ulkoiluun",
+    "illustration": true,
+    "title": "Amazfit Bip 6 -urheilukello",
+    "text": "Juoksijalle, joka haluaa seurata matkaa ja vauhtia. Varmista ennen ostoa, että kello sopii hänen puhelimeensa ja käyttämiinsä sovelluksiin.",
+    "price": "79,90 €",
+    "priceDate": "9.12.2026"
+  },
+  "urheiluhieronta": {
+    "catalog": "liikunta-5",
+    "image": "lehti-kutsu-720.webp",
+    "imageAlt": "Tulostettu kutsu lahjaksi",
+    "illustration": true,
+    "text": "50 minuutin käynti Helsingissä juoksijalle, joka on itse toivonut hierontaa. Lahja on yhdelle ja saaja varaa itselleen sopivan ajan."
+  },
+  "retropaidat": {
+    "source": [
+      "lahja-jalkapallofanille",
+      "retro-jerseys"
+    ],
+    "shop": "FansJerseyHub",
+    "image": "lehti-yllatyslippu-720.webp",
+    "imageAlt": "Kutsulippu yllätykseen",
+    "illustration": true,
+    "title": "Retropaita lempijoukkueelta",
+    "text": "Poimi seuran paita kaudelta, josta saaja puhuu vieläkin. Linkki vie paitavalikoimaan. Tarkista koko ja mallin toimitusaika.",
+    "label": "Selaa retropaitoja – FansJerseyHub"
+  },
+  "antikvaari": {
+    "source": [
+      "sahkoinen-lahjakortti",
+      "a=xhqz1l"
+    ],
+    "shop": "Antikvaari",
+    "image": "kortti-kirjat-small.webp",
+    "imageAlt": "Kirjoja kotona lukupöydällä",
+    "illustration": true,
+    "title": "Antikvaarin sähköinen lahjakortti",
+    "text": "Lukijalle, joka etsii vanhaa suosikkiaan tai puuttuvaa osaa kirjasarjasta. Lahjakortti lähetetään saajan sähköpostiin.",
+    "price": "alkaen 10 €",
+    "priceDate": "2.12.2026"
+  },
+  "kuvapalapeli": {
+    "source": [
+      "lahja-vanhemmille",
+      "suunnittele-oma-palapeli-81304"
+    ],
+    "shop": "Partyking",
+    "image": "tuote-partyking-oma-kuva-palapeli.jpg",
+    "imageAlt": "Esimerkki omasta valokuvasta tehdystä palapelistä",
+    "title": "Palapeli omasta valokuvasta",
+    "text": "Valitse kuva yhteisestä reissusta tai juhlapäivästä. 120 palan palapelin mukana tulee painettu mallikuva yhteistä kokoamishetkeä varten.",
+    "price": "19,90 €",
+    "priceDate": "9.12.2026",
+    "sourceOfferKey": "partyking-oma-kuva-palapeli"
+  },
+  "scandic-lahjakortti": {
+    "source": [
+      "sahkoinen-lahjakortti",
+      "awinaffid=3170904"
+    ],
+    "shop": "Scandic",
+    "image": "artikkeli-kirjekuori-720.webp",
+    "imageAlt": "Kirjekuori valmiina lahjatervehdykseen",
+    "illustration": true,
+    "title": "Scandicin hotellilahjakortti",
+    "text": "Sopii osaksi hotelliyön budjettia. Lähetä PDF haluamaasi osoitteeseen ja tarkista käyttöehdot ennen varausta.",
+    "label": "Katso hotellilahjakortit – Scandic"
+  },
+  "kakkulapio": {
+    "source": [
+      "haalahja",
+      "kakkulapiosetti-kaiverruksella"
+    ],
+    "shop": "You Name It",
+    "image": "opas-younameit-kakkulapiosetti.png",
+    "imageAlt": "Kaiverrettu kakkulapio ja kakkuveitsi",
+    "title": "Kakkulapio ja -veitsi kaiverruksella",
+    "text": "Hääparin nimin tai hääpäivällä kaiverrettu terässetti jää käyttöön juhlapäivän jälkeenkin. Kaiverrus sisältyy hintaan.",
+    "price": "44,90 €",
+    "priceDate": "9.12.2026",
+    "sourceOfferKey": "younameit-kakkulapiosetti"
+  },
+  "floristin-kimppu": {
+    "partner": "interflora-avoin-kukkatuote",
+    "shop": "Interflora",
+    "image": "tuote-interflora-sesonkikimppu.webp",
+    "imageAlt": "Floristin avoimen kukkatuotteen esimerkkikimppu",
+    "illustration": true,
+    "title": "Floristin kokoama kimppu",
+    "text": "Kerro, kenelle ja mihin juhlaan kimppu tulee. Paikallinen floristi valitsee kukat saatavilla olevista lajikkeista.",
+    "label": "Katso floristin kukkatuote – Interflora"
+  },
+  "kukkalahetys-valikoima": {
+    "partner": "interflora-kukkalahetys",
+    "shop": "Interflora",
+    "image": "opas-kukat-lahjaksi.webp",
+    "imageAlt": "Vaalea ruusuista ja valkoisista kukista sidottu kimppu",
+    "illustration": true,
+    "title": "Itse valittu kukkalähetys",
+    "text": "Valitse syntymäpäivään värikäs kimppu tai osanottoon hillitty kukkatervehdys. Tarkista vastaanottajan osoite ennen tilausta.",
+    "label": "Selaa kukkalähetyksiä – Interflora"
+  },
+  "fiskars-sakset": {
+    "catalog": "askartelu-4",
+    "image": "kortti-tyopoyta.webp",
+    "imageAlt": "Pienet sakset käsityöpöydällä",
+    "illustration": true,
+    "text": "Pienet 13 cm:n sakset mahtuvat ompelu- tai neulepussiin ja sopivat langanpäiden katkaisuun. Tarkista kätisyys."
+  },
+  "clover-merkit": {
+    "source": [
+      "lahja-neulojalle",
+      "B01N32JYNT"
+    ],
+    "shop": "Amazon.de",
+    "image": "kortti-silmukat.webp",
+    "imageAlt": "Avattavia silmukkamerkkejä neuletyön vieressä",
+    "illustration": true,
+    "title": "Cloverin avattavat silmukkamerkit",
+    "text": "Neulojalle, joka tekee töitä eri vahvuisilla langoilla. Avattavan merkin voi kiinnittää suoraan silmukkaan."
+  },
+  "pehmopupu": {
+    "source": [
+      "ristiaislahja",
+      "pehmolelu-nimella-pupu"
+    ],
+    "shop": "You Name It",
+    "image": "opas-younameit-pehmopupu.png",
+    "imageAlt": "Lapsen nimellä brodeerattu Teddykompaniet-pehmopupu",
+    "title": "Teddykompaniet-pupu lapsen nimellä",
+    "text": "Henkilökohtainen muisto nimiäisiin. 30 cm:n pupuun kirjailtu nimi sisältyy hintaan. Varmista kirjoitusasu vanhemmilta.",
+    "price": "44,90 €",
+    "priceDate": "9.12.2026",
+    "sourceOfferKey": "younameit-pehmopupu"
+  },
+  "vauvan-haalari": {
+    "source": [
+      "ristiaislahja",
+      "8582898-7351"
+    ],
+    "shop": "Lindex",
+    "image": "opas-lindex-merinohaalari-8582898.webp",
+    "imageAlt": "Lindexin vaaleanpunainen merinovillahaalari",
+    "title": "Lindexin merinovillahaalari vauvalle",
+    "text": "Pehmeä sataprosenttinen merinovillahaalari tulevaan vuodenaikaan. Kysy vanhemmilta mieluinen koko ja väri.",
+    "price": "39,99 €",
+    "priceDate": "9.12.2026",
+    "sourceOfferKey": "lindex-merinohaalari-8582898"
+  },
+  "ecooking-kalenteri": {
+    "source": [
+      "kosmetiikkajoulukalenterit",
+      "epi2=ecooking"
+    ],
+    "shop": "KICKS",
+    "image": "kalenteri-ecooking.webp",
+    "imageAlt": "Ecookingin punavalkoinen neljän luukun kalenteri",
+    "title": "Ecooking Advent Calendar 2026",
+    "text": "Neljä hajusteetonta täysikokoista tuotetta kasvoille ja vartalolle. Sopii sille, joka käyttää mieluummin muutaman purkin loppuun.",
+    "price": "80,90 €",
+    "priceDate": "10.12.2026"
+  },
+  "nivea-men-kalenteri": {
+    "source": [
+      "kosmetiikkajoulukalenterit",
+      "epi2=nivea-men"
+    ],
+    "shop": "Proshop",
+    "image": "kortti-voide.webp",
+    "imageAlt": "Ihonhoitotuotteita pöydällä",
+    "illustration": true,
+    "title": "Nivea Men -joulukalenteri",
+    "text": "24 luukkua esimerkiksi kasvovoidetta, huulivoidetta ja vartalonhoitotuotteita käyttävälle. Katso päivän hinta ja saatavuus kaupan sivulta."
+  }
+}

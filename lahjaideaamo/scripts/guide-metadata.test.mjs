@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { getElementsByTagName } from 'domutils';
+import { parseDocument } from 'htmlparser2';
+import { applyGuideSelection, checkGuideCoverage, guideSelection } from './guide-picks.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 
 const origin = 'https://lahjaideaamo.fi';
@@ -51,4 +54,35 @@ test('invalid, foreign or duplicate sitemap metadata fails instead of inventing 
     '<url><loc>https://lahjaideaamo.fi/a/</loc><lastmod>2026-12-09</lastmod></url>'.repeat(2)
   ]) assert.throws(() => guideModificationDates(xml, origin));
   assert.throws(() => fillGuideMetadata('', { origin }));
+});
+
+test('gift guides render two or three supported recommendations through the shared format', () => {
+  const slugs = [...dates.keys()].filter(Boolean);
+  checkGuideCoverage(slugs);
+  assert.throws(() => checkGuideCoverage([...slugs, 'uusi-opas']), /missing uusi-opas/);
+  for (const slug of slugs) {
+    const selection = guideSelection(slug);
+    if (!selection) continue;
+    const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+    const result = applyGuideSelection(source, slug, selection);
+    const dom = parseDocument(result).children;
+    const header = getElementsByTagName('header', dom).find(el => /guide-edition-hero/.test(el.attribs.class || ''));
+    assert.equal(getElementsByTagName('h1', header.children).length, 1, slug);
+    const cards = getElementsByTagName('article', dom).filter(el => el.attribs['data-guide-selection']);
+    assert.ok(cards.length === 2 || cards.length === 3, slug);
+    for (const card of cards) {
+      assert.equal(getElementsByTagName('img', card.children).length, 1, slug);
+      assert.equal(getElementsByTagName('h3', card.children).length, 1, slug);
+      const [link] = getElementsByTagName('a', card.children);
+      assert.equal(link.attribs.rel, 'sponsored', slug);
+      const url = new URL(link.attribs.href);
+      if (url.pathname === '/t/t' && url.searchParams.has('as')) {
+        assert.equal(url.searchParams.get('epi'), slug);
+        assert.equal(url.searchParams.get('epi2'), card.attribs['data-guide-selection']);
+      }
+    }
+  }
+  for (const slug of ['lahjaoppaat', 'tarjoukset', 'tulostettava-lahjakortti', 'yhteislahjalaskuri', 'secret-santa-arvonta']) {
+    assert.equal(guideSelection(slug), null);
+  }
 });

@@ -1,0 +1,175 @@
+import {existsSync, readFileSync} from 'node:fs';
+import {getElementsByTagName} from 'domutils';
+import {parseDocument} from 'htmlparser2';
+import catalog from '../idea-affiliate-links.js';
+import tradeGifts from '../trade-gifts.js';
+import {getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
+
+const readJson = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url), 'utf8'));
+const guides = readJson('guide-picks');
+const extras = readJson('guide-pick-extras');
+const trade = new Map(tradeGifts.map(offer => [offer.key, offer]));
+const sourceLinks = new Map();
+const euros = new Intl.NumberFormat('fi-FI', {style: 'currency', currency: 'EUR'});
+const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+const localImage = /^[\w-]+\.(?:webp|jpe?g|png)$/i;
+const validKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const excludedSlugs = new Set(['lahjaoppaat', 'tarjoukset', 'tietoa', 'tietosuoja',
+  'tulostettava-lahjakortti', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
+
+export function checkGuideCoverage(slugs) {
+  const missing = slugs.filter(slug => !excludedSlugs.has(slug) && !Object.hasOwn(guides, slug));
+  const unknown = Object.keys(guides).filter(slug => !slugs.includes(slug) || excludedSlugs.has(slug));
+  if (missing.length || unknown.length) throw new Error('Guide selection coverage: missing ' + missing + '; unknown ' + unknown);
+}
+
+function imagePath(file) {
+  if (!localImage.test(file || '') || !existsSync(new URL('../' + file, import.meta.url))) {
+    throw new Error('Missing local guide image: ' + file);
+  }
+  return '/' + file;
+}
+
+function sourceHref([slug, fragment]) {
+  if (!sourceLinks.has(slug)) {
+    const file = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+    const links = getElementsByTagName('a', parseDocument(file).children);
+    sourceLinks.set(slug, links
+      .filter(node => (node.attribs.rel || '').split(/\s+/).includes('sponsored'))
+      .map(node => node.attribs.href));
+  }
+  const matches = [...new Set(sourceLinks.get(slug).filter(href => href?.includes(fragment)))];
+  if (matches.length !== 1) throw new Error('Unresolved sponsored link in ' + slug + ': ' + fragment);
+  return matches[0];
+}
+
+function catalogPick(key, overrides = {}) {
+  const offer = Object.hasOwn(catalog, key) ? catalog[key] : null;
+  if (!offer?.checked || !offer.sponsored || offer.unavailableSince || !['exact', 'service'].includes(offer.matchType) ||
+      !offer.checkedOn || !Number.isFinite(offer.price) || !offer.label) {
+    throw new Error('Unverified catalogue guide selection: ' + key);
+  }
+  const price = euros.format(offer.price) + (offer.participants === 2 ? ' / 2 henkilöä' : offer.participants === 1 ? ' / henkilö' : '');
+  return {
+    title: offer.titleOverride || offer.productTitle,
+    text: offer.textOverride,
+    image: offer.image?.startsWith('/') ? offer.image.slice(1) : null,
+    imageAlt: offer.imageAlt,
+    href: offer.url,
+    label: offer.label,
+    price,
+    priceDate: offer.checkedOn,
+    ...overrides
+  };
+}
+
+function tradePick(key) {
+  const offer = trade.get(key);
+  if (!offer || offer.unavailableSince) throw new Error('Unverified TradeTracker guide selection: ' + key);
+  const label = (offer.shop === 'Lehtitukku' ? 'Katso lahjatilaus' : 'Katso lahja') + ' – ' + offer.shop;
+  return {
+    title: offer.title, text: offer.text, note: offer.note, image: 'tuote-tt-' + key + '.webp',
+    label, price: (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.price),
+    priceDate: '3.12.2026', href: offer.guideHref
+  };
+}
+
+function extraPick(key) {
+  const config = Object.hasOwn(extras, key) ? extras[key] : null;
+  if (!config) throw new Error('Unknown editorial guide selection: ' + key);
+  if (config.catalog) return catalogPick(config.catalog, config);
+  const href = config.partner ? getPartnerGuideLink(config.partner).trackingUrl : sourceHref(config.source);
+  return {...config, href, label: config.label || 'Katso lahja – ' + config.shop};
+}
+
+export function guideSelection(slug) {
+  const entry = Object.hasOwn(guides, slug) ? guides[slug] : null;
+  if (!entry) return null;
+  const [cover, ...references] = entry;
+  if (references.length < 2 || references.length > 3 || new Set(references).size !== references.length) {
+    throw new Error('Expected two or three different recommendations: ' + slug);
+  }
+  const picks = references.map(reference => {
+    const [kind, key] = reference.split(':');
+    if (!validKey.test(key || '') || !['c', 't', 'x'].includes(kind)) {
+      throw new Error('Invalid guide selection ' + reference + ' in ' + slug);
+    }
+    const pick = kind === 'c' ? catalogPick(key) : kind === 't' ? tradePick(key) : extraPick(key);
+    if (!pick.title || !pick.text || !pick.label) throw new Error('Incomplete guide selection: ' + reference);
+    const url = new URL(pick.href);
+    if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
+    const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key) : pick.href;
+    return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};
+  });
+  return {cover: imagePath(cover), picks};
+}
+
+function renderPick(pick) {
+  const {key, title, image, imageAlt, href, label, price, priceDate, text, note, illustration} = pick;
+  const priceLabel = price && priceDate ? '<small>Hinta tarkistettu ' + escape(priceDate) + '.</small>' : '';
+  return '<article class="guide-selection-card" id="lahjaehdotus-' + key + '" data-guide-selection="' + key + '">' +
+    '<figure class="guide-selection-image"><img src="' + escape(image) +
+    '" sizes="(max-width: 640px) 118px, (max-width: 1050px) 240px, 360px" loading="lazy" decoding="async" alt="' +
+    escape(imageAlt || title) + '">' + (illustration ? '<figcaption>Kuvituskuva</figcaption>' : '') + '</figure>' +
+    '<div class="guide-selection-copy"><div class="guide-selection-heading"><h3>' + escape(title) + '</h3>' +
+    (price ? '<p class="guide-selection-price">' + escape(price) + '</p>' : '') + '</div>' +
+    '<div class="guide-selection-details"><p>' + escape(text) + '</p>' +
+    (note ? '<p class="guide-selection-note">' + escape(note) + '</p>' : '') + '</div>' +
+    '<div class="guide-selection-shop"><a href="' + escape(href) + '" rel="sponsored" referrerpolicy="origin" aria-label="' +
+    escape(label) + ' (mainoslinkki), ' + escape(title) + '">' + escape(label) +
+    ' <span>(mainoslinkki)</span></a>' + priceLabel + '</div></div></article>';
+}
+
+function withoutRepeatedCards(html, picks) {
+  // Leave anchor targets, comparisons, favourites and time-limited offers in place.
+  const cards = getElementsByTagName('div', parseDocument(html, {withStartIndices: true, withEndIndices: true}).children)
+    .filter(node => (node.attribs.class || '').split(/\s+/).includes('guide-shop-offer') &&
+      !node.attribs.id && !node.attribs['data-partner-offer'] && !node.attribs['data-favorite-id']);
+  const replacements = [];
+  for (const card of cards) {
+    const shopping = getElementsByTagName('a', card.children);
+    if (shopping.length !== 1 || !(shopping[0].attribs.rel || '').split(/\s+/).includes('sponsored') ||
+        getElementsByTagName('button', card.children).length) continue;
+    const key = card.attribs['data-guide-offer'];
+    const link = shopping[0].attribs.href;
+    const pick = picks.find(item => {
+      if (item.originalHref !== link && item.href !== link) return false;
+      return !key || key === item.key || key === item.sourceOfferKey;
+    });
+    if (!pick) continue;
+    replacements.push({
+      start: card.startIndex,
+      end: card.endIndex + 1,
+      text: '<p class="guide-selection-reference"><a href="#lahjaehdotus-' + pick.key + '">Katso lahjan tiedot – ' + escape(pick.title) + '</a></p>'
+    });
+  }
+  for (const item of replacements.sort((a, b) => b.start - a.start)) {
+    html = html.slice(0, item.start) + item.text + html.slice(item.end);
+  }
+  return html;
+}
+
+export function applyGuideSelection(html, slug, {cover, picks}) {
+  html = withoutRepeatedCards(html, picks);
+  const hero = /<header\b[^>]*class="[^"]*\bguide-hero\b[^"]*"[^>]*>([\s\S]*?)<\/header>/;
+  const intro = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  if (!hero.test(html) || !intro || !html.includes('class="guide-content"')) {
+    throw new Error('Missing guide layout landmark: ' + slug);
+  }
+  const contentTarget = html.replace('class="guide-content"', 'class="guide-content" id="oppaan-sisalto"');
+  return contentTarget.replace(hero, (_, body) => {
+    const copy = body.match(/^\s*<div>([\s\S]*)<\/div>\s*<img\b[^>]*>\s*$/)?.[1] || body;
+    if (/<img\b/.test(copy)) throw new Error('Unexpected image structure in guide cover: ' + slug);
+    const hasIntro = [...copy.matchAll(/<p\b[^>]*>/g)].some(([tag]) => !/guide-date|guide-kicker|commercial-note/.test(tag));
+    const withIntro = hasIntro ? copy : copy.replace('</h1>', '</h1><p class="guide-intro">' + intro + '</p>');
+    const disclosure = copy.includes('commercial-note') ? '' :
+      '<p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Ostoksesta voi kertyä Lahjaideaamolle palkkio.</p>';
+    return '<header class="guide-hero guide-edition-hero"><div>' + withIntro + disclosure +
+      '<nav class="guide-edition-nav" aria-label="Siirry oppaassa">' +
+      '<a href="#lahjaehdotukset">Katso lahjaehdotukset</a><a href="#oppaan-sisalto">Lue opas</a></nav></div>' +
+      '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
+      '<section class="guide-selection" aria-labelledby="lahjaehdotukset">' +
+      '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2><div class="guide-selection-grid" data-count="' + picks.length + '">' +
+      picks.map(renderPick).join('\n') + '</div></section>';
+  });
+}

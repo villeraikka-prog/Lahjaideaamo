@@ -46,6 +46,11 @@ for (const offer of offers) {
   if (offer.code && !/^[A-Z0-9-]+$/i.test(offer.code)) throw new Error('Invalid partner code for ' + offer.id);
 }
 
+export function getPartnerGuideLink(id) {
+  if (!Object.hasOwn(guideLinks, id)) throw new Error('Unknown partner link: ' + id);
+  return guideLinks[id];
+}
+
 export function taggedPartnerUrl(trackingUrl, placement, id) {
   const url = new URL(trackingUrl);
   const query = url.searchParams;
@@ -101,8 +106,7 @@ export function fillPartnerOffers(html, slug) {
       return offerCard(offer, slug, {photo: Boolean(photo)});
     })
     .replace(/<!-- partner-link: ([\w-]+) -->/g, (_, id) => {
-      const link = guideLinks[id];
-      if (!link) throw new Error('Unknown partner link: ' + id);
+      const link = getPartnerGuideLink(id);
       return affiliateLink(link.trackingUrl, link.label, slug, id, 'guide-cta partner-guide-link');
     });
   return filled.includes('data-partner-offer="')
