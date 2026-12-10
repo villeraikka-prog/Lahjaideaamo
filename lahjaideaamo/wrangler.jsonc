@@ -1,6 +1,7 @@
 {
   "name": "lahjaideaamo",
   "main": "worker/index.mjs",
+  "build": { "command": "node scripts/build.mjs --cloudflare" },
   "compatibility_date": "2026-12-03",
   "workers_dev": true,
   "preview_urls": false,

@@ -1,6 +1,9 @@
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getElementsByTagName } from 'domutils';
+import { parseDocument } from 'htmlparser2';
 import { readDeliveries } from '../lib/blog-deliveries.mjs';
 import { prepareArticle } from '../lib/blog-article.mjs';
 import { blogPath, siteOrigin } from '../lib/blog-routing.mjs';
@@ -19,6 +22,16 @@ import cardTexts from '../card-texts.js';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = join(root, 'dist', 'site');
+const faviconFile = 'ideaamo-merkki.png';
+const faviconTag = '  <link rel="icon" href="/' + faviconFile + '" type="image/png" sizes="64x64">';
+const faviconHash = '1b427fdde948f73cd33fdf5abba6c67109c1f85a496b8033796561cbd347f9cd';
+// Keep the public favicon URL and pixels fixed across releases.
+if (createHash('sha256').update(await readFile(join(root, faviconFile))).digest('hex') !== faviconHash) {
+  throw new Error('The Lahjaideaamo favicon changed. Restore ' + faviconFile + ' before publishing.');
+}
+const legacyFavicon = /^[ \t]*<link rel="icon" href="(?:\.\.\/|\/)?ideaamo-merkki\.svg" type="image\/svg\+xml">[ \t]*\r?\n/gm;
+const faviconRelations = /(?:^|\s)(?:icon|apple-touch-icon(?:-precomposed)?)(?=\s|$)/i;
+
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 const origin = new URL(siteOrigin);
 const guideDates = guideModificationDates(sitemap, origin.origin);
@@ -111,7 +124,12 @@ if (cloudflare) {
       else if (entry.name.endsWith('.html')) {
         let html = await readFile(path, 'utf8');
         if (!html.includes('</head>')) continue;
-        let assets = '';
+        html = html.replace(legacyFavicon, '');
+        const links = getElementsByTagName('link', parseDocument(html).children);
+        if (links.some(link => faviconRelations.test(link.attribs.rel || ''))) {
+          throw new Error('Unexpected favicon link in ' + path + '. Use the shared Lahjaideaamo favicon.');
+        }
+        let assets = faviconTag + '\n';
         if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
         if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
