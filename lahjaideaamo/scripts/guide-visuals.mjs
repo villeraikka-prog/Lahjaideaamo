@@ -42,6 +42,10 @@ const guideVisuals = new Map([
     src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
     alt: 'Tuore leipä pakataan mukaan, ideana ennalta sovitut viemiset vauvan vanhemmille.'
   }],
+  ['lahja-ystavalle', {
+    src: '/artikkeli-korttiteksti.webp', width: 1040, height: 693,
+    alt: 'Käsin kirjoitettu tervehdys kortissa.'
+  }],
   ['ristiaislahja', {
     src: '/artikkeli-korttiteksti.webp', width: 1040, height: 693,
     alt: 'Kirjeen kirjoittamista käsin, ideana lapselle myöhemmin luettava muisto.'
