@@ -129,7 +129,7 @@
   .voucher-output { padding-block: 0; }
 }
 @media screen and (max-width: 859px) {
-  .voucher-output .voucher-preview { width: min(250px, 100%); margin: 0 auto 16px; }
+  .voucher-page .guide-main .voucher-output .voucher-preview { width: min(270px, 100%); margin: 0 auto 16px; }
   .voucher-output .voucher-export-actions { gap: 8px; justify-content: center; }
 }
 @media screen and (max-width: 1050px) {

@@ -15,7 +15,8 @@ const sandbox = {window: {GIFT_IMAGE_VARIANTS: imageVariants}, shopOffers: [], a
 vm.runInNewContext(mediaSource + '\nglobalThis.render = cardMedia;', sandbox);
 
 test('all targeted originals are preserved and every delivery asset is smaller', () => {
-  assert.equal(reports.length, 18);
+  const sources = JSON.parse(read('content/responsive-image-sources.json'));
+  assert.deepEqual(reports.map(report => report.source), sources);
   for (const report of reports) {
     const source = read(report.source);
     assert.equal(createHash('sha256').update(source).digest('hex'), report.sourceSha256, report.source);

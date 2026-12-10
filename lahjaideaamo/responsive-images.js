@@ -331,6 +331,78 @@ const giftImageVariants = {
       ]
     ]
   },
+  "/gift-placeholder-ruoka-3.jpg": {
+    "src": "/responsive-gift-placeholder-ruoka-3-560.webp",
+    "width": 560,
+    "height": 560,
+    "variants": [
+      [
+        320,
+        "/responsive-gift-placeholder-ruoka-3-320.webp"
+      ],
+      [
+        560,
+        "/responsive-gift-placeholder-ruoka-3-560.webp"
+      ]
+    ]
+  },
+  "/gift-placeholder-musiikki-0.jpg": {
+    "src": "/responsive-gift-placeholder-musiikki-0-640.webp",
+    "width": 915,
+    "height": 900,
+    "variants": [
+      [
+        320,
+        "/responsive-gift-placeholder-musiikki-0-320.webp"
+      ],
+      [
+        640,
+        "/responsive-gift-placeholder-musiikki-0-640.webp"
+      ],
+      [
+        915,
+        "/responsive-gift-placeholder-musiikki-0-915.webp"
+      ]
+    ]
+  },
+  "/gift-placeholder-puutarha-5.jpg": {
+    "src": "/responsive-gift-placeholder-puutarha-5-640.webp",
+    "width": 1200,
+    "height": 900,
+    "variants": [
+      [
+        320,
+        "/responsive-gift-placeholder-puutarha-5-320.webp"
+      ],
+      [
+        640,
+        "/responsive-gift-placeholder-puutarha-5-640.webp"
+      ],
+      [
+        960,
+        "/responsive-gift-placeholder-puutarha-5-960.webp"
+      ]
+    ]
+  },
+  "/tuote-mm-tongue-drum.jpg": {
+    "src": "/responsive-tuote-mm-tongue-drum-640.webp",
+    "width": 1300,
+    "height": 1300,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-mm-tongue-drum-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-mm-tongue-drum-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tuote-mm-tongue-drum-960.webp"
+      ]
+    ]
+  },
   "/tuote-qa-helsieni.webp": {
     "src": "/tuote-qa-helsieni-medium.webp",
     "width": 900,

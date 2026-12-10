@@ -328,5 +328,77 @@
         "bytes": 49670
       }
     ]
+  },
+  {
+    "source": "gift-placeholder-ruoka-3.jpg",
+    "sourceBytes": 43665,
+    "sourceSha256": "736e778629635312666b269c6ec658738830c53c1189c9603808489aac91883d",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-ruoka-3-320.webp",
+        "bytes": 6712
+      },
+      {
+        "file": "responsive-gift-placeholder-ruoka-3-560.webp",
+        "bytes": 15088
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-musiikki-0.jpg",
+    "sourceBytes": 44945,
+    "sourceSha256": "68a0e81bf93ba006c7ef5bba42e983083c8606e3674d2e6993aaec0692c13212",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-musiikki-0-320.webp",
+        "bytes": 3366
+      },
+      {
+        "file": "responsive-gift-placeholder-musiikki-0-640.webp",
+        "bytes": 8342
+      },
+      {
+        "file": "responsive-gift-placeholder-musiikki-0-915.webp",
+        "bytes": 12288
+      }
+    ]
+  },
+  {
+    "source": "gift-placeholder-puutarha-5.jpg",
+    "sourceBytes": 76608,
+    "sourceSha256": "9f4ea5a751c3304b2c8abca83e021fa49cfd090f49728579a2a9c2dcd145bca4",
+    "variants": [
+      {
+        "file": "responsive-gift-placeholder-puutarha-5-320.webp",
+        "bytes": 8244
+      },
+      {
+        "file": "responsive-gift-placeholder-puutarha-5-640.webp",
+        "bytes": 18576
+      },
+      {
+        "file": "responsive-gift-placeholder-puutarha-5-960.webp",
+        "bytes": 28854
+      }
+    ]
+  },
+  {
+    "source": "tuote-mm-tongue-drum.jpg",
+    "sourceBytes": 91203,
+    "sourceSha256": "61095a233dd4e8680da199f84b9e6eea403252776436dc55e5aa648da092578e",
+    "variants": [
+      {
+        "file": "responsive-tuote-mm-tongue-drum-320.webp",
+        "bytes": 5058
+      },
+      {
+        "file": "responsive-tuote-mm-tongue-drum-640.webp",
+        "bytes": 12922
+      },
+      {
+        "file": "responsive-tuote-mm-tongue-drum-960.webp",
+        "bytes": 22792
+      }
+    ]
   }
 ]
