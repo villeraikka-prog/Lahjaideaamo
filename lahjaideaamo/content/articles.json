@@ -2,48 +2,49 @@
   {
     "slug": "keikkalippu-lahjaksi",
     "title": "Keikkalippu lahjaksi – kolme tapaa paljastaa yllätys",
-    "meta_description": "Mitä pakettiin, kun keikkalippu on puhelimessa? Tulosta ilmainen yllätyslippu, tee kolmen biisin arvoitus tai anna nuoren valita keikka ja kaveri.",
+    "meta_description": "Tulosta yllätyslippu, tee kolmen biisin arvoitus tai anna saajan valita keikka. Katso myös, miten sähköisen pääsylipun voi antaa lahjaksi.",
     "published_at": "2026-12-03T09:53:51.218Z",
     "hero_image_url": "/lehti-yllatyslippu.jpg",
     "hero_image_alt": "Tulostettava keikkakutsu, jossa on paikka artistin, keikkapaikan ja seuralaisen nimelle.",
     "category": "yhdessa",
-    "modified_at": "2026-12-09T18:43:12Z"
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "yhteislahjan-jarjestaminen",
     "title": "Miten yhteislahja järjestetään ilman kiusallista rahankeruuta?",
-    "meta_description": "WhatsApp-viesti yhteislahjan keräykseen, ohje puuttuville maksuille ja tulostettava muistilista. Sopikaa porukalla budjetti, ostaja ja lahjan luovutus.",
+    "meta_description": "Poimi valmis WhatsApp-viesti yhteislahjan keräykseen ja muistutus maksusta. Tulosta lista, johon merkitset osuudet ja sovitut tehtävät.",
     "published_at": "2026-12-02T13:50:00Z",
     "hero_image_url": "/lehti-osuus.jpg",
     "hero_image_alt": "Neljä 20 euron osuutta muodostaa 80 euron lippukassan.",
     "category": "kaytanto",
-    "modified_at": "2026-12-10T09:11:12Z"
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "kutsussa-ei-lahjoja",
     "title": "Kutsussa lukee ”ei lahjoja”. Mitä vien juhliin?",
-    "meta_description": "Kolme erilaista kutsua ja niihin sopivat vastaukset. Näin toimit, jos lahja on jo ostettu tai ystävät keräävät rahaa kutsusta huolimatta.",
+    "meta_description": "Saako viedä kortin tai kukkia, jos kutsussa lukee ”ei lahjoja”? Katso, miten voit onnitella ja mitä tehdä, jos lahja on jo ostettu.",
     "published_at": "2026-12-02T13:51:00Z",
     "hero_image_url": "/lehti-kutsu.jpg",
     "hero_image_alt": "Kutsukorttiin on kirjoitettu ”Ei lahjoja, kiitos”.",
-    "category": "juhlat"
+    "category": "juhlat",
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "koti-ilta-lahjaksi",
     "title": "Koti-ilta lahjaksi – kolme kutsua, joista saaja voi valita",
-    "meta_description": "Omenoiden sokkomaistelu, levyilta tai kahden elokuvan kotikatsomo. Saat kutsutekstit ja valmistelut, jotka lahjan antaja voi hoitaa etukäteen.",
+    "meta_description": "Kutsu ystävä kotileffailtaan, omenoiden sokkomaisteluun tai levyiltaan. Poimi valmis kutsuteksti ja katso, mitä voit valmistella etukäteen.",
     "published_at": "2026-12-02T13:52:00Z",
     "hero_image_url": "/lehti-ilta.jpg",
     "hero_image_alt": "Kotiteatterin kaksipuolisessa lipussa on komedia ja seikkailu.",
     "category": "yhdessa",
-    "modified_at": "2026-12-09T16:53:12Z"
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "hauska-rahalahja",
     "title": "Hauska rahalahja – 13 tapaa paketoida tai antaa rahaa",
-    "meta_description": "Tee rahalahjaan paperitasku, matkakassa tai aarrekartta. Mukana on 13 ohjetta, vaihtoehto käteiselle ja linkit Postin ja Verohallinnon ohjeisiin.",
+    "meta_description": "Katso 13 tapaa antaa rahaa lahjaksi. Tee korttiin paperitasku, johon seteli mahtuu taittamatta, tai anna lahja tilisiirtona ja lisää oma viesti.",
     "published_at": "2026-12-01T06:30:42.948Z",
-    "modified_at": "2026-12-10T09:11:12Z",
+    "modified_at": "2026-12-10T21:08:44Z",
     "hero_image_url": "/lehti-rahatasku.jpg",
     "hero_image_alt": "Rahakuoren tasku kiinnitetään kolmelta sivulta. Yläreuna jää auki.",
     "category": "kaytanto"
@@ -51,9 +52,9 @@
   {
     "slug": "onnittelut-80-vuotiaalle-naiselle",
     "title": "Onnittelut 80-vuotiaalle naiselle – tekstit korttiin ja puheeseen",
-    "meta_description": "Poimi valmis 80-vuotisonnittelu korttiin äidille, mummolle tai ystävälle. Mukana on myös lyhyt maljapuhe ja juhlapuheen malli äidille.",
+    "meta_description": "Poimi valmis onnitteluteksti 80-vuotiaalle äidille, mummolle tai ystävälle. Mukana on lyhyt maljapuhe ja malli juhlapuheeseen äidille.",
     "published_at": "2026-12-02T04:25:28.787Z",
-    "modified_at": "2026-12-10T14:41:30Z",
+    "modified_at": "2026-12-10T21:08:44Z",
     "hero_image_url": "/lehti-puhe.jpg",
     "hero_image_alt": "Kolme muistikorttia juhlapuheeseen: muisto, kiitos ja malja.",
     "category": "juhlat"
@@ -63,7 +64,7 @@
     "title": "50-vuotiskortti – valmiit onnittelutekstit viisikymppiselle",
     "meta_description": "Mitä kirjoittaa 50-vuotiskorttiin? Valitse lyhyt, hauska tai lämmin onnitteluteksti ystävälle, puolisolle, vanhemmalle tai työkaverille.",
     "published_at": "2026-11-30T08:54:21.970Z",
-    "modified_at": "2026-12-10T09:11:12Z",
+    "modified_at": "2026-12-10T21:08:44Z",
     "hero_image_url": "/lehti-kortti.jpg",
     "hero_image_alt": "Onnittelukortissa on paikka nimelle, yhteiselle muistolle ja terveisille.",
     "category": "juhlat"
@@ -71,47 +72,49 @@
   {
     "slug": "joululahjat-kahteen-osoitteeseen",
     "title": "Joululahjat kahteen osoitteeseen – mitä pakataan ja kuka vie?",
-    "meta_description": "Yksi junamatka, kaksi joulukotia ja lapsi mukana molemmissa. Katso esimerkkilista paketeista, kuljettajista ja siitä, mikä odottaa jo perillä.",
+    "meta_description": "Kun joululahjat avataan kahdessa kodissa, merkitse, mikä paketti viedään minne ja kuka sen vie. Katso valmis esimerkkilista.",
     "published_at": "2026-12-02T14:09:21.882Z",
     "hero_image_url": "/lehti-joulukassit.jpg",
     "hero_image_alt": "Kaksi lahjakassia on merkitty avaamispaikan mukaan: Turku 24.12. ja Salo 25.12.",
-    "category": "kaytanto"
+    "category": "kaytanto",
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "mita-korttiin-kun-lahja-myohastyy",
     "title": "Mitä joulukorttiin kirjoitetaan, jos lahja myöhästyy?",
-    "meta_description": "Poimi valmis korttiteksti, kun joululahja on matkalla, tilaus peruuntui tai lahja on vielä hankkimatta. Mukana vihje yllätyslahjaan ja tervehdys lapselle.",
+    "meta_description": "Poimi valmis korttiteksti tai lyhyt viesti jouluaattona, kun lahja on vielä matkalla. Mukana on esimerkkejä lapselle ja porukan yhteislahjaan.",
     "published_at": "2026-12-02T14:09:21.882Z",
     "hero_image_url": "/lehti-joulun-vihjekortti.jpg",
     "hero_image_alt": "Joulukortissa on kaksi riviä: vihje peli-illasta ja lupaus tuoda paketti perille.",
-    "category": "kaytanto"
+    "category": "kaytanto",
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "syntymapaiva-ystavalle-kympilla",
-    "title": "Syntymäpäivä ystävälle kympillä – illallinen ja muistikävely kahdelle",
-    "meta_description": "Järjestä ystävälle syntymäpäiväilta 7,71 eurolla. Saat hinnoitellun ostoslistan kahdelle, kutsutekstin, kolme kävelyvihjettä ja jäätelöleivokset jälkiruoaksi.",
+    "title": "Synttäri-ilta ystävälle alle 10 eurolla",
+    "meta_description": "Järjestä ystävälle synttäri-ilta alle kympillä. Mukana ostoslista pastaan ja jälkiruokaan, valmis kutsu ja kolme vihjettä yhteiselle kävelylle.",
     "published_at": "2026-12-02T15:13:27.126Z",
     "hero_image_url": "/lehti-synttaribistro.jpg",
     "hero_image_alt": "Kahden pastalautasen välissä on Päätepysäkin bistron ruokalista: täytepasta, muistikävely ja jäätelökeksi.",
     "category": "yhdessa",
-    "modified_at": "2026-12-10T09:11:12Z"
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "mita-vieda-kylaan-kukkien-sijaan",
     "title": "Mitä viedä kylään, kun ei halua viedä kukkia?",
-    "meta_description": "Aamiaisleipä illalliskutsulle, salapoliisirata lapsiperheeseen tai kävelykartta uudelle naapurille. Valitse tuliainen tilanteen ja oman budjetin mukaan.",
+    "meta_description": "Vie illalliselle leipä seuraavaksi aamuksi, piirrä lapsille salapoliisirata tai merkitse uudelle naapurille karttaan tuttu kävelyreitti.",
     "published_at": "2026-12-02T15:29:56.858Z",
     "hero_image_url": "/lehti-kylakassi.jpg",
     "hero_image_alt": "Leipäpussi, jossa lukee ”Huomisaamuksi”, ja uudelle naapurille piirretty kävelykartta rantaan.",
     "category": "juhlat",
-    "modified_at": "2026-12-10T09:11:12Z"
+    "modified_at": "2026-12-10T21:08:44Z"
   },
   {
     "slug": "joulurunot-korttiin",
     "title": "Joulurunot korttiin – lyhyet, kauniit ja hauskat värssyt",
     "meta_description": "Poimi joulukorttiin lyhyt runo ystävälle, lapselle tai työkaverille. Mukana on myös rauhallisia joulutervehdyksiä ja vihjeitä pakettikorttiin.",
     "published_at": "2026-12-03T07:28:07.789Z",
-    "modified_at": "2026-12-03T07:41:21Z",
+    "modified_at": "2026-12-10T21:08:44Z",
     "hero_image_url": "/lehti-joulun-vihjekortti.jpg",
     "hero_image_alt": "Pakettikortissa on vihje yhteisestä peli-illasta.",
     "category": "juhlat"

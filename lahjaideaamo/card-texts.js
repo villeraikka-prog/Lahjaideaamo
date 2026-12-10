@@ -89,21 +89,21 @@
       "id": "joulu-kynttila",
       "article": "joulurunot-korttiin",
       "label": "Kynttilä ikkunalla",
-      "text": "Kynttilä ikkunalla hiljaa palaa,\nlumi kaiken alleen kauniisti salaa.",
+      "text": "Kynttilä palaa ikkunalla.\nUlkona sataa hiljaa lunta.\nToivon sinulle juuri tällaista jouluiltaa.",
       "template": "joulu"
     },
     {
       "id": "joulu-kuusen-tuoksu",
       "article": "joulurunot-korttiin",
       "label": "Kuusen tuoksu",
-      "text": "Valkea maa ja kuusen tuoksu,\nhiljentyköön vuoden juoksu.",
+      "text": "Kuusi tuoksuu jo eteiseen.\nKaikki muu saa hetken odottaa.\nHyvää joulua!",
       "template": "joulu"
     },
     {
       "id": "joulu-tuisku",
       "article": "joulurunot-korttiin",
       "label": "Joulun rauha tuiskussa",
-      "text": "Kun ulkona tuiskuaa ja tuulee,\nsisällä joulun rauhan kuulee.",
+      "text": "Tuuli kolistelee ovella.\nSisällä on villasukat ja lämmin kuppi.\nRauhallista joulua!",
       "template": "joulu"
     },
     {
@@ -187,14 +187,14 @@
       "id": "joulu-pehmea-sohva",
       "article": "joulurunot-korttiin",
       "label": "Herkkuja ja pehmeä sohva",
-      "text": "Toivon sulle joulua, jossa kinkku on mehevä,\nlaatikoita kolmea sorttia ja sohva pehmeä.",
+      "text": "Toivon sulle jouluksi hyvää ruokaa,\npehmeää sohvaa ja lupaa torkahtaa kesken elokuvan.",
       "template": "joulu"
     },
     {
       "id": "joulu-tyokaverille",
       "article": "joulurunot-korttiin",
       "label": "Joululoman toivotus työkaverille",
-      "text": "Palaverit pidetty, tiketit suljettu,\njoulun ajaksi läppäri kaappiin teljetty.",
+      "text": "Viimeinen palaveri on ohi.\nNyt saa laittaa läppärin kiinni.\nHyvää joulua ja kiitos tästä vuodesta!",
       "template": "joulu"
     },
     {
@@ -229,14 +229,14 @@
       "id": "joulu-kiitos-muistoista",
       "article": "joulurunot-korttiin",
       "label": "Kiitos yhteisistä jouluista",
-      "text": "Monta joulua on vietetty,\nmonta muistoa talteen kerätty.\nKiitos kaikista, ja hyvää joulua!",
+      "text": "Kun mietin joulua, näen teidät pöydän ääressä.\nKiitos kaikista niistä jouluista.\nHyvää joulua taas!",
       "template": "joulu"
     },
     {
       "id": "joulu-annen-paketti",
       "article": "joulurunot-korttiin",
       "label": "Pakettiruno Annelle",
-      "text": "Tonttu toi tämän paketin tänne,\navaa se varovasti, hyvä Anne!",
+      "text": "Anne,\ntonttu jätti paketin tähän.\nRavista varovasti ja arvaa, mitä sisällä on!",
       "template": "joulu"
     },
     {
@@ -250,14 +250,14 @@
       "id": "joulu-villasukkapaketti",
       "article": "joulurunot-korttiin",
       "label": "Vihje villasukkien pakettiin",
-      "text": "Pakkanen paukkuu, varpaat jäässä,\ntämä paketti auttaa pahimmassa hädässä.",
+      "text": "Pakkasta ikkunoissa,\nvillaa varpaissa.\nArvaatko jo, mitä paketissa on?",
       "template": "joulu"
     },
     {
       "id": "joulu-kahvipaketti",
       "article": "joulurunot-korttiin",
       "label": "Vihje kahvipaketin kylkeen",
-      "text": "Kun ulkona on pimeää ja tuulee kylmästi,\nkeitä tästä kuppi ja ajattele minua lämpimästi.",
+      "text": "Keitä tästä kunnon kuppi.\nSeuraavan kupin juomme yhdessä.",
       "template": "joulu"
     },
     {
@@ -278,7 +278,7 @@
       "id": "joulu-muuttoapu",
       "article": "joulurunot-korttiin",
       "label": "Kiitos muuttoavusta",
-      "text": "Kannoit laatikoita kanssani keväällä,\nnyt saat kantaa vain kinkkua lautasella.\nLevollista joulua, ystävä!",
+      "text": "Keväällä kannoit mun muuttolaatikoita.\nJouluna saat kantaa vain lautasen sohvalle.\nHyvää joulua, ystävä!",
       "template": "joulu"
     }
   ].map(entry => Object.freeze(entry));
