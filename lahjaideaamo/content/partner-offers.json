@@ -1,5 +1,53 @@
 [
   {
+    "id": "elamyslahjat-joulukampanja",
+    "shop": "Elämyslahjat",
+    "label": "Kampanja",
+    "title": "Elämyksiä joulun tarjoushinnoin",
+    "description": "Valitse yhteistä tekemistä, kuten maalauspaja tai lasinpuhalluskurssi. Mukana on myös ravintolalahjakortteja. Tarkista hinta ja käyttöehdot elämyskohtaisesti.",
+    "action": "Katso joulun elämystarjoukset",
+    "trackingUrl": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Fkampanja%2Fjoulu-kampanja%2F",
+    "startsAt": "2026-12-10T00:00:00+02:00",
+    "expiresAt": "2026-12-27T00:00:00+02:00",
+    "lastDay": "2026-12-26"
+  },
+  {
+    "id": "ruohonjuuri-juuri-kolme",
+    "shop": "Ruohonjuuri",
+    "label": "Kampanja",
+    "title": "Kolme Juuri-tuotetta −20 %",
+    "description": "Kokoa lahjapaketti kotimaisesta luonnonkosmetiikasta. Kun ostat kolme Juuri-tuotetta, saat niistä kaikista 20 % alennusta.",
+    "action": "Katso Juuri-sarjan tuotteet",
+    "trackingUrl": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fcollections%2Fjuuri-by-ruohonjuuri",
+    "startsAt": "2026-12-10T00:00:00+02:00",
+    "expiresAt": "2026-12-25T00:00:00+02:00",
+    "lastDay": "2026-12-24"
+  },
+  {
+    "id": "hemtex-joulutuotteet",
+    "shop": "Hemtex",
+    "label": "Kampanja",
+    "title": "Joulutuotteita −50 %",
+    "description": "Poimi kyläviemiseksi joulumuki tai kynttilä. Etu ei koske Roy Fares -joulumallistoa, eikä sitä voi yhdistää muihin tarjouksiin.",
+    "action": "Katso Hemtexin joulutuotteet",
+    "trackingUrl": "https://dot.hemtex.fi/t/t?a=1544970608&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hemtex.fi%2Fjoulu",
+    "startsAt": "2026-12-10T00:00:00+02:00",
+    "expiresAt": "2026-12-21T00:00:00+02:00",
+    "lastDay": "2026-12-20"
+  },
+  {
+    "id": "nordic-nest-joulukalenteri",
+    "shop": "Nordic Nest",
+    "label": "Vaihtuva tarjous",
+    "title": "Päivän designlahjatarjous",
+    "description": "Avaa päivän luukku ja katso, mikä designlahja on tarjouksessa. Luukku vaihtuu joka päivä jouluaattoon asti.",
+    "action": "Katso päivän tarjous",
+    "trackingUrl": "https://do.nordicnest.fi/t/t?a=1719750619&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.nordicnest.fi%2Fjuhlatapahtumat%2Fjoulu%2Fjoulukalenteri%2F",
+    "startsAt": "2026-12-10T00:00:00+02:00",
+    "expiresAt": "2026-12-25T00:00:00+02:00",
+    "lastDay": "2026-12-24"
+  },
+  {
     "id": "kahvikaveri-caprisette-parallel",
     "shop": "KahviKaveri",
     "label": "Kampanja",

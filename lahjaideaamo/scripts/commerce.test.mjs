@@ -92,6 +92,10 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
       ['kahvikaveri-kahvit', 'on.kahvikaveri.fi', '1893886427', 'https://www.kahvikaveri.fi/c/kahvi/']
     ],
     'tarjoukset': [
+      ['elamyslahjat-joulukampanja', 'id.elamyslahjat.fi', '2048058240', 'https://www.elamyslahjat.fi/kampanja/joulu-kampanja/'],
+      ['ruohonjuuri-juuri-kolme', 'to.ruohonjuuri.fi', '1771797213', 'https://www.ruohonjuuri.fi/collections/juuri-by-ruohonjuuri'],
+      ['hemtex-joulutuotteet', 'dot.hemtex.fi', '1544970608', 'https://www.hemtex.fi/joulu'],
+      ['nordic-nest-joulukalenteri', 'do.nordicnest.fi', '1719750619', 'https://www.nordicnest.fi/juhlatapahtumat/joulu/joulukalenteri/'],
       ['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '2124503794', null],
       ['kahvikaveri-caprisette-parallel', 'on.kahvikaveri.fi', '2140738503', null],
       ['nanso-yoasut-neuleet', 'pin.nanso.com', '2124517396', null],

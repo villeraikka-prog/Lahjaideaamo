@@ -137,14 +137,14 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
   });
 
   await t.test('the same campaign window applies on every placement of a partner offer', async () => {
+    const catalog = JSON.parse(readFileSync(path.join(root, 'content/partner-offers.json'), 'utf8'));
     const routes = {
       'lahja-kahvin-ystavalle': ['id="maistelu"', ['kahvikaveri-caprisette-parallel']],
       'joululahja-alle-50-euroa': ['id="alle-30"', ['panda-joulupaketti']],
       'joululahja-tyokaverille': ['id="tiimi"', ['panda-joulupaketti']],
       'herkkulahja-jouluksi': ['id="herkkukori"', ['panda-joulupaketti']],
-      'tarjoukset': ['id="ajankohtaiset"', ['nanso-yoasut-neuleet', 'kahvikaveri-caprisette-parallel', 'panda-joulupaketti', 'kahvikaveri-cfsale']]
+      'tarjoukset': ['id="ajankohtaiset"', catalog.map(offer => offer.id)]
     };
-    const catalog = JSON.parse(readFileSync(path.join(root, 'content/partner-offers.json'), 'utf8'));
     const config = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'));
     for (const [slug, [content, ids]] of Object.entries(routes)) {
       const canonical = '/' + slug + '/';
