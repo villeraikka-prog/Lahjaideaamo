@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
+import {fillPartnerOffers} from './partner-offers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const additions = createRequire(import.meta.url)('../idea-affiliate-links.js');
@@ -18,7 +19,10 @@ const files = ['index.html', ...readdirSync(root, {withFileTypes: true})
 const walk = node => [node, ...(node.children || []).flatMap(walk)];
 const text = node => ['script', 'style'].includes(node.name) ? '' : node.type === 'text'
   ? node.data : (node.children || []).map(text).join(' ');
-const pages = files.map(file => ({file, nodes: walk(parseDocument(readFileSync(path.join(root, file), 'utf8')))}));
+const pages = files.map(file => ({
+  file,
+  nodes: walk(parseDocument(fillPartnerOffers(readFileSync(path.join(root, file), 'utf8'), file.split('/')[0])))
+}));
 
 test('guide and article copy omits shipping charges from gift advice', () => {
   const shippingCosts = /toimituskulu|postikulu|postimaksu|kuljetusmaksu|noutomaksu|postitettuna|toimituksineen|toimituksesta\s+veloitetaan/iu;
@@ -70,6 +74,50 @@ test('Adtraction guide placements use the approved channel, ad and product varia
       assert.equal(url.searchParams.get('cupa_sku'), sku, page);
       assert.equal(url.searchParams.get('fid'), feed, page);
       assert.equal(url.searchParams.get('url'), destination, page);
+    }
+  }
+});
+
+test('offer and guide links have unique EPI placements and keep exact Adtraction destinations', () => {
+  const links = {
+    'kukat-lahjaksi': [
+      ['interflora-kukkalahetys', 'in.interflora.fi', '1099905546', null],
+      ['interflora-avoin-kukkatuote', 'in.interflora.fi', '1099905546', 'https://shop.interflora.fi/fi/fi/product/252']
+    ],
+    'herkkulahja-jouluksi': [
+      ['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '2124503794', null],
+      ['panda-tehtaanmyymala', 'do.pandatehtaanmyymala.fi', '1977150719', null],
+      ['ruohonjuuri-suklaat', 'to.ruohonjuuri.fi', '1771797213', 'https://www.ruohonjuuri.fi/collections/suklaat-raakasuklaat-ja-raakakaakaot'],
+      ['partyking-makeiset', 'ion.partyking.fi', '1954025329', 'https://www.partyking.fi/makeiset/'],
+      ['kahvikaveri-kahvit', 'on.kahvikaveri.fi', '1893886427', 'https://www.kahvikaveri.fi/c/kahvi/']
+    ],
+    'tarjoukset': [
+      ['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '2124503794', null],
+      ['kahvikaveri-caprisette-parallel', 'on.kahvikaveri.fi', '2140738503', null],
+      ['nanso-yoasut-neuleet', 'pin.nanso.com', '2124517396', null],
+      ['kahvikaveri-cfsale', 'on.kahvikaveri.fi', '1893886427', 'www.kahvikaveri.fi']
+    ],
+    'lahja-kahvin-ystavalle': [['kahvikaveri-caprisette-parallel', 'on.kahvikaveri.fi', '2140738503', null]],
+    'joululahja-alle-50-euroa': [['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '2124503794', null]],
+    'joululahja-tyokaverille': [['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '1977150719', 'www.pandatehtaanmyymala.fi/products/joulupaketti']]
+  };
+  for (const [slug, expected] of Object.entries(links)) {
+    const {nodes} = pages.find(page => page.file === slug + '/index.html');
+    const actual = nodes.filter(node => node.name === 'a' && node.attribs?.href?.includes('epi=' + slug + '&'));
+    assert.equal(actual.length, expected.length, slug);
+    for (const [id, host, advert, destination] of expected) {
+      const node = actual.find(node => new URL(node.attribs.href).searchParams.get('epi2') === id);
+      assert.ok(node, slug + '/' + id);
+      const url = new URL(node.attribs.href);
+      assert.equal(url.origin, 'https://' + host);
+      assert.equal(url.pathname, '/t/t');
+      assert.deepEqual([...url.searchParams], [
+        ['a', advert], ['as', '2135692721'], ['t', '2'], ['tk', '1'], ['epi', slug], ['epi2', id],
+        ...(destination ? [['url', destination]] : [])
+      ]);
+      assert.equal(node.attribs.rel, 'sponsored');
+      assert.equal(node.attribs.referrerpolicy, 'origin');
+      assert.match(text(node), /mainoslinkki/);
     }
   }
 });

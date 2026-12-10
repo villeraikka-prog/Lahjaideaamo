@@ -1,0 +1,104 @@
+import {readFileSync} from 'node:fs';
+
+const offers = JSON.parse(readFileSync(new URL('../content/partner-offers.json', import.meta.url), 'utf8'));
+const byId = new Map(offers.map(offer => [offer.id, offer]));
+const helsinkiDate = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Helsinki'});
+const displayDate = new Intl.DateTimeFormat('fi-FI', {timeZone: 'Europe/Helsinki'});
+const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// Each target is an approved channel link or a merchant deeplink using that same registered advertiser.
+const guideLinks = {
+  'interflora-kukkalahetys': {
+    label: 'Selaa Interfloran kukkia',
+    trackingUrl: 'https://in.interflora.fi/t/t?a=1099905546&as=2135692721&t=2&tk=1'
+  },
+  'interflora-avoin-kukkatuote': {
+    label: 'Katso Interfloran avoin kukkatuote',
+    trackingUrl: 'https://in.interflora.fi/t/t?a=1099905546&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fshop.interflora.fi%2Ffi%2Ffi%2Fproduct%2F252'
+  },
+  'ruohonjuuri-suklaat': {
+    label: 'Katso Ruohonjuuren suklaat',
+    trackingUrl: 'https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fcollections%2Fsuklaat-raakasuklaat-ja-raakakaakaot'
+  },
+  'partyking-makeiset': {
+    label: 'Selaa Partykingin makeisia',
+    trackingUrl: 'https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.partyking.fi%2Fmakeiset%2F'
+  },
+  'kahvikaveri-kahvit': {
+    label: 'Selaa KahviKaverin kahveja',
+    trackingUrl: 'https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.kahvikaveri.fi%2Fc%2Fkahvi%2F'
+  },
+  'panda-tehtaanmyymala': {
+    label: 'Selaa Pandan tehtaanmyymälää',
+    trackingUrl: 'https://do.pandatehtaanmyymala.fi/t/t?a=1977150719&as=2135692721&t=2&tk=1'
+  }
+};
+
+if (offers.length !== byId.size) throw new Error('Duplicate partner offer identifier.');
+for (const offer of offers) {
+  const startsAt = Date.parse(offer.startsAt);
+  const expiresAt = Date.parse(offer.expiresAt);
+  if (!validId.test(offer.id) || !Number.isFinite(startsAt) || !Number.isFinite(expiresAt) ||
+      startsAt >= expiresAt || offer.lastDay !== helsinkiDate.format(expiresAt - 1)) {
+    throw new Error('Invalid partner offer data for ' + offer.id);
+  }
+  if (offer.code && !/^[A-Z0-9-]+$/i.test(offer.code)) throw new Error('Invalid partner code for ' + offer.id);
+}
+
+export function taggedPartnerUrl(trackingUrl, placement, id) {
+  const url = new URL(trackingUrl);
+  const query = url.searchParams;
+  if (url.protocol !== 'https:' || url.pathname !== '/t/t' || !/^\d+$/.test(query.get('a')) ||
+      query.get('as') !== '2135692721' || query.get('t') !== '2' || query.get('tk') !== '1' ||
+      !validId.test(placement) || !validId.test(id)) {
+    throw new Error('Invalid Adtraction placement for ' + placement + '/' + id);
+  }
+  // Adtraction expects the destination to follow any EPI parameters.
+  const destination = query.get('url');
+  query.delete('url');
+  query.set('epi', placement);
+  query.set('epi2', id);
+  if (destination) query.set('url', destination);
+  return url.href;
+}
+
+function affiliateLink(trackingUrl, label, slug, id, className = '') {
+  return `<a${className ? ' class="' + className + '"' : ''} href="${escape(taggedPartnerUrl(trackingUrl, slug, id))}" rel="sponsored" referrerpolicy="origin">${escape(label)} (mainoslinkki)</a>`;
+}
+
+function offerCard(offer, slug, {listing = false, photo = false} = {}) {
+  const {id, shop, label, title, description, price, action, code, image, startsAt, expiresAt, lastDay, trackingUrl} = {
+    ...offer, ...offer.placements?.[slug]
+  };
+  const headline = `<h3>${escape(title)}${price ? ', ' + escape(price) : ''}</h3>`;
+  const kind = listing ? `<p class="partner-offer-kind">${escape(shop)} <span>·</span> ${escape(label)}</p>` : '';
+  const shownDate = displayDate.format(new Date(lastDay + 'T12:00:00+02:00'));
+  const time = `<p class="guide-campaign-date">${price ? 'Tilaa viimeistään' : 'Voimassa'} <time datetime="${lastDay}">${shownDate}</time>${price ? '.' : ' asti.'}</p>`;
+  const photoTag = photo && image ? `<img src="${image.src}" width="${image.width}" height="${image.height}" alt="${escape(image.alt)}" loading="lazy" decoding="async">` : '';
+  const copy = code ? `<div class="partner-code"><p>Tarjouskoodi <code>${escape(code)}</code></p><button type="button" data-copy-partner-code hidden>Kopioi koodi</button><span class="partner-code-feedback" role="status"></span></div>` : '';
+  const labelText = code ? action : action + ' – ' + shop;
+  const link = affiliateLink(trackingUrl, labelText, slug, id, photoTag ? '' : 'guide-cta');
+  const body = `${kind}${headline}<p>${escape(description)}</p>${copy}${time}
+    ${photoTag ? '<p class="guide-offer-action">' + link + '</p>' : link}`;
+  return `<div${listing ? ' id="' + id + '"' : ''} class="${photoTag ? 'guide-shop-offer partner-offer-photo' : 'guide-campaign'} partner-offer-card" data-partner-offer="${id}" data-starts-at="${startsAt}" data-expires-at="${expiresAt}">
+    ${photoTag ? photoTag + '<div>' + body + '</div>' : body}
+  </div>`;
+}
+
+export function fillPartnerOffers(html, slug) {
+  const filled = html
+    .replace('<!-- partner-offer-list -->', () => offers.map(offer => offerCard(offer, slug, {listing: true})).join('\n'))
+    .replace(/<!-- partner-offer: ([\w-]+)( photo)? -->/g, (_, id, photo) => {
+      const offer = byId.get(id);
+      if (!offer) throw new Error('Unknown partner offer: ' + id);
+      return offerCard(offer, slug, {photo: Boolean(photo)});
+    })
+    .replace(/<!-- partner-link: ([\w-]+) -->/g, (_, id) => {
+      const link = guideLinks[id];
+      if (!link) throw new Error('Unknown partner link: ' + id);
+      return affiliateLink(link.trackingUrl, link.label, slug, id, 'guide-cta partner-guide-link');
+    });
+  return filled.includes('data-partner-offer="')
+    ? filled.replace('</head>', '  <script defer src="/partner-offers.js"></script>\n</head>') : filled;
+}

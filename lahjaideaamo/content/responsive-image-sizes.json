@@ -445,5 +445,43 @@
         "bytes": 7676
       }
     ]
+  },
+  {
+    "source": "opas-kukat-lahjaksi.webp",
+    "sourceBytes": 81452,
+    "sourceSha256": "72d7abebc53bfffb387d53a8050c1a1a69627d2350893a5dd6519272e7dea061",
+    "variants": [
+      {
+        "file": "responsive-opas-kukat-lahjaksi-320.webp",
+        "bytes": 10964
+      },
+      {
+        "file": "responsive-opas-kukat-lahjaksi-640.webp",
+        "bytes": 34076
+      },
+      {
+        "file": "responsive-opas-kukat-lahjaksi-960.webp",
+        "bytes": 69858
+      }
+    ]
+  },
+  {
+    "source": "tuote-interflora-sesonkikimppu.webp",
+    "sourceBytes": 76544,
+    "sourceSha256": "65e55881ab1de396f63eac5c820298ba3a7dfcbe4862e14cf5d7b6216ec6d933",
+    "variants": [
+      {
+        "file": "responsive-tuote-interflora-sesonkikimppu-320.webp",
+        "bytes": 20606
+      },
+      {
+        "file": "responsive-tuote-interflora-sesonkikimppu-640.webp",
+        "bytes": 52656
+      },
+      {
+        "file": "responsive-tuote-interflora-sesonkikimppu-800.webp",
+        "bytes": 72788
+      }
+    ]
   }
 ]

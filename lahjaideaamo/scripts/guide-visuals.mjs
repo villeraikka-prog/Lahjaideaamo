@@ -21,6 +21,15 @@ const guideVisuals = new Map([
     src: '/kortti-suklaa.webp', width: 412, height: 412,
     alt: 'Kuvituskuva: suklaaherkkuja lahjarasiassa, esimerkki pienestä syötävästä lahjasta.'
   }],
+  ['kukat-lahjaksi', {
+    src: '/opas-kukat-lahjaksi.webp', width: 960, height: 540,
+    sizes: '(max-width: 580px) calc(100vw - 32px), (max-width: 800px) 34vw, (max-width: 1360px) 35vw, 470px',
+    alt: 'Kuvituskuva persikanvärisistä ruusuista ja valkoisista kukista sidotussa kimpussa.'
+  }],
+  ['herkkulahja-jouluksi', {
+    src: '/kortti-suklaa.webp', width: 412, height: 412,
+    alt: 'Kuvituskuva kolmesta suklaakonvehdista pienessä lahjarasiassa.'
+  }],
   ['kiitoslahja', {
     src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
     alt: 'Leipä pakataan paperipussiin pieneksi viemiseksi.'
@@ -65,7 +74,8 @@ export function fillGuideVisuals(html, slug) {
       if (classes.split(/\s+/).includes('guide-cover') || /<img\b/i.test(content)) return header;
       const coverAttributes = attributes.replace(/\bclass=(['"])(.*?)\1/i,
         (_, delimiter, value) => `class=${delimiter}${value} guide-cover${delimiter}`);
-      const image = `<img class="guide-cover-photo" src="${visual.src}" width="${visual.width}" height="${visual.height}" alt="${escapeAttribute(visual.alt)}" fetchpriority="high" decoding="async">`;
+      const sizes = visual.sizes ? ` sizes="${visual.sizes}"` : '';
+      const image = `<img class="guide-cover-photo" src="${visual.src}" width="${visual.width}" height="${visual.height}" alt="${escapeAttribute(visual.alt)}"${sizes} fetchpriority="high" decoding="async">`;
       return `<header${coverAttributes}><div>${content}</div>${image}</header>`;
     });
 }

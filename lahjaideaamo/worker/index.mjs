@@ -4,7 +4,9 @@ const timedGuidePaths = new Set([
   '/aineeton-joululahja',
   '/joululahja-alle-50-euroa',
   '/joululahja-tyokaverille',
-  '/lahja-kahvin-ystavalle'
+  '/lahja-kahvin-ystavalle',
+  '/herkkulahja-jouluksi',
+  '/tarjoukset'
 ].flatMap(route => [route, `${route}/`, `${route}/index.html`]));
 
 // The optional clock is for local runtime tests. Production always uses server time.
@@ -43,7 +45,9 @@ export async function serveTimedGuide(request, env, now = Date.now()) {
   return new HTMLRewriter().on('[data-expires-at]', {
     element(element) {
       const expiresAt = Date.parse(element.getAttribute('data-expires-at') || '');
-      if (!Number.isFinite(expiresAt) || !Number.isFinite(now) || now >= expiresAt) {
+      const starts = element.getAttribute('data-starts-at');
+      const startsAt = starts === null ? -Infinity : Date.parse(starts);
+      if (!Number.isFinite(expiresAt) || !Number.isFinite(now) || !(startsAt <= now && now < expiresAt)) {
         element.remove();
       }
     }

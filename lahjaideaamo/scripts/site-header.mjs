@@ -7,7 +7,7 @@ const sections = [
   ['/blog/', 'Artikkelit']
 ];
 
-const independentPages = new Set(['/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/']);
+const independentPages = new Set(['/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/', '/tarjoukset/']);
 
 export function hasEditorialRail(path) {
   return path !== '/' && !independentPages.has(path) && path !== '/tulostettava-lahjakortti/';
@@ -49,7 +49,7 @@ export function siteHeader(path) {
   const discovery = `<details class="nav-discover"><summary>Selaa ideoita <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="nav-discover-panel">
       <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle lahja?</span>${filterGroup('recipient', home)}</div>
       <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Mistä hän pitää?</span>${filterGroup('interest', home)}</div>
-      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a href="/viime-hetken-lahja/">Lahja viime hetkellä</a></div>
+      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a href="/viime-hetken-lahja/">Lahja viime hetkellä</a><a href="/tarjoukset/"${path === '/tarjoukset/' ? ' aria-current="page"' : ''}>Tarjoukset</a></div>
     </div></details>`;
   return `<header class="site-header"><div class="topbar wrap">
       <a class="home-wordmark" href="/" aria-label="Lahjaideaamo, etusivu">${ribbon}<span>lahjaideaamo</span></a>

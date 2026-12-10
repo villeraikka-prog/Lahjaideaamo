@@ -18,7 +18,9 @@
       "/aineeton-joululahja", "/aineeton-joululahja/*",
       "/joululahja-alle-50-euroa", "/joululahja-alle-50-euroa/*",
       "/joululahja-tyokaverille", "/joululahja-tyokaverille/*",
-      "/lahja-kahvin-ystavalle", "/lahja-kahvin-ystavalle/*"
+      "/lahja-kahvin-ystavalle", "/lahja-kahvin-ystavalle/*",
+      "/herkkulahja-jouluksi", "/herkkulahja-jouluksi/*",
+      "/tarjoukset", "/tarjoukset/*"
     ],
     "not_found_handling": "404-page"
   }

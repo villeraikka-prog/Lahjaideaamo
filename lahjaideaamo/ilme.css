@@ -218,7 +218,17 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 }
 @media (max-width: 1050px) {
   .site-header .topbar { min-height: 76px; gap: 0 20px; }
-  .site-header .topbar #home-navigation { flex: 0 0 100%; padding: 12px 0 22px; gap: 12px; max-height: calc(100dvh - 76px); overflow-y: auto; }
+  .site-header .topbar #home-navigation {
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 12px;
+    min-width: 0;
+    max-height: calc(100dvh - 76px);
+    padding: 12px 0 22px;
+    overflow-y: auto;
+  }
+  .site-header .topbar #home-navigation > * { flex: 0 0 auto; min-width: 0; }
   .site-header .topbar nav a, .nav-discover > summary { min-height: 46px; font-size: 15px; }
   .site-header .topbar .nav-main { gap: 3px; }
   .nav-discover-panel { padding: 20px 12px; gap: 24px; box-shadow: none; max-height: none; margin-block: 10px; }

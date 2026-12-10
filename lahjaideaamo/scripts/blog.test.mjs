@@ -200,6 +200,8 @@ test('article navigation keeps the same destinations as the finder and marks the
   }
   assert.match(siteHeader('/blog/esimerkki/'), /href="\/blog\/" aria-current="location"/);
   assert.match(siteHeader('/lahjaoppaat/'), /href="\/lahjaoppaat\/" aria-current="page"/);
+  assert.match(home, /class="rail-group nav-tools">[^\n]+href="\/tarjoukset\/">Tarjoukset<\/a>/);
+  assert.match(siteHeader('/tarjoukset/'), /href="\/tarjoukset\/" aria-current="page"/);
   assert.ok(blogPages([]).get('/blog/').body.includes(siteHeader('/blog/')));
 });
 

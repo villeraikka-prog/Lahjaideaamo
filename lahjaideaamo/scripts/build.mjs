@@ -13,6 +13,7 @@ import { blogPages } from './blog-pages.mjs';
 import { publicationPlan } from '../lib/blog-publication-gate.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
+import { fillPartnerOffers } from './partner-offers.mjs';
 import { fillGuideVisuals, fillGuideBodyVisuals, guideArticleImage, prioritizeGuidePicks } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 import { writeEventCatalog } from './event-catalog.mjs';
@@ -109,7 +110,7 @@ for (const slug of ['', ...guides]) {
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
   source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
   source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: guideArticleImage(slug), origin: origin.origin });
-  source = prioritizeGuidePicks(fillGuideFavorites(fillGiftOffers(source), slug));
+  source = prioritizeGuidePicks(fillGuideFavorites(fillPartnerOffers(fillGiftOffers(source), slug), slug));
   await writeFile(file, favoriteAssets(hostedHtml(source), slug).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 

@@ -470,6 +470,71 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .guide-campaign h3:first-child { margin-top: 0; }
 .guide-campaign .guide-campaign-date { color: var(--muted); font-size: .875rem; }
 .guide-campaign a.guide-cta { min-height: 48px; }
+.partner-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+}
+.partner-offer-grid > .partner-offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+.guide-main.offers-page .guide-content > section > h2:first-child { margin-top: 0; }
+.partner-offer-grid .partner-offer-card :is(h3, p) { margin: 0; }
+.partner-offer-grid .partner-offer-card .guide-campaign-date { margin-top: auto; }
+.partner-offer-kind {
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.partner-offer-kind span { margin-inline: 3px; }
+.partner-offer-grid:has(> .partner-offer-card) + .partner-offer-empty,
+.partner-offer-card + .partner-evergreen { display: none; }
+.guide-main .partner-offer-card a.guide-cta { display: block; text-align: center; }
+.guide-main .guide-content .partner-guide-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  text-align: center;
+}
+.partner-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.partner-code code {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: .95em;
+  font-weight: 700;
+}
+.partner-code button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent-deep);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.partner-code button:hover { background: var(--lavender); }
+.partner-code-feedback { flex-basis: 100%; color: var(--ink); font-size: .85rem; }
+@media (max-width: 600px) {
+  .guide-main .partner-offer-card a.guide-cta { width: 100%; }
+}
+
 .guide-partner-banner { width: min(100%, 300px); margin: 24px 0; }
 .guide-partner-banner img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .guide-partner-banner a { display: block; border-radius: 8px; }

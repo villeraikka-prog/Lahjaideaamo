@@ -448,6 +448,44 @@ const giftImageVariants = {
       ]
     ]
   },
+  "/opas-kukat-lahjaksi.webp": {
+    "src": "/responsive-opas-kukat-lahjaksi-640.webp",
+    "width": 960,
+    "height": 540,
+    "variants": [
+      [
+        320,
+        "/responsive-opas-kukat-lahjaksi-320.webp"
+      ],
+      [
+        640,
+        "/responsive-opas-kukat-lahjaksi-640.webp"
+      ],
+      [
+        960,
+        "/responsive-opas-kukat-lahjaksi-960.webp"
+      ]
+    ]
+  },
+  "/tuote-interflora-sesonkikimppu.webp": {
+    "src": "/responsive-tuote-interflora-sesonkikimppu-640.webp",
+    "width": 800,
+    "height": 800,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-interflora-sesonkikimppu-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-interflora-sesonkikimppu-640.webp"
+      ],
+      [
+        800,
+        "/responsive-tuote-interflora-sesonkikimppu-800.webp"
+      ]
+    ]
+  },
   "/tuote-qa-helsieni.webp": {
     "src": "/tuote-qa-helsieni-medium.webp",
     "width": 900,

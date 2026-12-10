@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {Miniflare, convertV4MiniflareOptions, Response as RuntimeResponse} from 'miniflare';
+import {fillPartnerOffers} from './partner-offers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const workerPath = path.join(root, 'worker/index.mjs');
@@ -135,39 +136,60 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
     }
   });
 
-  await t.test('the coffee and Panda cards expire on every form of their published routes', async () => {
-    const routes = [
-      {slug: 'lahja-kahvin-ystavalle', advert: '2140738503', expiry: '2027-01-08T00:00:00+02:00', content: 'id="maistelu"'},
-      {slug: 'joululahja-alle-50-euroa', advert: '2124503794', expiry: '2026-12-16T00:00:00+02:00', content: 'id="alle-30"'},
-      {slug: 'joululahja-tyokaverille', advert: '1977150719', expiry: '2026-12-16T00:00:00+02:00', content: 'id="tiimi"'}
-    ];
+  await t.test('the same campaign window applies on every placement of a partner offer', async () => {
+    const routes = {
+      'lahja-kahvin-ystavalle': ['id="maistelu"', ['kahvikaveri-caprisette-parallel']],
+      'joululahja-alle-50-euroa': ['id="alle-30"', ['panda-joulupaketti']],
+      'joululahja-tyokaverille': ['id="tiimi"', ['panda-joulupaketti']],
+      'herkkulahja-jouluksi': ['id="herkkukori"', ['panda-joulupaketti']],
+      'tarjoukset': ['id="ajankohtaiset"', ['nanso-yoasut-neuleet', 'kahvikaveri-caprisette-parallel', 'panda-joulupaketti', 'kahvikaveri-cfsale']]
+    };
+    const catalog = JSON.parse(readFileSync(path.join(root, 'content/partner-offers.json'), 'utf8'));
     const config = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'));
-    for (const {slug, advert, expiry, content} of routes) {
+    for (const [slug, [content, ids]] of Object.entries(routes)) {
       const canonical = '/' + slug + '/';
-      const html = readFileSync(path.join(root, slug, 'index.html'), 'utf8');
-      assert.ok(html.includes('data-expires-at="' + expiry + '"'), canonical);
+      const html = fillPartnerOffers(readFileSync(path.join(root, slug, 'index.html'), 'utf8'), slug);
       assert.ok(config.assets.run_worker_first.includes('/' + slug), canonical);
       assert.ok(config.assets.run_worker_first.includes(canonical + '*'), canonical);
-      for (const suffix of [canonical, '/' + slug, canonical + 'index.html', canonical + '?source=shared']) {
-        for (const [now, active] of [[Date.parse(expiry) - 1, true], [Date.parse(expiry), false]]) {
-          reset({now, html, conditionalAssets: true});
-          const response = await fetchGuide(suffix, {headers: {'if-none-match': '"original-asset"'}});
-          assert.equal(response.status, 200, suffix);
-          assertNoStore(response);
-          const body = await response.text();
-          assert.ok(body.includes(content), suffix);
-          assert.equal(body.includes('a=' + advert), active, suffix);
+      for (const id of ids) {
+        const {startsAt, expiresAt, lastDay} = catalog.find(offer => offer.id === id);
+        const start = Date.parse(startsAt);
+        const end = Date.parse(expiresAt);
+        const marker = 'data-partner-offer="' + id + '"';
+        assert.ok(html.includes('datetime="' + lastDay + '"'));
+        assert.ok(html.includes(marker));
+        for (const suffix of [canonical, '/' + slug, canonical + 'index.html', canonical + '?source=shared']) {
+          for (const [now, active] of [[start - 1, false], [start, true], [end - 1, true], [end, false]]) {
+            reset({now, html, conditionalAssets: true});
+            const response = await fetchGuide(suffix, {headers: {'if-none-match': '"original-asset"'}});
+            assert.equal(response.status, 200, suffix);
+            assertNoStore(response);
+            const body = await response.text();
+            assert.ok(body.includes(content), suffix);
+            assert.equal(body.includes(marker), active, suffix + id);
+            assert.equal(body.includes('epi2=' + id + '"') || body.includes('epi2=' + id + '&amp;'), active, suffix + id);
+            if (slug === 'herkkulahja-jouluksi') {
+              assert.ok(body.includes('epi2=panda-tehtaanmyymala"'));
+            }
+          }
         }
+      }
+      if (slug === 'tarjoukset') {
+        reset({now: Date.parse('2028-01-01T00:00:00+02:00'), html});
+        const empty = await (await fetchGuide(canonical)).text();
+        assert.doesNotMatch(empty, /data-partner-offer=|CFSALE|epi2=/);
+        assert.match(empty, /class="partner-offer-empty">Tällä hetkellä ei ole voimassa olevia etuja/);
       }
     }
   });
 
   await t.test('invalid expiry attributes and an invalid injected clock fail closed', async () => {
-    reset({html: offerHtml('not-a-date') + '<div data-expires-at="">invalid-empty</div>'});
+    reset({html: offerHtml('not-a-date') + '<div data-expires-at="">invalid-empty</div>' +
+      '<div data-starts-at="bad" data-expires-at="2099-01-01T00:00:00Z">invalid-start</div>'});
     let response = await fetchGuide();
     let body = await response.text();
     assertExpired(body);
-    assert.doesNotMatch(body, /invalid-empty/);
+    assert.doesNotMatch(body, /invalid-empty|invalid-start/);
     reset({now: Number.NaN});
     response = await fetchGuide();
     assertExpired(await response.text());

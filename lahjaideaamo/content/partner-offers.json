@@ -1,0 +1,65 @@
+[
+  {
+    "id": "kahvikaveri-caprisette-parallel",
+    "shop": "KahviKaveri",
+    "label": "Kampanja",
+    "title": "Valitut Caprisette- ja Parallel-kahvit −50 %",
+    "description": "Valitse kaksi eri paahtoa samalle keittotavalle ja pakkaa ne yhteiseen maisteluun.",
+    "action": "Katso kampanjakahvit",
+    "trackingUrl": "https://on.kahvikaveri.fi/t/t?a=2140738503&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-12-07T01:00:00+02:00",
+    "expiresAt": "2027-01-08T00:00:00+02:00",
+    "lastDay": "2027-01-07"
+  },
+  {
+    "id": "panda-joulupaketti",
+    "shop": "Panda",
+    "label": "Kausituote",
+    "title": "Pandan joulupaketti",
+    "description": "Suklaata ja lakritsia yhteiseen kahvipöytään tai joulukylään vietäväksi.",
+    "price": "24,95 €",
+    "action": "Katso joulupaketti",
+    "trackingUrl": "https://do.pandatehtaanmyymala.fi/t/t?a=2124503794&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-10-26T01:00:00+02:00",
+    "expiresAt": "2026-12-16T00:00:00+02:00",
+    "lastDay": "2026-12-15",
+    "image": {
+      "src": "/tuote-panda-joulupaketti.png",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Pandan joulupaketin suklaa- ja lakritsivalikoima"
+    },
+    "placements": {
+      "joululahja-tyokaverille": {
+        "title": "Pandan joulupaketti yhteiseen kahvipöytään",
+        "description": "Vie tiimin kahvipöytään jouluinen suklaa- ja lakritsipaketti ja kirjoita mukaan koko porukalle osoitettu joulutervehdys.",
+        "trackingUrl": "https://do.pandatehtaanmyymala.fi/t/t?a=1977150719&as=2135692721&t=2&tk=1&url=www.pandatehtaanmyymala.fi/products/joulupaketti"
+      }
+    }
+  },
+  {
+    "id": "nanso-yoasut-neuleet",
+    "shop": "Nanso",
+    "label": "Kampanja",
+    "title": "Yöasut ja neuleet −25 %",
+    "description": "Pehmeä lahja saajalle, jonka koon ja mieluisan materiaalin tunnet.",
+    "action": "Katso kampanjavalikoima",
+    "trackingUrl": "https://pin.nanso.com/t/t?a=2124517396&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-12-09T01:00:00+02:00",
+    "expiresAt": "2026-12-14T00:00:00+02:00",
+    "lastDay": "2026-12-13"
+  },
+  {
+    "id": "kahvikaveri-cfsale",
+    "shop": "KahviKaveri",
+    "label": "Tarjouskoodi",
+    "title": "5 € alennusta vähintään 100 € ostoksesta",
+    "description": "Syötä koodi ostoskorissa.",
+    "action": "Siirry KahviKaverille",
+    "code": "CFSALE",
+    "trackingUrl": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&url=www.kahvikaveri.fi",
+    "startsAt": "2025-10-21T01:00:00+03:00",
+    "expiresAt": "2028-01-01T00:00:00+02:00",
+    "lastDay": "2027-12-31"
+  }
+]
