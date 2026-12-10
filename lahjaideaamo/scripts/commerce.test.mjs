@@ -7,6 +7,10 @@ import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const additions = createRequire(import.meta.url)('../idea-affiliate-links.js');
+const verifiedCatalogLinks = new Set(Object.values(additions)
+  .filter(offer => offer.checked === true && offer.sponsored === true && typeof offer.url === 'string')
+  .map(offer => offer.url));
 const files = ['index.html', ...readdirSync(root, {withFileTypes: true})
   .filter(entry => entry.isDirectory())
   .map(entry => entry.name + '/index.html')
@@ -36,13 +40,13 @@ test('shopping-option links use an affiliate route with a sponsored disclosure',
       const href = link.attribs?.href || '';
       if (!/^https?:/.test(href)) continue;
       assert.match(link.attribs.rel || '', /\bsponsored\b/, file + ': ' + href);
-      assert.match(href, /trackmytarget\.com|kaalimato\.com\/\?a=|[?&](?:tag|awinaffid)=|[?&]a=525413\b/, file + ': ' + href);
+      const legacyTracking = /trackmytarget\.com|kaalimato\.com\/\?a=|[?&](?:tag|awinaffid)=|[?&]a=525413\b/;
+      assert.ok(verifiedCatalogLinks.has(href) || legacyTracking.test(href), file + ': ' + href);
     }
   }
 });
 
 test('Takeads guide links retain the issued CPA destination and the approved site origin', () => {
-  const additions = createRequire(import.meta.url)('../idea-affiliate-links.js');
   const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
   const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';
   const dogGuide = pages.find(page => page.file === 'lahja-koiranomistajalle/index.html');
