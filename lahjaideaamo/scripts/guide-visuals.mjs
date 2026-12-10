@@ -5,7 +5,7 @@ const bodyVisuals = new Map([
   ['lahja-kahdelle', {
     anchor: 'kotileffailta', src: '/lehti-ilta.webp', width: 1200, height: 600,
     alt: 'Kotiteatterin kaksipuolisessa kutsulipussa on komedia ja seikkailu.',
-    href: '/blog/koti-ilta-lahjaksi/', label: 'Poimi valmis kutsu yhteiseen koti-iltaan'
+    href: '/blog/koti-ilta-lahjaksi/#kotileffailta', label: 'Tee kotileffailtaan kaksipuolinen lippu'
   }],
   ['joululahja-teinille', {
     anchor: '17-vuotiaalle', src: '/lehti-yllatyslippu.webp', width: 1138, height: 727,
