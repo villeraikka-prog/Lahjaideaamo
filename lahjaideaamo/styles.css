@@ -72,7 +72,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .finder-section { scroll-margin-top: 12px; }
 .home-hero { width: min(1240px, calc(100% - 32px)); margin-inline: auto; }
-.home-landscape { display: block; width: 100%; height: clamp(165px, 30vh, 330px); object-fit: cover; object-position: 51% 56%; border-radius: var(--radius-photo); }
 .finder-layout { width: min(1040px, 100%); margin: auto; text-align: center; padding-top: var(--space-4); }
 .finder-layout h1 { margin: 0; font: 400 clamp(38px, 4.7vw, 66px)/1 var(--display); letter-spacing: -.032em; text-wrap: balance; }
 .finder-layout h1 em { color: var(--accent); font-weight: inherit; }
@@ -275,7 +274,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-header { border-bottom-color: var(--line); }
 @media (min-width: 800px) {
   .home-hero { display: grid; grid-template-columns: 1fr 1.12fr; grid-template-areas: "copy image" "form form"; }
-  .home-landscape { grid-area: image; height: 100%; max-height: 340px; min-height: 232px; border-radius: 0 10px 0 0; }
   .finder-copy { grid-area: copy; display: flex; flex-direction: column; justify-content: center;
     align-items: flex-start; padding: clamp(24px, 3.4vw, 48px); text-align: left;
     background: #4a2d37; border-radius: 10px 0 0 0; color: #fff7ec; }
@@ -394,7 +392,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .site-header .topbar { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 9px; }
   .site-header .topbar nav a { font-size: 12px; }
   .home-hero { width: calc(100% - 26px); }
-  .home-landscape { height: clamp(119px, 22svh, 190px); }
   .finder-fields { grid-template-columns: 1fr; gap: 5px; }
   .finder-field select { min-height: 46px; }
   .finder-layout { padding-top: 13px; }
@@ -484,6 +481,26 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   margin: 0;
 }
 .guide-main.offers-page .guide-content > section > h2:first-child { margin-top: 0; }
+.partner-offer-highlights:not(:empty) { margin-top: 14px; }
+.partner-offer-highlight {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  width: fit-content;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: .875rem;
+  text-decoration: none;
+}
+.partner-offer-highlight:not(:first-child) { display: none; }
+.partner-offer-highlight:hover { color: var(--accent); text-decoration: underline; }
+.partner-offer-highlight-shop { display: block; color: var(--muted); font-size: .75rem; line-height: 1.4; }
 .partner-offer-grid .partner-offer-card :is(h3, p) { margin: 0; }
 .partner-offer-grid .partner-offer-card .guide-campaign-date { margin-top: auto; }
 .partner-offer-kind {

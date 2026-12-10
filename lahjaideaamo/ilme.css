@@ -73,17 +73,20 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .finder-budget-help { grid-column: 1 / -1; flex-basis: 100%; margin: 0; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
 .home-page main { width: 100%; max-width: none; margin: 0; padding: 0; }
 .home-page .finder-section { padding-top: 40px; }
-.home-page .home-hero { position: relative; display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); grid-template-areas: 'copy image' 'form image' 'shortcuts image'; gap: 18px 48px; padding: 0; margin: 0; border: 0; align-items: center; }
+.home-page .home-hero { position: relative; display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); grid-template-areas: 'copy feature' 'form feature' 'shortcuts feature'; gap: 12px 48px; padding: 0; margin: 0; border: 0; align-items: start; }
 .home-page .finder-layout { display: contents; }
-.home-page .finder-copy { grid-area: copy; display: block; padding: 20px 0 25px; background: transparent; border-radius: 0; color: var(--ink); text-align: left; }
+.home-page .finder-copy { grid-area: copy; display: block; padding: 0; background: transparent; border-radius: 0; color: var(--ink); text-align: left; }
 .home-page .finder-copy h1 { max-width: 10ch; margin: 0; color: var(--ink); font: 600 clamp(54px, 5.3vw, 78px)/1.07 var(--display); letter-spacing: -.065em; text-wrap: initial; }
-.home-page .finder-copy .finder-intro { max-width: 42ch; margin: 24px 0 16px; color: var(--muted); font-size: clamp(16px, 1.35vw, 18px); line-height: 1.7; }
-.hero-image { grid-area: image; position: relative; align-self: stretch; min-width: 0; border-radius: 24px; background: #d7d9ec; overflow: hidden; }
-.home-page .home-landscape { position: static; width: 100%; height: 100%; min-height: 0; max-height: none; aspect-ratio: 4/3; object-fit: cover; object-position: center; border: 0; border-radius: 0; box-shadow: none; }
-.hero-image:focus-visible { outline-offset: 5px; }
-.hero-image:hover .hero-image-note { background: white; text-decoration: underline; }
-.hero-image-note { position: absolute; bottom: 20px; right: 20px; padding: 9px 16px; border-radius: 25px; color: var(--ink); background: #ffffffeb; font-size: 12px; font-weight: 700; }
-.home-page #gift-form { grid-area: form; margin: 0; padding: 25px 28px 17px; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-panel); background: var(--surface); }
+.home-page .finder-copy .finder-intro { max-width: 42ch; margin: 10px 0 0; color: var(--muted); font-size: clamp(16px, 1.35vw, 18px); line-height: 1.7; }
+.home-feature { grid-area: feature; display: block; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--surface); text-decoration: none; }
+.home-feature:focus-visible { outline-offset: 5px; }
+.home-feature:hover h2 { color: var(--accent); text-decoration: underline; }
+.home-feature > img { display: block; width: 100%; height: auto; aspect-ratio: 2.05; object-fit: cover; object-position: center 54%; }
+.home-feature-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 20px 24px; }
+.home-feature-copy h2 { margin: 0; font: 650 clamp(20px, 2.1vw, 30px)/1.17 var(--display); letter-spacing: -.04em; }
+.home-feature-copy p { grid-column: 1; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.home-feature-arrow { grid-area: 1 / 2 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--accent); background: var(--lavender); font-size: 20px; }
+.home-page #gift-form { grid-area: form; margin: 0; padding: 18px 22px 10px; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-panel); background: var(--surface); }
 .home-page .finder-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 14px; }
 .home-page .finder-field { display: grid; gap: 7px; min-width: 0; }
 .home-page .finder-field > span { position: static; color: var(--ink); font-size: 13px; font-weight: 650; }
@@ -92,7 +95,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .finder-field select:focus-visible, .home-page .finder-type select:focus-visible { border-color: var(--accent); outline: 3px solid #3949d840; outline-offset: 2px; }
 .home-page .finder-submit { grid-column: auto; min-height: 55px; width: 100%; margin: 0; gap: 9px; padding: 12px 14px; font-size: 15px; }
 .finder-submit svg { flex: 0 0 auto; width: 19px; height: 19px; }
-.home-page .finder-options { margin-top: 12px; border: 0; }
+.home-page .finder-options { margin-top: 3px; border: 0; }
 .home-page .finder-options summary { display: flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; color: var(--muted); font-size: 13px; font-weight: 600; list-style: none; }
 .home-page .finder-options summary::-webkit-details-marker { display: none; }
 .home-page .finder-options summary::before { content: '+'; font-size: 19px; font-weight: 400; }
@@ -101,11 +104,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .finder-type { display: grid; min-width: 240px; gap: 7px; font-size: 14px; font-weight: 600; }
 .home-page .today-option { display: flex; align-items: center; gap: 10px; min-height: 55px; color: var(--ink); font-size: 14px; }
 .home-page .today-option input { width: 18px; height: 18px; accent-color: var(--accent); }
-.home-page .home-shortcuts { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 9px; padding: 20px 0 0; margin-block: 0; border: 0; }
-.home-page .home-shortcuts { grid-area: shortcuts; padding-block: 0; }
+.home-page .home-shortcuts { grid-area: shortcuts; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; padding: 0; margin: 0; border: 0; }
 .home-page .home-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; gap: 7px; border: 1px solid var(--line); border-radius: 24px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; box-shadow: none; }
 .home-page .home-shortcuts a:hover { color: var(--accent); border-color: var(--accent); }
 .home-page .home-shortcuts #seasonal-guide { background: var(--lavender); border-color: var(--lavender); }
+.home-discovery-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 
 /* Keep a gift's details and main action visible together. */
 .home-page .results { padding-top: 52px; }
@@ -208,8 +211,10 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .site-header .topbar #home-navigation { gap: 10px; }
   .site-header .topbar nav a, .nav-discover > summary { padding-inline: 9px; font-size: 12px; }
   .nav-main { gap: 2px; }
-  .home-page .home-hero { gap: 28px 36px; }
+  .home-page .home-hero { column-gap: 36px; }
   .home-page .finder-copy h1 { font-size: clamp(52px, 5.8vw, 70px); }
+  .home-page .finder-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); }
+  .home-page .finder-field select { padding-inline: 11px 26px; background-position: right 9px center; }
   .home-page #idea-results { gap: 16px; }
   .home-page .result-card .result-copy { padding: 18px 16px 0; }
   .home-page .result-card .result-story { padding-inline: 16px; }
@@ -239,7 +244,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .home-page .home-hero { column-gap: 28px; }
   .home-page .finder-copy h1 { font-size: 57px; }
   .home-page .finder-copy .finder-intro { font-size: 15px; }
-  .home-page .finder-fields { grid-template-columns: 1fr 1fr; }
   .home-page #idea-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .home-page .result-card h3 { font-size: 22px; }
   .home-page .result-card .result-story p { font-size: 16px; }
@@ -252,17 +256,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .site-header .home-wordmark { font-size: 23px; }
   .home-wordmark .brand-symbol { width: 27px; height: 30px; }
   .home-page .finder-section { padding-top: 26px; }
-  .home-page .home-hero { grid-template-columns: 1fr 1fr; gap: 22px; }
-  .home-page .finder-copy { padding-block: 0; }
   .home-page .finder-copy h1 { font-size: 44px; }
-  .home-page .finder-copy .finder-intro { margin-top: 18px; font-size: 14px; }
-  .hero-image { border-radius: 18px; }
-  .hero-image-note { bottom: 12px; right: 12px; font-size: 10px; padding: 7px 10px; }
-  .home-page #gift-form { padding: 22px 20px 13px; }
+  .home-page .finder-copy .finder-intro { font-size: 14px; }
   .home-page .finder-fields { gap: 14px 12px; }
   .home-page .finder-field select, .home-page .finder-type select { font-size: 16px; }
   .home-page .finder-submit { font-size: 14px; }
-  .home-page .home-shortcuts { gap: 8px; }
   .home-page .home-shortcuts a { font-size: 12px; padding-inline: 12px; }
   .home-page .results { padding-top: 40px; }
   .home-page .results-heading h2 { font-size: 30px; }
@@ -289,22 +287,32 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .footer-bottom { gap: 4px 20px; margin-top: 0; padding-block: 20px; }
   .footer-bottom > span { flex-basis: 100%; margin-bottom: 8px; }
 }
+@media (max-width: 980px) {
+  .home-page .home-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'form' 'feature' 'shortcuts'; gap: 12px; }
+  .home-page .finder-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, .7fr); }
+  .home-page .finder-field select { padding-inline: 12px 30px; background-position: right 10px center; }
+  .home-page .finder-submit { grid-column: 1 / -1; }
+  .home-feature { display: grid; grid-template-columns: minmax(130px, 32%) minmax(0, 1fr); }
+  .home-feature > img { height: 100%; aspect-ratio: 1.7; }
+}
 @media (max-width: 600px) {
-  .home-page .home-hero { grid-template-columns: 1fr; grid-template-areas: 'copy' 'form' 'shortcuts' 'image'; gap: 14px; }
+  .home-page .home-hero { gap: 10px; }
   .home-page .finder-copy h1 { max-width: none; font-size: clamp(34px, 10vw, 52px); line-height: 1.08; letter-spacing: -.05em; }
-  .home-page .finder-copy .finder-intro { max-width: 40ch; margin-block: 8px 0; font-size: 15px; }
-  .home-page .home-landscape { height: auto; max-height: 310px; aspect-ratio: 4/3; object-fit: cover; }
-  .hero-image-note { font-size: 11px; }
-  .home-page #gift-form { padding: 14px 14px 5px; }
+  .home-page .finder-copy .finder-intro { max-width: 40ch; margin-top: 6px; font-size: 15px; line-height: 1.45; }
+  .home-feature { grid-template-columns: 96px minmax(0, 1fr); border-radius: 16px; }
+  .home-feature > img { aspect-ratio: 1; object-position: 57% center; }
+  .home-feature-copy { gap: 4px 6px; padding: 10px 11px; }
+  .home-feature-copy h2 { font-size: 17px; }
+  .home-feature-copy p { font-size: 12px; line-height: 1.33; }
+  .home-feature-arrow { width: 27px; height: 27px; font-size: 15px; }
+  .home-page #gift-form { padding: 12px 12px 3px; }
   .home-page .finder-field > span { font-size: 12px; }
-  .home-page .finder-field select { min-height: 52px; padding-left: 12px; padding-right: 30px; background-position: right 10px center; font-size: 16px; }
-  .home-page .finder-fields { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px 10px; }
-  .home-page .finder-field:nth-child(1) { grid-column: 1 / -1; }
-  .home-page .finder-field:nth-child(2), .home-page .finder-field:nth-child(3) { grid-row: auto; grid-column: auto; }
-  .home-page .finder-submit { grid-column: 1 / -1; min-height: 52px; font-size: 15px; margin-top: 2px; }
+  .home-page .finder-field select { min-height: 52px; padding-right: 25px; background-position: right 7px center; }
+  .home-page .finder-fields { grid-template-columns: minmax(0, 1.91fr) minmax(0, 1fr); gap: 8px; }
+  .home-page .finder-submit { min-height: 48px; font-size: 15px; }
   .home-page .finder-options summary { font-size: 12px; }
   .home-page .finder-extra { gap: 10px; }
-  .home-page .finder-type { min-width: 0; width: 100%; }
+  .home-page .finder-extra .finder-field, .home-page .finder-type { min-width: 0; width: 100%; }
   .home-page .today-option { min-height: 44px; font-size: 13px; }
   .home-page .results-heading { align-items: start; gap: 5px; }
   .home-page .results-heading h2 { max-width: 16ch; font-size: 28px; }
@@ -347,11 +355,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 /* Keep the primary action visible on shorter desktop screens. */
 @media (min-width: 1051px) {
   .home-page .finder-section { padding-top: 32px; }
-  .home-page .home-hero { row-gap: 16px; }
-  .home-page .finder-copy { padding-block: 0; }
   .home-page .finder-copy h1 { max-width: none; font-size: clamp(46px, 4.6vw, 68px); letter-spacing: -.055em; }
-  .home-page .hero-image { min-height: 100%; }
-  .home-page #gift-form { padding: 20px 24px 12px; }
 }
 @media (max-width: 1050px) {
   .home-page .finder-field select, .home-page .finder-type select { font-size: 16px; }
@@ -361,7 +365,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .site-header .home-wordmark { font-size: 20px; gap: 6px; }
   .site-header .topbar #home-navigation { max-height: calc(100dvh - 64px); }
   .home-page .finder-section { padding-top: 16px; }
-  .home-page .home-shortcuts { padding-top: 0; }
   .nav-favorites .favorites-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nav-favorites :is(a,button) { min-width: 44px; padding: 5px 8px; gap: 4px; }
 }

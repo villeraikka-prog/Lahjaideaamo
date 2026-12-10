@@ -439,12 +439,14 @@ test('maximum-budget results start at the highest eligible prices in the selecte
   }
 });
 
-test('the default maximum opens with the closest prices and shuffle advances to other gifts', async () => {
+test('the unfiltered opening shows a product, an experience and a handmade gift, then shuffles to other gifts', async () => {
   const page = boot();
   const expected = page.finder().matchingIds;
-  const price = id => page.idea(id).budgetCeiling;
   const first = page.state().lastSelection;
-  assert.deepEqual(first.map(price), expected.map(price).sort((a, b) => b - a).slice(0, first.length));
+  assert.deepEqual(first, ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'koti-popcornmaistelu']);
+  assert.deepEqual(first.slice(0, 3).map(id => page.idea(id).types[0]), ['esine', 'elamys', 'itse']);
+  assert.equal(new Set(page.finder().merchants).size, first.length);
+  assert.ok(first.every(id => page.idea(id).budgetCeiling <= 35));
   const seen = new Set();
   for (let click = 0; click < 3; click++) {
     const ids = page.state().lastSelection.slice(0, 3);

@@ -152,10 +152,12 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
       assert.ok(config.assets.run_worker_first.includes('/' + slug), canonical);
       assert.ok(config.assets.run_worker_first.includes(canonical + '*'), canonical);
       for (const id of ids) {
-        const {startsAt, expiresAt, lastDay} = catalog.find(offer => offer.id === id);
+        const {startsAt, expiresAt, lastDay, title, price, code} = catalog.find(offer => offer.id === id);
         const start = Date.parse(startsAt);
         const end = Date.parse(expiresAt);
         const marker = 'data-partner-offer="' + id + '"';
+        const highlight = 'class="partner-offer-highlight" href="#' + id + '"';
+        const hasHighlight = slug === 'tarjoukset' && Boolean(price || code || /\d\s*%/.test(title));
         assert.ok(html.includes('datetime="' + lastDay + '"'));
         assert.ok(html.includes(marker));
         for (const suffix of [canonical, '/' + slug, canonical + 'index.html', canonical + '?source=shared']) {
@@ -168,6 +170,7 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
             assert.ok(body.includes(content), suffix);
             assert.equal(body.includes(marker), active, suffix + id);
             assert.equal(body.includes('epi2=' + id + '"') || body.includes('epi2=' + id + '&amp;'), active, suffix + id);
+            assert.equal(body.includes(highlight), active && hasHighlight, suffix + id);
             if (slug === 'herkkulahja-jouluksi') {
               assert.ok(body.includes('epi2=panda-tehtaanmyymala"'));
             }

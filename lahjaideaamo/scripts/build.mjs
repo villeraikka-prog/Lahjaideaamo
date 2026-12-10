@@ -98,9 +98,13 @@ for (const slug of ['', ...guides]) {
     const month = Number(new Intl.DateTimeFormat('en', {month: 'numeric', timeZone: 'Europe/Helsinki'}).format());
     if (month >= 5 && month <= 9) {
       source = source.replace(/<!-- home-feature:start -->[\s\S]*?<!-- home-feature:end -->/, `
-        <a class="hero-image" href="/retkeilijalle/">
-          <img class="home-landscape" src="/kortti-rantapolku.webp" srcset="/kortti-rantapolku-small.webp 320w, /kortti-rantapolku.webp 506w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1050px) 46vw, 625px" width="506" height="506" alt="" fetchpriority="high" decoding="async">
-          <span class="hero-image-note">Lahja retkeilijälle <span aria-hidden="true">↗</span></span>
+        <a class="home-feature" href="/retkeilijalle/">
+          <img src="/kortti-rantapolku.webp" srcset="/kortti-rantapolku-small.webp 320w, /kortti-rantapolku.webp 506w" sizes="(max-width: 600px) 96px, (max-width: 980px) 32vw, 625px" width="506" height="506" alt="" fetchpriority="high" decoding="async">
+          <div class="home-feature-copy">
+            <h2>Retkipäivä eväineen</h2>
+            <p>Valitse reitti, pakkaa eväät ja kutsu hänet yhteiselle retkelle.</p>
+            <span class="home-feature-arrow" aria-hidden="true">→</span>
+          </div>
         </a>`.trim());
     }
     for (const [name, options] of Object.entries(finderOptions)) {

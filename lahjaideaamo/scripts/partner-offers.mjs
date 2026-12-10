@@ -89,6 +89,12 @@ function offerCard(offer, slug, {listing = false, photo = false} = {}) {
 export function fillPartnerOffers(html, slug) {
   const filled = html
     .replace('<!-- partner-offer-list -->', () => offers.map(offer => offerCard(offer, slug, {listing: true})).join('\n'))
+    .replace('<!-- partner-offer-highlights -->', () => offers
+      .filter(({title, price, code}) => price || code || /\d\s*%/.test(title))
+      .map(({id, shop, title, price, startsAt, expiresAt}) => {
+        const label = (title + (price ? ', ' + price : '')).replace(/(\d)\s+([%€])/g, '$1\u00a0$2');
+        return `<a class="partner-offer-highlight" href="#${id}" data-starts-at="${startsAt}" data-expires-at="${expiresAt}"><span><span class="partner-offer-highlight-shop">${escape(shop)}</span><strong>${escape(label)}</strong></span><span aria-hidden="true">↓</span></a>`;
+      }).join(''))
     .replace(/<!-- partner-offer: ([\w-]+)( photo)? -->/g, (_, id, photo) => {
       const offer = byId.get(id);
       if (!offer) throw new Error('Unknown partner offer: ' + id);

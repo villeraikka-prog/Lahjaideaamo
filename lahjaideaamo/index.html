@@ -46,8 +46,8 @@
       <div class="home-hero">
         <div class="finder-layout">
           <div class="finder-copy">
-          <h1 id="hero-title">Mitä hänelle lahjaksi?</h1>
-          <p class="finder-intro">Poimi lahja saajan, kiinnostusten ja budjetin mukaan.</p>
+            <h1 id="hero-title">Mitä hänelle lahjaksi?</h1>
+            <p class="finder-intro">Valitse saaja ja budjetti. Saat ideoita tavaroista yhteisiin hetkiin.</p>
           </div>
           <form id="gift-form" aria-label="Lahjavalitsin" hidden>
             <div class="finder-fields">
@@ -69,7 +69,7 @@
                   <option value="300">300 €</option>
                 </select>
               </label>
-              <button class="button button-primary finder-submit" type="submit" aria-controls="tulokset"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Löydä lahjaideat</button>
+              <button class="button button-primary finder-submit" type="submit" aria-controls="tulokset"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Näytä lahjaideat</button>
             </div>
             <details class="finder-options">
               <summary>Tarkemmat rajaukset</summary>
@@ -101,17 +101,20 @@
           </form>
           <noscript><p><a href="lahjaoppaat/">Selaa lahjaoppaita</a></p></noscript>
         </div>
-        <nav class="home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
-          <a href="/lahjaoppaat/">Selaa lahjaoppaita</a>
-          <a href="/lahja-teinille/">Lahja 13–17-vuotiaalle</a>
-          <a href="/lahja-alle-20-euroa/">Alle 20 €</a>
-          <a href="/viime-hetken-lahja/">Joululahja tänään</a>
-          <a id="seasonal-guide" href="/joululahjaideat/" hidden>Joululahjat</a>
-        </nav>
-        <!-- home-feature:start --><a class="hero-image" href="/lahja-kahdelle/">
-          <img class="home-landscape" src="/retkikahvit.webp" srcset="/retkikahvit-small.webp 440w, /retkikahvit.webp 640w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1050px) 46vw, 625px" width="640" height="318" alt="" fetchpriority="high" decoding="async">
-          <span class="hero-image-note">Lahja kahdelle <span aria-hidden="true">↗</span></span>
+        <!-- home-feature:start --><a class="home-feature" href="/retkeilijalle/#kahvi-ja-suklaa">
+          <img src="/retkikahvit.webp" srcset="/retkikahvit-small.webp 440w, /retkikahvit.webp 640w" sizes="(max-width: 600px) 96px, (max-width: 980px) 32vw, 625px" width="640" height="318" alt="" fetchpriority="high" decoding="async">
+          <div class="home-feature-copy">
+            <h2>Retkikahvit kahdelle</h2>
+            <p>Pakkaa kahvit ja pullat reppuun. Vie hänet yhteiselle retkelle.</p>
+            <span class="home-feature-arrow" aria-hidden="true">→</span>
+          </div>
         </a><!-- home-feature:end -->
+        <nav class="home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
+          <a href="/viime-hetken-lahja/">Lahja tänään</a>
+          <a id="default-guide" href="/lahjaoppaat/">Selaa lahjaoppaita</a>
+          <a id="seasonal-guide" href="/joululahjaideat/" hidden>Joululahjat</a>
+          <a href="/lahja-alle-20-euroa/">Alle 20 €</a>
+        </nav>
       </div>
     </section>
 
@@ -158,7 +161,7 @@
     </div>
 
     <section class="wrap home-discovery" aria-labelledby="discovery-title">
-      <div class="home-section-heading"><div><h2 id="discovery-title">Mikä saa hänet innostumaan?</h2><p>Se hyvä idea löytyy usein jostain tutusta.</p></div><a class="text-link" href="/lahjaoppaat/">Selaa kaikkia oppaita</a></div>
+      <div class="home-section-heading"><div><h2 id="discovery-title">Mikä saa hänet innostumaan?</h2><p>Se hyvä idea löytyy usein jostain tutusta.</p></div><div class="home-discovery-links"><a class="text-link" href="/lahja-teinille/">Lahja 13–17-vuotiaalle</a><a class="text-link" href="/lahjaoppaat/">Selaa kaikkia oppaita</a></div></div>
       <div class="discovery-grid">
         <a class="discovery-card" href="/lahja-kahvin-ystavalle/"><div class="discovery-photo"><img src="/kortti-kuppi.webp" srcset="/kortti-kuppi-small.webp 320w, /kortti-kuppi.webp 412w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="412" height="412" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Kahvihetkien ystävälle</strong><span>Pieni tauko, suuri ilo.</span></span></a>
         <a class="discovery-card" href="/retkeilijalle/"><div class="discovery-photo"><img src="/kortti-rantapolku.webp" srcset="/kortti-rantapolku-small.webp 320w, /kortti-rantapolku.webp 506w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="506" height="506" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Luontoon kaipaavalle</strong><span>Uusia yhteisiä polkuja.</span></span></a>

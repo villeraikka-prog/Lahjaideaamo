@@ -696,6 +696,7 @@
   const storageKey = 'lahjaideaamo.suosikit.v1';
   const sharedFavorites = window.LahjaFavorites;
   const categoryLimit = 3;
+  const starterGiftIds = ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'koti-popcornmaistelu'];
   const query = new URLSearchParams(location.search);
   let renderedSearch = location.search;
   let selection;
@@ -1715,7 +1716,13 @@
       alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);
     } else {
       const discovered = discoveryOrder(other, higherMaximum ? 0 : rotation, recipient, budgetMode);
-      alternatives = higherMaximum ? rotateIdeas(closestFirst(discovered), rotation) : discovered;
+      alternatives = closestFirst(discovered);
+      // The unfiltered 35-euro opening shows the range of gifts before a specific search.
+      if (budgetMode === 'max' && budget === 35 && !recipient && !today && !type) {
+        const starters = starterGiftIds.map(id => alternatives.find(idea => idea.id === id)).filter(Boolean);
+        alternatives = [...starters, ...alternatives.filter(idea => !starters.includes(idea))];
+      }
+      if (higherMaximum) alternatives = rotateIdeas(alternatives, rotation);
     }
     const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today, !higherMaximum);
     const surprise = hasCategory
@@ -1839,6 +1846,8 @@
     document.querySelector('#gift-budget-label').textContent = budgetMode === 'max' ? 'Enintään' : 'Hintaluokka';
   }
 
+  const compactFinder = window.matchMedia('(max-width: 600px)');
+
   function updateFilters(reason = 'filter') {
     const budgetMode = form.elements.budgetMode.value === 'band' ? 'band' : 'max';
     syncBudgetControl(budgetMode);
@@ -1850,6 +1859,7 @@
     };
     rotation = 0;
     expandedCount = 0;
+    if (compactFinder.matches && selection.interest !== 'yllata') extraFilters.open = true;
     showTypeCounts();
     render(reason === 'recovery' ? 'recovery' : 'filter');
     const url = selectionUrl();
@@ -1961,8 +1971,9 @@
     copyContent(url.href, copyFavorites, 'Listan linkki kopioitu', favoritesStatus, favoritesFallback, favoritesLink);
   });
   const season = new Date();
-  document.querySelector('#seasonal-guide').hidden =
-    !(season.getMonth() === 10 || (season.getMonth() === 11 && season.getDate() <= 24));
+  const christmas = season.getMonth() === 10 || (season.getMonth() === 11 && season.getDate() <= 24);
+  document.querySelector('#seasonal-guide').hidden = !christmas;
+  document.querySelector('#default-guide').hidden = christmas;
 
   function restoreFinderFromUrl(initial = false) {
     const params = new URLSearchParams(location.search);
@@ -1992,7 +2003,8 @@
     favoritesOpened = location.hash === '#suosikit';
     renderFavorites();
     render(initial ? 'load' : 'history');
-    extraFilters.open = selection.today || Boolean(selection.type) || budgetMode === 'band';
+    extraFilters.open = selection.today || Boolean(selection.type) || budgetMode === 'band'
+      || (compactFinder.matches && interest !== 'yllata');
     showTypeCounts();
     for (const button of document.querySelectorAll('[data-filter]')) {
       button.setAttribute('aria-pressed', String(form.elements[button.dataset.filter]?.value === button.value));
@@ -2012,6 +2024,27 @@
   window.addEventListener('popstate', restoreHistoryState);
   window.addEventListener('hashchange', restoreHistoryState);
   restoreFinderFromUrl(true);
+  const interestControl = form.elements.interest;
+  const interestField = interestControl.closest('label');
+  if (interestField) {
+    const budgetField = form.elements.budget.closest('label');
+    const advancedFields = extraFilters.querySelector('.finder-extra');
+    const summary = extraFilters.querySelector('summary');
+    function placeInterestField() {
+      const hadFocus = document.activeElement === interestControl;
+      if (compactFinder.matches) {
+        if (hadFocus || interestControl.value !== 'yllata') extraFilters.open = true;
+        advancedFields.prepend(interestField);
+        summary.textContent = 'Kiinnostus ja muut rajaukset';
+      } else {
+        budgetField.before(interestField);
+        summary.textContent = 'Tarkemmat rajaukset';
+      }
+      if (hadFocus) interestControl.focus({preventScroll: true});
+    }
+    compactFinder.addEventListener('change', placeInterestField);
+    placeInterestField();
+  }
   form.hidden = false;
   results.hidden = false;
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());

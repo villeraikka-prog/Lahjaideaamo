@@ -1,5 +1,5 @@
 (() => {
-  const cards = [...document.querySelectorAll('[data-partner-offer]')];
+  const cards = [...document.querySelectorAll('[data-partner-offer], .partner-offer-highlight')];
   let expiryTimer;
   function refreshOffers() {
     clearTimeout(expiryTimer);
