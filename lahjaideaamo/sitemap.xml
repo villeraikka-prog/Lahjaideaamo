@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lahjaideaamo.fi/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahjaoppaat/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahja-lapselle/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahjaoppaat/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-lapselle/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-7-vuotiaalle/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-10-vuotiaalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-teinille/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-tyttoystavalle/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-poikaystavalle/</loc><lastmod>2026-12-09</lastmod></url>
@@ -17,6 +19,7 @@
   <url><loc>https://lahjaideaamo.fi/joululahjaideat/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-ihmiselle-jolla-on-kaikkea/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/viime-hetken-lahja/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-tanaan/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/joululahja-alle-20-euroa/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/pikkujoululahja/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/aineeton-joululahja/</loc><lastmod>2026-12-09</lastmod></url>
@@ -24,10 +27,10 @@
   <url><loc>https://lahjaideaamo.fi/joululahja-isovanhemmille/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-kahvin-ystavalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/tupaantuliaislahja/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/syntymapaivalahja-aikuiselle/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/syntymapaivalahja-aikuiselle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-lautapelaajalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/joululahja-teinille/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/joululahja-alle-50-euroa/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/joululahja-alle-50-euroa/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-opettajalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/tulostettava-lahjakortti/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/joululahja-vanhemmille/</loc><lastmod>2026-12-09</lastmod></url>
@@ -60,6 +63,7 @@
   <url><loc>https://lahjaideaamo.fi/lahja-miehelle/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-naiselle/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-alle-20-euroa/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-alle-50-euroa/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-kahdelle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/tietosuoja/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/30-vuotislahja/</loc><lastmod>2026-12-09</lastmod></url>
