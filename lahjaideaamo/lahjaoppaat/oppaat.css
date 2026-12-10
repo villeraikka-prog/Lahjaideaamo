@@ -61,3 +61,6 @@
 }
 
 .hub-direction { max-width: 31ch; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+.guide-main .hub-nav.hub-topic-nav { padding-bottom: 12px; }
+.guide-main .hub-nav.hub-occasion-nav a { background: var(--lavender, #e7e5fb); }
