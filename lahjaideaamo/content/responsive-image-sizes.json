@@ -400,5 +400,50 @@
         "bytes": 22792
       }
     ]
+  },
+  {
+    "source": "opas-finlayson-annukka-pyyhkeet.webp",
+    "sourceBytes": 42140,
+    "sourceSha256": "a58eb57625b116d6a38c9ec81dd5596eb4f8657205d0283a25e178ef90d41d8e",
+    "variants": [
+      {
+        "file": "responsive-opas-finlayson-annukka-pyyhkeet-320.webp",
+        "bytes": 12894
+      },
+      {
+        "file": "responsive-opas-finlayson-annukka-pyyhkeet-520.webp",
+        "bytes": 31032
+      }
+    ]
+  },
+  {
+    "source": "tuote-finlayson-annukka-pyyhe.webp",
+    "sourceBytes": 8268,
+    "sourceSha256": "f7d27761eb81060a1f5b8a794dc17d0a4e03875a096d4f9b9cc63b35f19031e9",
+    "variants": [
+      {
+        "file": "responsive-tuote-finlayson-annukka-pyyhe-240.webp",
+        "bytes": 6446
+      }
+    ]
+  },
+  {
+    "source": "opas-eva-solo-green-tool-sakset.webp",
+    "sourceBytes": 8916,
+    "sourceSha256": "df63352c412ba3a6a2675df863fc67b29c8acc4d241ccc2441ef634f33c1eca2",
+    "variants": [
+      {
+        "file": "responsive-opas-eva-solo-green-tool-sakset-320.webp",
+        "bytes": 2244
+      },
+      {
+        "file": "responsive-opas-eva-solo-green-tool-sakset-640.webp",
+        "bytes": 5366
+      },
+      {
+        "file": "responsive-opas-eva-solo-green-tool-sakset-780.webp",
+        "bytes": 7676
+      }
+    ]
   }
 ]

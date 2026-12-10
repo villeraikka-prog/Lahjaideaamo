@@ -185,6 +185,7 @@
   .guide-main .guide-shop-offer { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(0, 1.65fr); gap: 24px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
   .guide-main .guide-shop-offer img { width: 100%; aspect-ratio: 4/3; object-fit: contain; border: 0; border-radius: 10px; background: #fff; }
   .guide-main .guide-shop-offer > div { min-width: 0; }
+  .guide-main .guide-shop-offer.guide-shop-offer--text { grid-template-columns: minmax(0, 1fr); }
   .guide-main .guide-shop-offer .guide-offer-price { display: grid; gap: 8px; }
   .guide-main .guide-offer-price strong { color: var(--ink); font-size: 1.125rem; line-height: 1.5; letter-spacing: -.02em; }
   .guide-main .guide-offer-price span { color: var(--accent); font-size: 1rem; font-weight: 750; font-variant-numeric: tabular-nums; }
@@ -194,6 +195,7 @@
   .guide-main .guide-shop-offer a[rel~="sponsored"]:hover { background: #2939b8; filter: none; }
   .guide-main .guide-offer-grid .guide-shop-offer { display: flex; flex-direction: column; margin: 0; padding: 0; }
   .guide-main .guide-offer-grid .guide-shop-offer > img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 0; padding: 18px; }
+  .guide-main .guide-offer-grid .guide-shop-offer > .guide-scene-photo { object-fit: cover; padding: 0; }
   .guide-main .guide-offer-grid .guide-shop-offer > div { display: flex; flex: 1; flex-direction: column; padding: 22px; }
   .guide-main .guide-offer-grid .guide-shop-offer p { margin: 0 0 14px; }
   .guide-main .guide-offer-grid .guide-offer-action { margin-top: auto; }

@@ -135,6 +135,33 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
     }
   });
 
+  await t.test('the coffee and Panda cards expire on every form of their published routes', async () => {
+    const routes = [
+      {slug: 'lahja-kahvin-ystavalle', advert: '2140738503', expiry: '2027-01-08T00:00:00+02:00', content: 'id="maistelu"'},
+      {slug: 'joululahja-alle-50-euroa', advert: '2124503794', expiry: '2026-12-16T00:00:00+02:00', content: 'id="alle-30"'},
+      {slug: 'joululahja-tyokaverille', advert: '1977150719', expiry: '2026-12-16T00:00:00+02:00', content: 'id="tiimi"'}
+    ];
+    const config = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'));
+    for (const {slug, advert, expiry, content} of routes) {
+      const canonical = '/' + slug + '/';
+      const html = readFileSync(path.join(root, slug, 'index.html'), 'utf8');
+      assert.ok(html.includes('data-expires-at="' + expiry + '"'), canonical);
+      assert.ok(config.assets.run_worker_first.includes('/' + slug), canonical);
+      assert.ok(config.assets.run_worker_first.includes(canonical + '*'), canonical);
+      for (const suffix of [canonical, '/' + slug, canonical + 'index.html', canonical + '?source=shared']) {
+        for (const [now, active] of [[Date.parse(expiry) - 1, true], [Date.parse(expiry), false]]) {
+          reset({now, html, conditionalAssets: true});
+          const response = await fetchGuide(suffix, {headers: {'if-none-match': '"original-asset"'}});
+          assert.equal(response.status, 200, suffix);
+          assertNoStore(response);
+          const body = await response.text();
+          assert.ok(body.includes(content), suffix);
+          assert.equal(body.includes('a=' + advert), active, suffix);
+        }
+      }
+    }
+  });
+
   await t.test('invalid expiry attributes and an invalid injected clock fail closed', async () => {
     reset({html: offerHtml('not-a-date') + '<div data-expires-at="">invalid-empty</div>'});
     let response = await fetchGuide();

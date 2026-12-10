@@ -12,7 +12,8 @@
     "korttitasku": "vaatteet-korttitasku",
     "pelit": "pelaaminen-pelit",
     "goal-suomi": "liikunta-goal-suomi",
-    "horror": "lautapelit-horror"
+    "horror": "lautapelit-horror",
+    "smartgames-iq-link": "guide-smartgames-iq-link"
   },
   "ideas": [
     {
@@ -37,6 +38,27 @@
         "matchType": "service",
         "priceScope": "whole-gift",
         "checkedOn": "9.12.2026"
+      }
+    },
+    {
+      "id": "guide-smartgames-iq-link",
+      "title": "SmartGames IQ Link -pulmapeli",
+      "text": "Sopii teinille, joka ratkoo mielellään pulmia itsekseen. Pieni kotelo kulkee mukana junamatkalla, ja tehtävään voi palata myöhemmin.",
+      "types": ["esine"],
+      "price": "14,91 €",
+      "maxPrice": 14.91,
+      "tier": 0,
+      "quote": {"price": 14.91, "checked": "10.12.2026"},
+      "link": {
+        "url": "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3271714&fid=2143&url=https://www.proshop.fi/Lautapelit/Goliath-Smart-Games-IQ-Link/3271714",
+        "label": "Katso pulmapeli – Proshop",
+        "shop": "Proshop",
+        "sponsored": true,
+        "checked": true,
+        "matchType": "exact",
+        "priceScope": "whole-gift",
+        "checkedOn": "10.12.2026",
+        "sourceSKU": "3271714"
       }
     }
   ]

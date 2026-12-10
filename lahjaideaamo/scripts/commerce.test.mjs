@@ -46,6 +46,34 @@ test('shopping-option links use an affiliate route with a sponsored disclosure',
   }
 });
 
+test('Adtraction guide placements use the approved channel, ad and product variant', () => {
+  const placements = [
+    {page: 'tupaantuliaislahja', ad: '1712983675', sku: '62837918794115', feed: '1071', destination: 'https://www.finlayson.fi/products/annukka-keittiopyyhe-2-kpl-1'},
+    {page: 'tupaantuliaislahja', ad: '1719750621', sku: '587343-01', feed: '1133', destination: 'https://www.nordicnest.fi/tuotemerkit/eva-solo/green-tool-sakset-pyoristetyt-16-cm/?variantId=587343-01'},
+    {page: 'lahja-teinille', ad: '1875158455', sku: '3271714', feed: '2143', destination: 'https://www.proshop.fi/Lautapelit/Goliath-Smart-Games-IQ-Link/3271714'},
+    {page: 'lahja-kahvin-ystavalle', ad: '2140738503'},
+    {page: 'joululahja-alle-50-euroa', ad: '2124503794'},
+    {page: 'lukijalle', ad: '1911574111'}
+  ];
+  for (const {page, ad, sku, feed, destination} of placements) {
+    const {nodes} = pages.find(entry => entry.file === page + '/index.html');
+    const link = nodes.find(node => node.name === 'a' && node.attribs?.href?.includes('a=' + ad + '&') &&
+      (!sku || node.attribs.href.includes('cupa_sku=' + sku + '&')));
+    assert.ok(link, page + ': ' + ad);
+    const url = new URL(link.attribs.href);
+    assert.equal(url.protocol, 'https:', page);
+    assert.equal(url.searchParams.get('as'), '2135692721', page);
+    assert.equal(url.searchParams.get('t'), '2', page);
+    assert.match(link.attribs.rel || '', /\bsponsored\b/, page);
+    assert.equal(link.attribs.referrerpolicy, 'origin', page);
+    if (sku) {
+      assert.equal(url.searchParams.get('cupa_sku'), sku, page);
+      assert.equal(url.searchParams.get('fid'), feed, page);
+      assert.equal(url.searchParams.get('url'), destination, page);
+    }
+  }
+});
+
 test('Takeads guide links retain the issued CPA destination and the approved site origin', () => {
   const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
   const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';

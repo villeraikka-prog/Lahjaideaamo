@@ -121,7 +121,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .result-card, .home-page .result-card.result-card--surprise { display: flex; flex-direction: column; align-items: stretch; grid-column: auto; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); overflow: hidden; box-shadow: none; }
 .home-page .result-card .card-media { position: relative; order: -1; width: 100%; height: auto; min-height: 0; aspect-ratio: 16/9; border-radius: 0; overflow: hidden; background: #f2f3f5; }
 .home-page .result-card .card-photo { border-radius: 0; }
-.home-page .result-card .card-photo--product { background: #f5f5f2; mix-blend-mode: multiply; padding: 18px; object-fit: contain; }
+.home-page .result-card .card-photo--product { background: #f5f5f2; mix-blend-mode: multiply; padding: 12px; object-fit: contain; }
 .home-page .photo-caption { right: 10px; bottom: 8px; padding: 2px 6px; border-radius: 4px; color: var(--muted); background: #ffffffde; font-size: 10px; }
 .home-page .result-card .result-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 0; margin: 0; padding: 21px 20px 0; border: 0; border-radius: 0; background: transparent; order: 0; }
 .home-page .result-card h3 { margin: 0; color: var(--ink); font: 700 19px/1.35 var(--display); letter-spacing: -.025em; overflow-wrap: normal; hyphens: none; text-wrap: pretty; }
@@ -317,7 +317,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
     aspect-ratio: 1;
     border-radius: 8px;
   }
-  .home-page .result-card .card-photo--product { padding: 7px; }
+  .home-page .result-card .card-photo--product { padding: 4px; }
   .home-page .result-card .photo-caption { inset: auto 2px 2px; padding: 1px 3px; text-align: center; line-height: 1.25; }
   .home-page .result-card .result-copy { grid-area: 1 / 1; justify-self: stretch; padding: 0; }
   .home-page .result-card--text .result-copy { grid-column: 1 / -1; min-height: 0; margin: 0; }

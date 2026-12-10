@@ -696,7 +696,8 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "62837918794115",
     "price": 11.48,
-    "image": "https://cdn.shopify.com/s/files/1/2293/7935/files/5abedf706adc4f6ba5a9b75c376ecda6F_BW26_Annukka_Fiilis_1_1.png?v=1792143104",
+    "image": "/tuote-finlayson-annukka-pyyhe.webp",
+    "imageAlt": "Punainen Finlayson Annukka -keittiöpyyhe ripustettuna",
     "productTitle": "Finlayson Annukka keittiöpyyhe 2 kpl"
   },
   "koti-2": {
@@ -1464,8 +1465,13 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift"
   },
   "pelaaminen-lisa-5": {
+    "titleOverride": "Ilta kahdelle Ikuri Arcadessa, Tampere",
+    "textOverride": "Haastakaa toisenne Tampereen Ikuri Arcadessa flipperissä ja vanhoissa videopeleissä. Hinta kattaa kaksi pääsylippua samalle yleisövuorolle.",
+    "image": "/opas-ikuri-arcade-tampere.webp",
+    "imageAlt": "Flippereitä ja peliautomaatteja Ikuri Arcadessa Tampereella",
+    "imageCaption": "Palvelun kuva",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpeli-ilta-vanhan-ajan-pelihallissa%2F",
-    "label": "Pelihalli-ilta kahdelle: 2 lippua – Elämyslahjat",
+    "label": "Katso Ikuri Arcaden liput – Elämyslahjat",
     "shop": "Elämyslahjat",
     "sponsored": true,
     "checked": true,

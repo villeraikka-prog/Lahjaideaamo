@@ -10,7 +10,7 @@ const read = slug => readFileSync(new URL('../' + slug + '/index.html', import.m
 const walk = node => [node, ...(node.children || []).flatMap(walk)];
 
 test('all quick picks and product cards receive working hidden-until-enhanced controls', () => {
-  for (const [slug, count] of [['lahja-teinille', 8], ['joululahja-teinille', 8], ['lahja-teinipojalle', 5]]) {
+  for (const [slug, count] of [['lahja-teinille', 9], ['joululahja-teinille', 8], ['lahja-teinipojalle', 5]]) {
     const source = fillGiftOffers(read(slug));
     const result = fillGuideFavorites(source, slug);
     const nodes = walk(parseDocument(result));
@@ -29,8 +29,7 @@ test('all quick picks and product cards receive working hidden-until-enhanced co
 });
 
 test('two-player karting is a separate stable identity and cannot collide with single-player catalogue gift', () => {
-  assert.equal(guideFavoriteIdeas.length, 1);
-  const idea = guideFavoriteIdeas[0];
+  const idea = guideFavoriteIdeas.find(entry => entry.id === 'guide-vm-karting-two');
   assert.equal(idea.id, 'guide-vm-karting-two');
   assert.equal(quality[idea.id], undefined);
   assert.equal(idea.maxPrice, 44);

@@ -13,7 +13,13 @@
   "assets": {
     "directory": "dist/site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/events", "/aineeton-joululahja", "/aineeton-joululahja/*"],
+    "run_worker_first": [
+      "/api/events",
+      "/aineeton-joululahja", "/aineeton-joululahja/*",
+      "/joululahja-alle-50-euroa", "/joululahja-alle-50-euroa/*",
+      "/joululahja-tyokaverille", "/joululahja-tyokaverille/*",
+      "/lahja-kahvin-ystavalle", "/lahja-kahvin-ystavalle/*"
+    ],
     "not_found_handling": "404-page"
   }
 }

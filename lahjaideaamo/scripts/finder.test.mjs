@@ -539,7 +539,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 232);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'e78d0eb59cade31353761d9246215c5d067b402ee16f2b8e52fb2edabbd24fc6', 'Reviewed 232 enrichment records changed');
+    'a10e64908580e7e42def7960b5986639a578dad325499b3e99c77597042a58cb', 'Reviewed 232 enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
@@ -601,7 +601,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 236);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '259f88652df772e67aa1f3dbf93ca30ebf9bfba79272883716627ca2b2325b40', 'Reviewed 236 enrichment records changed');
+    'c241affed611860f24419e03046f8f8c6ecab547e66ff66641f0f1e0cea260e4', 'Reviewed 236 enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);
@@ -1012,7 +1012,7 @@ test('83 placeholder replacements and six approved curations preserve untouched 
   assert.equal(Object.keys(earlierAdditions).length, 247);
   // The original 253 records minus six approved curations, with the reviewed batch-eight copy clarification.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '5a6741876c5485d6ef65c4b52a56aa24f5d5fdb0e75810fcd5f450e57ef36ecf', 'Reviewed established enrichment records changed');
+    '78fc29416916ec7f2e14d51a2a1bfdc8e2aa69d311ce77c0a2f43f56fc0f17b1', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual([...ideasById.keys()], [...prior.ideasById.keys()]);

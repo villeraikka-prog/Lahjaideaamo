@@ -2,9 +2,10 @@ import {collectEvent} from './events.mjs';
 
 const timedGuidePaths = new Set([
   '/aineeton-joululahja',
-  '/aineeton-joululahja/',
-  '/aineeton-joululahja/index.html'
-]);
+  '/joululahja-alle-50-euroa',
+  '/joululahja-tyokaverille',
+  '/lahja-kahvin-ystavalle'
+].flatMap(route => [route, `${route}/`, `${route}/index.html`]));
 
 // The optional clock is for local runtime tests. Production always uses server time.
 export async function serveTimedGuide(request, env, now = Date.now()) {

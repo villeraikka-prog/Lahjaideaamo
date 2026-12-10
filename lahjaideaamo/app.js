@@ -1602,7 +1602,7 @@
     const originalSrc = idea.image || illustration?.src || '/' + photo + '.webp';
     const delivery = window.GIFT_IMAGE_VARIANTS?.[originalSrc];
     const sizes = !linkImage ? '66px' : productPhoto
-      ? '(max-width: 600px) 96px, (max-width: 760px) calc((100vw - 56px) / 2 - 38px), (max-width: 1050px) calc((100vw - 104px) / 2 - 38px), (max-width: 1200px) calc((100vw - 128px) / 3 - 38px), (max-width: 1360px) calc((100vw - 146px) / 3 - 38px), 266px'
+      ? '(max-width: 600px) 96px, (max-width: 760px) calc((100vw - 56px) / 2 - 26px), (max-width: 1050px) calc((100vw - 104px) / 2 - 26px), (max-width: 1200px) calc((100vw - 128px) / 3 - 26px), (max-width: 1360px) calc((100vw - 146px) / 3 - 26px), 278px'
       : '(max-width: 600px) 112px, (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 3 - 2px), (max-width: 1360px) calc((100vw - 146px) / 3 - 2px), 302px';
     const responsive = delivery ? ' srcset="' + delivery.variants.map(([width, url]) => url + ' ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
     const imageSrc = (delivery ? (linkImage ? delivery.src : delivery.variants[0][1]) : originalSrc).replaceAll('&', '&amp;').replaceAll('"', '&quot;');

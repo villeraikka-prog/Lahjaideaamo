@@ -22,6 +22,7 @@ EXISTING = {
     "kortti-keittio.webp": ["kortti-keittio-small.webp", "kortti-keittio.webp"],
     "kortti-kirjat.webp": ["kortti-kirjat-small.webp", "kortti-kirjat.webp"],
     "kortti-kuppi.webp": ["kortti-kuppi-small.webp", "kortti-kuppi.webp"],
+    "opas-ikuri-arcade-tampere.webp": ["responsive-opas-ikuri-arcade-tampere-320.webp", "opas-ikuri-arcade-tampere.webp"],
 }
 
 

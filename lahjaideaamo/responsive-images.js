@@ -403,6 +403,51 @@ const giftImageVariants = {
       ]
     ]
   },
+  "/opas-finlayson-annukka-pyyhkeet.webp": {
+    "src": "/responsive-opas-finlayson-annukka-pyyhkeet-520.webp",
+    "width": 520,
+    "height": 780,
+    "variants": [
+      [
+        320,
+        "/responsive-opas-finlayson-annukka-pyyhkeet-320.webp"
+      ],
+      [
+        520,
+        "/responsive-opas-finlayson-annukka-pyyhkeet-520.webp"
+      ]
+    ]
+  },
+  "/tuote-finlayson-annukka-pyyhe.webp": {
+    "src": "/responsive-tuote-finlayson-annukka-pyyhe-240.webp",
+    "width": 240,
+    "height": 240,
+    "variants": [
+      [
+        240,
+        "/responsive-tuote-finlayson-annukka-pyyhe-240.webp"
+      ]
+    ]
+  },
+  "/opas-eva-solo-green-tool-sakset.webp": {
+    "src": "/responsive-opas-eva-solo-green-tool-sakset-640.webp",
+    "width": 780,
+    "height": 780,
+    "variants": [
+      [
+        320,
+        "/responsive-opas-eva-solo-green-tool-sakset-320.webp"
+      ],
+      [
+        640,
+        "/responsive-opas-eva-solo-green-tool-sakset-640.webp"
+      ],
+      [
+        780,
+        "/responsive-opas-eva-solo-green-tool-sakset-780.webp"
+      ]
+    ]
+  },
   "/tuote-qa-helsieni.webp": {
     "src": "/tuote-qa-helsieni-medium.webp",
     "width": 900,
@@ -479,6 +524,21 @@ const giftImageVariants = {
       [
         412,
         "/kortti-kuppi.webp"
+      ]
+    ]
+  },
+  "/opas-ikuri-arcade-tampere.webp": {
+    "src": "/opas-ikuri-arcade-tampere.webp",
+    "width": 640,
+    "height": 296,
+    "variants": [
+      [
+        320,
+        "/responsive-opas-ikuri-arcade-tampere-320.webp"
+      ],
+      [
+        640,
+        "/opas-ikuri-arcade-tampere.webp"
       ]
     ]
   }

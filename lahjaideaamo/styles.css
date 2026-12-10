@@ -459,6 +459,22 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Keep the whole product or magazine cover in view, including on narrow cards. */
 .card-photo.card-photo--product { object-fit: contain; background: #fff; }
 .card-photo[src="/elamys-nuuksio-melonta.webp"],
+.guide-campaign {
+  margin-block: 20px 28px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.guide-campaign h3:first-child { margin-top: 0; }
+.guide-campaign .guide-campaign-date { color: var(--muted); font-size: .875rem; }
+.guide-campaign a.guide-cta { min-height: 48px; }
+.guide-partner-banner { width: min(100%, 300px); margin: 24px 0; }
+.guide-partner-banner img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.guide-partner-banner a { display: block; border-radius: 8px; }
+.guide-partner-banner figcaption { margin-top: 6px; color: var(--muted); font-size: .8125rem; }
+
 .guide-shop-offer img[src="/elamys-nuuksio-melonta.webp"] { object-position: center 78%; }
 .guide-shop-offer {
   display: grid;
