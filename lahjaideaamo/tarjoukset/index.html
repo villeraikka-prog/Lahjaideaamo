@@ -12,7 +12,8 @@
   <meta property="og:title" content="Lahjatarjoukset ja tarjouskoodit | Lahjaideaamo">
   <meta property="og:description" content="Katso Lahjaideaamon kumppanien ajankohtaiset lahjatarjoukset ja tarjouskoodit. Näet kunkin edun ehdot ja viimeisen voimassaolopäivän.">
   <meta property="og:url" content="https://lahjaideaamo.fi/tarjoukset/">
-  <meta property="og:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
+  <meta property="og:image" content="https://lahjaideaamo.fi/tarjoukset-lahjapaketit.webp">
+  <meta property="og:image:alt" content="Sininen ja vaalea lahjapaketti nauhoineen">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">{
@@ -50,10 +51,16 @@
   <!-- site-header -->
   <main class="wrap guide-main offers-page" id="sisalto" tabindex="-1">
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="/">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tarjoukset</span></nav>
-    <header class="guide-hero">
-      <h1>Tarjoukset</h1>
-      <p>Kumppaneidemme lahjatarjoukset ja tarjouskoodit.</p>
-      <p class="guide-date commercial-note">Sivu sisältää mainoslinkkejä. Ostoksesta voi kertyä Lahjaideaamolle palkkio.</p>
+    <header class="guide-hero guide-cover">
+      <div>
+        <h1>Tarjoukset</h1>
+        <p>Kumppanien lahjatarjoukset ja tarjouskoodit. Voimassaolo näkyy kortissa.</p>
+        <p class="guide-date commercial-note">Sivu sisältää mainoslinkkejä. Ostoksesta voi kertyä Lahjaideaamolle palkkio.</p>
+      </div>
+      <img src="/tarjoukset-lahjapaketit.webp"
+        srcset="/tarjoukset-lahjapaketit-pieni.webp 480w, /tarjoukset-lahjapaketit.webp 960w"
+        sizes="(max-width: 760px) calc(100vw - 32px), 480px"
+        width="960" height="640" alt="" fetchpriority="high" decoding="async">
     </header>
     <div class="guide-content">
       <section aria-labelledby="ajankohtaiset">

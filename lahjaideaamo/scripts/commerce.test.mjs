@@ -95,6 +95,8 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
       ['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '2124503794', null],
       ['kahvikaveri-caprisette-parallel', 'on.kahvikaveri.fi', '2140738503', null],
       ['nanso-yoasut-neuleet', 'pin.nanso.com', '2124517396', null],
+      ['femina-vuositilaus-tilauslahja', 'track.adtraction.com', '2125342687', null],
+      ['kahvikaveri-jouluale', 'on.kahvikaveri.fi', '2140738608', null],
       ['kahvikaveri-cfsale', 'on.kahvikaveri.fi', '1893886427', 'www.kahvikaveri.fi']
     ],
     'lahja-kahvin-ystavalle': [['kahvikaveri-caprisette-parallel', 'on.kahvikaveri.fi', '2140738503', null]],
