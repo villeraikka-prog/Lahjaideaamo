@@ -119,6 +119,7 @@ const blogUrls = Array.from(generated, ([path, { date }]) => {
 });
 await writeFile(join(output, 'sitemap.xml'), sitemap.replace('</urlset>', blogUrls.join('\n') + '\n</urlset>'));
 if (cloudflare) {
+  await cp(join(root, '_redirects'), join(output, '_redirects'));
   await writeFile(join(output, '_headers'), 'https://lahjaideaamo.villeraikka.workers.dev/*\n  X-Robots-Tag: noindex\n');
 }
 // Every page shares the visual system; tool pages also receive the navigation assets.

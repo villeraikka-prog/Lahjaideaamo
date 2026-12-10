@@ -111,7 +111,8 @@
 
 .voucher-page .voucher-help { max-width: 72ch; }
 .voucher-page .voucher-help a { color: var(--blue); text-underline-offset: 4px; }
-.voucher-page .voucher-use-example { display: block; min-height: 44px; margin-top: .5rem; padding: .45rem .85rem; border: 1px solid currentColor; border-radius: .3rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.voucher-page .voucher-use-example { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; padding: .45rem .85rem; border: 1px solid currentColor; border-radius: .3rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.voucher-page .voucher-copy-example { display: inline-flex; align-items: center; margin-inline-start: .5rem; }
 .voucher-page .voucher-use-example:hover { background: var(--ink); color: var(--surface); }
 
 .voucher-workspace { margin-block: 0 42px; }

@@ -53,6 +53,29 @@
       document.querySelector('#preview-title').focus();
     });
     description.append(button);
+
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'voucher-use-example voucher-copy-example';
+    copy.textContent = 'Kopioi teksti';
+    copy.setAttribute('aria-label', copy.textContent + ' – ' + title);
+    copy.addEventListener('click', async () => {
+      const status = document.querySelector('#voucher-copy-status');
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'Kopioitu';
+        status.textContent = title + ' kopioitiin leikepöydälle.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(description.firstChild);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copy.textContent = 'Kopioi valittu teksti';
+        status.textContent = 'Kopioi valittu teksti selaimen kopiointitoiminnolla.';
+      }
+    });
+    description.append(copy);
   }
 
   function readInputs() {
