@@ -48,6 +48,18 @@
     "lastDay": "2026-12-24"
   },
   {
+    "id": "ruohonjuuri-jouluostokset",
+    "shop": "Ruohonjuuri",
+    "label": "Kampanja",
+    "title": "Vähintään 80 euron ostoksista −20 %",
+    "description": "Kokoa samalla tilauksella herkkukori ja pieniä hemmottelulahjoja. Alennus tulee kassalla verkkokaupan normaalihintaisista tuotteista. Lahjakortit ja Ruohis-hintaiset tuotteet jäävät edun ulkopuolelle.",
+    "action": "Katso Ruohonjuuren joulukauppa",
+    "trackingUrl": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fpages%2Fjoulu-2026",
+    "startsAt": "2026-12-10T00:00:00+02:00",
+    "expiresAt": "2026-12-14T00:00:00+02:00",
+    "lastDay": "2026-12-13"
+  },
+  {
     "id": "kahvikaveri-caprisette-parallel",
     "shop": "KahviKaveri",
     "label": "Kampanja",
