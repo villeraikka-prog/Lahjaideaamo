@@ -1,7 +1,7 @@
 (() => {
   const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [76, 125], [126, 150], [151, 280], [281, 650]];
   const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 50: 'Alle 50 €', 75: '36–75 €', 150: '76–150 €', 300: 'Yli 150 €'};
-  const maxBudgetLabels = Object.fromEntries([...Object.keys(budgetLabels), 20].map(budget => [budget, 'Enintään ' + budget + ' €']));
+  const maxBudgetLabels = Object.fromEntries([...Object.keys(budgetLabels), 20, 100].map(budget => [budget, 'Enintään ' + budget + ' €']));
   const budgetTiers = {15: 0, 35: 1, 75: 2, 150: 3, 300: 4};
   // Existing shared searches keep their original price bands. Campaign tags
   // alone must not opt a new visitor out of the maximum-budget experience.
@@ -700,7 +700,7 @@
   let renderedSearch = location.search;
   let selection;
   let rotation = 0;
-  let emptyQueryRotation = 0;
+  let shuffleCount = 0;
   let expandedCount = 0;
   let lastSelection = [];
   let ideaCount = 0;
@@ -1347,14 +1347,16 @@
     return budgetMode === 'max' ? preferWholeGiftTies(ordered, recipient, categoryLimit + 1, topic) : ordered;
   }
 
-  function openingIdeas(ordered, limit, today) {
+  function openingIdeas(ordered, limit, today, preferElectronic = true) {
     if (!today) return ordered.slice(0, limit);
     // Keep eligible ideas in the results, but avoid filling the initial screen
     // with three links from one merchant. Prefer documented electronic gifts.
     const isReady = idea => idea.mode === 'Sähköinen' && idea.quote;
+    const candidates = preferElectronic
+      ? [...ordered.filter(isReady), ...ordered.filter(idea => !isReady(idea))] : ordered;
     const first = [];
     const shops = new Map();
-    for (const idea of [...ordered.filter(isReady), ...ordered.filter(idea => !isReady(idea))]) {
+    for (const idea of candidates) {
       if (first.length === limit) break;
       const shop = merchantKey(idea);
       const count = shops.get(shop) || 0;
@@ -1701,14 +1703,25 @@
     window.LahjaEvents?.setFinderContext({...selection, budget_mode: budgetMode});
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
-    const opening = openingIdeas(targeted, categoryLimit, today);
-    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, opening, today), rotation)
-      : discoveryOrder(other, rotation, recipient, budgetMode);
-    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today);
+    // Keep the curated low-budget picks. At higher caps, stable sorting makes
+    // the closest eligible prices come first and preserves curation for ties.
+    const higherMaximum = budgetMode === 'max' && budget >= 35;
+    const closestFirst = ideas => higherMaximum
+      ? [...ideas].sort((a, b) => b.budgetCeiling - a.budgetCeiling) : ideas;
+    const orderedTargeted = closestFirst(targeted);
+    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !higherMaximum);
+    let alternatives;
+    if (hasCategory) {
+      alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);
+    } else {
+      const discovered = discoveryOrder(other, higherMaximum ? 0 : rotation, recipient, budgetMode);
+      alternatives = higherMaximum ? rotateIdeas(closestFirst(discovered), rotation) : discovered;
+    }
+    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today, !higherMaximum);
     const surprise = hasCategory
       ? (opening.length === categoryLimit ? alternatives[0] : undefined)
       : firstIdeas[categoryLimit];
-    const remainingIdeas = (hasCategory ? targeted : alternatives).filter(idea => !firstIdeas.includes(idea));
+    const remainingIdeas = (hasCategory ? orderedTargeted : alternatives).filter(idea => !firstIdeas.includes(idea));
     const ideas = hasCategory && surprise ? [...firstIdeas, surprise, ...remainingIdeas] : [...firstIdeas, ...remainingIdeas];
     const initialCount = firstIdeas.length + Number(hasCategory && Boolean(surprise));
     ideaCount = ideas.length;
@@ -1753,7 +1766,8 @@
           saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';
-    shuffleButton.hidden = !ideaCount || alternatives.length < 2 || (hasCategory && !surprise);
+    shuffleCount = alternatives.length;
+    shuffleButton.hidden = !ideaCount || shuffleCount < 2 || (hasCategory && !surprise);
     const surpriseActions = hasCategory && grid.querySelector('.result-card--surprise .result-bottom');
     if (surpriseActions) surpriseActions.append(shuffleButton);
     else moreButton.after(shuffleButton);
@@ -1821,7 +1835,7 @@
       if (!option.disabled) option.textContent = budgetMode === 'max' ? option.value + ' €' : labels[option.value];
     }
     const selected = form.elements.budget.value;
-    if (!Object.hasOwn(labels, selected)) form.elements.budget.value = '15';
+    if (!Object.hasOwn(labels, selected)) form.elements.budget.value = selected === '100' ? '150' : '15';
     document.querySelector('#gift-budget-label').textContent = budgetMode === 'max' ? 'Enintään' : 'Hintaluokka';
   }
 
@@ -1877,9 +1891,9 @@
   });
 
   shuffleButton.addEventListener('click', () => {
-    const {targeted, other} = ideaPools(selection);
-    const count = selection.interest === 'yllata' ? other.length : surpriseChoices(other, targeted.slice(0, categoryLimit)).length;
-    rotation = (rotation + (selection.interest === 'yllata' && count > categoryLimit + 1 ? categoryLimit + 1 : 1)) % count;
+    if (shuffleButton.hidden) return;
+    const step = selection.interest === 'yllata' && shuffleCount > categoryLimit + 1 ? categoryLimit + 1 : 1;
+    rotation = (rotation + step) % shuffleCount;
     const surprise = render('shuffle');
     history.replaceState(null, '', selectionUrl());
     renderedSearch = location.search;
@@ -1971,9 +1985,7 @@
     selection = {interest, budget, budgetMode, today: todayFilter.checked, type: typeFilter.value, recipient};
     const offset = Number(params.get('vaihto'));
     const extraCount = ideaPools(selection).other.length;
-    if (initial && !location.search) emptyQueryRotation = Math.floor(Math.random() * Math.min(extraCount, 16));
-    rotation = !location.search ? emptyQueryRotation
-      : Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
+    rotation = Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
     const requestedCount = Number(params.get('maara'));
     expandedCount = Number.isSafeInteger(requestedCount) && requestedCount > 0 ? requestedCount : 0;
     sharedIds = validIds((params.get('ideat') || '').split(','));

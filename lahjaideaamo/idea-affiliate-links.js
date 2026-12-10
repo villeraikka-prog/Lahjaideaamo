@@ -6825,7 +6825,8 @@ const ideaAffiliateLinks = {
       "teini"
     ],
     "giftFamily": "space-wall-decor",
-    "image": null,
+    "image": "/lahja-koti-aurinkokuntatarrat.webp",
+    "imageAlt": "Aurinko ja planeetat rivissä aurinkokunnan seinätarroissa",
     "sourceSKU": "12610",
     "sourceFeedId": 2749
   },
@@ -6934,7 +6935,9 @@ const ideaAffiliateLinks = {
       "teini"
     ],
     "giftFamily": "crystal-growing-kit",
-    "image": null,
+    "image": "/lahja-askartelu-yksisarviskiteet.webp",
+    "imageAlt": "Piirretty kipsiyksisarvinen violettien ja vihreiden kiteiden keskellä",
+    "imageCaption": "Kuvituskuva",
     "sourceSKU": "81623",
     "sourceFeedId": 2749
   },
@@ -7548,7 +7551,8 @@ const ideaAffiliateLinks = {
       "ystava"
     ],
     "giftFamily": "dog-scent-escape-game",
-    "image": null,
+    "image": "/lahja-lemmikit-koirapakopeli.webp",
+    "imageAlt": "Koira katsoo pakopelin rekvisiittaa",
     "priceScope": "whole-gift",
     "modeOverride": "Sähköinen",
     "deliveryEvidence": {
@@ -7566,7 +7570,7 @@ const ideaAffiliateLinks = {
     "matchType": "service",
     "checkedOn": "10.12.2026",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/ihmisen-ja-karvaisen-ystavan-spa-hoitopaketti-kuumakivihieronta-75-minuuttia-salo/",
-    "titleOverride": "Hemmotteluhetki koiralle ja omistajalle, Salo",
+    "titleOverride": "Koiran ja omistajan hemmottelu Salossa",
     "textOverride": "Koiranomistajalle 75 minuutin kuumakivihieronta ja koiralle oma hemmotteluhoito. Lahjakortti kattaa molemmat. Hoidot järjestetään eri osoitteissa Salossa.",
     "noteOverride": "Sähköinen lahjakortti. Tarkista varattavat ajankohdat palveluntarjoajalta.",
     "price": 185,
@@ -7584,7 +7588,8 @@ const ideaAffiliateLinks = {
       "ystava"
     ],
     "giftFamily": "dog-and-owner-spa",
-    "image": null,
+    "image": "/lahja-lemmikit-koira-ja-omistaja-spa.webp",
+    "imageAlt": "Mustavalkoinen koira hoitopöydällä Salossa",
     "priceScope": "whole-gift",
     "modeOverride": "Sähköinen",
     "deliveryEvidence": {
@@ -7623,7 +7628,9 @@ const ideaAffiliateLinks = {
       "ystava"
     ],
     "giftFamily": "retro-console-mug",
-    "image": null
+    "image": "/lahja-pelaaminen-snes-muki.webp",
+    "imageAlt": "Saman SNES-ohjainmukin kaksi puolta ja ohjainpainatus",
+    "imageCaption": "Yksi muki eri puolilta"
   },
   "korut-perhoskaulakoru": {
     "addToFinder": true,
@@ -7651,7 +7658,8 @@ const ideaAffiliateLinks = {
       "lapsi"
     ],
     "giftFamily": "butterfly-necklace",
-    "image": null
+    "image": "/lahja-korut-perhoskaulakoru.webp",
+    "imageAlt": "Hopeaketju, jossa on pieni violetti perhosriipus"
   },
   "vaatteet-peppi-rannekorut": {
     "addToFinder": true,
@@ -7678,7 +7686,8 @@ const ideaAffiliateLinks = {
       "lapsi"
     ],
     "giftFamily": "charm-bracelet-kit",
-    "image": null,
+    "image": "/lahja-vaatteet-peppi-rannekorut.webp",
+    "imageAlt": "Kolme värikästä Peppi-rannekorua riipuksineen",
     "alsoIn": [
       "korut",
       "askartelu"

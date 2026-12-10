@@ -4,7 +4,6 @@ import {existsSync, readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {parseDocument} from 'htmlparser2';
 import {finderOptions} from './finder-options.mjs';
-import giftQuality from '../gift-quality.js';
 
 const appSource = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const qualitySource = readFileSync(new URL('../gift-quality.js', import.meta.url), 'utf8');
@@ -18,7 +17,7 @@ const storageKey = 'lahjaideaamo.suosikit.v1';
 
 // Run the actual event handlers without a browser. This models only the DOM
 // operations the finder uses; layout and native keyboard behavior need browser QA.
-function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, withNavigation = false, withSharedFavorites = true, compactNavigation = true, affiliateAdditions, random = 0, clipboardFails = false} = {}) {
+function boot({query = '', store = new Map(), storage = {}, withOffers = true, withAdditions = true, withQuality = true, withNavigation = false, withSharedFavorites = true, compactNavigation = true, affiliateAdditions, clipboardFails = false} = {}) {
   let url = new URL('https://lahjaideaamo.fi/' + query);
   const elements = new Map();
   const windowListeners = new Map();
@@ -147,7 +146,6 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
   };
   const sandbox = {
     document, location, localStorage, URL, URLSearchParams, Date,
-    Math: Object.assign(Object.create(Math), {random: () => random}),
     requestAnimationFrame: callback => callback(),
     window: {matchMedia(query) {
       return {matches: query === '(max-width: 1050px)' && compactNavigation, addEventListener() {}};
@@ -416,8 +414,8 @@ test('themed results keep three shops, cycle distinct surprise gifts, and expose
   assert.equal(new Set(expanded).size, expanded.length);
 });
 
-test('Back to the initial unparameterized page retains its original random selection', async () => {
-  const page = boot({random: .75});
+test('Back to the initial unparameterized page restores the original price-ordered selection', async () => {
+  const page = boot();
   const initial = page.state();
   await page.navigate('#gift-recipient', 'hashchange');
   page.form.elements.interest.value = 'ruoka';
@@ -426,25 +424,36 @@ test('Back to the initial unparameterized page retains its original random selec
   assert.deepEqual(page.state(), initial);
 });
 
-test('every home opening is gift-like and two shuffle clicks introduce different main gifts', async () => {
-  const starts = new Set();
-  for (const random of [0, .25, .5, .75]) {
-    const page = boot({random});
-    const expected = page.finder().matchingIds;
-    const seen = new Set();
-    for (let click = 0; click < 3; click++) {
-      const ids = page.state().lastSelection.slice(0, 3);
-      assert.ok(page.state().lastSelection.every(id => giftQuality[id].score >= 4), 'The fourth card must not inherit a displaced weak gift');
-      assert.ok(ids.every(id => giftQuality[id].score >= 4));
-      assert.ok(ids.every(id => expected.includes(id)));
-      const key = [...ids].sort().join('|');
-      assert.ok(!seen.has(key), 'Shuffle must change the main gifts, not just reorder them');
-      if (!click) starts.add(key);
-      seen.add(key);
-      await page.get('#shuffle-button').emit('click');
-    }
+test('maximum-budget results start at the highest eligible prices in the selected theme', async () => {
+  for (const budget of [35, 50, 75, 100, 150, 300]) {
+    const page = boot({query: '?budjettimalli=max&aihe=askartelu&saaja=ystava&tyyppi=esine&budjetti=' + budget});
+    assert.equal(page.state().selection.budget, budget);
+    const matching = new Set(page.finder().matchingIds);
+    const price = id => page.idea(id).budgetCeiling;
+    const expected = [...matching].map(price).sort((a, b) => b - a);
+    assert.ok(expected.length >= 3 && expected[0] <= budget);
+    const visibleMain = () => page.state().lastSelection.filter(id => matching.has(id)).map(price);
+    assert.deepEqual(visibleMain(), expected.slice(0, 3));
+    await page.get('#more-button').emit('click');
+    assert.deepEqual(visibleMain(), expected.slice(0, visibleMain().length));
   }
-  assert.ok(starts.size > 1, 'Random openings must not lock to a single best trio');
+});
+
+test('the default maximum opens with the closest prices and shuffle advances to other gifts', async () => {
+  const page = boot();
+  const expected = page.finder().matchingIds;
+  const price = id => page.idea(id).budgetCeiling;
+  const first = page.state().lastSelection;
+  assert.deepEqual(first.map(price), expected.map(price).sort((a, b) => b - a).slice(0, first.length));
+  const seen = new Set();
+  for (let click = 0; click < 3; click++) {
+    const ids = page.state().lastSelection.slice(0, 3);
+    assert.ok(ids.every(id => expected.includes(id)));
+    const key = [...ids].sort().join('|');
+    assert.ok(!seen.has(key), 'Shuffle must change the main gifts');
+    seen.add(key);
+    await page.get('#shuffle-button').emit('click');
+  }
 });
 
 test('a missing optional quality file leaves filtering and saved gifts usable', async () => {

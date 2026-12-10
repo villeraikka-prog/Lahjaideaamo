@@ -20,7 +20,7 @@ const enums = {
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
   type: new Set(['', 'esine', 'elamys', 'syotava', 'aineeton', 'itse', 'kortti']),
   reason: new Set(['load', 'filter', 'recovery', 'history', 'shuffle', 'more']),
-  budget: new Set([15, 20, 35, 50, 75, 150, 300]),
+  budget: new Set([15, 20, 35, 50, 75, 100, 150, 300]),
   budget_mode: new Set(['max', 'band'])
 };
 const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_remove', 'finder_first_result_view']);
