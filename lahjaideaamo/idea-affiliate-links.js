@@ -1,5 +1,5 @@
-/* Verified, channel-specific affiliate links for existing finder ideas.
- * Applied only when an idea has no existing link. Sources checked 2026-12-09.
+/* Verified, channel-specific affiliate links for the finder.
+ * Enrichment preserves existing links. New ideas use addToFinder.
  * Only a verified whole product/service replaces the original price estimate.
  * Supplies, categories and components retain the original gift and illustration.
  */
@@ -6796,6 +6796,893 @@ const ideaAffiliateLinks = {
       "rule": "Valitse eLahja ja maksa verkkopankissa: toimitetaan sähköpostiin automaattisesti maksun jälkeen. Laskulla vasta maksun saavuttua. Sähköinen lahjakortti voi olla päivän lahja, elämyskäynti varataan erikseen."
     },
     "availability": "bookable_gift_voucher"
+  },
+  // Approved 10 December gift assortment additions.
+  "koti-aurinkokuntatarrat": {
+    "addToFinder": true,
+    "url": "https://do.estore.nu/t/t?a=1960533617&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-aurinkokuntatarrat&url=https%3A%2F%2Festore.nu%2Ffi%2Fpoyta-ja-seinakoristeet%2F12610-seinatarrat---aurinkokunta.html%3FSubmitCurrency%3D1%26id_currency%3D4",
+    "label": "Katso aurinkokuntatarrat — Estore",
+    "shop": "Estore",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://estore.nu/fi/poyta-ja-seinakoristeet/12610-seinatarrat---aurinkokunta.html?SubmitCurrency=1&id_currency=4",
+    "titleOverride": "Aurinkokunta seinälle",
+    "textOverride": "Sommitelkaa planeetat lapsen huoneen seinälle ja keksikää jokaiselle planeetalle oma nimi. Tarrat ovat pieni lahja avaruudesta innostuneelle.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 8.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini",
+      "ystava"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "space-wall-decor",
+    "image": null,
+    "sourceSKU": "12610",
+    "sourceFeedId": 2749
+  },
+  "koti-popcornmaistelu": {
+    "addToFinder": true,
+    "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-popcornmaistelu&url=https%3A%2F%2Fwww.coolstuff.fi%2Fp%2Fpop-luck-the-gourmet-popcorn-dare-game",
+    "label": "Katso popcornmaistelu — Coolstuff",
+    "shop": "Coolstuff",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/pop-luck-the-gourmet-popcorn-dare-game",
+    "titleOverride": "Popcornmaistelu leffailtaan",
+    "textOverride": "Arpokaa leffa ja maistelkaa Pop Luckin eri makuja silmät kiinni. Sopii teinille tai kaverille, joka innostuu makuhaasteesta. Pakkauksessa on myös erikoisia makuja.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 9.95,
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava",
+      "tyokaveri"
+    ],
+    "giftFamily": "popcorn-tasting",
+    "image": "/lahja-koti-popcornmaistelu.webp",
+    "imageAlt": "Popcornmaistelu leffailtaan",
+    "alsoIn": [
+      "ruoka"
+    ],
+    "sourceSKU": "26916",
+    "sourceFeedId": 413
+  },
+  "koti-muurla-emalimuki": {
+    "addToFinder": true,
+    "url": "https://do.nordicnest.fi/t/t?a=1719750619&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-muurla-emalimuki&url=https%3A%2F%2Fwww.nordicnest.fi%2Ftuotemerkit%2Fmuurla%2Fboys-emaljmugg-25-dl%2F%3FvariantId%3D501730-01",
+    "label": "Katso Muumi-emalimuki — Nordic Nest",
+    "shop": "Nordic Nest",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.nordicnest.fi/tuotemerkit/muurla/boys-emaljmugg-25-dl/?variantId=501730-01",
+    "titleOverride": "Vihreä Muumi-emalimuki",
+    "textOverride": "Anna saajalle oma muki kotisohvan kaakaohetkiin. Muurla Boys -muki on vihreä ja vetää 2,5 desilitraa.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 12,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "enamel-mug",
+    "image": "/lahja-koti-muurla-emalimuki.webp",
+    "imageAlt": "Vihreä Muumi-emalimuki",
+    "alsoIn": [
+      "retkeily"
+    ],
+    "sourceSKU": "501730-01",
+    "sourceFeedId": 1133
+  },
+  "askartelu-yksisarviskiteet": {
+    "addToFinder": true,
+    "url": "https://do.estore.nu/t/t?a=1960533617&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-yksisarviskiteet&url=https%3A%2F%2Festore.nu%2Ffi%2Fpukutarvikkeet%2F81623-kipsikristallien-kasvatussarja-yksisarvinen.html%3FSubmitCurrency%3D1%26id_currency%3D4",
+    "label": "Katso kristallien kasvatussarja — Estore",
+    "shop": "Estore",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://estore.nu/fi/pukutarvikkeet/81623-kipsikristallien-kasvatussarja-yksisarvinen.html?SubmitCurrency=1&id_currency=4",
+    "titleOverride": "Yksisarvisen kristallien kasvatussarja",
+    "textOverride": "Kasvattakaa yksisarviselle kiteitä ja verratkaa, miten ne muuttuvat projektin aikana. Anna paketin mukana kutsu yhteiseen askarteluhetkeen. Noudata pakkauksen ikäsuositusta ja ohjeita.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 7.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "crystal-growing-kit",
+    "image": null,
+    "sourceSKU": "81623",
+    "sourceFeedId": 2749
+  },
+  "askartelu-glow-kristallit": {
+    "addToFinder": true,
+    "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-glow-kristallit&url=https%3A%2F%2Fwww.coolstuff.fi%2Fp%2Fnational-geographic-glow-in-the-dark-crystal-lab",
+    "label": "Katso hohtavien kiteiden kasvatussarja — Coolstuff",
+    "shop": "Coolstuff",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/national-geographic-glow-in-the-dark-crystal-lab",
+    "titleOverride": "Pimeässä hohtavien kiteiden kasvatussarja",
+    "textOverride": "National Geographicin paketilla voi kasvattaa hohtavan kiteen. Valitkaa yhdessä paikka, jossa saatte seurata kasvua rauhassa. Noudata pakkauksen ikäsuositusta ja ohjeita.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 17.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "crystal-growing-kit",
+    "image": "/lahja-askartelu-glow-kristallit.webp",
+    "imageAlt": "Pimeässä hohtavien kiteiden kasvatussarja",
+    "sourceSKU": "21880",
+    "sourceFeedId": 413
+  },
+  "kahvi-kaakaotikut": {
+    "addToFinder": true,
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-kaakaotikut&url=https%3A%2F%2Fwww.kahvikaveri.fi%2Fp%2Fsuklaatikkari-mome-choc-o-lait-original-natural-vanilla-6-x-33-g%2F",
+    "label": "Katso kaakaotikut — KahviKaveri",
+    "shop": "KahviKaveri",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.kahvikaveri.fi/p/suklaatikkari-mome-choc-o-lait-original-natural-vanilla-6-x-33-g/",
+    "titleOverride": "MoMe-kaakaotikut, 6 kpl",
+    "textOverride": "Laita kuusi vaniljasuklaatikkua pakettiin ja kirjoita mukaan kutsu kaakaolle. Yksi tikku sekoitetaan kuumaan maitoon, joten saaja voi tehdä kupillisen kerrallaan.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 11.94,
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini",
+      "ystava"
+    ],
+    "giftFamily": "hot-chocolate-sticks",
+    "image": "/lahja-kahvi-kaakaotikut.webp",
+    "imageAlt": "MoMe-kaakaotikut, 6 kpl",
+    "sourceSKU": "COLvanilla6pcs",
+    "sourceFeedId": 2378
+  },
+  "kauneus-kylpyvaahto": {
+    "addToFinder": true,
+    "url": "https://at.nordicfeel.com/t/t?a=997227857&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-kylpyvaahto&url=https%3A%2F%2Fwww.nordicfeel.com%2Ffi%2Fproduct%2Fbaylis-harding-goodness-kids-lavender-vanilla-bubble-bath-101904",
+    "label": "Katso lasten kylpyvaahto — Nordicfeel",
+    "shop": "Nordicfeel",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.nordicfeel.com/fi/product/baylis-harding-goodness-kids-lavender-vanilla-bubble-bath-101904",
+    "titleOverride": "Laventeli–vanilja-kylpyvaahto lapselle",
+    "textOverride": "Pieni lahja lapselle, jonka kotona on amme. Baylis & Hardingin Kids-kylpyvaahto tuoksuu laventelilta ja vaniljalta.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 6.75,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "bubble-bath",
+    "image": "/lahja-kauneus-kylpyvaahto.webp",
+    "imageAlt": "Laventeli–vanilja-kylpyvaahto lapselle",
+    "sourceSKU": "101904",
+    "sourceFeedId": 29
+  },
+  "kauneus-kasvomaalaus": {
+    "addToFinder": true,
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-kasvomaalaus&url=https%3A%2F%2Fwww.partyking.fi%2Fgrimas-meikkisetti-basic-89157.html",
+    "label": "Katso kasvomaalaussetti — Partyking",
+    "shop": "Partyking",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.partyking.fi/grimas-meikkisetti-basic-89157.html",
+    "titleOverride": "Grimas Basic -kasvomaalaussetti",
+    "textOverride": "Piirtäkää ensin paperille ilme seuraaviin naamiaisiin tai omaan teatteriesitykseen. Grimasin kasvomaalaussetti sopii maskeerausta kokeilevalle teinille tai aikuiselle.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 12.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "giftFamily": "face-paint-kit",
+    "image": "/lahja-kauneus-kasvomaalaus.webp",
+    "imageAlt": "Grimas Basic -kasvomaalaussetti",
+    "sourceSKU": "89157-1",
+    "sourceFeedId": 2751
+  },
+  "lemmikit-kissanminttukuplat": {
+    "addToFinder": true,
+    "url": "https://pin.petenkoiratarvike.com/t/t?a=1979404902&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-kissanminttukuplat&url=https%3A%2F%2Fwww.petenkoiratarvike.com%2Ftuote%2Fkissanminttukuplat-trixie-P140814%3Fpid%3D140814",
+    "label": "Katso kissanminttukuplat — Peten Koiratarvike",
+    "shop": "Peten Koiratarvike",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.petenkoiratarvike.com/tuote/kissanminttukuplat-trixie-P140814?pid=140814",
+    "titleOverride": "Trixie-kissanminttukuplat",
+    "textOverride": "Puhaltakaa kissalle kuplia ja katsokaa, innostuuko se jahtaamaan niitä. Pieni lahja kissakotiin.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 5.59,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "catnip-bubbles",
+    "image": "/lahja-lemmikit-kissanminttukuplat.webp",
+    "imageAlt": "Trixie-kissanminttukuplat",
+    "sourceSKU": "140814",
+    "sourceFeedId": 2969
+  },
+  "liikunta-siirrettava-frisbeekori": {
+    "addToFinder": true,
+    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-siirrettava-frisbeekori&url=https%3A%2F%2Fwww.hobbybox.fi%2F1st-disc-pop-up-frisbeegolfkorisetti-kiekoilla",
+    "label": "Katso kori- ja kiekkosetti — Hobbybox",
+    "shop": "Hobbybox",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.hobbybox.fi/1st-disc-pop-up-frisbeegolfkorisetti-kiekoilla",
+    "titleOverride": "Frisbeegolfkori ja kiekot",
+    "textOverride": "Kootkaa pihalle oma heittorata. 1st Disc Pop up -setissä on siirrettävä kori ja kiekot, joten pääsette kokeilemaan peliä samalla lahjalla.",
+    "noteOverride": "Valitse setti, jossa tulevat mukana kori ja kiekot.",
+    "price": 29.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "disc-golf-set",
+    "image": "/lahja-liikunta-siirrettava-frisbeekori.webp",
+    "imageAlt": "Frisbeegolfkori ja kiekot",
+    "imageCaption": "Tuotekuvassa näkyy kori",
+    "alsoIn": [
+      "retkeily"
+    ],
+    "sourceSKU": "IP81819",
+    "sourceFeedId": 1342
+  },
+  "liikunta-berg-buzzy": {
+    "addToFinder": true,
+    "url": "https://id.berg.com/t/t?a=2050093791&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-berg-buzzy&url=https%3A%2F%2Fwww.berg.com%2Ffi%2Fberg-buzzy-green",
+    "label": "Katso polkuauto — BERG",
+    "shop": "BERG",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.berg.com/fi/berg-buzzy-green",
+    "titleOverride": "BERG Buzzy Green -polkuauto",
+    "textOverride": "Piirtäkää pihalle oma rata ja antakaa pienen kuskin testata se. Vihreä Buzzy on valmistajan mukaan tarkoitettu vähintään 2-vuotiaille. Tarkista kokosuositus ennen ostamista.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 119,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "pedal-go-kart",
+    "image": "/lahja-liikunta-berg-buzzy.webp",
+    "imageAlt": "BERG Buzzy Green -polkuauto",
+    "sourceSKU": "8715839105063",
+    "sourceFeedId": 3221
+  },
+  "pelaaminen-yoshi-pehmo": {
+    "addToFinder": true,
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-yoshi-pehmo&url=https%3A%2F%2Fwww.partyking.fi%2Fpehmolelu-yoshi-59148.html",
+    "label": "Katso Yoshi-pehmo — Partyking",
+    "shop": "Partyking",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.partyking.fi/pehmolelu-yoshi-59148.html",
+    "titleOverride": "Yoshi-pehmolelu",
+    "textOverride": "Nintendon vihreä Yoshi sopii Mario- tai Yoshi-pelien ystävälle. Kääri pakettiin pieni viesti lempipelistä tai yhteisestä peli-illasta.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 24.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini",
+      "ystava",
+      "kumppani"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "game-character-plush",
+    "image": "/lahja-pelaaminen-yoshi-pehmo.webp",
+    "imageAlt": "Yoshi-pehmolelu",
+    "sourceSKU": "59148-1",
+    "sourceFeedId": 2751
+  },
+  "pelaaminen-minecraft-vihko": {
+    "addToFinder": true,
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-minecraft-vihko&url=https%3A%2F%2Fwww.partyking.fi%2Ffluffy-minecrafttm-muistikirja-114991.html",
+    "label": "Katso Minecraft-muistikirja — Partyking",
+    "shop": "Partyking",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.partyking.fi/fluffy-minecrafttm-muistikirja-114991.html",
+    "titleOverride": "Minecraft Fluffy -muistikirja",
+    "textOverride": "Pehmeäkantiseen muistikirjaan voi hahmotella seuraavan Minecraft-rakennelman. Piirrä ensimmäiselle sivulle pieni rakennushaaste valmiiksi.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 9.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini",
+      "ystava"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "minecraft-fan-gift",
+    "image": "/lahja-pelaaminen-minecraft-vihko.webp",
+    "imageAlt": "Minecraft Fluffy -muistikirja",
+    "sourceSKU": "114991-1",
+    "sourceFeedId": 2751
+  },
+  "kirjat-pakohuonekirja": {
+    "addToFinder": true,
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-pakohuonekirja&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fkatleena-kortesuo-pakohuone-2434192",
+    "label": "Katso pakohuonekirja — Finlandia Kirja",
+    "shop": "Finlandia Kirja",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.finlandiakirja.fi/fi/katleena-kortesuo-pakohuone-2434192",
+    "titleOverride": "Pakohuonekirja omien arvoitusten tekijälle",
+    "textOverride": "Katleena Kortesuon kirjasta saa apua oman pakohuoneen suunnitteluun. Laita mukaan kutsu ratkaisemaan ensimmäinen itse keksitty arvoitus. Kirja on käytetty.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "giftFamily": "design-own-escape-game",
+    "image": "/lahja-kirjat-pakohuonekirja.webp",
+    "imageAlt": "Pakohuonekirja omien arvoitusten tekijälle",
+    "alsoIn": [
+      "lautapelit",
+      "askartelu"
+    ],
+    "sourceSKU": "2434192",
+    "sourceFeedId": 1049
+  },
+  "retkeily-lasten-retkiopas": {
+    "addToFinder": true,
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-lasten-retkiopas&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fmarkus-hotakainen-lasten-retkiopas-2153944",
+    "label": "Katso lasten retkiopas — Finlandia Kirja",
+    "shop": "Finlandia Kirja",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.finlandiakirja.fi/fi/markus-hotakainen-lasten-retkiopas-2153944",
+    "titleOverride": "Lasten retkiopas ja yhteinen retkipäivä",
+    "textOverride": "Merkitkää kalenteriin ensimmäinen retkipäivä ja antakaa lapsen valita oppaasta yksi juttu kokeiltavaksi. Markus Hotakaisen retkiopas on käytetty kirja.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 9.5,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "retkiopas-for-kids",
+    "image": "/lahja-retkeily-lasten-retkiopas.webp",
+    "imageAlt": "Lasten retkiopas ja yhteinen retkipäivä",
+    "sourceSKU": "2153944",
+    "sourceFeedId": 1049
+  },
+  "ruoka-hattarakone": {
+    "addToFinder": true,
+    "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-hattarakone&url=https%3A%2F%2Fwww.coolstuff.fi%2Fkoti-puutarha%2Fkeittio%2Fkodinkoneet%2Fhattarakone-pid-4422",
+    "label": "Katso hattarakone — Coolstuff",
+    "shop": "Coolstuff",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/koti-puutarha/keittio/kodinkoneet/hattarakone-pid-4422",
+    "titleOverride": "KitchPro-hattarakone kotisirkukseen",
+    "textOverride": "Sopikaa kotisirkusilta ja tehkää hattarat aikuisen kanssa. Tällä lahjalla saa koneen, jolla voi järjestää uusia herkkuiltoja.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 48.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "ystava"
+    ],
+    "giftFamily": "cotton-candy-machine",
+    "image": "/lahja-ruoka-hattarakone.webp",
+    "imageAlt": "KitchPro-hattarakone kotisirkukseen",
+    "sourceSKU": "4422",
+    "sourceFeedId": 413
+  },
+  "vaatteet-yksisarviscollege": {
+    "addToFinder": true,
+    "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=vaatteet-yksisarviscollege&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F3011879-3644",
+    "label": "Katso yksisarvispaita — Lindex",
+    "shop": "Lindex",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.lindex.com/fi/p/3011879-3644",
+    "titleOverride": "Lindexin yksisarviscollege",
+    "textOverride": "Pehmeä collegepaita lapselle, jolla yksisarviset ovat jo penaalissa tai lempikirjassa. Katso kaupasta saajan koko.",
+    "noteOverride": "Tarkista tuotteen tiedot kaupasta.",
+    "price": 19.99,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "character-sweatshirt",
+    "image": "/lahja-vaatteet-yksisarviscollege.webp",
+    "imageAlt": "Lindexin yksisarviscollege",
+    "sourceSKU": "9061097",
+    "sourceFeedId": 107
+  },
+  "kahvi-sahkoinen-kahvikortti": {
+    "addToFinder": true,
+    "url": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-sahkoinen-kahvikortti&url=https%3A%2F%2Fwww.kahvikaveri.fi%2Fp%2Felektroninen-kahvikaverin-lahjakortti-20-e%2F",
+    "label": "Katso 20 € lahjakortti — KahviKaveri",
+    "shop": "KahviKaveri",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.kahvikaveri.fi/p/elektroninen-kahvikaverin-lahjakortti-20-e/",
+    "titleOverride": "KahviKaverin sähköinen lahjakortti, 20 €",
+    "textOverride": "Anna kahvin ystävälle mahdollisuus valita uusi paahto tai omaan keittimeen sopiva jauhatus. Valitse 20 euron sähköinen lahjakortti. Tarkista toimitusaika tilatessa.",
+    "noteOverride": "Valitse sähköinen 20 euron lahjakortti.",
+    "price": 20,
+    "typesOverride": [
+      "kortti"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "coffee-merchant-gift-card",
+    "image": "/lahja-kahvi-sahkoinen-kahvikortti.webp",
+    "imageAlt": "KahviKaverin sähköinen lahjakortti, 20 €",
+    "alsoIn": [
+      "ruoka"
+    ],
+    "sourceSKU": "GC05PD020",
+    "sourceFeedId": 2378
+  },
+  "elamykset-ilmailumuseo": {
+    "addToFinder": true,
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-ilmailumuseo&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Faikuisten-paeaesylippu-suomen-ilmailumuseoon-vantaa%2F",
+    "label": "Katso aikuisten pääsylippu — Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "service",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/aikuisten-paeaesylippu-suomen-ilmailumuseoon-vantaa/",
+    "titleOverride": "Ilmailumuseon pääsylippu aikuiselle, Vantaa",
+    "textOverride": "Kierrellään lentokoneiden keskellä Vantaalla. Lahja sisältää yhden aikuisen pääsylipun. Alle 7-vuotias pääsee museon hinnaston mukaan maksutta mukaan. Kouluikäiselle ostetaan oma lippu.",
+    "noteOverride": "Sähköinen lahjakortti. Tarkista varattavat ajankohdat palveluntarjoajalta.",
+    "price": 12,
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "vanhempi"
+    ],
+    "giftFamily": "aviation-museum-ticket",
+    "image": "/lahja-elamykset-ilmailumuseo.webp",
+    "imageAlt": "Ilmailumuseon pääsylippu aikuiselle, Vantaa",
+    "imageCaption": "Kuva palvelusta",
+    "priceScope": "whole-gift",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/faq/",
+      "checkedOn": "10.12.2026"
+    }
+  },
+  "elamykset-lastenlauantai": {
+    "addToFinder": true,
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-lastenlauantai&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flasten-lauantai-teatteresitys%2F",
+    "label": "Katso lasten teatterilippu — Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "service",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lasten-lauantai-teatteresitys/",
+    "titleOverride": "Lasten lauantai Teatteri Tuikkeessa",
+    "textOverride": "Valitkaa lapsen kanssa esitys Teatteri Tuikkeen ohjelmistosta Helsingissä. Lahjakortti kattaa yhden paikan. Tarkista esityksen ikäsuositus ja varaa aikuiselle tarvittaessa oma lippu.",
+    "noteOverride": "Sähköinen lahjakortti. Tarkista varattavat ajankohdat palveluntarjoajalta.",
+    "price": 15,
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "children-theatre-ticket",
+    "image": "/lahja-elamykset-lastenlauantai.webp",
+    "imageAlt": "Kuvituskuva tytöstä, joka pitää kädessään palavaa tikkua",
+    "imageCaption": "Kuvituskuva",
+    "priceScope": "whole-gift",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/faq/",
+      "checkedOn": "10.12.2026"
+    }
+  },
+  "askartelu-paintparty": {
+    "addToFinder": true,
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-paintparty&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaint-party-teerenpeli%2F",
+    "label": "Katso maalausilta — Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "service",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paint-party-teerenpeli/",
+    "titleOverride": "Ohjattu Paint&Party-maalausilta yhdelle",
+    "textOverride": "Kahden tunnin maalausillassa syntyy oma taulu ohjaajan tuella. Yhden hengen lippu kattaa maalaustarvikkeet. Valitse saajalle sopiva paikkakunta ja tapahtumapäivä.",
+    "noteOverride": "Sähköinen lahjakortti. Hinta on normaalihinta. Tarkista tapahtumapäivät palveluntarjoajalta.",
+    "price": 49.99,
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "giftFamily": "guided-painting-workshop",
+    "image": "/lahja-askartelu-paintparty.webp",
+    "imageAlt": "Ohjattu Paint&Party-maalausilta yhdelle",
+    "imageCaption": "Kuva palvelusta",
+    "priceScope": "whole-gift",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/faq/",
+      "checkedOn": "10.12.2026"
+    }
+  },
+  "lemmikit-koirapakopeli": {
+    "addToFinder": true,
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-koirapakopeli&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fdogescape-kauppa-apulainen-turku%2F",
+    "label": "Katso koirapakopeli — Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "service",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/dogescape-kauppa-apulainen-turku/",
+    "titleOverride": "DOGescape-koirapakopeli Turussa",
+    "textOverride": "Koira etsii vihjeet kuonollaan ja ihmiset ratkovat arvoitukset. Tunnin lahjakortti kattaa yhden koiran ja 2–4 ihmistä. Koiran ja ohjaajan pitää osata hajutyöskentelyn perusteet.",
+    "noteOverride": "Sähköinen lahjakortti. Tarkista varattavat ajankohdat palveluntarjoajalta.",
+    "price": 80,
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "giftFamily": "dog-scent-escape-game",
+    "image": null,
+    "priceScope": "whole-gift",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/faq/",
+      "checkedOn": "10.12.2026"
+    }
+  },
+  "lemmikit-koira-ja-omistaja-spa": {
+    "addToFinder": true,
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-koira-ja-omistaja-spa&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fihmisen-ja-karvaisen-ystavan-spa-hoitopaketti-kuumakivihieronta-75-minuuttia-salo%2F",
+    "label": "Katso koiran ja omistajan hoitopaketti — Elämyslahjat",
+    "shop": "Elämyslahjat",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "service",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/ihmisen-ja-karvaisen-ystavan-spa-hoitopaketti-kuumakivihieronta-75-minuuttia-salo/",
+    "titleOverride": "Hemmotteluhetki koiralle ja omistajalle, Salo",
+    "textOverride": "Koiranomistajalle 75 minuutin kuumakivihieronta ja koiralle oma hemmotteluhoito. Lahjakortti kattaa molemmat. Hoidot järjestetään eri osoitteissa Salossa.",
+    "noteOverride": "Sähköinen lahjakortti. Tarkista varattavat ajankohdat palveluntarjoajalta.",
+    "price": 185,
+    "typesOverride": [
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "kumppani",
+      "ystava"
+    ],
+    "giftFamily": "dog-and-owner-spa",
+    "image": null,
+    "priceScope": "whole-gift",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/faq/",
+      "checkedOn": "10.12.2026"
+    }
+  },
+  "pelaaminen-snes-muki": {
+    "addToFinder": true,
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-snes-muki&url=https%3A%2F%2Fwww.partyking.fi%2Fsnes-ohjainmuki-77335.html",
+    "label": "Katso SNES-ohjainmuki — Partyking",
+    "shop": "Partyking",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.partyking.fi/snes-ohjainmuki-77335.html",
+    "sourceSKU": "77335-1",
+    "titleOverride": "SNES-ohjainmuki retropelaajalle",
+    "textOverride": "Super Nintendon ohjain on mukin kyljessä. Anna mukaan kutsu kokeilemaan yhdessä sitä vanhaa peliä, josta saaja on puhunut.",
+    "noteOverride": "Hinta on tavallinen tuotehinta. Tarkista tuotteen tiedot kaupasta.",
+    "price": 9.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "lapsi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "teini",
+      "ystava"
+    ],
+    "giftFamily": "retro-console-mug",
+    "image": null
+  },
+  "korut-perhoskaulakoru": {
+    "addToFinder": true,
+    "url": "https://at.kulta-center.com/t/t?a=1498456315&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=korut-perhoskaulakoru&url=https%3A%2F%2Fwww.kulta-center.com%2Ffi%2Fhopeinen-kaulakoru-perhonen-y211007n-a-18-45",
+    "label": "Katso hopeinen perhoskaulakoru — Kulta-Center",
+    "shop": "Kulta-Center",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.kulta-center.com/fi/hopeinen-kaulakoru-perhonen-y211007n-a-18-45",
+    "sourceSKU": "Y211007N-A-18-45",
+    "titleOverride": "Hopeinen perhoskaulakoru",
+    "textOverride": "Pieni violetti perhonen koululaisen juhlapäivään. Anna mukaan kortti, johon kirjoitat, mistä hänen jutustaan olet tänä vuonna erityisen ylpeä. Tarkista ketjun pituus saajalle sopivaksi.",
+    "noteOverride": "Hinta on tavallinen tuotehinta. Tarkista tuotteen tiedot kaupasta.",
+    "price": 39.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "butterfly-necklace",
+    "image": null
+  },
+  "vaatteet-peppi-rannekorut": {
+    "addToFinder": true,
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=vaatteet-peppi-rannekorut&url=https%3A%2F%2Fwww.partyking.fi%2Fpeppi-rannekoru-ja-riipukset-110189.html",
+    "label": "Katso Peppi-rannekorusetti — Partyking",
+    "shop": "Partyking",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "checkedOn": "10.12.2026",
+    "sourceUrl": "https://www.partyking.fi/peppi-rannekoru-ja-riipukset-110189.html",
+    "sourceSKU": "110189-1",
+    "titleOverride": "Peppi Pitkätossun rannekorusetti",
+    "textOverride": "Kootkaa omat rannekorut. Kuka valitsee Pikku Ukon ja kuka Huvikummun? Paketissa on kolme rannekorua ja 18 riipusta. Tarkista ikäsuositus, sillä setissä on pieniä osia.",
+    "noteOverride": "Tarkista pakkauksen ikäsuositus. Sisältää pieniä osia.",
+    "price": 12.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "charm-bracelet-kit",
+    "image": null,
+    "alsoIn": [
+      "korut",
+      "askartelu"
+    ]
   }
 };
 

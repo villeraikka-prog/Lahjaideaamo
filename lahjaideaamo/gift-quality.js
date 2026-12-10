@@ -1,5 +1,5 @@
-/* Editorial gift quality, reviewed 2026-12-09.
- * Contains all 418 active finder ideas; inactive kahvi-siirapit is omitted.
+/* Editorial gift quality, reviewed 2026-12-10.
+ * Contains all 444 active finder ideas; inactive kahvi-siirapit is omitted.
  * score: 1 routine basic, 2 weak without a specific wish, 3 context-dependent,
  *        4 strong gift, 5 distinctive personal delight or experience.
  * Rate the gift idea itself, not an optional affiliate material/component.
@@ -192,7 +192,7 @@ const giftQualityMap = {
   "korut-lisa-6": { score: 5, family: "jewellery-workshop", concept: "solv-cast-own-silver-ring" },
 
   // pelaaminen
-  "pelaaminen-0": { score: 4, family: "hosted-video-game-session", concept: "personal-two-player-game-invitation" },
+  "pelaaminen-0": { score: 4, family: "game-night", concept: "personal-two-player-game-invitation" },
   "pelaaminen-1": { score: 2, family: "desk-mat", concept: "generic-xl-gaming-desk-mat" },
   "pelaaminen-2": { score: 3, family: "video-game", concept: "selected-wishlist-video-game" },
   "pelaaminen-3": { score: 4, family: "controller-holder", concept: "boba-fett-controller-holder" },
@@ -205,8 +205,8 @@ const giftQualityMap = {
   "pelaaminen-pelit": { score: 4, family: "magazine-subscription", concept: "pelit-subscription" },
   "pelaaminen-aksolotli": { score: 4, family: "character-lamp", concept: "minecraft-axolotl-lamp" },
   "pelaaminen-zelda": { score: 4, family: "drinking-glass-set", concept: "zelda-character-glass-pair" },
-  "pelaaminen-minecraftjuliste": { score: 4, family: "fan-poster", concept: "minecraft-character-poster" },
-  "pelaaminen-lisa-0": { score: 5, family: "home-video-game-tournament", concept: "personal-home-game-tournament" },
+  "pelaaminen-minecraftjuliste": { score: 4, family: "minecraft-fan-gift", concept: "minecraft-character-poster" },
+  "pelaaminen-lisa-0": { score: 5, family: "game-night", concept: "personal-home-game-tournament" },
   "pelaaminen-lisa-2": { score: 4, family: "video-game", concept: "overcooked-two-player-cooking-game" },
   "pelaaminen-lisa-4": { score: 4, family: "video-game", concept: "switch-sports-motion-game" },
   "pelaaminen-lisa-5": { score: 4, family: "arcade-visit", concept: "retro-arcade-visit-for-two" },
@@ -464,6 +464,33 @@ const giftQualityMap = {
   "askartelu-premium-0": { score: 5, family: "lego-model", concept: "lego-italian-riviera-village" },
   "askartelu-premium-1": { score: 5, family: "3d-printer", concept: "desktop-multicolour-3d-printer" },
   "askartelu-premium-2": { score: 4, family: "watercolour-starter-kit", concept: "complete-watercolour-painting-kit" },
+  // December gift assortment additions
+  "koti-aurinkokuntatarrat": { score: 5, family: "space-wall-decor", concept: "aurinkokuntatarrat" },
+  "koti-popcornmaistelu": { score: 5, family: "popcorn-tasting", concept: "popcornmaistelu" },
+  "koti-muurla-emalimuki": { score: 4, family: "enamel-mug", concept: "muurla-emalimuki" },
+  "askartelu-yksisarviskiteet": { score: 5, family: "crystal-growing-kit", concept: "yksisarviskiteet" },
+  "askartelu-glow-kristallit": { score: 4, family: "crystal-growing-kit", concept: "glow-kristallit" },
+  "kahvi-kaakaotikut": { score: 5, family: "hot-chocolate-sticks", concept: "kaakaotikut" },
+  "kauneus-kylpyvaahto": { score: 4, family: "bubble-bath", concept: "kylpyvaahto" },
+  "kauneus-kasvomaalaus": { score: 5, family: "face-paint-kit", concept: "kasvomaalaus" },
+  "lemmikit-kissanminttukuplat": { score: 5, family: "catnip-bubbles", concept: "kissanminttukuplat" },
+  "liikunta-siirrettava-frisbeekori": { score: 5, family: "disc-golf-set", concept: "siirrettava-frisbeekori" },
+  "liikunta-berg-buzzy": { score: 5, family: "pedal-go-kart", concept: "berg-buzzy" },
+  "pelaaminen-yoshi-pehmo": { score: 4, family: "game-character-plush", concept: "yoshi-pehmo" },
+  "pelaaminen-minecraft-vihko": { score: 4, family: "minecraft-fan-gift", concept: "minecraft-vihko" },
+  "kirjat-pakohuonekirja": { score: 5, family: "design-own-escape-game", concept: "pakohuonekirja" },
+  "retkeily-lasten-retkiopas": { score: 5, family: "retkiopas-for-kids", concept: "lasten-retkiopas" },
+  "ruoka-hattarakone": { score: 5, family: "cotton-candy-machine", concept: "hattarakone" },
+  "vaatteet-yksisarviscollege": { score: 4, family: "character-sweatshirt", concept: "yksisarviscollege" },
+  "kahvi-sahkoinen-kahvikortti": { score: 4, family: "coffee-merchant-gift-card", concept: "sahkoinen-kahvikortti" },
+  "elamykset-ilmailumuseo": { score: 5, family: "aviation-museum-ticket", concept: "ilmailumuseo" },
+  "elamykset-lastenlauantai": { score: 5, family: "children-theatre-ticket", concept: "lastenlauantai" },
+  "askartelu-paintparty": { score: 5, family: "guided-painting-workshop", concept: "paintparty" },
+  "lemmikit-koirapakopeli": { score: 5, family: "dog-scent-escape-game", concept: "koirapakopeli" },
+  "lemmikit-koira-ja-omistaja-spa": { score: 5, family: "dog-and-owner-spa", concept: "koira-ja-omistaja-spa" },
+  "pelaaminen-snes-muki": { score: 4, family: "retro-console-mug", concept: "retro-console-mug" },
+  "korut-perhoskaulakoru": { score: 4, family: "butterfly-necklace", concept: "butterfly-necklace" },
+  "vaatteet-peppi-rannekorut": { score: 5, family: "charm-bracelet-kit", concept: "pippi-charm-bracelets" },
 };
 
 if (typeof window !== 'undefined') window.GIFT_QUALITY_MAP = giftQualityMap;

@@ -772,16 +772,22 @@
     catch { return false; }
   };
   for (const [id, offer] of Object.entries(affiliateAdditions)) {
-    const idea = ideasById.get(id);
-    if (!idea || idea.link || !offer || offer.sponsored !== true || offer.checked !== true ||
+    let idea = ideasById.get(id);
+    const theme = id.split('-')[0];
+    const addToFinder = offer?.addToFinder === true;
+    if (addToFinder ? idea || !Object.hasOwn(themedIdeas, theme) || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id) : !idea || idea.link) continue;
+    if (!offer || offer.sponsored !== true || offer.checked !== true ||
       !['exact', 'category', 'supplies', 'service'].includes(offer.matchType) ||
       typeof offer.label !== 'string' || !offer.label.trim()) continue;
     try { if (new URL(offer.url).protocol !== 'https:') continue; } catch { continue; }
-    const replacesPlaceholder = offer.replacesPlaceholder === true;
+    const replacesPlaceholder = offer.replacesPlaceholder === true || addToFinder;
     const validTypes = Array.isArray(offer.typesOverride) && offer.typesOverride.length > 0 &&
       offer.typesOverride.every(type => typeof type === 'string' && Object.hasOwn(typeLabels, type));
     const validRecipients = Array.isArray(offer.recipients) && offer.recipients.length > 0 &&
       offer.recipients.every(recipient => typeof recipient === 'string' && Object.hasOwn(recipientLabels, recipient));
+    const textOnly = addToFinder && offer.image === null;
+    const validImage = textOnly || (typeof offer.image === 'string' &&
+      (isHttpsUrl(offer.image) || /^\/(?!\/)/.test(offer.image)));
     // A replacement is atomic: partial or malformed data must not attach an adult
     // product to an old child's activity, price, image or delivery promise.
     if (replacesPlaceholder && (
@@ -789,12 +795,14 @@
       !validTypes || !validRecipients ||
       !['titleOverride', 'textOverride', 'noteOverride'].every(field => typeof offer[field] === 'string' && offer[field].trim()) ||
       !Number.isFinite(offer.price) || offer.price <= 0 || typeof offer.checkedOn !== 'string' || !offer.checkedOn.trim() ||
-      !isHttpsUrl(offer.sourceUrl) || typeof offer.image !== 'string' ||
-      !(isHttpsUrl(offer.image) || /^\/(?!\/)/.test(offer.image)) ||
+      !isHttpsUrl(offer.sourceUrl) || !validImage ||
       (offer.minAge != null && (!Number.isFinite(offer.minAge) || offer.minAge < 0)) ||
       (offer.preferredRecipients !== undefined && (!Array.isArray(offer.preferredRecipients) ||
-        offer.preferredRecipients.some(recipient => !offer.recipients.includes(recipient))))
+        offer.preferredRecipients.some(recipient => !offer.recipients.includes(recipient)))) ||
+      (offer.alsoIn !== undefined && (!addToFinder || !Array.isArray(offer.alsoIn) ||
+        offer.alsoIn.some(interest => interest === theme || !Object.hasOwn(themedIdeas, interest))))
     )) continue;
+    if (addToFinder) idea = makeIdea([offer.titleOverride, offer.textOverride, offer.typesOverride, offer.noteOverride], id, 0);
     idea.link = {url: offer.url, label: offer.label, sponsored: true, checked: true,
       shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
     // Keep the stable ID while describing the actual linked gift, including a
@@ -865,7 +873,16 @@
         idea.imageCaption = offer.imageCaption.trim();
       }
     }
+    if (addToFinder) {
+      if (textOnly) idea.textOnly = true;
+      ideasById.set(id, idea);
+      for (const interest of new Set([theme, ...(offer.alsoIn || [])])) themedIdeas[interest].push(idea);
+    }
   }
+  // Existing named café gift, available as an electronic voucher, fits both food searches.
+  const cafeGift = ideasById.get('elamykset-lisa-1');
+  if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);
+
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
     recipient, [
       ...picks.trim().split(/\s+/).map(id => ideasById.get(id)).filter(idea => idea && !idea.recipients),
@@ -963,8 +980,11 @@
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
   const forChildren = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
+  const unsuitableForChildren = new Set(['koti-1', 'retkeily-2', 'kauneus-0', 'kahvi-1']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([
+    ['pelaaminen-0', 'peli-ilta'], ['pelaaminen-lisa-0', 'peli-ilta'],
+    ['pelaaminen-minecraftjuliste', 'minecraft'], ['pelaaminen-minecraft-vihko', 'minecraft'],
     ['kalastus-ahven', 'vieheet'], ['kalastus-2', 'vieheet'],
     ['kalastus-junior', 'virvelisetti'], ['kalastus-rantavirveli', 'virvelisetti'],
     ['pelaaminen-1', 'pelisaldo'], ['pelaaminen-3', 'pelisaldo'],
@@ -992,7 +1012,7 @@
   function ideaPools({interest, budget, budgetMode = 'band', today, type, recipient}) {
     const matches = idea => !idea.unavailableSince && matchesBudget(idea, {budget, budgetMode}) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
-      (recipient !== 'lapsi' || !(idea.minAge >= 12)) &&
+      (recipient !== 'lapsi' || (!(idea.minAge >= 12) && !unsuitableForChildren.has(idea.id))) &&
       (recipient !== 'teini' || !(idea.minAge >= 18)) &&
       (idea.recipients ? (!recipient || idea.recipients.includes(recipient)) : (
         (!(recipient === 'lapsi' || recipient === 'teini') || !adultPicks.has(idea.id)) &&
@@ -1006,11 +1026,17 @@
     const ranked = ideas => ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
     const theme = themedIdeas[interest];
     if (theme) {
-      const byGift = variedFirst(ranked(theme), idea => giftFamilies.get(idea.id) || idea.id);
+      const rankedTheme = ranked(theme);
+      // The smallest coffee/tea budget otherwise leads with two ways to prepare tea.
+      if (interest === 'kahvi' && budget === 15) {
+        const cocoa = rankedTheme.findIndex(idea => idea.id === 'kahvi-kaakaotikut');
+        if (cocoa > 0) rankedTheme.unshift(...rankedTheme.splice(cocoa, 1));
+      }
+      const byGift = variedFirst(rankedTheme, idea => giftFamilies.get(idea.id) || idea.id);
       let targeted = curatedFirst(diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]), idea => idea.types[0], categoryLimit, recipient);
       const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
-      const adjacent = ranked(relatedInterests[interest].flatMap(key => themedIdeas[key]))
-        .filter(idea => !destinations.has(originalDestination(idea)));
+      const adjacent = ranked([...new Set(relatedInterests[interest].flatMap(key => themedIdeas[key]))])
+        .filter(idea => !targeted.includes(idea) && !destinations.has(originalDestination(idea)));
       if (budgetMode === 'max') {
         targeted = preferWholeGiftTies(targeted, recipient);
         return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
@@ -1321,12 +1347,37 @@
     return budgetMode === 'max' ? preferWholeGiftTies(ordered, recipient, categoryLimit + 1, topic) : ordered;
   }
 
-  function surpriseChoices(ideas, mainIdeas) {
-    const merchants = new Set(mainIdeas.map(merchantKey).filter(Boolean));
-    const differentShops = ideas.filter(idea => merchantKey(idea) && !merchants.has(merchantKey(idea)));
+  function openingIdeas(ordered, limit, today) {
+    if (!today) return ordered.slice(0, limit);
+    // Keep eligible ideas in the results, but avoid filling the initial screen
+    // with three links from one merchant. Prefer documented electronic gifts.
+    const isReady = idea => idea.mode === 'Sähköinen' && idea.quote;
+    const first = [];
+    const shops = new Map();
+    for (const idea of [...ordered.filter(isReady), ...ordered.filter(idea => !isReady(idea))]) {
+      if (first.length === limit) break;
+      const shop = merchantKey(idea);
+      const count = shops.get(shop) || 0;
+      if (shop && count >= 2) continue;
+      first.push(idea);
+      if (shop) shops.set(shop, count + 1);
+    }
+    return first;
+  }
+
+  function surpriseChoices(ideas, mainIdeas, today = false) {
+    const score = idea => giftQuality[idea.id]?.score || 3;
+    const family = idea => giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
+    const families = new Set(mainIdeas.map(family));
+    const merchants = mainIdeas.map(merchantKey).filter(Boolean);
+    const candidates = ideas.filter(idea => score(idea) >= 3 && !families.has(family(idea)) &&
+      (!today || !merchantKey(idea) || merchants.filter(shop => shop === merchantKey(idea)).length < 2));
+    const stronger = candidates.filter(idea => score(idea) >= 4);
+    const eligible = stronger.length ? stronger : candidates;
+    const differentShops = eligible.filter(idea => merchantKey(idea) && !merchants.includes(merchantKey(idea)));
     if (differentShops.length) return differentShops;
-    const unlinked = ideas.filter(idea => !merchantKey(idea));
-    return unlinked.length ? unlinked : ideas;
+    const unlinked = eligible.filter(idea => !merchantKey(idea));
+    return unlinked.length ? unlinked : eligible;
   }
 
   function matchingCount(filters) {
@@ -1582,6 +1633,7 @@
   function cardMedia(idea, linkImage = true) {
     const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
+    if (idea.textOnly) return {brand, html: ''};
     const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
     // The verified Terra Mini offer has no stored product photo. Use an existing
@@ -1649,16 +1701,16 @@
     window.LahjaEvents?.setFinderContext({...selection, budget_mode: budgetMode});
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
-    const firstIdeas = targeted.slice(0, categoryLimit);
-    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, firstIdeas), rotation) : discoveryOrder(other, rotation, recipient, budgetMode);
+    const opening = openingIdeas(targeted, categoryLimit, today);
+    const alternatives = hasCategory ? rotateIdeas(surpriseChoices(other, opening, today), rotation)
+      : discoveryOrder(other, rotation, recipient, budgetMode);
+    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today);
     const surprise = hasCategory
-      ? (targeted.length >= categoryLimit ? alternatives[0] : undefined)
-      : alternatives[categoryLimit];
-    if (hasCategory && surprise) firstIdeas.push(surprise);
-    const ideas = hasCategory
-      ? [...firstIdeas, ...targeted.slice(categoryLimit)]
-      : [...targeted, ...alternatives];
-    const initialCount = hasCategory ? firstIdeas.length : categoryLimit + 1;
+      ? (opening.length === categoryLimit ? alternatives[0] : undefined)
+      : firstIdeas[categoryLimit];
+    const remainingIdeas = (hasCategory ? targeted : alternatives).filter(idea => !firstIdeas.includes(idea));
+    const ideas = hasCategory && surprise ? [...firstIdeas, surprise, ...remainingIdeas] : [...firstIdeas, ...remainingIdeas];
+    const initialCount = firstIdeas.length + Number(hasCategory && Boolean(surprise));
     ideaCount = ideas.length;
     lastSelection = ideas.slice(0, Math.max(initialCount, expandedCount));
     if (!ideaCount) title.textContent = 'Näillä valinnoilla ei löytynyt lahjaa';
@@ -1675,7 +1727,7 @@
     }
     const restoreShuffleFocus = document.activeElement === shuffleButton;
     grid.innerHTML = lastSelection.map((idea, index) => {
-      const isSurprise = idea === surprise;
+      const isSurprise = idea === surprise && (giftQuality[idea.id]?.score || 3) >= 3;
       const media = cardMedia(idea);
       const occasion = idea.mode === 'Sähköinen' ? 'Tarkista sähköinen toimitus' : idea.mode;
       const kind = ideaKind(idea);
@@ -1919,7 +1971,7 @@
     selection = {interest, budget, budgetMode, today: todayFilter.checked, type: typeFilter.value, recipient};
     const offset = Number(params.get('vaihto'));
     const extraCount = ideaPools(selection).other.length;
-    if (initial && !location.search) emptyQueryRotation = Math.floor(Math.random() * Math.min(extraCount, categoryLimit + 1));
+    if (initial && !location.search) emptyQueryRotation = Math.floor(Math.random() * Math.min(extraCount, 16));
     rotation = !location.search ? emptyQueryRotation
       : Number.isInteger(offset) && offset >= 0 && offset < extraCount ? offset : 0;
     const requestedCount = Number(params.get('maara'));
