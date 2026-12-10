@@ -34,14 +34,6 @@ const guideVisuals = new Map([
     src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
     alt: 'Leipä pakataan paperipussiin pieneksi viemiseksi.'
   }],
-  ['lahja-opettajalle', {
-    src: '/artikkeli-korttiteksti.webp', width: 1040, height: 693,
-    alt: 'Käsin kirjoitettu tervehdys tekee opettajan kiitoskortista henkilökohtaisen.'
-  }],
-  ['lahja-vauvan-vanhemmille', {
-    src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
-    alt: 'Tuore leipä pakataan mukaan, ideana ennalta sovitut viemiset vauvan vanhemmille.'
-  }],
   ['lahja-ystavalle', {
     src: '/artikkeli-korttiteksti.webp', width: 1040, height: 693,
     alt: 'Käsin kirjoitettu tervehdys kortissa.'
@@ -94,6 +86,31 @@ const bodyVisuals = new Map([
     anchor: '17-vuotiaalle', src: '/lehti-yllatyslippu.webp', width: 1138, height: 727,
     alt: 'Tulostettava keikkakutsu, jossa on paikka artistin, keikkapaikan ja seuralaisen nimelle.',
     href: '/blog/keikkalippu-lahjaksi/', label: 'Katso kolme tapaa paljastaa keikkayllätys'
+  }],
+  ['lahja-neulojalle', {
+    anchor: 'pieni', src: '/kortti-silmukat.webp', width: 412, height: 412,
+    alt: 'Neuletyö, pienet sakset ja erivärisiä silmukkamerkkejä.',
+    label: 'Avattava merkki kiinnittyy suoraan silmukkaan. Pienet sakset kulkevat projektipussissa.'
+  }],
+  ['lahja-opettajalle', {
+    anchor: 'kortti', src: '/artikkeli-korttiteksti-720.webp', width: 720, height: 480,
+    alt: 'Käsi kirjoittaa tervehdystä avoimeen korttiin.',
+    label: 'Jätä tilaa lasten nimille, jos kortti annetaan koko luokalta.'
+  }],
+  ['lahja-vauvan-vanhemmille', {
+    anchor: 'ensimmainen-kaynti', src: '/artikkeli-tuliaisleipa.webp', width: 867, height: 1300,
+    alt: 'Tuore leipä pakataan paperipussiin.',
+    label: 'Sovi tuomisista etukäteen, jotta ruoka tulee käyttöön.'
+  }],
+  ['itse-tehty-joululahja', {
+    anchor: 'retki', src: '/retkikahvit.webp', width: 640, height: 318,
+    alt: 'Kaksi kahvikuppia ja korvapuusteja talviretkellä.',
+    label: 'Yhteiseen retkikutsuun riittää tuttu reitti, eväät ja sovittu päivä.'
+  }],
+  ['aineeton-lahja', {
+    anchor: 'toteutus', src: '/artikkeli-korttiteksti-720.webp', width: 720, height: 480,
+    alt: 'Käsin kirjoitettu viesti avoimessa kortissa.',
+    label: 'Kirjoita korttiin, mitä olet luvannut järjestää ja milloin.'
   }]
 ]);
 
@@ -105,10 +122,18 @@ export function guideArticleImage(slug) {
 export function fillGuideBodyVisuals(html, slug) {
   const key = String(slug ?? '').replace(/^\/+|\/+$/g, '');
   const visual = bodyVisuals.get(key);
-  if (!visual || html.includes('data-guide-visual="' + visual.anchor + '"')) return html;
-  const section = new RegExp('(<h2 id="' + visual.anchor + '">[\\s\\S]*?<\\/h2>\\s*<p>[\\s\\S]*?<\\/p>)');
-  const figure = `<figure class="guide-visual-note" data-guide-visual="${visual.anchor}"><img src="${visual.src}" width="${visual.width}" height="${visual.height}" alt="${escapeAttribute(visual.alt)}" loading="lazy" decoding="async"><figcaption><a href="${visual.href}">${visual.label}</a></figcaption></figure>`;
-  return html.replace(section, '$1\n' + figure);
+  const marker = '<!-- guide-body-visual -->';
+  if (!visual) return html;
+  if (!html.includes(marker)) {
+    if (html.includes('data-guide-visual="' + visual.anchor + '"')) return html;
+    throw new Error('Missing guide illustration placement: ' + key);
+  }
+  const caption = visual.href ? '<a href="' + visual.href + '">' + visual.label + '</a>' : escapeAttribute(visual.label);
+  const figure = '<figure class="guide-visual-note" data-guide-visual="' + visual.anchor + '">' +
+    '<img' + (visual.href ? '' : ' class="guide-scene-photo"') + ' src="' + visual.src + '" width="' + visual.width + '" height="' + visual.height + '" alt="' +
+    escapeAttribute(visual.alt) + '" loading="lazy" decoding="async">' +
+    '<figcaption>' + caption + '</figcaption></figure>';
+  return html.replace(marker, figure);
 }
 
 // Put the guide's existing quick answers inside the text panel, ahead of the decorative cover.

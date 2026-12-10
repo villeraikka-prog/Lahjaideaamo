@@ -114,7 +114,7 @@ for (const slug of ['', ...guides]) {
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
   source = fillGuideBodyVisuals(fillGuideVisuals(source, slug), slug);
   source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: guideArticleImage(slug), origin: origin.origin });
-  source = prioritizeGuidePicks(fillGuideFavorites(fillPartnerOffers(fillGiftOffers(source), slug), slug));
+  source = prioritizeGuidePicks(fillGuideFavorites(fillPartnerOffers(fillGiftOffers(source, {slug}), slug), slug));
   await writeFile(file, favoriteAssets(hostedHtml(source), slug).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
 

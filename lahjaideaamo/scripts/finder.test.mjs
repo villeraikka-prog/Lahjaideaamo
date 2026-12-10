@@ -429,6 +429,27 @@ test('shop picks share a grid, keep their tracking links and have useful image t
   assert.ok(!fillGiftOffers(`<!-- gift-offer: ${first.key} -->`).includes('guide-offer-grid'));
 });
 
+test('catalog guide cards pair their photo and checkout link with the correct placement', () => {
+  const key = 'kahvi-lisa-1';
+  const recorded = catalogueOffers[key];
+  const html = fillGiftOffers(
+    `<!-- catalog-offer: ${key} -->\n<!-- gift-offer: sushi -->\n<h2>Kirjoita kortti</h2>\n<!-- catalog-offer: ${key} -->`,
+    {slug: 'lahja-opettajalle'}
+  );
+  assert.equal((html.match(/class="guide-offer-grid"/g) || []).length, 1);
+  assert.match(html, /<\/div><\/div><\/div>\n<h2>Kirjoita kortti<\/h2>/);
+  assert.ok(html.includes(`src="${recorded.image}"`));
+  assert.ok(html.includes(`Hinta tarkistettu ${recorded.checkedOn}`));
+  const links = [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => new URL(href.replaceAll('&amp;', '&')));
+  for (const url of [links[0], links[2]]) {
+    assert.equal(url.searchParams.get('epi'), 'lahja-opettajalle');
+    assert.equal(url.searchParams.get('epi2'), key);
+    assert.equal(url.searchParams.get('url'), new URL(recorded.url).searchParams.get('url'));
+    assert.equal([...url.searchParams.keys()].at(-1), 'url');
+  }
+  assert.throws(() => fillGiftOffers('<!-- catalog-offer: unknown -->', {slug: 'lahja-opettajalle'}), /Incomplete guide recommendation/);
+});
+
 test('TradeTracker additions price the complete tea gift and preserve category scope', () => {
   const tea = ideasById.get('kahvi-astiasto');
   assert.equal(tea.maxPrice, 143.9);

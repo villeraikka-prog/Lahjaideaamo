@@ -64,3 +64,42 @@
 
 .guide-main .hub-nav.hub-topic-nav { padding-bottom: 12px; }
 .guide-main .hub-nav.hub-occasion-nav a { background: var(--lavender, #e7e5fb); }
+
+/* Section covers sit alongside the directory on wide layouts. */
+.hub-section-cover {
+  --hub-cover-color: var(--lavender, #e7e5fb);
+  align-self: start;
+  display: grid;
+  overflow: clip;
+  border-radius: 16px;
+  background: var(--hub-cover-color);
+}
+[aria-labelledby="harrastus"] > .hub-section-cover { --hub-cover-color: var(--mint, #e5eee4); }
+[aria-labelledby="tilanne"] > .hub-section-cover { --hub-cover-color: #f0dfda; }
+[aria-labelledby="budjetti"] > .hub-section-cover { --hub-cover-color: #f3e7be; }
+[aria-labelledby="joulu"] > .hub-section-cover { --hub-cover-color: #dce8df; }
+.hub-section-cover > div { min-width: 0; padding: clamp(18px, 2.4vw, 30px); }
+.hub-section-cover > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.hub-index .hub-list li > a:first-child:focus-visible { color: var(--accent); }
+@media (min-width: 801px) {
+  .hub-section-cover { position: sticky; top: 96px; }
+}
+@media (max-width: 800px) {
+  .hub-section-cover {
+    grid-template-columns: minmax(0, 1fr) clamp(96px, 23vw, 192px);
+    align-items: center;
+  }
+  .hub-section-cover > img {
+    align-self: stretch;
+    min-height: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .guide-main .hub-section-cover .hub-direction { margin-top: 8px; font-size: .8125rem; line-height: 1.5; }
+}
