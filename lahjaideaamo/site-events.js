@@ -108,7 +108,7 @@
     for (const card of document.querySelectorAll('.result-card[data-idea-id], #favorites-list > li[data-idea-id], [data-guide-offer]')) {
       // Observe the name/price region, which fits a small phone viewport even
       // when the complete product card is taller than the screen.
-      const target = card.querySelector('.result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading') || card;
+      const target = card.querySelector('.result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading, .guide-selection-heading') || card;
       if (observed.has(target)) continue;
       const details = cardDetails(card);
       if (!details.idea_id) continue;

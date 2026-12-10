@@ -71,6 +71,8 @@ test('gift guides render two or three supported recommendations through the shar
     const cards = getElementsByTagName('article', dom).filter(el => el.attribs['data-guide-selection']);
     assert.ok(cards.length === 2 || cards.length === 3, slug);
     for (const card of cards) {
+      assert.equal(card.attribs['data-guide-offer'], card.attribs['data-guide-selection'], slug);
+      assert.equal(card.parent.parent.attribs['data-guide-placement'], 'quick-picks', slug);
       assert.equal(getElementsByTagName('img', card.children).length, 1, slug);
       assert.equal(getElementsByTagName('h3', card.children).length, 1, slug);
       const [link] = getElementsByTagName('a', card.children);

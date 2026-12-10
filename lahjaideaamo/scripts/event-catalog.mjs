@@ -8,7 +8,7 @@ import cardTexts from '../card-texts.js';
 // from inserting arbitrary strings or personal text into an item-ID field.
 export async function writeEventCatalog(root, output) {
   const ids = new Set([...Object.keys(quality), ...offers.map(offer => offer.theme + '-' + offer.key)]);
-  for (const slug of ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle']) {
+  for (const slug of ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-alle-20-euroa', 'viime-hetken-lahja']) {
     const html = await readFile(join(output, slug, 'index.html'), 'utf8');
     for (const [, id] of html.matchAll(/data-idea-id="([a-z0-9-]+)"/g)) ids.add(id);
     for (const [, key] of html.matchAll(/data-guide-offer="([a-z0-9-]+)"/g)) ids.add('opas-' + key);

@@ -666,7 +666,9 @@
     border-radius: 8px;
   }
   .guide-selection-image img { height: 94px; }
-  .guide-selection-image figcaption { right: 2px; bottom: 2px; }
+  .guide-selection-image:has(figcaption) { grid-template-rows: 76px 18px; }
+  .guide-selection-image:has(figcaption) img { height: 76px; }
+  .guide-selection-image figcaption { position: static; padding: 0; background: transparent; }
   .guide-selection-copy { display: contents; }
   .guide-selection-heading { align-self: center; }
   .guide-selection-heading .guide-selection-price,

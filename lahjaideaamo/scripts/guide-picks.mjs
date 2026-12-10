@@ -107,7 +107,8 @@ export function guideSelection(slug) {
 function renderPick(pick) {
   const {key, title, image, imageAlt, href, label, price, priceDate, text, note, illustration} = pick;
   const priceLabel = price && priceDate ? '<small>Hinta tarkistettu ' + escape(priceDate) + '.</small>' : '';
-  return '<article class="guide-selection-card" id="lahjaehdotus-' + key + '" data-guide-selection="' + key + '">' +
+  return '<article class="guide-selection-card" id="lahjaehdotus-' + key + '" data-guide-selection="' + key +
+    '" data-guide-offer="' + key + '">' +
     '<figure class="guide-selection-image"><img src="' + escape(image) +
     '" sizes="(max-width: 640px) 118px, (max-width: 1050px) 240px, 360px" loading="lazy" decoding="async" alt="' +
     escape(imageAlt || title) + '">' + (illustration ? '<figcaption>Kuvituskuva</figcaption>' : '') + '</figure>' +
@@ -168,7 +169,7 @@ export function applyGuideSelection(html, slug, {cover, picks}) {
       '<nav class="guide-edition-nav" aria-label="Siirry oppaassa">' +
       '<a href="#lahjaehdotukset">Katso lahjaehdotukset</a><a href="#oppaan-sisalto">Lue opas</a></nav></div>' +
       '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
-      '<section class="guide-selection" aria-labelledby="lahjaehdotukset">' +
+      '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
       '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2><div class="guide-selection-grid" data-count="' + picks.length + '">' +
       picks.map(renderPick).join('\n') + '</div></section>';
   });

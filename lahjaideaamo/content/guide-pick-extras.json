@@ -1,17 +1,18 @@
 {
   "rockbros": {
     "catalog": "kalastus-lisa-3",
-    "image": "kortti-rantapolku.webp",
-    "imageAlt": "Metsän halki kulkeva ulkoilureitti",
+    "image": "opas-kuvitus-ajolasit.webp",
+    "imageAlt": "Tummalinssiset, kasvoja myötäilevät pyöräilylasit",
     "illustration": true,
     "title": "Rockbrosin polarisoivat ajolasit",
     "text": "Pyöräilijälle, joka ajaa auringossa tai vaihtelevassa säässä. Lasien mukana on kehys vahvuuslinsseille. Tarkista istuvuus kypärän kanssa."
   },
   "juoksuvyo": {
     "catalog": "liikunta-1",
-    "image": "kortti-otsalamppu.webp",
-    "imageAlt": "Otsalamppu ulkoiluvarusteena",
-    "illustration": true
+    "image": "opas-kuvitus-juoksuvyo.webp",
+    "imageAlt": "Juoksuvyö, jossa on litteä vetoketjutasku puhelimelle",
+    "illustration": true,
+    "label": "Katso juoksuvyö – Proshop"
   },
   "amazfit": {
     "source": [
@@ -19,8 +20,8 @@
       "cupa_sku=3357737"
     ],
     "shop": "Proshop",
-    "image": "kortti-rantapolku-small.webp",
-    "imageAlt": "Rantapolku ulkoiluun",
+    "image": "opas-kuvitus-urheilukello.webp",
+    "imageAlt": "Mustarannekkeinen urheilukello",
     "illustration": true,
     "title": "Amazfit Bip 6 -urheilukello",
     "text": "Juoksijalle, joka haluaa seurata matkaa ja vauhtia. Varmista ennen ostoa, että kello sopii hänen puhelimeensa ja käyttämiinsä sovelluksiin.",
@@ -29,8 +30,8 @@
   },
   "urheiluhieronta": {
     "catalog": "liikunta-5",
-    "image": "lehti-kutsu-720.webp",
-    "imageAlt": "Tulostettu kutsu lahjaksi",
+    "image": "opas-kuvitus-urheiluhieronta.webp",
+    "imageAlt": "Hieroja käsittelee juoksijan pohjetta",
     "illustration": true,
     "text": "50 minuutin käynti Helsingissä juoksijalle, joka on itse toivonut hierontaa. Lahja on yhdelle ja saaja varaa itselleen sopivan ajan."
   },
@@ -40,8 +41,8 @@
       "retro-jerseys"
     ],
     "shop": "FansJerseyHub",
-    "image": "lehti-yllatyslippu-720.webp",
-    "imageAlt": "Kutsulippu yllätykseen",
+    "image": "opas-kuvitus-retropaita.webp",
+    "imageAlt": "Viininpunainen ja vaalea raidallinen retrojalkapallopaita",
     "illustration": true,
     "title": "Retropaita lempijoukkueelta",
     "text": "Poimi seuran paita kaudelta, josta saaja puhuu vieläkin. Linkki vie paitavalikoimaan. Tarkista koko ja mallin toimitusaika.",
@@ -59,7 +60,8 @@
     "title": "Antikvaarin sähköinen lahjakortti",
     "text": "Lukijalle, joka etsii vanhaa suosikkiaan tai puuttuvaa osaa kirjasarjasta. Lahjakortti lähetetään saajan sähköpostiin.",
     "price": "alkaen 10 €",
-    "priceDate": "2.12.2026"
+    "priceDate": "2.12.2026",
+    "note": "Katso käyttöehdoista, mitkä myyjät hyväksyvät kortin."
   },
   "kuvapalapeli": {
     "source": [
@@ -85,8 +87,9 @@
     "imageAlt": "Kirjekuori valmiina lahjatervehdykseen",
     "illustration": true,
     "title": "Scandicin hotellilahjakortti",
-    "text": "Sopii osaksi hotelliyön budjettia. Lähetä PDF haluamaasi osoitteeseen ja tarkista käyttöehdot ennen varausta.",
-    "label": "Katso hotellilahjakortit – Scandic"
+    "text": "Lahjakortti sopii osaksi hotelliyön budjettia. Valitse ostomaaksi Suomi, jos saaja käyttää kortin Suomessa. PDF lähetetään valitsemaasi sähköpostiosoitteeseen.",
+    "label": "Katso hotellilahjakortit – Scandic",
+    "note": "Kortilla voi maksaa paikan päällä. Se ei käy ennakkoon maksettavaan varaukseen."
   },
   "kakkulapio": {
     "source": [
@@ -124,10 +127,11 @@
   },
   "fiskars-sakset": {
     "catalog": "askartelu-4",
-    "image": "kortti-tyopoyta.webp",
-    "imageAlt": "Pienet sakset käsityöpöydällä",
+    "image": "opas-kuvitus-sakset.webp",
+    "imageAlt": "Pienet sakset langan ja kankaan leikkaamiseen",
     "illustration": true,
-    "text": "Pienet 13 cm:n sakset mahtuvat ompelu- tai neulepussiin ja sopivat langanpäiden katkaisuun. Tarkista kätisyys."
+    "text": "Pienet 13 cm:n sakset mahtuvat ompelu- tai neulepussiin ja sopivat langanpäiden katkaisuun. Tarkista kätisyys.",
+    "label": "Katso ompelusakset – Proshop"
   },
   "clover-merkit": {
     "source": [
@@ -176,7 +180,7 @@
     ],
     "shop": "KICKS",
     "image": "kalenteri-ecooking.webp",
-    "imageAlt": "Ecookingin punavalkoinen neljän luukun kalenteri",
+    "imageAlt": "Ecookingin punainen neljän luukun kalenteri",
     "title": "Ecooking Advent Calendar 2026",
     "text": "Neljä hajusteetonta täysikokoista tuotetta kasvoille ja vartalolle. Sopii sille, joka käyttää mieluummin muutaman purkin loppuun.",
     "price": "80,90 €",
@@ -188,10 +192,85 @@
       "epi2=nivea-men"
     ],
     "shop": "Proshop",
-    "image": "kortti-voide.webp",
-    "imageAlt": "Ihonhoitotuotteita pöydällä",
+    "image": "opas-kuvitus-kalenteri.webp",
+    "imageAlt": "Tummansininen luukullinen joulukalenteri ja ihonhoitotuotteita",
     "illustration": true,
     "title": "Nivea Men -joulukalenteri",
     "text": "24 luukkua esimerkiksi kasvovoidetta, huulivoidetta ja vartalonhoitotuotteita käyttävälle. Katso päivän hinta ja saatavuus kaupan sivulta."
+  },
+  "elamykset-3": {
+    "catalog": "elamykset-3",
+    "note": "Valitse lahjakorttikaupasta Sunnuntaibrunssi kahdelle hengelle."
+  },
+  "elamykset-lisa-2": {
+    "catalog": "elamykset-lisa-2",
+    "note": "Valitse lahjakorttikaupasta Kylpyläkäynti kahdelle hengelle. Lahjakortti lähetetään sähköpostiin heti maksun jälkeen."
+  },
+  "elamykset-lisa-7": {
+    "catalog": "elamykset-lisa-7",
+    "note": "Valitse perhehuone, kun mukana on lukutaitoisia lapsia ja aikuisia. Kids-versio on 8–13-vuotiaille. Lahjakortti käy maanantaista lauantaihin pyhäpäiviä lukuun ottamatta.",
+    "text": "Exit Room Helsingin Family & Kids Escape antaa 2–6 hengelle yhteisen arvoituksen ratkottavaksi. Noin 70 minuutin kokonaisuuteen kuuluvat ohjeistus ja pelin aikainen tuki."
+  },
+  "elamykset-4": {
+    "catalog": "elamykset-4",
+    "text": "Kymmenen minuutin ajo yhdelle VM Karting Centerin sisäradalla Vantaalla. Mukana ovat ajoperehdytys ja lainakypärä.",
+    "note": "Vähimmäispituus on 135 cm. Ota oma kypärähuppu mukaan tai osta se radalta."
+  },
+  "koti-lisa-4": {
+    "catalog": "koti-lisa-4",
+    "illustration": true,
+    "title": "Kolme kimppua kolmena eri viikkona",
+    "text": "Tilaa merkkipäivän jälkeenkin kukkia. Valitse 35 euron avoin kukkatuote ja kerro floristille, mistä väreistä saaja pitää. Hinta on kolmen kimpun yhteishinta.",
+    "note": "Tilaa jokainen kimppu erikseen ja valitse sille haluamasi toimituspäivä."
+  },
+  "reseptivihkot": {
+    "catalog": "kirjat-lisa-5",
+    "title": "Kolme pientä vihkoa omille resepteille",
+    "text": "Kirjoita yhteen vihkoon kolme luottoreseptiäsi ja lisää marginaaliin omat niksisi. Jätä loput sivut ja kaksi muuta vihkoa saajan resepteille."
+  },
+  "sol-de-janeiro-cheirosa": {
+    "source": [
+      "lahja-teinille",
+      "epi2=sol-de-janeiro-cheirosa"
+    ],
+    "shop": "KICKS",
+    "image": "tuote-kicks-sol-de-janeiro-cheirosa.webp",
+    "imageAlt": "Kolme eriväristä Sol de Janeiro Cheirosa -vartalosuihketta",
+    "title": "Sol de Janeiro Cheirosa -vartalosuihkesetti",
+    "text": "Teinille, joka on jo toivonut Cheirosaa. Kolmesta 30 ml:n suihkeesta voi kokeilla rauhassa, mikä tuoksuista 62, 40 ja 59 on oma suosikki.",
+    "price": "29,40 €",
+    "priceDate": "10.12.2026"
+  },
+  "naturelle-lahjakortti": {
+    "source": [
+      "sahkoinen-lahjakortti",
+      "a=mribw2"
+    ],
+    "shop": "Naturelle",
+    "image": "kortti-voide.webp",
+    "imageAlt": "Pullo ihonhoitotuotetta ja pyyhkeitä",
+    "illustration": true,
+    "title": "Naturellen digitaalinen lahjakortti",
+    "text": "Ihonhoidosta pitävälle, joka valitsee tuotteensa itse. Koodi tulee tilausvahvistuksessa ostajan sähköpostiin.",
+    "note": "Kortin summa käytetään yhdellä tilauksella.",
+    "price": "alkaen 20 €",
+    "priceDate": "2.12.2026"
+  },
+  "elamykset-ilmailumuseo": {
+    "catalog": "elamykset-ilmailumuseo",
+    "text": "Osta aikuisen pääsylippu lahjaksi ja lähetä se päivänsankarille syntymäpäivätervehdyksen mukana. Ilmailumuseossa pääsee kiertämään vanhojen lentokoneiden keskellä Vantaalla.",
+    "note": "Valitse sähköinen lahjakortti. Museokäynti sovitaan myöhemmäksi. Tarkista maksutavan vaikutus toimitusaikaan."
+  },
+  "pelaaminen-lisa-5": {
+    "catalog": "pelaaminen-lisa-5",
+    "note": "Osta kaksi 12 euron lippua samalle yleisövuorolle."
+  },
+  "yleinen-4-0": {
+    "catalog": "yleinen-4-0",
+    "note": "Tulostamiseen tarvittava Instax mini -filmi hankitaan erikseen."
+  },
+  "kahvi-keramiikka": {
+    "catalog": "kahvi-keramiikka",
+    "note": "Tarvitset myös Chemex-suodatinpapereita ja suodatinkahvia."
   }
 }
