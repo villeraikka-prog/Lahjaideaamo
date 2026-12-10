@@ -10,7 +10,7 @@ const read = slug => readFileSync(new URL('../' + slug + '/index.html', import.m
 const walk = node => [node, ...(node.children || []).flatMap(walk)];
 
 test('all quick picks and product cards receive working hidden-until-enhanced controls', () => {
-  for (const [slug, count] of [['lahja-teinille', 9], ['joululahja-teinille', 8], ['lahja-teinipojalle', 5]]) {
+  for (const [slug, count] of [['lahja-teinille', 10], ['joululahja-teinille', 8], ['lahja-teinipojalle', 5]]) {
     const source = fillGiftOffers(read(slug));
     const result = fillGuideFavorites(source, slug);
     const nodes = walk(parseDocument(result));

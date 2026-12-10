@@ -312,6 +312,8 @@ const giftQualityMap = {
   "kauneus-lisa-2": { score: 4, family: "fragrance-discovery-set", concept: "ysl-mini-fragrance-discovery-set" },
   "kauneus-lisa-4": { score: 2, family: "beard-trimmer", concept: "standard-beard-trimmer" },
   "kauneus-lisa-6": { score: 5, family: "perfume-workshop", concept: "design-own-perfume-for-two" },
+  "kauneus-depend-crystal-nail-art": { score: 4, family: "nail-polish", concept: "design-nail-art-together" },
+  "kauneus-malin-goetz-discovery": { score: 5, family: "fragrance-discovery-set", concept: "blind-perfume-tasting-kit" },
 
   // lautapelit
   "lautapelit-0": { score: 4, family: "boardgame-evening", concept: "personal-hosted-board-game-day" },

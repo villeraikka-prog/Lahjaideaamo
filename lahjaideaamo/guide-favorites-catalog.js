@@ -30,6 +30,34 @@ const guideFavoriteIdeas = [
     }
   },
   {
+    "id": "guide-sol-de-janeiro-cheirosa",
+    "title": "Sol de Janeiro Cheirosa -vartalosuihkesetti",
+    "text": "Sopii teinille, joka on jo toivonut Cheirosaa. Paketissa ovat vartalosuihkeet 62, 40 ja 59, kutakin 30 millilitraa.",
+    "types": [
+      "esine"
+    ],
+    "price": "29,40 €",
+    "maxPrice": 29.4,
+    "tier": 1,
+    "quote": {
+      "price": 29.4,
+      "checked": "10.12.2026"
+    },
+    "image": "/tuote-kicks-sol-de-janeiro-cheirosa.webp",
+    "imageAlt": "Sol de Janeiron lahjapakkaus ja kolme eriväristä Cheirosa-vartalosuihketta",
+    "link": {
+      "url": "https://go.kicks.fi/t/t?a=1204771835&as=2135692721&t=2&tk=1&epi=lahja-teinille&epi2=sol-de-janeiro-cheirosa&url=https%3A%2F%2Fwww.kicks.fi%2Fsol-de-janeiro-sunny-sultry-delicious-cheirosa-perfume-mist-discovery-set-90-ml",
+      "label": "Katso Cheirosa-setti – KICKS",
+      "shop": "KICKS",
+      "sponsored": true,
+      "checked": true,
+      "matchType": "exact",
+      "priceScope": "whole-gift",
+      "checkedOn": "10.12.2026",
+      "sourceSKU": "810912039674"
+    }
+  },
+  {
     "id": "guide-smartgames-iq-link",
     "title": "SmartGames IQ Link -pulmapeli",
     "text": "Sopii teinille, joka ratkoo mielellään pulmia itsekseen. Pieni kotelo kulkee mukana junamatkalla, ja tehtävään voi palata myöhemmin.",
