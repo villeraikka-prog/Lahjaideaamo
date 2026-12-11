@@ -2047,6 +2047,23 @@
   }
   form.hidden = false;
   results.hidden = false;
+  const shelfFilters = document.querySelectorAll('[data-shelf-filter]');
+  if (shelfFilters.length) {
+    const shelfCards = [...document.querySelectorAll('[data-shelf-tags]')];
+    const shelfStatus = document.getElementById('home-shelf-status');
+    for (const filter of shelfFilters) {
+      filter.addEventListener('click', () => {
+        const category = filter.dataset.shelfFilter;
+        for (const option of shelfFilters) option.setAttribute('aria-pressed', String(option === filter));
+        for (const card of shelfCards) {
+          card.hidden = category !== 'kaikki' && !card.dataset.shelfTags.split(' ').includes(category);
+        }
+        const visibleCount = shelfCards.filter(card => !card.hidden).length;
+        shelfStatus.textContent = visibleCount === 1 ? 'Yksi lahjaidea' : visibleCount + ' lahjaideaa';
+      });
+    }
+    document.getElementById('home-shelf-filters').hidden = false;
+  }
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
   if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());
