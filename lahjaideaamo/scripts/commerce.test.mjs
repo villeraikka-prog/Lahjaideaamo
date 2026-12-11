@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
+import {fillGiftOffers} from './gift-offers.mjs';
+import {applyGuideSelection, guideSelection} from './guide-picks.mjs';
 import {fillPartnerOffers} from './partner-offers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -23,6 +25,7 @@ const pages = files.map(file => ({
   file,
   nodes: walk(parseDocument(fillPartnerOffers(readFileSync(path.join(root, file), 'utf8'), file.split('/')[0])))
 }));
+const guideSlugs = Object.keys(JSON.parse(readFileSync(path.join(root, 'content/guide-picks.json'), 'utf8')));
 
 test('guide and article copy omits shipping charges from gift advice', () => {
   const shippingCosts = /toimituskulu|postikulu|postimaksu|kuljetusmaksu|noutomaksu|postitettuna|toimituksineen|toimituksesta\s+veloitetaan/iu;
@@ -44,8 +47,10 @@ test('shopping-option links use an affiliate route with a sponsored disclosure',
       const href = link.attribs?.href || '';
       if (!/^https?:/.test(href)) continue;
       assert.match(link.attribs.rel || '', /\bsponsored\b/, file + ': ' + href);
+      const url = new URL(href);
+      const base = url.pathname === '/t/t' && url.searchParams.has('as') ? href.replace(/&epi2?=[^&]*/g, '') : href;
       const legacyTracking = /trackmytarget\.com|kaalimato\.com\/\?a=|[?&](?:tag|awinaffid)=|[?&]a=525413\b/;
-      assert.ok(verifiedCatalogLinks.has(href) || legacyTracking.test(href), file + ': ' + href);
+      assert.ok(verifiedCatalogLinks.has(href) || verifiedCatalogLinks.has(base) || legacyTracking.test(href), file + ': ' + href);
     }
   }
 });
@@ -73,6 +78,23 @@ test('Adtraction guide placements use the approved channel, ad and product varia
       assert.equal(url.searchParams.get('cupa_sku'), sku, page);
       assert.equal(url.searchParams.get('fid'), feed, page);
       assert.equal(url.searchParams.get('url'), destination, page);
+    }
+  }
+});
+
+test('Adtraction links in gift guides identify the guide and placement', () => {
+  for (const slug of guideSlugs) {
+    const file = slug + '/index.html';
+    const source = readFileSync(path.join(root, file), 'utf8');
+    const offers = fillPartnerOffers(fillGiftOffers(source, {slug}), slug);
+    const nodes = walk(parseDocument(applyGuideSelection(offers, slug, guideSelection(slug))));
+    for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\//.test(node.attribs?.href || ''))) {
+      const url = new URL(link.attribs.href);
+      if (url.pathname !== '/t/t' || !url.searchParams.has('as')) continue;
+      assert.deepEqual(url.searchParams.getAll('epi'), [slug], file + ': ' + url.href);
+      const placement = url.searchParams.getAll('epi2');
+      assert.equal(placement.length, 1, file + ': ' + url.href);
+      assert.match(placement[0], /^[a-z0-9]+(?:-[a-z0-9]+)*$/, file + ': ' + url.href);
     }
   }
 });
@@ -110,7 +132,9 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
   };
   for (const [slug, expected] of Object.entries(links)) {
     const {nodes} = pages.find(page => page.file === slug + '/index.html');
-    const actual = nodes.filter(node => node.name === 'a' && node.attribs?.href?.includes('epi=' + slug + '&'));
+    const ids = new Set(expected.map(([id]) => id));
+    const actual = nodes.filter(node => node.name === 'a' && node.attribs?.href?.includes('epi=' + slug + '&') &&
+      ids.has(new URL(node.attribs.href).searchParams.get('epi2')));
     assert.equal(actual.length, expected.length, slug);
     for (const [id, host, advert, destination] of expected) {
       const node = actual.find(node => new URL(node.attribs.href).searchParams.get('epi2') === id);
