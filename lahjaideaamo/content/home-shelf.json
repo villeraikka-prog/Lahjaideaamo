@@ -1,0 +1,29 @@
+[
+  {"guide":"lukijalle","anchor":"sakura-densya","title":"Pienoiskatu kirjahyllyyn","label":"Koottava lahja","image":"/tuote-qa-askartelu-sakura.webp","tags":["itse"]},
+  {"guide":"lahja-pelaajalle","anchor":"pelihalli","title":"Ilta pelihallissa","label":"Elämys Tampereella","image":"/opas-ikuri-arcade-tampere.webp","tags":["elamys"]},
+  {"guide":"joululahja-teinille","pick":"lautapelit-lisa-4","label":"Peli kahdelle","image":"/tuote-sling-puck-640.webp","contain":true,"tags":["alle-20"]},
+
+  {"guide":"lahja-10-vuotiaalle","pick":"askartelu-glow-kristallit","title":"Kasvata hohtavia kiteitä","label":"Pienelle tutkijalle","tags":["alle-20","itse"]},
+  {"guide":"lahja-koiranomistajalle","pick":"lemmikit-koirapakopeli","title":"Pakohuone koiran kanssa","label":"Elämys Turussa","tags":["elamys"]},
+  {"guide":"joululahja-puolisolle","pick":"fondue","label":"Herkkuilta kotona","contain":true,"tags":[]},
+
+  {"guide":"lahja-vanhemmille","pick":"kuvapalapeli","title":"Palapeli omasta kuvasta","label":"Yhteisestä muistosta","image":"/tuote-partyking-oma-kuva-palapeli-640.webp","contain":true,"tags":["alle-20"]},
+  {"guide":"lahja-kahvin-ystavalle","pick":"kahvi-lisa-7","label":"Elämys kahvin ystäville","tags":["elamys"]},
+  {"guide":"joululahja-teinille","pick":"aksolotli","title":"Aksolotli-valaisin","label":"Minecraft-fanille","contain":true,"tags":[]},
+
+  {"guide":"18-vuotislahja","pick":"elamykset-4","title":"Karting-ajo lahjaksi","label":"Vauhtia radalla","tags":["elamys"]},
+  {"guide":"lukijalle","pick":"kirjat-lisa-0","title":"Liiskattu Kisu -kirjanmerkki","label":"Lukijalle","tags":["alle-20"]},
+  {"guide":"tulostettava-lahjakortti","anchor":"voucher-ideas","title":"Kortti ja lupaus","label":"Tee itse","image":"/artikkeli-korttiteksti-720.webp","tags":["alle-20","itse"]},
+
+  {"guide":"lahja-ihmiselle-jolla-on-kaikkea","pick":"elamykset-lisa-0","title":"Retki Tytyrin kaivosmaailmaan","label":"Elämys Lohjalla","tags":["elamys","alle-20"]},
+  {"guide":"joululahja-teinille","pick":"musiikki-3","title":"Ukulele koottavaksi","label":"Rakentajalle ja soittajalle","image":"/tuote-ukulele-koottava-640.webp","tags":["itse"]},
+  {"guide":"lahja-teinille","pick":"kauneus-depend-crystal-nail-art","label":"Luovaa tekemistä kotona","contain":true,"tags":["alle-20","itse"]},
+
+  {"guide":"joululahja-lapselle","pick":"kaleidoskooppi","title":"Kaleidoskooppi pienelle tutkijalle","label":"Lapselle","contain":true,"tags":["alle-20"]},
+  {"guide":"lahja-ystavalle","pick":"askartelu-paintparty","title":"Ohjattu maalausilta","label":"Elämys taiteilijalle","tags":["elamys"]},
+  {"guide":"tupaantuliaislahja","pick":"durin","title":"Morian portit avaimille","label":"Tolkienin ystävälle","contain":true,"tags":[]},
+
+  {"guide":"syntymapaivalahja-aikuiselle","pick":"kauneus-malin-goetz-discovery","title":"Tuoksujen sokkotesti","label":"Kuusi tuoksua kokeiltavaksi","contain":true,"tags":[]},
+  {"guide":"lahja-vanhemmille","pick":"elamykset-3","label":"Elämys Naantalissa","tags":["elamys"]},
+  {"guide":"lahja-kasityoharrastajalle","pick":"askartelu-lisa-0","label":"Pieni käsityöprojekti","contain":true,"tags":["alle-20","itse"]}
+]

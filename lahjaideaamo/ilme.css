@@ -136,10 +136,23 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   font: 760 clamp(27px, 3.1vw, 46px)/1.07 var(--display);
   letter-spacing: -.06em;
 }
-.home-shelf-heading a {
-  display: inline-flex;
-  align-items: center;
+.home-shelf-next {
   min-height: 44px;
+  padding: 5px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: 800 13px/1.2 var(--sans);
+  cursor: pointer;
+}
+.home-shelf-next:hover { filter: brightness(.9); }
+.home-shelf-guides {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: 3px 0 -7px auto;
   gap: 6px;
   white-space: nowrap;
   font-size: 13px;
@@ -152,7 +165,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   gap: 8px;
   margin-bottom: 10px;
 }
-.home-shelf-filters[hidden], .home-shelf-grid > [hidden] { display: none; }
+.home-shelf-filters[hidden], .home-shelf-next[hidden] { display: none; }
 .home-shelf-filters button {
   min-height: 44px;
   padding: 3px 13px;
@@ -166,7 +179,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 }
 .home-shelf-filters button[aria-pressed="true"] { background: var(--shelf-ink); border-color: var(--shelf-ink); color: #fff; }
 .home-shelf-filters button:hover:not([aria-pressed="true"]) { background: #e0eadf; }
-.home-shelf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.home-shelf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
 .home-shelf-card {
   display: flex;
   flex-direction: column;
@@ -215,10 +228,17 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 @media (max-width: 600px) {
   .home-gift-shelf { padding: 10px; border-radius: 15px; }
   .home-shelf-heading { margin-bottom: 2px; }
-  .home-shelf-heading a { font-size: 11px; }
+  .home-shelf-next { padding-inline: 8px; font-size: 11px; }
+  .home-shelf-guides { font-size: 11px; }
   .home-shelf-filters { gap: 5px; }
   .home-shelf-filters button { padding-inline: 8px; font-size: 11px; }
   .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .home-shelf-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .home-shelf-grid > :last-child:nth-child(odd) .home-shelf-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
   .home-shelf-card img { height: clamp(108px, 29vw, 163px); }
   .home-shelf-caption { padding: 7px 6px; min-height: 59px; }
   .home-shelf-caption p { font-size: 10px; }

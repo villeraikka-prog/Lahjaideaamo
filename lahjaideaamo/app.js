@@ -2048,21 +2048,41 @@
   form.hidden = false;
   results.hidden = false;
   const shelfFilters = document.querySelectorAll('[data-shelf-filter]');
-  if (shelfFilters.length) {
-    const shelfCards = [...document.querySelectorAll('[data-shelf-tags]')];
+  const shelfGrid = document.getElementById('home-shelf-grid');
+  if (shelfFilters.length && shelfGrid) {
+    const shelfCards = [...shelfGrid.children, ...document.getElementById('home-shelf-more').content.children];
+    const shelfNext = document.getElementById('home-shelf-next');
     const shelfStatus = document.getElementById('home-shelf-status');
+    const shelfPageSize = 3;
+    let activeCards = shelfCards;
+    let shelfStart = 0;
+
+    function renderShelf() {
+      const visibleCards = activeCards.slice(shelfStart, shelfStart + shelfPageSize);
+      shelfGrid.replaceChildren(...visibleCards);
+      const end = shelfStart + visibleCards.length;
+      const nextCount = Math.min(shelfPageSize, activeCards.length - end);
+      shelfNext.hidden = activeCards.length <= shelfPageSize;
+      shelfNext.textContent = ['Katso alusta', 'Katso viimeinen', 'Katso vielä 2', 'Katso seuraavat 3'][nextCount];
+      shelfStatus.textContent = 'Lahjaideat ' + (shelfStart + 1) + '–' + end + ', yhteensä ' + activeCards.length + '.';
+    }
+
+    shelfNext.addEventListener('click', () => {
+      const nextStart = shelfStart + shelfPageSize;
+      shelfStart = nextStart < activeCards.length ? nextStart : 0;
+      renderShelf();
+    });
     for (const filter of shelfFilters) {
       filter.addEventListener('click', () => {
         const category = filter.dataset.shelfFilter;
         for (const option of shelfFilters) option.setAttribute('aria-pressed', String(option === filter));
-        for (const card of shelfCards) {
-          card.hidden = category !== 'kaikki' && !card.dataset.shelfTags.split(' ').includes(category);
-        }
-        const visibleCount = shelfCards.filter(card => !card.hidden).length;
-        shelfStatus.textContent = visibleCount === 1 ? 'Yksi lahjaidea' : visibleCount + ' lahjaideaa';
+        activeCards = category === 'kaikki' ? shelfCards : shelfCards.filter(card => card.dataset.shelfTags.split(' ').includes(category));
+        shelfStart = 0;
+        renderShelf();
       });
     }
     document.getElementById('home-shelf-filters').hidden = false;
+    shelfNext.hidden = shelfCards.length <= shelfPageSize;
   }
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());

@@ -14,6 +14,7 @@ import { publicationPlan } from '../lib/blog-publication-gate.mjs';
 
 import { fillGiftOffers } from './gift-offers.mjs';
 import { applyGuideSelection, checkGuideCoverage, guideSelection } from './guide-picks.mjs';
+import { fillHomeShelf } from './home-shelf.mjs';
 import { fillPartnerOffers } from './partner-offers.mjs';
 import { fillGuideBodyVisuals } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
@@ -97,6 +98,7 @@ for (const slug of ['', ...guides]) {
   if (slug && hasEditorialRail('/' + slug + '/')) {
     source = source.replace('</head>', editorialAssets + '\n</head>').replace('<body>', '<body class="editorial-page">');
   } else if (!slug) {
+    source = fillHomeShelf(source);
     const month = Number(new Intl.DateTimeFormat('en', {month: 'numeric', timeZone: 'Europe/Helsinki'}).format());
     if (month >= 5 && month <= 9) {
       source = source.replace(/<!-- home-feature:start -->[\s\S]*?<!-- home-feature:end -->/, `

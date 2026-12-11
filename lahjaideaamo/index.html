@@ -112,7 +112,7 @@
         <section class="home-gift-shelf" aria-labelledby="home-shelf-title">
           <div class="home-shelf-heading">
             <h2 id="home-shelf-title">Poimi lahja</h2>
-            <a href="/lahjaoppaat/">Kaikki oppaat <span aria-hidden="true">↗</span></a>
+            <button type="button" class="home-shelf-next" id="home-shelf-next" aria-controls="home-shelf-grid" hidden>Katso seuraavat 3</button>
           </div>
           <div id="home-shelf-filters" class="home-shelf-filters" role="group" aria-label="Rajaa lahjahyllyn ideoita" hidden>
             <button type="button" data-shelf-filter="kaikki" aria-pressed="true">Kaikki</button>
@@ -121,32 +121,13 @@
             <button type="button" data-shelf-filter="itse" aria-pressed="false">Tee itse</button>
           </div>
           <p id="home-shelf-status" class="sr-only" role="status"></p>
-          <div class="home-shelf-grid">
-            <article data-shelf-tags="">
-              <a class="home-shelf-card" href="/lukijalle/#sakura-densya">
-                <img src="/tuote-qa-askartelu-sakura.webp" width="640" height="500" alt="" decoding="async" loading="lazy">
-                <div class="home-shelf-caption"><div><p>Koottava lahja</p><h3>Pienoiskatu kirjahyllyyn</h3></div><span aria-hidden="true">↗</span></div>
-              </a>
-            </article>
-            <article data-shelf-tags="elamys">
-              <a class="home-shelf-card" href="/lahja-pelaajalle/#pelihalli">
-                <img src="/opas-ikuri-arcade-tampere.webp" srcset="/responsive-opas-ikuri-arcade-tampere-320.webp 320w, /opas-ikuri-arcade-tampere.webp 640w" sizes="(max-width: 600px) calc((100vw - 72px) / 2), (max-width: 980px) calc((100vw - 104px) / 4), 300px" width="640" height="296" alt="" decoding="async" loading="lazy">
-                <div class="home-shelf-caption"><div><p>Elämys Tampereella</p><h3>Ilta pelihallissa</h3></div><span aria-hidden="true">↗</span></div>
-              </a>
-            </article>
-            <article data-shelf-tags="alle-20">
-              <a class="home-shelf-card" href="/joululahja-teinille/#lahjaehdotus-lautapelit-lisa-4">
-                <img class="home-shelf-product" src="/tuote-sling-puck-640.webp" width="640" height="640" alt="" decoding="async" loading="lazy">
-                <div class="home-shelf-caption"><div><p>Peli kahdelle</p><h3>Sling Puck -kaksinpeli</h3></div><span aria-hidden="true">↗</span></div>
-              </a>
-            </article>
-            <article data-shelf-tags="alle-20 itse">
-              <a class="home-shelf-card" href="/tulostettava-lahjakortti/#voucher-ideas">
-                <img src="/artikkeli-korttiteksti-400.webp" srcset="/artikkeli-korttiteksti-400.webp 400w, /artikkeli-korttiteksti-720.webp 720w" sizes="(max-width: 600px) calc((100vw - 72px) / 2), (max-width: 980px) calc((100vw - 104px) / 4), 300px" width="720" height="480" alt="" decoding="async" loading="lazy">
-                <div class="home-shelf-caption"><div><p>Tee itse</p><h3>Kortti ja lupaus</h3></div><span aria-hidden="true">↗</span></div>
-              </a>
-            </article>
+          <div id="home-shelf-grid" class="home-shelf-grid">
+            <!-- home-shelf-first -->
           </div>
+          <template id="home-shelf-more">
+            <!-- home-shelf-more -->
+          </template>
+          <a class="home-shelf-guides" href="/lahjaoppaat/">Kaikki oppaat <span aria-hidden="true">↗</span></a>
         </section>
         <nav class="home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
           <a href="/viime-hetken-lahja/">Lahja tänään</a>
