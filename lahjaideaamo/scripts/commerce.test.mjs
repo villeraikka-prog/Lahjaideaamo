@@ -56,8 +56,7 @@ test('Adtraction guide placements use the approved channel, ad and product varia
     {page: 'tupaantuliaislahja', ad: '1719750621', sku: '587343-01', feed: '1133', destination: 'https://www.nordicnest.fi/tuotemerkit/eva-solo/green-tool-sakset-pyoristetyt-16-cm/?variantId=587343-01'},
     {page: 'lahja-teinille', ad: '1875158455', sku: '3271714', feed: '2143', destination: 'https://www.proshop.fi/Lautapelit/Goliath-Smart-Games-IQ-Link/3271714'},
     {page: 'lahja-kahvin-ystavalle', ad: '2140738503'},
-    {page: 'joululahja-alle-50-euroa', ad: '2124503794'},
-    {page: 'lukijalle', ad: '1911574111'}
+    {page: 'joululahja-alle-50-euroa', ad: '2124503794'}
   ];
   for (const {page, ad, sku, feed, destination} of placements) {
     const {nodes} = pages.find(entry => entry.file === page + '/index.html');
@@ -105,6 +104,7 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
       ['kahvikaveri-cfsale', 'on.kahvikaveri.fi', '1893886427', 'www.kahvikaveri.fi']
     ],
     'lahja-kahvin-ystavalle': [['kahvikaveri-caprisette-parallel', 'on.kahvikaveri.fi', '2140738503', null]],
+    'lukijalle': [['finlandia-kirja-banneri', 'do.finlandiakirja.fi', '1710657559', null]],
     'joululahja-alle-50-euroa': [['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '2124503794', null]],
     'joululahja-tyokaverille': [['panda-joulupaketti', 'do.pandatehtaanmyymala.fi', '1977150719', 'www.pandatehtaanmyymala.fi/products/joulupaketti']]
   };
@@ -124,7 +124,7 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
       ]);
       assert.equal(node.attribs.rel, 'sponsored');
       assert.equal(node.attribs.referrerpolicy, 'origin');
-      assert.match(text(node), /mainoslinkki/);
+      assert.match(node.attribs['aria-label'] || text(node), /mainoslinkki/);
     }
   }
 });
