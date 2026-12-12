@@ -281,7 +281,7 @@ test('enhancing a list example retains its existing anchor and class without dup
   assert.match(enhanced, /<li class="existing blog-text-item" id="own-anchor" data-card-text="80v-torikahvit">/);
 });
 
-test('all twelve articles have two task-specific next steps whose local destinations exist', () => {
+test('all articles have two task-specific next steps whose local destinations exist', () => {
   const linksFor = slug => {
     const document = parseDocument(editorialPages.get('/blog/' + slug + '/').body);
     const navigation = findAll(node => node.name === 'nav' && node.attribs.class === 'blog-post-links', document.children)[0];

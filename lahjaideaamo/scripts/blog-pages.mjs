@@ -83,6 +83,7 @@ const coverPhotos = new Map([
 
 // Intrinsic dimensions of the reviewed local article illustrations.
 const heroImageSizes = new Map([
+  ['/lehti-lahjabudjetti.webp', [1376, 768]],
   ['/lehti-yllatyslippu.webp', [1138, 727]],
   ['/lehti-osuus.webp', [1200, 600]],
   ['/lehti-kutsu.webp', [1200, 600]],
@@ -104,6 +105,7 @@ function articleImageSource(src) {
 
 // Only these reviewed card images have smaller delivery copies.
 const cardImageWidths = new Map([
+  ['/lehti-lahjabudjetti.webp', 1376],
   ['/artikkeli-kirjekuori.webp', 867],
   ['/artikkeli-joulupaketit.webp', 1040],
   ['/lehti-synttaribistro.webp', 1200],
@@ -154,6 +156,10 @@ function blogIndex(posts) {
 // Two next steps chosen for the reader's task. Keep the article's original
 // editorial links as well; future articles do not inherit arbitrary neighbours.
 const nextSteps = new Map([
+  ['lahja-budjetin-mukaan', [
+    ['/lahja-alle-20-euroa/', 'Lahjaideoita alle 20 eurolla'],
+    ['/viime-hetken-lahja/#tanaan', 'Lahja, jonka voit antaa tänään']
+  ]],
   ['keikkalippu-lahjaksi', [
     ['/musiikinystavalle/', 'Muut lahjat musiikinystävälle'],
     ['/tulostettava-lahjakortti/?pohja=hetki#voucher-editor', 'Kirjoita oma lahjakortti keikkailtaan']
