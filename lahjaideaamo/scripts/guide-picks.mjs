@@ -1,3 +1,4 @@
+import {teenSelection} from './teen-picks.mjs';
 import {favoriteControl, pickFavoriteId} from './guide-favorites.mjs';
 import {existsSync, readFileSync} from 'node:fs';
 import {getElementsByTagName} from 'domutils';
@@ -166,7 +167,22 @@ function parsePrice(price) {
   return number && Number(number[1]) * 100 + Number(number[2] || 0);
 }
 
+// The card title and shop label already identify the item. Keep the deciding detail.
+const shortCopy = new Map([
+  ['pelit', {text: 'Määräaikainen lahjatilaus pelaajalle, joka seuraa peliuutisia ja lukee arvosteluja.', note: null}],
+  ['hevoshullu', {text: 'Kolmen kuukauden määräaikainen lahjatilaus hevosista ja sarjakuvista innostuneelle.', note: null}],
+  ['pelaaminen-3', {text: 'Star Wars -fanille paikka puhelimelle tai peliohjaimelle pelien välissä.'}],
+  ['koti-0', {text: 'Vihreä tunnelmavalo yöpöydälle tai hyllyyn. Varaa lampulle 34 cm korkeutta.'}],
+  ['elamykset-4', {text: 'Ajovuoro yhdelle VM Karting Centerin sisäradalla Vantaalla. Opastus ja lainakypärä sisältyvät hintaan.'}],
+  ['korut-perhoskaulakoru', {text: 'Siro violetti perhonen hopeaketjussa. Tarkista ketjun pituus ennen tilausta.'}],
+  ['aksolotli', {text: 'Väriä vaihtava yövalo Minecraftin vedenalaisten maailmojen rakentajalle.'}],
+  ['musiikki-3', {text: 'Puisen ukulelen voi koristella itse ennen ensimmäistä soittotuntia.'}],
+  ['lautapelit-lisa-4', {text: 'Nopea kaksinpeli, jossa yritetään singota omat nappulat vastustajan puolelle.'}],
+  ['kauneus-depend-crystal-nail-art', {text: 'Kynsien koristeluun lakka, päällyslakka, tarroja ja pieniä koristeita samassa paketissa.'}]
+]);
+
 function renderPick(pick) {
+  if (!pick.filter?.includes('data-topics') && shortCopy.has(pick.key)) pick = {...pick, ...shortCopy.get(pick.key)};
   const {key, title, image, imageAlt, href, label, price, priceDate, text, note, illustration} = pick;
   const action = pick.shop && (/^Katso (tuote|lahja) [–—]/.test(label) || pick.filter?.includes('data-cents'))
     ? 'Katso kaupasta · ' + pick.shop : label;
@@ -218,7 +234,8 @@ function withoutRepeatedCards(html, picks) {
 }
 
 export function applyGuideSelection(html, slug, {cover, picks, controls}) {
-  const hobby = Object.hasOwn(hobbies, slug) ? hobbySelection(slug, picks) : null;
+  const picker = slug === 'lahja-teinille' ? teenSelection(slug, picks, resolveGuidePick, parsePrice)
+    : Object.hasOwn(hobbies, slug) ? hobbySelection(slug, picks) : null;
   html = withoutRepeatedCards(html, picks);
   const hero = /<header\b[^>]*class="[^"]*\bguide-hero\b[^"]*"[^>]*>([\s\S]*?)<\/header>/;
   const intro = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
@@ -242,8 +259,8 @@ export function applyGuideSelection(html, slug, {cover, picks, controls}) {
     return '<header class="guide-hero guide-edition-hero"><div>' + disclosed + navigation + '</div>' +
       '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
-      (hobby?.controls || controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
+      (picker?.controls || controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
       '<div class="guide-selection-grid" data-count="' + picks.length + '">' +
-      (hobby?.items || picks).map(renderPick).join('\n') + '</div></section>';
+      (picker?.items || picks).map(renderPick).join('\n') + '</div></section>';
   });
 }

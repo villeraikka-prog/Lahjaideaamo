@@ -103,3 +103,62 @@
   .guide-main.teen-guide .teen-card-art img { width: min(100%, 190px); }
   .guide-main.teen-guide .teen-card-copy a.teen-card-open { width: 100%; }
 }
+
+/* The first three editorial picks remain available before enhancement. */
+.teen-picker[hidden], .teen-picker button[hidden] { display: none; }
+.teen-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .65fr);
+  gap: 16px 24px;
+  padding: clamp(16px, 2vw, 24px);
+  margin: 0 0 20px;
+  background: #ededfb;
+  border-radius: 16px;
+  color: var(--ink);
+  align-items: end;
+}
+.teen-picker fieldset, .teen-picker legend { border: 0; margin: 0; padding: 0; min-width: 0; }
+.teen-picker > label, .teen-picker legend { font: 730 1rem/1.4 var(--sans); min-width: 0; }
+.teen-years { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 9px; gap: 6px; }
+.teen-years label { position: relative; }
+.teen-years input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.teen-years span, .teen-picker select {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  background: #fff; color: #242950; font: 650 1rem/1.4 var(--sans);
+  width: 100%; min-height: 48px; border-radius: 10px; border: 1px solid #aaafd1; cursor: pointer;
+}
+.teen-picker select { margin-top: 9px; padding: 8px; }
+.teen-years span:hover { border-color: #3b49cb; }
+.teen-years input:checked + span { background: #3039aa; color: #fff; border-color: #3039aa; font-weight: 800; box-shadow: inset 0 -4px 0 #161c74; }
+.teen-years input:focus-visible + span, .teen-picker :is(select,button):focus-visible {
+  outline: 3px solid #2835b3; outline-offset: 3px;
+}
+.teen-actions {
+  grid-column: 1/-1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px;
+  border-top: 1px solid #d3d5ed; padding-top: 10px; font-size: .94rem;
+}
+.teen-actions output { margin-right: auto; overflow-wrap: anywhere; }
+.teen-actions button {
+  min-height: 44px; cursor: pointer; color: #2835a8; font: 700 .94rem/1.35 var(--sans);
+  border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: .22em;
+}
+.teen-more { margin: 0 0 30px; }
+.teen-more summary { cursor: pointer; color: #2835a8; font-weight: 700; min-height: 44px; padding: 10px 0; }
+.teen-more summary:focus-visible { outline: 3px solid #2835b3; outline-offset: 3px; }
+@media (max-width: 950px) {
+  .teen-picker { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; }
+  .teen-picker fieldset { grid-column: 1/-1; }
+  .teen-actions { gap: 4px 14px; }
+}
+@media (max-width: 540px) {
+  .teen-actions output { flex-basis: 100%; }
+  .teen-picker { grid-template-columns: 1fr; gap: 10px; }
+  .teen-picker > label { display: grid; grid-template-columns: 38% minmax(0,1fr); align-items: center; font-size: .88rem; }
+  .teen-picker select { margin-top: 0; }
+}
+@media (max-width: 389px) {
+  .teen-picker > label { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .teen-years { gap: 4px; }
+  .teen-years span { font-size: .92rem; }
+}
+@media print { .teen-picker, .teen-more { display:none; } }

@@ -6,22 +6,24 @@ const voucherPage = '/tulostettava-lahjakortti/';
 const pages = new Set([...giftPages, voucherPage, choicePage, ...Object.values(eventCardTexts)]);
 const guideSlugs = new Set([...giftPages].filter(page => page !== '/').map(page => page.slice(1, -1)));
 const ideas = new Set(eventIdeaIds);
-const names = new Set(['page_view', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+const names = new Set(['page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
   'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
   'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason',
   'format', 'template', 'snippet_id', 'viewport']);
 const voucherFields = new Set(['version', 'name', 'page', 'surface', 'format', 'template', 'viewport']);
 const cardFields = new Set(['version', 'name', 'page', 'surface', 'snippet_id', 'viewport']);
+const teenInterests = new Set(['yllata','pelaaminen','musiikki','kauneus','liikunta','askartelu','lautapelit']);
+const teenPlacements = new Set(['teen-any', 'teen-13', 'teen-14', 'teen-15', 'teen-16', 'teen-17']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
-  placement: new Set(['quick-picks', 'hobby-picker', 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
+  placement: new Set(['quick-picks', 'hobby-picker', 'favorite-compare', ...teenPlacements, 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
   recipient: new Set(['', 'teini', 'lapsi', 'ystava', 'kumppani', 'vanhempi', 'tyokaveri']),
   interest: new Set(['yllata', 'retkeily', 'ruoka', 'musiikki', 'kirjat', 'puutarha', 'korut', 'pelaaminen',
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
   type: new Set(['', 'esine', 'elamys', 'syotava', 'aineeton', 'itse', 'kortti']),
   reason: new Set(['load', 'filter', 'recovery', 'history', 'shuffle', 'more']),
-  budget: new Set([15, 20, 35, 50, 75, 100, 150, 300]),
+  budget: new Set([15, 20, 30, 35, 50, 75, 100, 150, 300]),
   budget_mode: new Set(['max', 'band'])
 };
 const itemEvents = new Set(['gift_view', 'affiliate_click', 'gift_save', 'gift_remove', 'finder_first_result_view']);
@@ -61,6 +63,22 @@ export function validEvent(event) {
     if (key in event && (!Number.isInteger(event[key]) || event[key] < 0 || event[key] > 1000)) return false;
   }
   if ('today' in event && typeof event.today !== 'boolean') return false;
+  if (teenPlacements.has(event.placement) && (event.page !== '/lahja-teinille/' || event.surface !== 'guide')) return false;
+  if (event.placement === 'favorite-compare' && (event.page !== '/' || event.surface !== 'favorites')) return false;
+  if (event.name === 'favorite_compare') {
+    return event.surface === 'favorites' && event.page === '/' && [2,3].includes(event.shown_count) &&
+      Object.keys(event).every(k => ['version','name','page','surface','shown_count','source_guide','viewport'].includes(k));
+  }
+  if (event.name === 'teen_age' || event.name === 'teen_results') {
+    if (!teenPlacements.has(event.placement)) return false;
+    const allowed = ['version','name','page','surface','placement','source_guide','viewport'];
+    if (event.name === 'teen_age') return event.placement !== 'teen-any' && Object.keys(event).every(k => allowed.includes(k));
+    return Object.keys(event).every(k => allowed.includes(k) || ['budget','interest','matched_count','shown_count','reason'].includes(k))
+      && ['filter','more'].includes(event.reason) && teenInterests.has(event.interest)
+      && (!('budget' in event) || [20,30,50,100].includes(event.budget))
+      && Number.isInteger(event.matched_count) && Number.isInteger(event.shown_count)
+      && event.shown_count <= 3 && event.shown_count <= event.matched_count;
+  }
   if (event.name === 'finder_results' && (!Number.isInteger(event.matched_count) ||
       !Number.isInteger(event.shown_count) || !enums.reason.has(event.reason))) return false;
   if (event.name === 'guide_finder_open' && (event.page === '/' || event.surface !== 'guide' ||

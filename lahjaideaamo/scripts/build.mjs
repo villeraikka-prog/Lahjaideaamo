@@ -173,7 +173,10 @@ if (cloudflare) {
         if (shop || ['/tulostettava-lahjakortti/', '/valitse-yksi-kolmesta/'].includes(route) ||
             cardTexts.entries.some(entry => route === '/blog/' + entry.article + '/')) {
           const attr = shop ? ' data-shop-page="' + route + '"' : '';
-          assets += '  <script defer src="/site-events.js"' + attr + '></script>\n';
+          // The homepage already loads the tracker before app.js initializes the finder.
+          if (!/<script\b[^>]*\bsrc=["']\/?site-events\.js["']/i.test(html)) {
+            assets += '  <script defer src="/site-events.js"' + attr + '></script>\n';
+          }
         }
       }
       // All pages use this single face resource; start it before the CSS dependency chain.

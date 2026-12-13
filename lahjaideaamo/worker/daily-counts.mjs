@@ -1,5 +1,5 @@
 // Private Worker binding only. Store counters, never requests, raw events or IDs of visitors.
-const metrics = new Set(['page_view', 'gift_view', 'affiliate_click', 'compare_open']);
+const metrics = new Set(['page_view', 'gift_view', 'affiliate_click', 'gift_save', 'gift_remove', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open']);
 const dayMs = 86400000;
 const day = ms => new Date(ms).toISOString().slice(0, 10);
 

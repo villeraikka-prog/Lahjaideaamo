@@ -76,7 +76,7 @@ test('gift guides render two or three supported recommendations through the shar
     assert.ok(visible.length === 2 || visible.length === 3, slug);
     assert.deepEqual(visible.map(el => el.attribs['data-guide-selection']), selection.picks.map(p => p.key));
     for (const card of cards.filter(el => !visible.includes(el))) {
-      assert.ok(card.attribs['data-cents'] && result.includes('class="hobby-picker"'), slug);
+      assert.ok(card.attribs['data-cents'] && /class="(?:hobby|teen)-picker"/.test(result), slug);
     }
     for (const card of cards) {
       assert.equal(card.attribs['data-guide-offer'], card.attribs['data-guide-selection'], slug);

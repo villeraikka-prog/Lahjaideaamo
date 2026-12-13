@@ -31,8 +31,9 @@
   <script src="trade-gifts.js" defer></script>
   <script src="idea-affiliate-links.js" defer></script>
   <script src="gift-quality.js" defer></script>
-  <script src="site-events.js" defer></script>
+  <script src="site-events.js" defer data-shop-page="/"></script>
   <script src="responsive-images.js" defer></script>
+  <script src="/favorite-comparison.js" defer></script>
   <script src="app.js" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"Lahjaideaamo","url":"https://lahjaideaamo.fi/","inLanguage":"fi-FI"}
@@ -180,6 +181,20 @@
         <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
         <a id="favorites-card" href="/valitse-yksi-kolmesta/" hidden>Poimi suosikkeja kolmen lahjan korttiin</a>
         <p class="commercial-note" id="favorites-disclosure" hidden>Lista sisältää mainoslinkkejä. Jos ostat linkin kautta, Lahjaideaamo voi saada palkkion.</p>
+        <div id="gift-compare" hidden>
+          <button type="button" class="compare-toggle" aria-expanded="false" aria-controls="compare-panel">Vertaa lahjoja</button>
+          <div id="compare-panel" hidden>
+            <div class="compare-slots"></div>
+            <div class="compare-toolbar">
+              <output aria-live="polite"></output>
+              <div class="compare-steps" hidden>
+                <button type="button" data-prev aria-label="Edellinen lahja">←</button>
+                <button type="button" data-next aria-label="Seuraava lahja">→</button>
+              </div>
+            </div>
+            <div class="compare-grid" tabindex="0" role="region" aria-label="Lahjojen vertailu"></div>
+          </div>
+        </div>
         <ul class="favorites-list" id="favorites-list"></ul>
       </section>
       <p class="sr-only" id="favorites-status" role="status"></p>

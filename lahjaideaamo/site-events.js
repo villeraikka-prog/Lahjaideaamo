@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (window.LahjaEvents) return;
   const guides = ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-alle-20-euroa', 'viime-hetken-lahja'];
   const page = location.pathname.replace(/index\.html$/, '');
   const giftPages = ['/', ...guides.map(slug => '/' + slug + '/')];
@@ -16,7 +17,7 @@
   const sourceGuide = new URLSearchParams(location.search).get('opas');
   const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
-  const events = new Set(['page_view', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+  const events = new Set(['page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
     'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
   const cardEvents = new Set(['card_text_copy', 'card_text_open']);
   let finder = {};
@@ -63,6 +64,9 @@
   }
 
   function cardDetails(card) {
+    if (card.dataset.comparisonItem !== undefined) {
+      return {surface:'favorites', placement:'favorite-compare', idea_id:card.dataset.ideaId};
+    }
     const surface = card.closest('#favorites-list') ? 'favorites'
       : card.classList.contains('result-card') ? 'finder' : 'guide';
     const section = card.closest('[data-guide-placement]')?.dataset.guidePlacement;
@@ -114,10 +118,10 @@
         observed.delete(target);
       }
     }
-    for (const card of document.querySelectorAll('.result-card[data-idea-id], #favorites-list > li[data-idea-id], [data-guide-offer]')) {
+    for (const card of document.querySelectorAll('.result-card[data-idea-id], #favorites-list > li[data-idea-id], [data-guide-offer], [data-comparison-item]')) {
       // Observe the name/price region, which fits a small phone viewport even
       // when the complete product card is taller than the screen.
-      const target = card.querySelector('.shop-title, .result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading, .guide-selection-heading') || card;
+      const target = card.querySelector('.compare-intro h4, .shop-title, .result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading, .guide-selection-heading') || card;
       const details = cardDetails(card);
       const old = observed.get(target);
       if (old) {
@@ -142,7 +146,7 @@
   function affiliateClick(event) {
     if (event.type === 'auxclick' && event.button !== 1) return;
     const link = event.target.closest?.('a[rel~="sponsored"]');
-    const card = link?.closest('.result-card, #favorites-list > li, [data-guide-offer]');
+    const card = link?.closest('.result-card, #favorites-list > li, [data-guide-offer], [data-comparison-item]');
     if (card) track('affiliate_click', cardDetails(card));
   }
   document.addEventListener('click', affiliateClick, {capture: true});
@@ -150,7 +154,7 @@
   document.addEventListener('lahja:guide-favorite', event => {
     const {ideaId, saved} = event.detail || {};
     if (typeof ideaId !== 'string' || typeof saved !== 'boolean') return;
-    track(saved ? 'gift_save' : 'gift_remove', {idea_id: ideaId, surface: 'guide'});
+    track(saved ? 'gift_save' : 'gift_remove', {idea_id: ideaId, surface: 'guide', placement: event.detail.placement});
   });
   document.addEventListener('submit', event => {
     const form = event.target;
@@ -162,6 +166,11 @@
   }, {capture: true});
 
   document.addEventListener('click', event => {
+    const ageLink = event.target.closest?.('.guide-ages a');
+    if (ageLink && page === '/lahja-teinille/') {
+      const match = ageLink.getAttribute('href')?.match(/^#(1[3-7])(?:-vuotiaalle)?$/);
+      if (match) track('teen_age', {surface:'guide', placement:'teen-' + match[1]});
+    }
     const link = event.target.closest?.('a.guide-finder-link');
     if (!link || !giftPages.includes(page) || page === '/') return;
     const url = new URL(link.href, location.origin);

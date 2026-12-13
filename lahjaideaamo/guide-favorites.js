@@ -39,7 +39,8 @@
       // The measurement layer may observe this semantic action; no personal
       // text, full list or affiliate URL is included in the event.
       document.dispatchEvent(new CustomEvent('lahja:guide-favorite', {
-        detail: {ideaId: result.id, saved: result.saved, canStore: result.canStore}
+        detail: {ideaId: result.id, saved: result.saved, canStore: result.canStore,
+          placement: button.closest('[data-guide-placement]')?.dataset.guidePlacement || 'guide-body'}
       }));
     });
   }

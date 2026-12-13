@@ -82,6 +82,25 @@ test('card events accept only reviewed public IDs and fixed export choices on th
   ]) assert.equal(validEvent(bad), false, JSON.stringify(bad));
 });
 
+test('loading the measurement script twice only counts one sponsored click', () => {
+  const script = readFileSync(new URL('../site-events.js', import.meta.url), 'utf8');
+  const handlers = [], sent = [];
+  const context = {
+    window:{}, location:{pathname:'/', hostname:'lahjaideaamo.fi', search:''}, navigator:{}, URLSearchParams,
+    document:{querySelectorAll:() => [], addEventListener(name,fn) { if (name === 'click') handlers.push(fn); }},
+    fetch(url,options) { sent.push(JSON.parse(options.body)); return Promise.resolve(); },
+    setTimeout, clearTimeout
+  };
+  vm.runInNewContext(script,context);
+  vm.runInNewContext(script,context);
+  const card = {dataset:{comparisonItem:'',ideaId:event.idea_id}};
+  const link = {closest:() => card};
+  const target = {closest:selector => selector.includes('sponsored') ? link : null};
+  for (const listener of handlers) listener({target,type:'click'});
+  assert.equal(sent.filter(row => row.name === 'affiliate_click').length,1);
+  assert.equal(sent.find(row => row.name === 'affiliate_click').placement,'favorite-compare');
+});
+
 function client({pathname = '/tulostettava-lahjakortti/', search = '?nimi=private&opas=lahja-teinille',
   hostname = 'lahjaideaamo.fi', privacy = {}} = {}) {
   const sent = [];
@@ -240,9 +259,22 @@ test('private daily counters group only public commerce dimensions and expire ol
   assert.equal(await send({name: 'page_view', version: 1, page: click.page}), 204);
   assert.equal(await send({...click, name: 'gift_save'}), 204);
   const rows = await (await worker.fetch(origin + '/qa')).json();
-  assert.equal(rows.length, 2);
+  assert.equal(rows.length, 3);
   assert.deepEqual(rows[0], {day: new Date().toISOString().slice(0,10), page: click.page,
     name: click.name, placement: click.placement, idea_id: click.idea_id, n: 2});
-  assert.equal(rows[1].name, 'page_view');
+  assert.equal(rows[1].name, 'gift_save');
   assert.equal(rows[1].n, 1);
+  assert.equal(rows[2].name, 'page_view');
+  assert.equal(rows[2].n, 1);
+});
+
+test('age shortcuts, picker results and favorites comparisons are limited to the intended surfaces', () => {
+  const age = {version:1, page:'/lahja-teinille/', name:'teen_age', surface:'guide', placement:'teen-15'};
+  const filter = {...age, name:'teen_results', interest:'pelaaminen', reason:'filter', matched_count:6, shown_count:3, budget:30};
+  const compare = {version:1, page:'/', surface:'favorites', name:'favorite_compare', shown_count:2};
+  for (const e of [age,filter,compare,{...compare,shown_count:3},{...filter,placement:'teen-any'}]) assert.ok(validEvent(e));
+  for (const e of [{...age,placement:'teen-any'},{...age,placement:'teen-18'}, {...age,page:'/'},
+    {...filter,matched_count:2},{...filter,shown_count:4},{...filter,budget:35},{...filter,interest:'free text'},{...filter,interest:'kalastus'},
+    {...compare,shown_count:4},{...compare,surface:'guide'},{...compare,idea_id:'askartelu-astro'},
+    {...event,placement:'favorite-compare'}]) assert.equal(validEvent(e), false);
 });

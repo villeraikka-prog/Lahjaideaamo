@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {parseDocument} from 'htmlparser2';
 import {fillGiftOffers} from './gift-offers.mjs';
 import {fillGuideFavorites, favoriteAssets, guideFavoriteIdeas} from './guide-favorites.mjs';
+import {guideSelection, applyGuideSelection, tradeReference} from './guide-picks.mjs';
+import shortlist from '../teen-picker.js';
 import quality from '../gift-quality.js';
 
 const read = slug => readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
@@ -56,8 +58,6 @@ test('enhancement assets are scoped and the home catalogue/store execute before 
   assert.match(favoriteAssets(plain, 'lahja-teinille'), /guide-favorites.css/);
 });
 
-import {guideSelection, applyGuideSelection, tradeReference} from './guide-picks.mjs';
-
 test('hobby pickers have priced, distinct and purchasable results for every supported topic and budget', () => {
   for (const slug of ['lahja-pelaajalle','lukijalle','lahja-kahvin-ystavalle','lahja-kalastajalle','retkeilijalle','lahja-lautapelaajalle']) {
     const selection = guideSelection(slug);
@@ -103,4 +103,37 @@ test('references preserve encoded destinations and unrelated partner links', () 
       else assert.ok(params.get(ref).endsWith(slug + '--' + item.key));
     }
   }
+});
+
+test('teen picker keeps the original fallback and respects age, interests and maximum price', () => {
+  const slug = 'lahja-teinille';
+  const page = applyGuideSelection(read(slug), slug, guideSelection(slug));
+  const cards = walk(parseDocument(page)).filter(n => n.attribs?.['data-topics']);
+  assert.equal(cards.length, 33);
+  assert.equal(cards.filter(n => !Object.hasOwn(n.attribs, 'hidden')).length, 3);
+  const items = cards.map(node => {
+    const { 'data-cents':cents, 'data-min':min, 'data-best':best, 'data-topics':topics, 'data-idea-id':id } = node.attribs;
+    assert.ok(id && Number(cents) > 0 && Number(min) >= 13 && Number(best) >= Number(min));
+    const links = walk(node).filter(n => n.name === 'a');
+    assert.equal(links.length, 1);
+    assert.equal(links[0].attribs.rel, 'sponsored');
+    assert.match(links[0].attribs['aria-label'], /mainoslinkki/);
+    return {cents, min, best, topics, id};
+  });
+  assert.equal(new Set(items.map(item => item.id)).size, items.length);
+  for (const age of [13,14,15,16,17]) {
+    for (const topic of ['yllata','pelaaminen','musiikki','kauneus','liikunta','askartelu','lautapelit']) {
+      for (const limit of [0,20,30,50,100]) {
+        const results = shortlist(items, age, topic, limit);
+        assert.ok(results.length >= 3, [age,topic,limit].join(' '));
+        for (const item of results) {
+          assert.ok(item.min <= age);
+          assert.ok(!limit || item.cents <= limit * 100);
+          assert.ok(topic === 'yllata' || item.topics.split(' ').includes(topic));
+        }
+      }
+    }
+  }
+  assert.notDeepEqual(shortlist(items,13,'pelaaminen',0).slice(0,3), shortlist(items,17,'pelaaminen',0).slice(0,3));
+  assert.ok(shortlist(items,0,'yllata',0).every(item => Number(item.min) === 13));
 });

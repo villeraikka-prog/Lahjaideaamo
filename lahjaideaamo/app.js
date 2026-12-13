@@ -1516,6 +1516,7 @@
       ownLink.textContent = 'Omiin suosikkeihin';
       favoritesNote.append(' ', ownLink);
     }
+    window.LahjaComparison?.update(ids.map(id => favoriteIdeasById.get(id)), {cardMedia, ideaLink, ideaKind, typeLabels});
     copyFavorites.textContent = 'Kopioi listan linkki';
     favoritesFallback.hidden = true;
     window.LahjaEvents?.observe();
@@ -1569,7 +1570,7 @@
     refreshFavoriteViews(button);
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
     window.LahjaEvents?.track(saved ? 'gift_save' : 'gift_remove', {
-      idea_id: idea.id, surface: saveSurface
+      idea_id: idea.id, surface: saveSurface, placement: saveSurface
     });
   }
 
