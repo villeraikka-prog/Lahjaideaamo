@@ -88,3 +88,38 @@ test('gift guides render two or three supported recommendations through the shar
     assert.equal(guideSelection(slug), null);
   }
 });
+
+test('guide shortcuts lead directly to unique sections before any product cards', () => {
+  for (const [slug, targets] of [
+    ['viime-hetken-lahja', ['kotoa', 'kaupasta', 'sahkoiset', 'lahjaehdotukset', 'postitus']],
+    ['lahja-teinille', ['13', '14', '15-vuotiaalle', '16', '17', 'budjetti', 'lahjakortti', 'lahjaehdotukset']]
+  ]) {
+    const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+    const result = applyGuideSelection(source, slug, guideSelection(slug));
+    const dom = parseDocument(result).children;
+    const [hero] = getElementsByTagName('header', dom);
+    const links = getElementsByTagName('a', hero.children);
+    assert.deepEqual(links.map(a => a.attribs.href), targets.map(id => '#' + id), slug);
+    assert.equal(getElementsByTagName('nav', hero.children).length, 1, slug);
+    assert.equal(getElementsByTagName('p', hero.children)
+      .filter(p => p.attribs.class?.includes('commercial-note')).length, 1, slug);
+    assert.ok(result.indexOf('class="guide-shortcuts"') < result.indexOf('data-guide-placement="quick-picks"'));
+    for (const target of [...targets, 'oppaan-sisalto']) {
+      assert.equal(result.split('id="' + target + '"').length, 2, slug + '#' + target);
+    }
+    if (slug === 'lahja-teinille') {
+      assert.equal(getElementsByTagName('a', dom).filter(a => a.attribs.href === '#valitse-ika').length, 5);
+      assert.match(result, /id="valitse-ika"/);
+      assert.match(result, /id="15-17"/);
+    }
+  }
+});
+
+test('other guides keep the shared two-link cover', () => {
+  const slug = 'joululahja-teinille';
+  const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+  const dom = parseDocument(applyGuideSelection(source, slug, guideSelection(slug))).children;
+  const [hero] = getElementsByTagName('header', dom);
+  assert.deepEqual(getElementsByTagName('a', hero.children).map(a => a.attribs.href),
+    ['#lahjaehdotukset', '#oppaan-sisalto']);
+});

@@ -165,9 +165,10 @@ export function applyGuideSelection(html, slug, {cover, picks}) {
     const withIntro = hasIntro ? copy : copy.replace('</h1>', '</h1><p class="guide-intro">' + intro + '</p>');
     const disclosure = copy.includes('commercial-note') ? '' :
       '<p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Ostoksesta voi kertyä Lahjaideaamolle palkkio.</p>';
-    return '<header class="guide-hero guide-edition-hero"><div>' + withIntro + disclosure +
+    const navigation = copy.includes('class="guide-shortcuts"') ? '' :
       '<nav class="guide-edition-nav" aria-label="Siirry oppaassa">' +
-      '<a href="#lahjaehdotukset">Katso lahjaehdotukset</a><a href="#oppaan-sisalto">Lue opas</a></nav></div>' +
+      '<a href="#lahjaehdotukset">Katso lahjaehdotukset</a><a href="#oppaan-sisalto">Lue opas</a></nav>';
+    return '<header class="guide-hero guide-edition-hero"><div>' + withIntro + disclosure + navigation + '</div>' +
       '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
       '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2><div class="guide-selection-grid" data-count="' + picks.length + '">' +

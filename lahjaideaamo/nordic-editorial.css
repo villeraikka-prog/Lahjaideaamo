@@ -676,3 +676,80 @@
   .guide-selection-details, .guide-selection-shop { grid-column: 1 / -1; }
   .guide-edition-nav { margin-top: 12px; }
 }
+
+/* Guides with their own first choice instead of the default two links. */
+@media screen {
+  .guide-edition-hero:has(.guide-shortcuts) > div {
+    padding: clamp(16px, 4vw, 48px);
+  }
+  .guide-main .guide-edition-hero:has(.guide-shortcuts) .guide-intro {
+    margin: 12px 0 16px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .guide-shortcuts { display: block; }
+  .guide-shortcuts > strong { display: block; margin-bottom: 10px; font-size: .9375rem; }
+  .guide-ages, .guide-routes { display: grid; gap: 6px; }
+  .guide-ages { grid-template-columns: repeat(auto-fit, minmax(min(2.75rem, 100%), 1fr)); }
+  .guide-shortcuts :is(.guide-ages, .guide-routes) a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding-block: 6px;
+    border-radius: 9px;
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .guide-shortcuts .guide-ages a {
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+  }
+  .guide-shortcuts .guide-ages a:hover { background: var(--accent-deep); }
+  .guide-shortcuts .guide-routes a {
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline: 16px;
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 1px 2px #313c6f12;
+  }
+  .guide-routes a span { color: var(--accent); font-size: 1.25rem; }
+  .guide-shortcuts .guide-routes a:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+  .guide-shortcuts .guide-edition-nav { margin: 5px 0 10px; gap: 0 14px; }
+  .guide-shortcuts .guide-edition-nav a { font-size: .875rem; text-decoration: underline; }
+  .guide-main .guide-edition-hero .guide-shortcuts ~ .guide-date {
+    margin: 6px 0 0;
+    font-size: .8125rem;
+    line-height: 1.5;
+  }
+  .guide-main .guide-edition-hero .guide-shortcuts + .commercial-note {
+    border: 0;
+    border-top: 1px dashed #8985b1;
+    padding: 13px 0 0;
+  }
+  .guide-age-back { display: inline-flex; min-height: 44px; align-items: center; }
+  .guide-shortcuts a:focus-visible, .guide-age-back:focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 2px;
+  }
+  .guide-edition-hero:has(.guide-shortcuts) > img { max-height: none; }
+  /* The Christmas illustration contains lettering all the way to its edges. */
+  .guide-edition-hero:has(.guide-routes) > img {
+    object-fit: contain;
+    background: #d0d6c9;
+  }
+}
+@media screen and (max-width: 640px) {
+  .guide-edition-hero:has(.guide-routes) > img { height: auto; aspect-ratio: 2; }
+}
+@media screen and (max-width: 360px) {
+  .guide-shortcuts .guide-ages a { font-size: .875rem; }
+  .guide-shortcuts .guide-edition-nav { gap: 0 9px; }
+  .guide-shortcuts .guide-edition-nav a { font-size: .8125rem; }
+}
+@media print {
+  .guide-shortcuts, .guide-age-back { display: none; }
+}
