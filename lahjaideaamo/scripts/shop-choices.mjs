@@ -1,0 +1,85 @@
+import {resolveGuidePick} from './guide-picks.mjs';
+import {favoriteControl} from './guide-favorites.mjs';
+import titles from '../app.js';
+
+const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+
+// Only editorial copy lives here. The item, price, image and exact purchase link
+// are resolved together from the same checked catalogue entry as the finder.
+const choices = {
+  'lahja-teinille': {
+    14: [
+      ['kirjat-lisa-5', 'Omille tarinoille', 'Kolme Moleskine-vihkoa', 'Kirjoita ensimmäiselle sivulle teidän oma sisäpiirivitsinne. Jätä kaksi muuta vihkoa nuoren omille jutuille.'],
+      ['lautapelit-lisa-4', 'Nopeaan kaksinpeliin', 'Sling Puck', 'Jos hän haastaa aina uusintaan, anna pöytäpeli ja lupaa pelata ensin kolme erää hänen kanssaan.']
+    ],
+    15: [
+      ['pelaaminen-1', 'Tietokoneella pelaavalle', 'Deltacon iso hiirimatto', 'Mittaa pöydältä 90 × 40 cm. Alustalle mahtuvat sekä hiiri että näppäimistö. Pelkällä ohjaimella pelaava ei siitä juuri hyödy.'],
+      ['askartelu-3', 'Käsillä tekijälle', 'Kirjottava kangaskassi', 'Kassiin saa tehdä oman kuvion. Pakkauksessa on myös neula, langat ja kehys, joten työn voi aloittaa heti.']
+    ],
+    17: [
+      ['musiikki-5', 'Leffailtaan', 'Tiskijukka Leffamusaa', 'Tunnistaako hän elokuvan jo alkumusiikista? Tässä pelissä kaverit arvaavat kappaleita vuorotellen. Mukaan mahtuu 2–8 pelaajaa.'],
+      ['pelaaminen-lisa-5', 'Kaverin kanssa', 'Pelihalli-ilta Tampereella', 'Osta Ikuri Arcadeen kaksi 12 euron lippua samalle yleisövuorolle. Varmista ennen ostoa, että molemmat pääsevät paikalle.'],
+      ['vaatteet-farkkupaja', 'Yökylään', 'Viikonloppulaukku', 'Jos nuori kuljettaa vaihtovaatteita kauppakassissa, vetoketjullinen laukku helpottaa lähtöä. Avaimet saa sisätaskuun.']
+    ]
+  },
+  'lahja-teinipojalle': {
+    17: [
+      ['vaatteet-farkkupaja', 'Viikonloppureissulle', 'Vetoketjullinen matkakassi', 'Pakkaa mukaan käsin kirjoitettu matkalupaus. Kerro, mille välille ostat lipun ja saako hän valita päivän.'],
+      ['lautapelit-lisa-1', 'Pulmien ratkojalle', 'Huzzle Quartet', 'Neljä metalliosaa pitäisi saada irti toisistaan. Pieni matkapeli sopii hänelle, joka yrittää vielä kerran ennen kuin pyytää vihjettä.']
+    ]
+  },
+  'lahja-teinitytolle': {
+    17: [
+      ['elamykset-2', 'Kahdelle Hyvinkäällä', 'Hohtominigolf kaverin kanssa', 'Kierrokseen kuuluu 15 väylää ja pelivälineet kummallekin. Rata ei ole esteetön.'],
+      ['korut-lisa-4', 'Lempikoruille', 'Kikkerlandin korupuu', 'Jos korut jäävät yöksi pöydän reunalle, anna niille oma paikka. Korujen kokoa tai tyyliä ei tarvitse arvata.']
+    ]
+  },
+  'joululahja-teinille': {
+    16: [['musiikki-5', 'Loman peli-iltaan', 'Tiskijukka Leffamusaa', 'Kuka perheessä tunnistaa eniten elokuvasävelmiä? Musiikkipeliä voi pelata kaksin tai jopa kahdeksan hengen porukalla.']],
+    17: [
+      ['vaatteet-farkkupaja', 'Lomamatkalle', 'Viikonloppulaukku', 'Pakkaa laukkuun itse tehty retkikutsu. Nuori voi päättää kohteen, kun sovitte ensin matkabudjetin.'],
+      ['musiikki-lisa-3', 'Levyhyllyn koristeeksi', 'Rakennettava LEGO-levysoitin', 'Tämä pienoismalli sopii joululoman rakennusprojektiksi. Sillä ei voi soittaa levyjä.']
+    ]
+  },
+  '18-vuotislahja': {
+    matka: [['vaatteet-farkkupaja', 'Ensimmäiselle omalle reissulle', 'Viikonloppulaukku', 'Anna laukun mukana lupaus ensimmäisestä junalipusta. Kirjoita korttiin, paljonko osallistut matkaan.']],
+    koti: [['kahvi-2', 'Omaan keittiöön', 'Bialetti Smart Black, 1 l', 'Jos asunnossa on jo vedenkeitin, pressopannulla saa aamukahvit ilman erillistä kahvinkeitintä. Kysy ensin, juoko hän kahvia.']]
+  },
+  'lahja-pelaajalle': {
+    budjetti: [
+      ['lautapelit-lisa-4', 'Alle 20 €', 'Sling Puck kahdelle', 'Pelaako hän mielellään vieruskaveria vastaan? Tässä pöytäpelissä kumpikin yrittää tyhjentää oman puolensa ensimmäisenä.'],
+      ['pelaaminen-3', 'Ohjaimelle', 'Boba Fett -ohjainteline', 'Star Wars -fanille, jonka ohjain katoaa aina sohvatyynyjen väliin. Telineeseen voi nostaa myös puhelimen.']
+    ]
+  },
+  'lahja-kahvin-ystavalle': {
+    vertailu: [
+      ['kahvi-keramiikka', 'Kun hän jauhaa pavut itse', 'Chemex Classic, 3 kuppia', 'Pieneen pannuun mahtuu 450 ml. Valitse se, jos hän kaataa veden mielellään käsin ja nauttii aamukahvista rauhassa.'],
+      ['kahvi-sahkoinen-kahvikortti', 'Kun et tunne keitintä', 'KahviKaverin lahjakortti', 'Saaja voi valita oman paahtonsa ja sopivan jauhatuksen. Valitse sähköinen 20 euron kortti ja tarkista toimitusaika kassalla.']
+    ]
+  }
+};
+
+export function insertChoices(html, slug) {
+  const groups = choices[slug] || {};
+  for (const [section, items] of Object.entries(groups)) {
+    const marker = '<!-- gift-choice:' + section + ' -->';
+    if (html.split(marker).length !== 2) throw new Error('Missing or repeated choice slot: ' + slug + '/' + section);
+    const placement = /^1[3-7]$/.test(section) ? 'age-' + section : 'guide-body';
+    const cards = items.map(([id, context, title, copy]) => {
+      const offer = resolveGuidePick(slug, 'c:' + id);
+      if (!titles[id] || !offer.shop || !offer.priceDate) throw new Error('Incomplete shop choice: ' + id);
+      return `<article class="shop-choice" data-guide-offer="${id}" data-idea-id="${id}" data-favorite-id="${id}">
+        <div class="shop-photo"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 100px, 160px" src="${escape(offer.image)}" alt="${escape(offer.imageAlt || title)}"></div>
+        <div class="shop-title"><span>${escape(context)}</span><h3>${escape(title)}</h3>
+          <strong>${escape(offer.price)}</strong></div>
+        <p class="shop-reason">${escape(copy)}</p>
+        <div class="shop-buy"><a href="${escape(offer.href)}" rel="sponsored" referrerpolicy="origin" aria-label="${escape(title + ' – ' + offer.shop + ' (mainoslinkki)')}">Katso kaupasta · ${escape(offer.shop)} <span aria-hidden="true">↗</span></a>
+          <small>Mainoslinkki · Hinta tarkistettu ${escape(offer.priceDate)}</small></div>
+        ${favoriteControl(id, title)}
+      </article>`;
+    });
+    html = html.replace(marker, () => '<div class="shop-choices" data-guide-placement="' + placement + '">' + cards.join('\n') + '</div>');
+  }
+  if (html.includes('<!-- gift-choice:')) throw new Error('Unused choice slot: ' + slug);
+  return html;
+}

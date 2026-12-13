@@ -3,16 +3,20 @@
   const guides = ['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-alle-20-euroa', 'viime-hetken-lahja'];
   const page = location.pathname.replace(/index\.html$/, '');
   const giftPages = ['/', ...guides.map(slug => '/' + slug + '/')];
+  // The build supplies a canonical path, never a user's query or fragment.
+  const shop = document.currentScript?.dataset?.shopPage;
+  if (shop === page && !giftPages.includes(page)) giftPages.push(page);
+  const choicePage = '/valitse-yksi-kolmesta/';
   const articlePages = (window.LahjaCardTexts?.entries || []).map(entry => '/blog/' + entry.article + '/');
   const voucherPage = '/tulostettava-lahjakortti/';
-  if (![...giftPages, voucherPage, ...articlePages].includes(page) ||
+  if (![...giftPages, voucherPage, choicePage, ...articlePages].includes(page) ||
       !['lahjaideaamo.fi', 'localhost', '127.0.0.1'].includes(location.hostname) ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
   const sourceGuide = new URLSearchParams(location.search).get('opas');
   const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
-  const events = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+  const events = new Set(['page_view', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
     'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
   const cardEvents = new Set(['card_text_copy', 'card_text_open']);
   let finder = {};
@@ -25,7 +29,11 @@
     if (!events.has(name) || sent >= 120) return;
     const event = {version: 1, name, page};
     if (typeof window.matchMedia === 'function') event.viewport = window.matchMedia('(max-width: 760px)').matches ? 'compact' : 'wide';
-    if (name === 'voucher_preview') {
+    if (name === 'page_view') {
+      if (shop !== page && ![voucherPage, choicePage].includes(page)) return;
+    } else if (name === 'compare_open') {
+      if (![voucherPage, choicePage].includes(page)) return;
+    } else if (name === 'voucher_preview') {
       if (page !== voucherPage || !['joulu', 'syntymapaiva', 'hetki'].includes(details.template)) return;
       Object.assign(event, {surface: 'voucher', template: details.template});
     } else if (name === 'voucher_export') {
@@ -57,11 +65,12 @@
   function cardDetails(card) {
     const surface = card.closest('#favorites-list') ? 'favorites'
       : card.classList.contains('result-card') ? 'finder' : 'guide';
+    const section = card.closest('[data-guide-placement]')?.dataset.guidePlacement;
     return {
       ...(surface === 'finder' ? finder : {}), surface,
       idea_id: card.dataset.ideaId || (card.dataset.guideOffer ? 'opas-' + card.dataset.guideOffer : undefined),
       placement: surface === 'guide'
-        ? (card.closest('[data-guide-placement="quick-picks"]') ? 'quick-picks' : 'guide-body') : surface
+      ? (card.hasAttribute('data-saaja') ? 'comparison' : section || (card.matches('a') ? 'inline' : 'guide-body')) : surface
     };
   }
 
@@ -108,7 +117,7 @@
     for (const card of document.querySelectorAll('.result-card[data-idea-id], #favorites-list > li[data-idea-id], [data-guide-offer]')) {
       // Observe the name/price region, which fits a small phone viewport even
       // when the complete product card is taller than the screen.
-      const target = card.querySelector('.result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading, .guide-selection-heading') || card;
+      const target = card.querySelector('.shop-title, .result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading, .guide-selection-heading') || card;
       if (observed.has(target)) continue;
       const details = cardDetails(card);
       if (!details.idea_id) continue;
@@ -167,6 +176,21 @@
     }
   }
 
+  if (document.currentScript && (shop === page || [voucherPage, choicePage].includes(page))) {
+    // Defer counting a pre-rendered page until it is visible.
+    const count = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', count);
+      track('page_view');
+    };
+    document.addEventListener('visibilitychange', count);
+    count();
+  }
+  if ([voucherPage, choicePage].includes(page)) {
+    document.addEventListener('click', event => {
+      if (event.target.closest?.('a[data-compare-link]')) track('compare_open');
+    }, {capture:true});
+  }
   window.LahjaEvents = {
     track, observe,
     setFinderContext(selection) {

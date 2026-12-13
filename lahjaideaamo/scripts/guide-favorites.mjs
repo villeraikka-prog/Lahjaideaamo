@@ -7,7 +7,7 @@ import offers from '../trade-gifts.js';
 import affiliateAdditions from '../idea-affiliate-links.js';
 
 const config = JSON.parse(readFileSync(new URL('../content/guide-favorites.json', import.meta.url), 'utf8'));
-export const guideFavoriteSlugs = new Set(['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle']);
+export const guideFavoriteSlugs = new Set(['lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-teinitytolle']);
 export const guideFavoriteIdeas = config.ideas;
 const byId = new Map(offers.map(offer => [offer.theme + '-' + offer.key, offer]));
 const extraById = new Map(guideFavoriteIdeas.map(idea => [idea.id, idea]));
@@ -31,7 +31,8 @@ function validateIdentity(card, id, key, slug) {
   const descendants = walk(card);
   const link = descendants.find(node => node.name === 'a' && (node.attribs.rel || '').split(/\s+/).includes('sponsored'));
   const expected = extraById.get(id)?.link || affiliateAdditions[id] || byId.get(id);
-  if (!expected || !link || productTarget(link.attribs.href) !== productTarget(expected.href || expected.url)) {
+  if (!expected || !link || (link.attribs.href !== expected.guideHref &&
+      productTarget(link.attribs.href) !== productTarget(expected.href || expected.url))) {
     throw new Error('Guide favourite product differs from its saved ID: ' + slug + '/' + key);
   }
   const cost = descendants.find(node => hasClass(node, 'teen-pick-price')) ||
@@ -44,6 +45,26 @@ function validateIdentity(card, id, key, slug) {
   if (card.attribs['data-idea-id'] && card.attribs['data-idea-id'] !== id) {
     throw new Error('Conflicting guide favourite ID: ' + slug + '/' + key);
   }
+}
+
+// A selection may represent a category or a different package. Only attach
+// a save button when the saved product and price are the exact same.
+export function pickFavoriteId(pick) {
+  const id = config.mappings[pick.key] || pick.key;
+  const item = extraById.get(id) || affiliateAdditions[id] || byId.get(id);
+  const link = item?.link || item;
+  const href = link?.href || link?.url;
+  const price = item?.maxPrice ?? item?.price;
+  if (!href || !pick.price || !Number.isFinite(price)) return null;
+  const amount = Number(pick.price.match(/[0-9]+(?:[,.][0-9]+)?/)?.[0]?.replace(',', '.'));
+  return amount === price && productTarget(href) === productTarget(pick.originalHref) ? id : null;
+}
+
+export function favoriteControl(id, title) {
+  return '\n<div class="guide-favorite-control" hidden><button type="button" class="guide-save-idea" data-favorite-id="' + escape(id) +
+      '" data-favorite-title="' + escape(title) + '" aria-pressed="false" aria-label="Tallenna suosikkeihin – ' + escape(title) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>' +
+      '<span class="guide-save-label">Tallenna</span></button><span class="guide-favorite-status" role="status" aria-live="polite" aria-atomic="true"></span></div>';
 }
 
 export function fillGuideFavorites(html, slug) {
@@ -68,10 +89,7 @@ export function fillGuideFavorites(html, slug) {
     const attributes = ' data-favorite-id="' + escape(id) + '"' +
       (card.attribs['data-idea-id'] ? '' : ' data-idea-id="' + escape(id) + '"');
     edits.push({at: openingEnd, text: attributes});
-    const control = '\n<div class="guide-favorite-control" hidden><button type="button" class="guide-save-idea" data-favorite-id="' + escape(id) +
-      '" data-favorite-title="' + escape(title) + '" aria-pressed="false" aria-label="Tallenna suosikkeihin – ' + escape(title) + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>' +
-      '<span class="guide-save-label">Tallenna</span></button><span class="guide-favorite-status" role="status" aria-live="polite" aria-atomic="true"></span></div>';
+    const control = favoriteControl(id, title);
     edits.push({at: action.endIndex + 1, text: control});
   }
   for (const edit of edits.sort((a, b) => b.at - a.at)) html = html.slice(0, edit.at) + edit.text + html.slice(edit.at);
@@ -91,7 +109,7 @@ export function favoriteAssets(html, slug) {
   if (slug === '') {
     const bundle = '<script src="/favorites-store.js" defer></script>\n  <script src="/guide-favorites-catalog.js" defer></script>\n  ';
     if (!html.includes('/favorites-store.js')) html = html.replace(/<script\b(?=[^>]*\bsrc=["']\/?app\.js["'])/, bundle + '<script');
-  } else if (guideFavoriteSlugs.has(slug) && !html.includes('/guide-favorites.js')) {
+  } else if ((guideFavoriteSlugs.has(slug) || html.includes('guide-favorite-control')) && !html.includes('/guide-favorites.js')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/guide-favorites.css">\n' +
       '<script defer src="/favorites-store.js"></script>\n<script defer src="/guide-favorites.js"></script>\n</head>');
   }

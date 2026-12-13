@@ -1,3 +1,4 @@
+import {favoriteControl, pickFavoriteId} from './guide-favorites.mjs';
 import {existsSync, readFileSync} from 'node:fs';
 import {getElementsByTagName} from 'domutils';
 import {parseDocument} from 'htmlparser2';
@@ -51,6 +52,7 @@ function catalogPick(key, overrides = {}) {
   }
   const price = euros.format(offer.price) + (offer.participants === 2 ? ' / 2 henkilöä' : offer.participants === 1 ? ' / henkilö' : '');
   return {
+    shop: offer.shop,
     title: offer.titleOverride || offer.productTitle,
     text: offer.textOverride,
     image: offer.image?.startsWith('/') ? offer.image.slice(1) : null,
@@ -68,7 +70,7 @@ function tradePick(key) {
   if (!offer || offer.unavailableSince) throw new Error('Unverified TradeTracker guide selection: ' + key);
   const label = (offer.shop === 'Lehtitukku' ? 'Katso lahjatilaus' : 'Katso lahja') + ' – ' + offer.shop;
   return {
-    title: offer.title, text: offer.text, note: offer.note, image: 'tuote-tt-' + key + '.webp',
+    shop: offer.shop, title: offer.title, text: offer.text, note: offer.note, image: 'tuote-tt-' + key + '.webp',
     label, price: (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.price),
     priceDate: '3.12.2026', href: offer.guideHref
   };
@@ -82,6 +84,19 @@ function extraPick(key) {
   return {...config, href, label: config.label || 'Katso lahja – ' + config.shop};
 }
 
+export function resolveGuidePick(slug, reference) {
+  const [kind, key] = reference.split(':');
+  if (!validKey.test(key || '') || !['c', 't', 'x'].includes(kind)) {
+    throw new Error('Invalid guide selection ' + reference + ' in ' + slug);
+  }
+  const pick = kind === 'c' ? catalogPick(key) : kind === 't' ? tradePick(key) : extraPick(key);
+  if (!pick.title || !pick.text || !pick.label) throw new Error('Incomplete guide selection: ' + reference);
+  const url = new URL(pick.href);
+  if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
+  const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key) : pick.href;
+  return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};
+}
+
 export function guideSelection(slug) {
   const entry = Object.hasOwn(guides, slug) ? guides[slug] : null;
   if (!entry) return null;
@@ -89,36 +104,29 @@ export function guideSelection(slug) {
   if (references.length < 2 || references.length > 3 || new Set(references).size !== references.length) {
     throw new Error('Expected two or three different recommendations: ' + slug);
   }
-  const picks = references.map(reference => {
-    const [kind, key] = reference.split(':');
-    if (!validKey.test(key || '') || !['c', 't', 'x'].includes(kind)) {
-      throw new Error('Invalid guide selection ' + reference + ' in ' + slug);
-    }
-    const pick = kind === 'c' ? catalogPick(key) : kind === 't' ? tradePick(key) : extraPick(key);
-    if (!pick.title || !pick.text || !pick.label) throw new Error('Incomplete guide selection: ' + reference);
-    const url = new URL(pick.href);
-    if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
-    const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key) : pick.href;
-    return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};
-  });
+  const picks = references.map(reference => resolveGuidePick(slug, reference));
   return {cover: imagePath(cover), picks};
 }
 
 function renderPick(pick) {
   const {key, title, image, imageAlt, href, label, price, priceDate, text, note, illustration} = pick;
+  const action = pick.shop && /^Katso (tuote|lahja) [–—]/.test(label) ? 'Katso kaupasta · ' + pick.shop : label;
+  const favorite = pickFavoriteId(pick);
+  const favoriteAttr = favorite ? ' data-idea-id="' + escape(favorite) + '" data-favorite-id="' + escape(favorite) + '"' : '';
   const priceLabel = price && priceDate ? '<small>Hinta tarkistettu ' + escape(priceDate) + '.</small>' : '';
   return '<article class="guide-selection-card" id="lahjaehdotus-' + key + '" data-guide-selection="' + key +
-    '" data-guide-offer="' + key + '">' +
+    '" data-guide-offer="' + key + '"' + favoriteAttr + (pick.filter || '') + '>' +
     '<figure class="guide-selection-image"><img src="' + escape(image) +
     '" sizes="(max-width: 640px) 118px, (max-width: 1050px) 240px, 360px" loading="lazy" decoding="async" alt="' +
     escape(imageAlt || title) + '">' + (illustration ? '<figcaption>Kuvituskuva</figcaption>' : '') + '</figure>' +
     '<div class="guide-selection-copy"><div class="guide-selection-heading"><h3>' + escape(title) + '</h3>' +
     (price ? '<p class="guide-selection-price">' + escape(price) + '</p>' : '') + '</div>' +
-    '<div class="guide-selection-details"><p>' + escape(text) + '</p>' +
+    '<div class="guide-selection-details">' +
+    (pick.badge ? '<strong class="shop-delivery">' + escape(pick.badge) + '</strong>' : '') + '<p>' + escape(text) + '</p>' +
     (note ? '<p class="guide-selection-note">' + escape(note) + '</p>' : '') + '</div>' +
     '<div class="guide-selection-shop"><a href="' + escape(href) + '" rel="sponsored" referrerpolicy="origin" aria-label="' +
-    escape(label) + ' (mainoslinkki), ' + escape(title) + '">' + escape(label) +
-    ' <span>(mainoslinkki)</span></a>' + priceLabel + '</div></div></article>';
+    escape(action) + ' (mainoslinkki), ' + escape(title) + '">' + escape(action) +
+    ' <span>(mainoslinkki)</span></a>' + priceLabel + '</div>' + (favorite ? favoriteControl(favorite, title) : '') + '</div></article>';
 }
 
 function withoutRepeatedCards(html, picks) {
@@ -150,7 +158,7 @@ function withoutRepeatedCards(html, picks) {
   return html;
 }
 
-export function applyGuideSelection(html, slug, {cover, picks}) {
+export function applyGuideSelection(html, slug, {cover, picks, controls}) {
   html = withoutRepeatedCards(html, picks);
   const hero = /<header\b[^>]*class="[^"]*\bguide-hero\b[^"]*"[^>]*>([\s\S]*?)<\/header>/;
   const intro = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
@@ -168,13 +176,14 @@ export function applyGuideSelection(html, slug, {cover, picks}) {
     const notice = '<p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Jos ostat linkin kautta, Lahjaideaamo voi saada palkkion.</p>';
     const existing = /<p class="guide-date commercial-note"[^>]*>[^<]*<\/p>/;
     const disclosed = existing.test(withIntro) ? withIntro.replace(existing, notice) : withIntro + notice;
-    const navigation = copy.includes('class="guide-shortcuts"') ? '' :
+    const navigation = controls ? '<nav class="guide-edition-nav" aria-label="Siirry vertailuun"><a href="#vertaile">Vertaa lahjakortteja</a><a href="#vertailu">Tarkista toimitustapa</a></nav>' : copy.includes('class="guide-shortcuts"') ? '' :
       '<nav class="guide-edition-nav" aria-label="Siirry oppaassa">' +
       '<a href="#lahjaehdotukset">Katso lahjaehdotukset</a><a href="#oppaan-sisalto">Lue opas</a></nav>';
     return '<header class="guide-hero guide-edition-hero"><div>' + disclosed + navigation + '</div>' +
       '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
-      '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2><div class="guide-selection-grid" data-count="' + picks.length + '">' +
+      (controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
+      '<div class="guide-selection-grid" data-count="' + picks.length + '">' +
       picks.map(renderPick).join('\n') + '</div></section>';
   });
 }

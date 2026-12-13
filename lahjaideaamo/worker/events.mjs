@@ -1,11 +1,12 @@
-import {eventIdeaIds, eventCardTexts} from './event-catalog.mjs';
+import {eventIdeaIds, eventCardTexts, eventShopPages} from './event-catalog.mjs';
 
-const giftPages = new Set(['/', '/lahja-teinille/', '/joululahja-teinille/', '/lahja-teinipojalle/', '/lahja-alle-20-euroa/', '/viime-hetken-lahja/']);
+const giftPages = new Set(eventShopPages);
+const choicePage = '/valitse-yksi-kolmesta/';
 const voucherPage = '/tulostettava-lahjakortti/';
-const pages = new Set([...giftPages, voucherPage, ...Object.values(eventCardTexts)]);
+const pages = new Set([...giftPages, voucherPage, choicePage, ...Object.values(eventCardTexts)]);
 const guideSlugs = new Set([...giftPages].filter(page => page !== '/').map(page => page.slice(1, -1)));
 const ideas = new Set(eventIdeaIds);
-const names = new Set(['gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+const names = new Set(['page_view', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
   'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
   'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason',
@@ -14,7 +15,7 @@ const voucherFields = new Set(['version', 'name', 'page', 'surface', 'format', '
 const cardFields = new Set(['version', 'name', 'page', 'surface', 'snippet_id', 'viewport']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
-  placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites']),
+  placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
   recipient: new Set(['', 'teini', 'lapsi', 'ystava', 'kumppani', 'vanhempi', 'tyokaveri']),
   interest: new Set(['yllata', 'retkeily', 'ruoka', 'musiikki', 'kirjat', 'puutarha', 'korut', 'pelaaminen',
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
@@ -30,6 +31,11 @@ export function validEvent(event) {
       Object.keys(event).some(key => !fields.has(key)) || event.version !== 1 ||
       !names.has(event.name) || !pages.has(event.page)) return false;
   if ('viewport' in event && !['compact', 'wide'].includes(event.viewport)) return false;
+  if (event.name === 'page_view' || event.name === 'compare_open') {
+    const tool = [choicePage, voucherPage].includes(event.page);
+    return (tool || (event.name === 'page_view' && giftPages.has(event.page))) &&
+      Object.keys(event).every(k => ['version','name','page','viewport'].includes(k));
+  }
   // Tool events can carry only fixed format/template values or a reviewed public
   // example ID. A user's card content can never become an accepted field value.
   if (event.name === 'voucher_preview' || event.name === 'voucher_export') {

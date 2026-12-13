@@ -1,3 +1,5 @@
+import { insertChoices } from './shop-choices.mjs';
+import { comparison } from './card-comparison.mjs';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
@@ -18,7 +20,7 @@ import { fillHomeShelf } from './home-shelf.mjs';
 import { fillPartnerOffers } from './partner-offers.mjs';
 import { fillGuideBodyVisuals } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
-import { writeEventCatalog } from './event-catalog.mjs';
+import { markShopLinks, writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
 import finderTitles from '../app.js';
 import { guideFavoriteIdeas, fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
@@ -72,6 +74,7 @@ for (const article of articles) {
   posts.push({ ...prepareArticle({ ...article, content_html: fillGiftOffers(content_html, {article: true}) }, { canonicalPages }), category: article.category });
 }
 const generated = blogPages(posts);
+const shopPages = new Map();
 
 await mkdir(output, { recursive: true });
 if (relative(root, output) !== join('dist', 'site') || await realpath(output) !== output) {
@@ -121,10 +124,14 @@ for (const slug of ['', ...guides]) {
     }
   }
   if (!source.includes('<!-- site-header -->') || !source.includes('<!-- site-footer -->')) throw new Error('Missing navigation placeholder in ' + file);
-  const selection = guideSelection(slug);
+  const selection = comparison(slug, guideSelection(slug));
   source = fillGuideBodyVisuals(source, slug);
-  source = fillGuideFavorites(fillPartnerOffers(fillGiftOffers(source, {slug}), slug), slug);
+  source = fillPartnerOffers(fillGiftOffers(source, {slug}), slug);
+  // Remove repeated recommendations before adding controls in the girls' guide.
+  if (slug !== 'lahja-teinitytolle') source = fillGuideFavorites(source, slug);
+  source = insertChoices(source, slug);
   if (selection) source = applyGuideSelection(source, slug, selection);
+  if (slug === 'lahja-teinitytolle') source = fillGuideFavorites(source, slug);
   source = fillGuideMetadata(source, { lastModified: guideDates.get(slug), image: selection?.cover, origin: origin.origin });
   await writeFile(file, favoriteAssets(hostedHtml(source), slug).replace('<!-- site-header -->', siteHeader(slug ? '/' + slug + '/' : '/')).replace('<!-- site-footer -->', siteFooter));
 }
@@ -158,19 +165,28 @@ if (cloudflare) {
         if (!html.includes('/kattaus.css')) assets += '  <link rel="stylesheet" href="/kattaus.css">\n';
         if (!html.includes('/home-navigation.js')) assets += '  <script defer src="/home-navigation.js"></script>\n';
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
-        const eventPages = ['', 'lahja-teinille', 'joululahja-teinille', 'lahja-teinipojalle', 'lahja-alle-20-euroa', 'viime-hetken-lahja',
-          'tulostettava-lahjakortti', ...new Set(cardTexts.entries.map(entry => 'blog/' + entry.article))];
-        if (eventPages.some(slug => path === join(output, slug, 'index.html')) && !html.includes('site-events.js')) {
-          assets += '  <script defer src="/site-events.js"></script>\n';
+        const route = '/' + relative(output, path).replaceAll('\\', '/').replace(/index\.html$/, '');
+      if (canonicalPages.has(route)) {
+        html = markShopLinks(html);
+        const shop = route === '/' || html.includes('data-guide-offer="');
+        if (shop) shopPages.set(route, html);
+        if (shop || ['/tulostettava-lahjakortti/', '/valitse-yksi-kolmesta/'].includes(route) ||
+            cardTexts.entries.some(entry => route === '/blog/' + entry.article + '/')) {
+          const attr = shop ? ' data-shop-page="' + route + '"' : '';
+          assets += '  <script defer src="/site-events.js"' + attr + '></script>\n';
         }
-        // All pages use this single face resource; start it before the CSS dependency chain.
+      }
+      // All pages use this single face resource; start it before the CSS dependency chain.
         if (!html.includes('href="/manrope-variable-latin.woff2"')) assets += '  <link rel="preload" href="/manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin>\n';
         if (path !== join(output, 'index.html') && !html.includes('/nordic-editorial.css')) assets += '  <link rel="stylesheet" href="/nordic-editorial.css">\n';
-        html = html.replace(/(<meta name="theme-color" content=")[^"]+("\s*\/?>)/, '$1#fafbf7$2');
+        if (html.includes('class="guide-selection"') || html.includes('class="shop-handoff"')) {
+        assets += '  <link rel="stylesheet" href="/ostos.css">\n';
+      }
+      html = html.replace(/(<meta name="theme-color" content=")[^"]+("\s*\/?>)/, '$1#fafbf7$2');
         await writeFile(path, fillResponsiveImages(html.replace('</head>', assets + '</head>')));
       }
     }
   }
 }
-await writeEventCatalog(root, output);
+await writeEventCatalog(root, shopPages);
 console.log('Built ' + generated.size + ' blog pages and the existing Lahjaideaamo site.');

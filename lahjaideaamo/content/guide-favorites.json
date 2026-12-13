@@ -1,5 +1,8 @@
 {
   "mappings": {
+    "biisivihko": "musiikki-biisivihko",
+    "peilipoyta": "kauneus-peilipoyta",
+    "roihu": "korut-roihu",
     "posca": "askartelu-1",
     "minecraft-poster": "pelaaminen-minecraftjuliste",
     "astro": "askartelu-astro",

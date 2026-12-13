@@ -1,0 +1,77 @@
+/* Shop cards share the guide's ink, type scale and indigo action. */
+.guide-main .shop-choices { display: grid; gap: 14px; margin: 20px 0 26px; container-type: inline-size; }
+.guide-main .shop-choice {
+  display: grid; grid-template-columns: minmax(0, 27%) 1fr; gap: 12px 19px;
+  padding: clamp(14px, 2vw, 22px); margin: 0; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  color: var(--ink); min-width: 0; overflow-wrap: anywhere;
+}
+.shop-photo { grid-row: 1 / 4; align-self: stretch; display: grid; align-content: center; }
+.guide-main .shop-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin: 0; background: white; }
+.guide-main .shop-choice .shop-title h3 { margin: 4px 0 6px; font: 760 clamp(1.13rem,2vw,1.35rem)/1.23 var(--display); letter-spacing: -.025em; }
+.shop-title span, .shop-delivery { font-size: .82rem; font-weight: 730; line-height: 1.4; color: #333a99; }
+.shop-title strong, .guide-main .guide-selection-heading .guide-selection-price { color: #3039aa; font-size: 1.03rem; font-weight: 760; }
+.guide-main .shop-choice p.shop-reason { font-size: .97rem; line-height: 1.55; margin: 0; }
+.guide-main .shop-buy a, .guide-main a.shop-compare-link {
+  min-height: 46px; background: #3b49cb; color: #fff; border-radius: 10px; padding: 11px 16px;
+  font: 700 .94rem/1.45 var(--sans); display: inline-flex; gap: 10px; align-items: center; justify-content: center;
+  text-decoration: none; text-align: center; box-sizing: border-box;
+}
+.guide-main .shop-buy a:hover, .guide-main a.shop-compare-link:hover { background: #252fa3; }
+.guide-main .shop-buy small { display: block; margin-top: 6px; color: #545a70; font: 500 .78rem/1.45 var(--sans); }
+.shop-choice > .guide-favorite-control { margin: 0; grid-column: 1; grid-row: 4; justify-items: center; }
+.shop-choice > .shop-buy { grid-column: 2; grid-row: 3 / 5; align-self: end; }
+.shop-choice:has(.guide-favorite-control:not([hidden])) .shop-photo { grid-row: 1 / 3; }
+.guide-main :is(.shop-buy a,.shop-compare-link,.gift-filters select,.gift-filters button,.guide-save-idea):focus-visible {
+  outline: 3px solid #2939b8; outline-offset: 3px;
+}
+.guide-main .guide-selection-card { border-radius: 16px; }
+.guide-selection-card .guide-favorite-control { margin-top: 10px; align-self: start; }
+.guide-main .guide-selection-image img { object-fit: contain; }
+.guide-main .guide-selection-shop a { min-height: 46px; box-sizing: border-box; }
+.guide-main .guide-selection-shop a span { font-weight: 500; font-size: .8rem; }
+.guide-main .guide-selection-shop small { min-height: 1.5em; }
+@media (min-width: 721px) {
+  .guide-selection-grid:has(.guide-favorite-control:not([hidden])) .guide-selection-card:not(:has(.guide-favorite-control)) .guide-selection-shop { padding-bottom: 54px; }
+}
+.guide-main .guide-selection-grid[data-count="6"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.guide-selection-card[hidden], .gift-filters[hidden], .compare-empty[hidden] { display: none !important; }
+.guide-selection .compare-start { scroll-margin-top: 112px; max-width: none; }
+.guide-main .compare-start h2 { font: 750 clamp(1.65rem,3vw,2.2rem)/1.15 var(--display); letter-spacing: -.035em; margin: 0 0 10px; }
+.guide-main .compare-start p { font-size: 1rem; line-height: 1.6; margin: 0 0 20px; max-width: 76ch; }
+.gift-filters { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px 14px; margin: 0 0 22px; background: #e9e9fb; border-radius: 16px; padding: clamp(14px,2vw,24px); }
+.gift-filters label { font-size: .91rem; font-weight: 720; min-width: 0; }
+.gift-filters select { display: block; width: 100%; min-width: 0; margin-top: 7px; padding: 10px 8px; min-height: 48px; background: #fff; border-radius: 9px; border: 1px solid #aaaec6; font: 550 1rem/1.5 var(--sans); color: var(--ink); cursor: pointer; }
+.compare-result { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; justify-content: space-between; }
+.compare-result output { font-weight: 750; }
+.compare-result button { padding: 5px 0; font: 700 .93rem var(--sans); min-height: 44px; text-decoration: underline; text-underline-offset: .2em; color: #2738ab; background: transparent; border: 0; cursor: pointer; }
+.compare-result button:disabled { color: #55596f; cursor: default; text-decoration: none; }
+.gift-filters small { grid-column: 1 / -1; color: #464d68; font-size: .84rem; line-height: 1.55; }
+.guide-main .shop-delivery { display: inline-block; margin: 0 0 10px; padding: 6px 9px; background: #e3f5ef; color: #165346; border-radius: 7px; }
+.guide-main .compare-empty { border-left: 4px solid #484fca; padding: 8px 14px; }
+@media (max-width: 1050px) {
+  .gift-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .guide-main .guide-selection-grid[data-count="6"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .gift-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gift-filters label:last-of-type { grid-column: 1 / -1; }
+  .guide-main .guide-selection-grid[data-count="6"] { grid-template-columns: minmax(0,1fr); }
+  .guide-selection-card .guide-favorite-control { margin: 0; }
+  .guide-selection .compare-start { scroll-margin-top: 84px; }
+  .guide-main .guide-selection-shop small { min-height: 0; }
+}
+@media (max-width: 415px) {
+  .gift-filters { grid-template-columns: 1fr; gap: 8px; }
+  .gift-filters label { display: grid; grid-template-columns: 32% minmax(0,1fr); align-items: center; gap: 8px; font-size: .85rem; }
+  .gift-filters select { margin: 0; padding-inline: 5px; }
+  .compare-result { gap: 0 6px; font-size: .88rem; }
+}
+@container (max-width: 545px) {
+  .guide-main .shop-choice { grid-template-columns: minmax(0,28%) minmax(0,1fr); gap: 13px; padding: 14px; }
+  .guide-main .shop-choice .shop-photo { grid-row: 1; }
+  .shop-choice > :is(.shop-reason,.shop-buy,.guide-favorite-control) { grid-column: 1/-1; grid-row: auto; }
+  .shop-choice > .guide-favorite-control { justify-items: start; }
+  .shop-buy a { width: 100%; }
+}
+@media print { .shop-handoff, .gift-filters, .shop-compare-link { display: none !important; } }
