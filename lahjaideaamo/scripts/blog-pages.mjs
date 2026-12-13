@@ -158,7 +158,7 @@ function blogIndex(posts) {
 const nextSteps = new Map([
   ['lahja-budjetin-mukaan', [
     ['/lahja-alle-20-euroa/', 'Lahjaideoita alle 20 eurolla'],
-    ['/viime-hetken-lahja/#tanaan', 'Lahja, jonka voit antaa tänään']
+    ['/viime-hetken-lahja/#tanaan', 'Viime hetken joululahjoja']
   ]],
   ['keikkalippu-lahjaksi', [
     ['/musiikinystavalle/', 'Muut lahjat musiikinystävälle'],
