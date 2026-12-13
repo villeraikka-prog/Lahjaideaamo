@@ -20,7 +20,8 @@ import { fillGuideBodyVisuals } from './guide-visuals.mjs';
 import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs';
 import { writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
-import { fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
+import finderTitles from '../app.js';
+import { guideFavoriteIdeas, fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
 import cardTexts from '../card-texts.js';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
@@ -91,6 +92,10 @@ await Promise.all([
     await writeFile(file, hostedHtml(body));
   })
 ]);
+
+// The card editor loads this small index only for visitors with saved ideas.
+const choiceTitles = { ...finderTitles, ...Object.fromEntries(guideFavoriteIdeas.map(({id, title}) => [id, title])) };
+await writeFile(join(output, 'valitse-yksi-kolmesta', 'suosikit.json'), JSON.stringify(choiceTitles));
 
 for (const slug of ['', ...guides]) {
   const file = join(output, slug, 'index.html');

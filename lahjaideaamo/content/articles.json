@@ -1,5 +1,14 @@
 [
   {
+    "slug": "teini-ei-toivo-mitaan",
+    "title": "Mitä lahjaksi teinille, joka ei toivo mitään?",
+    "meta_description": "Kokeile yhtä kysymystä, tarjoa omaa aikaasi tai tee kolmen vaihtoehdon kortti. Mukana valmis viesti ja esimerkki 30 euron lahjasta 15-vuotiaalle.",
+    "published_at": "2026-12-13T10:00:00Z",
+    "hero_image_url": "/lehti-kolme-toivetta.svg",
+    "hero_image_alt": "Kolmen vaihtoehdon lahjakortti ja kynä avoimen kirjekuoren päällä.",
+    "category": "kaytanto"
+  },
+  {
     "slug": "lahja-budjetin-mukaan",
     "title": "Miten löydän lahjan, kun tiedän vain budjetin?",
     "meta_description": "Vertaa lahjavalitsimen Enintään-, Hintaluokka- ja Tänään-rajauksia kahdella oikealla haulla. Katso, mitä 35 ja 75 eurolla löytyi.",
@@ -53,7 +62,7 @@
     "title": "Hauska rahalahja – 13 tapaa paketoida tai antaa rahaa",
     "meta_description": "Katso 13 tapaa antaa rahaa lahjaksi. Tee korttiin paperitasku, johon seteli mahtuu taittamatta, tai anna lahja tilisiirtona ja lisää oma viesti.",
     "published_at": "2026-12-01T06:30:42.948Z",
-    "modified_at": "2026-12-10T21:08:44Z",
+    "modified_at": "2026-12-13T10:00:00Z",
     "hero_image_url": "/lehti-rahatasku.jpg",
     "hero_image_alt": "Rahakuoren tasku kiinnitetään kolmelta sivulta. Yläreuna jää auki.",
     "category": "kaytanto"

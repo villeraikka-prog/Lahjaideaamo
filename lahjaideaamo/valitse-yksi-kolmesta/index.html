@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valitse yksi kolmesta – ilmainen lahjakortti | Lahjaideaamo</title>
+  <meta name="description" content="Anna saajan päättää, minkä kolmesta lahjasta hän haluaa. Muokkaa ehdotuksia ja lataa lahjakortti maksutta PDF- tai PNG-tiedostona ilman kirjautumista.">
+  <link rel="canonical" href="https://lahjaideaamo.fi/valitse-yksi-kolmesta/">
+  <meta property="og:url" content="https://lahjaideaamo.fi/valitse-yksi-kolmesta/">
+  <meta property="og:title" content="Valitse yksi kolmesta – tee oma lahjakortti">
+  <meta property="og:description" content="Kirjoita kolme lupausta. Saaja valitsee yhden. Lataa kortti puhelimeen tai tulosta A4-arkille.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="kortti.css">
+  <script defer src="/favorites-store.js"></script>
+  <script defer src="/tulostettava-lahjakortti/lahjakortti-layout.js"></script>
+  <script type="module" src="kortti.mjs"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Etusivu","item":"https://lahjaideaamo.fi/"},
+    {"@type":"ListItem","position":2,"name":"Valitse yksi kolmesta","item":"https://lahjaideaamo.fi/valitse-yksi-kolmesta/"}
+  ]}
+  </script>
+</head>
+<body class="choice-page">
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <!-- site-header -->
+  <main id="sisalto" tabindex="-1" class="wrap choice-main">
+    <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="/">Etusivu</a><span aria-hidden="true">/</span><a href="/tulostettava-lahjakortti/">Lahjakorttipohja</a></nav>
+    <h1>Valitse yksi kolmesta</h1>
+    <p class="choice-deck">Sinä ehdotat kolmea lahjaa, saaja valitsee yhden. Tee ilmainen lahjakortti ja lähetä se kuvana tai tulosta se.</p>
+    <p id="choice-loading" role="status">Korttieditori tarvitsee JavaScriptin. Voit myös <a href="/tulostettava-lahjakortti/lahjakorttipohja-a4.pdf" download>ladata tyhjän pohjan</a> ja kirjoittaa kolme vaihtoehtoa käsin.</p>
+    <div class="choice-studio" hidden>
+      <form id="muokkaa" tabindex="-1" autocomplete="off" aria-label="Muokkaa lahjakorttia">
+        <fieldset class="looks">
+          <legend>Kortin ilme</legend>
+          <div class="looks-row">
+            <label><input type="radio" name="ilme" value="juhla" checked><span><img src="juhla.svg" alt="" width="148" height="54">Juhla</span></label>
+            <label><input type="radio" name="ilme" value="retki"><span><img src="retki.svg" alt="" width="148" height="54">Retki</span></label>
+            <label><input type="radio" name="ilme" value="taivas"><span><img src="taivas.svg" alt="" width="148" height="54">Tähtiyö</span></label>
+          </div>
+        </fieldset>
+        <a class="quick-preview" href="#kortti">Katso kortti ↓</a>
+        <fieldset class="presets">
+          <legend>Valmiit ideat</legend>
+          <div class="choice-pair">
+            <label>Kenelle?
+              <select id="saaja">
+                <option value="13">13-vuotiaalle</option><option value="14">14-vuotiaalle</option>
+                <option value="15" selected>15-vuotiaalle</option><option value="16">16-vuotiaalle</option>
+                <option value="17">17-vuotiaalle</option>
+                <option value="joulu">Teinille jouluksi</option>
+                <option value="raha">Nuorelle rahalahjaksi</option>
+                <option value="ystava">Ystävälle</option><option value="lapsi">Lapselle</option><option value="laheinen">Läheiselle</option>
+              </select>
+            </label>
+            <label>Budjetti
+              <select id="summa"><option value="15">15 €</option><option value="30" selected>30 €</option><option value="50">50 €</option></select>
+            </label>
+          </div>
+          <p>Budjetti koskee yhtä lahjaa. Tarkista kulut ennen kuin annat lupauksen.</p>
+          <button type="button" class="choice-quiet" id="kayta" hidden>Käytä uusia ehdotuksia</button>
+          <span id="choice-tip" role="status"></span>
+        </fieldset>
+        <fieldset class="choice-promises">
+          <legend>Kolme vaihtoehtoa</legend>
+          <p id="favorite-note">Voit poimia ideoita myös <a href="/#suosikit">suosikeistasi</a>, kun olet tallentanut niitä tähän selaimeen.</p>
+          <div><label for="lahja1">Ensimmäinen lahja</label><textarea rows="2" id="lahja1" maxlength="100" required></textarea></div>
+          <div><label for="lahja2">Toinen lahja</label><textarea rows="2" id="lahja2" maxlength="100" required></textarea></div>
+          <div><label for="lahja3">Kolmas lahja</label><textarea rows="2" id="lahja3" maxlength="100" required></textarea></div>
+          <p>Enintään 100 merkkiä lahjaa kohden.</p>
+        </fieldset>
+        <div class="choice-pair">
+          <label>Saajalle<input id="nimi" type="text" maxlength="36" placeholder="Esim. Aavalle"></label>
+          <label>Lahjan antaa<input id="antaja" type="text" maxlength="36" placeholder="Esim. Kummitäti"></label>
+        </div>
+        <label>Tervehdys<textarea id="viesti" rows="2" maxlength="90">Kerro, minkä valitset, niin sovitaan päivä yhdessä!</textarea></label>
+        <a class="choice-solid" href="#kortti">Katso valmis kortti ↓</a>
+        <p>Tekstisi pysyvät tässä selaimessa. Tallenna kortti ennen sivulta poistumista.</p>
+      </form>
+      <section id="kortti" tabindex="-1" aria-label="Kortin esikatselu">
+        <canvas id="paper" width="1776" height="2520" role="img" aria-label="Lahjakortti"></canvas>
+        <div class="choice-actions">
+          <button type="button" class="choice-solid" id="pdf">Lataa PDF</button>
+          <button type="button" id="png">Lataa kuva (PNG)</button>
+          <button type="button" id="tulosta">Tulosta</button>
+        </div>
+        <p role="status" id="tulos"></p>
+        <p>PDF sisältää A5-kortin ja leikkausmerkit yhdellä A4-arkilla. PNG-kuvan voit lähettää viestinä.</p>
+        <a href="#muokkaa">Palaa muokkaamaan</a>
+      </section>
+    </div>
+    <section class="choice-notes">
+      <h2>Miten kortti toimii?</h2>
+      <p>Valitse kolme asiaa, jotka olet valmis järjestämään. Voit esimerkiksi tarjota leffaillan kotona, retken eväineen tai rahaa uuteen peliin. Saaja kertoo sinulle valintansa viestillä tai rastittaa yhden ruudun paperilla.</p>
+      <p>Sovi aika saajan kanssa ennen kuin varaat mitään. Kortti on sinun lupauksesi. Sillä ei voi maksaa kaupassa.</p>
+      <p><a href="/blog/teini-ei-toivo-mitaan/">Kun teini ei toivo mitään</a> · <a href="/lahja-teinille/">Lahjat 13–17-vuotiaille</a> · <a href="/tulostettava-lahjakortti/">Kortti yhdelle lahjalle</a></p>
+    </section>
+  </main>
+  <!-- site-footer -->
+</body>
+</html>

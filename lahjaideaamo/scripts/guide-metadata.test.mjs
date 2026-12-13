@@ -87,7 +87,7 @@ test('gift guides render two or three supported recommendations through the shar
       }
     }
   }
-  for (const slug of ['lahjaoppaat', 'tarjoukset', 'tulostettava-lahjakortti', 'yhteislahjalaskuri', 'secret-santa-arvonta']) {
+  for (const slug of ['lahjaoppaat', 'tarjoukset', 'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']) {
     assert.equal(guideSelection(slug), null);
   }
 });
@@ -95,7 +95,11 @@ test('gift guides render two or three supported recommendations through the shar
 test('guide shortcuts lead directly to unique sections before any product cards', () => {
   for (const [slug, targets] of [
     ['viime-hetken-lahja', ['kotoa', 'kaupasta', 'sahkoiset', 'lahjaehdotukset', 'postitus']],
-    ['lahja-teinille', ['13', '14', '15-vuotiaalle', '16', '17', 'budjetti', 'lahjakortti', 'lahjaehdotukset']]
+    ['lahja-teinille', ['13', '14', '15-vuotiaalle', '16', '17', 'budjetti', 'lahjakortti', 'lahjaehdotukset']],
+    ['lahja-teinipojalle', ['13', '14', '15', '16', '17', 'valintakortti', 'joulu', 'lahjaehdotukset']],
+    ['lahja-teinitytolle', ['13', '14', '15', '16', '17', 'valintakortti', 'joulu', 'lahjaehdotukset']],
+    ['joululahja-teinille', ['13-14', '14-vuotiaalle', '15-17', '16-vuotiaalle', '17-vuotiaalle', 'valintakortti',
+      'huomenna', '15-vuotiaan-joulutoiveet', 'lahjaehdotukset']]
   ]) {
     const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
     const result = applyGuideSelection(source, slug, guideSelection(slug));
@@ -130,7 +134,7 @@ test('both old godchild article paths redirect once to the canonical guide', () 
 });
 
 test('other guides keep the shared two-link cover', () => {
-  const slug = 'joululahja-teinille';
+  const slug = 'lahja-lapselle';
   const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
   const dom = parseDocument(applyGuideSelection(source, slug, guideSelection(slug))).children;
   const [hero] = getElementsByTagName('header', dom);

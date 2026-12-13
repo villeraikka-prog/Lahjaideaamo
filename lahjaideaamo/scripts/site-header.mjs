@@ -7,7 +7,7 @@ const sections = [
   ['/blog/', 'Artikkelit']
 ];
 
-const independentPages = new Set(['/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/', '/tarjoukset/']);
+const independentPages = new Set(['/valitse-yksi-kolmesta/', '/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/', '/tarjoukset/']);
 
 export function hasEditorialRail(path) {
   return path !== '/' && !independentPages.has(path) && path !== '/tulostettava-lahjakortti/';
@@ -49,7 +49,7 @@ export function siteHeader(path) {
   const discovery = `<details class="nav-discover"><summary>Selaa ideoita <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="nav-discover-panel">
       <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle lahja?</span>${filterGroup('recipient', home)}</div>
       <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Mistä hän pitää?</span>${filterGroup('interest', home)}</div>
-      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a href="/viime-hetken-lahja/">Viime hetken joululahjat</a></div>
+      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/valitse-yksi-kolmesta/">Valitse yksi kolmesta</a><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a href="/viime-hetken-lahja/">Viime hetken joululahjat</a></div>
     </div></details>`;
   const offers = `<a href="/tarjoukset/"${path === '/tarjoukset/' ? ' aria-current="page"' : ''}>Tarjoukset</a>`;
   return `<header class="site-header"><div class="topbar wrap">
@@ -63,6 +63,6 @@ export function siteHeader(path) {
 export const siteFooter = `<footer class="footer"><div class="wrap footer-inner">
   <div class="footer-brand"><a class="brand brand-footer" href="/">${ribbon}<span>lahjaideaamo</span></a><p>Hyvä lahja alkaa ajatuksesta.</p><p class="footer-description">Ideoita pieniin muistamisiin, suuriin juhliin ja kaikkeen siltä väliltä.</p></div>
   <div class="footer-column"><h2>Löydä oma ideasi</h2><a href="/#valitsin">Lahjavalitsin</a><a href="/lahjaoppaat/">Lahjaoppaat</a><a href="/blog/">Artikkelit</a><a href="/viime-hetken-lahja/">Viime hetken joululahjat</a></div>
-  <div class="footer-column"><h2>Viimeistele lahja</h2><a href="/tulostettava-lahjakortti/">Tulostettava lahjakortti</a><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a></div>
+  <div class="footer-column"><h2>Viimeistele lahja</h2><a href="/tulostettava-lahjakortti/">Tulostettava lahjakortti</a><a href="/valitse-yksi-kolmesta/">Valitse yksi kolmesta</a><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a></div>
   <div class="footer-bottom"><span>Lahjaideaamo · Ajatuksella annettu.</span><a href="/tietoa/">Tietoa sivustosta</a><a href="/tietosuoja/">Tietosuoja</a><a href="mailto:nettisaitit@gmail.com">Ota yhteyttä</a></div>
 </div></footer>`;

@@ -657,55 +657,6 @@
       yleinen-4-0 yleinen-4-6 elamykset-premium-2 askartelu-premium-2
     `
   };
-  const form = document.querySelector('#gift-form');
-  const finderSection = document.querySelector('#valitsin');
-  const finderGuide = document.querySelector('#finder-guide');
-  const results = document.querySelector('#tulokset');
-  const grid = document.querySelector('#idea-results');
-  const title = document.querySelector('#results-title');
-  const kicker = document.querySelector('#results-kicker');
-  const shuffleButton = document.querySelector('#shuffle-button');
-  const todayFilter = document.querySelector('#today-filter');
-  const typeFilter = document.querySelector('#gift-type');
-  const extraFilters = document.querySelector('.finder-options');
-  const todayNote = document.querySelector('#today-note');
-  const priceNote = document.querySelector('#price-note');
-  const recoveryActions = document.querySelector('#recovery-actions');
-  const emptyNote = document.querySelector('#result-empty');
-  let recoveryOptions = [];
-  const moreButton = document.querySelector('#more-button');
-  const allIdeasNote = document.querySelector('#all-ideas-note');
-  const copyButton = document.querySelector('#copy-button');
-  const status = document.querySelector('#result-status');
-  const copyFallback = document.querySelector('#copy-fallback');
-  const copyText = document.querySelector('#copy-text');
-  const copyLabel = copyButton.textContent;
-  const favorites = document.querySelector('#suosikit');
-  const favoritesJump = document.querySelector('#favorites-jump');
-  const navFavorites = document.querySelector('#nav-favorites');
-  const favoritesTitle = document.querySelector('#favorites-title');
-  const railFavorites = document.querySelector('#rail-favorites');
-  const railCount = document.querySelector('#rail-count');
-  let favoritesOpened = location.hash === '#suosikit';
-  const favoritesNote = document.querySelector('#favorites-note');
-  const favoritesList = document.querySelector('#favorites-list');
-  const favoritesStatus = document.querySelector('#favorites-status');
-  const copyFavorites = document.querySelector('#copy-favorites');
-  const favoritesFallback = document.querySelector('#favorites-fallback');
-  const favoritesLink = document.querySelector('#favorites-link');
-  const storageKey = 'lahjaideaamo.suosikit.v1';
-  const sharedFavorites = window.LahjaFavorites;
-  const categoryLimit = 3;
-  const starterGiftIds = ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'koti-popcornmaistelu'];
-  const query = new URLSearchParams(location.search);
-  let renderedSearch = location.search;
-  let selection;
-  let rotation = 0;
-  let shuffleCount = 0;
-  let expandedCount = 0;
-  let lastSelection = [];
-  let ideaCount = 0;
-
   function makeIdea([title, text, types, note, , link, priceRange, quote], id, priceIndex, mode) {
     // A one-value range is a published starting price.
     const [low, high = low] = priceRange ?? priceRanges[priceIndex];
@@ -732,7 +683,8 @@
       quickWildcard[tier][index]
     ))
   );
-  const shopOffers = typeof tradeGiftOffers === 'undefined' ? [] : tradeGiftOffers;
+  const shopOffers = typeof document === 'undefined' ? require('./trade-gifts.js') :
+    typeof tradeGiftOffers === 'undefined' ? [] : tradeGiftOffers;
   function shopIdea(offer) {
     const {key, theme, title, text, note, href, price, shop} = offer;
     const slot = price < 15 ? 0 : price <= 35 ? 2 : price <= 75 ? 4 : price <= 150 ? 6 : 8;
@@ -767,7 +719,8 @@
   const ideasById = new Map([...generalIdeas.flat(), ...Object.values(themedIdeas).flat()].map(idea => [idea.id, idea]));
   // Enrich ideas in place so saved/shared IDs remain valid. An unlinked placeholder
   // may become another suitable gift; an existing affiliate link never changes.
-  const affiliateAdditions = typeof ideaAffiliateLinks === 'undefined' ? {} : ideaAffiliateLinks || {};
+  const affiliateAdditions = typeof document === 'undefined' ? require('./idea-affiliate-links.js') :
+    typeof ideaAffiliateLinks === 'undefined' ? {} : ideaAffiliateLinks || {};
   const isHttpsUrl = value => {
     try { return typeof value === 'string' && new URL(value).protocol === 'https:'; }
     catch { return false; }
@@ -883,6 +836,61 @@
   // Existing named café gift, available as an electronic voucher, fits both food searches.
   const cafeGift = ideasById.get('elamykset-lisa-1');
   if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);
+
+  // The build only needs the final titles, including curated replacements.
+  if (typeof document === 'undefined' && typeof module !== 'undefined') {
+    module.exports = Object.fromEntries([...ideasById].map(([id, idea]) => [id, idea.title]));
+    return;
+  }
+
+  const form = document.querySelector('#gift-form');
+  const finderSection = document.querySelector('#valitsin');
+  const finderGuide = document.querySelector('#finder-guide');
+  const results = document.querySelector('#tulokset');
+  const grid = document.querySelector('#idea-results');
+  const title = document.querySelector('#results-title');
+  const kicker = document.querySelector('#results-kicker');
+  const shuffleButton = document.querySelector('#shuffle-button');
+  const todayFilter = document.querySelector('#today-filter');
+  const typeFilter = document.querySelector('#gift-type');
+  const extraFilters = document.querySelector('.finder-options');
+  const todayNote = document.querySelector('#today-note');
+  const priceNote = document.querySelector('#price-note');
+  const recoveryActions = document.querySelector('#recovery-actions');
+  const emptyNote = document.querySelector('#result-empty');
+  let recoveryOptions = [];
+  const moreButton = document.querySelector('#more-button');
+  const allIdeasNote = document.querySelector('#all-ideas-note');
+  const copyButton = document.querySelector('#copy-button');
+  const status = document.querySelector('#result-status');
+  const copyFallback = document.querySelector('#copy-fallback');
+  const copyText = document.querySelector('#copy-text');
+  const copyLabel = copyButton.textContent;
+  const favorites = document.querySelector('#suosikit');
+  const favoritesJump = document.querySelector('#favorites-jump');
+  const navFavorites = document.querySelector('#nav-favorites');
+  const favoritesTitle = document.querySelector('#favorites-title');
+  const railFavorites = document.querySelector('#rail-favorites');
+  const railCount = document.querySelector('#rail-count');
+  let favoritesOpened = location.hash === '#suosikit';
+  const favoritesNote = document.querySelector('#favorites-note');
+  const favoritesList = document.querySelector('#favorites-list');
+  const favoritesStatus = document.querySelector('#favorites-status');
+  const copyFavorites = document.querySelector('#copy-favorites');
+  const favoritesFallback = document.querySelector('#favorites-fallback');
+  const favoritesLink = document.querySelector('#favorites-link');
+  const storageKey = 'lahjaideaamo.suosikit.v1';
+  const sharedFavorites = window.LahjaFavorites;
+  const categoryLimit = 3;
+  const starterGiftIds = ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'koti-popcornmaistelu'];
+  const query = new URLSearchParams(location.search);
+  let renderedSearch = location.search;
+  let selection;
+  let rotation = 0;
+  let shuffleCount = 0;
+  let expandedCount = 0;
+  let lastSelection = [];
+  let ideaCount = 0;
 
   const recipientIdeas = Object.fromEntries(Object.entries(recipientPicks).map(([recipient, picks]) => [
     recipient, [
@@ -1483,6 +1491,7 @@
     railCount.textContent = String(ids.length);
     railFavorites.querySelector('.favorites-label').textContent = sharedIds.length ? 'Jaettu lista' : 'Suosikit';
     copyFavorites.hidden = !ids.length;
+    document.querySelector('#favorites-card').hidden = !canStore || !savedIds.length || sharedIds.length > 0;
     document.querySelector('#favorites-disclosure').hidden = !ids.some(id => favoriteIdeasById.get(id)?.link?.sponsored);
     navFavorites.textContent = (sharedIds.length ? 'Jaettu lista' : 'Suosikit') + ' (' + ids.length + ')';
     favoritesTitle.textContent = sharedIds.length ? 'Jaettu lahjalista' : 'Suosikit';

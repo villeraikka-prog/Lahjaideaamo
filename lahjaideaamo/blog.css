@@ -65,7 +65,9 @@
 .blog-section .blog-card img { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 2 / 1; }
 .blog-section h3 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); line-height: 1.14; }
 .blog-post .blog-image { max-width: 52rem; margin-inline: auto; }
-.guide-main .blog-post .blog-image[src="/lehti-lahjabudjetti.webp"] { height: auto; max-width: 960px; }
+.guide-main .blog-post .blog-image[src="/lehti-lahjabudjetti.webp"],
+.guide-main .blog-post .blog-image[src="/lehti-kolme-toivetta.svg"],
+.guide-main .blog-post .blog-image[src="/lehti-rahatasku.webp"] { height: auto; max-width: 960px; }
 
 .blog-post .blog-lead { max-width: 66ch; margin: .85rem 0 1.5rem; font-size: clamp(1.05rem, 1.8vw, 1.24rem); line-height: 1.55; }
 .blog-lead p { margin: 0; }

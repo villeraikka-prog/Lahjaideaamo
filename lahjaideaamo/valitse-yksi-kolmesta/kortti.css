@@ -1,0 +1,84 @@
+.choice-page [hidden] { display: none !important; }
+.choice-page .choice-main { padding: clamp(18px, 3vw, 40px) 0 56px; max-width: 1160px; }
+.choice-main .guide-trail { margin: 0 0 20px; }
+.choice-main h1 { font: 800 clamp(2.15rem, 4vw, 3.75rem)/1.12 var(--display); letter-spacing: -.05em; margin: 0; }
+.choice-main .choice-deck { margin: 14px 0 28px; max-width: 64ch; font-size: clamp(1rem, 1.65vw, 1.18rem); line-height: 1.6; }
+.choice-main .choice-studio { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: clamp(24px, 5vw, 76px); }
+.choice-main :is(form, #kortti) { scroll-margin-block-start: 112px; min-width: 0; }
+.choice-main #muokkaa { display: grid; gap: 20px; padding: clamp(18px, 3vw, 34px); border: 1px solid var(--line); background: white; border-radius: 20px; }
+.choice-main fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.choice-main legend { font-size: 1.2rem; font-weight: 750; margin-bottom: 12px; padding: 0; letter-spacing: -.025em; }
+.choice-main label { display: block; min-width: 0; font-size: .91rem; font-weight: 700; }
+.choice-main .choice-pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
+.choice-main :is(textarea, select, input[type="text"]) {
+  display: block; width: 100%; min-width: 0; border: 1px solid #aeb4c3; border-radius: 9px;
+  padding: 10px 12px; background: white; font: 450 1rem/1.5 Manrope, sans-serif;
+  color: var(--ink); margin: 7px 0 0; min-height: 48px;
+}
+.choice-main :is(input,textarea,select) { scroll-margin-block-start: 120px; }
+.choice-main textarea { resize: vertical; field-sizing: content; min-height: 72px; }
+.choice-main .looks-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.looks-row label { position: relative; }
+.looks-row input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.looks-row span { cursor: pointer; display: block; border: 1px solid var(--line); text-align: center; padding: 4px 4px 7px; border-radius: 12px; }
+.looks-row img { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: 8px; }
+.looks-row :checked + span { background: #f3f4ff; color: var(--accent-deep); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.choice-main .choice-promises > div + div { margin-top: 16px; }
+.choice-main .choice-promises .from-list { color: var(--accent-deep); border-color: var(--line); font-weight: 650; }
+.choice-main :is(#muokkaa,#kortti) p, #choice-tip { color: var(--muted); font-size: .875rem; line-height: 1.55; margin: 8px 0 0; }
+.choice-main #muokkaa #favorite-note { margin: 0 0 14px; }
+.choice-main #muokkaa > p { margin: -10px 0 0; }
+.choice-main .choice-quiet { margin-top: 12px; }
+#choice-tip:not(:empty) { display: block; color: var(--accent-deep); }
+.choice-main a { color: var(--accent-deep); text-underline-offset: .22em; font-weight: 650; }
+.choice-main :is(button,.choice-solid) {
+  display: inline-flex; cursor: pointer; align-items: center; justify-content: center;
+  font: 700 .95rem/1.35 Manrope,sans-serif; text-decoration: none; text-align: center;
+  padding: 12px 16px; border: 1px solid #b7bed1; border-radius: 10px; min-height: 48px; color: var(--ink); background: white;
+}
+.choice-main button:hover { border-color: var(--accent); color: var(--accent-deep); }
+.choice-main .choice-solid { color: white; background: var(--accent); border-color: var(--accent); }
+.choice-main .choice-solid:hover { color: white; background: var(--accent-deep); }
+.choice-main button:disabled { opacity: .6; cursor: wait; }
+.choice-main :focus-visible, .looks-row input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.choice-main .quick-preview { display: none; }
+.choice-main #kortti { text-align: center; }
+.choice-main #paper { display: block; margin-inline: auto; width: min(100%, 460px); height: auto; box-shadow: 0 8px 26px #25285917; }
+.choice-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0 10px; }
+.choice-main #kortti > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: .92rem; }
+.choice-main #kortti #tulos:not(:empty) { font-weight: 700; color: var(--ink); }
+.choice-notes { max-width: 72ch; margin-top: 44px; line-height: 1.65; }
+.choice-notes h2 { font-size: 1.65rem; letter-spacing: -.025em; }
+@media screen and (min-width: 861px) and (min-height: 750px) {
+  .choice-main #kortti { position: sticky; top: 108px; }
+  .choice-main #paper { width: min(100%, 460px, (100vh - 322px) * .70476); }
+}
+@media screen and (max-width: 860px) {
+  .choice-page .choice-main { max-width: 600px; }
+  .choice-main .choice-studio { grid-template-columns: minmax(0, 1fr); }
+  .choice-main .quick-preview { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-block: -10px; }
+  .choice-main :is(form,#kortti) { scroll-margin-top: 86px; }
+  .choice-main #paper { width: min(100%, 360px, max(240px, (100svh - 306px) * .70476)); }
+  .choice-page .choice-actions button { padding: 10px 12px; font-size: .89rem; flex: 1 0 auto; }
+}
+@media screen and (max-width: 480px) {
+  .choice-main .choice-pair { gap: 10px; }
+  .choice-main .looks-row { gap: 7px; }
+  .choice-main #muokkaa > .choice-pair { grid-template-columns: minmax(0,1fr); }
+  .choice-main .presets .choice-pair { grid-template-columns: minmax(0, 1fr) 100px; }
+  .choice-main select { padding-inline: 8px; }
+}
+@media screen and (max-width: 410px) {
+  .choice-main .presets .choice-pair { grid-template-columns: minmax(0,1fr); }
+}
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body.choice-page { background: white !important; margin: 0 !important; padding: 0 !important; }
+  body.choice-page > :not(main), .choice-main > :not(.choice-studio),
+  .choice-studio > :not(#kortti), #kortti > :not(#paper) { display: none !important; }
+  body.choice-page :is(.choice-main, .choice-studio, #kortti) {
+    display: block !important; position: static !important; margin: 0 !important; padding: 0 !important;
+    max-width: none !important; width: auto !important; border: 0 !important; outline: 0 !important;
+  }
+  .choice-page #paper { position: absolute; top: 43.5mm; left: 31mm; width: 148mm; height: 210mm; box-shadow: none; }
+}

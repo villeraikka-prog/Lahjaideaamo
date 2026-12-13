@@ -65,7 +65,7 @@ async function artworkFor(file) {
   return withinTime(ready, 'Korttipohjan lataus kesti liian kauan.');
 }
 
-function canvasBlob(canvas, type) {
+export function canvasBlob(canvas, type) {
   return withinTime(new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob && blob.type === type ? resolve(blob) : reject(new Error('Kuvatiedoston luonti ei onnistunut.')), type, 0.96);
   }), 'Korttitiedoston luonti kesti liian kauan.');

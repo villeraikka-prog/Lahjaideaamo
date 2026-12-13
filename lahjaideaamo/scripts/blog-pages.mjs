@@ -84,6 +84,7 @@ const coverPhotos = new Map([
 // Intrinsic dimensions of the reviewed local article illustrations.
 const heroImageSizes = new Map([
   ['/lehti-lahjabudjetti.webp', [1376, 768]],
+  ['/lehti-kolme-toivetta.svg', [1200, 600]],
   ['/lehti-yllatyslippu.webp', [1138, 727]],
   ['/lehti-osuus.webp', [1200, 600]],
   ['/lehti-kutsu.webp', [1200, 600]],
@@ -159,6 +160,10 @@ const nextSteps = new Map([
   ['lahja-budjetin-mukaan', [
     ['/lahja-alle-20-euroa/', 'Lahjaideoita alle 20 eurolla'],
     ['/viime-hetken-lahja/#tanaan', 'Viime hetken joululahjoja']
+  ]],
+  ['teini-ei-toivo-mitaan', [
+    ['/valitse-yksi-kolmesta/', 'Tee oma kolmen lahjan kortti'],
+    ['/lahja-teinille/', 'Katso ideat 13–17-vuotiaille']
   ]],
   ['keikkalippu-lahjaksi', [
     ['/musiikinystavalle/', 'Muut lahjat musiikinystävälle'],

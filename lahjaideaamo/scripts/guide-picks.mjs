@@ -12,10 +12,10 @@ const trade = new Map(tradeGifts.map(offer => [offer.key, offer]));
 const sourceLinks = new Map();
 const euros = new Intl.NumberFormat('fi-FI', {style: 'currency', currency: 'EUR'});
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const localImage = /^[\w-]+\.(?:webp|jpe?g|png)$/i;
+const localImage = /^[\w-]+\.(?:webp|jpe?g|png|svg)$/i;
 const validKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const excludedSlugs = new Set(['lahjaoppaat', 'tarjoukset', 'tietoa', 'tietosuoja',
-  'tulostettava-lahjakortti', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
+  'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
 
 export function checkGuideCoverage(slugs) {
   const missing = slugs.filter(slug => !excludedSlugs.has(slug) && !Object.hasOwn(guides, slug));
