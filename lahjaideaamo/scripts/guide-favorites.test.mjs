@@ -55,3 +55,52 @@ test('enhancement assets are scoped and the home catalogue/store execute before 
   assert.equal(favoriteAssets(plain, 'lahja-opettajalle'), plain);
   assert.match(favoriteAssets(plain, 'lahja-teinille'), /guide-favorites.css/);
 });
+
+import {guideSelection, applyGuideSelection, tradeReference} from './guide-picks.mjs';
+
+test('hobby pickers have priced, distinct and purchasable results for every supported topic and budget', () => {
+  for (const slug of ['lahja-pelaajalle','lukijalle','lahja-kahvin-ystavalle','lahja-kalastajalle','retkeilijalle','lahja-lautapelaajalle']) {
+    const selection = guideSelection(slug);
+    const html = applyGuideSelection(read(slug), slug, selection);
+    const nodes = walk(parseDocument(html));
+    const cards = nodes.filter(node => node.attribs?.['data-cents']);
+    const byKey = new Map(cards.map(card => [card.attribs['data-guide-selection'], card]));
+    assert.equal(cards.length, byKey.size);
+    assert.equal(cards.filter(node => !Object.hasOwn(node.attribs, 'hidden')).length, selection.picks.length);
+    const topics = nodes.filter(node => node.attribs?.['data-keys']);
+    assert.equal(topics.length, 5);
+    for (const topic of topics) {
+      const keys = topic.attribs['data-keys'].split(' ');
+      assert.equal(new Set(keys).size, keys.length);
+      assert.ok(keys.every(key => byKey.has(key)));
+      assert.ok(keys.some(key => Number(byKey.get(key).attribs['data-cents']) <= 2000), slug);
+    }
+    for (const [key, card] of byKey) {
+      const links = walk(card).filter(node => node.name === 'a');
+      assert.equal(links.length, 1);
+      assert.equal(links[0].attribs.rel, 'sponsored');
+      assert.match(links[0].attribs['aria-label'], /mainoslinkki/);
+      if (key !== 'antikvaari') assert.ok(card.attribs['data-idea-id'], key);
+      const url = new URL(links[0].attribs.href);
+      if (url.pathname === '/t/t') {
+        assert.equal(url.searchParams.get('epi'), slug);
+        assert.equal(url.searchParams.get('epi2'), key);
+      }
+      if (url.searchParams.get('a') === '525413') assert.equal(url.searchParams.get('r'), slug + '--' + key);
+    }
+  }
+});
+
+test('references preserve encoded destinations and unrelated partner links', () => {
+  for (const slug of ['lahja-kalastajalle','lahja-lautapelaajalle']) {
+    for (const item of guideSelection(slug).picks) {
+      const tagged = tradeReference(item.originalHref, slug, item.key);
+      const original = new URL(item.originalHref);
+      const params = new URL(tagged).searchParams;
+      const ref = original.searchParams.has('tt') ? 'tt' : 'r';
+      for (const [k,v] of original.searchParams) if (k !== ref) assert.equal(params.get(k), v);
+      if (original.pathname === '/t/t') assert.equal(tagged, item.originalHref);
+      else assert.ok(params.get(ref).endsWith(slug + '--' + item.key));
+    }
+  }
+});

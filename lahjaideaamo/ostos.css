@@ -75,3 +75,69 @@
   .shop-buy a { width: 100%; }
 }
 @media print { .shop-handoff, .gift-filters, .shop-compare-link { display: none !important; } }
+
+/* Match the guide's Manrope, indigo actions and quiet lavender controls. */
+.hobby-picker[hidden] { display: none; }
+.hobby-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 19%);
+  align-items: start;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+  background: #ededfb;
+  color: var(--ink);
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 16px;
+}
+.hobby-picker fieldset { padding: 0; border: 0; min-width: 0; margin: 0; }
+.hobby-picker legend, .hobby-price { padding: 0; font: 730 1rem/1.4 var(--sans); }
+.hobby-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hobby-options label { position: relative; cursor: pointer; }
+.hobby-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hobby-options span, .hobby-price select {
+  display: flex; align-items: center; min-height: 46px; background: white;
+  padding: 9px 14px; border: 1px solid #aaafd1; border-radius: 10px;
+  font: 650 .94rem/1.4 var(--sans); color: #242950; box-sizing: border-box;
+}
+.hobby-options label:hover span { border-color: #3b49cb; }
+.hobby-options input:checked + span { background: #3039aa; color: white; border-color: #3039aa; }
+.hobby-options input:checked + span::before { content: '✓'; margin-right: 6px; }
+.hobby-options input:focus-visible + span, .hobby-picker :is(select,button):focus-visible {
+  outline: 3px solid #2835b3; outline-offset: 3px;
+}
+.hobby-price select { font-size: 1rem; width: 100%; margin-top: 10px; cursor: pointer; }
+.hobby-summary {
+  grid-column: 1/-1; display: flex; align-items: center; gap: 8px 24px;
+  justify-content: space-between; border-top: 1px solid #d3d5ed; padding-top: 10px;
+}
+.hobby-summary output { max-width: 75ch; font: 530 .95rem/1.55 var(--sans); }
+.hobby-summary button {
+  cursor: pointer; font: 670 .91rem/1.35 var(--sans); color: #3039aa; background: none;
+  border: none; padding: 0; min-height: 44px; flex-shrink: 0; text-decoration: underline; text-underline-offset: .2em;
+}
+.hobby-summary button:disabled { display: none; }
+.guide-main .guide-selection-shop a {
+  width: 100%; justify-content: center; text-align: center; line-height: 1.4;
+  padding: 11px 12px; min-height: 48px; overflow-wrap: anywhere;
+}
+.guide-main .guide-selection-heading .guide-selection-price { margin-block: 6px 12px; font-variant-numeric: tabular-nums; }
+.guide-main .guide-selection-image img { max-width: 100%; }
+.guide-main .guide-selection-card .guide-save-idea { border-radius: 10px; color: #303967; background: #fff; }
+.guide-main .guide-selection-card .guide-save-idea[aria-pressed=true] { color: #2939b8; background: #ededfb; }
+@media (min-width: 721px) {
+  .guide-main .guide-selection-grid[data-count="1"] { grid-template-columns: minmax(0, 560px); }
+  .guide-main .guide-selection-image img { height: clamp(155px, 15vw, 210px); }
+  .guide-main .guide-selection-card .guide-favorite-control { margin-top: 8px; }
+}
+@media (max-width: 870px) {
+  .hobby-picker { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .hobby-options span { padding-inline: 11px; }
+  .hobby-price { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .hobby-price select { width: auto; margin: 0; }
+  .hobby-summary { align-items: start; flex-direction: column; gap: 2px; }
+}
+@media (max-width: 720px) {
+  .guide-main .guide-selection-heading .guide-selection-price { margin-bottom: 0; }
+  .guide-main .guide-selection-card .guide-favorite-control { margin-top: 0; }
+}
+@media print { .hobby-picker { display: none; } }

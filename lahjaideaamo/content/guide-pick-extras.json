@@ -332,5 +332,23 @@
   "korut-perhoskaulakoru": {
     "catalog": "korut-perhoskaulakoru",
     "text": "Pieni violetti perhonen sille, joka käyttää mielellään siroja koruja. Sujauta mukaan pari omaa sanaa ja tarkista, että ketjun pituus sopii saajalle."
+  },
+  "kahvi-lisa-3": {
+    "catalog": "kahvi-lisa-3",
+    "image": "opas-chiato-hotsip-termomuki.jpg",
+    "title": "CHiATO hotSIP -termosmuki, 400 ml",
+    "text": "Matkalla kahvinsa juova saa mukin auki yhdellä kädellä. Sen voi pestä astianpesukoneessa."
+  },
+  "kahvi-lisa-4": {
+    "catalog": "kahvi-lisa-4",
+    "image": "opas-sorso-smart-mini-kahvivaaka.jpg",
+    "title": "SORSO Smart Mini -kahvivaaka",
+    "text": "Kun annoksen punnitsee, onnistuneen kupillisen voi toistaa. Sopii hänelle, joka säätää itse kahvin ja veden suhdetta."
+  },
+  "pelaaminen-premium-1": {
+    "catalog": "pelaaminen-premium-1",
+    "image": "tuote-g29.webp",
+    "title": "Logitech G29 -ratti ja polkimet",
+    "text": "Autopeleihin PC:llä tai PlayStationilla (PS3, PS4 tai PS5). Tarkista pelin yhteensopivuus ja paikka ratin kiinnitykselle."
   }
 }

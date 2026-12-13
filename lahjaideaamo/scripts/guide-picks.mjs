@@ -8,6 +8,7 @@ import {getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
 
 const readJson = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url), 'utf8'));
 const guides = readJson('guide-picks');
+const hobbies = readJson('hobby-picks');
 const extras = readJson('guide-pick-extras');
 const trade = new Map(tradeGifts.map(offer => [offer.key, offer]));
 const sourceLinks = new Map();
@@ -70,6 +71,7 @@ function tradePick(key) {
   if (!offer || offer.unavailableSince) throw new Error('Unverified TradeTracker guide selection: ' + key);
   const label = (offer.shop === 'Lehtitukku' ? 'Katso lahjatilaus' : 'Katso lahja') + ' – ' + offer.shop;
   return {
+    tradeId: offer.theme + '-' + key,
     shop: offer.shop, title: offer.title, text: offer.text, note: offer.note, image: 'tuote-tt-' + key + '.webp',
     label, price: (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.price),
     priceDate: '3.12.2026', href: offer.guideHref
@@ -84,6 +86,24 @@ function extraPick(key) {
   return {...config, href, label: config.label || 'Katso lahja – ' + config.shop};
 }
 
+// Only replace references on known TradeTracker link formats for our own channel.
+// The encoded destination and program/creative/channel IDs stay byte-for-byte intact.
+export function tradeReference(href, slug, key) {
+  const url = new URL(href);
+  const query = url.searchParams;
+  if (!validKey.test(slug) || !validKey.test(key)) throw Error('Invalid public reference');
+  const ref = slug + '--' + key;
+  if (url.pathname === '/c' && query.get('a') === '525413' && query.has('u') &&
+      /^(?:opas-[a-z0-9-]+)?$/.test(query.get('r') ?? 'missing')) {
+    return href.replace(/([?&]r=)[^&]*/, '$1' + ref);
+  }
+  if (url.hostname === 'www.virtasenkauppa.fi' && url.pathname === '/tradetracker/' &&
+      /^25224_12_525413_(?:opas-[a-z0-9-]+)?$/.test(query.get('tt')) && query.has('r')) {
+    return href.replace(/([?&]tt=25224_12_525413_)[^&]*/, '$1' + ref);
+  }
+  return href;
+}
+
 export function resolveGuidePick(slug, reference) {
   const [kind, key] = reference.split(':');
   if (!validKey.test(key || '') || !['c', 't', 'x'].includes(kind)) {
@@ -93,7 +113,8 @@ export function resolveGuidePick(slug, reference) {
   if (!pick.title || !pick.text || !pick.label) throw new Error('Incomplete guide selection: ' + reference);
   const url = new URL(pick.href);
   if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
-  const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key) : pick.href;
+  const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
+    : tradeReference(pick.href, slug, key);
   return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};
 }
 
@@ -108,9 +129,47 @@ export function guideSelection(slug) {
   return {cover: imagePath(cover), picks};
 }
 
+// Reuse existing product records, including their original price evidence and images.
+function hobbySelection(slug, picks) {
+  const {question, topics} = hobbies[slug];
+  const options = new Map(picks.map(item => [item.key, item]));
+  for (const [, , keys] of topics) {
+    for (const key of keys) {
+      if (options.has(key)) continue;
+      const prefix = Object.hasOwn(extras, key) ? 'x' : trade.has(key) ? 't' : 'c';
+      options.set(key, resolveGuidePick(slug, prefix + ':' + key));
+    }
+  }
+  const limits = [20, 30, 50, 100];
+  const controls = '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>' +
+    '<form class="hobby-picker" hidden>' +
+    '<fieldset><legend>' + escape(question) + '</legend>' +
+    '<div class="hobby-options">' + topics.map(([label, hint, keys], i) =>
+      '<label><input type="radio" name="topic" value="' + i + '" data-hint="' + escape(hint) +
+      '" data-keys="' + keys.join(' ') + '"><span>' + escape(label) + '</span></label>').join('') +
+    '</div></fieldset><label class="hobby-price">Enimmäishinta<select name="limit">' +
+    '<option value="">Ei rajaa</option>' + limits.map(n => '<option value="' + n + '">' + n + ' €</option>').join('') +
+    '</select></label><div class="hobby-summary"><output aria-live="polite"></output>' +
+    '<button type="reset" disabled>Tyhjennä valinnat</button></div></form>' +
+    '<script defer src="/hobby-picker.js"></script>';
+  const items = [...options.values()].map((item, index) => {
+    const cents = parsePrice(item.price);
+    if (!cents || !item.priceDate) throw Error('Missing hobby price: ' + item.key);
+    const filter = ' data-cents="' + cents + '"' + (index < picks.length ? ' data-default' : ' hidden');
+    return {...item, filter};
+  });
+  return {controls, items};
+}
+
+function parsePrice(price) {
+  const number = /^(?:alkaen )?(\d+)(?:,(\d{2}))?\s*€/.exec(price);
+  return number && Number(number[1]) * 100 + Number(number[2] || 0);
+}
+
 function renderPick(pick) {
   const {key, title, image, imageAlt, href, label, price, priceDate, text, note, illustration} = pick;
-  const action = pick.shop && /^Katso (tuote|lahja) [–—]/.test(label) ? 'Katso kaupasta · ' + pick.shop : label;
+  const action = pick.shop && (/^Katso (tuote|lahja) [–—]/.test(label) || pick.filter?.includes('data-cents'))
+    ? 'Katso kaupasta · ' + pick.shop : label;
   const favorite = pickFavoriteId(pick);
   const favoriteAttr = favorite ? ' data-idea-id="' + escape(favorite) + '" data-favorite-id="' + escape(favorite) + '"' : '';
   const priceLabel = price && priceDate ? '<small>Hinta tarkistettu ' + escape(priceDate) + '.</small>' : '';
@@ -159,6 +218,7 @@ function withoutRepeatedCards(html, picks) {
 }
 
 export function applyGuideSelection(html, slug, {cover, picks, controls}) {
+  const hobby = Object.hasOwn(hobbies, slug) ? hobbySelection(slug, picks) : null;
   html = withoutRepeatedCards(html, picks);
   const hero = /<header\b[^>]*class="[^"]*\bguide-hero\b[^"]*"[^>]*>([\s\S]*?)<\/header>/;
   const intro = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
@@ -182,8 +242,8 @@ export function applyGuideSelection(html, slug, {cover, picks, controls}) {
     return '<header class="guide-hero guide-edition-hero"><div>' + disclosed + navigation + '</div>' +
       '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
-      (controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
+      (hobby?.controls || controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
       '<div class="guide-selection-grid" data-count="' + picks.length + '">' +
-      picks.map(renderPick).join('\n') + '</div></section>';
+      (hobby?.items || picks).map(renderPick).join('\n') + '</div></section>';
   });
 }

@@ -118,8 +118,15 @@
       // Observe the name/price region, which fits a small phone viewport even
       // when the complete product card is taller than the screen.
       const target = card.querySelector('.shop-title, .result-copy, .saved-copy > strong, .guide-offer-price, .teen-pick-heading, .guide-selection-heading') || card;
-      if (observed.has(target)) continue;
       const details = cardDetails(card);
+      const old = observed.get(target);
+      if (old) {
+        if (old.details.placement === details.placement && !card.hidden) continue;
+        cancel(old);
+        observer.unobserve(target);
+        observed.delete(target);
+      }
+      if (card.hidden && card.dataset.cents) continue;
       if (!details.idea_id) continue;
       observed.set(target, {card, details, visible: false, timer: null});
       observer.observe(target);

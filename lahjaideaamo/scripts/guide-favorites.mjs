@@ -50,14 +50,15 @@ function validateIdentity(card, id, key, slug) {
 // A selection may represent a category or a different package. Only attach
 // a save button when the saved product and price are the exact same.
 export function pickFavoriteId(pick) {
-  const id = config.mappings[pick.key] || pick.key;
+  const id = config.mappings[pick.key] || pick.tradeId || pick.key;
   const item = extraById.get(id) || affiliateAdditions[id] || byId.get(id);
   const link = item?.link || item;
   const href = link?.href || link?.url;
   const price = item?.maxPrice ?? item?.price;
   if (!href || !pick.price || !Number.isFinite(price)) return null;
   const amount = Number(pick.price.match(/[0-9]+(?:[,.][0-9]+)?/)?.[0]?.replace(',', '.'));
-  return amount === price && productTarget(href) === productTarget(pick.originalHref) ? id : null;
+  const sameItem = item.guideHref === pick.originalHref || productTarget(href) === productTarget(pick.originalHref);
+  return amount === price && sameItem ? id : null;
 }
 
 export function favoriteControl(id, title) {

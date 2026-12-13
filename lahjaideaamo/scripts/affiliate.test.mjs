@@ -38,6 +38,12 @@ test('each 17-year-old slot has multiple purchasable gifts and stable saved prod
         assert.equal(target.searchParams.get('epi2'),id);
         for (const u of [target,expected]) for (const key of ['epi','epi2']) u.searchParams.delete(key);
       }
+      if (expected.pathname === '/c' && expected.searchParams.get('a') === '525413' && expected.searchParams.has('r')) {
+        assert.equal(target.searchParams.get('r'), slug + '--' + id);
+        target.searchParams.set('r', expected.searchParams.get('r'));
+        expected.searchParams.sort();
+        target.searchParams.sort();
+      }
       assert.equal(target.href,expected.href);
     }
   }

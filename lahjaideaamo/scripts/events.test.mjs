@@ -160,7 +160,7 @@ test('collector rejects cross-origin, wrong-method, malformed and oversized requ
 
 test('production Worker routes real POST requests to the collector and leaves static assets alone', async t => {
   const root = fileURLToPath(new URL('../', import.meta.url));
-  const modules = ['index.mjs', 'events.mjs', 'event-catalog.mjs'].map(file => ({
+  const modules = ['index.mjs', 'events.mjs', 'event-catalog.mjs', 'daily-counts.mjs'].map(file => ({
     type: 'ESModule', path: path.join(root, 'worker', file),
     contents: readFileSync(path.join(root, 'worker', file), 'utf8')
   }));
@@ -198,4 +198,51 @@ test('QA funnel events admit only bounded viewport and public tool context', () 
     assert.equal(validEvent({...row, text: 'private'}), false);
   }
   assert.equal(validEvent({version: 1, ...valid[3], format: 'png'}), false);
+});
+
+test('private daily counters group only public commerce dimensions and expire old days', async t => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const modules = ['index.mjs', 'events.mjs', 'event-catalog.mjs', 'daily-counts.mjs'].map(file => ({
+    type: 'ESModule', path: path.join(root, 'worker', file),
+    contents: readFileSync(path.join(root, 'worker', file), 'utf8')
+  }));
+  // Readback exists only inside this local test harness.
+  modules.unshift({type: 'ESModule', path: path.join(root, 'scripts/__count-test.mjs'), contents: `
+    import handler, {DailyCounts} from '../worker/index.mjs';
+    export class TestCounts extends DailyCounts {
+      async fetch(request) {
+        if (request.method === 'POST') return super.fetch(request);
+        this.sql.exec("INSERT INTO totals VALUES ('2001-01-01','/','page_view','','',1)");
+        await this.alarm();
+        return Response.json(this.sql.exec('SELECT * FROM totals ORDER BY name').toArray());
+      }
+    }
+    export default {fetch(request, env, ctx) {
+      if (new URL(request.url).pathname === '/qa') {
+        return env.DAILY_COUNTS.get(env.DAILY_COUNTS.idFromName('commerce')).fetch(request);
+      }
+      return handler.fetch(request, env, ctx);
+    }};`});
+  const runtime = new Miniflare(convertV4MiniflareOptions({rootPath: root, cf: false,
+    telemetry: {enabled: false}, workers: [{name: 'counter-test', compatibilityDate: '2026-12-03', modules,
+      durableObjects: {DAILY_COUNTS: {className: 'TestCounts', useSQLite: true}}
+    }]
+  }));
+  t.after(() => runtime.dispose());
+  const worker = await runtime.getWorker('counter-test');
+  const origin = 'http://localhost';
+  const send = async payload => (await worker.fetch(origin + '/api/events', {method: 'POST',
+    headers: {origin, 'content-type': 'application/json'}, body: JSON.stringify(payload)})).status;
+  const click = {...event, page: '/lahja-pelaajalle/', placement: 'hobby-picker', idea_id: 'pelaaminen-1'};
+  assert.equal(await send({...click, text: 'private'}), 400);
+  assert.equal(await send({...click, viewport: 'compact'}), 204);
+  assert.equal(await send({...click, viewport: 'wide'}), 204);
+  assert.equal(await send({name: 'page_view', version: 1, page: click.page}), 204);
+  assert.equal(await send({...click, name: 'gift_save'}), 204);
+  const rows = await (await worker.fetch(origin + '/qa')).json();
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows[0], {day: new Date().toISOString().slice(0,10), page: click.page,
+    name: click.name, placement: click.placement, idea_id: click.idea_id, n: 2});
+  assert.equal(rows[1].name, 'page_view');
+  assert.equal(rows[1].n, 1);
 });

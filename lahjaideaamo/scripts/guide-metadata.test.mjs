@@ -72,7 +72,12 @@ test('gift guides render two or three supported recommendations through the shar
     const header = getElementsByTagName('header', dom).find(el => /guide-edition-hero/.test(el.attribs.class || ''));
     assert.equal(getElementsByTagName('h1', header.children).length, 1, slug);
     const cards = getElementsByTagName('article', dom).filter(el => el.attribs['data-guide-selection']);
-    assert.ok(cards.length === 2 || cards.length === 3, slug);
+    const visible = cards.filter(el => !Object.hasOwn(el.attribs, 'hidden'));
+    assert.ok(visible.length === 2 || visible.length === 3, slug);
+    assert.deepEqual(visible.map(el => el.attribs['data-guide-selection']), selection.picks.map(p => p.key));
+    for (const card of cards.filter(el => !visible.includes(el))) {
+      assert.ok(card.attribs['data-cents'] && result.includes('class="hobby-picker"'), slug);
+    }
     for (const card of cards) {
       assert.equal(card.attribs['data-guide-offer'], card.attribs['data-guide-selection'], slug);
       assert.equal(card.parent.parent.attribs['data-guide-placement'], 'quick-picks', slug);

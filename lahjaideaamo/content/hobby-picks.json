@@ -1,0 +1,329 @@
+{
+  "lahja-pelaajalle": {
+    "question": "Millä hän pelaa?",
+    "topics": [
+      [
+        "PC",
+        "Mittaa pöydältä tila hiirelle ja näppäimistölle. Jos mitat jäävät arvoitukseksi, pelilehti on helppo yllätys.",
+        [
+          "pelaaminen-1",
+          "pelit",
+          "pelaaminen-minecraft-vihko",
+          "pelaaminen-premium-1",
+          "pelaaminen-lisa-5"
+        ]
+      ],
+      [
+        "PlayStation",
+        "Ratti sopii autopelien ystävälle. Tarkista konsolin malli ja pelin rattituki ennen ostoa.",
+        [
+          "pelaaminen-3",
+          "pelaaminen-premium-1",
+          "pelaaminen-lisa-5",
+          "pelit",
+          "pelaaminen-minecraft-vihko"
+        ]
+      ],
+      [
+        "Xbox",
+        "Jos et tiedä Xboxin mallia, valitse ohjainteline tai peliaiheinen lahja, joka ei vaadi asennusta.",
+        [
+          "pelaaminen-3",
+          "pelaaminen-minecraft-vihko",
+          "pelit",
+          "pelaaminen-lisa-5"
+        ]
+      ],
+      [
+        "Nintendo",
+        "Tunnistatko lempipelin? Mario-fanille sopii Yoshi ja vanhojen konsolien ystävälle SNES-muki.",
+        [
+          "pelaaminen-yoshi-pehmo",
+          "pelaaminen-snes-muki",
+          "zelda",
+          "pelit"
+        ]
+      ],
+      [
+        "En tiedä",
+        "Lahjaksi voi antaa peli-illan tai luettavaa ilman tietoa laitteesta tai pelitilistä.",
+        [
+          "pelaaminen-lisa-5",
+          "pelit",
+          "pelaaminen-minecraft-vihko",
+          "pelaaminen-snes-muki"
+        ]
+      ]
+    ]
+  },
+  "lukijalle": {
+    "question": "Mistä hän pitää?",
+    "topics": [
+      [
+        "Romaaneista",
+        "Kirjanmerkki ja vihko kulkevat pokkarin välissä tai laukussa. Vanhaa suosikkia voi etsiä myös käytettynä.",
+        [
+          "kirjat-lisa-0",
+          "kirjat-lisa-5",
+          "antikvaari",
+          "kirjat-6"
+        ]
+      ],
+      [
+        "Omasta kirjastosta",
+        "Seinähylly tarvitsee kiinnityspaikan. Jos et tunne kotia, valitse irtonainen kirjatuki tai kirjanmerkki.",
+        [
+          "kirjat-6",
+          "kirjat-5",
+          "kirjat-lisa-0",
+          "antikvaari"
+        ]
+      ],
+      [
+        "Kirjoittamisesta",
+        "Kirjoita vihkon alkuun yhteinen muisto. Arvoituksista pitävälle voit antaa myös tehtävän suunnitella oma pakopeli.",
+        [
+          "kirjat-lisa-5",
+          "kirjat-pakohuonekirja",
+          "kirjat-lisa-0"
+        ]
+      ],
+      [
+        "Yhdessä lukemisesta",
+        "Sopikaa, milloin luette ensimmäisen tarinan ääneen. Lapselle oma lukuvuoro voi olla lahjan paras osa.",
+        [
+          "kirjat-3",
+          "aku",
+          "kirjat-lisa-0",
+          "kirjat-lisa-6"
+        ]
+      ],
+      [
+        "En tiedä",
+        "Näissä lahjoissa ei tarvitse arvata, mitkä teokset ovat jo hyllyssä.",
+        [
+          "kirjat-lisa-0",
+          "antikvaari",
+          "kirjat-lisa-5",
+          "kirjat-6"
+        ]
+      ]
+    ]
+  },
+  "lahja-kahvin-ystavalle": {
+    "question": "Miten hän keittää kahvinsa?",
+    "topics": [
+      [
+        "Suodatin",
+        "Valmiiksi jauhettu kahvi on kätevä, jos kotona ei ole myllyä. Käsin suodattava voi innostua vaa’asta.",
+        [
+          "kahvi-keramiikka",
+          "kahvi-lisa-4",
+          "kahvi-lisa-5",
+          "kahvi-sahkoinen-kahvikortti",
+          "kahvi-lisa-3"
+        ]
+      ],
+      [
+        "Espresso",
+        "Tarkista, mahtuuko vaaka kupin kanssa koneen alle. Kurssilla kumpikin pääsee harjoittelemaan.",
+        [
+          "kahvi-lisa-4",
+          "kahvi-lisa-7",
+          "kahvi-sahkoinen-kahvikortti",
+          "kahvi-lisa-3"
+        ]
+      ],
+      [
+        "Pressopannu",
+        "Pressopannuun sopii karkea jauhatus. Litran pannusta riittää kahvia useampaan mukiin.",
+        [
+          "kahvi-2",
+          "kahvi-lisa-4",
+          "kahvi-sahkoinen-kahvikortti",
+          "kahvi-lisa-3"
+        ]
+      ],
+      [
+        "Retkellä",
+        "Valmiin kahvin voi ottaa mukaan mukissa. Nokipannu sopii retkille, joilla kahvi keitetään taukopaikalla.",
+        [
+          "nokipannu",
+          "kahvi-lisa-3",
+          "kahvi-sahkoinen-kahvikortti"
+        ]
+      ],
+      [
+        "En tiedä",
+        "Kun et tiedä keitintä tai paahtoastetta, anna hänen valita kahvinsa itse.",
+        [
+          "kahvi-sahkoinen-kahvikortti",
+          "kahvi-lisa-3",
+          "kahvi-lisa-7"
+        ]
+      ]
+    ]
+  },
+  "lahja-kalastajalle": {
+    "question": "Miten hän kalastaa?",
+    "topics": [
+      [
+        "Rannalta",
+        "Aloittelijalle sopii valmis setti. Jos vapa on jo tuttu ja mieluinen, mieti mitä rannalta vielä puuttuu.",
+        [
+          "kalastus-rantavirveli",
+          "kalastus-4",
+          "kalastus-junior",
+          "kalastus-onkisetti",
+          "kahvi-lisa-3"
+        ]
+      ],
+      [
+        "Veneestä",
+        "Kuhaa jigaavalle löytyy oma setti. Haavissa kannattaa tarkistaa varren pituus suhteessa veneen laitaan.",
+        [
+          "kalastus-jigi",
+          "kalastus-4",
+          "kalastus-onkisetti",
+          "kahvi-lisa-3"
+        ]
+      ],
+      [
+        "Pilkillä",
+        "Aloittaako hän vasta vai istuuko hän jäällä koko päivän? Ensimmäisen vavan rinnalle voi myöhemmin hankkia istuimen.",
+        [
+          "itaranta",
+          "kalastus-5",
+          "pilkkiteltta",
+          "kalastus-onkisetti"
+        ]
+      ],
+      [
+        "Vasta aloittelee",
+        "Anna välineen mukana retkipäivä ja lupaa näyttää, miten pääsee alkuun.",
+        [
+          "kalastus-junior",
+          "kalastus-rantavirveli",
+          "itaranta",
+          "kalastus-onkisetti"
+        ]
+      ],
+      [
+        "En tiedä",
+        "Tauolla tarvittavat välineet sopivat eri kalastustapoihin.",
+        [
+          "kalastus-onkisetti",
+          "kahvi-lisa-3",
+          "nokipannu"
+        ]
+      ]
+    ]
+  },
+  "retkeilijalle": {
+    "question": "Millaiselle retkelle hän lähtee?",
+    "topics": [
+      [
+        "Päiväretkelle",
+        "Valitse tauolle jotain tarpeellista tai etsi uusi kohde, johon voitte lähteä yhdessä.",
+        [
+          "nokipannu",
+          "retki",
+          "kahvi-lisa-3",
+          "lintukiikarit"
+        ]
+      ],
+      [
+        "Yöksi metsään",
+        "Varmista ennen välineostosta, mitä rinkkaan mahtuu. Kevyt keitin ja leiripaikan istuin palvelevat eri tarpeita.",
+        [
+          "retkeily-premium-0",
+          "retkeily-lisa-7",
+          "retki",
+          "nokipannu",
+          "kahvi-lisa-3"
+        ]
+      ],
+      [
+        "Lasten kanssa",
+        "Anna lasten valita ensimmäinen kohde. Lyhyelläkin polulla ehtii pysähtyä tutkimaan löytöjä.",
+        [
+          "retkeily-lasten-retkiopas",
+          "kaleidoskooppi",
+          "nokipannu",
+          "retki"
+        ]
+      ],
+      [
+        "Linturetkelle",
+        "Kiikarit kannattaa valita yhdessä. Aikaiselle aamuretkelle voi myös pakata valmiit kahvit.",
+        [
+          "lintukiikarit",
+          "kahvi-lisa-3",
+          "retki",
+          "retkeily-lisa-7"
+        ]
+      ],
+      [
+        "En tiedä",
+        "Reittivinkit ja evästauko sopivat myös hänelle, jolla on jo omat varusteet.",
+        [
+          "retki",
+          "kahvi-lisa-3",
+          "nokipannu"
+        ]
+      ]
+    ]
+  },
+  "lahja-lautapelaajalle": {
+    "question": "Keitä pelipöydässä on?",
+    "topics": [
+      [
+        "Kaksi pelaajaa",
+        "Nopeaan erään sopii sorminäppäryyttä vaativa Sling Puck. Kiireettömään iltaan voi valita yhteisen arvoituksen.",
+        [
+          "lautapelit-lisa-4",
+          "lautapelit-2",
+          "horror",
+          "lautapelit-pelipoyta"
+        ]
+      ],
+      [
+        "Lapsiperhe",
+        "Valitse peli nuorimman pelaajan mukaan. Laivanupotuksessa kaksi voi aloittaa heti, piirtämiseen saa mukaan koko perheen.",
+        [
+          "piirrajaarvaa",
+          "lautapelit-2",
+          "lautapelit-lisa-4",
+          "lautapelit-pelipoyta"
+        ]
+      ],
+      [
+        "Kaveriporukka",
+        "Laske mukaan kaikki pelaajat ja tarkista pakkauksen pelaajamäärä sekä kieli. Sopikaa myös, ratkotteko yhdessä vai kisaatteko.",
+        [
+          "chocobo",
+          "lautapelit-pelipoyta",
+          "piirrajaarvaa"
+        ]
+      ],
+      [
+        "Yksi pelaaja",
+        "Yksin ratkottava pulma kulkee taskussa. Pakohuonekirjan avulla voi puolestaan rakentaa arvoituksia muille.",
+        [
+          "lautapelit-lisa-1",
+          "kirjat-pakohuonekirja",
+          "labyrintti"
+        ]
+      ],
+      [
+        "En tiedä",
+        "Yksin ratkottava pulma tai pieni kaksinpeli sopii myös pelien väliin.",
+        [
+          "lautapelit-lisa-1",
+          "lautapelit-2",
+          "lautapelit-lisa-4"
+        ]
+      ]
+    ]
+  }
+}

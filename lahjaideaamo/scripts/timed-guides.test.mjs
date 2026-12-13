@@ -9,7 +9,7 @@ import {fillPartnerOffers} from './partner-offers.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const workerPath = path.join(root, 'worker/index.mjs');
 const workerSource = readFileSync(workerPath, 'utf8');
-const eventModules = ['events.mjs', 'event-catalog.mjs'].map(file => ({
+const eventModules = ['events.mjs', 'event-catalog.mjs', 'daily-counts.mjs'].map(file => ({
   type: 'ESModule', path: path.join(root, 'worker', file),
   contents: readFileSync(path.join(root, 'worker', file), 'utf8')
 }));

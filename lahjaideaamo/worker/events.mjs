@@ -15,7 +15,7 @@ const voucherFields = new Set(['version', 'name', 'page', 'surface', 'format', '
 const cardFields = new Set(['version', 'name', 'page', 'surface', 'snippet_id', 'viewport']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
-  placement: new Set(['quick-picks', 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
+  placement: new Set(['quick-picks', 'hobby-picker', 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
   recipient: new Set(['', 'teini', 'lapsi', 'ystava', 'kumppani', 'vanhempi', 'tyokaveri']),
   interest: new Set(['yllata', 'retkeily', 'ruoka', 'musiikki', 'kirjat', 'puutarha', 'korut', 'pelaaminen',
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),

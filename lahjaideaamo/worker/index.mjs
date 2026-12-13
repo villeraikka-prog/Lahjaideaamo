@@ -1,3 +1,5 @@
+import {countDaily} from './daily-counts.mjs';
+export {DailyCounts} from './daily-counts.mjs';
 import {collectEvent} from './events.mjs';
 
 const timedGuidePaths = new Set([
@@ -55,8 +57,13 @@ export async function serveTimedGuide(request, env, now = Date.now()) {
 }
 
 export default {
-  fetch(request, env) {
-    if (new URL(request.url).pathname === '/api/events') return collectEvent(request);
+  fetch(request, env, ctx) {
+    if (new URL(request.url).pathname === '/api/events') {
+      return collectEvent(request, event => {
+        console.log(event);
+        countDaily(env, ctx, event);
+      });
+    }
     return serveTimedGuide(request, env);
   }
 };
