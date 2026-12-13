@@ -31,12 +31,20 @@
   const preset = params.get('malli');
   const selectedGift = (params.get('lahja') || '').trim().slice(0, 64);
   let presetTemplate = 'hetki';
+  let options;
   for (const term of document.querySelectorAll('#voucher-examples dt')) {
     const description = term.nextElementSibling;
     const title = term.textContent.trim();
     const text = description.textContent.trim().replace(/^”|”$/g, '');
     examples.set(title, text);
-    example.add(new Option(title, title));
+    // Keep the picker in the same order as the readable, no-script examples.
+    const category = term.closest('details')?.querySelector('summary span')?.textContent.trim();
+    if (category && options?.label !== category) {
+      options = document.createElement('optgroup');
+      options.label = category;
+      example.append(options);
+    }
+    (category ? options : example).append(new Option(title, title));
     if (preset && term.dataset.malli === preset) {
       example.value = title;
       if (templates.has(term.dataset.pohja)) presetTemplate = term.dataset.pohja;
@@ -50,9 +58,12 @@
     button.addEventListener('click', () => {
       example.value = title;
       applyExample();
-      document.querySelector('#preview-title').focus();
+      document.querySelector('#preview-title').focus({preventScroll: true});
+      previewCard.scrollIntoView({block: 'start'});
     });
-    description.append(button);
+    const actions = document.createElement('div');
+    actions.className = 'voucher-example-actions';
+    actions.append(button);
 
     const copy = document.createElement('button');
     copy.type = 'button';
@@ -75,7 +86,8 @@
         status.textContent = 'Kopioi valittu teksti selaimen kopiointitoiminnolla.';
       }
     });
-    description.append(copy);
+    actions.append(copy);
+    description.append(actions);
   }
 
   function readInputs() {

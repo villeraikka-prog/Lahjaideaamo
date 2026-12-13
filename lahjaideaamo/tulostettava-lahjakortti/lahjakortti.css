@@ -112,8 +112,85 @@
 .voucher-page .voucher-help { max-width: 72ch; }
 .voucher-page .voucher-help a { color: var(--blue); text-underline-offset: 4px; }
 .voucher-page .voucher-use-example { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; padding: .45rem .85rem; border: 1px solid currentColor; border-radius: .3rem; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
-.voucher-page .voucher-copy-example { display: inline-flex; align-items: center; margin-inline-start: .5rem; }
 .voucher-page .voucher-use-example:hover { background: var(--ink); color: var(--surface); }
+
+@media screen {
+  .voucher-page .guide-main .voucher-library {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: clamp(24px, 5vw, 72px);
+    max-width: none;
+    margin-bottom: clamp(28px, 4vw, 54px);
+  }
+  .voucher-page .voucher-library #voucher-ideas { margin: 0 0 12px; text-wrap: balance; }
+  .voucher-library p { margin: 0; max-width: 46ch; }
+  #voucher-examples { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  #voucher-examples details + details { border-top: 1px solid var(--line); }
+  #voucher-examples summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    min-height: 54px;
+    cursor: pointer;
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.4;
+    list-style: none;
+  }
+  #voucher-examples summary::-webkit-details-marker { display: none; }
+  #voucher-examples summary small { font-size: .8125rem; font-weight: 500; color: var(--muted); }
+  #voucher-examples summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    justify-self: center;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  #voucher-examples details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  #voucher-examples details:first-child summary { border-radius: 15px 15px 0 0; }
+  #voucher-examples details:last-child:not([open]) summary { border-radius: 0 0 15px 15px; }
+  #voucher-examples summary:hover, #voucher-examples details[open] summary { color: var(--accent-deep); background: var(--lavender); }
+  #voucher-examples .guide-list { margin: 0; padding: 0 20px 20px; }
+  #voucher-examples dt { margin-top: 18px; padding-top: 18px; font-size: 1.0625rem; }
+  #voucher-examples dt:first-child { margin-top: 0; border-top: none; }
+  #voucher-examples dd { margin: 6px 0 0; }
+  .voucher-example-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #voucher-examples .voucher-use-example { margin: 0; padding: 8px 12px; justify-content: center; }
+  #voucher-examples .voucher-copy-example { background: var(--surface); }
+  #voucher-examples .voucher-copy-example:hover { border-color: var(--accent); }
+  .voucher-page .voucher-preview-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 18px;
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+  }
+  .voucher-preview-link span { font-size: 1.25rem; }
+  .voucher-page .voucher-preview-link:hover { background: var(--accent-deep); }
+  .voucher-page :is(.voucher-preview-link, .voucher-edit-link, .voucher-use-example, #voucher-examples summary, #voucher-preview):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .voucher-output-controls .voucher-edit-link { color: var(--accent-deep); font-weight: 650; }
+}
+@media screen and (max-width: 859px) {
+  .voucher-page .guide-main .voucher-library { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #voucher-examples summary { padding: 12px 14px; gap: 8px; font-size: .9375rem; }
+  #voucher-examples .guide-list { padding: 0 14px 16px; }
+  #voucher-examples .voucher-use-example { flex: 1 1 auto; padding-inline: 8px; font-size: .8125rem; }
+  .voucher-page .guide-main #voucher-preview { scroll-margin-top: 86px; }
+}
 
 .voucher-workspace { margin-block: 0 42px; }
 .voucher-page .voucher-editor { margin-bottom: 0; }

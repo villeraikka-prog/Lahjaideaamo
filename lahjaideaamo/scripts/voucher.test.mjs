@@ -8,10 +8,18 @@ import cardTexts from '../card-texts.js';
 const source = readFileSync(new URL('../tulostettava-lahjakortti/lahjakortti.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../tulostettava-lahjakortti/index.html', import.meta.url), 'utf8');
 const examples = [...html.matchAll(/<dt([^>]*)>([^<]+)<\/dt><dd>([\s\S]*?)<\/dd>/g)]
-  .map(([, attributes, title, description]) => ({
-    preset: attributes.match(/data-malli="([^"]+)"/)?.[1],
-    theme: attributes.match(/data-pohja="([^"]+)"/)?.[1], title, description
-  }));
+  .map(match => {
+    const [, attributes, title, description] = match;
+    const start = html.lastIndexOf('<details>', match.index);
+    const group = html.slice(start, match.index).match(/<summary><span>([^<]+)<\/span>/)?.[1];
+    return {
+      group,
+      preset: attributes.match(/data-malli="([^"]+)"/)?.[1],
+      theme: attributes.match(/data-pohja="([^"]+)"/)?.[1],
+      title,
+      description
+    };
+  });
 const notice = 'Rivinvaihtoja on tiivistetty, jotta viesti mahtuu korttiin.';
 
 function element(id = '') {
@@ -27,6 +35,7 @@ function element(id = '') {
     setAttribute(name, value) { this.attributes.set(name, value); },
     getAttribute(name) { return this.attributes.get(name); },
     focus() { this.focused = true; },
+    scrollIntoView(options) { this.scrollBlock = options.block; },
     append(child) { this.children.push(child); },
     remove() { this.removed = true; },
     add(option) { this.children.push(option); },
@@ -42,8 +51,11 @@ function voucherPage(search = '', { decode, fontsReady, loadExporter, hash = '' 
     'voucher-download-pdf', 'voucher-download-png', 'voucher-export-actions', 'voucher-export-status', 'voucher-preset-status'];
   const elements = Object.fromEntries(ids.map(id => [id, element(id)]));
   elements['voucher-paper-art'].decode = decode;
-  const terms = examples.map(({ preset, theme, title, description }) => {
+  const terms = examples.map(({ preset, theme, title, description, group }) => {
     const term = element();
+    term.closest = selector => selector === 'details' && group
+      ? { querySelector: name => name === 'summary span' ? { textContent: group } : null }
+      : null;
     term.textContent = title;
     if (preset) term.dataset.malli = preset;
     if (theme) term.dataset.pohja = theme;
@@ -212,12 +224,30 @@ test('appearance changes retain every entered field and the chosen text preset',
   assert.equal(page['voucher-message'].value, input.message);
 });
 
+test('all 21 examples appear once under matching headings in the page and the picker', () => {
+  const { elements: page } = voucherPage();
+  const groups = page['voucher-example'].children;
+  assert.equal(examples.length, 21);
+  assert.equal(new Set(examples.map(item => item.title)).size, 21);
+  assert.equal(groups.length, 7);
+  assert.deepEqual(groups.flatMap(group => group.children.map(option => [group.label, option.value])),
+    examples.map(item => [item.group, item.title]));
+  for (const {label, children} of groups) {
+    assert.ok(label && children.length);
+    assert.ok(html.includes('<span>' + label + '</span><small>' + children.length +
+      (children.length === 1 ? ' teksti' : ' tekstiä') + '</small>'));
+  }
+  assert.match(html, /href="#voucher-preview">Katso valmis kortti/);
+  assert.match(html, /id="voucher-preview" tabindex="-1"/);
+});
+
 test('every one-click example works without changing names or the selected appearance', () => {
   const { elements: page, terms } = voucherPage('?pohja=joulu');
   page['voucher-to'].value = 'Äiti';
   page['voucher-from'].value = 'Isä';
   for (const term of terms) {
-    const button = term.nextElementSibling.children[0];
+    const [button, copy] = term.nextElementSibling.children[0].children;
+    assert.equal(copy.textContent, 'Kopioi teksti');
     assert.equal(button.textContent, 'Käytä tätä kortissa');
     button.dispatch('click');
     assert.equal(page['voucher-gift'].value, term.textContent);
@@ -226,6 +256,7 @@ test('every one-click example works without changing names or the selected appea
     assert.equal(page['voucher-from'].value, 'Isä');
     assert.equal(page['voucher-preview'].dataset.template, 'joulu');
     assert.equal(page['preview-title'].focused, true);
+    assert.equal(page['voucher-preview'].scrollBlock, 'start');
   }
   const message = page['voucher-message'].value;
   const gift = page['voucher-gift'].value;
