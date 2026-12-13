@@ -169,14 +169,17 @@
         </div>
       </section>
       <section class="favorites" id="suosikit" aria-labelledby="favorites-title" hidden>
-        <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
-        <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
-        <ul class="favorites-list" id="favorites-list"></ul>
-        <button class="copy-button" id="copy-favorites" type="button">Kopioi listan linkki</button>
+        <div class="favorites-heading">
+          <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
+          <button class="copy-button" id="copy-favorites" type="button">Kopioi listan linkki</button>
+        </div>
         <div class="copy-fallback" id="favorites-fallback" hidden>
           <label for="favorites-link">Kopioi lista tästä osoitteesta.</label>
           <textarea id="favorites-link" rows="2" readonly></textarea>
         </div>
+        <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
+        <p class="commercial-note" id="favorites-disclosure" hidden>Lista sisältää mainoslinkkejä. Jos ostat linkin kautta, Lahjaideaamo voi saada palkkion.</p>
+        <ul class="favorites-list" id="favorites-list"></ul>
       </section>
       <p class="sr-only" id="favorites-status" role="status"></p>
     </div>

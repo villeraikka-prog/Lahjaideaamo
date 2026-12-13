@@ -2,6 +2,9 @@
   const form = document.querySelector('#split-form');
   const total = form.elements.total;
   const people = form.elements.people;
+  const separate = document.querySelector('#separate-share');
+  const fixedFields = document.querySelector('#fixed-fields');
+  const fixed = form.elements.fixed;
   const output = document.querySelector('#split-output');
   const error = document.querySelector('#split-error');
   const euros = new Intl.NumberFormat('fi-FI', {style: 'currency', currency: 'EUR'});
@@ -26,12 +29,18 @@
     output.textContent = '';
     error.hidden = true;
     error.textContent = '';
-    for (const field of [total, people]) {
+    for (const field of [total, people, fixed]) {
       field.removeAttribute('aria-invalid');
       field.removeAttribute('aria-describedby');
     }
   }
 
+  function syncFixedShare() {
+    fixedFields.hidden = fixed.disabled = !separate.checked;
+    clearResult();
+  }
+
+  separate.addEventListener('change', syncFixedShare);
   form.addEventListener('input', clearResult);
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -43,15 +52,28 @@
       return;
     }
     if (!/^\d+$/.test(people.value) || !Number.isInteger(count) || count < 2 || count > 1000) {
-      showError(people, 'Syötä osallistujamäärä kokonaislukuna väliltä 2–1 000.');
+      showError(people, 'Syötä maksajien määrä kokonaislukuna väliltä 2–1 000.');
       return;
     }
-    const share = Math.floor(cents / count);
-    const remainder = cents % count;
+    const agreed = separate.checked ? parseCents(fixed.value) : 0;
+    if (separate.checked && (!Number.isSafeInteger(agreed) || agreed < 1)) {
+      showError(fixed, 'Syötä sovittu osuus vähintään sentin suuruisena ja enintään kahdella desimaalilla.');
+      return;
+    }
+    if (separate.checked && cents - agreed < count - 1) {
+      showError(fixed, 'Pienennä sovittua osuutta niin, että jokaiselle muulle maksajalle jää vähintään sentti.');
+      return;
+    }
+    const payers = separate.checked ? count - 1 : count;
+    const share = Math.floor((cents - agreed) / payers);
+    const remainder = (cents - agreed) % payers;
     const detail = remainder
-      ? (count - remainder) + ' × ' + format(share) + ' ja ' + remainder + ' × ' + format(share + 1)
-      : format(share) + ' henkilöltä';
-    output.textContent = detail + '. Yhteensä ' + format(cents) + '.';
+      ? (payers - remainder) + ' × ' + format(share) + ' ja ' + remainder + ' × ' + format(share + 1)
+      : separate.checked ? payers + ' × ' + format(share) : format(share) + ' henkilöltä';
+    const first = separate.checked ? 'Sovittu osuus ' + format(agreed) + '. Loput ' : '';
+    output.textContent = first + detail + '. Yhteensä ' + format(cents) + '.';
+    output.scrollIntoView({block: 'nearest'});
   });
+  syncFixedShare();
   form.hidden = false;
 })();

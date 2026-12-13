@@ -163,12 +163,15 @@ export function applyGuideSelection(html, slug, {cover, picks}) {
     if (/<img\b/.test(copy)) throw new Error('Unexpected image structure in guide cover: ' + slug);
     const hasIntro = [...copy.matchAll(/<p\b[^>]*>/g)].some(([tag]) => !/guide-date|guide-kicker|commercial-note/.test(tag));
     const withIntro = hasIntro ? copy : copy.replace('</h1>', '</h1><p class="guide-intro">' + intro + '</p>');
-    const disclosure = copy.includes('commercial-note') ? '' :
-      '<p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Ostoksesta voi kertyä Lahjaideaamolle palkkio.</p>';
+    // The guide includes permanent picks even when a body offer expires.
+    // Keep the notice in its original position, independent of individual shops.
+    const notice = '<p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Jos ostat linkin kautta, Lahjaideaamo voi saada palkkion.</p>';
+    const existing = /<p class="guide-date commercial-note"[^>]*>[^<]*<\/p>/;
+    const disclosed = existing.test(withIntro) ? withIntro.replace(existing, notice) : withIntro + notice;
     const navigation = copy.includes('class="guide-shortcuts"') ? '' :
       '<nav class="guide-edition-nav" aria-label="Siirry oppaassa">' +
       '<a href="#lahjaehdotukset">Katso lahjaehdotukset</a><a href="#oppaan-sisalto">Lue opas</a></nav>';
-    return '<header class="guide-hero guide-edition-hero"><div>' + withIntro + disclosure + navigation + '</div>' +
+    return '<header class="guide-hero guide-edition-hero"><div>' + disclosed + navigation + '</div>' +
       '<img src="' + escape(cover) + '" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1050px) 42vw, 520px" alt="" fetchpriority="high" decoding="async"></header>' +
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
       '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2><div class="guide-selection-grid" data-count="' + picks.length + '">' +

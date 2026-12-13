@@ -44,7 +44,7 @@ export function siteHeader(path) {
     return `<a href="${href}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
   }).join('\n        ');
   const home = path === '/';
-  const favoriteControl = home ? '<button type="button" id="rail-favorites" aria-controls="suosikit" hidden>' + heart + '<span class="favorites-label">Suosikit</span> <span id="rail-count">0</span></button>'
+  const favoriteControl = home ? '<a href="#suosikit" id="rail-favorites" aria-controls="suosikit" hidden>' + heart + '<span class="favorites-label">Suosikit</span> <span id="rail-count">0</span></a>'
     : '<a href="/#suosikit">' + heart + '<span class="favorites-label">Suosikit</span> <span id="rail-count"></span></a>';
   const discovery = `<details class="nav-discover"><summary>Selaa ideoita <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="nav-discover-panel">
       <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle lahja?</span>${filterGroup('recipient', home)}</div>

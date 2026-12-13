@@ -524,6 +524,74 @@ test('removing the last favorite focuses a visible heading, including the anchor
   }
 });
 
+test('favorites anchor keeps finder parameters and focuses the heading, including an empty list', async () => {
+  const query = '?saaja=teini&budjetti=20&budjettimalli=max';
+  const page = boot({query: query + '#tulokset'});
+  assert.equal(page.get('#suosikit').hidden, true);
+  await page.navigate('#suosikit', 'hashchange');
+  assert.equal(page.document.activeElement, page.get('#favorites-title'));
+  assert.equal(page.get('#suosikit').hidden, false);
+  assert.equal(page.url, 'https://lahjaideaamo.fi/' + query + '#suosikit');
+  await page.navigate('#tulokset');
+  assert.equal(page.get('#suosikit').hidden, true);
+  await page.save('ruoka-atlas');
+  await page.navigate('#suosikit', 'hashchange');
+  assert.equal(page.get('#suosikit').hidden, false);
+  await page.navigate('#tulokset');
+  assert.equal(page.get('#suosikit').hidden, false);
+  assert.deepEqual(page.state().savedIds, ['ruoka-atlas']);
+});
+
+test('gift calculator divides cents exactly, clears stale shares and validates individual amounts', () => {
+  const nodes = new Map();
+  const get = id => {
+    if (!nodes.has(id)) nodes.set(id, {
+      id, value: '', checked: false, addEventListener(type, fn) { this[type] = fn; },
+      setAttribute() {}, removeAttribute() {}, scrollIntoView() {}, focus() { focused = id; }
+    });
+    return nodes.get(id);
+  };
+  let focused;
+  const form = get('#split-form');
+  const separate = get('#separate-share');
+  const fixed = get('#fixed-share');
+  form.elements = {total: get('#total-price'), people: get('#group-size'), fixed};
+  vm.runInNewContext(readFileSync(new URL('../yhteislahjalaskuri/laskuri.js', import.meta.url), 'utf8'),
+    {document: {querySelector: get}});
+  const result = () => get('#split-output').textContent.replace(/\s/g, ' ');
+  const submit = () => form.submit({preventDefault() {}});
+  assert.ok(fixed.disabled && get('#fixed-fields').hidden);
+  form.elements.total.value = '100';
+  form.elements.people.value = '3';
+  submit();
+  assert.equal(result(), '2 × 33,33 € ja 1 × 33,34 €. Yhteensä 100,00 €.');
+  separate.checked = true;
+  separate.change();
+  assert.equal(result(), '');
+  assert.ok(!fixed.disabled && !get('#fixed-fields').hidden);
+  form.elements.total.value = '120';
+  form.elements.people.value = '4';
+  fixed.value = '15,00';
+  submit();
+  assert.equal(result(), 'Sovittu osuus 15,00 €. Loput 3 × 35,00 €. Yhteensä 120,00 €.');
+  fixed.value = '15.01';
+  submit();
+  assert.equal(result(), 'Sovittu osuus 15,01 €. Loput 1 × 34,99 € ja 2 × 35,00 €. Yhteensä 120,00 €.');
+  for (const invalid of ['', '0', '-1', '4.001', '119,99', '120', '201']) {
+    fixed.value = invalid;
+    focused = '';
+    submit();
+    assert.equal(focused, '#fixed-share');
+    assert.equal(result(), '');
+    assert.equal(get('#split-error').hidden, false);
+  }
+  separate.checked = false;
+  separate.change();
+  submit();
+  assert.equal(result(), '30,00 € henkilöltä. Yhteensä 120,00 €.');
+  assert.equal(get('#split-error').hidden, true);
+});
+
 test('a missing optional trade catalog leaves the teenage finder usable', () => {
   const page = boot({withOffers: false, query: '?saaja=teini&budjetti=35'});
   assert.equal(page.get('#gift-form').hidden, false);

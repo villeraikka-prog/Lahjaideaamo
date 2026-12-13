@@ -293,7 +293,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .result-actions a, .home-page .result-voucher-link { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent-deep); font-size: 13px; font-weight: 650; }
 .home-page .result-empty { margin: 22px 0; padding: 22px; border: 0; border-radius: 12px; background: var(--butter); }
 .home-page .favorites { margin-top: 38px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--lavender); }
-.home-page .favorites h3 { font: 700 27px/1.3 var(--display); letter-spacing: -.035em; }
+.home-page .favorites-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-bottom: 6px; }
+.home-page .favorites h3 { margin: 0; font: 700 27px/1.3 var(--display); letter-spacing: -.035em; }
 .home-page .favorites > p { font-size: 14px; }
 .home-page .favorites-list { margin-top: 18px; }
 .home-page .favorites-list li { border-radius: 12px; border: 0; }

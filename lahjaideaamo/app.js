@@ -1483,12 +1483,13 @@
     railCount.textContent = String(ids.length);
     railFavorites.querySelector('.favorites-label').textContent = sharedIds.length ? 'Jaettu lista' : 'Suosikit';
     copyFavorites.hidden = !ids.length;
+    document.querySelector('#favorites-disclosure').hidden = !ids.some(id => favoriteIdeasById.get(id)?.link?.sponsored);
     navFavorites.textContent = (sharedIds.length ? 'Jaettu lista' : 'Suosikit') + ' (' + ids.length + ')';
     favoritesTitle.textContent = sharedIds.length ? 'Jaettu lahjalista' : 'Suosikit';
     favoritesJump.textContent = favoritesTitle.textContent + ' (' + ids.length + ')';
     favoritesNote.textContent = sharedIds.length
       ? 'Tämä linkki näyttää jakajan valitsemat ideat. Tallenna haluamasi omaan listaasi.'
-      : canStore ? 'Suosikkisi säilyvät tässä selaimessa. Kopioi linkki, kun haluat jakaa nämä ideat tai avata ne toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
+      : canStore ? 'Suosikit säilyvät tässä selaimessa. Linkillä voit jakaa listan tai avata sen toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
     favoritesList.innerHTML = ids.map(id => {
       const idea = favoriteIdeasById.get(id);
       return '<li data-idea-id="' + idea.id + '">' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
@@ -1958,11 +1959,19 @@
   });
 
   grid.addEventListener('click', toggleSaved);
-  railFavorites.addEventListener('click', () => {
-    favoritesOpened = true;
-    renderFavorites();
-    favoritesTitle.focus();
-  });
+  function focusFavorites() {
+    if (location.hash !== '#suosikit') return;
+    favoritesTitle.focus({preventScroll: true});
+    favorites.scrollIntoView({block: 'start'});
+  }
+  // Use native fragment navigation for history and query parameters. Clicking
+  // the current fragment again does not fire hashchange.
+  for (const link of [railFavorites, navFavorites, favoritesJump]) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (location.hash === '#suosikit') requestAnimationFrame(focusFavorites);
+    });
+  }
   favoritesList.addEventListener('click', toggleSaved);
   copyFavorites.addEventListener('click', () => {
     const url = new URL(location.pathname, location.origin);
@@ -2014,15 +2023,17 @@
 
   function restoreHistoryState() {
     if (location.search !== renderedSearch) restoreFinderFromUrl();
-    if (location.hash === '#suosikit' && !favoritesOpened) {
-      const wasHidden = favorites.hidden;
-      favoritesOpened = true;
-      renderFavorites();
-      if (wasHidden) requestAnimationFrame(() => favorites.scrollIntoView());
+    const opening = location.hash === '#suosikit';
+    if (opening !== favoritesOpened) {
+      favoritesOpened = opening;
+      favorites.hidden = !opening && !savedIds.length && !sharedIds.length;
     }
   }
   window.addEventListener('popstate', restoreHistoryState);
-  window.addEventListener('hashchange', restoreHistoryState);
+  window.addEventListener('hashchange', () => {
+    restoreHistoryState();
+    if (favoritesOpened) requestAnimationFrame(focusFavorites);
+  });
   restoreFinderFromUrl(true);
   const interestControl = form.elements.interest;
   const interestField = interestControl.closest('label');
@@ -2086,5 +2097,5 @@
   }
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
-  if (!favorites.hidden && location.hash === '#suosikit') requestAnimationFrame(() => favorites.scrollIntoView());
+  if (favoritesOpened) requestAnimationFrame(focusFavorites);
 })();

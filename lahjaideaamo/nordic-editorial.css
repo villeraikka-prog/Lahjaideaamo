@@ -320,6 +320,10 @@
   .guide-main :is(.split-panel, .draw-panel, .voucher-editor) { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
   .guide-main :is(.split-panel, .draw-panel, .voucher-editor) h2 { margin: 0 0 24px; font: 650 clamp(1.45rem, 2.4vw, 1.85rem)/1.3 var(--display); letter-spacing: -.035em; }
   .guide-main :is(.split-fields, .voucher-names) { gap: 20px; }
+  .guide-main .split-option { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -4px 0 14px; cursor: pointer; }
+  .guide-main .split-option input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); }
+  .guide-main .split-fields[hidden] { display: none; }
+  .guide-main .split-fields label, .guide-main .split-fields input { min-width: 0; }
   .guide-main :is(.split-fields, .voucher-editor, .draw-panel) label { font-size: .875rem; font-weight: 650; }
   .guide-main :is(.split-fields input, .voucher-editor input, .voucher-editor select, .voucher-editor textarea, .draw-panel textarea) { min-height: 50px; padding: 12px 14px; border: 1px solid #b7bed1; border-radius: 9px; color: var(--ink); background: #fff; font: 400 1rem/1.5 var(--sans); }
   .guide-main :is(.split-fields input, .voucher-editor input, .voucher-editor select, .voucher-editor textarea, .draw-panel textarea):hover { border-color: #838ca8; }

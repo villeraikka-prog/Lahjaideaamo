@@ -65,6 +65,9 @@ test('gift guides render two or three supported recommendations through the shar
     if (!selection) continue;
     const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
     const result = applyGuideSelection(source, slug, selection);
+    const notice = '<p class="guide-date commercial-note">Opas sisältää mainoslinkkejä. Jos ostat linkin kautta, Lahjaideaamo voi saada palkkion.</p>';
+    assert.equal(result.split('class="guide-date commercial-note"').length, 2, slug);
+    assert.ok(result.includes(notice) && result.indexOf(notice) < result.indexOf('rel="sponsored"'), slug);
     const dom = parseDocument(result).children;
     const header = getElementsByTagName('header', dom).find(el => /guide-edition-hero/.test(el.attribs.class || ''));
     assert.equal(getElementsByTagName('h1', header.children).length, 1, slug);
@@ -113,6 +116,17 @@ test('guide shortcuts lead directly to unique sections before any product cards'
       assert.match(result, /id="15-17"/);
     }
   }
+});
+
+test('both old godchild article paths redirect once to the canonical guide', () => {
+  const rules = readFileSync(new URL('../_redirects', import.meta.url), 'utf8').trim().split(/\r?\n/);
+  const destination = '/joululahja-kummilapselle/';
+  for (const ending of ['', '/']) {
+    const path = '/blog/joululahja-kummilapselle' + ending;
+    assert.deepEqual(rules.filter(rule => rule.startsWith(path + ' ')), [path + ' ' + destination + ' 301']);
+  }
+  assert.ok(!rules.some(rule => rule.startsWith(destination + ' ')));
+  assert.ok(sitemap.includes('<loc>' + origin + destination + '</loc>'));
 });
 
 test('other guides keep the shared two-link cover', () => {

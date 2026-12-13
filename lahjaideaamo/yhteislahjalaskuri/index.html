@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ed">
   <title>Yhteislahjalaskuri – jaa lahjan hinta osallistujille | Lahjaideaamo</title>
-  <meta name="description" content="Laske, paljonko kukin maksaa yhteislahjasta. Yhteislahjalaskuri jakaa kokonaissumman tasan ja huomioi ylimääräiset sentit.">
+  <meta name="description" content="Laske, paljonko kukin maksaa yhteislahjasta. Jaa hinta tasan tai sovi yhden maksajan osuus erikseen. Laskuri jakaa loput sentilleen.">
   <link rel="canonical" href="https://lahjaideaamo.fi/yhteislahjalaskuri/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Yhteislahjalaskuri – jaa lahjan hinta osallistujille | Lahjaideaamo">
-  <meta property="og:description" content="Laske, paljonko kukin maksaa yhteislahjasta. Yhteislahjalaskuri jakaa kokonaissumman tasan ja huomioi ylimääräiset sentit.">
+  <meta property="og:description" content="Laske, paljonko kukin maksaa yhteislahjasta. Jaa hinta tasan tai sovi yhden maksajan osuus erikseen. Laskuri jakaa loput sentilleen.">
   <meta property="og:url" content="https://lahjaideaamo.fi/yhteislahjalaskuri/">
   <meta property="og:image" content="https://lahjaideaamo.fi/sininen-hetki-jako.jpg">
   <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
     {
       "@type": "WebPage",
       "name": "Yhteislahjalaskuri",
-      "description": "Laske, paljonko kukin maksaa yhteislahjasta. Yhteislahjalaskuri jakaa kokonaissumman tasan ja huomioi ylimääräiset sentit.",
+      "description": "Laske, paljonko kukin maksaa yhteislahjasta. Jaa hinta tasan tai sovi yhden maksajan osuus erikseen. Laskuri jakaa loput sentilleen.",
       "inLanguage": "fi-FI",
       "url": "https://lahjaideaamo.fi/yhteislahjalaskuri/"
     }
@@ -60,9 +60,8 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Yhteislahjalaskuri</span></nav>
     <header class="guide-hero">
       <h1>Yhteislahjalaskuri</h1>
-      <p>Jos lahja maksaa 120 euroa ja maksajia on neljä, tasajako on 30 euroa jokaiselta. Jos yksi haluaa osallistua 15 eurolla, vähennä se ensin ja jaa jäljelle jäävät 105 euroa kolmelle. <a href="../blog/yhteislahjan-jarjestaminen/">Katso valmis keräysviesti</a>.</p>
-      <p>Kirjoita lahjan hinta ja kerro, montako teitä on. Näet jokaisen osuuden sentilleen.</p>
-      <p class="guide-date">Päivitetty <time datetime="2026-12-09">9.12.2026</time></p>
+      <p>Syötä lahjan hinta ja maksajien määrä. Saat jokaisen osuuden sentilleen.</p>
+      <p class="guide-date">Päivitetty <time datetime="2026-12-13">13.12.2026</time></p>
     </header>
     <div class="guide-content">
       <article>
@@ -71,16 +70,22 @@
           <form id="split-form" hidden novalidate>
             <div class="split-fields">
               <label for="total-price">Lahjan hinta (€)<input id="total-price" name="total" type="text" inputmode="decimal" placeholder="100,00" required maxlength="20"></label>
-              <label for="group-size">Osallistujia<input id="group-size" name="people" type="number" inputmode="numeric" min="2" max="1000" step="1" placeholder="3" required></label>
+              <label for="group-size">Maksajia yhteensä<input id="group-size" name="people" type="number" inputmode="numeric" min="2" max="1000" step="1" placeholder="3" required></label>
+            </div>
+            <label class="split-option"><input id="separate-share" type="checkbox" aria-controls="fixed-fields">Yksi maksaa eri summan</label>
+            <div class="split-fields" id="fixed-fields" hidden>
+              <label for="fixed-share">Yhden maksajan sovittu osuus (€)<input id="fixed-share" name="fixed" type="text" inputmode="decimal" placeholder="15,00" maxlength="20" required disabled></label>
             </div>
             <button class="button button-lime" type="submit">Laske osuudet</button>
             <p class="split-error" id="split-error" role="alert" hidden></p>
           </form>
           <noscript><p>Jaa lahjan hinta maksajien määrällä. Jos summa ei mene tasan sentin tarkkuudella, lisää sentti niin monelle osallistujalle kuin jaosta jää senttejä yli.</p></noscript>
-          <output class="split-output" id="split-output" for="total-price group-size" aria-live="polite"></output>
+          <output class="split-output" id="split-output" for="total-price group-size separate-share fixed-share" aria-live="polite"></output>
         </section>
-        <h2>Esimerkki, kun summa ei mene tasan</h2>
-        <p>Jos 100 euron lahjan maksaa kolme ihmistä, kaksi maksaa 33,33 euroa ja yksi 33,34 euroa. Yhteensä kertyy tasan 100 euroa. Laskurissa voi käyttää desimaalipilkkua tai pistettä.</p>
+        <h2>Esimerkkejä yhteislahjan jakamisesta</h2>
+        <p><strong>Tasajako.</strong> Kun neljä maksajaa hankkii 120 euron lahjan, jokainen maksaa 30 euroa.</p>
+        <p><strong>Yksi maksaa vähemmän.</strong> Jos yksi neljästä maksaa 15 euroa, muille jää jaettavaksi 105 euroa. Kolme muuta maksavat kukin 35 euroa.</p>
+        <p><strong>Summa ei mene tasan.</strong> Kun kolme ihmistä jakaa 100 euroa, kaksi maksaa 33,33 euroa ja yksi 33,34 euroa.</p>
         <p>Jos summa on vielä auki, katso oppaiden esimerkit <a href="../valmistujaislahja/#kortti">valmistujaislahjan</a> tai <a href="../rippilahja/#raha">rippilahjan</a> kokoamiseen porukalla.</p>
         <h2>Sopikaa ennen yhteislahjan hankintaa</h2>
         <ol>
@@ -89,7 +94,7 @@
           <li>Sopikaa, kuka kerää rahat, mihin päivään mennessä ja keiden nimet korttiin kirjoitetaan.</li>
         </ol>
         <blockquote>”Sovittiin yhteislahjaksi 120 euron lahjakortti. Meitä on kuusi, joten osuus on 20 euroa. Sopiiko, että maksut ovat perillä torstaina? Minä hankin kortin ja kirjoitan siihen kaikkien nimet.”</blockquote>
-        <p>Jos annatte rahat suoraan saajalle, valitkaa <a href="../blog/hauska-rahalahja/">rahalahjalle oma antotapa</a>. <a href="../tulostettava-lahjakortti/?malli=yhteislahja#voucher-editor">Tee kortti porukan yhteislahjaan</a> ja lisää siihen koko summa sekä osallistujien nimet.</p>
+        <p><a href="../blog/yhteislahjan-jarjestaminen/">Katso valmis keräysviesti</a> tai <a href="../tulostettava-lahjakortti/?malli=yhteislahja#voucher-editor">tee kortti porukan yhteislahjaan</a>. Jos annatte rahat suoraan saajalle, valitkaa <a href="../blog/hauska-rahalahja/">rahalahjalle oma antotapa</a>.</p>
       </article>
       <aside class="guide-aside">
         <h2>Katso myös</h2>
