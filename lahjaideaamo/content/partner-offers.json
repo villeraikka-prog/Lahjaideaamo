@@ -36,6 +36,18 @@
     "lastDay": "2026-12-20"
   },
   {
+    "id": "kicks-joulukalenteri",
+    "shop": "KICKS",
+    "label": "Vaihtuva tarjous",
+    "title": "Kauneuslahjoja päivän luukusta jopa −50 %",
+    "description": "Katso päivän kauneustarjous. Luukku vaihtuu joka päivä jouluaattoon asti. Etu on voimassa luukun päivänä niin kauan kuin tuotteita riittää, enintään kolme tuotetta henkilöä kohti. Etua ei voi yhdistää muihin tarjouksiin.",
+    "action": "Katso päivän luukku",
+    "trackingUrl": "https://go.kicks.fi/t/t?a=1204771835&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.kicks.fi%2Fjoulukalenteri",
+    "startsAt": "2026-12-01T00:00:00+02:00",
+    "expiresAt": "2026-12-25T00:00:00+02:00",
+    "lastDay": "2026-12-24"
+  },
+  {
     "id": "nordic-nest-joulukalenteri",
     "shop": "Nordic Nest",
     "label": "Vaihtuva tarjous",
