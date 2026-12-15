@@ -100,8 +100,10 @@ function drawCard(context, image, layout, template, family, pt) {
   context.fillStyle = '#fff';
   context.fillRect(0, 0, rasterSize.width, rasterSize.height);
   context.drawImage(image, 0, 0, rasterSize.width, rasterSize.height);
-  drawText(context, template.occasion, { x: 16, y: 20.276, size: pt(10) }, family);
-  drawText(context, 'Lahjakortti', { x: 16, y: 20.276 + pt(10) * 1.4 + 8, size: pt(30), weight: 700, leading: 1.1, spacing: -pt(30) * 0.035 }, family);
+  if (!template.illustratedHeading) {
+    drawText(context, template.occasion, { x: 16, y: 20.276, size: pt(10) }, family);
+    drawText(context, 'Lahjakortti', { x: 16, y: 20.276 + pt(10) * 1.4 + 8, size: pt(30), weight: 700, leading: 1.1, spacing: -pt(30) * 0.035 }, family);
+  }
   for (const [text, x, y] of [['Lahja', 16, 74], ['Viesti ja päiväehdotus', 16, 104], ['Saajalle', 16, 170], ['Lahjan antaja', 80, 170]]) {
     drawText(context, text, { x, y, size: pt(9), weight: 700 }, family);
   }

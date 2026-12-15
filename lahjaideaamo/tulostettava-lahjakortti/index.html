@@ -56,11 +56,16 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tulostettava lahjakorttipohja</span></nav>
     <header class="guide-hero">
       <h1>Tulostettava lahjakorttipohja</h1>
-      <p>Valitse pohja, kirjoita tervehdyksesi ja tallenna kortti tulostettavana PDF:nä tai kuvana puhelimeen. Kortin tekeminen on ilmaista, eikä sinun tarvitse kirjautua.</p>
+      <p>Valitse yksi kahdeksasta pohjasta, kirjoita tervehdyksesi ja tallenna kortti tulostettavana PDF:nä tai kuvana puhelimeen. Kortin tekeminen on ilmaista, eikä sinun tarvitse kirjautua.</p>
       <div class="voucher-looks" id="voucher-looks" role="group" aria-label="Valitse pohja ja siirry täyttämään korttia" hidden>
         <button type="button" data-template="hetki"><img src="esikatselu-yhteinen-hetki.webp" alt="" width="360" height="511">Yhteinen hetki</button>
         <button type="button" data-template="syntymapaiva"><img src="esikatselu-syntymapaiva.webp" alt="" width="360" height="511">Syntymäpäivä</button>
         <button type="button" data-template="joulu"><img src="esikatselu-joulu.webp" alt="" width="360" height="511">Joulu</button>
+        <button type="button" data-template="klassinen"><img src="esikatselu-klassinen.webp" alt="" width="360" height="511">Klassinen</button>
+        <button type="button" data-template="illallinen"><img src="esikatselu-illallinen.webp" alt="" width="360" height="511">Illallinen</button>
+        <button type="button" data-template="elamys"><img src="esikatselu-elamys.webp" alt="" width="360" height="511">Elämyslippu</button>
+        <button type="button" data-template="kahdelle"><img src="esikatselu-kahdelle.webp" alt="" width="360" height="511">Kahdelle</button>
+        <button type="button" data-template="lapset"><img src="esikatselu-lapset.webp" alt="" width="360" height="511">Seikkailu</button>
       </div>
       <div class="voucher-actions" id="lataa-pdf">
         <a class="guide-cta" href="lahjakorttipohja-a4.pdf" download>Lataa tyhjä A4-pohja (PDF)</a>
@@ -142,6 +147,11 @@
         <div>
       <label for="voucher-template">Kortin ilme</label>
       <select id="voucher-template" aria-describedby="voucher-template-help">
+        <option value="klassinen">Klassinen</option>
+        <option value="illallinen">Illallinen</option>
+        <option value="elamys">Elämyslippu</option>
+        <option value="kahdelle">Kahdelle</option>
+        <option value="lapset">Seikkailu</option>
         <option value="joulu">Joulu</option>
         <option value="syntymapaiva">Syntymäpäivä</option>
         <option value="hetki" selected>Yhteinen hetki</option>
@@ -207,9 +217,54 @@
       <p class="shop-handoff">Haluatko antaa oman kortin mukana myös ostettavan lahjan? <a data-compare-link href="/sahkoinen-lahjakortti/#vertaile">Vertaa sähköisiä lahjakortteja →</a></p>
     </section>
     <section class="voucher-templates" aria-labelledby="voucher-templates-title">
-      <h2 id="voucher-templates-title">Lahjakorttipohjat jouluun, syntymäpäivään ja yhteiseen hetkeen</h2>
+      <h2 id="voucher-templates-title">Kaikki kahdeksan lahjakorttipohjaa PDF-muodossa</h2>
       <p>Valitse kortin ilme tai lataa tyhjä pohja käsin täytettäväksi. Jokainen pohja tulostuu yhdelle A4-arkille. Leikattu kortti on A5-kokoinen (148 × 210 mm).</p>
       <div class="voucher-template-grid">
+        <article class="voucher-template">
+          <img src="esikatselu-klassinen.webp" alt="Mustavalkoinen viivapiirros ja kaksinkertainen kehys." width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Klassinen</h3>
+            <p>Häihin, merkkipäivään tai kiitokseksi.</p>
+            <button type="button" class="voucher-template-select" data-template="klassinen" aria-pressed="false" hidden>Valitse pohja<span class="sr-only"> Klassinen</span></button>
+            <a href="lahjakortti-klassinen-a4.pdf" download>Lataa tyhjä PDF<span class="sr-only"> – Klassinen</span></a>
+          </div>
+        </article>
+        <article class="voucher-template">
+          <img src="esikatselu-illallinen.webp" alt="Viininpunainen bistro, pöytäliina ja kynttilä." width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Illallinen</h3>
+            <p>Kutsu ravintolaan tai oman keittiön pitkälle illalliselle.</p>
+            <button type="button" class="voucher-template-select" data-template="illallinen" aria-pressed="false" hidden>Valitse pohja<span class="sr-only"> Illallinen</span></button>
+            <a href="lahjakortti-illallinen-a4.pdf" download>Lataa tyhjä PDF<span class="sr-only"> – Illallinen</span></a>
+          </div>
+        </article>
+        <article class="voucher-template">
+          <img src="esikatselu-elamys.webp" alt="Yötaivas, vuoret ja rei’itetty lipun kanta." width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Elämyslippu</h3>
+            <p>Keikalle, retkelle tai yllätysmatkalle.</p>
+            <button type="button" class="voucher-template-select" data-template="elamys" aria-pressed="false" hidden>Valitse pohja<span class="sr-only"> Elämyslippu</span></button>
+            <a href="lahjakortti-elamys-a4.pdf" download>Lataa tyhjä PDF<span class="sr-only"> – Elämyslippu</span></a>
+          </div>
+        </article>
+        <article class="voucher-template">
+          <img src="esikatselu-kahdelle.webp" alt="Kaksi joutsenta punertavassa ilta-auringossa." width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Kahdelle</h3>
+            <p>Treffi-ilta tai viikonloppu ihan kahdestaan.</p>
+            <button type="button" class="voucher-template-select" data-template="kahdelle" aria-pressed="false" hidden>Valitse pohja<span class="sr-only"> Kahdelle</span></button>
+            <a href="lahjakortti-kahdelle-a4.pdf" download>Lataa tyhjä PDF<span class="sr-only"> – Kahdelle</span></a>
+          </div>
+        </article>
+        <article class="voucher-template">
+          <img src="esikatselu-lapset.webp" alt="Värikäs kuumailmapallo, pilviä ja vihreitä kukkuloita." width="360" height="511" loading="lazy">
+          <div class="voucher-template-details">
+            <h3>Seikkailu</h3>
+            <p>Pienelle seikkailijalle oma päivä aikuisen kanssa.</p>
+            <button type="button" class="voucher-template-select" data-template="lapset" aria-pressed="false" hidden>Valitse pohja<span class="sr-only"> Seikkailu</span></button>
+            <a href="lahjakortti-lapset-a4.pdf" download>Lataa tyhjä PDF<span class="sr-only"> – Seikkailu</span></a>
+          </div>
+        </article>
         <article class="voucher-template">
           <img src="esikatselu-joulu.webp" alt="Joulupohja: sininen tähti, mintunvihreä reuna ja tyhjät kirjoitusrivit" width="360" height="511" loading="lazy">
           <div class="voucher-template-details">

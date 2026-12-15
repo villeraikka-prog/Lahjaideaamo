@@ -155,7 +155,8 @@
     templatePicker.value = key;
     previewCard.dataset.template = key;
     paperArt.src = template.artwork;
-    if (templateThumb) templateThumb.src = templateThumbnails[key];
+    if (templateThumb) templateThumb.src = templateThumbnails[key] || 'esikatselu-' + key + '.webp';
+    previewCard.classList.toggle('illustrated-heading', Boolean(template.illustratedHeading));
     occasion.textContent = template.occasion;
     for (const button of templateButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.template === key));

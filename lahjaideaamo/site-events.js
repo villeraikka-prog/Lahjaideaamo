@@ -35,11 +35,11 @@
     } else if (name === 'compare_open') {
       if (![voucherPage, choicePage].includes(page)) return;
     } else if (name === 'voucher_preview') {
-      if (page !== voucherPage || !['joulu', 'syntymapaiva', 'hetki'].includes(details.template)) return;
+      if (page !== voucherPage || !['joulu', 'syntymapaiva', 'hetki', 'klassinen', 'illallinen', 'elamys', 'kahdelle', 'lapset'].includes(details.template)) return;
       Object.assign(event, {surface: 'voucher', template: details.template});
     } else if (name === 'voucher_export') {
       if (page !== voucherPage || !['pdf', 'png'].includes(details.format) ||
-          !['joulu', 'syntymapaiva', 'hetki'].includes(details.template)) return;
+          !['joulu', 'syntymapaiva', 'hetki', 'klassinen', 'illallinen', 'elamys', 'kahdelle', 'lapset'].includes(details.template)) return;
       Object.assign(event, {surface: 'voucher', format: details.format, template: details.template});
     } else if (cardEvents.has(name)) {
       const snippet = window.LahjaCardTexts?.get(details.snippet_id);

@@ -261,10 +261,24 @@
 }
 
 @media screen {
-  .voucher-looks:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,1.5vw,16px); max-width:540px; margin-top:20px; }
-  .voucher-looks button { display:flex; flex-direction:column; align-items:center; gap:9px; padding:12px 2px; cursor:pointer; font:inherit; font-weight:650; font-size:clamp(.72rem,3vw,.93rem); color:var(--ink); background:#f0eef9; border:2px solid transparent; border-radius:14px; overflow-wrap:anywhere; }
+  .voucher-looks:not([hidden]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(5px,1.1vw,14px); max-width:760px; margin-top:20px; }
+  .voucher-looks button { display:flex; flex-direction:column; align-items:center; gap:9px; padding:12px 2px; cursor:pointer; font:inherit; font-weight:650; font-size:clamp(.7rem,2.7vw,.93rem); color:var(--ink); background:#f0eef9; border:2px solid transparent; border-radius:14px; overflow-wrap:anywhere; }
   .voucher-looks button:nth-child(2) { background:#fff3d7; }
   .voucher-looks button:nth-child(3) { background:#e2f4ee; }
+  .voucher-looks button:nth-child(4) { background:#ebeae8; }
+  .voucher-looks button:nth-child(5) { background:#fae3d8; }
+  .voucher-looks button:nth-child(6) { background:#dbe7f3; }
+  .voucher-looks button:nth-child(7) { background:#fce0e6; }
+  .voucher-looks button:nth-child(8) { background:#dcf4fb; }
+  @media (min-width:1050px) {
+    .voucher-looks:not([hidden]) { max-width:none; grid-template-columns:repeat(8,minmax(0,1fr)); }
+    .voucher-page .voucher-template-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .voucher-page .voucher-template { grid-template-columns:1fr; align-content:start; }
+    .voucher-page .voucher-template img { width:145px; margin:auto; }
+  }
+  @media (max-width:480px) {
+    .voucher-looks button { padding:7px 0; gap:5px; font-size:clamp(.59rem,2.77vw,.81rem); line-height:1.3; }
+  }
   .voucher-looks img { width:73%; height:auto; box-shadow:0 3px 9px #20274321; }
   .voucher-looks button:is(:hover,[aria-pressed=true]) { border-color:#494bd6; }
   .voucher-shortcuts { display:flex; gap:6px; flex-wrap:wrap; }
@@ -272,3 +286,5 @@
   #voucher-share[hidden] { display:none; }
 }
 @media print { .voucher-looks { display:none; } }
+
+.voucher-page .voucher-preview.illustrated-heading .voucher-heading { opacity:0; }

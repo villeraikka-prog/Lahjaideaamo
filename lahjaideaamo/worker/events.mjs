@@ -44,7 +44,7 @@ export function validEvent(event) {
     return Object.keys(event).every(key => voucherFields.has(key)) && event.page === voucherPage &&
       event.surface === 'voucher' &&
       (event.name === 'voucher_preview' ? !('format' in event) : ['pdf', 'png'].includes(event.format)) &&
-      ['joulu', 'syntymapaiva', 'hetki'].includes(event.template);
+      ['joulu', 'syntymapaiva', 'hetki', 'klassinen', 'illallinen', 'elamys', 'kahdelle', 'lapset'].includes(event.template);
   }
   if (event.name === 'card_text_copy' || event.name === 'card_text_open') {
     return Object.keys(event).every(key => cardFields.has(key)) && event.surface === 'article' &&

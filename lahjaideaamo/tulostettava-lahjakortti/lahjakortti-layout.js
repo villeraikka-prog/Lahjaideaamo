@@ -3,6 +3,11 @@
   const pt = value => value * 25.4 / 72;
   const limits = Object.freeze({ to: 48, from: 48, gift: 64, message: 240 });
   const templates = Object.freeze({
+    klassinen: Object.freeze({ label: 'Klassinen', occasion: 'Sinulle', artwork: 'pohja-klassinen.svg', illustratedHeading: true }),
+    illallinen: Object.freeze({ label: 'Illallinen', occasion: 'Pöytä kahdelle', artwork: 'pohja-illallinen.svg', illustratedHeading: true }),
+    elamys: Object.freeze({ label: 'Elämyslippu', occasion: 'Pääsylippu', artwork: 'pohja-elamys.svg', illustratedHeading: true }),
+    kahdelle: Object.freeze({ label: 'Kahdelle', occasion: 'Meille kahdelle', artwork: 'pohja-kahdelle.svg', illustratedHeading: true }),
+    lapset: Object.freeze({ label: 'Seikkailu', occasion: 'Seikkailu odottaa', artwork: 'pohja-lapset.svg', illustratedHeading: true }),
     joulu: Object.freeze({ label: 'Joulu', occasion: 'Jouluinen ajatus', artwork: 'pohja-joulu.svg' }),
     syntymapaiva: Object.freeze({ label: 'Syntymäpäivä', occasion: 'Onnea sinulle', artwork: 'pohja-syntymapaiva.svg' }),
     hetki: Object.freeze({ label: 'Yhteinen hetki', occasion: 'Aikaa yhdessä', artwork: 'pohja-hetki.svg' })

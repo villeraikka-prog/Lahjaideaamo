@@ -63,7 +63,7 @@ function voucherPage(search = '', { decode, fontsReady, loadExporter, hash = '' 
     term.nextElementSibling.textContent = description;
     return term;
   });
-  const buttons = ['joulu', 'syntymapaiva', 'hetki'].map(theme => {
+  const buttons = ['joulu', 'syntymapaiva', 'hetki', 'klassinen', 'illallinen', 'elamys', 'kahdelle', 'lapset'].map(theme => {
     const button = element();
     button.dataset.template = theme;
     return button;
@@ -331,8 +331,8 @@ test('an artwork decode rejection still opens the native print dialog', async ()
 test('direct PDF links, previews, and editor artwork all point to shipped local assets', () => {
   assert.match(html, /href="lahjakorttipohja-a4\.pdf" download/);
   const links = [...html.matchAll(/(?:href|src)="((?:lahjakortti[^"]*\.pdf|esikatselu-[^"]*\.webp|pohja-[^"]*\.svg))"/g)];
-  assert.equal(links.length, 12);
-  assert.equal(new Set(links.map(([,file])=>file)).size, 8);
+  assert.equal(links.length, 27);
+  assert.equal(new Set(links.map(([,file])=>file)).size, 18);
   for (const [, file] of links) {
     assert.ok(readFileSync(new URL('../tulostettava-lahjakortti/' + file, import.meta.url)).length > 0);
   }
