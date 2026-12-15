@@ -13,6 +13,7 @@ const topics = {
   lautapelit: 'Kavereiden kanssa'
 };
 const choices = [
+  ['c:lautapelit-1', 14, 'lautapelit', 'Kolmen suora kahdelle. Isolla nappulalla voi peittää pienemmän, joten peli kääntyy yhdellä siirrolla.'],
   ['c:kirjat-pakohuonekirja', 13, 'askartelu lautapelit', 'Käytetystä kirjasta saa ohjeet oman pakohuoneen rakentamiseen. Sopii arvoitusten keksijälle.'],
   ['c:kauneus-depend-crystal-nail-art', 13, 'kauneus', 'Kynsien koristeluun lakka, päällyslakka, tarroja ja pieniä koristeita samassa paketissa.'],
   ['x:sol-de-janeiro-cheirosa', 15, 'kauneus', 'Kolme pientä vartalosuihketta. Valitse tämä, jos nuori on toivonut juuri Cheirosan tuoksuja.'],

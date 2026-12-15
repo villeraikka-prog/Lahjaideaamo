@@ -331,18 +331,39 @@ const ideaAffiliateLinks = {
     "productTitle": "Brother CS10S"
   },
   "lautapelit-1": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3177348&fid=2143&url=https://www.proshop.fi/Lautapelit/Asmodee-Dobble-Nordic-ECO/3177348",
-    "label": "Pieni seurapeli: Dobble Nordic ECO — Proshop",
-    "shop": "Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=19638&fid=413&epi=lahjavalitsin&epi2=lautapelit-1&url=https://www.coolstuff.fi/lelut-pelit/pelit/seurapelit/gobblet-game-kolmen-suora-peli-pid-19638",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "3177348",
-    "price": 13.52,
-    "image": "https://www.proshop.fi/Images/600x800/3177348_0bc9a032167d.png",
-    "productTitle": "Asmodee Dobble Nordic ECO",
-    "modeOverride": null
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/lelut-pelit/pelit/seurapelit/gobblet-game-kolmen-suora-peli-pid-19638",
+    "sourceSKU": "19638",
+    "sourceFeedId": 413,
+    "productTitle": "Gobblet Game Kolmen Suora Peli",
+    "titleOverride": "Gobblet – kolmen suora pienellä jekulla",
+    "textOverride": "Isolla nappulalla saa peittää vastustajan pienen nappulan. Kannattaa muistaa, mitä oman nappulan alla piilee, ennen kuin sitä siirtää.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 10.99,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini",
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "gobblet",
+    "image": "https://cdn.coolstuff.com/pub_images/large/19638_01.jpg?timestamp=1676299944",
+    "imageAlt": "Gobblet – kolmen suora pienellä jekulla"
   },
   "lautapelit-3": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3175744&fid=2143&url=https://www.proshop.fi/Lautapelit/Asmodee-SKULL-Nordic/3175744",
@@ -937,13 +958,38 @@ const ideaAffiliateLinks = {
     "checked": true
   },
   "ruoka-2": {
-    "url": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fcollections%2Fmausteet-yrtit-ja-kastikkeet",
-    "label": "Tutki erikoismausteita – Ruohonjuuri",
-    "matchType": "category",
-    "checkedOn": "9.12.2026",
-    "shop": "Ruohonjuuri",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=24246&fid=413&epi=lahjavalitsin&epi2=ruoka-2&url=https://www.coolstuff.fi/p/gas-tank-sriracha-hot-sauce-thoughtfully",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
-    "checked": true
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/gas-tank-sriracha-hot-sauce-thoughtfully",
+    "sourceSKU": "24246",
+    "sourceFeedId": 413,
+    "productTitle": "Gas tank sriracha hot sauce - Thoughtfully",
+    "titleOverride": "Srirachaa pienessä bensakanisterissa",
+    "textOverride": "Tässä on tulisen ruoan ystävän oma varatankki. Sopikaa samalla, kumman luona pidetään seuraava tacoilta.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 16.95,
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "sriracha",
+    "image": "https://cdn.coolstuff.com/pub_images/large/24246_02.jpg?timestamp=1796125378",
+    "imageAlt": "Srirachaa pienessä bensakanisterissa"
   },
   "ruoka-5": {
     "url": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fcollections%2Fmausteet-yrtit-ja-kastikkeet",
@@ -1135,13 +1181,36 @@ const ideaAffiliateLinks = {
     "checked": true
   },
   "ruoka-4": {
-    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fruoka-kotitalous-sienestys-marjastus",
-    "label": "Valitse keittokirja – Finlandia Kirja",
-    "matchType": "category",
-    "checkedOn": "9.12.2026",
-    "shop": "Finlandia Kirja",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-ruoka&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F31334%2Fraclette--ja-gourmetsetti-2-hengelle-400-w",
+    "label": "Katso tuote – Mulletoi",
+    "shop": "Mulletoi",
     "sponsored": true,
-    "checked": true
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.mulletoi.com/product/31334/raclette--ja-gourmetsetti-2-hengelle-400-w",
+    "campaignId": "13482",
+    "feedId": "2577519",
+    "productTitle": "Raclette- ja Gourmetsetti 2 Hengelle, 400 W",
+    "titleOverride": "Raclette kahdelle",
+    "textOverride": "Pikkuiseen pöytägrilliin mahtuu kahden hengen illallinen. Kirjoita korttiin päivä, jolloin tuot perunat, juuston ja suolakurkut.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Mulletoi.",
+    "price": 35.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi"
+    ],
+    "giftFamily": "raclette",
+    "image": "https://www.mulletoi.com/tuotekuvat/raclette-ja-gourmet-setti-2-hengelle-400-w-3.jpg",
+    "imageAlt": "Raclette kahdelle"
   },
   "yleinen-3-1": {
     "url": "https://dot.omenahotels.com/t/t?a=1975143328&as=2135692721&t=2&tk=1",
@@ -1432,18 +1501,39 @@ const ideaAffiliateLinks = {
     "imageCaption": "Tuotekuva"
   },
   "kahvi-lisa-0": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2725128&fid=2143&url=https://www.proshop.fi/Kahvi-ja-Espresso/Melitta-Coffee-filter-Gourmet-Intense-1X4-Valkoinen-80-pcs/2725128",
-    "label": "Suodatinpaperit: Melitta Gourmet Intense 1×4, 80 kpl — Proshop",
-    "shop": "Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=24560&fid=413&epi=lahjavalitsin&epi2=kahvi-lisa-0&url=https://www.coolstuff.fi/p/digitaalikamera-suklaasta",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "2725128",
-    "price": 6.04,
-    "image": "https://www.proshop.fi/Images/600x800/2725128_f6be92521c83.jpg",
-    "productTitle": "Melitta Coffee filter Gourmet Intense 1X4 Valkoinen 80 pcs",
-    "modeOverride": null
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/digitaalikamera-suklaasta",
+    "sourceSKU": "24560",
+    "sourceFeedId": 413,
+    "productTitle": "Digitaalikamera suklaasta",
+    "titleOverride": "Suklaakamera kahvipöytään",
+    "textOverride": "Kuvaajalle, joka ottaa kahvilassakin ensin kuvan ja vasta sitten hörpyn. Tämä kamera on tehty suklaasta.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 10.95,
+    "typesOverride": [
+      "syotava"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "teini",
+      "vanhempi",
+      "tyokaveri",
+      "lapsi"
+    ],
+    "giftFamily": "chocolate-camera",
+    "image": "https://cdn.coolstuff.com/pub_images/large/24560_01.jpg?timestamp=1790614752",
+    "imageAlt": "Suklaakamera kahvipöytään"
   },
   "elamykset-6": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fyhteinen-lasiesine-rakkaudella%2F",
@@ -1494,26 +1584,72 @@ const ideaAffiliateLinks = {
     "noteOverride": "Paketti kattaa 1–5 kuvattavaa ja noin 60 minuutin kuvauksen. Mukana on 20 editoitua kuvaa latauslinkillä. Sovi kuvauspaikka pääkaupunkiseudulla etukäteen."
   },
   "lemmikit-lisa-6": {
-    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkuvamuistoja-valokuvaus%2F",
-    "label": "Lemmikin kuvaus – pääkaupunkiseutu – Elämyslahjat",
-    "shop": "Elämyslahjat",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=19648&fid=413&epi=lahjavalitsin&epi2=lemmikit-lisa-6&url=https://www.coolstuff.fi/harrastukset/elaimet/kissa/shark-pet-bed-pid-19648",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "matchType": "service",
-    "checkedOn": "9.12.2026",
-    "price": 100,
-    "priceScope": "whole-gift"
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/harrastukset/elaimet/kissa/shark-pet-bed-pid-19648",
+    "sourceSKU": "19648",
+    "sourceFeedId": 413,
+    "productTitle": "Hain Kita Kissanpeti",
+    "titleOverride": "Kissanpeti hain kidassa",
+    "textOverride": "Kissa pääsee piiloon pehmeään pesään. Jos se suostuu nukkumaan siellä pahvilaatikon sijaan, saat samalla aika hyvän valokuvan.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 24.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "shark-bed",
+    "image": "https://cdn.coolstuff.com/pub_images/large/19648_01.jpg?timestamp=1674483912",
+    "imageAlt": "Kissanpeti hain kidassa"
   },
   "lemmikit-muotokuva": {
-    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkuvamuistoja-valokuvaus%2F",
-    "label": "Lemmikin kotikuvaus – pääkaupunkiseutu – Elämyslahjat",
-    "shop": "Elämyslahjat",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=24754&fid=413&epi=lahjavalitsin&epi2=lemmikit-muotokuva&url=https://www.coolstuff.fi/p/t-paita-valokuvalla-koira",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "matchType": "service",
-    "checkedOn": "9.12.2026",
-    "price": 100,
-    "priceScope": "whole-gift"
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/t-paita-valokuvalla-koira",
+    "sourceSKU": "24754",
+    "sourceFeedId": 413,
+    "productTitle": "T-paita Valokuvalla - Lemmikki",
+    "titleOverride": "Oma lemmikki T-paidassa",
+    "textOverride": "Kaiva esiin se kuva, jossa koira näyttää epäilyttävän paljon omistajaltaan. Tarkista paidan koko salaa saajan lempipaidasta.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 22.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "pet-shirt",
+    "image": "https://cdn.coolstuff.com/pub_images/large/24753_01.jpg?timestamp=1776439545",
+    "imageAlt": "Oma lemmikki T-paidassa"
   },
   "kauneus-spa": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flempeae-kylpylaeloma-spa-hotel-runnilla-kahdelle-iisalmi%2F",
@@ -1828,13 +1964,38 @@ const ideaAffiliateLinks = {
     "productTitle": "Click & Grow - Smart Garden 9 Starter kit (Color: White) (SG9S1UNI)"
   },
   "lautapelit-6": {
-    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hobbybox.fi%2Fpokeripoydat",
-    "label": "Pelimattoja ja pokeripöytiä — Hobbybox",
-    "shop": "Hobbybox",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=21293&fid=413&epi=lahjavalitsin&epi2=lautapelit-6&url=https://www.coolstuff.fi/p/henkilokohtainen-puinen-palapeli-omalla-kuvalla-nelio",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/henkilokohtainen-puinen-palapeli-omalla-kuvalla-nelio",
+    "sourceSKU": "21293",
+    "sourceFeedId": 413,
+    "productTitle": "Henkilökohtainen Puinen Palapeli Omalla Kuvalla - Neliö",
+    "titleOverride": "Puinen palapeli omasta kuvasta",
+    "textOverride": "Valitse kuva, jossa tapahtuu paljon. Mökkipihan väki, koirat ja nurkkaan unohtunut kumisaapas on hauskempi koota kuin sata palaa sinistä taivasta.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 25,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "photo-puzzle",
+    "image": "https://cdn.coolstuff.com/pub_images/large/21293_01.jpg?timestamp=1717063068",
+    "imageAlt": "Puinen palapeli omasta kuvasta"
   },
   "puutarha-3": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3429472&fid=2143&url=https://www.proshop.fi/Kirjoitus-ja-piirustustarvikkeet/POSCA-Soft-Colors-8-piece-acrylic-marker-set/3429472",
@@ -1865,26 +2026,70 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "retkeily-5": {
-    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fvarusteet%2Friippumatot-ja-kalusteet%2F",
-    "label": "Katso riippumatot – Scandinavian Outdoor",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&cupa_sku=4030454000475&fid=409&epi=lahjavalitsin&epi2=retkeily-5&url=https://scandinavianoutdoor.fi/amazonas/varusteet/riippumatot-ja-kalusteet/mosquito-traveller-hammock/?currency=EUR&delivery_country=FI",
+    "label": "Katso tuote – Scandinavian Outdoor",
     "shop": "Scandinavian Outdoor",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://scandinavianoutdoor.fi/amazonas/varusteet/riippumatot-ja-kalusteet/mosquito-traveller-hammock/?currency=EUR&delivery_country=FI",
+    "sourceSKU": "4030454000475",
+    "sourceFeedId": 409,
+    "productTitle": "Amazonas Moskito Traveller Hammock riippumatto (hyttysverkolla)",
+    "titleOverride": "Riippumatto hyttysverkolla",
+    "textOverride": "Amazonas Moskito Travellerin verkon takana saa ottaa metsässä päiväunet ilman, että ensimmäinen hyttynen käy herättämässä.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Scandinavian Outdoor.",
+    "price": 54.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "hammock",
+    "image": "https://scandinavianoutdoor.imgix.net/dynamic/productimages/sizes/full/bc57bd0a-4d56-48fc-84e4-e632a3fe5494.jpeg?w=1200&fit=max&fm=jpg&auto=compress&bg=ffffff",
+    "imageAlt": "Riippumatto hyttysverkolla"
   },
   "retkeily-lisa-1": {
-    "url": "https://in.partioaitta.fi/t/t?a=1465938056&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.partioaitta.fi%2Fcompeed-rakkolaastari-medium-2010449%2F",
-    "label": "Katso rakkolaastarit – Partioaitta",
-    "shop": "Partioaitta",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "TradeTracker",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=valitsin-retkeily&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F29817%2Flasten-kenttamikroskooppi-20-x---40-x-zoom",
+    "label": "Katso tuote – Lelufantti",
+    "shop": "Lelufantti",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "2010449",
-    "price": 8.95,
-    "productTitle": "Compeed Rakkolaastari Medium",
-    "image": "https://media.partioaitta.fi/detail/2400000398356_b_rakkolaastari_medium_compeed_110.jpg"
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.lelufantti.com/product/29817/lasten-kenttamikroskooppi-20-x---40-x-zoom",
+    "campaignId": "13367",
+    "feedId": "2577523",
+    "productTitle": "Lasten Kenttämikroskooppi 20 x - 40 x Zoom",
+    "titleOverride": "Kenttämikroskooppi pienelle tutkijalle",
+    "textOverride": "Miltä sammal näyttää 40 kertaa suurempana? Kokeilkaa ensin kotona sanomalehden kuvaa ja ottakaa mikroskooppi sitten mukaan metsäretkelle.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Lelufantti.",
+    "price": 11.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini",
+      "vanhempi"
+    ],
+    "giftFamily": "field-microscope",
+    "image": "https://www.lelufantti.com/tuotekuvat/Lasten-Kenttamikroskooppi-20-x-40-x-Zoom-1-2.jpg",
+    "imageAlt": "Kenttämikroskooppi pienelle tutkijalle"
   },
   "retkeily-lisa-2": {
     "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fortlieb%2Fvarusteet%2Flaukut%2Fsuojapussit%2Fkarttasuojus-d13%2F",
@@ -1970,13 +2175,34 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "kauneus-2": {
-    "url": "https://dot.beautycos.fi/t/t?a=1818415698&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.beautycos.fi%2Fbiodance",
-    "label": "Katso Biodance-kasvonaamiot – Beautycos",
-    "shop": "Beautycos",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "TradeTracker",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=valitsin-kauneus&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28841%2Fhape-kampaamoleikki",
+    "label": "Katso tuote – Lelufantti",
+    "shop": "Lelufantti",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.lelufantti.com/product/28841/hape-kampaamoleikki",
+    "campaignId": "13367",
+    "feedId": "2577523",
+    "productTitle": "Hape Kampaamoleikki",
+    "titleOverride": "Hapen kampaamoleikki",
+    "textOverride": "Anna pikku kampaajalle oma välineistö ja varaa itsellesi ensimmäinen aika. Ota kuva kampauksesta, ennen kuin katsot peiliin.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Lelufantti.",
+    "price": 29.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "hairdresser-play",
+    "image": "https://www.lelufantti.com/tuotekuvat/hape-kampaamoleikki-2.jpg",
+    "imageAlt": "Hapen kampaamoleikki"
   },
   "kauneus-3": {
     "url": "https://dot.beautycos.fi/t/t?a=1818415698&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.beautycos.fi%2Fihonhoito%2Fjalkojen-kasien-hoito%2Fkasivoide",
@@ -2041,13 +2267,39 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "kauneus-lisa-1": {
-    "url": "https://dot.beautycos.fi/t/t?a=1818415698&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.beautycos.fi%2Fmeikki%2Fkynnet%2Fkynsilakka",
-    "label": "Katso kynsilakat – Beautycos",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://dot.beautycos.fi/t/t?a=1818415700&as=2135692721&t=2&tk=1&cupa_sku=1348100240100&fid=1709&epi=lahjavalitsin&epi2=kauneus-lisa-1&url=https://www.beautycos.fi/everneed-envy-shiny-scrunchie-trio-u-kpl-3-88033389151821",
+    "label": "Katso tuote – Beautycos",
     "shop": "Beautycos",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.beautycos.fi/everneed-envy-shiny-scrunchie-trio-u-kpl-3-88033389151821",
+    "sourceSKU": "1348100240100",
+    "sourceFeedId": 1709,
+    "productTitle": "Everneed Envy Shiny Scrunchie Trio (U)   3 stk.",
+    "titleOverride": "Kolme kiiltävää hiusdonitsia",
+    "textOverride": "Everneedin kolmesta hiusdonitsista voi valita yhden juhlakampaukseen ja jakaa loput vaikka kahdelle parhaalle kaverille.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Beautycos.",
+    "price": 13.5,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini",
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "scrunchies",
+    "image": "https://www.beautycos.fi/media/catalog/product/c/5/c5652f1b90e0e9744e57345180ab63d83e55598b_Everneed_Envy_shiny_Scrunchi__c565_88033389151821.jpg",
+    "imageAlt": "Kolme kiiltävää hiusdonitsia"
   },
   "koti-lukusoppi": {
     "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hobbybox.fi%2Friipputuolit%3F___store%3Ddefault",
@@ -2820,18 +3072,38 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "lautapelit-lisa-3": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flahjat-ja-juhlatarvikkeet%2Fhauskat-lahjat%2Fkerailijoille%2Fkerailykortit%2Ff%2Fdragon-shield",
-    "label": "Dragon Shield -korttisuojat – Hobby Hall",
-    "shop": "Hobby Hall",
-    "programId": "5572",
-    "programSID": "sp5fj5",
-    "matchType": "category",
-    "noteOverride": "Valitse pelin korttikokoihin sopivat suojat ja riittävä pakkausmäärä. Tarkista myös taustaväri ja laatikon tila: suojatut kortit eivät aina mahdu vanhaan säilytyslokeroon. Hinnat vaihtelevat pakkauksittain.",
-    "network": "Circlewise",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=18116&fid=413&epi=lahjavalitsin&epi2=lautapelit-lisa-3&url=https://www.coolstuff.fi/lelut-pelit/pelit/seurapelit/exit-puzzle-escape-room-pelista-pid-18530",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
-    "modeOverride": null
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/lelut-pelit/pelit/seurapelit/exit-puzzle-escape-room-pelista-pid-18530",
+    "sourceSKU": "18116",
+    "sourceFeedId": 413,
+    "productTitle": "EXIT: Puzzle Escape Room -peli",
+    "titleOverride": "EXIT-pakopeli palapelinä",
+    "textOverride": "Palapelistä paljastuu vihjeitä, joita tarvitaan arvoitusten ratkaisemiseen. Valitse vaikeustaso porukan mukaan ja tarkista pelin kieli ennen tilaamista.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 29.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "exit-puzzle",
+    "image": "https://cdn.coolstuff.com/pub_images/large/18530_01.jpg?timestamp=1629471704",
+    "imageAlt": "EXIT-pakopeli palapelinä"
   },
   "musiikki-1": {
     "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fmusiikki%2Flpt-vinyylilevyt",
@@ -3737,83 +4009,71 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "yleinen-2-2": {
-    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=57986975629699&fid=1071&url=https://www.finlayson.fi/products/reino-kylpypyyhe",
-    "label": "Katso tuote – Finlayson",
-    "shop": "Finlayson",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
     "network": "Adtraction",
-    "programId": "1712983670",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=24337&fid=413&epi=lahjavalitsin&epi2=yleinen-2-2&url=https://www.coolstuff.fi/p/henkilokohtaiset-sukat-omalla-kuvalla",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
     "matchType": "exact",
     "priceScope": "whole-gift",
-    "replacesPlaceholder": true,
-    "sourceUrl": "https://www.finlayson.fi/products/reino-kylpypyyhe",
-    "productTitle": "Finlayson Reino -kylpypyyhe, ruskea",
-    "price": 49.95,
-    "titleOverride": "Finlayson Reino -kylpypyyhe, ruskea",
-    "textOverride": "Reino-kuosinen kylpypyyhe saunaan, suihkun jälkeen tai uimareissulle. Reilunkokoinen 80 × 160 cm pyyhe on käytännöllinen lahja.",
-    "noteOverride": "Pakkauksessa on yksi ruskea kylpypyyhe.",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/henkilokohtaiset-sukat-omalla-kuvalla",
+    "sourceSKU": "24337",
+    "sourceFeedId": 413,
+    "productTitle": "Henkilökohtaiset Sukat Omalla Kuvalla",
+    "titleOverride": "Sukat omalla valokuvalla",
+    "textOverride": "Laita sukkiin kuva porukan maskotista tai omasta naamastasi. Jälkimmäinen sopii ihmiselle, joka jo valmiiksi väittää sinun pyörivän jaloissa.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 24.95,
     "typesOverride": [
       "esine"
     ],
     "recipients": [
-      "kumppani",
       "ystava",
+      "kumppani",
       "vanhempi",
-      "lapsi",
-      "teini"
+      "teini",
+      "tyokaveri"
     ],
-    "preferredRecipients": [
-      "vanhempi",
-      "kumppani"
-    ],
-    "minAge": 6,
-    "modeOverride": null,
-    "image": "/gift-placeholder-yleinen-2-2.png",
-    "imageAlt": "Finlayson Reino -kylpypyyhe, ruskea",
-    "imageCaption": "Tuotekuva",
-    "sourceSKU": "57986975629699",
-    "availability": "in_stock"
+    "giftFamily": "photo-socks",
+    "image": "https://cdn.coolstuff.com/pub_images/large/24336_01.jpg?timestamp=1779329665",
+    "imageAlt": "Sukat omalla valokuvalla"
   },
   "yleinen-2-4": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F12939%2Frento-saunasanko-tervanruskea",
-    "label": "Katso tuote – Mulletoi",
-    "shop": "Mulletoi",
-    "network": "TradeTracker",
-    "programId": "13482",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=21920&fid=413&epi=lahjavalitsin&epi2=yleinen-2-4&url=https://www.coolstuff.fi/p/henkilokohtainen-juomalasi-kaiverruksella-oma-teksti",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
     "matchType": "exact",
     "priceScope": "whole-gift",
-    "replacesPlaceholder": true,
-    "sourceUrl": "https://www.mulletoi.com/product/12939/rento-saunasanko-tervanruskea",
-    "productTitle": "Rento-saunasanko, tervanruskea",
-    "price": 49.9,
-    "titleOverride": "Rento-saunasanko, tervanruskea",
-    "textOverride": "Alumiininen saunasanko ja bambukahva tuovat saunailtaan uuden käyttöesineen. Tervanruskea väri sopii saajalle, joka pitää rauhallisista sävyistä.",
-    "noteOverride": "Hinta koskee sankoa. Löylykauha hankitaan erikseen.",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/p/henkilokohtainen-juomalasi-kaiverruksella-oma-teksti",
+    "sourceSKU": "21920",
+    "sourceFeedId": 413,
+    "productTitle": "Henkilökohtainen Spiegelau Juomalasi Kaiverruksella - Oma Teksti",
+    "titleOverride": "Spiegelau-lasi omalla kaiverruksella",
+    "textOverride": "Kaiverruta lasiin mökin nimi tai ystäväporukan oma maljannosto. Lyhyt teksti erottuu parhaiten.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 19.95,
     "typesOverride": [
       "esine"
     ],
     "recipients": [
-      "kumppani",
-      "ystava",
-      "vanhempi"
-    ],
-    "preferredRecipients": [
       "vanhempi",
-      "kumppani"
+      "ystava",
+      "kumppani",
+      "tyokaveri"
     ],
-    "minAge": 18,
-    "modeOverride": null,
-    "image": "/gift-placeholder-yleinen-2-4.jpg",
-    "imageAlt": "Rento-saunasanko, tervanruskea",
-    "imageCaption": "Tuotekuva",
-    "sourceSKU": "MCF-12939",
-    "campaignId": "13482",
-    "availability": "in_stock"
+    "giftFamily": "engraved-glass",
+    "image": "https://cdn.coolstuff.com/pub_images/large/21920_01.jpg?timestamp=1730200339",
+    "imageAlt": "Spiegelau-lasi omalla kaiverruksella"
   },
   "yleinen-3-4": {
     "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F16988%2Fobh-nordica-big-popper-popcorn-laite",
@@ -4494,47 +4754,38 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "puutarha-lisa-0": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25401%2Fmonivuotiset-taimikyltit-kasvimaalle",
-    "label": "Katso tuote – Mulletoi",
-    "shop": "Mulletoi",
-    "network": "TradeTracker",
-    "programId": "13482",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=17271&fid=413&epi=lahjavalitsin&epi2=puutarha-lisa-0&url=https://www.coolstuff.fi/koti-puutarha/olohuone/kasvit/paakallo-kukkaruukku-pid-18255",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
     "matchType": "exact",
     "priceScope": "whole-gift",
-    "replacesPlaceholder": true,
-    "sourceUrl": "https://www.mulletoi.com/product/25401/monivuotiset-taimikyltit-kasvimaalle",
-    "productTitle": "Liitutaulupintaiset taimikyltit, 12 kpl",
-    "price": 7.9,
-    "titleOverride": "Liitutaulupintaiset taimikyltit, 12 kpl",
-    "textOverride": "Koivuiset taimikyltit auttavat muistamaan, mitä ruukkuun tai kasvimaalle tuli kylvettyä. Pakkauksessa on 12 kylttiä ja liitu.",
-    "noteOverride": "Kasvit ja siemenet eivät sisälly pakkaukseen. Kyltit voi kirjoittaa uudelleen.",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/koti-puutarha/olohuone/kasvit/paakallo-kukkaruukku-pid-18255",
+    "sourceSKU": "17271",
+    "sourceFeedId": 413,
+    "productTitle": "Pääkallo Kukkaruukku",
+    "titleOverride": "Pääkalloruukku pistokkaalle",
+    "textOverride": "Anna ruukku viherkasveja keräilevälle ystävälle. Rönsyliljan pistokkaasta pääkallo saa melko näyttävän kampauksen.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta Coolstuff.",
+    "price": 14.9,
     "typesOverride": [
       "esine"
     ],
     "recipients": [
-      "kumppani",
       "ystava",
+      "kumppani",
       "vanhempi",
-      "lapsi",
       "teini",
       "tyokaveri"
     ],
-    "preferredRecipients": [
-      "vanhempi",
-      "tyokaveri",
-      "lapsi"
-    ],
-    "minAge": 8,
-    "modeOverride": null,
-    "image": "/gift-placeholder-puutarha-lisa-0.jpg",
-    "imageAlt": "Liitutaulupintaiset taimikyltit, 12 kpl",
-    "imageCaption": "Tuotekuva",
-    "sourceSKU": "MCF-25401",
-    "campaignId": "13482",
-    "availability": "in_stock"
+    "giftFamily": "skull-pot",
+    "image": "https://cdn.coolstuff.com/pub_images/large/18255_01.jpg?timestamp=1629471704",
+    "imageAlt": "Pääkalloruukku pistokkaalle"
   },
   "puutarha-lisa-3": {
     "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F6330%2Fjerikon-ruusu-ihmekasvi",
@@ -4617,7 +4868,6 @@ const ideaAffiliateLinks = {
     "imageCaption": "Tuotekuva",
     "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&url=www.coolstuff.fi/koti-puutarha/puutarha/utenu-lintulauta-ikkunaan-pid-15453"
   },
-
   "puutarha-lisa-6": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3075338&fid=2143&url=https://www.proshop.fi/Puutarhan-kastelu/Gardena-Lomakastelusetti/3075338",
     "label": "Katso tuote – Proshop",
@@ -6560,42 +6810,37 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "kalastus-lisa-4": {
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3506019&fid=2143&url=https://www.proshop.fi/Retkeily/Gerber-FreeHander-Nip-Clip-Fishing-Multi-Tool/3506019",
-    "label": "Katso tuote – Proshop",
-    "shop": "Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
     "network": "Adtraction",
-    "programId": "1875158453",
+    "url": "https://do.younameit.fi/t/t?a=2057860461&as=2135692721&t=2&tk=1&cupa_sku=63584&fid=3303&epi=lahjavalitsin&epi2=kalastus-lisa-4&url=https://younameit.fi/tuote/uistin-kaiverruksella",
+    "label": "Katso tuote – You Name It",
+    "shop": "You Name It",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
     "matchType": "exact",
     "priceScope": "whole-gift",
-    "replacesPlaceholder": true,
-    "sourceUrl": "https://www.proshop.fi/Retkeily/Gerber-FreeHander-Nip-Clip-Fishing-Multi-Tool/3506019",
-    "productTitle": "Siimatyökalu vieheiden vaihtoon",
-    "price": 56.01,
-    "titleOverride": "Siimatyökalu vieheiden vaihtoon",
-    "textOverride": "Gerber FreeHander Nip & Clip yhdistää siiman katkaisijan ja siimaa pitävän klipsin. Se on pieni varustepäivitys kalastajalle, joka vaihtaa vieheitä usein.",
-    "noteOverride": "Leikkurit ovat vaihdettavat. Tuote on tukkurin varastossa, ja kaupan toimitusarvio on 7–11 arkipäivää.",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://younameit.fi/tuote/uistin-kaiverruksella",
+    "sourceSKU": "63584",
+    "sourceFeedId": 3303,
+    "productTitle": "Uistin omalla kuvalla ja tekstillä",
+    "titleOverride": "Uistin omalla kuvalla ja tekstillä",
+    "textOverride": "Valitse kuva yhteiseltä kalareissulta ja lisää kylkeen kalapaikan nimi. Suurimman kalan pituuden voitte jättää suosiolla pois.",
+    "noteOverride": "Katso tuotteen tarkemmat tiedot kaupasta You Name It.",
+    "price": 29.9,
     "typesOverride": [
       "esine"
     ],
     "recipients": [
-      "kumppani",
-      "ystava",
       "vanhempi",
+      "ystava",
+      "kumppani",
       "tyokaveri"
     ],
-    "preferredRecipients": [
-      "ystava",
-      "vanhempi"
-    ],
-    "minAge": 0,
-    "modeOverride": null,
-    "image": "/gift-placeholder-kalastus-lisa-4.jpg",
-    "imageAlt": "Gerber FreeHander Nip & Clip -siimatyökalu",
-    "imageCaption": "Tuotekuva",
-    "availability": "supplier_stock"
+    "giftFamily": "photo-lure",
+    "image": "https://younameit.fi/wp-content/uploads/2025/08/viehe-papalle.png",
+    "imageAlt": "Uistin omalla kuvalla ja tekstillä"
   },
   "kalastus-lisa-6": {
     "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fkahluuhousut-saappailla-geko-97600%3Ftuotevaihtoehto%3DG90049-43",
@@ -6903,7 +7148,6 @@ const ideaAffiliateLinks = {
     },
     "availability": "bookable_gift_voucher"
   },
-  // Approved 10 December gift assortment additions.
   "koti-aurinkokuntatarrat": {
     "addToFinder": true,
     "url": "https://do.estore.nu/t/t?a=1960533617&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-aurinkokuntatarrat&url=https%3A%2F%2Festore.nu%2Ffi%2Fpoyta-ja-seinakoristeet%2F12610-seinatarrat---aurinkokunta.html%3FSubmitCurrency%3D1%26id_currency%3D4",
@@ -7784,9 +8028,19 @@ const ideaAffiliateLinks = {
     "textOverride": "Lakatkaa kynnet ja suunnitelkaa toisillenne yksi juhlakynsi. Dependin paketissa on kynsilakka, päällyslakka, kynsitarroja ja koristekiviä.",
     "noteOverride": "Sisältää pieniä koristeita. Sopii saajalle, joka tykkää itse lakata ja koristella kynsiä.",
     "price": 9.9,
-    "typesOverride": ["esine"],
-    "recipients": ["ystava", "teini", "kumppani", "vanhempi"],
-    "preferredRecipients": ["ystava", "teini"],
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "teini",
+      "kumppani",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "teini"
+    ],
     "minAge": 13,
     "giftFamily": "nail-polish",
     "image": "/tuote-kicks-depend-crystal.webp",
@@ -7809,9 +8063,17 @@ const ideaAffiliateLinks = {
     "textOverride": "Suihkauttakaa kuusi Malin+Goetzin tuoksua numeroiduille paperisuikaleille. Valitkaa suosikit ennen kuin paljastatte, missä tuoksuvat bergamotti, tumma rommi ja nahka.",
     "noteOverride": "Pakkauksessa on kuusi kahden millilitran näytettä. Anna lahjaksi saajalle, joka mielellään kokeilee hajuvesiä.",
     "price": 35,
-    "typesOverride": ["esine"],
-    "recipients": ["ystava", "kumppani", "vanhempi"],
-    "preferredRecipients": ["ystava"],
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "ystava"
+    ],
     "minAge": 18,
     "giftFamily": "fragrance-discovery-set",
     "image": "/tuote-kicks-malin-goetz-discovery.webp",

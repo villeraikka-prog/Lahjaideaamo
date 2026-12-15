@@ -1356,33 +1356,43 @@
     return budgetMode === 'max' ? preferWholeGiftTies(ordered, recipient, categoryLimit + 1, topic) : ordered;
   }
 
-  const reviewedMaximumThemes = new Set(['kirjat', 'puutarha', 'korut', 'kahvi', 'lemmikit', 'elamykset', 'kalastus', 'kauneus']);
-
-  function openingIdeas(ordered, limit, today, preferElectronic = true, distinct = false) {
-    if (!today && !distinct) return ordered.slice(0, limit);
-    // Keep eligible ideas in the results, but avoid filling the initial screen
-    // with three links from one merchant. Prefer documented electronic gifts.
-    const isReady = idea => idea.mode === 'Sähköinen' && idea.quote;
-    const candidates = today && preferElectronic
-      ? [...ordered.filter(isReady), ...ordered.filter(idea => !isReady(idea))] : ordered;
+  // Keep the closest price first. Prefer different gifts within the same
+  // price range, then relax the presentation preferences before losing results.
+  function openingIdeas(ordered, limit, today, preferElectronic = true, discovery = false) {
+    const ready = idea => idea.mode === 'Sähköinen' && idea.quote;
+    const pool = today && preferElectronic
+      ? [...ordered.filter(ready), ...ordered.filter(i => !ready(i))] : ordered;
     const first = [];
+    const families = new Set(), images = new Set(), targets = new Set(), topics = new Set();
     const shops = new Map();
-    const families = new Set();
-    const images = new Set();
-    for (const idea of candidates) {
-      if (first.length === limit) break;
-      const shop = merchantKey(idea);
-      const count = shops.get(shop) || 0;
-      if (today && shop && count >= 2) continue;
-      const family = giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
-      const image = distinct && cardMedia(idea, false).source;
-      if (distinct && (families.has(family) || (image && images.has(image)))) continue;
-      first.push(idea);
-      families.add(family);
-      if (image) images.add(image);
-      if (shop) shops.set(shop, count + 1);
+    for (let pass = 0; pass <= 3 && first.length < limit; pass++) {
+      for (const idea of pool) {
+        if (first.length === limit) break;
+        if (first.includes(idea)) continue;
+        const shop = merchantKey(idea);
+        const count = shops.get(shop) || 0;
+        if (shop && count >= 2 && (today || pass < 3)) continue;
+        const family = giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
+        const image = cardMedia(idea, false).source;
+        const topic = idea.id.split('-')[0];
+        let target = idea.link?.url;
+        if (target) {
+          const params = new URL(target).searchParams;
+          target = params.get('url') || params.get('u') ||
+            (params.get('r')?.startsWith('https://') ? params.get('r') : target);
+        }
+        if (pass < 3 && (families.has(family) || (target && targets.has(target)))) continue;
+        if (pass < 2 && image && images.has(image)) continue;
+        if (!pass && discovery && topics.has(topic)) continue;
+        first.push(idea);
+        families.add(family);
+        images.add(image);
+        topics.add(topic);
+        targets.add(target);
+        shops.set(shop, count + 1);
+      }
     }
-    return first;
+    return preferElectronic ? first : first.sort((a,b) => pool.indexOf(a) - pool.indexOf(b));
   }
 
   function surpriseChoices(ideas, mainIdeas, today = false) {
@@ -1655,6 +1665,7 @@
     return ideaLabels[idea.types[0]];
   }
   const fallbackPhotos = {
+    'lautapelit-lisa-6': 'kortti-peli-ilta',
     'kalastus-lisa-3': 'opas-kuvitus-ajolasit',
     'lemmikit-6': 'kortti-paketti'
   };
@@ -1663,7 +1674,7 @@
     const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
     if (idea.textOnly) return {brand, html: ''};
-    const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
+    const scene = idea.id === 'askartelu-kudonta' ? 'kortti-lanka' : !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
     // The verified Terra Mini offer has no stored product photo. Use an existing
     // earring example with an explicit label, never a necklace or a claimed match.
@@ -1737,8 +1748,7 @@
     const closestFirst = ideas => higherMaximum
       ? [...ideas].sort((a, b) => b.budgetCeiling - a.budgetCeiling) : ideas;
     const orderedTargeted = closestFirst(targeted);
-    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !higherMaximum,
-      higherMaximum && reviewedMaximumThemes.has(interest));
+    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !higherMaximum);
     let alternatives;
     if (hasCategory) {
       alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);
@@ -1752,7 +1762,7 @@
       }
       if (higherMaximum) alternatives = rotateIdeas(alternatives, rotation);
     }
-    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today, !higherMaximum);
+    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today, !higherMaximum, true);
     const surprise = hasCategory
       ? (opening.length === categoryLimit ? alternatives[0] : undefined)
       : firstIdeas[categoryLimit];

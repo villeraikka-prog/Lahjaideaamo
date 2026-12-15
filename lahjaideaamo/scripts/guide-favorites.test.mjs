@@ -109,7 +109,7 @@ test('teen picker keeps the original fallback and respects age, interests and ma
   const slug = 'lahja-teinille';
   const page = applyGuideSelection(read(slug), slug, guideSelection(slug));
   const cards = walk(parseDocument(page)).filter(n => n.attribs?.['data-topics']);
-  assert.equal(cards.length, 33);
+  assert.equal(cards.length, 34);
   assert.equal(cards.filter(n => !Object.hasOwn(n.attribs, 'hidden')).length, 3);
   const items = cards.map(node => {
     const { 'data-cents':cents, 'data-min':min, 'data-best':best, 'data-topics':topics, 'data-idea-id':id } = node.attribs;
