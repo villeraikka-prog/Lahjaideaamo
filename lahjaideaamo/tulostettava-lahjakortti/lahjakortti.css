@@ -259,3 +259,16 @@
     line-height: var(--voucher-text-leading);
   }
 }
+
+@media screen {
+  .voucher-looks:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,1.5vw,16px); max-width:540px; margin-top:20px; }
+  .voucher-looks button { display:flex; flex-direction:column; align-items:center; gap:9px; padding:12px 2px; cursor:pointer; font:inherit; font-weight:650; font-size:clamp(.72rem,3vw,.93rem); color:var(--ink); background:#f0eef9; border:2px solid transparent; border-radius:14px; overflow-wrap:anywhere; }
+  .voucher-looks button:nth-child(2) { background:#fff3d7; }
+  .voucher-looks button:nth-child(3) { background:#e2f4ee; }
+  .voucher-looks img { width:73%; height:auto; box-shadow:0 3px 9px #20274321; }
+  .voucher-looks button:is(:hover,[aria-pressed=true]) { border-color:#494bd6; }
+  .voucher-shortcuts { display:flex; gap:6px; flex-wrap:wrap; }
+  .voucher-page .voucher-shortcuts button { font-size:.82rem; padding:6px 10px; min-height:44px; background:#eeefff; border:0; border-radius:10px; color:#303692; }
+  #voucher-share[hidden] { display:none; }
+}
+@media print { .voucher-looks { display:none; } }

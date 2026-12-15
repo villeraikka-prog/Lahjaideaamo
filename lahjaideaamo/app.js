@@ -1805,9 +1805,9 @@
         '<div class="result-story">' +
           (isSurprise && hasCategory && topic ? '<p class="surprise-source">Poiminta ' + topic.audience + '</p>' : '') +
           '<p>' + idea.text + '</p></div>' +
-        '<div class="result-bottom">' + (ideaLink(idea) ||
+        '<div class="result-bottom">' + (ideaLink(idea) || '') +
           '<a class="result-voucher-link" href="/tulostettava-lahjakortti/?lahja=' +
-          encodeURIComponent(idea.title.slice(0, 64)) + '#voucher-editor">Tee kortti tälle lahjalle</a>') +
+          encodeURIComponent(idea.title.slice(0, 64)) + '#voucher-editor">Tee kortti tälle lahjalle</a>' +
           saveButton(idea) + '</div></article>';
     }).join('');
     shuffleButton.textContent = hasCategory ? 'Vaihda yllätysidea' : 'Vaihda ehdotuksia';

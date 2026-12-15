@@ -585,3 +585,5 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .compare-slots label > span:first-child { display: grid; gap: 1px; }
   .compare-pair label { padding-bottom: 6px; border-bottom: 1px solid #c8cae5; }
 }
+
+.home-page .result-bottom .result-voucher-link { justify-content:center; text-underline-offset:3px; }

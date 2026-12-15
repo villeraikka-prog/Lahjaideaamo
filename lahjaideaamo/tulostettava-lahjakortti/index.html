@@ -56,10 +56,15 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tulostettava lahjakorttipohja</span></nav>
     <header class="guide-hero">
       <h1>Tulostettava lahjakorttipohja</h1>
-      <p>Kirjoita oma tekstisi ja lataa valmis kortti PDF:nä. Voit myös ladata tyhjän A4-pohjan käsin täytettäväksi. Molemmat ovat ilmaisia ja toimivat ilman tiliä.</p>
+      <p>Valitse pohja, kirjoita tervehdyksesi ja tallenna kortti tulostettavana PDF:nä tai kuvana puhelimeen. Kortin tekeminen on ilmaista, eikä sinun tarvitse kirjautua.</p>
+      <div class="voucher-looks" id="voucher-looks" role="group" aria-label="Valitse pohja ja siirry täyttämään korttia" hidden>
+        <button type="button" data-template="hetki"><img src="esikatselu-yhteinen-hetki.webp" alt="" width="360" height="511">Yhteinen hetki</button>
+        <button type="button" data-template="syntymapaiva"><img src="esikatselu-syntymapaiva.webp" alt="" width="360" height="511">Syntymäpäivä</button>
+        <button type="button" data-template="joulu"><img src="esikatselu-joulu.webp" alt="" width="360" height="511">Joulu</button>
+      </div>
       <div class="voucher-actions" id="lataa-pdf">
         <a class="guide-cta" href="lahjakorttipohja-a4.pdf" download>Lataa tyhjä A4-pohja (PDF)</a>
-        <a class="guide-cta voucher-start-edit" id="voucher-edit-link" href="#voucher-editor" hidden>Täytä ja lataa oma PDF</a>
+        <a class="guide-cta voucher-start-edit" id="voucher-edit-link" href="#voucher-editor" hidden>Täytä oma kortti</a>
         <a class="voucher-edit-link" href="#voucher-ideas">Valmiit lahjakorttitekstit</a>
       </div>
     </header>
@@ -149,6 +154,11 @@
       <select id="voucher-example">
         <option value="">Kirjoitan itse</option>
       </select>
+      <div class="voucher-shortcuts" id="voucher-shortcuts">
+        <button type="button" data-example="illallinen">Illallinen</button>
+        <button type="button" data-example="retki">Retkipäivä</button>
+        <button type="button" data-example="lastenhoito">Vapaa ilta</button>
+      </div>
       <div class="voucher-names">
         <label>Saajalle <input id="voucher-to" maxlength="48"></label>
         <label>Lahjan antaja <input id="voucher-from" maxlength="48"></label>
@@ -183,6 +193,7 @@
         <button class="guide-cta" type="button" id="voucher-download-pdf">Lataa oma kortti (PDF)</button>
         <button class="voucher-secondary" type="button" id="voucher-print">Tulosta kortti</button>
         <button class="voucher-secondary" type="button" id="voucher-download-png">Lataa kuvana (PNG)</button>
+        <button class="voucher-secondary" type="button" id="voucher-share" hidden>Jaa kortti kuvana</button>
       </div>
       <p id="voucher-export-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <p>PDF-tiedostossa on yksi A4-arkki ja leikkausmerkit. Voit myös tulostaa kortin suoraan selaimesta.</p>

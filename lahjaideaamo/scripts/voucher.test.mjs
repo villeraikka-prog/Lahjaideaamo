@@ -330,7 +330,8 @@ test('an artwork decode rejection still opens the native print dialog', async ()
 test('direct PDF links, previews, and editor artwork all point to shipped local assets', () => {
   assert.match(html, /href="lahjakorttipohja-a4\.pdf" download/);
   const links = [...html.matchAll(/(?:href|src)="((?:lahjakortti[^"]*\.pdf|esikatselu-[^"]*\.webp|pohja-[^"]*\.svg))"/g)];
-  assert.equal(links.length, 9);
+  assert.equal(links.length, 12);
+  assert.equal(new Set(links.map(([,file])=>file)).size, 8);
   for (const [, file] of links) {
     assert.ok(readFileSync(new URL('../tulostettava-lahjakortti/' + file, import.meta.url)).length > 0);
   }

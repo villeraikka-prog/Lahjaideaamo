@@ -31,12 +31,23 @@
   const preset = params.get('malli');
   const selectedGift = (params.get('lahja') || '').trim().slice(0, 64);
   let presetTemplate = 'hetki';
+  const looks = document.querySelector('#voucher-looks');
+  const shortcuts = document.querySelector('#voucher-shortcuts');
+  const share = document.querySelector('#voucher-share');
   let options;
   for (const term of document.querySelectorAll('#voucher-examples dt')) {
     const description = term.nextElementSibling;
     const title = term.textContent.trim();
     const text = description.textContent.trim().replace(/^”|”$/g, '');
     examples.set(title, text);
+    if (term.dataset.malli && shortcuts) {
+      const shortcut = shortcuts.querySelector('[data-example="' + term.dataset.malli + '"]');
+      shortcut?.addEventListener('click', () => {
+        example.value = title;
+        applyExample();
+        message.focus();
+      });
+    }
     // Keep the picker in the same order as the readable, no-script examples.
     const category = term.closest('details')?.querySelector('summary span')?.textContent.trim();
     if (category && options?.label !== category) {
@@ -131,6 +142,7 @@
   function applyExample() {
     // Choosing "Kirjoitan itse" does not erase a message already being edited.
     if (!example.value) return;
+    presetStatus.textContent = '';
     gift.value = example.value;
     message.value = examples.get(example.value) ?? '';
     updatePreview();
@@ -148,10 +160,21 @@
     for (const button of templateButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.template === key));
     }
+    if (looks) for (const button of looks.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.template === key));
+    }
     if (announce) templateStatus.textContent = 'Pohja vaihdettu: ' + template.label + '. Kirjoittamasi tekstit säilyvät.';
     // Appearance is deliberately separate from the example text and all inputs.
   }
 
+  if (looks) {
+    for (const button of looks.children) button.addEventListener('click', () => {
+      selectTemplate(button.dataset.template, true);
+      editor.focus({preventScroll:true});
+      editor.scrollIntoView({block:'start'});
+    });
+    looks.hidden = false;
+  }
   templatePicker.addEventListener('change', () => selectTemplate(templatePicker.value, true));
   for (const button of templateButtons) {
     button.addEventListener('click', () => {
@@ -177,7 +200,7 @@
     return exporterPromise;
   }
 
-  async function downloadCard(format) {
+  async function downloadCard(format, sharing = false) {
     if (exporting) return;
     // Copy primitive values at the click, before module, image or font loading.
     const snapshot = updatePreview();
@@ -192,6 +215,19 @@
     try {
       const exporter = await loadExporter();
       const result = await exporter.generateVoucher(snapshot, format);
+      if (sharing) {
+        const files = [new File([result.blob], result.filename, {type:'image/png'})];
+        try {
+          await navigator.share({files});
+          exportStatus.dataset.state = 'success';
+          exportStatus.textContent = 'Kortti jaettu.';
+          return;
+        } catch (error) {
+          exportStatus.dataset.state = 'error';
+          exportStatus.textContent = error.name === 'AbortError' ? 'Jakaminen peruttu.' : 'Jakaminen ei onnistunut. Lataa kortti kuvana ja lähetä se itse.';
+          return;
+        }
+      }
       objectUrl = URL.createObjectURL(result.blob);
       const link = document.createElement('a');
       link.href = objectUrl;
@@ -220,6 +256,10 @@
       pngDownload.setAttribute('aria-disabled', 'false');
       exportActions.setAttribute('aria-busy', 'false');
     }
+  }
+  if (share && navigator.share && navigator.canShare?.({files:[new File(['x'], 'kortti.png', {type:'image/png'})]})) {
+    share.hidden = false;
+    share.addEventListener('click', () => downloadCard('png', true));
   }
   pdfDownload.addEventListener('click', () => downloadCard('pdf'));
   pngDownload.addEventListener('click', () => downloadCard('png'));
@@ -267,6 +307,6 @@
   const outputControls = document.querySelector('.voucher-output-controls');
   if (outputControls) outputControls.hidden = false;
   document.querySelector('#voucher-edit-link').hidden = false;
-  if (textId !== null && location.hash === '#voucher-editor') editor.focus();
+  if (location.hash === '#voucher-editor' && (selectedGift || textId !== null)) editor.focus();
   if (document.fonts) document.fonts.ready.then(updatePreview).catch(() => {});
 })();
