@@ -1019,7 +1019,13 @@
     ? idea.preferredRecipients.includes('lapsi') : childPicks.has(idea.id);
 
   function ideaPools({interest, budget, budgetMode = 'band', today, type, recipient}) {
-    const matches = idea => !idea.unavailableSince && matchesBudget(idea, {budget, budgetMode}) &&
+    // Only one version of a personalised gift, even when expanding all results.
+    const softToy = ideasById.get('koti-felix');
+    const preferFox = softToy && matchesBudget(softToy, {budget, budgetMode});
+    const matches = idea =>
+      (idea.giftFamily !== 'named-soft-toy' || (recipient === 'lapsi' && idea.id === (preferFox ? 'koti-felix' : 'koti-fuzzy'))) &&
+      (idea.giftFamily !== 'route-memory' || idea.id === (recipient === 'kumppani' ? 'liikunta-reittipalapeli' : 'liikunta-reittijuliste')) &&
+      !idea.unavailableSince && matchesBudget(idea, {budget, budgetMode}) &&
       (!today || Boolean(idea.mode)) && (!type || idea.types.includes(type)) &&
       (recipient !== 'lapsi' || (!(idea.minAge >= 12) && !unsuitableForChildren.has(idea.id))) &&
       (recipient !== 'teini' || !(idea.minAge >= 18)) &&

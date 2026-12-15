@@ -8276,6 +8276,161 @@ const ideaAffiliateLinks = {
     "giftFamily": "anime-collectible-figure",
     "image": "https://cdn.shopify.com/s/files/1/0606/3679/0836/products/x-gsc12734.jpg?v=1690533028",
     "imageAlt": "Demon Slayerin Tanjiro Kamado Nendoroid -keräilyhahmona"
+  },
+  "lautapelit-vaajasalo": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=985991&m=FI&u=https%3A%2F%2Fwww.unsolvedcases.fi%2Fproducts%2Fvaajasalon-murhat%3Fvariant%3D51442278990171",
+    "label": "Katso tuote – ARKIV by Unsolved",
+    "shop": "ARKIV by Unsolved",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "16.12.2026",
+    "sourceUrl": "https://www.unsolvedcases.fi/products/vaajasalon-murhat?variant=51442278990171",
+    "titleOverride": "Vaajasalon murhat kahdelle tai porukalle",
+    "textOverride": "Kumpi teistä huomaa ensimmäisen ristiriidan? Levittäkää pelin asiakirjat ja valokuvat pöydälle ja ratkokaa tapaus yhdessä. Suomenkielinen peli yli 15-vuotiaille.",
+    "noteOverride": "Valitse suomenkielinen peli. Aiheensa vuoksi yli 15-vuotiaille.",
+    "price": 35,
+    "typesOverride": [
+      "esine",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [
+      "ystava",
+      "kumppani"
+    ],
+    "giftFamily": "cold-case",
+    "image": "/tuote-lautapelit-vaajasalo.webp",
+    "imageAlt": "Vaajasalon murhat -pelin kansi",
+    "minAge": 16
+  },
+  "koti-fuzzy": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=986315&m=FI&u=https%3A%2F%2Fwww.teddypost.fi%2Ftuote%2Fnalle-uniriepu-nimella-fuzzy%2F",
+    "label": "Katso tuote – TeddyPost",
+    "shop": "TeddyPost",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "16.12.2026",
+    "sourceUrl": "https://www.teddypost.fi/tuote/nalle-uniriepu-nimella-fuzzy/",
+    "titleOverride": "Nalle-uniriepu vauvan omalla nimellä",
+    "textOverride": "Kun nimi on vihdoin paljastettu, sen voi kirjailla pehmeään nalleriepuun. Nimikirjonta kuuluu hintaan.",
+    "noteOverride": "Tarkista nimen kirjoitusasu vanhemmilta ennen tilausta.",
+    "price": 29.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "named-soft-toy",
+    "image": "/tuote-koti-fuzzy.webp",
+    "imageAlt": "Fuzzy-nalleuniriepu, johon on kirjailtu Mateo"
+  },
+  "koti-felix": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=986315&m=FI&u=https%3A%2F%2Fwww.teddypost.fi%2Ftuote%2Fkettu-pehmolelu-nimella-felix%2F",
+    "label": "Katso tuote – TeddyPost",
+    "shop": "TeddyPost",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "16.12.2026",
+    "sourceUrl": "https://www.teddypost.fi/tuote/kettu-pehmolelu-nimella-felix/",
+    "titleOverride": "Felix-pehmokettu lapsen nimellä",
+    "textOverride": "Kuka lähtee mukaan ensimmäiselle yökyläreissulle? Ketun vatsaan saa lapsen nimen, ja kirjontalangan värin voi valita itse.",
+    "noteOverride": "Nimikirjonta sisältyy hintaan. Varaa aikaa toimitukseen.",
+    "price": 49.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "named-soft-toy",
+    "image": "/tuote-koti-felix.webp",
+    "imageAlt": "Punaruskea Felix-pehmokettu ennen nimikirjontaa"
+  },
+  "liikunta-reittijuliste": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=988638&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmaraton-ja-pyorareittijuliste-gpx-sta-tai-stravasta",
+    "label": "Katso tuote – CoolGift",
+    "shop": "CoolGift",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "16.12.2026",
+    "sourceUrl": "https://www.coolgift.com/fi/maraton-ja-pyorareittijuliste-gpx-sta-tai-stravasta",
+    "titleOverride": "Oma lenkkireitti julisteena",
+    "textOverride": "Tee ensimmäisestä maratonista tai kesän pisimmästä pyörälenkistä juliste Strava-reitin tai GPX-tiedoston avulla. A4-juliste maksaa 24,95 € ja toimitus Suomeen 14,95 €.",
+    "noteOverride": "Tarvitset reitin Stravasta tai GPX-tiedostona. Pyydä lupa reitin käyttöön ja rajaa kotiosoite pois.",
+    "price": 39.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [],
+    "giftFamily": "route-memory",
+    "image": "/tuote-liikunta-reittijuliste.webp",
+    "imageAlt": "Kolme reittijulistetta karttoineen ja korkeusprofiileineen"
+  },
+  "liikunta-reittipalapeli": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=988638&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fpersonoitu-palapeli-pyorareitistasi-tai-maratonista",
+    "label": "Katso tuote – CoolGift",
+    "shop": "CoolGift",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "16.12.2026",
+    "sourceUrl": "https://www.coolgift.com/fi/personoitu-palapeli-pyorareitistasi-tai-maratonista",
+    "titleOverride": "Yhteinen pyörälenkki palapelinä",
+    "textOverride": "Muistatko sen mäen, joka ei loppunut koskaan? Kootkaa tuttu reitti uudelleen 112 palasta. Peli maksaa 24,95 € ja toimitus Suomeen 14,95 €.",
+    "noteOverride": "Käytä omaa GPX-tiedostoa tai Strava-reittiä. Myös juoksureitti käy.",
+    "price": 39.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [],
+    "giftFamily": "route-memory",
+    "image": "/tuote-liikunta-reittipalapeli.webp",
+    "imageAlt": "Reittipalapeli, jossa näkyvät Alpe d’Huezin nousu ja mutkat"
   }
 };
 

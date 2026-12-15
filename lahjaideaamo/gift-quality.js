@@ -498,6 +498,11 @@ const giftQualityMap = {
   "kalastus-syottivene": { score: 4, family: "bait-boat", concept: "kalastus-syottivene" },
   "korut-sushi-kello": { score: 5, family: "wristwatch", concept: "korut-sushi-kello" },
   "pelaaminen-anime-hahmo": { score: 5, family: "anime-collectible-figure", concept: "pelaaminen-anime-hahmo" },
+  "lautapelit-vaajasalo": { score: 5, family: "cold-case", concept: "cold-case" },
+  "koti-fuzzy": { score: 4, family: "named-soft-toy", concept: "named-soft-toy" },
+  "koti-felix": { score: 4, family: "named-soft-toy", concept: "named-soft-toy" },
+  "liikunta-reittijuliste": { score: 5, family: "route-memory", concept: "route-memory" },
+  "liikunta-reittipalapeli": { score: 5, family: "route-memory", concept: "route-memory" },
 };
 
 if (typeof window !== 'undefined') window.GIFT_QUALITY_MAP = giftQualityMap;

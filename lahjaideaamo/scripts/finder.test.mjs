@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '7e693f125aab62bf23c90966c81ce3993941a091f11051f722c4a5324da6a279');
+    '8af22bab15634635f0f5d26d152fa9283dbef4165042480bb679c71852e85a12');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1251,7 +1251,13 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
     assert.equal(idea.title, offer.titleOverride, id);
     const url = new URL(idea.link.url);
     assert.equal(url.protocol, 'https:', id);
-    if (offer.network === 'TradeTracker') {
+    if (offer.network === 'Addrevenue') {
+      assert.equal(url.origin + url.pathname, 'https://addrevenue.io/t');
+      assert.equal(url.searchParams.get('c'), '3473422');
+      assert.equal(url.searchParams.get('m'), 'FI');
+      assert.equal(url.searchParams.get('a'), {'CoolGift':'988638', 'TeddyPost':'986315', 'ARKIV by Unsolved':'985991'}[offer.shop]);
+      assert.equal(url.searchParams.get('u'), offer.sourceUrl);
+    } else if (offer.network === 'TradeTracker') {
       assert.equal(url.hostname, 'deals.yvolve.fi', id);
       assert.equal(url.pathname, '/c', id);
       assert.equal(url.searchParams.get('a'), '525413', id);
@@ -1473,4 +1479,29 @@ test('an unavailable gift stays identifiable in an old list and leaves new recom
   const targeted = ideaPools({interest: 'kahvi', budget: 35, recipient: ''});
   const discovery = ideaPools({interest: 'yllata', budget: 50, recipient: ''});
   assert.ok(!targeted.targeted.includes(idea) && !discovery.other.includes(idea));
+});
+
+test('personalised route and nursery gifts stay distinct, including expanded results', () => {
+  for (const budgetMode of ['band', 'max']) for (const budget of [...budgets, 20, 100]) {
+    if (budgetMode === 'band' && !budgets.includes(budget)) continue;
+    for (const recipient of recipients) for (const interest of ['yllata','koti','liikunta','lautapelit','elamykset','retkeily','pelaaminen']) {
+      const {targeted, other} = ideaPools({interest, budget, budgetMode, recipient});
+      const all = [...targeted, ...other];
+      for (const family of ['route-memory','named-soft-toy']) {
+        assert.ok(all.filter(i => i.giftFamily === family).length <= 1);
+      }
+      if (recipient !== 'lapsi') assert.ok(!all.some(i => i.giftFamily === 'named-soft-toy'));
+      if (budget <= 35) assert.ok(!all.some(i => i.giftFamily === 'route-memory'));
+    }
+  }
+  for (const [interest, budget, recipient, id] of [
+    ['koti',35,'lapsi','koti-fuzzy'], ['koti',50,'lapsi','koti-felix'],
+    ['liikunta',50,'ystava','liikunta-reittijuliste'], ['liikunta',50,'kumppani','liikunta-reittipalapeli'],
+    ['lautapelit',35,'ystava','lautapelit-vaajasalo']
+  ]) {
+    const {targeted} = ideaPools({interest, budget, recipient, budgetMode:'max'});
+    const main = openingIdeas([...targeted].sort((a,b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
+    assert.ok(main.some(i => i.id === id), id);
+    assert.equal(new Set(main.map(i => giftQuality[i.id].family)).size, 3);
+  }
 });
