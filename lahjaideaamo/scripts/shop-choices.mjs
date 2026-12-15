@@ -13,7 +13,7 @@ const choices = {
       ['lautapelit-lisa-4', 'Nopeaan kaksinpeliin', 'Sling Puck', 'Jos hän haastaa aina uusintaan, anna pöytäpeli ja lupaa pelata ensin kolme erää hänen kanssaan.']
     ],
     15: [
-      ['pelaaminen-1', 'Tietokoneella pelaavalle', 'Deltacon iso hiirimatto', 'Mittaa pöydältä 90 × 40 cm. Alustalle mahtuvat sekä hiiri että näppäimistö. Pelkällä ohjaimella pelaava ei siitä juuri hyödy.'],
+      ['elamykset-2', 'Kaverin kanssa Hyvinkäällä', 'Hohtominigolf kahdelle', 'Kumpi selviää 15 väylästä vähemmillä lyönneillä? Välineet kuuluvat hintaan. Rata ei ole esteetön.'],
       ['askartelu-3', 'Käsillä tekijälle', 'Kirjottava kangaskassi', 'Kassiin saa tehdä oman kuvion. Pakkauksessa on myös neula, langat ja kehys, joten työn voi aloittaa heti.']
     ],
     17: [
@@ -22,13 +22,18 @@ const choices = {
       ['vaatteet-farkkupaja', 'Yökylään', 'Viikonloppulaukku', 'Jos nuori kuljettaa vaihtovaatteita kauppakassissa, vetoketjullinen laukku helpottaa lähtöä. Avaimet saa sisätaskuun.']
     ]
   },
+  'joululahja-tyokaverille': {
+    kahvi: [['kahvi-sahkoinen-kahvikortti', 'Kahvin ystävälle', 'KahviKaverin sähköinen lahjakortti', 'Kortti käy puoli vuotta verkkokaupassa ja myymälöissä. Tarkista lähetysaika kassalla, jos annatte lahjan jo tänään.']]
+  },
   'lahja-teinipojalle': {
+    14: [['lautapelit-lisa-4', 'Kotiturnaukseen', 'Sling Puck kahdelle', 'Kumpikin yrittää saada omat kiekkonsa vastustajan puolelle kapeasta aukosta. Sopikaa ennen aloitusta, vaihtuuko vastustaja joka erän jälkeen.']],
     17: [
       ['vaatteet-farkkupaja', 'Viikonloppureissulle', 'Vetoketjullinen matkakassi', 'Pakkaa mukaan käsin kirjoitettu matkalupaus. Kerro, mille välille ostat lipun ja saako hän valita päivän.'],
       ['lautapelit-lisa-1', 'Pulmien ratkojalle', 'Huzzle Quartet', 'Neljä metalliosaa pitäisi saada irti toisistaan. Pieni matkapeli sopii hänelle, joka yrittää vielä kerran ennen kuin pyytää vihjettä.']
     ]
   },
   'lahja-teinitytolle': {
+    15: [['askartelu-3', 'Käsitöistä pitävälle', 'Kirjontapakkaus ja kangaskassi', 'Mukana on neula, lankaa ja kirjontakehys. Harjoitelkaa ensin pienellä kuviolla kassin kulmassa.']],
     17: [
       ['elamykset-2', 'Kahdelle Hyvinkäällä', 'Hohtominigolf kaverin kanssa', 'Kierrokseen kuuluu 15 väylää ja pelivälineet kummallekin. Rata ei ole esteetön.'],
       ['korut-lisa-4', 'Lempikoruille', 'Kikkerlandin korupuu', 'Jos korut jäävät yöksi pöydän reunalle, anna niille oma paikka. Korujen kokoa tai tyyliä ei tarvitse arvata.']

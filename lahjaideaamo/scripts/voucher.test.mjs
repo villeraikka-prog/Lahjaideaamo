@@ -10,7 +10,7 @@ const html = readFileSync(new URL('../tulostettava-lahjakortti/index.html', impo
 const examples = [...html.matchAll(/<dt([^>]*)>([^<]+)<\/dt><dd>([\s\S]*?)<\/dd>/g)]
   .map(match => {
     const [, attributes, title, description] = match;
-    const start = html.lastIndexOf('<details>', match.index);
+    const start = html.lastIndexOf('<details', match.index);
     const group = html.slice(start, match.index).match(/<summary><span>([^<]+)<\/span>/)?.[1];
     return {
       group,
@@ -227,6 +227,7 @@ test('appearance changes retain every entered field and the chosen text preset',
 test('all 21 examples appear once under matching headings in the page and the picker', () => {
   const { elements: page } = voucherPage();
   const groups = page['voucher-example'].children;
+  assert.match(html, /id="voucher-examples">\s*<details open>/);
   assert.equal(examples.length, 21);
   assert.equal(new Set(examples.map(item => item.title)).size, 21);
   assert.equal(groups.length, 7);
