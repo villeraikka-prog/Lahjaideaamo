@@ -16,6 +16,8 @@ const sourceLinks = new Map();
 const euros = new Intl.NumberFormat('fi-FI', {style: 'currency', currency: 'EUR'});
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const localImage = /^[\w-]+\.(?:webp|jpe?g|png|svg)$/i;
+const partnerImageHosts = new Set(['cdn.coolstuff.com', 'cdn.shopify.com', 'images.matas.dk',
+  'plytix-files.com', 'www.nordicnest.fi', 'www.proshop.fi', 'younameit.fi']);
 const validKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const excludedSlugs = new Set(['lahjaoppaat', 'tarjoukset', 'tietoa', 'tietosuoja',
   'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
@@ -27,6 +29,13 @@ export function checkGuideCoverage(slugs) {
 }
 
 function imagePath(file) {
+  if (file?.startsWith('https://')) {
+    const url = new URL(file);
+    if (!partnerImageHosts.has(url.host) || url.username || url.password) {
+      throw new Error('Unapproved partner guide image: ' + file);
+    }
+    return url.href;
+  }
   if (!localImage.test(file || '') || !existsSync(new URL('../' + file, import.meta.url))) {
     throw new Error('Missing local guide image: ' + file);
   }
@@ -57,9 +66,9 @@ function catalogPick(key, overrides = {}) {
     shop: offer.shop,
     title: offer.titleOverride || offer.productTitle,
     text: offer.textOverride,
-    image: offer.image?.startsWith('/') ? offer.image.slice(1) : null,
+    image: offer.image?.startsWith('/') ? offer.image.slice(1) : offer.image,
     imageAlt: offer.imageAlt,
-    href: offer.url,
+    href: offer.guideHref || offer.url,
     label: offer.label,
     price,
     priceDate: offer.checkedOn,

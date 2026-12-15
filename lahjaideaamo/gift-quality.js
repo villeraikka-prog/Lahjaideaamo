@@ -1,5 +1,5 @@
-/* Editorial gift quality, reviewed 2026-12-10.
- * Contains all 444 active finder ideas; inactive kahvi-siirapit is omitted.
+/* Editorial gift quality, reviewed 2026-12-15.
+ * Contains all active finder ideas; inactive kahvi-siirapit is omitted.
  * score: 1 routine basic, 2 weak without a specific wish, 3 context-dependent,
  *        4 strong gift, 5 distinctive personal delight or experience.
  * Rate the gift idea itself, not an optional affiliate material/component.
@@ -56,8 +56,8 @@ const giftQualityMap = {
   // retkeily
   "retkeily-0": { score: 3, family: "picnic-outing", concept: "picnic-outing" },
   "retkeily-1": { score: 3, family: "picnic-outing", concept: "picnic-outing" },
-  "retkeily-2": { score: 2, family: "outdoor-towel", concept: "outdoor-towel" },
-  "retkeily-3": { score: 3, family: "camping-cup-kit", concept: "camping-cup-kit" },
+  "retkeily-2": { score: 4, family: "camp-chair", concept: "retkeily-2" },
+  "retkeily-3": { score: 5, family: "camping-cup-kit", concept: "retkeily-3" },
   "retkeily-4": { score: 3, family: "headlamp", concept: "headlamp" },
   "retkeily-5": { score: 4, family: "camping-hammock", concept: "camping-hammock" },
   "retkeily-6": { score: 3, family: "daypack", concept: "daypack" },
@@ -150,7 +150,7 @@ const giftQualityMap = {
   // puutarha
   "puutarha-0": { score: 4, family: "personal-seed-kit", concept: "personal-seed-kit" },
   "puutarha-1": { score: 4, family: "plant-cutting", concept: "plant-cutting" },
-  "puutarha-2": { score: 2, family: "gardening-gloves", concept: "gardening-gloves" },
+  "puutarha-2": { score: 4, family: "plant-stand", concept: "puutarha-2" },
   "puutarha-3": { score: 4, family: "pot-painting", concept: "pot-painting" },
   "puutarha-4": { score: 2, family: "pruning-shears", concept: "pruning-shears" },
   "puutarha-5": { score: 4, family: "grow-kit", concept: "grow-kit" },
@@ -218,7 +218,7 @@ const giftQualityMap = {
   // liikunta
   "liikunta-0": { score: 4, family: "planned-walk-and-coffee", concept: "new-running-route-and-coffee" },
   "liikunta-1": { score: 2, family: "running-belt", concept: "basic-running-phone-belt" },
-  "liikunta-2": { score: 2, family: "water-bottle", concept: "basic-water-bottle" },
+  "liikunta-2": { score: 4, family: "padel-racket-bag", concept: "liikunta-2" },
   "liikunta-3": { score: 4, family: "climbing-introduction", concept: "roped-climbing-taster-for-two" },
   "liikunta-4": { score: 2, family: "massage-ball", concept: "standard-self-massage-ball" },
   "liikunta-5": { score: 3, family: "sports-massage", concept: "single-sports-massage-session" },
@@ -295,6 +295,7 @@ const giftQualityMap = {
   // kauneus
   "kauneus-0": { score: 4, family: "protected-rest-evening", concept: "take-chores-and-give-evening-off" },
   "kauneus-1": { score: 2, family: "hand-cream", concept: "routine-hand-cream" },
+  "kauneus-luomivaripuikot": { score: 4, family: "eyeshadow-stick-set", concept: "kauneus-luomivaripuikot" },
   "kauneus-2": { score: 3, family: "face-mask-set", concept: "biodance-face-mask-pack" },
   "kauneus-3": { score: 3, family: "candle-and-cream-bundle", concept: "generic-candle-hand-cream-bundle" },
   "kauneus-4": { score: 4, family: "hair-styler", concept: "heatless-curling-ribbon" },
@@ -345,7 +346,7 @@ const giftQualityMap = {
 
   // koti
   "koti-0": { score: 4, family: "lava-lamp", concept: "lava-lamp" },
-  "koti-1": { score: 2, family: "kitchen-textile", concept: "kitchen-textile" },
+  "koti-1": { score: 4, family: "candleholder", concept: "koti-1" },
   "koti-2": { score: 3, family: "mug", concept: "generic-mug" },
   "koti-3": { score: 4, family: "mug", concept: "design-mug" },
   "koti-4": { score: 3, family: "throw-blanket", concept: "throw-blanket" },
@@ -372,7 +373,7 @@ const giftQualityMap = {
   "lemmikit-1": { score: 4, family: "personal-pet-name-sign", concept: "personal-pet-name-sign" },
   "lemmikit-2": { score: 4, family: "cat-play-tunnel", concept: "cat-play-tunnel" },
   "lemmikit-3": { score: 4, family: "mug", concept: "personal-pet-mug" },
-  "lemmikit-4": { score: 4, family: "pet-food-puzzle", concept: "pet-food-puzzle" },
+  "lemmikit-4": { score: 4, family: "animal-stacking-game", concept: "lemmikit-4" },
   "lemmikit-5": { score: 4, family: "pet-photo-session", concept: "pet-photo-session" },
   "lemmikit-6": { score: 3, family: "pet-bed", concept: "pet-bed" },
   "lemmikit-7": { score: 4, family: "pet-friendly-hotel", concept: "pet-friendly-hotel" },
@@ -493,6 +494,10 @@ const giftQualityMap = {
   "pelaaminen-snes-muki": { score: 4, family: "retro-console-mug", concept: "retro-console-mug" },
   "korut-perhoskaulakoru": { score: 4, family: "butterfly-necklace", concept: "butterfly-necklace" },
   "vaatteet-peppi-rannekorut": { score: 5, family: "charm-bracelet-kit", concept: "pippi-charm-bracelets" },
+  "koti-cornhole": { score: 5, family: "cornhole-game", concept: "koti-cornhole" },
+  "kalastus-syottivene": { score: 4, family: "bait-boat", concept: "kalastus-syottivene" },
+  "korut-sushi-kello": { score: 5, family: "wristwatch", concept: "korut-sushi-kello" },
+  "pelaaminen-anime-hahmo": { score: 5, family: "anime-collectible-figure", concept: "pelaaminen-anime-hahmo" },
 };
 
 if (typeof window !== 'undefined') window.GIFT_QUALITY_MAP = giftQualityMap;

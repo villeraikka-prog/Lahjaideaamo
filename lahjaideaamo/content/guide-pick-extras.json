@@ -1,4 +1,10 @@
 {
+  "kalastus-syottivene": {
+    "catalog": "kalastus-syottivene",
+    "image": "kortti-kalavesi.webp",
+    "imageAlt": "",
+    "illustration": true
+  },
   "rockbros": {
     "catalog": "kalastus-lisa-3",
     "image": "opas-kuvitus-ajolasit.webp",
@@ -276,10 +282,6 @@
   "askartelu-3": {
     "catalog": "askartelu-3",
     "text": "Tee kangaskassiin kuvio tuftausneulalla. Paketissa on kassin lisäksi malli, ohjeet ja tarvikkeet. Valmiin kassin voit antaa lahjaksi tai paketoida koko askartelusetin."
-  },
-  "koti-1": {
-    "catalog": "koti-1",
-    "text": "Kaksi kuviollista keittiöpyyhettä. Hyvä pieni lahja vaikkapa ensimmäiseen omaan keittiöön, jos tiedät, että saaja pitää Annukka-kuosista."
   },
   "kahvi-lisa-5": {
     "catalog": "kahvi-lisa-5",

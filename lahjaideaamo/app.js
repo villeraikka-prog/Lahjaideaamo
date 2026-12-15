@@ -1356,21 +1356,30 @@
     return budgetMode === 'max' ? preferWholeGiftTies(ordered, recipient, categoryLimit + 1, topic) : ordered;
   }
 
-  function openingIdeas(ordered, limit, today, preferElectronic = true) {
-    if (!today) return ordered.slice(0, limit);
+  const reviewedMaximumThemes = new Set(['kirjat', 'puutarha', 'korut', 'kahvi', 'lemmikit', 'elamykset', 'kalastus', 'kauneus']);
+
+  function openingIdeas(ordered, limit, today, preferElectronic = true, distinct = false) {
+    if (!today && !distinct) return ordered.slice(0, limit);
     // Keep eligible ideas in the results, but avoid filling the initial screen
     // with three links from one merchant. Prefer documented electronic gifts.
     const isReady = idea => idea.mode === 'Sähköinen' && idea.quote;
-    const candidates = preferElectronic
+    const candidates = today && preferElectronic
       ? [...ordered.filter(isReady), ...ordered.filter(idea => !isReady(idea))] : ordered;
     const first = [];
     const shops = new Map();
+    const families = new Set();
+    const images = new Set();
     for (const idea of candidates) {
       if (first.length === limit) break;
       const shop = merchantKey(idea);
       const count = shops.get(shop) || 0;
-      if (shop && count >= 2) continue;
+      if (today && shop && count >= 2) continue;
+      const family = giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
+      const image = distinct && cardMedia(idea, false).source;
+      if (distinct && (families.has(family) || (image && images.has(image)))) continue;
       first.push(idea);
+      families.add(family);
+      if (image) images.add(image);
       if (shop) shops.set(shop, count + 1);
     }
     return first;
@@ -1606,6 +1615,7 @@
     'kalastus-rantavirveli': ['IFISH', 'tuote-qa-kalastus-rantavirveli'], 'kalastus-ahven': ['Rapala', 'vieheet'],
     'kalastus-junior': ['Abu Garcia', 'tuote-qa-kalastus-junior'], 'kalastus-hyrrakela': ['Abu Garcia', 'tuote-qa-kalastus-hyrrakela'],
     'kalastus-onkisetti': ['Jasu', 'tuote-qa-kalastus-onkisetti'], 'kalastus-perhokurssi': ['Kymi Fishing', 'kela'],
+    'kalastus-1': ['', 'rantapolku'],
     'kalastus-jigi': ['Kalastusretket Joensuu', 'vene'], 'kalastus-valoa': ['Nitecore', 'tuote-tt-nu21'],
     'retkeily-4': ['Nitecore', 'tuote-tt-nu21'], 'vaatteet-usva': ["Globe Hope", "tuote-qa-globe-hope-usva"],
     'elamykset-filmikuvausretki': ['Kodak', 'tuote-funsaver'], 'kahvi-mutteripannu': ['Bialetti', 'tuote-moka'],
@@ -1644,6 +1654,11 @@
     if (idea.link) return typeLabels[idea.types[0]];
     return ideaLabels[idea.types[0]];
   }
+  const fallbackPhotos = {
+    'kalastus-lisa-3': 'opas-kuvitus-ajolasit',
+    'lemmikit-6': 'kortti-paketti'
+  };
+
   function cardMedia(idea, linkImage = true) {
     const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
@@ -1672,7 +1687,8 @@
       : '(max-width: 600px) 112px, (max-width: 760px) calc((100vw - 56px) / 2 - 2px), (max-width: 1050px) calc((100vw - 104px) / 2 - 2px), (max-width: 1200px) calc((100vw - 128px) / 3 - 2px), (max-width: 1360px) calc((100vw - 146px) / 3 - 2px), 302px';
     const responsive = delivery ? ' srcset="' + delivery.variants.map(([width, url]) => url + ' ' + width + 'w').join(', ') + '" sizes="' + sizes + '"' : '';
     const imageSrc = (delivery ? (linkImage ? delivery.src : delivery.variants[0][1]) : originalSrc).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
-    const fallbackPhoto = key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo;
+    const fallbackPhoto = fallbackPhotos[idea.id] ||
+      (key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo);
     const fallback = idea.image ? ' data-fallback-src="/' + fallbackPhoto + '.webp"' : '';
     const imageAlt = (illustration?.alt || idea.imageAlt || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback +
@@ -1680,7 +1696,7 @@
     const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '"' + affiliateReferrerPolicy(idea.link.url) + ' ' +
       (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
-    return {brand, photo, html: '<div class="card-media">' + picture +
+    return {brand, photo, source: originalSrc, html: '<div class="card-media">' + picture +
       '<span class="photo-caption">' + caption + '</span></div>'};
   }
   // Keep the card illustrated if a merchant image temporarily fails. A local
@@ -1721,7 +1737,8 @@
     const closestFirst = ideas => higherMaximum
       ? [...ideas].sort((a, b) => b.budgetCeiling - a.budgetCeiling) : ideas;
     const orderedTargeted = closestFirst(targeted);
-    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !higherMaximum);
+    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !higherMaximum,
+      higherMaximum && reviewedMaximumThemes.has(interest));
     let alternatives;
     if (hasCategory) {
       alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);

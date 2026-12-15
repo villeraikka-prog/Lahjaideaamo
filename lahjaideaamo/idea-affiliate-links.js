@@ -25,20 +25,37 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3082598"
   },
   "retkeily-2": {
-    "textOverride": "Retkipyyhe sopii järveen pulahtavalle retkikaverille. Valitse pieni varustelahja saajalle, joka on toivonut omaa pyyhettä retkille.",
-    "titleOverride": "RYZVOX-retkipyyhe, 120 × 80 cm",
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3541443&fid=2143&url=https://www.proshop.fi/Retkeily/RYZVOX-Ultralight-Towel-L-120-80-cm/3541443",
-    "label": "Retkipyyhe: RYZVOX 120 × 80 cm — Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3518143&fid=2143&epi=lahjavalitsin&epi2=retkeily-2&url=https://www.proshop.fi/Retkeily/Atom-Sports-Atom-Foldable-Camping-Chair-with-LED-lights/3518143",
+    "label": "Katso tuote – Proshop",
     "shop": "Proshop",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "3541443",
-    "price": 17.31,
-    "image": "https://www.proshop.fi/Images/600x800/3541443_b3d69d39e4d4.jpg",
-    "productTitle": "RYZVOX Ultralight Towel L (120 × 80 cm)",
-    "modeOverride": null
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.proshop.fi/Retkeily/Atom-Sports-Atom-Foldable-Camping-Chair-with-LED-lights/3518143",
+    "sourceSKU": "3518143",
+    "sourceFeedId": 2143,
+    "productTitle": "Atom Sports Atom Foldable Camping Chair with LED lights",
+    "titleOverride": "Taittuva retkituoli LED-valoilla",
+    "textOverride": "Kun ilta pimenee leirissä, istuin löytyy ilman otsalamppua. Atom Sportsin tuoli taittuu kasaan ja siinä on ladattava LED-valo.",
+    "noteOverride": "Sopii etenkin leirintäalueelle, mökille tai automatkalle.",
+    "price": 19.45,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini"
+    ],
+    "giftFamily": "camp-chair",
+    "image": "https://www.proshop.fi/Images/600x800/3518143_c1964c51add6.jpg",
+    "imageAlt": "Taittuva Atom Sportsin retkituoli LED-valoilla"
   },
   "retkeily-lisa-3": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3269633&fid=2143&url=https://www.proshop.fi/Kameralaukut/Spigen-Aqua-Shield-WaterProof-Dry-Bag-20L-2L-A630-cactus-green/3269633",
@@ -93,21 +110,37 @@ const ideaAffiliateLinks = {
     "productTitle": "PocketBook Verse Lite - eBook reader - Linux 3.10.65 - 8 GB - 6\"\""
   },
   "puutarha-2": {
-    "noteOverride": "Linkitetty Gardena-työkalukäsine on kokoa M. Varmista saajan käsinekoko.",
-    "textOverride": "Pieni käyttölahja puutarhahommista pitävälle. Tämä malli on kokoa M, joten varmista saajan käsinekoko.",
-    "titleOverride": "Gardena-työkalukäsineet, koko M",
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2922497&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/Gardena-Tyoekalukaesineet-M/2922497",
-    "label": "Puutarhakäsineet: Gardena, koko M — Proshop",
-    "shop": "Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://do.nordicnest.fi/t/t?a=1719750621&as=2135692721&t=2&tk=1&cupa_sku=672691-01&fid=1133&epi=lahjavalitsin&epi2=puutarha-2&url=https://www.nordicnest.fi/tuotemerkit/bloomingville/fatin-jalusta/?variantId=672691-01",
+    "label": "Katso tuote – Nordic Nest",
+    "shop": "Nordic Nest",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "2922497",
-    "price": 17.31,
-    "image": "https://www.proshop.fi/Images/600x800/2922497_5882fe3fcd88.png",
-    "productTitle": "Gardena Työkalukäsineet M",
-    "modeOverride": null
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.nordicnest.fi/tuotemerkit/bloomingville/fatin-jalusta/?variantId=672691-01",
+    "sourceSKU": "672691-01",
+    "sourceFeedId": 1133,
+    "productTitle": "Bloomingville Fatin jalusta Harmaa, 38x18 cm",
+    "titleOverride": "Bloomingvillen jalusta lempikasville",
+    "textOverride": "Nosta saajan komein huonekasvi omalle paikalleen. Harmaa jalusta sopii kasviharrastajalle, jolla ruukkuja on jo enemmän kuin ikkunalautaa.",
+    "noteOverride": "Mitat 38 × 18 cm. Kasvi ja ruukku hankitaan erikseen.",
+    "price": 39.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "plant-stand",
+    "image": "https://www.nordicnest.fi/assets/blobs/bloomingville-fatin-jalusta-harmaa-38x18-cm/672691-01_01_ProductImageMain-2c08d6d398.png?preset=medium&dpr=2",
+    "imageAlt": "Harmaa Bloomingville Fatin -jalusta"
   },
   "puutarha-4": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3386774&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/Gardena-Secateurs-PremiumCut-Fresh-Wood-Bypass-Cut-22-mm-cutting-diameter/3386774",
@@ -177,21 +210,37 @@ const ideaAffiliateLinks = {
     "productTitle": "Wozinsky Waist Bag Running Belt Black (WRBBK1)"
   },
   "liikunta-2": {
-    "noteOverride": "Linkitetty Contigo Ashland -pullo on 720 ml:n Macaroon-versio.",
-    "textOverride": "Contigon juomapullo kulkee mukana treeneissä. Se on käytännöllinen pieni muistaminen treenikaverille, joka on toivonut uutta pulloa.",
-    "titleOverride": "Contigo Ashland -juomapullo, 720 ml",
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3243724&fid=2143&url=https://www.proshop.fi/Keittioetarvikkeet/Contigo-Ashland-tritan-renew-Macaroon-720ml/3243724",
-    "label": "Juomapullo: Contigo Ashland 720 ml — Proshop",
-    "shop": "Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://on.padelxpert.fi/t/t?a=1883992360&as=2135692721&t=2&tk=1&cupa_sku=2257160000&fid=2134&epi=lahjavalitsin&epi2=liikunta-2&url=https://padelxpert.fi/tuote/adidas-racket-bag-control-black-2026/",
+    "label": "Katso tuote – PadelXpert",
+    "shop": "PadelXpert",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "3243724",
-    "price": 18.42,
-    "image": "https://www.proshop.fi/Images/600x800/3243724_e114db65adac.jpg",
-    "productTitle": "Contigo Ashland tritan renew Macaroon 720ml",
-    "modeOverride": null
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://padelxpert.fi/tuote/adidas-racket-bag-control-black-2026/",
+    "sourceSKU": "2257160000",
+    "sourceFeedId": 2134,
+    "productTitle": "Adidas Racket Bag Control Black 2026",
+    "titleOverride": "Adidaksen mailalaukku padeliin",
+    "textOverride": "Jos saajan padelmaila kulkee vielä tavallisessa repussa, anna sille oma laukku. Musta Adidas Control on kompakti varustelaukku kentälle.",
+    "noteOverride": "Maila ja pallot hankitaan erikseen.",
+    "price": 55,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini"
+    ],
+    "giftFamily": "padel-racket-bag",
+    "image": "https://plytix-files.com/api/v1.1/file/public_files/pim/assets/c1/1a/e7/60/60e71ac1f8a7ff18c8c368f3/images/ea/bc/42/69/6942bcea7c8e137fa2153027/Adidas%20Racket%20Bag%20Control%20Black%202026%20Padeltaske.jpg",
+    "imageAlt": "Musta Adidas Racket Bag Control 2026 -padellaukku"
   },
   "liikunta-4": {
     "textOverride": "Trigger Point MB1 -hierontapallo sopii lahjaksi saajalle, joka on toivonut omaa hierontavälinettä. Varmista toive etukäteen, sillä väline on henkilökohtainen valinta.",
@@ -415,19 +464,38 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3080841"
   },
   "lemmikit-4": {
-    "textOverride": "Trixie Poker Box 1 -aktivointipeli tuo koirakotiin yhteistä puuhattavaa. Kysy omistajalta, sopiiko pulmapeli hänen koiransa leikkitapaan.",
-    "titleOverride": "Trixie Poker Box 1 -aktivointipeli koiralle",
-    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3043583&fid=2143&url=https://www.proshop.fi/Koirat/Trixie-Dog-Activity-Poker-Box-1-strategy-game-31-31-cm/3043583",
-    "label": "Aktivointilelu: Trixie Poker Box 1 — Proshop",
-    "shop": "Proshop",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=19426&fid=413&epi=lahjavalitsin&epi2=lemmikit-4&url=https://www.coolstuff.fi/lelut-pelit/pelit/seurapelit/dogsaster-peli-pid-19426",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "3043583",
-    "price": 17.4,
-    "image": "https://www.proshop.fi/Images/600x800/3043583_aa079de17293.jpg",
-    "productTitle": "Trixie Dog Activity Poker Box 1 strategy game 31 × 31 cm"
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/lelut-pelit/pelit/seurapelit/dogsaster-peli-pid-19426",
+    "sourceSKU": "19426",
+    "sourceFeedId": 413,
+    "productTitle": "Dogsaster-peli",
+    "titleOverride": "Dogsaster-peli koiraihmisille",
+    "textOverride": "Pinoa pienet koirat päällekkäin ja koeta olla se, jonka vuorolla torni ei kaadu. Peli sopii lahjaksi koiraihmiselle ja peliseuraksi koko perheelle.",
+    "noteOverride": "Peli on ihmisille. Pidä pienet pelinappulat lemmikin ulottumattomissa.",
+    "price": 15.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "animal-stacking-game",
+    "image": "https://cdn.coolstuff.com/pub_images/large/19426_01.jpg?timestamp=1664805154",
+    "imageAlt": "Dogsaster-pelin pienet koirahahmot ja pelipakkaus"
   },
   "lemmikit-6": {
     "noteOverride": "Pedin tallennettu koko on 74 × 70 × 32 cm. Sovi sopivuus lemmikin omistajan kanssa.",
@@ -684,21 +752,37 @@ const ideaAffiliateLinks = {
     "sourceSKU": "57013948023171"
   },
   "koti-1": {
-    "noteOverride": "Valitse keittiötekstiili saajan kodin värien ja tyylin mukaan.",
-    "textOverride": "Kaksi Annukka-keittiöpyyhettä pieneksi tuliaiseksi ruoanlaiton ystävälle. Mukaan voi kirjoittaa kiitoksen yhteisestä illallisesta.",
-    "titleOverride": "Finlayson Annukka -keittiöpyyhkeet, 2 kpl",
-    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=62837918794115&fid=1071&url=https://www.finlayson.fi/products/annukka-keittiopyyhe-2-kpl-1",
-    "label": "Katso keittiöpyyhkeet – Finlayson",
-    "shop": "Finlayson",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://do.nordicnest.fi/t/t?a=1719750621&as=2135692721&t=2&tk=1&cupa_sku=645323-01&fid=1133&epi=lahjavalitsin&epi2=koti-1&url=https://www.nordicnest.fi/tuotemerkit/hay/column-candleholder-kynttilalyhty-l-128-cm/?variantId=645323-01",
+    "label": "Katso tuote – Nordic Nest",
+    "shop": "Nordic Nest",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
-    "sourceSKU": "62837918794115",
-    "price": 11.48,
-    "image": "/tuote-finlayson-annukka-pyyhe.webp",
-    "imageAlt": "Punainen Finlayson Annukka -keittiöpyyhe ripustettuna",
-    "productTitle": "Finlayson Annukka keittiöpyyhe 2 kpl"
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.nordicnest.fi/tuotemerkit/hay/column-candleholder-kynttilalyhty-l-128-cm/?variantId=645323-01",
+    "sourceSKU": "645323-01",
+    "sourceFeedId": 1133,
+    "productTitle": "HAY Column Candleholder kynttilälyhty L 12,8 cm Bordeaux",
+    "titleOverride": "Viininpunainen HAY-kynttilälyhty",
+    "textOverride": "Uuteen kotiin tai kiitokseksi illallisesta. Pieni viininpunainen lyhty mahtuu myös kapealle ikkunalaudalle.",
+    "noteOverride": "Lyhty on 12,8 cm korkea.",
+    "price": 21,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "candleholder",
+    "image": "https://www.nordicnest.fi/assets/blobs/hay-column-candleholder-kynttilalyhty-l-128-cm-bordeaux/645323-01_1_ProductImageMain-86e5667096.png?preset=medium&dpr=2",
+    "imageAlt": "HAY Column -kynttilälyhty viininpunaisena"
   },
   "koti-2": {
     "noteOverride": "Valitse muki saajan oman maun mukaan.",
@@ -2502,16 +2586,38 @@ const ideaAffiliateLinks = {
     "noteOverride": "Mittaa pisin uistin koukkuineen ja tarkista kiinteän lokeron koko. Rasia ei ole ilmoitettu vedenpitäväksi."
   },
   "retkeily-3": {
-    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fvarusteet%2Fruokailu-ja-astiat%2Fastiat%2F",
-    "label": "Valitse Visakuksa ja makkaratikku – Scandinavian Outdoor",
-    "shop": "Scandinavian Outdoor",
+    "replacesPlaceholder": true,
+    "modeOverride": null,
+    "network": "Adtraction",
+    "url": "https://do.younameit.fi/t/t?a=2057860461&as=2135692721&t=2&tk=1&cupa_sku=3342&fid=3303&epi=lahjavalitsin&epi2=retkeily-3&url=https://younameit.fi/tuote/kuksa-kaiverruksella",
+    "label": "Katso tuote – You Name It",
+    "shop": "You Name It",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026",
-    "noteOverride": "Esimerkkilahja koostuu Pahkataiteen Visakuksasta (49,90 €) ja Scandinavian Outdoorin makkaratikusta (7,90 €). Valitse molemmat tuotteet. Kuksa pestään käsin.",
+    "matchType": "exact",
     "priceScope": "whole-gift",
-    "price": 57.8
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://younameit.fi/tuote/kuksa-kaiverruksella",
+    "sourceSKU": "3342",
+    "sourceFeedId": 3303,
+    "productTitle": "Kuksa kaiverruksella, klassinen",
+    "titleOverride": "Kuksa saajan omalla nimellä",
+    "textOverride": "Kaiverruta kuksaan nimi, retkiporukan lempinimi tai tutun laavun nimi. Pakettiin voi sujauttaa kartan ensiretkelle.",
+    "noteOverride": "Valitse kaiverrusteksti tuotesivulla.",
+    "price": 39.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "camping-cup-kit",
+    "image": "https://younameit.fi/wp-content/uploads/2022/06/nimi-vaalea-kuksa-1.png",
+    "imageAlt": "Vaalea puukuksa, jonka kyljessä näkyy nimikaiverrus"
   },
   "vaatteet-lisa-0": {
     "url": "https://in.partioaitta.fi/t/t?a=1465938056&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.partioaitta.fi%2Fpatagonia-korjaustarvike-unisex-worn-wear-field-repair-kit-black-3005456%2F",
@@ -7742,6 +7848,172 @@ const ideaAffiliateLinks = {
       "korut",
       "askartelu"
     ]
+  },
+  "kauneus-luomivaripuikot": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://go.kicks.fi/t/t?a=1487385865&as=2135692721&t=2&tk=1&cupa_sku=1040838&fid=449&epi=lahjavalitsin&epi2=kauneus-luomivaripuikot&url=https://www.kicks.fi/laura-mercier-a-taste-of-caviar-mini-caviar-stick-trio-gift-set",
+    "label": "Katso tuote – KICKS",
+    "shop": "KICKS",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.kicks.fi/laura-mercier-a-taste-of-caviar-mini-caviar-stick-trio-gift-set",
+    "sourceSKU": "1040838",
+    "sourceFeedId": 449,
+    "productTitle": "A Taste of Caviar Mini Caviar Stick Trio Gift Set 60 ml",
+    "titleOverride": "Laura Mercierin kolmen luomivärin lahjapakkaus",
+    "textOverride": "Kolme minikokoista luomiväripuikkoa saajalle, joka tykkää kokeilla meikkejä. Puikot on helppo ottaa mukaan myös reissuun.",
+    "noteOverride": "Sävyt näet tuotesivulta.",
+    "price": 42,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini"
+    ],
+    "giftFamily": "eyeshadow-stick-set",
+    "image": "https://images.matas.dk/trs/w890/encode/194250125092_20261104180106.jpg",
+    "imageAlt": "Laura Mercierin lahjapakkaus ja kolme luomiväripuikkoa"
+  },
+  "koti-cornhole": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=17851&fid=413&epi=lahjavalitsin&epi2=koti-cornhole&url=https://www.coolstuff.fi/lelut-pelit/lelut/ulkolelut/spralla-kannettava-cornhole-peli-pid-17851",
+    "label": "Katso tuote – Coolstuff",
+    "shop": "Coolstuff",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.coolstuff.fi/lelut-pelit/lelut/ulkolelut/spralla-kannettava-cornhole-peli-pid-17851",
+    "sourceSKU": "17851",
+    "sourceFeedId": 413,
+    "productTitle": "Kannettava Cornhole-Peli - Spralla",
+    "titleOverride": "Kannettava Cornhole mökkipihalle",
+    "textOverride": "Jaa porukka joukkueisiin ja heittäkää hernepusseja kohti maalilautaa. Pelin voi ottaa mukaan mökiltä rannalle tai puistoon.",
+    "noteOverride": "Anna lahjaksi yhdessä pelattavaksi.",
+    "price": 28.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "lapsi",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "cornhole-game",
+    "image": "https://cdn.coolstuff.com/pub_images/large/17851_011.jpg?timestamp=1630322909",
+    "imageAlt": "Kannettava Spralla Cornhole -heittopeli pusseineen",
+    "alsoIn": [
+      "puutarha",
+      "liikunta"
+    ]
+  },
+  "kalastus-syottivene": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3474534&fid=2143&epi=lahjavalitsin&epi2=kalastus-syottivene&url=https://www.proshop.fi/Kauko-ohjattavat/Flytec-V803-5200mAh-bait-boat/3474534",
+    "label": "Katso tuote – Proshop",
+    "shop": "Proshop",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.proshop.fi/Kauko-ohjattavat/Flytec-V803-5200mAh-bait-boat/3474534",
+    "sourceSKU": "3474534",
+    "sourceFeedId": 2143,
+    "productTitle": "Flytec V803 5200mAh bait boat",
+    "titleOverride": "Kauko-ohjattava syöttivene karppikalastajalle",
+    "textOverride": "Flytec V803 kuljettaa syötit ennalta valittuun paikkaan. Neljää syöttilokeroa ohjataan erikseen, joten samalla ajolla voi kokeilla useaa kohtaa.",
+    "noteOverride": "Erikoisvaruste karppikalastajalle, joka käyttää syöttivenettä omilla kalavesillään.",
+    "price": 115.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi"
+    ],
+    "giftFamily": "bait-boat",
+    "image": "https://www.proshop.fi/Images/600x800/3474534_a567082ffd01.jpg",
+    "imageAlt": "Flytec V803 -syöttivene kauko-ohjaimineen"
+  },
+  "korut-sushi-kello": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.kulta-center.com/t/t?a=1498456317&as=2135692721&t=2&tk=1&cupa_sku=DW-5600SSH-4ER&fid=541&epi=lahjavalitsin&epi2=korut-sushi-kello&url=https://www.kulta-center.com/fi/casio-g-shock-limited-edition-sushi-series-rannekello-dw-5600ssh-4",
+    "label": "Katso tuote – Kulta-Center",
+    "shop": "Kulta-Center",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://www.kulta-center.com/fi/casio-g-shock-limited-edition-sushi-series-rannekello-dw-5600ssh-4",
+    "sourceSKU": "DW-5600SSH-4ER",
+    "sourceFeedId": 541,
+    "productTitle": "Casio G-SHOCK Limited Edition Sushi Series Rannekello DW-5600SSH-4",
+    "titleOverride": "Sushiteemainen Casio G-Shock",
+    "textOverride": "Kello saajalle, jonka synttäri-illallinen alkaa aina sushilistasta. Tässä G-Shockin mallissa japanilainen ruokakulttuuri näkyy kellon yksityiskohdissa.",
+    "noteOverride": "Tarkista kellon mitat, jos saaja käyttää yleensä siroja kelloja.",
+    "price": 159,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini"
+    ],
+    "giftFamily": "wristwatch",
+    "image": "https://www.kulta-center.com/media/catalog/product/t/u/tuotekuva_-_2026-11-04t090838.972.jpg",
+    "imageAlt": "Casio G-Shock Sushi Series -rannekello, malli DW-5600SSH-4"
+  },
+  "pelaaminen-anime-hahmo": {
+    "addToFinder": true,
+    "network": "TradeTracker",
+    "url": "https://deals.yvolve.fi/c?c=38019&m=2322425&a=525413&r=valitsin-pelaaminen-anime-hahmo&u=https%3A%2F%2Fyvolve.fi%2Fproducts%2Fdemon-slayer-tanjiro-kamado-nendoroid-figur%3Futm_source%3Dtradetracker%26utm_medium%3Ddata_feed%26utm_campaign%3Dtradetracker",
+    "guideHref": "https://deals.yvolve.fi/c?c=38019&m=2322425&a=525413&r=opas-lahja-teinipojalle&u=https%3A%2F%2Fyvolve.fi%2Fproducts%2Fdemon-slayer-tanjiro-kamado-nendoroid-figur%3Futm_source%3Dtradetracker%26utm_medium%3Ddata_feed%26utm_campaign%3Dtradetracker",
+    "label": "Katso Tanjiro-keräilyhahmo – Yvolve",
+    "shop": "yvolve",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "15.12.2026",
+    "sourceUrl": "https://yvolve.fi/products/demon-slayer-tanjiro-kamado-nendoroid-figur?utm_source=tradetracker&utm_medium=data_feed&utm_campaign=tradetracker",
+    "sourceSKU": "DMS-0078",
+    "titleOverride": "Tanjiro Kamado -keräilyhahmo",
+    "textOverride": "Demon Slayer -fanin hyllylle pienikokoinen Tanjiro. Nendoroid-hahmon asentoa voi vaihtaa ja sen voi laittaa esille mangaosaston viereen.",
+    "noteOverride": "Keräilyhahmo. Tarkista pakkauksen ikäsuositus.",
+    "price": 32.99,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "teini",
+      "ystava",
+      "kumppani"
+    ],
+    "preferredRecipients": [
+      "teini"
+    ],
+    "giftFamily": "anime-collectible-figure",
+    "image": "https://cdn.shopify.com/s/files/1/0606/3679/0836/products/x-gsc12734.jpg?v=1690533028",
+    "imageAlt": "Demon Slayerin Tanjiro Kamado Nendoroid -keräilyhahmona"
   }
 };
 
