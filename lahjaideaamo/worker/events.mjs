@@ -63,6 +63,7 @@ export function validEvent(event) {
     if (key in event && (!Number.isInteger(event[key]) || event[key] < 0 || event[key] > 1000)) return false;
   }
   if ('today' in event && typeof event.today !== 'boolean') return false;
+  if (event.placement === 'quick-picks' && event.page.startsWith('/blog/')) return false;
   if (teenPlacements.has(event.placement) && (event.page !== '/lahja-teinille/' || event.surface !== 'guide')) return false;
   if (event.placement === 'favorite-compare' && (event.page !== '/' || event.surface !== 'favorites')) return false;
   if (event.name === 'favorite_compare') {

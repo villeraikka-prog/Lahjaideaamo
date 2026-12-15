@@ -167,11 +167,11 @@ const nextSteps = new Map([
   ]],
   ['keikkalippu-lahjaksi', [
     ['/musiikinystavalle/', 'Muut lahjat musiikinystävälle'],
-    ['/tulostettava-lahjakortti/?pohja=hetki#voucher-editor', 'Kirjoita oma lahjakortti keikkailtaan']
+    ['/tulostettava-lahjakortti/?pohja=elamys#voucher-editor', 'Tee keikkakutsu elämyslipulle']
   ]],
   ['yhteislahjan-jarjestaminen', [
     ['/yhteislahjalaskuri/', 'Laske yhteislahjan osuudet'],
-    ['/tulostettava-lahjakortti/#voucher-editor', 'Kirjoita kortti yhteiselle lahjalle']
+    ['/tulostettava-lahjakortti/?pohja=klassinen#voucher-editor', 'Täytä yhteislahjan kortti']
   ]],
   ['kutsussa-ei-lahjoja', [
     ['/blog/50-v-kortti/#mita-50-vuotiskorttiin-kirjoitetaan', 'Muotoile henkilökohtainen onnittelu'],
@@ -179,7 +179,7 @@ const nextSteps = new Map([
   ]],
   ['koti-ilta-lahjaksi', [
     ['/lahja-kahdelle/', 'Lisää lahjaideoita kahdelle'],
-    ['/tulostettava-lahjakortti/?pohja=hetki#voucher-editor', 'Tee kutsu yhteiseen iltaan']
+    ['/tulostettava-lahjakortti/?pohja=kahdelle#voucher-editor', 'Tee kutsu kahdelle']
   ]],
   ['hauska-rahalahja', [
     ['/yhteislahjalaskuri/', 'Laske rahalahjan osuudet'],
@@ -202,7 +202,7 @@ const nextSteps = new Map([
     ['/viime-hetken-lahja/#tanaan', 'Lahja, jonka voit antaa tänään']
   ]],
   ['syntymapaiva-ystavalle-kympilla', [
-    ['/tulostettava-lahjakortti/?pohja=syntymapaiva#voucher-editor', 'Tee kutsu syntymäpäiväiltaan'],
+    ['/tulostettava-lahjakortti/?pohja=illallinen#voucher-editor', 'Tee kutsu kotibistroon'],
     ['/lahja-alle-20-euroa/', 'Lisää lahjaideoita alle 20 eurolla']
   ]],
   ['mita-vieda-kylaan-kukkien-sijaan', [

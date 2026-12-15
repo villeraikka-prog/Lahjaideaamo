@@ -308,6 +308,9 @@
   const outputControls = document.querySelector('.voucher-output-controls');
   if (outputControls) outputControls.hidden = false;
   document.querySelector('#voucher-edit-link').hidden = false;
-  if (location.hash === '#voucher-editor' && (selectedGift || textId !== null)) editor.focus();
+  if (location.hash === '#voucher-editor') {
+    editor.focus({preventScroll: true});
+    editor.scrollIntoView?.({block: 'start'});
+  }
   if (document.fonts) document.fonts.ready.then(updatePreview).catch(() => {});
 })();

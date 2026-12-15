@@ -438,3 +438,10 @@ test('a renderer failure leaves native print available and does not report an ex
   assert.equal(page.printCalls(), 1);
   assert.equal(page.measurements.length, 0);
 });
+
+test('guide links combine a template and a ready-made message', () => {
+  const { elements } = voucherPage('?pohja=lapset&malli=retki', { hash: '#voucher-editor' });
+  assert.equal(elements['voucher-paper-art'].src, 'pohja-lapset.svg');
+  assert.ok(elements['voucher-message'].value);
+  assert.equal(elements['voucher-message'].value, voucherPage('?malli=retki').elements['voucher-message'].value);
+});
