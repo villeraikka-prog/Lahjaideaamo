@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getElementsByTagName } from 'domutils';
+import { getElementsByTagName, findAll } from 'domutils';
 import { parseDocument } from 'htmlparser2';
 import { readDeliveries } from '../lib/blog-deliveries.mjs';
 import { prepareArticle } from '../lib/blog-article.mjs';
@@ -24,7 +24,7 @@ import { guideModificationDates, fillGuideMetadata } from './guide-metadata.mjs'
 import { markShopLinks, writeEventCatalog } from './event-catalog.mjs';
 import { fillResponsiveImages } from './responsive-images.mjs';
 import finderTitles from '../app.js';
-import { guideFavoriteIdeas, fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
+import { prepareGuideFavorites, guideFavoriteIdeas, fillGuideFavorites, favoriteAssets, writeGuideFavoritesCatalog } from './guide-favorites.mjs';
 import cardTexts from '../card-texts.js';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
@@ -84,6 +84,7 @@ if (relative(root, output) !== join('dist', 'site') || await realpath(output) !=
 await rm(output, { recursive: true });
 await mkdir(output, { recursive: true });
 
+prepareGuideFavorites(guides.map(guideSelection).filter(Boolean).flatMap(group => group.picks));
 await writeGuideFavoritesCatalog(root);
 const rootFiles = await readdir(root, { withFileTypes: true });
 await Promise.all([
@@ -148,6 +149,7 @@ if (cloudflare) {
 }
 // Every page shares the visual system; tool pages also receive the navigation assets.
 {
+  const anchors = new Map(), references = [];
   const stack = [output];
   while (stack.length) {
     const dir = stack.pop();
@@ -191,9 +193,20 @@ if (cloudflare) {
         assets += '  <link rel="stylesheet" href="/ostos.css">\n';
       }
       html = html.replace(/(<meta name="theme-color" content=")[^"]+("\s*\/?>)/, '$1#fafbf7$2');
+        const document = parseDocument(html).children;
+        anchors.set(route, new Set(findAll(node => Boolean(node.attribs.id), document).map(node => node.attribs.id).filter(Boolean)));
+        for (const node of getElementsByTagName('a', document)) {
+          const href = node.attribs.href;
+          if (!href?.includes('#')) continue;
+          const url = new URL(href, new URL(route, origin));
+          if (url.origin === origin.origin && url.hash) references.push([route, url.pathname, decodeURIComponent(url.hash.slice(1))]);
+        }
         await writeFile(path, fillResponsiveImages(html.replace('</head>', assets + '</head>')));
       }
     }
+  }
+  for (const [from, to, id] of references) {
+    if (anchors.has(to) && !anchors.get(to).has(id)) throw Error('Broken anchor ' + from + ' -> ' + to + '#' + id);
   }
 }
 await writeEventCatalog(root, shopPages);

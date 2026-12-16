@@ -42,6 +42,8 @@ export function comparison(slug, selection) {
         <select name="toimitus"><option value="">Kaikki tavat</option><option value="tanaan">Tänään</option><option value="itselle">Minulle</option><option value="saajalle">Suoraan saajalle</option><option value="tulosta">Tulostettava</option></select>
       </label>
       <div class="compare-result"><output aria-live="polite" aria-atomic="true"></output><button type="reset">Tyhjennä rajaukset</button></div>
+      <div class="compare-share"><button type="button">Kopioi vertailulinkki</button>
+        <span role="status"></span><input aria-label="Vertailulinkki" readonly hidden></div>
       <small>Budjetti perustuu halvimpaan esillä olevaan vaihtoehtoon. Valitse ”Tänään”, jos haluat nähdä vain heti maksun jälkeen lähetettävät kortit.</small>
     </form>
     <p class="compare-empty" hidden>Yksikään näistä kuudesta lahjasta ei täytä kaikkia ehtoja. Poista jokin rajaus tai <a href="#vertailu">katso muut toimitustavat</a>.</p>

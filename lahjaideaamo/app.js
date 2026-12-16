@@ -1880,7 +1880,9 @@
       const media = cardMedia(idea);
       const occasion = idea.mode === 'Sähköinen' ? (idea.deliveryLabel || 'Tarkista sähköinen toimitus') : idea.mode;
       const kind = ideaKind(idea);
-      const label = [media.brand, kind === 'Tuote' && media.brand ? '' : kind, today && occasion].filter(Boolean).join(' · ');
+      const label = [media.brand, kind === 'Tuote' && media.brand ? '' : kind].filter(Boolean).join(' · ');
+      const delivery = today && occasion ? '<span class="delivery-tag">' +
+        (occasion === 'Kutsu tänään' ? 'Anna kutsuna' : occasion === 'Itse tehty' ? 'Tee itse' : occasion) + '</span>' : '';
       const isLead = index === 0 && hasCategory && targeted.length > 1;
       const topic = catalog[idea.id.split('-')[0]];
       const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && isChildPick(idea));
@@ -1892,7 +1894,7 @@
           (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3>' +
           '<span class="card-price">' + idea.price + '</span>' +
-          '<p class="result-label">' + label + '</p></div>' + media.html +
+          '<p class="result-label">' + label + delivery + '</p></div>' + media.html +
         '<div class="result-story">' +
           (isSurprise && hasCategory && topic ? '<p class="surprise-source">Poiminta ' + topic.audience + '</p>' : '') +
           '<p>' + idea.text + '</p></div>' +

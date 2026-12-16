@@ -147,3 +147,28 @@
 @media screen and (min-width:721px) and (max-width:980px) {
   .guide-main .guide-selection-grid .guide-selection-shop a { min-height:78px; }
 }
+
+@media screen and (min-width:721px) {
+  .guide-main .guide-selection-shop small { line-height:1.5; min-height:1.5em; }
+  .guide-main .guide-selection-copy > .guide-favorite-control { margin-top:8px; }
+}
+@media screen and (max-width:720px) {
+  .guide-selection-shop small:empty { display:none; }
+}
+
+.gift-filters .compare-share { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:.875rem; }
+.gift-filters .compare-share button { min-height:44px; border:1px solid #c8cfe1; border-radius:10px; background:white; padding:8px 14px; color:#2939b8; font:inherit; font-weight:700; cursor:pointer; }
+.compare-share input { min-width:0; max-width:100%; flex:1 1 100%; }
+.guide-main .guide-selection-image { overflow:hidden; }
+.guide-selection-image img[src="/gift-placeholder-kirjat-lisa-5.jpg"] { scale:1.95; }
+.guide-selection-image img[src="/lahja-kahvi-kaakaotikut.webp"] { scale:1.4; }
+.guide-selection-image img[src="/gift-placeholder-yleinen-1-7.jpg"] { scale:1.4; }
+.guide-selection-image img[src="/gift-placeholder-kahvi-lisa-1.jpg"] { scale:1.4; }
+.guide-selection-image img[src="/gift-placeholder-kahvi-2.jpg"] { scale:1.3; }
+.guide-selection-image img[src="/tuote-tt-zelda.webp"] { scale:1.3; }
+.guide-selection-image img[src="/gift-placeholder-pelaaminen-3.jpg"] { scale:1.3; }
+.guide-selection-image img[src="/gift-placeholder-kahvi-kuppipaja.jpg"] { scale:1.2; }
+.guide-selection-image img[src="/gift-placeholder-yleinen-4-0.jpg"] { scale:1.2; }
+.guide-selection-image img[src="/gift-placeholder-kahvi-keramiikka.jpg"] { scale:1.2; }
+.guide-selection-image img[src="/tuote-tt-aksolotli.webp"] { scale:1.2; }
+.guide-selection-image img[src="/tuote-tt-chocobo.webp"] { scale:1.2; }

@@ -3,6 +3,7 @@ import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {parseDocument} from 'htmlparser2';
 import {getText} from 'domutils';
+import {taggedPartnerUrl} from './partner-offers.mjs';
 import offers from '../trade-gifts.js';
 import affiliateAdditions from '../idea-affiliate-links.js';
 
@@ -49,8 +50,35 @@ function validateIdentity(card, id, key, slug) {
 
 // A selection may represent a category or a different package. Only attach
 // a save button when the saved product and price are the exact same.
+const editorialIds = new Map();
 export function pickFavoriteId(pick) {
-  const id = config.mappings[pick.key] || pick.tradeId || pick.key;
+  return matchingId(pick) || editorialIds.get(pick.key);
+}
+
+// Do not conflate an editorial selection with a different package in the finder.
+export function prepareGuideFavorites(picks) {
+  for (const pick of picks) {
+    if (matchingId(pick) || editorialIds.has(pick.key)) continue;
+    const id = 'guide-pick-' + pick.key;
+    const card = /lahjakortti|antikvaari/.test(pick.key);
+    const price = pick.price || 'Tarkista hinta kaupasta';
+    const amount = Number(price.match(/\d+(?:,\d+)?/)?.[0]?.replace(',', '.'));
+    const service = card || pick.key === 'urheiluhieronta';
+    const category = ['retropaidat','kukkalahetys-valikoima'].includes(pick.key);
+    editorialIds.set(pick.key, id);
+    guideFavoriteIdeas.push({
+      id, title: pick.title, text: pick.text, image: pick.image, imageAlt: pick.imageAlt || pick.title,
+      imageCaption: pick.illustration ? 'Kuvituskuva' : 'Tuotekuva',
+      types: [card ? 'kortti' : service ? 'elamys' : 'esine'], price,
+      ...(Number.isFinite(amount) && !price.startsWith('alkaen') ? {maxPrice: amount} : {}),
+      link: {url: new URL(pick.originalHref).pathname === '/t/t' ? taggedPartnerUrl(pick.originalHref, 'suosikit', pick.key) : pick.originalHref, label: pick.label, shop: pick.shop, sponsored: true,
+        matchType: category ? 'category' : service ? 'service' : 'exact'}
+    });
+  }
+}
+
+function matchingId(pick) {
+  const id = config.mappings[pick.key] || pick.catalog || pick.tradeId || pick.key;
   const item = extraById.get(id) || affiliateAdditions[id] || byId.get(id);
   const link = item?.link || item;
   const href = link?.href || link?.url;

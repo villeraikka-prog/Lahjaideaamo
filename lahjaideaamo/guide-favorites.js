@@ -31,6 +31,7 @@
       const result = store.toggle(button.dataset.favoriteId);
       const status = button.closest('.guide-favorite-control').querySelector('.guide-favorite-status');
       for (const control of controls) control.querySelector('.guide-favorite-status').textContent = '';
+      button.toggleAttribute('data-storage-blocked', !result.canStore);
       const title = button.dataset.favoriteTitle;
       const countMessage = result.ids.length ? ' Listalla ' + result.ids.length + (result.ids.length === 1 ? ' lahja.' : ' lahjaa.') : ' Lista on nyt tyhjä.';
       status.textContent = result.saved

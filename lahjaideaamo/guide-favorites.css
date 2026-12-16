@@ -12,3 +12,9 @@
 .guide-main .guide-favorite-status { margin: 0; max-width: 65ch; color: var(--ink); font-size: .8125rem; line-height: 1.55; overflow-wrap: anywhere; }
 .guide-main .guide-favorite-status:empty { display: none; }
 @media print { .guide-favorite-control { display: none; } }
+
+/* The button already conveys the saved state. Announce it without moving the card. */
+.guide-selection-card .guide-save-idea[aria-pressed] { min-width:138px; }
+.guide-selection-card .guide-save-idea:not([data-storage-blocked]) + .guide-favorite-status:not(:empty) {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}

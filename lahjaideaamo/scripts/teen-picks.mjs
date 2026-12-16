@@ -73,7 +73,7 @@ export function teenSelection(slug, picks, resolve, parsePrice) {
   if (ordered.some(item => !item)) throw Error('Missing teen default');
   const controls = `<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>
     <form class="teen-picker" hidden aria-labelledby="lahjaehdotukset">
-      <fieldset><legend>Ikä</legend><div class="teen-years">${[13,14,15,16,17].map(n =>
+      <fieldset><legend>Rajaa lahjoja iän mukaan</legend><div class="teen-years">${[13,14,15,16,17].map(n =>
         '<label><input type="radio" name="age" value="' + n + '"><span>' + n + ' v</span></label>').join('')}</div></fieldset>
       <label>Kiinnostus<select name="topic">${Object.entries(topics).map(([key,label]) =>
         '<option value="' + key + '">' + label + '</option>').join('')}</select></label>

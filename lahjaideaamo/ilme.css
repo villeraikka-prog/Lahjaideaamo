@@ -536,7 +536,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 }
 
 /* Only scale known product photos with measured blank borders inside the clipped frame. */
-.home-page .result-card .card-photo--product[src="/tuote-tt-mikrofoni.webp"] { scale: 2; }
+.home-page .result-card .card-photo--product[src="/tuote-tt-mikrofoni.webp"] { padding:1px 1px 13px; }
 .home-page .result-card .card-photo--product[src="/tuote-tt-nu21.webp"] { scale: 2.4; }
 .home-page .result-card .card-photo--product[src="/gift-placeholder-kirjat-lisa-5.jpg"] { scale: 2.3; }
 .home-page .result-card .card-photo--product[src="/gift-placeholder-korut-sydan.webp"] { scale: 2.2; }
@@ -735,4 +735,10 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
     content: "";
     min-height: 42px;
   }
+}
+
+.result-label .delivery-tag {
+  display:table; max-width:100%; margin-top:4px; padding:3px 8px; border-radius:8px;
+  background:#e4f2e9; color:#20483a; font-weight:700; font-size:.8125rem; line-height:1.35;
+  white-space:normal; overflow-wrap:anywhere;
 }

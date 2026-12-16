@@ -639,3 +639,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
     .guide-main .partner-offer-grid .partner-offer-card a.guide-cta { min-height:82px; }
   }
 }
+
+.partner-offer-grid .offer-art .offer-benefit {
+  inset:12px auto auto 12px; padding:5px 10px; border-radius:8px;
+  color:#fff; background:#203f36; font:700 .8125rem/1.35 var(--sans);
+}

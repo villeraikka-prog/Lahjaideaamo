@@ -85,11 +85,17 @@ const listingArt = new Map([
   ['kahvikaveri-cfsale', 'kortti-kuppi']
 ]);
 
-function listingImage(id, image) {
+function listingImage(id, image, title) {
+  const discount = title.match(/(?:jopa )?−\d+ %/i)?.[0];
+  const benefit = discount ? discount.replace(/^jopa/, 'Jopa') :
+    title.includes('Päivän designlahja') ? 'Päivän tarjous' :
+    title.startsWith('Femina-vuositilaukseen') ? 'Kaupan päälle' :
+    title.startsWith('5 € alennusta') ? '−5 €' : '';
+  const tag = benefit ? '<span class="offer-benefit" aria-hidden="true">' + escape(benefit) + '</span>' : '';
   const local = /^\/[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g)$/.test(image?.src || '');
   const source = local ? image.src : '/' + (listingArt.get(id) || 'kortti-paketti') + '.webp';
   return '<div class="offer-art"><img src="' + escape(source) + '" loading="lazy" decoding="async" alt="' +
-    (local ? escape(image.alt || '') : '') + '">' + (local ? '' : '<span>Kuvituskuva</span>') + '</div>';
+    (local ? escape(image.alt || '') : '') + '">' + tag + (local ? '' : '<span>Kuvituskuva</span>') + '</div>';
 }
 
 function offerCard(offer, slug, {listing = false, photo = false} = {}) {
@@ -104,7 +110,7 @@ function offerCard(offer, slug, {listing = false, photo = false} = {}) {
   const copy = code ? `<div class="partner-code"><p>Tarjouskoodi <code>${escape(code)}</code></p><button type="button" data-copy-partner-code hidden>Kopioi koodi</button><span class="partner-code-feedback" role="status"></span></div>` : '';
   const labelText = code ? action : action + ' – ' + shop;
   const link = affiliateLink(trackingUrl, labelText, slug, id, photoTag ? '' : 'guide-cta');
-  const body = `${listing ? listingImage(id, image) : ''}${kind}${headline}<p>${escape(description)}</p>${copy}${time}
+  const body = `${listing ? listingImage(id, image, title) : ''}${kind}${headline}<p>${escape(description)}</p>${copy}${time}
     ${photoTag ? '<p class="guide-offer-action">' + link + '</p>' : link}`;
   return `<div${listing ? ' id="' + id + '"' : ''} class="${photoTag ? 'guide-shop-offer partner-offer-photo' : 'guide-campaign'} partner-offer-card" data-partner-offer="${id}" data-starts-at="${startsAt}" data-expires-at="${expiresAt}">
     ${photoTag ? photoTag + '<div>' + body + '</div>' : body}

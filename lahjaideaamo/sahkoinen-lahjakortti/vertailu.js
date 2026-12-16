@@ -6,12 +6,48 @@
   const empty = section.querySelector('.compare-empty');
   const fields = [...form.querySelectorAll('select')];
   if (!cards.length || !empty) return;
-  const params = new URLSearchParams(location.search);
-  for (const field of fields) {
-    const value = params.get(field.name);
-    if (value && [...field.options].some(o => o.value === value)) field.value = value;
+  const share = form.querySelector('.compare-share');
+  const status = share.querySelector('span');
+  const manual = share.querySelector('input');
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+      const value = params.get(field.name);
+      field.value = [...field.options].some(o => o.value === value) ? value : '';
+    }
+    update();
   }
+  function address(shared = false) {
+    const url = new URL(shared ? location.pathname : location.href, location.origin);
+    for (const field of fields) {
+      if (field.value) url.searchParams.set(field.name, field.value);
+      else url.searchParams.delete(field.name);
+    }
+    url.hash = 'vertaile';
+    return url.href;
+  }
+  function change() {
+    update();
+    const href = address();
+    if (href !== location.href) history.pushState(history.state, '', href);
+  }
+  share.querySelector('button').addEventListener('click', async () => {
+    const href = address(true);
+    try {
+      await navigator.clipboard.writeText(href);
+      status.textContent = 'Linkki kopioitu';
+    } catch {
+      manual.hidden = false;
+      manual.value = href;
+      manual.focus();
+      manual.select();
+      status.textContent = 'Kopioi valittu osoite';
+    }
+  });
+  window.addEventListener('popstate', restore);
   function update() {
+    manual.hidden = true;
+    status.textContent = '';
     let count = 0;
     for (const card of cards) {
       const match = fields.every(({name, value}) => {
@@ -24,17 +60,17 @@
     }
     empty.hidden = count > 0;
     form.querySelector('output').textContent = count === 1 ? '1 sopiva lahja' : count + ' sopivaa lahjaa';
-    form.querySelector('button').disabled = !fields.some(field => field.value);
+    form.querySelector('button[type=reset]').disabled = !fields.some(field => field.value);
   }
-  form.addEventListener('change', update);
+  form.addEventListener('change', change);
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('reset', event => {
     event.preventDefault();
     for (const field of fields) field.value = '';
-    update();
+    change();
     fields[0].focus({preventScroll:true});
   });
   form.hidden = false;
-  update();
+  restore();
   if (location.hash === '#vertaile') document.getElementById('vertaile').scrollIntoView();
 })();

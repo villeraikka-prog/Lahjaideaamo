@@ -757,3 +757,12 @@
 @media print {
   .guide-shortcuts, .guide-age-back { display: none; }
 }
+
+.age-reading summary, .hub-extra summary { color:var(--accent-deep,#2939b8); font-weight:700; cursor:pointer; padding:12px 0; }
+.hub-extra { margin:0 0 18px; }
+.guide-main .hub-topic-nav { margin-bottom:0; }
+@media (max-width:640px) {
+  .guide-main .hub-topic-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+  .guide-main .hub-topic-nav a {justify-content:center;min-height:44px;}
+  .guide-main .hub-topic-nav a:last-child {grid-column:1/-1;}
+}
