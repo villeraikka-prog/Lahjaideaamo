@@ -1,6 +1,12 @@
 [
   {
     "id": "elamyslahjat-joulukampanja",
+    "image": {
+      "src": "/tarjous-lasinpuhallus.webp",
+      "alt": "Hehkuvaa lasia muotoillaan Fiskarsin lasinpuhalluskurssilla.",
+      "width": 800,
+      "height": 400
+    },
     "shop": "Elämyslahjat",
     "label": "Kampanja",
     "title": "Elämyksiä joulun tarjoushinnoin",
@@ -13,6 +19,12 @@
   },
   {
     "id": "ruohonjuuri-juuri-kolme",
+    "image": {
+      "src": "/tarjous-juuri.webp",
+      "alt": "Juuri-sarjan kolme vartalokuorintaa.",
+      "width": 840,
+      "height": 420
+    },
     "shop": "Ruohonjuuri",
     "label": "Kampanja",
     "title": "Kolme Juuri-tuotetta −20 %",
@@ -25,6 +37,12 @@
   },
   {
     "id": "hemtex-joulutuotteet",
+    "image": {
+      "src": "/tarjous-hemtex.webp",
+      "alt": "Hemtexin vihreä Fun-joulumuki, jossa on punainen rusetti ja piparkakku-ukon muotoinen korva.",
+      "width": 800,
+      "height": 400
+    },
     "shop": "Hemtex",
     "label": "Kampanja",
     "title": "Joulutuotteita −50 %",
@@ -73,6 +91,12 @@
   },
   {
     "id": "kahvikaveri-caprisette-parallel",
+    "image": {
+      "src": "/tarjous-kahvit.webp",
+      "alt": "Caprisette- ja Parallel-kahveja KahviKaverin kampanjakuvassa.",
+      "width": 625,
+      "height": 375
+    },
     "shop": "KahviKaveri",
     "label": "Kampanja",
     "title": "Valitut Caprisette- ja Parallel-kahvit −50 %",
@@ -123,6 +147,12 @@
   },
   {
     "id": "femina-vuositilaus-tilauslahja",
+    "image": {
+      "src": "/tarjous-femina.webp",
+      "alt": "Aarikan Saana-olkalaukku ja Ratian vetoketjullinen lompakko.",
+      "width": 720,
+      "height": 360
+    },
     "shop": "Femina",
     "label": "Tilauslahja",
     "title": "Femina-vuositilaukseen laukku tai lompakko",
@@ -135,6 +165,12 @@
   },
   {
     "id": "kahvikaveri-jouluale",
+    "image": {
+      "src": "/tarjous-joulukahvi.webp",
+      "alt": "KahviKaverin joululahjavalikoiman kahvipakkauksia ja kuppi.",
+      "width": 626,
+      "height": 374
+    },
     "shop": "KahviKaveri",
     "label": "Kampanja",
     "title": "KahviKaverin joulualessa jopa −55 %",
