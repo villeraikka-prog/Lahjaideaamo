@@ -55,7 +55,7 @@ test('embroidery does not match books and a genuine book still does', () => {
   assert.match(bag, /src="\/kortti-laukku.webp"/);
   assert.doesNotMatch(bag, /kortti-kirjat/);
   const book = sandbox.render({id: 'kirjat-0', title: 'Kirja omalla omistuksella', types: ['esine']}).html;
-  assert.match(book, /kortti-kirjat/);
+  assert.match(book, /idea-pen\.svg/);
 });
 
 test('earring example is clearly distinguished from the linked exact product', () => {

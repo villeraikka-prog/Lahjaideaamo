@@ -1,6 +1,6 @@
 (() => {
   const priceRanges = [[0, 5], [7, 14], [16, 24], [25, 35], [38, 55], [58, 75], [76, 125], [126, 150], [151, 280], [281, 650]];
-  const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 50: 'Alle 50 €', 75: '36–75 €', 150: '76–150 €', 300: 'Yli 150 €'};
+  const budgetLabels = {15: 'Alle 15 €', 35: '15–35 €', 50: 'Alle 50 €', 75: '35,01–75 €', 150: '75,01–150 €', 300: 'Yli 150 €'};
   const maxBudgetLabels = Object.fromEntries([...Object.keys(budgetLabels), 20, 100].map(budget => [budget, 'Enintään ' + budget + ' €']));
   const budgetTiers = {15: 0, 35: 1, 75: 2, 150: 3, 300: 4};
   // Existing shared searches keep their original price bands. Campaign tags
@@ -998,7 +998,7 @@
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
   const forChildren = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
-  const unsuitableForChildren = new Set(['koti-1', 'retkeily-2', 'kauneus-0', 'kahvi-1']);
+  const unsuitableForChildren = new Set(['askartelu-clover', 'askartelu-lisa-2', 'lautapelit-miniatyyrit', 'koti-1', 'retkeily-2', 'kauneus-0', 'kahvi-1']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([
     ['pelaaminen-0', 'peli-ilta'], ['pelaaminen-lisa-0', 'peli-ilta'],
@@ -1040,7 +1040,14 @@
       const eligible = choices.filter(item => matchesBudget(item, {budget, budgetMode}));
       chosenCards.add(budgetMode === 'band' && budget === 300 ? eligible[0] : eligible.at(-1));
     }
+    const coffeeValue = [100, 50, 20].find(price => {
+      const card = ideasById.get(price === 20 ? 'kahvi-sahkoinen-kahvikortti' : 'kahvi-kaveri-' + price);
+      return card && matchesBudget(card, {budget, budgetMode});
+    });
     const matches = idea =>
+      (idea.giftFamily !== 'coffee-merchant-gift-card' || idea.budgetCeiling === coffeeValue) &&
+      (idea.id !== 'kauneus-kasvomaalaus' || recipient !== 'kumppani') &&
+      (idea.id !== 'retkeily-lisa-1' || !recipient || recipient === 'lapsi') &&
       (!idea.cardId || chosenCards.has(idea)) &&
       (idea.giftFamily !== 'named-soft-toy' || (recipient === 'lapsi' && idea.id === (preferFox ? 'koti-felix' : 'koti-fuzzy'))) &&
       (idea.giftFamily !== 'route-memory' || idea.id === (recipient === 'kumppani' ? 'liikunta-reittipalapeli' : 'liikunta-reittijuliste')) &&
@@ -1383,6 +1390,12 @@
 
   // Keep the closest price first. Prefer different gifts within the same
   // price range, then relax the presentation preferences before losing results.
+  const overlappingIdeas = new Map([
+    ['lautapelit-7', 'lautapelit-lisa-7'], ['kalastus-2', 'kalastus-ahven'],
+    ['lemmikit-kiipeilypuu', 'lemmikit-kissapuu'], ['liikunta-3', 'liikunta-boulderointi'],
+    ['ruoka-lisa-4', 'yleinen-2-6'], ['kauneus-6', 'kauneus-kampaus']
+  ]);
+  const conceptKey = idea => overlappingIdeas.get(idea.id) || idea.id;
   function openingIdeas(ordered, limit, today, preferElectronic = true, discovery = false) {
     const ready = idea => idea.mode === 'Sähköinen' && idea.quote;
     const pool = today && preferElectronic
@@ -1406,7 +1419,8 @@
           target = params.get('url') || params.get('u') ||
             (params.get('r')?.startsWith('https://') ? params.get('r') : target);
         }
-        if (pass < 3 && (families.has(family) || (target && targets.has(target)))) continue;
+        if (first.some(item => conceptKey(item) === conceptKey(idea)) || (target && targets.has(target))) continue;
+        if (pass < 3 && families.has(family)) continue;
         if (pass < 2 && image && images.has(image)) continue;
         if (!pass && discovery && topics.has(topic)) continue;
         first.push(idea);
@@ -1426,6 +1440,7 @@
     const families = new Set(mainIdeas.map(family));
     const merchants = mainIdeas.map(merchantKey).filter(Boolean);
     const candidates = ideas.filter(idea => score(idea) >= 3 && !families.has(family(idea)) &&
+      !mainIdeas.some(item => conceptKey(item) === conceptKey(idea) || (item.link && item.link.url === idea.link?.url)) &&
       (!today || !merchantKey(idea) || merchants.filter(shop => shop === merchantKey(idea)).length < 2));
     const stronger = candidates.filter(idea => score(idea) >= 4);
     const eligible = stronger.length ? stronger : candidates;
@@ -1696,6 +1711,56 @@
     'lemmikit-6': 'kortti-paketti'
   };
 
+  const ideaIllustrations = {
+    "retkeily-lisa-0": "map",
+    "retkeily-0": "lunch",
+    "kalastus-1": "lunch",
+    "liikunta-3": "climb",
+    "liikunta-boulderointi": "rock",
+    "liikunta-5": "massage",
+    "liikunta-7": "gym",
+    "musiikki-lisa-4": "mic",
+    "musiikki-premium-0": "gig",
+    "lautapelit-pelitapahtuma": "gig",
+    "kirjat-1": "bookmark",
+    "kirjat-lisa-2": "parcel",
+    "kirjat-lisa-4": "book",
+    "kirjat-0": "pen",
+    "kirjat-kirjamessut": "train",
+    "puutarha-kasvihuone": "glass",
+    "puutarha-kasvikaappi": "lamp",
+    "puutarha-0": "seed",
+    "puutarha-omenapuu": "tree",
+    "korut-kivihionta": "gem",
+    "pelaaminen-0": "game",
+    "pelaaminen-lisa-0": "trophy",
+    "lautapelit-lisa-0": "quiz",
+    "lautapelit-7": "tent",
+    "lautapelit-0": "dice",
+    "kahvi-teekutsut": "tea",
+    "kahvi-rooibos": "biscuit",
+    "kahvi-lisa-2": "beans",
+    "kahvi-teesalonki": "cake",
+    "ruoka-5": "pan",
+    "yleinen-1-6": "pan",
+    "vaatteet-painopaja": "shirt",
+    "kauneus-0": "candle",
+    "kauneus-5": "polish",
+    "kauneus-7": "bath",
+    "kauneus-spa": "hotel",
+    "elamykset-premium-0": "hotel",
+    "lemmikit-5": "camera",
+    "lemmikit-0": "bone",
+    "lemmikit-1": "tag",
+    "koti-lisa-2": "frame",
+    "askartelu-lisa-2": "thread",
+    "askartelu-5": "pot",
+    "askartelu-lisa-4": "print",
+    "askartelu-animaatio": "movie",
+    "askartelu-lisa-6": "flame",
+    "kalastus-2": "fish",
+    "ruoka-lisa-4": "cheese"
+  };
   function cardMedia(idea, linkImage = true) {
     const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
@@ -1717,7 +1782,8 @@
       .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     // Explicit catalogue images and older illustrations share the same delivery
     // data as guide images. Saved thumbnails request the smallest source as well.
-    const originalSrc = idea.image || illustration?.src || '/' + photo + '.webp';
+    const drawing = ideaIllustrations[idea.id];
+    const originalSrc = idea.image || illustration?.src || (drawing ? '/idea-' + drawing + '.svg' : '/' + photo + '.webp');
     const delivery = window.GIFT_IMAGE_VARIANTS?.[originalSrc];
     const sizes = !linkImage ? '66px' : productPhoto
       ? '(max-width: 600px) 96px, (max-width: 760px) calc((100vw - 56px) / 2 - 26px), (max-width: 1050px) calc((100vw - 104px) / 2 - 26px), (max-width: 1200px) calc((100vw - 128px) / 3 - 26px), (max-width: 1360px) calc((100vw - 146px) / 3 - 26px), 278px'
@@ -1768,27 +1834,26 @@
     window.LahjaEvents?.setFinderContext({...selection, budget_mode: budgetMode});
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
-    // Keep the curated low-budget picks. At higher caps, stable sorting makes
-    // the closest eligible prices come first and preserves curation for ties.
-    const higherMaximum = budgetMode === 'max' && budget >= 35;
-    const closestFirst = ideas => higherMaximum
+    // Cap searches use the closest eligible price, including the two lowest caps.
+    const byPrice = budgetMode === 'max';
+    const closestFirst = ideas => byPrice
       ? [...ideas].sort((a, b) => b.budgetCeiling - a.budgetCeiling) : ideas;
     const orderedTargeted = closestFirst(targeted);
-    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !higherMaximum);
+    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !byPrice);
     let alternatives;
     if (hasCategory) {
       alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);
     } else {
-      const discovered = discoveryOrder(other, higherMaximum ? 0 : rotation, recipient, budgetMode);
+      const discovered = discoveryOrder(other, byPrice ? 0 : rotation, recipient, budgetMode);
       alternatives = closestFirst(discovered);
       // The unfiltered 35-euro opening shows the range of gifts before a specific search.
       if (budgetMode === 'max' && budget === 35 && !recipient && !today && !type) {
         const starters = starterGiftIds.map(id => alternatives.find(idea => idea.id === id)).filter(Boolean);
         alternatives = [...starters, ...alternatives.filter(idea => !starters.includes(idea))];
       }
-      if (higherMaximum) alternatives = rotateIdeas(alternatives, rotation);
+      if (byPrice) alternatives = rotateIdeas(alternatives, rotation);
     }
-    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today, !higherMaximum, true);
+    const firstIdeas = hasCategory ? opening : openingIdeas(alternatives, categoryLimit + 1, today, !byPrice, true);
     const surprise = hasCategory
       ? (opening.length === categoryLimit ? alternatives[0] : undefined)
       : firstIdeas[categoryLimit];

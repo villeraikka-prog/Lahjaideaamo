@@ -510,6 +510,14 @@ const giftQualityMap = {
   "pelaaminen-tilan-mysteeri": { score: 4, family: "pelaaminen-tilan-mysteeri", concept: "pelaaminen-tilan-mysteeri" },
   "korut-lasihelmet": { score: 4, family: "jewelry-workshop", concept: "korut-lasihelmet" },
   "kirjat-kirjoitushetki": { score: 4, family: "kirjat-kirjoitushetki", concept: "kirjat-kirjoitushetki" },
+  "kahvi-kaveri-100": { score: 3, family: "coffee-merchant-gift-card", concept: "kahvi-kaveri-100" },
+  "kahvi-kaveri-50": { score: 3, family: "coffee-merchant-gift-card", concept: "kahvi-kaveri-50" },
+  "musiikki-kitarajaa": { score: 5, family: "musiikki-kitarajaa", concept: "musiikki-kitarajaa" },
+  "askartelu-salapoliisi": { score: 5, family: "askartelu-salapoliisi", concept: "askartelu-salapoliisi" },
+  "askartelu-mysteerikemia": { score: 5, family: "askartelu-mysteerikemia", concept: "askartelu-mysteerikemia" },
+  "kalastus-ensipeli": { score: 5, family: "kalastus-ensipeli", concept: "kalastus-ensipeli" },
+  "ruoka-beethoven": { score: 5, family: "ruoka-beethoven", concept: "ruoka-beethoven" },
+  "kauneus-sateenkaarikylpy": { score: 5, family: "kauneus-sateenkaarikylpy", concept: "kauneus-sateenkaarikylpy" },
 };
 
 const cardOffers = typeof module !== 'undefined' ? require('./idea-affiliate-links.js') :

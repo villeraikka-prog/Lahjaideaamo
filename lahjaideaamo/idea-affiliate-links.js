@@ -1137,10 +1137,10 @@ const ideaAffiliateLinks = {
     "checked": true
   },
   "kirjat-0": {
-    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2F",
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-0&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fsuosituksia-erilaisiin-lukutarpeisiin",
     "label": "Valitse kirja omistuksella annettavaksi – Finlandia Kirja",
     "matchType": "category",
-    "checkedOn": "9.12.2026",
+    "checkedOn": "16.12.2026",
     "shop": "Finlandia Kirja",
     "sponsored": true,
     "checked": true
@@ -1173,10 +1173,10 @@ const ideaAffiliateLinks = {
     "checked": true
   },
   "kirjat-lisa-2": {
-    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2F",
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-lisa-2&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fkaunokirjallisuus",
     "label": "Käytettyjä kirjoja yllätyspakettiin – Finlandia Kirja",
     "matchType": "category",
-    "checkedOn": "9.12.2026",
+    "checkedOn": "16.12.2026",
     "shop": "Finlandia Kirja",
     "sponsored": true,
     "checked": true
@@ -3020,13 +3020,13 @@ const ideaAffiliateLinks = {
     "noteOverride": "Pidä reitti sen mittaisena, että saaja lähtee mielellään mukaan. Voit käyttää kotona olevaa kahvia; linkki on kahvitarvikkeen hankintaan."
   },
   "kirjat-lisa-4": {
-    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1",
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657559&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-lisa-4&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fcatalogsearch%2Fresult%2F%3Fq%3Dkuvitettu",
     "label": "Etsi suosikkikirjan kuvitettu painos – Finlandia Kirja",
     "shop": "Finlandia Kirja",
     "sponsored": true,
     "checked": true,
     "matchType": "category",
-    "checkedOn": "9.12.2026",
+    "checkedOn": "16.12.2026",
     "noteOverride": "Valikoimassa on esimerkiksi kuvitettuja Harry Potter -painoksia. Etsi saajan suosikkiteos ja tarkista painos sekä kieli ennen ostoa."
   },
   "musiikki-4": {
@@ -3722,7 +3722,7 @@ const ideaAffiliateLinks = {
     }
   },
   "elamykset-3": {
-    "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop",
+    "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-3&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop%2Fcategory%2Fravintolapalvelut",
     "label": "Valitse brunssilahjakortti – Naantalin Kylpylä",
     "shop": "Naantalin Kylpylä",
     "programId": "1542329285",
@@ -3742,7 +3742,7 @@ const ideaAffiliateLinks = {
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026"
+    "checkedOn": "16.12.2026"
   },
   "kalastus-rantavirveli": {
     "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fonkivavat%2Fkalastussarja-18-m%3Fid%3D23926153",
@@ -7114,18 +7114,18 @@ const ideaAffiliateLinks = {
     "availability": "purchasable_gift_voucher"
   },
   "elamykset-lisa-2": {
-    "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop",
+    "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-lisa-2&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop%2Fcategory%2Fdayspa",
     "label": "Katso lahjakortti – Naantalin Kylpylä",
     "shop": "Naantalin Kylpylä",
     "network": "Adtraction",
     "programId": "1542329285",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
+    "checkedOn": "16.12.2026",
     "matchType": "service",
     "priceScope": "whole-gift",
     "replacesPlaceholder": true,
-    "sourceUrl": "https://lahjakortti.naantalispa.fi/shop",
+    "sourceUrl": "https://lahjakortti.naantalispa.fi/shop/category/dayspa",
     "productTitle": "Kolme tuntia kylpylässä kahdelle",
     "price": 70,
     "titleOverride": "Kolme tuntia kylpylässä kahdelle",
@@ -8955,6 +8955,242 @@ const ideaAffiliateLinks = {
 
 // Keep a single record per shop. Amount-specific IDs make saved and shared
 // suggestions independent of later searches. Only supported search amounts are needed.
+ideaAffiliateLinks['kahvi-kaveri-100'] = {
+  "addToFinder": true,
+  "url": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-kaveri-100&url=https%3A%2F%2Fwww.kahvikaveri.fi%2Fp%2Felektroninen-kahvikaverin-lahjakortti-100-e%2F",
+  "label": "Katso 100 € lahjakortti – KahviKaveri",
+  "shop": "KahviKaveri",
+  "sponsored": true,
+  "checked": true,
+  "matchType": "exact",
+  "checkedOn": "16.12.2026",
+  "sourceUrl": "https://www.kahvikaveri.fi/p/elektroninen-kahvikaverin-lahjakortti-100-e/",
+  "titleOverride": "KahviKaverin sähköinen lahjakortti, 100 €",
+  "textOverride": "Kokoa porukalla lahjakortti uutta kahvimyllyä varten. Saaja voi valita mallin omaan keittotapaansa sopivaksi.",
+  "noteOverride": "Tarkista lähetysaika kassalla. Kortti käy kuusi kuukautta.",
+  "price": 100,
+  "typesOverride": [
+    "kortti"
+  ],
+  "recipients": [
+    "kumppani",
+    "ystava",
+    "vanhempi",
+    "teini",
+    "tyokaveri"
+  ],
+  "preferredRecipients": [
+    "vanhempi",
+    "tyokaveri"
+  ],
+  "giftFamily": "coffee-merchant-gift-card",
+  "image": "/valitsin-kahvikaveri-100.webp",
+  "imageAlt": "KahviKaverin 100 euron lahjakortti",
+  "network": "Adtraction",
+  "reference": "kahvi-kaveri-100"
+};
+ideaAffiliateLinks['kahvi-kaveri-50'] = {
+  "addToFinder": true,
+  "url": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-kaveri-50&url=https%3A%2F%2Fwww.kahvikaveri.fi%2Fp%2Felektroninen-kahvikaverin-lahjakortti-50-e%2F",
+  "label": "Katso 50 € lahjakortti – KahviKaveri",
+  "shop": "KahviKaveri",
+  "sponsored": true,
+  "checked": true,
+  "matchType": "exact",
+  "checkedOn": "16.12.2026",
+  "sourceUrl": "https://www.kahvikaveri.fi/p/elektroninen-kahvikaverin-lahjakortti-50-e/",
+  "titleOverride": "KahviKaverin sähköinen lahjakortti, 50 €",
+  "textOverride": "Pyydä kahvin ystävää valitsemaan kaksi erilaista paahtoa. Sopikaa maistelupäivä ja kokeilkaa, erotatteko ne toisistaan ilman pakkauksia.",
+  "noteOverride": "Tarkista lähetysaika kassalla. Kortti käy kuusi kuukautta.",
+  "price": 50,
+  "typesOverride": [
+    "kortti"
+  ],
+  "recipients": [
+    "kumppani",
+    "ystava",
+    "vanhempi",
+    "teini",
+    "tyokaveri"
+  ],
+  "preferredRecipients": [
+    "vanhempi",
+    "tyokaveri"
+  ],
+  "giftFamily": "coffee-merchant-gift-card",
+  "image": "/valitsin-kahvikaveri-50.webp",
+  "imageAlt": "KahviKaverin 50 euron lahjakortti",
+  "network": "Adtraction",
+  "reference": "kahvi-kaveri-50"
+};
+Object.assign(ideaAffiliateLinks, {
+  "musiikki-kitarajaa": {
+    "addToFinder": true,
+    "network": "TradeTracker",
+    "sourceUrl": "https://www.mulletoi.com/product/28199/skebankepittajan-jaapalamuotti",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-musiikki&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28199%2Fskebankepittajan-jaapalamuotti",
+    "reference": "valitsin-musiikki",
+    "shop": "Mulletoi",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "16.12.2026",
+    "titleOverride": "Kolme kitaraa pakkaseen",
+    "textOverride": "Tee mehusta kitaranmuotoisia jäitä seuraaviin bänditreeneihin. Anna muotti sille, jonka soolo kestää pisimpään.",
+    "noteOverride": "Muotilla tekee kolme kitaraa kerralla.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "image": "/valitsin-kitarajaa.webp",
+    "imageAlt": "Skebankepittäjän Jääpalamuotti",
+    "matchType": "exact",
+    "label": "Katso tuote – Mulletoi",
+    "price": 9.9
+  },
+  "askartelu-salapoliisi": {
+    "addToFinder": true,
+    "network": "TradeTracker",
+    "sourceUrl": "https://www.lelufantti.com/product/28899/clementoni-salapoliisin-salkku",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=valitsin-askartelu&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28899%2Fclementoni-salapoliisin-salkku",
+    "reference": "valitsin-askartelu",
+    "shop": "Lelufantti",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "16.12.2026",
+    "titleOverride": "Salapoliisin salkku",
+    "textOverride": "Kuka vei viimeisen keksin? Jätä keittiöön vihjeitä ja anna pienen etsivän kerätä epäiltyjen sormenjäljet.",
+    "noteOverride": "Clementonin salkun ikäsuositus on 8 vuotta.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "image": "/valitsin-salapoliisi.webp",
+    "imageAlt": "Clementoni Salapoliisin Salkku",
+    "matchType": "exact",
+    "label": "Katso tuote – Lelufantti",
+    "price": 28.9
+  },
+  "askartelu-mysteerikemia": {
+    "addToFinder": true,
+    "network": "TradeTracker",
+    "sourceUrl": "https://www.lelufantti.com/product/28085/clementoni-mystery-chemistry-tiedesetti",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=valitsin-askartelu&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28085%2Fclementoni-mystery-chemistry-tiedesetti",
+    "reference": "valitsin-askartelu",
+    "shop": "Lelufantti",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "16.12.2026",
+    "titleOverride": "Mysteerilaboratorio keittiön pöydälle",
+    "textOverride": "Ratkaiskaa arvoitus koe kerrallaan. Anna lapsen johtaa tutkimusta ja ota itse laboratorion tiskivuoro.",
+    "noteOverride": "Clementoni Mystery Chemistry sopii yli 8-vuotiaille aikuisen kanssa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "image": "/valitsin-mysteerikemia.webp",
+    "imageAlt": "Clementoni Mystery Chemistry Tiedesetti",
+    "matchType": "exact",
+    "label": "Katso tuote – Lelufantti",
+    "price": 22.9
+  },
+  "kalastus-ensipeli": {
+    "addToFinder": true,
+    "network": "TradeTracker",
+    "sourceUrl": "https://www.mulletoi.com/product/23866/haba-ensipeli-kalastus",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-kalastus&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F23866%2Fhaba-ensipeli-kalastus",
+    "reference": "valitsin-kalastus",
+    "shop": "Mulletoi",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "16.12.2026",
+    "titleOverride": "Ensimmäinen kalaretki olohuoneessa",
+    "textOverride": "Levittäkää Haban kalapeli lattialle ja kokeilkaa, kuka saa ensimmäisen kalan ongittua. Tällä retkellä ei tarvitse kaivaa matoja.",
+    "noteOverride": "Pienelle lapselle yhteisiin pelihetkiin.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "image": "/valitsin-ensipeli.webp",
+    "imageAlt": "Haba Ensipeli Kalastus",
+    "matchType": "exact",
+    "label": "Katso tuote – Mulletoi",
+    "price": 25.9,
+    "alsoIn": [
+      "lautapelit"
+    ]
+  },
+  "ruoka-beethoven": {
+    "addToFinder": true,
+    "network": "TradeTracker",
+    "sourceUrl": "https://www.mulletoi.com/product/26112/beethoven---soiva-keittioajastin",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-ruoka&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F26112%2Fbeethoven---soiva-keittioajastin",
+    "reference": "valitsin-ruoka",
+    "shop": "Mulletoi",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "16.12.2026",
+    "titleOverride": "Beethoven vahtii uunia",
+    "textOverride": "Kun aika on täynnä, Beethoven ilmoittaa siitä sävelin. Anna ajastimen mukana lempikeksiesi resepti ja lupaa tulla koemaistajaksi.",
+    "noteOverride": "Soiva ajastin klassisen musiikin ystävälle.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ],
+    "image": "/valitsin-beethoven.webp",
+    "imageAlt": "Beethoven - Soiva Keittiöajastin",
+    "matchType": "exact",
+    "label": "Katso tuote – Mulletoi",
+    "price": 24.9,
+    "alsoIn": [
+      "musiikki"
+    ]
+  },
+  "kauneus-sateenkaarikylpy": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "sourceUrl": "https://www.partyking.fi/sateenkaarenvariset-kylpypommit-63419.html",
+    "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-sateenkaarikylpy&url=https%3A%2F%2Fwww.partyking.fi%2Fsateenkaarenvariset-kylpypommit-63419.html",
+    "reference": "kauneus-sateenkaarikylpy",
+    "shop": "Partyking",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "16.12.2026",
+    "titleOverride": "Kymmenen värikästä kylpypommia",
+    "textOverride": "Kirjoita pakettiin lupaus rauhallisesta kylpyillasta. Saaja valitsee värin, sinä hoidat illan kotityöt.",
+    "noteOverride": "Varmista, että saajalla on amme ja hän pitää hedelmäisistä tuoksuista.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi"
+    ],
+    "image": "/valitsin-sateenkaarikylpy.webp",
+    "imageAlt": "Sateenkaarenväriset Kylpypommit",
+    "matchType": "exact",
+    "label": "Katso tuote – Partyking",
+    "price": 12.9
+  }
+});
 const digitalGiftCards = [
   {
     "id": "kalastus-virtanen",
@@ -9111,6 +9347,192 @@ const digitalGiftCards = [
     ]
   }
 ];
+digitalGiftCards.push(...[
+  {
+    "id": "kauneus-kicks",
+    "shop": "KICKS",
+    "amounts": [
+      14,
+      15,
+      20,
+      35,
+      49,
+      50,
+      75,
+      100,
+      150,
+      151,
+      300
+    ],
+    "network": "Adtraction",
+    "url": "https://go.kicks.fi/t/t?a=1204771835&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-kicks&url=https%3A%2F%2Fwww.kicks.fi%2Fkicks-beauty-digitaalinen-lahjakortti-digitaalinen-lahjakortti",
+    "reference": "kauneus-kicks",
+    "sourceUrl": "https://www.kicks.fi/kicks-beauty-digitaalinen-lahjakortti-digitaalinen-lahjakortti",
+    "delivery": "Sähköinen kortti heti",
+    "title": "Oma sävy KICKSistä",
+    "text": "Lempisävyä on vaikea arvata. Anna lahjakortti ja lähde mukaan kokeilemaan värejä, jos hän kaipaa makutuomaria.",
+    "note": "Syötä summa kaupassa. Voit välittää kortin saajalle viestillä tai sähköpostilla.",
+    "image": "/valitsin-kicks.webp",
+    "alt": "KICKSin musta lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ]
+  },
+  {
+    "id": "lautapelit-mulletoi",
+    "shop": "Mulletoi",
+    "amounts": [
+      30
+    ],
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-lautapelit&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F30627%2Fmulletoicom-digitaalinen-lahjakortti-arvo-30-eur",
+    "sourceUrl": "https://www.mulletoi.com/product/30627/mulletoicom-digitaalinen-lahjakortti-arvo-30-eur",
+    "reference": "valitsin-lautapelit",
+    "delivery": "Heti kortti- tai verkkopankkimaksulla",
+    "title": "Uusi peli seuraavaan peli-iltaan",
+    "text": "Lähetä Mulletoin lahjakortti ja ehdota kahta peli-iltaa. Saaja valitsee pelin, sinä tuot naposteltavat.",
+    "note": "Koodi ja tulostettava kortti tulevat tilausvahvistuksessa. Laskulla toimitus voi viivästyä.",
+    "image": "/valitsin-mulletoi-30.webp",
+    "alt": "Mulletoin 30 euron lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "lautapelit-mulletoi",
+    "shop": "Mulletoi",
+    "amounts": [
+      50
+    ],
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-lautapelit&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27760%2Fmulletoicom-digitaalinen-lahjakortti-arvo-50-eur",
+    "sourceUrl": "https://www.mulletoi.com/product/27760/mulletoicom-digitaalinen-lahjakortti-arvo-50-eur",
+    "reference": "valitsin-lautapelit",
+    "delivery": "Heti kortti- tai verkkopankkimaksulla",
+    "title": "Peli-ilta porukan uusimmalla pelillä",
+    "text": "Lähetä Mulletoin lahjakortti ja ehdota kahta peli-iltaa. Saaja valitsee pelin, sinä tuot naposteltavat.",
+    "note": "Koodi ja tulostettava kortti tulevat tilausvahvistuksessa. Laskulla toimitus voi viivästyä.",
+    "image": "/valitsin-mulletoi-50.webp",
+    "alt": "Mulletoin 50 euron lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri",
+      "lapsi"
+    ]
+  },
+{
+    "id": "lautapelit-mulletoi",
+    "shop": "Mulletoi",
+    "amounts": [
+      100
+    ],
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-lautapelit&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27759%2Fmulletoicom-digitaalinen-lahjakortti-arvo-100-eur",
+    "sourceUrl": "https://www.mulletoi.com/product/27759/mulletoicom-digitaalinen-lahjakortti-arvo-100-eur",
+    "reference": "valitsin-lautapelit",
+    "delivery": "Heti kortti- tai verkkopankkimaksulla",
+    "title": "Peli-ilta porukan uusimmalla pelillä",
+    "text": "Lähetä Mulletoin lahjakortti ja ehdota kahta peli-iltaa. Saaja valitsee pelin, sinä tuot naposteltavat.",
+    "note": "Koodi ja tulostettava kortti tulevat tilausvahvistuksessa. Laskulla toimitus voi viivästyä.",
+    "image": "/valitsin-mulletoi-100.webp",
+    "alt": "Mulletoin 100 euron lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "lautapelit-mulletoi",
+    "shop": "Mulletoi",
+    "amounts": [
+      150
+    ],
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-lautapelit&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F30629%2Fmulletoicom-digitaalinen-lahjakortti-arvo-150-eur",
+    "sourceUrl": "https://www.mulletoi.com/product/30629/mulletoicom-digitaalinen-lahjakortti-arvo-150-eur",
+    "reference": "valitsin-lautapelit",
+    "delivery": "Heti kortti- tai verkkopankkimaksulla",
+    "title": "Peli-ilta porukan uusimmalla pelillä",
+    "text": "Lähetä Mulletoin lahjakortti ja ehdota kahta peli-iltaa. Saaja valitsee pelin, sinä tuot naposteltavat.",
+    "note": "Koodi ja tulostettava kortti tulevat tilausvahvistuksessa. Laskulla toimitus voi viivästyä.",
+    "image": "/valitsin-mulletoi-150.webp",
+    "alt": "Mulletoin 150 euron lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "lautapelit-mulletoi",
+    "shop": "Mulletoi",
+    "amounts": [
+      200
+    ],
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-lautapelit&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F30630%2Fmulletoicom-digitaalinen-lahjakortti-arvo-200-eur",
+    "sourceUrl": "https://www.mulletoi.com/product/30630/mulletoicom-digitaalinen-lahjakortti-arvo-200-eur",
+    "reference": "valitsin-lautapelit",
+    "delivery": "Heti kortti- tai verkkopankkimaksulla",
+    "title": "Peli-ilta porukan uusimmalla pelillä",
+    "text": "Lähetä Mulletoin lahjakortti ja ehdota kahta peli-iltaa. Saaja valitsee pelin, sinä tuot naposteltavat.",
+    "note": "Koodi ja tulostettava kortti tulevat tilausvahvistuksessa. Laskulla toimitus voi viivästyä.",
+    "image": "/valitsin-mulletoi-200.webp",
+    "alt": "Mulletoin 200 euron lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "lautapelit-mulletoi",
+    "shop": "Mulletoi",
+    "amounts": [
+      300
+    ],
+    "network": "TradeTracker",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-lautapelit&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F30631%2Fmulletoicom-digitaalinen-lahjakortti-arvo-300-eur",
+    "sourceUrl": "https://www.mulletoi.com/product/30631/mulletoicom-digitaalinen-lahjakortti-arvo-300-eur",
+    "reference": "valitsin-lautapelit",
+    "delivery": "Heti kortti- tai verkkopankkimaksulla",
+    "title": "Peli-ilta porukan uusimmalla pelillä",
+    "text": "Lähetä Mulletoin lahjakortti ja ehdota kahta peli-iltaa. Saaja valitsee pelin, sinä tuot naposteltavat.",
+    "note": "Koodi ja tulostettava kortti tulevat tilausvahvistuksessa. Laskulla toimitus voi viivästyä.",
+    "image": "/valitsin-mulletoi-300.webp",
+    "alt": "Mulletoin 300 euron lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri",
+      "lapsi"
+    ]
+  }
+]);
 for (const card of digitalGiftCards) {
   for (const price of card.amounts) {
     const id = card.id + '-' + price;
@@ -9140,7 +9562,7 @@ for (const card of digitalGiftCards) {
       checkedOn: '16.12.2026', modeOverride: 'Sähköinen',
       deliveryEvidence: {sourceUrl: music ? 'https://www.thomann.fi/basket_coupon.html' :
         magazines ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.sourceUrl, checkedOn: '16.12.2026'},
-      titleOverride: title, textOverride: text, noteOverride: 'Valitse kortin arvo kaupassa.',
+      titleOverride: title, textOverride: text, noteOverride: card.note || 'Valitse kortin arvo kaupassa.',
       typesOverride: ['kortti'], recipients: card.recipients, giftFamily: 'store-gift-card',
       image: card.image.replace('{summa}', price), imageAlt: card.alt, imageCaption: magazines ? 'Mallikortti' : 'Lahjakortti'
     };

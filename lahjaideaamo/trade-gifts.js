@@ -468,7 +468,7 @@ const tradeGiftOffers = (() => {
       theme: "elamykset",
       shop: "Inessa",
       brand: "Sagaform",
-      title: "Retkihuopa ja treffit rantakalliolla",
+      title: "Retkihuopa ja eväsretki rantakalliolle",
       text: "Piilota huovan taitokseen kutsu ja kerro, kuka hoitaa eväät. Emilie-huovalle mahtuu kaksi istumaan, ja sen saa retken jälkeen takaisin omaan pussiinsa.",
       note: "Huopa on 130 × 170 cm. Hinta koskee huopaa.",
       url: "https://www.inessa.fi/product/31188/sagaform-emilie-retkihuopa-130-x-170-cm-mustavalkoinen",
