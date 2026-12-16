@@ -8953,4 +8953,198 @@ const ideaAffiliateLinks = {
   }
 };
 
+// Keep a single record per shop. Amount-specific IDs make saved and shared
+// suggestions independent of later searches. Only supported search amounts are needed.
+const digitalGiftCards = [
+  {
+    "id": "kalastus-virtanen",
+    "shop": "Virtasenkauppa",
+    "amounts": [
+      20,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      300
+    ],
+    "title": "Vieherahaa seuraavalle reissulle",
+    "text": "Anna kalakaverin valita viehe itse. Kirjoita korttiin, että sinä tuot eväät ja hoidat haavin, jos tällä kertaa tärppää.",
+    "alt": "Virtasenkaupan lahjakortti sinisellä rusetilla",
+    "image": "/tuote-kalastus-virtanen-kortti.webp",
+    "url": "https://tatrck.com/h/0Hu30_ch0cb2?url=https%3A%2F%2Fwww.virtasenkauppa.fi%2Fvirtasenkauppa.fi-lahjakortti-40948&s=valitsin-kalastus&model=CPA",
+    "network": "Takeads",
+    "reference": "valitsin-kalastus",
+    "sourceUrl": "https://www.virtasenkauppa.fi/virtasenkauppa.fi-lahjakortti-40948",
+    "delivery": "PDF sähköpostiin maksun jälkeen",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "kalastus-lehtitukku",
+    "shop": "LehtiTukku",
+    "amounts": [
+      25,
+      50,
+      100,
+      150
+    ],
+    "title": "Lukemista kalareissujen väliin",
+    "text": "Kirjoita tervehdykseen teidän paras kalajuttunne. LehtiTukun kortin voi käyttää vaikkapa Kalastus-lehteen.",
+    "alt": "LehtiTukun lahjakortin mallikuva",
+    "image": "/tuote-kalastus-lehtitukku-{summa}.webp",
+    "url": "https://tatrck.com/h/0Hu30_ch0VMZ?url=https%3A%2F%2Fwww.lehtitukku.fi%2Ffi%2Flahjakortti&s=valitsin-lehti&model=CPA",
+    "network": "Takeads",
+    "reference": "valitsin-lehti",
+    "sourceUrl": "https://www.lehtitukku.fi/fi/lahjakortti",
+    "delivery": "PDF sähköpostiin korttimaksun jälkeen",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "vaatteet-hersecret",
+    "shop": "HerSecret",
+    "amounts": [
+      10,
+      20,
+      30,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+    ],
+    "title": "Lahjakortti juhla-asuun",
+    "text": "Juhla-asu on jo valmiina, mutta mitä sen kanssa pukisi? Anna saajan valita HerSecretistä mieleisensä asusteet.",
+    "alt": "HerSecretin oranssi lahjakortti",
+    "image": "/tuote-vaatteet-hersecret-kortti.webp",
+    "url": "https://tatrck.com/h/0Hu30_ch0TMd?url=https%3A%2F%2Fwww.hersecret.fi%2Flahjakortti%2F&s=valitsin-hersecret&model=CPA",
+    "network": "Takeads",
+    "reference": "valitsin-hersecret",
+    "sourceUrl": "https://www.hersecret.fi/lahjakortti/",
+    "delivery": "Heti sähköpostiin",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ]
+  },
+  {
+    "id": "musiikki-thomann",
+    "shop": "Thomann",
+    "amounts": [
+      14,
+      15,
+      20,
+      35,
+      49,
+      50,
+      75,
+      100,
+      150,
+      151,
+      250
+    ],
+    "title": "Soittajan toivelistalta",
+    "text": "Nuottiteline, kuulokkeet vai sittenkin se yksi puuttuva johto? Anna soittajan valita itse. Thomannin lahjakortin voi käyttää myös osissa.",
+    "alt": "Thomannin lahjakortti, jossa on kitara",
+    "image": "/tuote-musiikki-thomann-kortti.webp",
+    "url": "https://tatrck.com/h/0Hu30_ch0YQj?url=https%3A%2F%2Fwww.thomann.de%2Ffi%2Fbasket_coupon.html&s=valitsin-thomann&model=CPA",
+    "network": "Takeads",
+    "reference": "valitsin-thomann",
+    "sourceUrl": "https://www.thomann.de/fi/basket_coupon.html",
+    "delivery": "Sähköposti tai PDF",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ]
+  },
+  {
+    "id": "vaatteet-nanso",
+    "shop": "Nanso",
+    "amounts": [
+      20,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      300
+    ],
+    "title": "Yhteinen sovituskierros Nansolla",
+    "text": "Kirjoita korttiin teille sopiva lauantaipäivä. Käykää yhdessä sovittamassa ja poiketkaa sen jälkeen kahville. Kortti käy myös Nanson Suomen verkkokaupassa.",
+    "alt": "Nanson lahjakortti vaaleanpunaisella kuosilla",
+    "image": "/tuote-vaatteet-nanso-kortti.webp",
+    "url": "https://pin.nanso.com/t/t?a=1953198683&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=vaatteet-nanso-kortti&url=https%3A%2F%2Fnanso.com%2Fproducts%2Flahjakortti",
+    "network": "Adtraction",
+    "reference": "vaatteet-nanso-kortti",
+    "sourceUrl": "https://nanso.com/products/lahjakortti",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ]
+  }
+];
+for (const card of digitalGiftCards) {
+  for (const price of card.amounts) {
+    const id = card.id + '-' + price;
+    const music = card.id === 'musiikki-thomann';
+    const magazines = card.id === 'kalastus-lehtitukku';
+    let title = card.title, text = card.text;
+    if (music) {
+      if (price <= 35) {
+        title = 'Uudet kielet kitaristille';
+        text = 'Kun yksi kieli katkeaa juuri ennen treenejä, varasetti on kullanarvoinen. Thomannin kortilla kitaristi saa valita oikean paksuuden itse.';
+      } else if (price >= 76) {
+        title = 'Lahjakortti kotistudion rakentajalle';
+        text = 'Mikrofoni vai äänikortti? Anna Thomannin kortti ja pyydä vastalahjaksi ensimmäinen sillä äänitetty demo.';
+      }
+    }
+    if (magazines && price === 25) text = 'Kirjoita korttiin teidän paras kalajuttunne. Kortilla voi maksaa osan Kalastus-lehden tilauksesta. Jos tilaus maksaa enemmän kuin kortin arvo, saaja maksaa erotuksen.';
+    if (card.id === 'vaatteet-hersecret' && price >= 76) text = 'Sopikaa sovitusilta kotona. Saaja valitsee HerSecretistä mieleisensä juhlavaatteet ja sinä tuot naposteltavat.';
+    if (card.id === 'kalastus-virtanen' && price >= 76) {
+      title = 'Kalakaverin varustekassa';
+      text = 'Onko pilkkireppu jo nähnyt parhaat päivänsä? Anna Virtasenkaupan kortti ja lupaa lähteä mukaan, kun uusi varuste pääsee ensimmäistä kertaa jäälle.';
+    }
+    ideaAffiliateLinks[id] = {
+      addToFinder: true, cardId: card.id, deliveryLabel: card.delivery,
+      url: card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
+      shop: card.shop, label: 'Valitse ' + price + ' € – ' + card.shop,
+      checked: true, sponsored: true, matchType: 'service', priceScope: 'whole-gift', price,
+      checkedOn: '16.12.2026', modeOverride: 'Sähköinen',
+      deliveryEvidence: {sourceUrl: music ? 'https://www.thomann.fi/basket_coupon.html' :
+        magazines ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.sourceUrl, checkedOn: '16.12.2026'},
+      titleOverride: title, textOverride: text, noteOverride: 'Valitse kortin arvo kaupassa.',
+      typesOverride: ['kortti'], recipients: card.recipients, giftFamily: 'store-gift-card',
+      image: card.image.replace('{summa}', price), imageAlt: card.alt, imageCaption: magazines ? 'Mallikortti' : 'Lahjakortti'
+    };
+  }
+}
+
 if (typeof module !== 'undefined') module.exports = ideaAffiliateLinks;

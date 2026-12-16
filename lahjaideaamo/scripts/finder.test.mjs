@@ -761,6 +761,13 @@ test('all original active ideas remain selectable and results respect the select
       matches.forEach(idea => selectable.add(idea.id));
     }
   }
+  for (const interest of Object.keys(themedIdeas)) for (const budgetMode of ['band', 'max']) {
+    for (const budget of budgetMode === 'band' ? budgets : [15,20,35,50,75,100,150,300]) {
+      for (const item of ideaPools({interest,budget,budgetMode,today:true}).targeted) {
+        if (item.cardId) selectable.add(item.id);
+      }
+    }
+  }
   assert.deepEqual([...selectable].sort(), [...ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort());
 });
 
@@ -1257,6 +1264,11 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
       assert.equal(url.searchParams.get('m'), 'FI');
       assert.equal(url.searchParams.get('a'), {'CoolGift':'988638', 'TeddyPost':'986315', 'ARKIV by Unsolved':'985991'}[offer.shop]);
       assert.equal(url.searchParams.get('u'), offer.sourceUrl);
+    } else if (offer.network === 'Takeads' && offer.cardId) {
+      assert.equal(url.hostname, 'tatrck.com');
+      assert.equal(url.searchParams.get('model'), 'CPA');
+      assert.equal(url.searchParams.get('s'), offer.reference);
+      assert.equal(url.searchParams.get('url'), offer.sourceUrl);
     } else if (offer.network === 'TradeTracker') {
       assert.equal(url.hostname, 'deals.yvolve.fi', id);
       assert.equal(url.pathname, '/c', id);
@@ -1268,7 +1280,7 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
       assert.match(url.searchParams.get('a'), /^\d+$/, id);
       assert.equal(url.searchParams.get('as'), '2135692721', id);
       assert.equal(url.searchParams.get('epi'), 'lahjavalitsin', id);
-      assert.equal(url.searchParams.get('epi2'), id, id);
+      assert.equal(url.searchParams.get('epi2'), offer.cardId ? offer.reference : id, id);
       assert.equal(url.searchParams.get('url'), offer.sourceUrl, id);
       assert.equal([...url.searchParams.keys()].at(-1), 'url', id);
     }
@@ -1532,5 +1544,39 @@ test('Today band gaps have a matching e-gift, image and tracked product link', (
     assert.equal(new URL(idea.link.url).searchParams.get('epi2'), id);
     assert.equal(new URL(idea.link.url).searchParams.get('url'), catalogueOffers[id].sourceUrl);
     assert.ok(existsSync(new URL('..' + idea.image, import.meta.url)), id);
+  }
+});
+
+test('electronic cards choose one eligible denomination per shop, including strict under-50', () => {
+  const values = {
+    'kalastus-virtanen': [20,30,40,50,60,70,80,90,100,150,200,300,400,500,1000],
+    'kalastus-lehtitukku': [25,50,100,150],
+    'musiikki-thomann': Array.from({length:246}, (_,i) => i+5),
+    'vaatteet-nanso': [20,30,40,50,60,70,80,90,100,120,150,200,250,300],
+    'vaatteet-hersecret': [10,20,30,50,75,100,150,200,300,500]
+  };
+  const bands = {15:[0,14],35:[15,35],50:[0,49],75:[36,75],150:[76,150],300:[151,Infinity]};
+  for (const [cardId, amounts] of Object.entries(values)) {
+    const interest = cardId.split('-')[0];
+    for (const budgetMode of ['band','max']) for (const budget of budgetMode === 'max' ? [15,20,35,50,75,100,150,300] : budgets) {
+      const [min,max] = budgetMode === 'max' ? [0,budget] : bands[budget];
+      const choices = amounts.filter(n => n >= min && n <= max);
+      const price = choices.at(max === Infinity ? 0 : -1);
+      const filters = {interest, recipient:'ystava', budget, budgetMode};
+      const get = extra => ideaPools({...filters,...extra}).targeted.filter(item => item.cardId === cardId);
+      assert.equal(get({}).length, 0);
+      assert.equal(get({today:true,type:'esine'}).length, 0);
+      for (const extra of [{today:true},{type:'kortti'}]) {
+        const cards = get(extra);
+        assert.equal(cards.length, price ? 1 : 0, cardId);
+        if (!price) continue;
+        const card = cards[0];
+        assert.equal(card.budgetCeiling,price);
+        assert.equal(card.id,cardId + '-' + price);
+        assert.equal(card.mode,'Sähköinen');
+        assert.equal(ideasById.get(card.id),card);
+        assert.ok(card.link.label.includes(price + ' €'));
+      }
+    }
   }
 });

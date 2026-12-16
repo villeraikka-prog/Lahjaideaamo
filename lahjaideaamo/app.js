@@ -725,6 +725,7 @@
     try { return typeof value === 'string' && new URL(value).protocol === 'https:'; }
     catch { return false; }
   };
+  const cardOptions = new Map();
   for (const [id, offer] of Object.entries(affiliateAdditions)) {
     let idea = ideasById.get(id);
     const theme = id.split('-')[0];
@@ -830,6 +831,12 @@
       }
     }
     if (addToFinder) {
+      if (offer.cardId && idea.mode === 'Sähköinen') {
+        idea.cardId = offer.cardId;
+        idea.deliveryLabel = offer.deliveryLabel;
+        if (!cardOptions.has(offer.cardId)) cardOptions.set(offer.cardId, []);
+        cardOptions.get(offer.cardId).push(idea);
+      }
       if (textOnly) idea.textOnly = true;
       ideasById.set(id, idea);
       for (const interest of new Set([theme, ...(offer.alsoIn || [])])) themedIdeas[interest].push(idea);
@@ -1024,7 +1031,17 @@
     // Only one version of a personalised gift, even when expanding all results.
     const softToy = ideasById.get('koti-felix');
     const preferFox = softToy && matchesBudget(softToy, {budget, budgetMode});
+    // Only recommend store credit for a matching Today or gift-card search.
+    // Max and “Alle 50 €” have different boundaries. For an open-ended
+    // band use the first eligible value instead of inflating the gift.
+    const chosenCards = new Set();
+    if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
+      if (!id.startsWith(interest + '-')) continue;
+      const eligible = choices.filter(item => matchesBudget(item, {budget, budgetMode}));
+      chosenCards.add(budgetMode === 'band' && budget === 300 ? eligible[0] : eligible.at(-1));
+    }
     const matches = idea =>
+      (!idea.cardId || chosenCards.has(idea)) &&
       (idea.giftFamily !== 'named-soft-toy' || (recipient === 'lapsi' && idea.id === (preferFox ? 'koti-felix' : 'koti-fuzzy'))) &&
       (idea.giftFamily !== 'route-memory' || idea.id === (recipient === 'kumppani' ? 'liikunta-reittipalapeli' : 'liikunta-reittijuliste')) &&
       !idea.unavailableSince && matchesBudget(idea, {budget, budgetMode}) &&
@@ -1662,6 +1679,7 @@
     [/retki|teltta|mökki|polku/i, 'rantapolku'], [/maust|keitti|kokk/i, 'keittio']
   ];
   function ideaKind(idea) {
+    if (idea.cardId) return 'Lahjakortti';
     if (idea.link?.matchType === 'service' && idea.link.priceScope === 'component') return 'Osuus lahjasta';
     if (idea.link?.matchType === 'category') return 'Tuotevalikoima';
     if (idea.link?.matchType === 'supplies') return 'Tarvikkeita lahjaideaan';
@@ -1692,7 +1710,7 @@
       alt: 'Esimerkkikuva: puiset korvakorut. Kuvassa ei ole linkin Terra Mini -mallia.'
     } : null;
     const servicePhoto = Boolean(idea.image) && idea.link?.matchType === 'service';
-    const productPhoto = !illustration && !servicePhoto && (Boolean(idea.image) || key.startsWith('tuote-'));
+    const productPhoto = idea.cardId || !illustration && !servicePhoto && (Boolean(idea.image) || key.startsWith('tuote-'));
     const illustrativeLink = idea.link?.matchType && idea.link.matchType !== 'exact';
     const caption = (illustration?.caption || (idea.image && idea.imageCaption) || (servicePhoto ? 'Kuva palvelusta' :
       productPhoto && !illustrativeLink ? 'Tuotekuva' : 'Kuvituskuva'))

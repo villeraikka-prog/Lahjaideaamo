@@ -512,5 +512,11 @@ const giftQualityMap = {
   "kirjat-kirjoitushetki": { score: 4, family: "kirjat-kirjoitushetki", concept: "kirjat-kirjoitushetki" },
 };
 
+const cardOffers = typeof module !== 'undefined' ? require('./idea-affiliate-links.js') :
+  typeof ideaAffiliateLinks === 'undefined' ? {} : ideaAffiliateLinks;
+for (const [id, offer] of Object.entries(cardOffers || {})) {
+  if (offer?.cardId) giftQualityMap[id] = { score: 3, family: 'store-gift-card', concept: offer.cardId };
+}
+
 if (typeof window !== 'undefined') window.GIFT_QUALITY_MAP = giftQualityMap;
 if (typeof module !== 'undefined') module.exports = giftQualityMap;
