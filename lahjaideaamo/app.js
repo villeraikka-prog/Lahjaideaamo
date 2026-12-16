@@ -792,6 +792,7 @@
         delivery && typeof delivery === 'object' && !Array.isArray(delivery) &&
         isHttpsUrl(delivery.sourceUrl) && typeof delivery.checkedOn === 'string' && delivery.checkedOn.trim()) {
         idea.mode = 'Sähköinen';
+        if (delivery.sourceUrl === 'https://www.elamyslahjat.fi/elahja/') idea.deliveryLabel = 'eLahja sähköpostiin maksun jälkeen';
       }
     } else if (offer.modeOverride === null) idea.mode = undefined;
     // Only a verified whole gift can replace the original price estimate. A
@@ -1794,7 +1795,7 @@
     grid.innerHTML = lastSelection.map((idea, index) => {
       const isSurprise = idea === surprise && (giftQuality[idea.id]?.score || 3) >= 3;
       const media = cardMedia(idea);
-      const occasion = idea.mode === 'Sähköinen' ? 'Tarkista sähköinen toimitus' : idea.mode;
+      const occasion = idea.mode === 'Sähköinen' ? (idea.deliveryLabel || 'Tarkista sähköinen toimitus') : idea.mode;
       const kind = ideaKind(idea);
       const label = [media.brand, kind === 'Tuote' && media.brand ? '' : kind, today && occasion].filter(Boolean).join(' · ');
       const isLead = index === 0 && hasCategory && targeted.length > 1;

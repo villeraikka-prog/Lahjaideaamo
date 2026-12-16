@@ -499,6 +499,17 @@ const giftQualityMap = {
   "koti-felix": { score: 4, family: "named-soft-toy", concept: "named-soft-toy" },
   "liikunta-reittijuliste": { score: 5, family: "route-memory", concept: "route-memory" },
   "liikunta-reittipalapeli": { score: 5, family: "route-memory", concept: "route-memory" },
+  "korut-korupaja": { score: 4, family: "jewelry-workshop", concept: "korut-korupaja" },
+  "korut-savikoru": { score: 4, family: "jewelry-workshop", concept: "korut-savikoru" },
+  "lemmikit-taitoa-tassuihin": { score: 4, family: "lemmikit-taitoa-tassuihin", concept: "lemmikit-taitoa-tassuihin" },
+  "puutarha-kimppukurssi": { score: 4, family: "puutarha-kimppukurssi", concept: "puutarha-kimppukurssi" },
+  "puutarha-kukkaseppele": { score: 4, family: "puutarha-kukkaseppele", concept: "puutarha-kukkaseppele" },
+  "retkeily-nuuksio": { score: 4, family: "retkeily-nuuksio", concept: "retkeily-nuuksio" },
+  "retkeily-karhukoju": { score: 4, family: "retkeily-karhukoju", concept: "retkeily-karhukoju" },
+  "retkeily-hiiden-aarre": { score: 4, family: "retkeily-hiiden-aarre", concept: "retkeily-hiiden-aarre" },
+  "pelaaminen-tilan-mysteeri": { score: 4, family: "pelaaminen-tilan-mysteeri", concept: "pelaaminen-tilan-mysteeri" },
+  "korut-lasihelmet": { score: 4, family: "jewelry-workshop", concept: "korut-lasihelmet" },
+  "kirjat-kirjoitushetki": { score: 4, family: "kirjat-kirjoitushetki", concept: "kirjat-kirjoitushetki" },
 };
 
 if (typeof window !== 'undefined') window.GIFT_QUALITY_MAP = giftQualityMap;

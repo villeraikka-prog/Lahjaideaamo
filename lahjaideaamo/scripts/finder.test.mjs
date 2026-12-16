@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '66dab36dc972aa8bf658614f283606d9e57145a428eab6bbe4f960c0d8383e4c');
+    '4b19dc87e4c01df08d9c7903e4fbc79442b2b1b3b6057dd7f58466b673dc78d2');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -572,7 +572,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 214);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'af0c61c65e5c1c393053fcde9d4ef6a5e2806f8fb837bd639092b7a1f52a6639', 'Reviewed historical enrichment records changed');
+    '3eec07ce1cda5b410517ad71d2903b7ca3228492e1192bc4ef85fd702a74f953', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -634,7 +634,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 218);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'b8b776f690725c8e7ee55dff8689fd816c51bc974f249bb40a7e0a72834ab8bd', 'Reviewed enrichment records changed');
+    'a0b72edea71cf6aa8c515ff301ba2a78686fe5ade388380102831366e377e707', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1044,7 +1044,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 229);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '0a7e456c88c43fc73514a0673c936b8c7fb7d5d5460e2bd092c2a76307c30a78', 'Reviewed established enrichment records changed');
+    '1f1deed95dcd01e5b434357ead16ac9642d210676bf8beac1e35834921a9bff0', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1514,5 +1514,23 @@ test('Today max budgets have a match and exclude withdrawn or duplicate products
       assert.ok(targeted.length, [interest,recipient,budget].join('/'));
       assert.ok(targeted.every(item => !hidden.has(item.id)));
     }
+  }
+});
+
+test('Today band gaps have a matching e-gift, image and tracked product link', () => {
+  for (const [interest, budget, id] of [
+    ['korut', 35, 'korut-korupaja'], ['korut', 75, 'korut-savikoru'], ['korut', 150, 'korut-lasihelmet'],
+    ['retkeily', 150, 'retkeily-nuuksio'], ['retkeily', 300, 'retkeily-karhukoju'],
+    ['puutarha', 75, 'puutarha-kukkaseppele'], ['puutarha', 150, 'puutarha-kimppukurssi'],
+    ['pelaaminen', 75, 'pelaaminen-7'], ['pelaaminen', 150, 'pelaaminen-tilan-mysteeri'],
+    ['kirjat', 150, 'kirjat-kirjoitushetki'], ['lemmikit', 35, 'lemmikit-taitoa-tassuihin'],
+    ['retkeily', 75, 'retkeily-hiiden-aarre']
+  ]) {
+    const recipient = id === 'retkeily-hiiden-aarre' ? 'lapsi' : 'ystava';
+    const idea = ideaPools({interest,budget,budgetMode:'band',recipient,today:true}).targeted.find(item => item.id === id);
+    assert.equal(idea?.mode, 'Sähköinen', id);
+    assert.equal(new URL(idea.link.url).searchParams.get('epi2'), id);
+    assert.equal(new URL(idea.link.url).searchParams.get('url'), catalogueOffers[id].sourceUrl);
+    assert.ok(existsSync(new URL('..' + idea.image, import.meta.url)), id);
   }
 });
