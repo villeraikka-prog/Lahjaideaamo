@@ -513,6 +513,124 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Keep secondary actions close to the gift on narrow screens. */
+@media screen and (max-width: 600px) {
+  .home-page .results-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 6px; }
+  .home-page .results-heading > div:first-child { display:contents; }
+  .home-page .results-heading h2 { grid-column:1/-1; max-width:none; font-size:26px; text-wrap:balance; }
+  .home-page .results-links { grid-area:2/2/4/3; flex-direction:column; gap:0; align-items:end; }
+  .home-page #results-kicker { margin:5px 0 0; }
+  .home-page #results-count { margin:0; }
+  .home-page #result-disclosure { margin:10px 0 12px; }
+  .home-page .result-card h3 { hyphens:auto; -webkit-hyphens:auto; }
+  .home-page .result-card .result-bottom { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 8px; }
+  .home-page .result-bottom :is(.shopping-option,.shuffle-button) { grid-column:1/-1; }
+  .home-page .result-bottom .save-idea { border-radius:22px; padding-inline:12px; }
+  .home-page .result-bottom .save-idea:not([aria-pressed=true]) { background:#efeffb; color:var(--ink); }
+  .home-page .result-bottom .result-voucher-link { justify-self:start; }
+}
+@media screen and (max-width: 365px) {
+  .home-page .result-card h3 { font-size:17px; }
+  .home-page .result-card, .home-page .result-card.result-card--surprise { grid-template-columns:minmax(0,1fr) 76px; column-gap:8px; }
+}
+
+/* Only scale known product photos with measured blank borders inside the clipped frame. */
+.home-page .result-card .card-photo--product[src="/tuote-tt-mikrofoni.webp"] { scale: 2; }
+.home-page .result-card .card-photo--product[src="/tuote-tt-nu21.webp"] { scale: 2.4; }
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kirjat-lisa-5.jpg"] { scale: 2.3; }
+.home-page .result-card .card-photo--product[src="/gift-placeholder-korut-sydan.webp"] { scale: 2.2; }
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kauneus-lisa-4.webp"] { scale: 1.8; }
+.home-page .result-card .card-photo--product[src="/gift-placeholder-korut-lisa-3.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-korttitasku.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-sormus.webp"],
+.home-page .result-card .card-photo--product[src="/lahja-kahvi-kaakaotikut.webp"],
+.home-page .result-card .card-photo--product[src="/responsive-gift-placeholder-ruoka-3-560.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-yleinen-1-7.jpg"] { scale: 1.5; }
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kahvi-lisa-1.jpg"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kahvi-2.jpg"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-zelda.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-pelaaminen-3.jpg"] { scale: 1.4; }
+.home-page .result-card .card-photo--product[src="/tuote-qa-askartelu-jaateloauto.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kahvi-kuppipaja.jpg"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-yleinen-4-0.jpg"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kahvi-keramiikka.jpg"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-aksolotli.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-chocobo.webp"] { scale: 1.3; }
+.home-page .result-card .card-photo--product[src="/tuote-tt-koronapeli.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-brunssi.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-askartelu-lisa-0.jpg"],
+.home-page .result-card .card-photo--product[src="/tuote-kicks-malin-goetz-discovery.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kauneus-maskipaja.jpg"] { scale: 1.2; }
+.home-page .result-card .card-photo--product[src="/tuote-soiva-sydankorurasia.jpg"],
+.home-page .result-card .card-photo--product[src="/tuote-qa-biodance-4pack.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-labyrintti.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-pullo.webp"],
+.home-page .result-card .card-photo--product[src="/responsive-gift-placeholder-lautapelit-pelipoyta-600.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-dubai-suklaasetti.jpg"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-lihansyoja.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-fondue.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-qa-otamatone.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-jungle.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-taika.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-pekonifrisbee.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-kaleidoskooppi.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kirjat-5.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-qa-cat-and-mouth.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-kicks-depend-crystal.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-musiikki-7.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-sushi.webp"],
+.home-page .result-card .card-photo--product[src="/responsive-gift-placeholder-musiikki-0-640.webp"],
+.home-page .result-card .card-photo--product[src="/gift-placeholder-kauneus-kampaus.jpg"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-pizza.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-brio.webp"],
+.home-page .result-card .card-photo--product[src="/responsive-gift-placeholder-yleinen-3-6-640.webp"],
+.home-page .result-card .card-photo--product[src="/responsive-tuote-utenu-ikkunalintulauta-640.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-goal-suomi.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-retki.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-kotipuutarha.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-soundi.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-hevoshullu.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-aku.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-pelit.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-episodi.webp"],
+.home-page .result-card .card-photo--product[src="/tuote-tt-fillari.webp"] { scale: 1.1; }
+
+@media screen and (min-width: 601px) {
+  .home-page .result-card .shopping-option a { min-height:68px; }
+}
+/* The surprise occupies a separate track even after expanding the next three. */
+@media screen and (min-width: 1051px) {
+  .home-page #idea-results > .result-card--surprise:nth-child(4) {
+    display:grid; grid-column:1/-1; grid-template-columns:25% minmax(0,1fr) 30%;
+    grid-template-rows:auto 1fr; gap:0 10px; align-items:center;
+  }
+  .home-page .result-card--surprise:nth-child(4) .card-media { grid-area:1/1/3/2; height:100%; aspect-ratio:auto; }
+  .home-page .result-card--surprise:nth-child(4) .result-bottom { grid-area:1/3/3/4; margin:auto 0; }
+  .home-page .result-card--surprise:nth-child(4) .result-story { align-self:start; padding-bottom:18px; }
+  .home-page .result-card--surprise:nth-child(4).result-card--text :is(.result-copy,.result-story) { grid-column:1/3; }
+}
+
+.home-gift-shelf { background:linear-gradient(115deg,#e1efdf,#f2f4dc); }
+.home-shelf-next { background:#234e42; min-width:10.7em; }
+.home-shelf-caption :is(h3,p) { overflow-wrap:anywhere; hyphens:auto; }
+.shelf-footer { display:flex; gap:12px; align-items:center; margin-top:5px; font-size:13px; font-weight:650; }
+.shelf-footer .home-shelf-guides { margin:0 0 0 auto; min-height:44px; display:inline-flex; align-items:center; }
+.shelf-footer button { color:inherit; font:inherit; min-height:44px; padding:0; border:0; background:none; cursor:pointer; }
+.shelf-footer button:disabled { opacity:.62; cursor:default; }
+#shelf-page { font-variant-numeric:tabular-nums; }
+@media (max-width:600px) {
+  .home-shelf-next { font-size:13px; padding-inline:8px; }
+  .home-shelf-heading h2 { font-size:clamp(21px,5.7vw,28px); }
+  .home-shelf-caption { min-height:76px; }
+  .home-shelf-caption p { font-size:11px; }
+}
+@media (max-width:365px) {
+  .home-shelf-caption { min-height:92px; }
+  .home-shelf-caption h3 { font-size:13px; }
+  .home-shelf-next { font-size:12px; }
+  .shelf-footer { font-size:12px; gap:8px; }
+}
 @media print {
   .home-page .home-shortcuts, .home-gift-shelf, .home-discovery, .home-finishing { display: none; }
   body { background: white; }
@@ -600,3 +718,21 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .eve-link:hover strong { text-decoration: underline; }
 .eve-link span { margin-left: auto; }
 @media (max-width: 380px) { .eve-link strong { width: 100%; } }
+/* Allow an extra line on compact multi-column cards. */
+@media screen and (min-width:601px) {
+  .home-shelf-caption { min-height: max(71px, calc(34px + clamp(32.5px, 3.83vw, 46.5px))); }
+}
+@media screen and (min-width:601px) and (max-width:760px) {
+  .home-shelf-caption { min-height:88px; }
+  .home-page .result-card .shopping-option a { min-height:88px; }
+}
+@media screen and (min-width:1051px) and (max-width:1150px) {
+  .home-page .result-card .shopping-option a { min-height:88px; }
+}
+/* Reserve the same secondary action slot on both cards in the tablet row. */
+@media screen and (min-width:601px) and (max-width:1050px) {
+  .home-page .result-card:nth-child(3):has(+ .result-card--surprise .shuffle-button:not([hidden])) .result-bottom::after {
+    content: "";
+    min-height: 42px;
+  }
+}

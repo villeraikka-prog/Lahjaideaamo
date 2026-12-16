@@ -583,3 +583,59 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .guide-shop-offer img { float: left; width: 5.5rem; margin: 0 .85rem .5rem 0; }
   .guide-shop-offer a[rel~="sponsored"] { clear: both; width: 100%; justify-content: center; text-align: center; padding-block: 8px; }
 }
+
+/* Only the offers directory uses the illustrated grid. Inline promotions keep their layout. */
+.partner-offer-grid > .partner-offer-card {
+  --offer-inset: clamp(16px, 2vw, 22px);
+  padding: var(--offer-inset);
+  border-left-width: 1px;
+  border-left-color: var(--line);
+  overflow: hidden;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.partner-offer-grid .offer-art {
+  position: relative;
+  align-self: stretch;
+  margin: calc(-1 * var(--offer-inset)) calc(-1 * var(--offer-inset)) 4px;
+  aspect-ratio: 2 / 1;
+  background: #edf2e9;
+}
+.partner-offer-grid .offer-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+.partner-offer-grid .offer-art span {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #fffffff0;
+  color: #464d68;
+  font-size: 11px;
+}
+.guide-main .partner-offer-grid .partner-offer-card a.guide-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 12px;
+  line-height: 1.35;
+}
+@media (max-width: 600px) {
+  .guide-main .partner-offer-grid .partner-offer-card a.guide-cta { min-height: 52px; }
+}
+@media screen and (min-width:590px) {
+  .partner-offer-grid > .partner-offer-card { container-type:inline-size; }
+  @container (max-width:260px) {
+    .guide-main .partner-offer-grid .partner-offer-card a.guide-cta { min-height:82px; }
+  }
+}

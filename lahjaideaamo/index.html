@@ -131,7 +131,11 @@
           <template id="home-shelf-more">
             <!-- home-shelf-more -->
           </template>
-          <a class="home-shelf-guides" href="/lahjaoppaat/">Kaikki oppaat <span aria-hidden="true">↗</span></a>
+          <div class="shelf-footer">
+            <button type="button" id="home-shelf-prev" aria-controls="home-shelf-grid" hidden>← Edelliset</button>
+            <span id="shelf-page" hidden></span>
+            <a class="home-shelf-guides" href="/lahjaoppaat/">Kaikki oppaat <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
         <nav class="home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
           <a data-quick-gift href="/lahja-tanaan/">Lahja tänään</a>

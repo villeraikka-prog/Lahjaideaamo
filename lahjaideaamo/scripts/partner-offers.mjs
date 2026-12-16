@@ -72,6 +72,26 @@ function affiliateLink(trackingUrl, label, slug, id, className = '') {
   return `<a${className ? ' class="' + className + '"' : ''} href="${escape(taggedPartnerUrl(trackingUrl, slug, id))}" rel="sponsored" referrerpolicy="origin">${escape(label)} (mainoslinkki)</a>`;
 }
 
+// Decorative, local editorial images. Only a supplied campaign asset describes an actual offer.
+const listingArt = new Map([
+  ['elamyslahjat-joulukampanja', 'lahja-askartelu-paintparty'],
+  ['ruohonjuuri-juuri-kolme', 'kortti-voide'],
+  ['hemtex-joulutuotteet', 'artikkeli-joulupaketit-400'],
+  ['kicks-joulukalenteri', 'kortti-paketti'],
+  ['nordic-nest-joulukalenteri', 'kortti-valaisin'],
+  ['kahvikaveri-caprisette-parallel', 'kortti-keittio'],
+  ['femina-vuositilaus-tilauslahja', 'kortti-laukku'],
+  ['kahvikaveri-jouluale', 'retkikahvit'],
+  ['kahvikaveri-cfsale', 'kortti-kuppi']
+]);
+
+function listingImage(id, image) {
+  const local = /^\/[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g)$/.test(image?.src || '');
+  const source = local ? image.src : '/' + (listingArt.get(id) || 'kortti-paketti') + '.webp';
+  return '<div class="offer-art"><img src="' + escape(source) + '" loading="lazy" decoding="async" alt="' +
+    (local ? escape(image.alt || '') : '') + '">' + (local ? '' : '<span>Kuvituskuva</span>') + '</div>';
+}
+
 function offerCard(offer, slug, {listing = false, photo = false} = {}) {
   const {id, shop, label, title, description, price, action, code, image, startsAt, expiresAt, lastDay, trackingUrl} = {
     ...offer, ...offer.placements?.[slug]
@@ -84,7 +104,7 @@ function offerCard(offer, slug, {listing = false, photo = false} = {}) {
   const copy = code ? `<div class="partner-code"><p>Tarjouskoodi <code>${escape(code)}</code></p><button type="button" data-copy-partner-code hidden>Kopioi koodi</button><span class="partner-code-feedback" role="status"></span></div>` : '';
   const labelText = code ? action : action + ' – ' + shop;
   const link = affiliateLink(trackingUrl, labelText, slug, id, photoTag ? '' : 'guide-cta');
-  const body = `${kind}${headline}<p>${escape(description)}</p>${copy}${time}
+  const body = `${listing ? listingImage(id, image) : ''}${kind}${headline}<p>${escape(description)}</p>${copy}${time}
     ${photoTag ? '<p class="guide-offer-action">' + link + '</p>' : link}`;
   return `<div${listing ? ' id="' + id + '"' : ''} class="${photoTag ? 'guide-shop-offer partner-offer-photo' : 'guide-campaign'} partner-offer-card" data-partner-offer="${id}" data-starts-at="${startsAt}" data-expires-at="${expiresAt}">
     ${photoTag ? photoTag + '<div>' + body + '</div>' : body}

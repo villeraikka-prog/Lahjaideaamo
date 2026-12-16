@@ -2187,20 +2187,37 @@
     const shelfCards = [...shelfGrid.children, ...document.getElementById('home-shelf-more').content.children];
     const shelfNext = document.getElementById('home-shelf-next');
     const shelfStatus = document.getElementById('home-shelf-status');
+    const previous = document.getElementById('home-shelf-prev');
+    const pageNumber = document.getElementById('shelf-page');
     const shelfPageSize = 3;
     let activeCards = shelfCards;
     let shelfStart = 0;
 
     function renderShelf() {
       const visibleCards = activeCards.slice(shelfStart, shelfStart + shelfPageSize);
+      // Complete a short final page from the start, preserving each card's original link.
+      if (visibleCards.length < shelfPageSize && activeCards.length > shelfPageSize) {
+        visibleCards.push(...activeCards.slice(0, shelfPageSize - visibleCards.length));
+      }
       shelfGrid.replaceChildren(...visibleCards);
-      const end = shelfStart + visibleCards.length;
-      const nextCount = Math.min(shelfPageSize, activeCards.length - end);
-      shelfNext.hidden = activeCards.length <= shelfPageSize;
-      shelfNext.textContent = ['Katso alusta', 'Katso viimeinen', 'Katso vielä 2', 'Katso seuraavat 3'][nextCount];
-      shelfStatus.textContent = 'Lahjaideat ' + (shelfStart + 1) + '–' + end + ', yhteensä ' + activeCards.length + '.';
+      const pages = Math.ceil(activeCards.length / shelfPageSize);
+      const page = 1 + shelfStart / shelfPageSize;
+      shelfNext.hidden = pages <= 1;
+      shelfNext.textContent = page === pages ? 'Katso alusta' : 'Katso seuraavat 3';
+      if (previous && pageNumber) {
+        previous.hidden = pageNumber.hidden = pages <= 1;
+        previous.disabled = page === 1;
+        pageNumber.textContent = page + ' / ' + pages;
+      }
+      shelfStatus.textContent = 'Sivu ' + page + ' / ' + pages + '. ' +
+        visibleCards.map(card => card.querySelector('h3').textContent).join(', ');
     }
 
+    previous?.addEventListener('click', () => {
+      shelfStart = Math.max(0, shelfStart - shelfPageSize);
+      renderShelf();
+      if (previous.disabled) shelfNext.focus({preventScroll:true});
+    });
     shelfNext.addEventListener('click', () => {
       const nextStart = shelfStart + shelfPageSize;
       shelfStart = nextStart < activeCards.length ? nextStart : 0;
@@ -2216,7 +2233,7 @@
       });
     }
     document.getElementById('home-shelf-filters').hidden = false;
-    shelfNext.hidden = shelfCards.length <= shelfPageSize;
+    renderShelf();
   }
   if (location.hash === '#tulokset') requestAnimationFrame(() => results.scrollIntoView());
   if (location.hash === '#valitsin') requestAnimationFrame(() => finderSection.scrollIntoView());
