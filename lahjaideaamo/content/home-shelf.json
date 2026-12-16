@@ -1,7 +1,7 @@
 [
   {"guide":"lukijalle","anchor":"sakura-densya","title":"Pienoiskatu kirjahyllyyn","label":"Koottava lahja","image":"/tuote-qa-askartelu-sakura.webp","tags":["itse"]},
   {"guide":"lahja-pelaajalle","anchor":"pelihalli","title":"Ilta pelihallissa","label":"Elämys Tampereella","image":"/opas-ikuri-arcade-tampere.webp","tags":["elamys"]},
-  {"guide":"joululahja-teinille","pick":"lautapelit-lisa-4","label":"Peli kahdelle","image":"/tuote-sling-puck-640.webp","contain":true,"tags":["alle-20"]},
+  {"guide":"joululahja-alle-20-euroa","pick":"pelaaminen-snes-muki","label":"Retropelaajalle","contain":true,"tags":["alle-20"]},
 
   {"guide":"lahja-10-vuotiaalle","pick":"askartelu-glow-kristallit","title":"Kasvata hohtavia kiteitä","label":"Pienelle tutkijalle","tags":["alle-20","itse"]},
   {"guide":"lahja-koiranomistajalle","pick":"lemmikit-koirapakopeli","title":"Pakohuone koiran kanssa","label":"Elämys Turussa","tags":["elamys"]},

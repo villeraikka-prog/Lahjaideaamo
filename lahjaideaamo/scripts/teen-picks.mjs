@@ -13,6 +13,7 @@ const topics = {
   lautapelit: 'Kavereiden kanssa'
 };
 const choices = [
+  ['c:kahvi-kaakaotikut', 13, 'lautapelit', 'Kutsu kaverit kaakaolle. Jokainen saa sekoittaa oman suklaatikkunsa kuumaan maitoon.'],
   ['c:lautapelit-1', 14, 'lautapelit', 'Kolmen suora kahdelle. Isolla nappulalla voi peittää pienemmän, joten peli kääntyy yhdellä siirrolla.'],
   ['c:kirjat-pakohuonekirja', 13, 'askartelu lautapelit', 'Käytetystä kirjasta saa ohjeet oman pakohuoneen rakentamiseen. Sopii arvoitusten keksijälle.'],
   ['c:kauneus-depend-crystal-nail-art', 13, 'kauneus', 'Kynsien koristeluun lakka, päällyslakka, tarroja ja pieniä koristeita samassa paketissa.'],
@@ -44,7 +45,6 @@ const choices = [
   ['t:astro', 13, 'askartelu', 'LEGO Creator -rakentajalle kolme eri mallia samasta sarjasta. Yksi malli kerrallaan.'],
   ['c:askartelu-lisa-0', 14, 'askartelu', 'Pieniä merieläimiä neulahuovutuksesta kiinnostuneelle. Sopii rauhalliseen näpertelyyn.'],
   ['c:askartelu-premium-2', 15, 'askartelu', 'Vesivärit ja lehtiö samassa paketissa. Sopii oman maalausharrastuksen alkuun.'],
-  ['c:lautapelit-lisa-4', 13, 'lautapelit', 'Nopeita kaksinpelejä. Kumpi ehtii ensin singota kaikki omat nappulansa vastustajan puolelle?'],
   ['c:lautapelit-pelipoyta', 16, 'lautapelit', 'Peli-iltaan, jossa on aikaa rakentaa oma korttipakka ja kilpailla matkasta El Doradoon.'],
   ['c:vaatteet-farkkupaja', 17, 'yllata', 'Viikonlopun vaihtovaatteet mukaan yhdellä laukulla. Sopii yökyläilijälle tai lyhyille reissuille.']
 ];

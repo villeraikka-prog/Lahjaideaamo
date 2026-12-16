@@ -1,3 +1,4 @@
+import { toolPicks } from './tool-picks.mjs';
 import { insertChoices } from './shop-choices.mjs';
 import { comparison } from './card-comparison.mjs';
 import { createHash } from 'node:crypto';
@@ -167,6 +168,10 @@ if (cloudflare) {
         if (!html.includes('/ilme.css')) assets += '  <link rel="stylesheet" href="/ilme.css">\n';
         const route = '/' + relative(output, path).replaceAll('\\', '/').replace(/index\.html$/, '');
       if (canonicalPages.has(route)) {
+        if (html.includes('<!-- tool-picks -->')) {
+          html = html.replace('<!-- tool-picks -->', toolPicks(route.slice(1,-1)));
+          assets += '  <link rel="stylesheet" href="/tool-picks.css">\n  <script defer src="/tool-picks.js"></script>\n';
+        }
         html = markShopLinks(html);
         const shop = route === '/' || html.includes('data-guide-offer="');
         if (shop) shopPages.set(route, html);

@@ -443,7 +443,7 @@ test('the unfiltered opening shows a product, an experience and a handmade gift,
   const page = boot();
   const expected = page.finder().matchingIds;
   const first = page.state().lastSelection;
-  assert.deepEqual(first, ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'koti-popcornmaistelu']);
+  assert.deepEqual(first, ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'kahvi-lisa-0']);
   assert.deepEqual(first.slice(0, 3).map(id => page.idea(id).types[0]), ['esine', 'elamys', 'itse']);
   assert.equal(new Set(page.finder().merchants).size, first.length);
   assert.ok(first.every(id => page.idea(id).budgetCeiling <= 35));

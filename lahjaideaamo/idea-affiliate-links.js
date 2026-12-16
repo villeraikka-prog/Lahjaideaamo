@@ -412,7 +412,8 @@ const ideaAffiliateLinks = {
     "imageAlt": "Huzzle Cast Quartet -metallipulman pakkaus",
     "url": "https://go.coolstuff.fi/t/t?a=1099569216&as=2135692721&t=2&tk=1&url=www.coolstuff.fi/lelut-pelit/palapelit/huzzle-games-metallipulmat-mahdoton-pid-18374?variant=17176",
     "image": "/tuote-huzzle-quartet.jpg",
-    "imageCaption": "Tuotekuva"
+    "imageCaption": "Tuotekuva",
+    "unavailableSince": "16.12.2026"
   },
   "lautapelit-lisa-6": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2845459&fid=2143&url=https://www.proshop.fi/Lautapelit/Pandemic-Legacy-Blue-Season-1-ENG-lautapeli/2845459",
@@ -1569,7 +1570,14 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "price": 125,
     "priceScope": "whole-gift",
-    "noteOverride": "Lahjakortti kattaa yhden paikan noin 2,5 tunnin suomenkielisellä kurssilla. Kurssi pidetään vähintään kuuden osallistujan ryhmässä; varmista sopiva toteutuva kurssipäivä."
+    "noteOverride": "Lahjakortti kattaa yhden paikan noin 2,5 tunnin suomenkielisellä kurssilla. Kurssi pidetään vähintään kuuden osallistujan ryhmässä; varmista sopiva toteutuva kurssipäivä.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-kahvi-7.webp",
+    "imageAlt": "Maitokahvi baristakurssilla"
   },
   "yleinen-4-2": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fmiljookuvaus-perus-paketti%2F",
@@ -1699,7 +1707,12 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "price": 24,
     "priceScope": "whole-gift",
-    "noteOverride": "Osta kaksi 12 euron pääsylippua samalle yleisövuorolle Tampereella. Yhteensä 24 €."
+    "noteOverride": "Osta kaksi 12 euron pääsylippua samalle yleisövuorolle Tampereella. Yhteensä 24 €.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    }
   },
   "pelaaminen-7": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvr-elamys-yhdelle-pyhtaa%2F",
@@ -1723,10 +1736,19 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "price": 65,
     "priceScope": "whole-gift",
-    "noteOverride": "Paketti on kolmelle ja kestää noin 75 minuuttia. Sotaan sijoittuva pakohuone sopii järjestäjän mukaan parhaiten kouluikäisistä ylöspäin. Tila ei ole esteetön; varmista myös pelin kieli."
+    "noteOverride": "Paketti on kolmelle ja kestää noin 75 minuuttia. Sotaan sijoittuva pakohuone sopii järjestäjän mukaan parhaiten kouluikäisistä ylöspäin. Tila ei ole esteetön; varmista myös pelin kieli.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-lautapelit-5.webp",
+    "imageAlt": "Bunkkeripakopelin ovi",
+    "titleOverride": "Bunkkeripakopeli kolmelle Luumäellä",
+    "textOverride": "Kuka huomaa ensimmäisen vihjeen? Kootkaa kolmikko ja ratkokaa arvoituksia vanhassa bunkkerissa Luumäellä."
   },
   "ruoka-7": {
-    "noteOverride": "Ostokohde on Ravintola Cavernan iltabuffet kahdelle Helsingissä. Juomien sisältymistä ei tässä tallennetussa aineistossa vahvisteta. Palvelun hinta tarkistettu 9.12.2026.",
+    "noteOverride": "Ravintola Caverna, Helsinki. Tarkista juomien hinnat ja varaa pöytä erikseen.",
     "textOverride": "Viettäkää yhteinen illallinen Ravintola Cavernassa Helsingissä. Lahja kattaa iltabuffetin kahdelle.",
     "titleOverride": "Cavernan iltabuffet kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Filtabuffet-kahdelle-ravintola-caverna-helsinki-shorts%2F",
@@ -1737,7 +1759,14 @@ const ideaAffiliateLinks = {
     "matchType": "service",
     "checkedOn": "9.12.2026",
     "price": 99,
-    "priceScope": "whole-gift"
+    "priceScope": "whole-gift",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-ruoka-7.webp",
+    "imageAlt": "Iltabuffetin grilliruokaa Ravintola Cavernassa"
   },
   "elamykset-premium-2": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Fruokaelamykset%2Fmakuelamykset-ravintolalahjakortit%2F",
@@ -1939,7 +1968,8 @@ const ideaAffiliateLinks = {
     "imageAlt": "Sling Puckin puinen pelilauta, kymmenen nappulaa ja pakkaus",
     "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&url=www.partyking.fi/sling-puck-lautapeli-77837.html",
     "image": "/tuote-sling-puck.jpg",
-    "imageCaption": "Tuotekuva"
+    "imageCaption": "Tuotekuva",
+    "unavailableSince": "16.12.2026"
   },
   "puutarha-omenapuu": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2922408&fid=2143&url=https://www.proshop.fi/Puutarhatyoekalut/Gardena-NatureLine-teraevae-lapio/2922408",
@@ -2366,7 +2396,14 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "priceScope": "whole-gift",
     "price": 250,
-    "noteOverride": "Opetus englanniksi; myös italia/kroatia mahdollisia. Ikäraja 18; vähintään 7-vuotias voi osallistua aikuisen kanssa. Työt valmistuvat myöhemmin noudettaviksi."
+    "noteOverride": "Opetus englanniksi; myös italia/kroatia mahdollisia. Ikäraja 18; vähintään 7-vuotias voi osallistua aikuisen kanssa. Työt valmistuvat myöhemmin noudettaviksi.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-koti-5.webp",
+    "imageAlt": "Keramiikkapajassa tehty pieni kuppi"
   },
   "elamykset-lisa-5": {
     "textOverride": "Kokeilkaa salsaa tunnin yksityisopetuksessa Helsingissä. Sama lahja kattaa 1–4 osallistujaa, joten mukaan voi ottaa pienen porukan.",
@@ -2380,7 +2417,14 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "priceScope": "whole-gift",
     "price": 95,
-    "noteOverride": "Valitse tämä vaihtoehto, jos saaja haluaa kokeilla salsaa."
+    "noteOverride": "Valitse tämä vaihtoehto, jos saaja haluaa kokeilla salsaa.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-elamykset-lisa-5.webp",
+    "imageAlt": "Pari salsatunnilla"
   },
   "pelaaminen-premium-2": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpeli-ilta-vanhan-ajan-pelihallissa-ryhmaelle-2-15%2F",
@@ -2392,9 +2436,16 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "priceScope": "whole-gift",
     "price": 200,
-    "titleOverride": "Pelihalli kahdeksi tunniksi omalle porukalle",
+    "titleOverride": "Pelihalli omalle porukalle Tampereella, 2 h",
     "textOverride": "Varatkaa porukalle kahden tunnin peli-ilta vanhan ajan pelihallissa ja sopikaa lyhyt turnaus, jossa kaikkien ei tarvitse tuntea samoja pelejä.",
-    "noteOverride": "Paketti sisältää kahden tunnin peli-illan. Tila ei ole täysin esteetön. Järjestäjän suositus yli 4-vuotiaille."
+    "noteOverride": "Paketti sisältää kahden tunnin peli-illan. Tila ei ole täysin esteetön. Järjestäjän suositus yli 4-vuotiaille.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-pelaaminen-premium-2.webp",
+    "imageAlt": "Tampereen pelihallin pelikoneita"
   },
   "yleinen-4-3": {
     "textOverride": "Anna 1–6 hengelle kaksi yötä Minivilla Peikonpesässä talviviikonloppuna. Lahjakortti on voimassa kuusi kuukautta ostosta. Kohde sopii rauhalliseen lomailuun, ei juhlintaan.",
@@ -2411,6 +2462,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Pikadiilin voimassaolo on kuusi kuukautta ostosta; tarkista valittavat viikonloput. Myyjän sijaintitiedoissa Hämeenlinna/Loppi/Renko eroavat, joten kaupunkia ei nimetä CTA:ssa. Kohde ei sovi juhlintaan."
   },
   "korut-5": {
+    "unavailableSince": "16.12.2026",
     "titleOverride": "SÖLV-hopeasormuspaja yhdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fhopeasormustyoepaja-soelv-helsinki-yhdelle1%2F",
     "label": "SÖLV-korupaja yhdelle: oma hopeasormus – Helsinki – Elämyslahjat",
@@ -2541,7 +2593,14 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "priceScope": "whole-gift",
     "price": 150,
-    "noteOverride": "Ohjaus englanniksi. Paketti kattaa kaksi osallistujaa; varmista sopiva paja-aika ja järjestäjän osallistumisehdot ennen ostoa."
+    "noteOverride": "Ohjaus englanniksi. Paketti kattaa kaksi osallistujaa; varmista sopiva paja-aika ja järjestäjän osallistumisehdot ennen ostoa.",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    },
+    "image": "/tuote-kauneus-lisa-6.webp",
+    "imageAlt": "Tuoksun valmistusta työpajassa"
   },
   "korut-kivihionta": {
     "titleOverride": "Kivihiontapäivä kahdelle",
@@ -3569,7 +3628,12 @@ const ideaAffiliateLinks = {
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026"
+    "checkedOn": "9.12.2026",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    }
   },
   "kauneus-varit": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkasvomaalaukset-10-20-lle%2F",
@@ -3636,7 +3700,12 @@ const ideaAffiliateLinks = {
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026"
+    "checkedOn": "9.12.2026",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    }
   },
   "elamykset-3": {
     "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop",
@@ -3706,7 +3775,12 @@ const ideaAffiliateLinks = {
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026"
+    "checkedOn": "9.12.2026",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    }
   },
   "kahvi-lisa-5": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fslurp-kahvielaemys-2kk%2F",
@@ -3728,7 +3802,12 @@ const ideaAffiliateLinks = {
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026"
+    "checkedOn": "9.12.2026",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    }
   },
   "korut-6": {
     "url": "https://at.ivalo.com/t/t?a=2052140535&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fivalo.com%2Ffi%2Fproducts%2Flily-of-the-valley-kaulakoru-vihrea%3Fvariant%3D55041755349315",
@@ -3799,7 +3878,12 @@ const ideaAffiliateLinks = {
     "network": "Adtraction",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026"
+    "checkedOn": "9.12.2026",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "16.12.2026"
+    }
   },
   "yleinen-0-3": {
     "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28139%2Fhukka-saunajoy-hierontakivi",
@@ -7216,7 +7300,8 @@ const ideaAffiliateLinks = {
       "ruoka"
     ],
     "sourceSKU": "26916",
-    "sourceFeedId": 413
+    "sourceFeedId": 413,
+    "unavailableSince": "16.12.2026"
   },
   "koti-muurla-emalimuki": {
     "addToFinder": true,
@@ -7326,6 +7411,7 @@ const ideaAffiliateLinks = {
     "sourceFeedId": 413
   },
   "kahvi-kaakaotikut": {
+    "alsoIn": ["koti","ruoka"],
     "addToFinder": true,
     "url": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-kaakaotikut&url=https%3A%2F%2Fwww.kahvikaveri.fi%2Fp%2Fsuklaatikkari-mome-choc-o-lait-original-natural-vanilla-6-x-33-g%2F",
     "label": "Katso kaakaotikut — KahviKaveri",

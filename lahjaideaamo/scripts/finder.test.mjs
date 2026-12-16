@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '8af22bab15634635f0f5d26d152fa9283dbef4165042480bb679c71852e85a12');
+    '66dab36dc972aa8bf658614f283606d9e57145a428eab6bbe4f960c0d8383e4c');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -572,7 +572,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 214);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'c299322d9b567477e3b154c7b2c096762709907f43eb2e6d39075d1d242a6b42', 'Reviewed historical enrichment records changed');
+    'af0c61c65e5c1c393053fcde9d4ef6a5e2806f8fb837bd639092b7a1f52a6639', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -634,7 +634,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 218);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '95804e4d9b272c2d9714e834d8da9553908cd4033da0998903ba05353d0df07d', 'Reviewed enrichment records changed');
+    'b8b776f690725c8e7ee55dff8689fd816c51bc974f249bb40a7e0a72834ab8bd', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1037,14 +1037,14 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const curatedAdditions = Object.fromEntries([...curationBatchOneIds].map(id => [id, affiliateAdditions[id]]));
   // Full records, including IDs and URLs, pinned to the approved 2026-12-09 batch metadata.
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(curatedAdditions))).digest('hex'),
-    '555dc79cc4806dbb73561c8b39f01d8df5b1db993290f489f842272f5359f15d', 'Approved batch-one offers changed');
+    'c0b97a670b803f0d52d0d9eb9f6a2c3a4b3caa055594e169e7100392836d4bae', 'Approved batch-one offers changed');
   const batchTwoAdditions = Object.fromEntries([...curationBatchTwoIds].map(id => [id, affiliateAdditions[id]]));
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(batchTwoAdditions))).digest('hex'),
-    '15029dbb1ff0013e60fbad615c7e883c50e10ff4877b906b59bb149c2420ae48', 'Approved batch-two offers changed');
+    '7da8a96179da641a0796206fc7b3a4e2511b508c353fca1e55cd318876c1dd67', 'Approved batch-two offers changed');
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 229);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'bb3bfbacd21af45bc3fcbe2ea57f87293fe336704eca1338697fc056777a034e', 'Reviewed established enrichment records changed');
+    '0a7e456c88c43fc73514a0673c936b8c7fb7d5d5460e2bd092c2a76307c30a78', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1306,7 +1306,7 @@ test('reviewed maximum searches keep three different gifts and photos in price o
 test('small budgets open with three choices in the audited gaps', () => {
   const examples = [
     ['koti', 'lapsi', 'koti-aurinkokuntatarrat'],
-    ['koti', 'tyokaveri', 'koti-popcornmaistelu'],
+    ['koti', 'tyokaveri', 'koti-muurla-emalimuki'],
     ['kauneus', 'lapsi', 'kauneus-kylpyvaahto'],
     ['kauneus', 'teini', 'kauneus-kasvomaalaus'],
     ['askartelu', 'lapsi', 'askartelu-yksisarviskiteet'],
@@ -1503,5 +1503,16 @@ test('personalised route and nursery gifts stay distinct, including expanded res
     const main = openingIdeas([...targeted].sort((a,b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
     assert.ok(main.some(i => i.id === id), id);
     assert.equal(new Set(main.map(i => giftQuality[i.id].family)).size, 3);
+  }
+});
+
+test('Today max budgets have a match and exclude withdrawn or duplicate products', () => {
+  const hidden = new Set(['lautapelit-lisa-1','lautapelit-lisa-4','korut-5','koti-popcornmaistelu']);
+  for (const interest of Object.keys(themedIdeas)) for (const recipient of Object.keys(recipientLabels)) {
+    for (const budget of [15,20,35,50,75,100,150,300]) {
+      const {targeted} = ideaPools({interest,recipient,budget,budgetMode:'max',today:true});
+      assert.ok(targeted.length, [interest,recipient,budget].join('/'));
+      assert.ok(targeted.every(item => !hidden.has(item.id)));
+    }
   }
 });

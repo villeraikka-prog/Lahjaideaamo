@@ -66,10 +66,10 @@
       ['Viikonloppu lukemiseen', 'Varaa rauhallinen yöpaikka ja jätä ohjelmaan reilusti aikaa kirjoille.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
     ]},
     puutarha: {audience:'puutarhurille', items:[
-      ['Siemenkirje ensi kevääksi', 'Pujota kirjekuoreen pari lajiketta ja merkitse, milloin ne voi kylvää.', ["itse"], 'Parvekkeelle sopivat eri kasvit kuin isolle kasvimaalle.'],
+      ['Siemenkirje ensi kevääksi', 'Jos sinulla on siemeniä kotona, jaa pari lajiketta pieniin paperipusseihin. Kirjoita päälle lajike ja kylvöaika.', ["itse"], 'Parvekkeelle sopivat eri kasvit kuin isolle kasvimaalle.'],
       ['Pistokas omasta kasvista', 'Juurruta pistokas valmiiksi ja laita purkkiin nimilappu sekä lyhyt kasteluohje.', ["esine"], 'Selvitä, sopiiko kasvi kotiin, jossa on kissa tai koira.'],
       ['Puutarhakäsineet tai siemenpussi', 'Liukaspintaisiin varsiin kannattaa valita pitävä hanska. Siemenet ovat helpompi ostos, jos koko on epäselvä.', ["esine"], 'Valitse siemenet kasvupaikan valon ja tilan mukaan.'],
-      ['Saviruukun maalaus yhdessä', 'Osta kaksi ruukkua ja maalatkaa ne samana iltana, vaikka kumpikin eri värillä.', ["elamys"], 'Valitse ulkoruukkuun säänkestävä maali.'],
+      ['Saviruukun maalaus yhdessä', 'Kirjoita korttiin kutsu ruukkumaalausiltaan. Hanki kaksi ruukkua ja maalit ennen sovittua iltaa.', ["elamys"], 'Valitse ulkoruukkuun säänkestävä maali.'],
       ['Oksasakset', 'Valitse sakset niiden oksien mukaan, joita saaja yleensä leikkaa.', ["esine"], 'Kokeilkaa kahvan kokoa ja selvittäkää kätisyys.'],
       ['Kierros taimistolla', 'Käykää valitsemassa taimi yhdessä ja pysähtykää paluumatkalla kahville.', ["elamys"], 'Kasvin on mahduttava sekä kuljetukseen että saajan pihaan tai parvekkeelle.'],
       ['Istutuslaatikko', 'Kapeaan laatikkoon mahtuu parvekkeella yrttejä. Pihalle voi ottaa leveämmän mallin.', ["esine"], 'Mittaa paikka ja selvitä, mihin kasteluvesi valuu.'],
@@ -312,7 +312,7 @@
     puutarha: {
       'kasvatussetti': [3, ['Helsienen osterivinokkaat kahdelle', 'Anna toinen kasvatuslaatikko lahjaksi ja pidä toinen itse. Kun sienet ilmestyvät, vertailkaa satoa ja paistakaa ne yhdessä.', ['esine'], 'Just Growkit -tuplapakkauksen tuotehinta on 29 €.', undefined, undefined, [29, 29]]],
       'kasvikaappi': [8, ["Kasvivalolla varustettu sisäpuutarha","Laita ensimmäiseen kylvöön basilikaa, minttua ja yksi saajan valitsema yllätysyrtti. Talvellakin pääsee poimimaan lehtiä pöytään.",["esine"],"Varmista laitteen leveys ja täyttöpakettien hinta."]],
-      'omenapuu': [8, ["Oma omenapuu istutettuna","Valitkaa lajike taimistolla ja hoitakaa istutus yhdessä. Nuoruuden pihapuussa ensimmäinen omena maistuu erityiseltä.",["esine"],"Varmista lupa, kasvuvyöhyke ja pölyttäjä ennen varausta."]],
+      'omenapuu': [8, ["Oma omenapuu istutettuna","Anna kortissa lupaus kevään istutustalkoista. Valitkaa lajike taimistolla ja hoitakaa istutus yhdessä. Nuoruuden pihapuussa ensimmäinen omena maistuu erityiseltä.",["esine"],"Varmista lupa, kasvuvyöhyke ja pölyttäjä ennen varausta.","Kutsu tänään"]],
       'kasvihuone': [9, ["Pieni kasvihuone tomaateille","Sopii porukan lahjaksi, kun saaja on jo kasvattanut taimet ikkunalla ja haaveilee omasta tomaattihuoneesta.",["esine"],"Mitat, paikka ja kokoamisapu kannattaa sopia etukäteen."]],
       'mansikka': [4, ["Mansikkamaa parvekelaatikkoon","Valitse kuukausimansikan taimia, multa ja riittävän syvä laatikko. Jätä nimikyltti saajan kirjoitettavaksi.",["esine"],"Parvekkeen valoisin paikka on paras ensimmäiselle sadolle."]]
     },
@@ -333,9 +333,9 @@
       'iltapaivatee': [8, ["Iltapäivätee ja hotelliyö","Sopikaa juhlapäivän alkuun pieniä leivoksia ja pitkä teehetki. Yöksi voi jäädä vaikka oman kaupungin keskustaan.",["elamys"],"Kysy teetarjoilun ja huoneen yhteishinta. Lapselle voi pyytää kaakaon.","Kutsu tänään"]],
       'kuppipaja': [8, ["Omat teemukit savipajassa","Varaa oma ohjattu aika pienelle seurueelle. Tehkää jokaiselle muki, josta näkee jo hyllyssä, kenen se on.",["elamys"],"Pyydä tarjous savineen, lasituksineen ja polttoineen.","Kutsu tänään"]],
       'teesalonki': [6, ["Iltapäivätee ja pieni juhlakakku","Varaa pöytä kahdelle ja kerro etukäteen päivänsankarista. Valitkaa kakkuvitriinistä toinen toisellenne palat.",["elamys"],"Tarkista lasten juomavaihtoehdot ja tarjoilun koko.","Kutsu tänään"]],
-      'rooibos': [1, ["Rooibos ja itse leivotut pikkuleivät","Laita pieneen rasiaan keksejä ja hedelmäistä rooibosta. Kirjoita mukaan kutsu iltapäivän omiin teekutsuihin.",["syotava"],"Rooibos on luontaisesti kofeiiniton."]],
+      'rooibos': [1, ["Rooibos ja itse leivotut pikkuleivät","Laita pieneen rasiaan keksejä ja hedelmäistä rooibosta. Kirjoita mukaan kutsu iltapäivän omiin teekutsuihin.",["syotava"],"Rooibos on luontaisesti kofeiiniton. Voit antaa kutsun jo tänään ja leipoa vasta ennen teekutsuja.","Kutsu tänään"]],
       'teekutsut': [2, ["Teekutsut pehmoille ja kavereille","Kattakaa pienet kupit, hedelmähauduke ja hillovoileivät. Lapsi saa tehdä menun ja jakaa kutsut.",["elamys","syotava"],"Anna juoman jäähtyä ennen tarjoilua.","Kutsu tänään"]],
-      'kaakaobaari': [4, ["Kaakaobaari omaan keittiöön","Kokoa pellille tummaa ja valkoista suklaata, kermavaahtoa ja pieniä vaahtokarkkeja. Kukin sekoittaa oman kuppinsa.",["syotava"],"Kysy ruokarajoitteet ennen suklaan ostoa."]],
+      'kaakaobaari': [4, ["Kaakaobaari omaan keittiöön","Kokoa pellille tummaa ja valkoista suklaata, kermavaahtoa ja pieniä vaahtokarkkeja. Kukin sekoittaa oman kuppinsa.",["syotava"],"Sovi kaakaoilta kortilla ja kysy ruokarajoitteet ennen suklaan ostoa.","Kutsu tänään"]],
       'keramiikka': [7, ["Käsin maalatut teekupit kahdelle","Varatkaa kaksi paikkaa keramiikkamaalaamosta ja maalatkaa kupit toisillenne. Anna mukaan ensimmäiset haudukkeet.",["elamys"],"Varmista polton hinta ja noutoaika.","Kutsu tänään"]]
     },
     vaatteet: {
@@ -562,7 +562,7 @@
     ruoka: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Sähköinen'},
     musiikki: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 3:'Kutsu tänään', 5:'Sähköinen'},
     kirjat: {0:'Itse tehty', 1:'Itse tehty', 2:'Nouto, jos saatavilla', 3:'Sähköinen', 5:'Sähköinen', 6:'Sähköinen'},
-    puutarha: {1:'Itse tehty', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'},
+    puutarha: {0:'Itse tehty', 1:'Itse tehty', 3:'Kutsu tänään', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'},
     korut: {0:'Kutsu tänään', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
     pelaaminen: {0:'Itse tehty', 1:'Sähköinen', 3:'Sähköinen'},
     liikunta: {0:'Itse tehty', 2:'Nouto, jos saatavilla', 3:'Kutsu tänään', 7:'Kutsu tänään'},
@@ -571,7 +571,7 @@
     kauneus: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 5:'Sähköinen', 7:'Kutsu tänään'},
     lautapelit: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
     koti: {1:'Nouto, jos saatavilla', 2:'Nouto, jos saatavilla', 5:'Kutsu tänään'},
-    lemmikit: {0:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'},
+    lemmikit: {0:'Nouto, jos saatavilla', 1:'Itse tehty', 5:'Kutsu tänään', 7:'Kutsu tänään'},
     elamykset: {0:'Kutsu tänään', 1:'Sähköinen', 5:'Sähköinen', 7:'Kutsu tänään'},
     kalastus: {0:'Itse tehty', 1:'Itse tehty', 2:'Nouto, jos saatavilla', 5:'Sähköinen', 7:'Kutsu tänään'},
     askartelu: {0:'Itse tehty', 1:'Nouto, jos saatavilla', 3:'Nouto, jos saatavilla', 5:'Kutsu tänään', 7:'Kutsu tänään'}
@@ -784,7 +784,8 @@
     }
     // A verified postal product cannot inherit the generic idea's same-day
     // pickup or electronic-delivery flag.
-    if (replacesPlaceholder) {
+    if (offer.unavailableSince) idea.unavailableSince = offer.unavailableSince;
+    if (replacesPlaceholder || offer.modeOverride === 'Sähköinen') {
       idea.mode = undefined;
       const delivery = offer.deliveryEvidence;
       if (offer.matchType === 'service' && offer.modeOverride === 'Sähköinen' &&
@@ -882,7 +883,7 @@
   const storageKey = 'lahjaideaamo.suosikit.v1';
   const sharedFavorites = window.LahjaFavorites;
   const categoryLimit = 3;
-  const starterGiftIds = ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'koti-popcornmaistelu'];
+  const starterGiftIds = ['musiikki-4', 'elamykset-5', 'vaatteet-lisa-3', 'kahvi-lisa-0'];
   const query = new URLSearchParams(location.search);
   let renderedSearch = location.search;
   let selection;

@@ -10,7 +10,7 @@ const choices = {
   'lahja-teinille': {
     14: [
       ['kirjat-lisa-5', 'Omille tarinoille', 'Kolme Moleskine-vihkoa', 'Kirjoita ensimmäiselle sivulle teidän oma sisäpiirivitsinne. Jätä kaksi muuta vihkoa nuoren omille jutuille.'],
-      ['lautapelit-lisa-4', 'Nopeaan kaksinpeliin', 'Sling Puck', 'Jos hän haastaa aina uusintaan, anna pöytäpeli ja lupaa pelata ensin kolme erää hänen kanssaan.']
+      ['kahvi-lisa-0', 'Kuvaajalle', 'Suklaakamera', 'Jos nuori kuvaa kaiken ennen kuin syö, tässä on hänelle sopiva herkku. Tästä kamerasta ei jää edes muistikorttia.']
     ],
     15: [
       ['elamykset-2', 'Kaverin kanssa Hyvinkäällä', 'Hohtominigolf kahdelle', 'Kumpi selviää 15 väylästä vähemmillä lyönneillä? Välineet kuuluvat hintaan. Rata ei ole esteetön.'],
@@ -26,10 +26,10 @@ const choices = {
     kahvi: [['kahvi-sahkoinen-kahvikortti', 'Kahvin ystävälle', 'KahviKaverin sähköinen lahjakortti', 'Kortti käy puoli vuotta verkkokaupassa ja myymälöissä. Tarkista lähetysaika kassalla, jos annatte lahjan jo tänään.']]
   },
   'lahja-teinipojalle': {
-    14: [['lautapelit-lisa-4', 'Kotiturnaukseen', 'Sling Puck kahdelle', 'Kumpikin yrittää saada omat kiekkonsa vastustajan puolelle kapeasta aukosta. Sopikaa ennen aloitusta, vaihtuuko vastustaja joka erän jälkeen.']],
+    14: [['lautapelit-1', 'Kaksinpeliin', 'Gobblet', 'Kolmen suora näyttää helpolta, kunnes vastustaja piilottaa nappulasi isomman alle. Sopikaa heti alkuun, että uusintaottelun saa pyytää.']],
     17: [
       ['vaatteet-farkkupaja', 'Viikonloppureissulle', 'Vetoketjullinen matkakassi', 'Pakkaa mukaan käsin kirjoitettu matkalupaus. Kerro, mille välille ostat lipun ja saako hän valita päivän.'],
-      ['lautapelit-lisa-1', 'Pulmien ratkojalle', 'Huzzle Quartet', 'Neljä metalliosaa pitäisi saada irti toisistaan. Pieni matkapeli sopii hänelle, joka yrittää vielä kerran ennen kuin pyytää vihjettä.']
+      ['kirjat-pakohuonekirja', 'Pulmien tekijälle', 'Oma pakohuone', 'Anna kirja ja lupaa toimia ensimmäisenä koekaniinina. Nuori saa suunnitella pulmat ja sinä tuot eväät.']
     ]
   },
   'lahja-teinitytolle': {
@@ -52,7 +52,7 @@ const choices = {
   },
   'lahja-pelaajalle': {
     budjetti: [
-      ['lautapelit-lisa-4', 'Alle 20 €', 'Sling Puck kahdelle', 'Pelaako hän mielellään vieruskaveria vastaan? Tässä pöytäpelissä kumpikin yrittää tyhjentää oman puolensa ensimmäisenä.'],
+      ['lautapelit-1', 'Kaksinpeliin', 'Gobblet', 'Kolmen suora näyttää helpolta, kunnes vastustaja piilottaa nappulasi isomman alle. Sopikaa heti alkuun, että uusintaottelun saa pyytää.'],
       ['pelaaminen-3', 'Ohjaimelle', 'Boba Fett -ohjainteline', 'Star Wars -fanille, jonka ohjain katoaa aina sohvatyynyjen väliin. Telineeseen voi nostaa myös puhelimen.']
     ]
   },

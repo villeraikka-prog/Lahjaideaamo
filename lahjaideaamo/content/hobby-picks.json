@@ -279,9 +279,8 @@
     "topics": [
       [
         "Kaksi pelaajaa",
-        "Nopeaan erään sopii sorminäppäryyttä vaativa Sling Puck. Kiireettömään iltaan voi valita yhteisen arvoituksen.",
+        "Nopeaan erään sopii laivanupotus. Kiireettömään iltaan voi valita yhteisen arvoituksen.",
         [
-          "lautapelit-lisa-4",
           "lautapelit-2",
           "horror",
           "lautapelit-pelipoyta"
@@ -293,7 +292,6 @@
         [
           "piirrajaarvaa",
           "lautapelit-2",
-          "lautapelit-lisa-4",
           "lautapelit-pelipoyta"
         ]
       ],
@@ -310,7 +308,6 @@
         "Yksi pelaaja",
         "Yksin ratkottava pulma kulkee taskussa. Pakohuonekirjan avulla voi puolestaan rakentaa arvoituksia muille.",
         [
-          "lautapelit-lisa-1",
           "kirjat-pakohuonekirja",
           "labyrintti"
         ]
@@ -319,9 +316,9 @@
         "En tiedä",
         "Yksin ratkottava pulma tai pieni kaksinpeli sopii myös pelien väliin.",
         [
-          "lautapelit-lisa-1",
           "lautapelit-2",
-          "lautapelit-lisa-4"
+          "labyrintti",
+          "kirjat-pakohuonekirja"
         ]
       ]
     ]
