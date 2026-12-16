@@ -2042,11 +2042,6 @@
     url.hash = 'suosikit';
     copyContent(url.href, copyFavorites, 'Listan linkki kopioitu', favoritesStatus, favoritesFallback, favoritesLink);
   });
-  const season = new Date();
-  const christmas = season.getMonth() === 10 || (season.getMonth() === 11 && season.getDate() <= 24);
-  document.querySelector('#seasonal-guide').hidden = !christmas;
-  document.querySelector('#default-guide').hidden = christmas;
-
   function restoreFinderFromUrl(initial = false) {
     const params = new URLSearchParams(location.search);
     const queryInterest = params.get('aihe');

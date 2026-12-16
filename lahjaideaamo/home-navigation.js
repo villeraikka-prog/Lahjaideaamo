@@ -1,4 +1,28 @@
 (() => {
+  // The evergreen links remain usable without JavaScript and after Christmas.
+  const quickLinks = document.querySelectorAll('[data-quick-gift]');
+  const advent = document.querySelectorAll('[data-advent]');
+  const ordinary = document.querySelectorAll('[data-ordinary]');
+  if (quickLinks.length || advent.length) {
+    const start = Date.parse('2026-12-16T00:00:00+02:00');
+    const end = Date.parse('2026-12-25T00:00:00+02:00');
+    let timer;
+    function refreshSeason() {
+      const now = Date.now();
+      const active = now >= start && now < end;
+      for (const link of quickLinks) {
+        link.href = active ? '/viime-hetken-lahja/' : '/lahja-tanaan/';
+        link.textContent = active ? 'Viime hetken joululahjat' : 'Lahja tänään';
+      }
+      for (const item of advent) item.hidden = !active;
+      for (const item of ordinary) item.hidden = active;
+      clearTimeout(timer);
+      if (now < end) timer = setTimeout(refreshSeason, Math.min(86400000, (active ? end : start) - now));
+    }
+    refreshSeason();
+    window.addEventListener('pageshow', refreshSeason);
+    document.addEventListener('visibilitychange', refreshSeason);
+  }
   const homeMenu = document.getElementById('home-menu');
   const homeNavigation = document.getElementById('home-navigation');
   if (!homeMenu || !homeNavigation) return;
