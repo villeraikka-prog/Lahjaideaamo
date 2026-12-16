@@ -169,6 +169,10 @@
         <button type="button" data-example="retki">Retkipäivä</button>
         <button type="button" data-example="lastenhoito">Vapaa ilta</button>
       </div>
+      <div class="voucher-revert" id="voucher-revert" hidden>
+        <span>Voit vielä palauttaa aiemman lahjan ja viestin.</span>
+        <button class="voucher-secondary" type="button" id="voucher-undo">Palauta tekstit</button>
+      </div>
       <div class="voucher-names">
         <label>Saajalle <input id="voucher-to" maxlength="48"></label>
         <label>Lahjan antaja <input id="voucher-from" maxlength="48"></label>
@@ -178,6 +182,7 @@
       <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="4" maxlength="240" aria-describedby="voucher-message-help voucher-message-count voucher-format-note"></textarea></label>
       <div class="voucher-message-help"><p id="voucher-message-help">Enintään 240 merkkiä. Pitkä teksti pienenee kortissa.</p><output id="voucher-message-count" for="voucher-message">0 / 240</output></div>
       <p id="voucher-format-note" class="sr-only" role="status" aria-live="polite"></p>
+      <button id="voucher-clear" class="voucher-secondary" type="button" hidden>Tyhjennä tekstit</button>
       <a class="voucher-preview-link" href="#voucher-preview">Katso valmis kortti <span aria-hidden="true">↓</span></a>
       <p>Voit lähettää kortin viestinä, kun lataat sen kuvana. Tekstisi käsitellään vain tässä selaimessa.</p>
     </form>

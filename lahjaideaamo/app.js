@@ -869,6 +869,9 @@
   const emptyNote = document.querySelector('#result-empty');
   let recoveryOptions = [];
   const moreButton = document.querySelector('#more-button');
+  const browseTools = document.querySelector('#browse-tools');
+  const collapseResults = document.querySelector('#collapse-results');
+  const clearFilters = document.querySelector('#clear-filters');
   const allIdeasNote = document.querySelector('#all-ideas-note');
   const copyButton = document.querySelector('#copy-button');
   const status = document.querySelector('#result-status');
@@ -1542,7 +1545,16 @@
       (idea.link.sponsored ? '<small>Mainoslinkki</small>' : '') + '</p>';
   }
 
+  const removedFavorite = document.querySelector('#removed-favorite');
+  const restoreFavorite = document.querySelector('#restore-favorite');
+  let removedId = null;
+  function dismissRemoval() {
+    removedId = null;
+    removedFavorite.hidden = true;
+  }
+
   function renderFavorites() {
+    if (removedId && (sharedIds.length || savedIds.includes(removedId))) dismissRemoval();
     const ids = sharedIds.length ? sharedIds : savedIds;
     favorites.hidden = !ids.length && !favoritesOpened && location.hash !== '#suosikit';
     favoritesJump.hidden = navFavorites.hidden = !ids.length;
@@ -1627,11 +1639,52 @@
       }
     }
     refreshFavoriteViews(button);
+    if (!saved && saveSurface === 'favorites' && !sharedIds.length && removedFavorite && sharedFavorites?.set) {
+      removedId = idea.id;
+      removedFavorite.querySelector('span').textContent = 'Poistettu: ' + idea.title;
+      removedFavorite.classList.add('is-floating');
+      removedFavorite.hidden = false;
+      restoreFavorite.focus({preventScroll: true});
+    }
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
     window.LahjaEvents?.track(saved ? 'gift_save' : 'gift_remove', {
       idea_id: idea.id, surface: saveSurface, placement: saveSurface
     });
   }
+
+  // Keep the action reachable without a timer. Dock it below the list
+  // once the reader continues elsewhere, so it cannot cover other controls.
+  function dockRemoval(event) {
+    if (removedId && !removedFavorite.contains(event.target)) removedFavorite.classList.remove('is-floating');
+  }
+  document.addEventListener('pointerdown', dockRemoval);
+  document.addEventListener('focusin', dockRemoval);
+  removedFavorite?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      dismissRemoval();
+      focusAfterRemoval();
+    }
+  });
+
+  function focusAfterRemoval() {
+    (favorites.hidden ? title : favoritesTitle).focus();
+  }
+  restoreFavorite?.addEventListener('click', () => {
+    if (!removedId) return;
+    const idea = favoriteIdeasById.get(removedId);
+    const change = sharedFavorites.set(removedId, true);
+    savedIds = validIds(change.ids);
+    canStore = change.canStore;
+    dismissRemoval();
+    refreshFavoriteViews();
+    favoritesStatus.textContent = idea.title + ' palautettu suosikkeihin.';
+    window.LahjaEvents?.track('gift_save', {idea_id: idea.id, surface: 'favorites', placement: 'favorites'});
+    focusAfterRemoval();
+  });
+  document.querySelector('#removed-favorite .close-restore')?.addEventListener('click', () => {
+    dismissRemoval();
+    focusAfterRemoval();
+  });
 
   if (sharedFavorites) sharedFavorites.subscribe(state => {
     if (state.reason === 'local') return; // The click handler preserves its own focus.
@@ -1937,6 +1990,15 @@
     ].filter(Boolean).join(' ');
     const remaining = ideaCount - lastSelection.length;
     moreButton.hidden = remaining === 0;
+    const expanded = lastSelection.length > initialCount;
+    if (browseTools) {
+      browseTools.hidden = !expanded && !remaining;
+      collapseResults.hidden = !expanded;
+      document.querySelector('#browse-progress').textContent = 'Näytetään ' + lastSelection.length + ' / ' + ideaCount +
+        (hasCategory && surprise ? ' (mukana yllätysidea)' : '');
+    }
+    if (clearFilters) clearFilters.hidden = !(recipient || hasCategory || type || today);
+    updateFilterSummary();
     moreButton.textContent = remaining === 1 ? 'Näytä vielä yksi idea' : 'Näytä vielä ' + Math.min(3, remaining) + ' ideaa';
     allIdeasNote.hidden = !ideaCount || !moreButton.hidden;
     copyButton.hidden = !ideaCount;
@@ -1949,6 +2011,15 @@
     });
     window.LahjaEvents?.observe();
     return surprise;
+  }
+
+  function updateFilterSummary() {
+    const summary = extraFilters.querySelector('summary');
+    if (summary) {
+      const active = Number(compactFinder.matches && selection.interest !== 'yllata') + Number(Boolean(selection.type)) + Number(selection.today) + Number(selection.budgetMode === 'band');
+      summary.textContent = (compactFinder.matches ? 'Kiinnostus ja muut rajaukset' : 'Tarkemmat rajaukset') +
+        (active ? ' (' + active + ')' : '');
+    }
   }
 
   function showTypeCounts() {
@@ -2039,6 +2110,28 @@
     history.replaceState(null, '', selectionUrl());
     renderedSearch = location.search;
     status.textContent = selection.interest !== 'yllata' && surprise ? 'Uusi yllätysidea on ' + surprise.title + '.' : 'Lahjaehdotukset vaihtuivat.';
+  });
+
+  clearFilters?.addEventListener('click', () => {
+    form.elements.recipient.value = '';
+    form.elements.interest.value = 'yllata';
+    typeFilter.value = '';
+    todayFilter.checked = false;
+    updateFilters();
+    form.elements.recipient.focus();
+    status.textContent = 'Muut rajaukset poistettu. ' + budgetLabel(selection) + '.';
+  });
+
+  collapseResults?.addEventListener('click', () => {
+    expandedCount = 0;
+    render('history');
+    const url = selectionUrl();
+    url.hash = 'tulokset';
+    history.replaceState(null, '', url);
+    renderedSearch = location.search;
+    title.focus({preventScroll: true});
+    results.scrollIntoView();
+    status.textContent = 'Näytetään taas ensimmäiset ' + lastSelection.length + ' ideaa.';
   });
 
   moreButton.addEventListener('click', () => {
@@ -2165,17 +2258,15 @@
   if (interestField) {
     const budgetField = form.elements.budget.closest('label');
     const advancedFields = extraFilters.querySelector('.finder-extra');
-    const summary = extraFilters.querySelector('summary');
     function placeInterestField() {
       const hadFocus = document.activeElement === interestControl;
       if (compactFinder.matches) {
         if (hadFocus || interestControl.value !== 'yllata') extraFilters.open = true;
         advancedFields.prepend(interestField);
-        summary.textContent = 'Kiinnostus ja muut rajaukset';
       } else {
         budgetField.before(interestField);
-        summary.textContent = 'Tarkemmat rajaukset';
       }
+      updateFilterSummary();
       if (hadFocus) interestControl.focus({preventScroll: true});
     }
     compactFinder.addEventListener('change', placeInterestField);

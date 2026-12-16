@@ -951,3 +951,22 @@ test('merchant image errors use a labelled local illustration once before hiding
     assert.deepEqual(sourceAssignments, [fallback], 'A failed local illustration must not trigger another image request');
   }
 });
+
+test('collapse restores the original results and clears the shared expansion', async () => {
+  const page = boot({query:'?aihe=askartelu&saaja=lapsi&budjetti=35&budjettimalli=max#tulokset'});
+  const original = page.state();
+  await page.get('#more-button').emit('click');
+  assert.ok(page.state().lastSelection.length > original.lastSelection.length);
+  await page.get('#collapse-results').emit('click');
+  assert.deepEqual(page.state(), original);
+  assert.equal(new URL(page.url).searchParams.has('maara'), false);
+});
+
+test('filter reset retains both budget modes and clears hidden restrictions', async () => {
+  for (const mode of ['band', 'max']) {
+    const page = boot({query:'?aihe=kahvi&saaja=ystava&tyyppi=kortti&tanaan=1&budjetti=75&budjettimalli=' + mode});
+    await page.get('#clear-filters').emit('click');
+    assert.deepEqual(page.state().selection, {recipient:'', interest:'yllata', budget:75, budgetMode:mode, today:false, type:''});
+    assert.equal(page.get('#clear-filters').hidden, true);
+  }
+});

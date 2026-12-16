@@ -100,6 +100,7 @@
                   <span>Tarvitsen lahjan tänään</span>
                 </label>
                 <p class="finder-budget-help" id="gift-budget-help">Enintään näyttää myös halvemmat ideat. Hintaluokka näyttää vain valitsemasi hintavälin.</p>
+                <button class="tool-link" id="clear-filters" type="button" hidden>Poista muut rajaukset, säilytä budjetti</button>
               </div>
             </details>
           </form>
@@ -160,6 +161,11 @@
         <div id="idea-results"></div>
         <p class="today-note" id="today-note" hidden>Kutsun voit antaa heti ja sopia päivän myöhemmin. Elämyslahjoilla valitse eLahja ja maksa heti. Laskulla lahjakortti lähtee vasta, kun maksu näkyy perillä. Tarkista muista kaupoista toimitus- tai noutoaika.</p>
         <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
+        <div class="browse-tools" id="browse-tools" hidden>
+          <span id="browse-progress"></span>
+          <button type="button" class="tool-link" id="collapse-results" aria-controls="idea-results" hidden>Näytä vain ensimmäiset</button>
+          <a href="#gift-recipient">Muuta hakua</a>
+        </div>
         <div class="result-actions">
           <button id="more-button" class="button button-primary" type="button" aria-controls="idea-results">Näytä lisää ideoita</button>
           <button class="shuffle-button" id="shuffle-button" type="button">Vaihda yllätysidea</button>
@@ -203,6 +209,11 @@
         </div>
         <ul class="favorites-list" id="favorites-list"></ul>
       </section>
+      <div id="removed-favorite" class="removed-favorite" hidden>
+        <span></span>
+        <button type="button" class="tool-link" id="restore-favorite">Peru poisto</button>
+        <button type="button" class="close-restore" aria-label="Sulje ilmoitus">×</button>
+      </div>
       <p class="sr-only" id="favorites-status" role="status"></p>
     </div>
 

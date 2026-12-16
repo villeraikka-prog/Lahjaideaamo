@@ -729,6 +729,34 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 @media screen and (min-width:1051px) and (max-width:1150px) {
   .home-page .result-card .shopping-option a { min-height:88px; }
 }
+.home-page .tool-link, .home-page .browse-tools a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:0; border:0; background:none; color:var(--accent-deep); font:inherit;
+  font-size:.875rem; font-weight:650; text-decoration:underline; text-underline-offset:4px;
+  cursor:pointer; text-align:left;
+}
+.home-page .tool-link:hover, .home-page .browse-tools a:hover { color:var(--accent); }
+.home-page .browse-tools, .home-page .removed-favorite {
+  display:flex; align-items:center; flex-wrap:wrap; gap:0 20px; padding:6px 16px;
+  border-radius:var(--radius-control); background:#eef0ff; color:var(--ink); font-size:.875rem;
+}
+.home-page .browse-tools { margin:12px 0 6px; }
+.home-page #browse-progress { margin-right:auto; font-weight:650; }
+.home-page .removed-favorite { margin:12px auto; }
+.home-page .removed-favorite.is-floating {
+  margin:0; position:fixed; z-index:50; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom));
+  width:max-content; max-width:calc(100% - 24px); gap:0 12px; box-sizing:border-box;
+  background:var(--surface,#fff); border:1px solid var(--line); box-shadow:0 6px 28px #171f4730;
+}
+.home-page .removed-favorite span { max-width:36ch; overflow-wrap:anywhere; }
+.home-page .close-restore { border:0; background:none; color:inherit; font-size:22px; min-width:44px; min-height:44px; cursor:pointer; }
+@media(max-width:600px) {
+  .home-page .browse-tools { gap:0 14px; padding:10px 12px 2px; }
+  .home-page #browse-progress, .home-page .removed-favorite span { flex-basis:100%; }
+  .home-page .close-restore { margin-left:auto; }
+}
+@media print { .home-page :is(.removed-favorite,.browse-tools,#clear-filters) { display:none; } }
+
 /* Reserve the same secondary action slot on both cards in the tablet row. */
 @media screen and (min-width:601px) and (max-width:1050px) {
   .home-page .result-card:nth-child(3):has(+ .result-card--surprise .shuffle-button:not([hidden])) .result-bottom::after {

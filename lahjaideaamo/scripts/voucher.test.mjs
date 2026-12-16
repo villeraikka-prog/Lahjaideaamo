@@ -44,12 +44,13 @@ function element(id = '') {
 }
 
 function voucherPage(search = '', { decode, fontsReady, loadExporter, hash = '' } = {}) {
-  const ids = ['voucher-editor', 'voucher-example', 'voucher-print', 'voucher-gift', 'voucher-message',
+  const ids = ['voucher-clear', 'voucher-undo', 'voucher-revert', 'voucher-editor', 'voucher-example', 'voucher-print', 'voucher-gift', 'voucher-message',
     'voucher-to', 'voucher-from', 'preview-gift', 'preview-message', 'preview-to', 'preview-from',
     'preview-title', 'voucher-edit-link', 'voucher-format-note', 'voucher-preview', 'voucher-template',
     'voucher-template-status', 'voucher-paper-art', 'preview-occasion', 'voucher-message-count',
     'voucher-download-pdf', 'voucher-download-png', 'voucher-export-actions', 'voucher-export-status', 'voucher-preset-status'];
   const elements = Object.fromEntries(ids.map(id => [id, element(id)]));
+  elements['voucher-revert'].querySelector = () => element();
   elements['voucher-paper-art'].decode = decode;
   const terms = examples.map(({ preset, theme, title, description, group }) => {
     const term = element();
@@ -444,4 +445,24 @@ test('guide links combine a template and a ready-made message', () => {
   assert.equal(elements['voucher-paper-art'].src, 'pohja-lapset.svg');
   assert.ok(elements['voucher-message'].value);
   assert.equal(elements['voucher-message'].value, voucherPage('?malli=retki').elements['voucher-message'].value);
+});
+
+test('browsing examples and clearing a card preserve a recoverable draft and the chosen template', () => {
+  const {elements: page} = voucherPage('?pohja=illallinen');
+  page['voucher-to'].value = 'Äiti';
+  page['voucher-message'].value = 'Oma viesti';
+  page['voucher-gift'].value = 'Yhteinen retki';
+  page['voucher-editor'].dispatch('input');
+  for (const {title} of examples.slice(0, 2)) {
+    page['voucher-example'].value = title;
+    page['voucher-example'].dispatch('change');
+  }
+  page['voucher-clear'].dispatch('click');
+  assert.equal(page['voucher-to'].value, '');
+  page['voucher-undo'].dispatch('click');
+  assert.equal(page['preview-message'].textContent, 'Oma viesti');
+  assert.equal(page['preview-gift'].textContent, 'Yhteinen retki');
+  assert.equal(page['preview-to'].textContent, 'Äiti');
+  assert.equal(page['voucher-preview'].dataset.template, 'illallinen');
+  assert.equal(page['voucher-revert'].hidden, true);
 });

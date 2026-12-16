@@ -108,6 +108,7 @@
 
   function updatePreview() {
     const inputs = readInputs();
+    if (clear) clear.hidden = !Object.values(inputs).some(Boolean);
     const formatted = layoutApi.formatMessage(inputs.message);
     const family = getComputedStyle(previewCard).fontFamily;
     let layout;
@@ -136,6 +137,55 @@
     return { inputs, template: templates.has(templatePicker.value) ? templatePicker.value : 'hetki', fontFamily: family };
   }
 
+  // Keep the draft in this editor only. Browsing several examples must not
+  // replace the user's original draft with an intermediate example.
+  const revert = document.querySelector('#voucher-revert');
+  const clear = document.querySelector('#voucher-clear');
+  const undo = document.querySelector('#voucher-undo');
+  let draft = null;
+  let lastExample = null;
+  function rememberDraft(clearAll) {
+    if (!revert) return;
+    const values = readInputs();
+    if (draft && lastExample && values.gift === lastExample.gift && values.message === lastExample.message) {
+      if (clearAll) {
+        draft.values.to = values.to;
+        draft.values.from = values.from;
+        draft.clearAll = true;
+        revert.querySelector('span').textContent = 'Voit palauttaa oman tekstisi ja nimet.';
+      }
+      return;
+    }
+    if (!clearAll && !values.gift && !values.message) return;
+    draft = {values, clearAll};
+    revert.querySelector('span').textContent = clearAll ? 'Kortin tekstit tyhjennettiin.' : 'Valmis teksti korvasi aiemman tekstin.';
+    revert.hidden = false;
+  }
+  clear?.addEventListener('click', () => {
+    rememberDraft(true);
+    lastExample = null;
+    for (const {input} of fields) input.value = '';
+    example.value = '';
+    presetStatus.textContent = 'Tekstit tyhjennettiin. Korttipohja säilyi.';
+    updatePreview();
+    undo.focus();
+  });
+  undo?.addEventListener('click', () => {
+    if (!draft) return;
+    if (draft.clearAll) {
+      fields[0].input.value = draft.values.to;
+      fields[1].input.value = draft.values.from;
+    }
+    gift.value = draft.values.gift;
+    message.value = draft.values.message;
+    example.value = '';
+    draft = lastExample = null;
+    revert.hidden = true;
+    presetStatus.textContent = 'Aiemmat tekstit palautettiin.';
+    updatePreview();
+    gift.focus();
+  });
+
   editor.addEventListener('input', updatePreview);
   editor.addEventListener('submit', (event) => event.preventDefault());
 
@@ -143,8 +193,10 @@
     // Choosing "Kirjoitan itse" does not erase a message already being edited.
     if (!example.value) return;
     presetStatus.textContent = '';
+    rememberDraft(false);
     gift.value = example.value;
     message.value = examples.get(example.value) ?? '';
+    lastExample = {gift: gift.value, message: message.value};
     updatePreview();
   }
   example.addEventListener('change', applyExample);

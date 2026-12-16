@@ -226,6 +226,13 @@
 }
 
 @page { size: A4 portrait; margin: 15mm; }
+.voucher-page .voucher-revert:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:8px; padding:12px; border-radius:10px; background:#eeefff; font-size:.875rem;
+}
+.voucher-page .voucher-editor :is(#voucher-undo,#voucher-clear) { min-height:44px; font-size:.875rem; }
+.voucher-page .voucher-editor #voucher-clear { border:none; background:none; padding:0; color:var(--accent-deep); text-decoration:underline; text-underline-offset:4px; }
+
 @media print {
   .voucher-page { background: #fff; color: #202743; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .voucher-page > :not(main),
