@@ -9,6 +9,7 @@ import {getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
 
 const readJson = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url), 'utf8'));
 const guides = readJson('guide-picks');
+const descriptions = readJson('guide-descriptions');
 const hobbies = readJson('hobby-picks');
 const extras = readJson('guide-pick-extras');
 const trade = new Map(tradeGifts.map(offer => [offer.key, offer]));
@@ -190,9 +191,10 @@ const shortCopy = new Map([
   ['kauneus-depend-crystal-nail-art', {text: 'Kynsien koristeluun lakka, päällyslakka, tarroja ja pieniä koristeita samassa paketissa.'}]
 ]);
 
-function renderPick(pick) {
+function renderPick(pick, slug) {
   if (!pick.filter?.includes('data-topics') && shortCopy.has(pick.key)) pick = {...pick, ...shortCopy.get(pick.key)};
-  const {key, title, image, imageAlt, href, label, price, priceDate, text, note, illustration} = pick;
+  const {key, title, image, imageAlt, href, label, price, priceDate, note, illustration} = pick;
+  const text = descriptions[slug]?.[key] ?? pick.text;
   const action = pick.shop && (label.length > 35 || /^Katso (tuote|lahja) [–—]/.test(label) || pick.filter?.includes('data-cents'))
     ? 'Katso kaupasta · ' + pick.shop : label.replace('floristin kukkatuote', 'kukkakimppu');
   const favorite = pickFavoriteId(pick);
@@ -270,6 +272,6 @@ export function applyGuideSelection(html, slug, {cover, picks, controls}) {
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
       (picker?.controls || controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
       '<div class="guide-selection-grid" data-count="' + picks.length + '">' +
-      (picker?.items || picks).map(renderPick).join('\n') + '</div></section>';
+      (picker?.items || picks).map(pick => renderPick(pick, slug)).join('\n') + '</div></section>';
   });
 }
