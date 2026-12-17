@@ -168,6 +168,7 @@ test('Takeads guide links retain the issued destination and the approved site or
 };
     if (new URL(link.attribs.href).searchParams.get('model')?.toLowerCase() === 'cpc') {
       assert.equal(link.attribs.href, empLinks[file], file);
+
     } else assert.ok(issuedLinks.has(link.attribs.href), file);
     assert.equal(link.attribs.referrerpolicy, 'origin', file);
     assert.match(link.attribs.rel || '', /\bsponsored\b/, file);
@@ -197,4 +198,14 @@ test('the removed competitor shopping routes do not return in editorial guides',
   for (const {file, nodes} of pages) for (const link of nodes.filter(node => node.name === 'a')) {
     assert.doesNotMatch(link.attribs?.href || '', excluded, file);
   }
+});
+
+test('photo guide preserves the issued mug subId, origin and sponsored label', () => {
+  const slug = 'kuvalahjat';
+  const source = readFileSync(path.join(root, slug, 'index.html'), 'utf8');
+  const nodes = walk(parseDocument(applyGuideSelection(source, slug, guideSelection(slug))));
+  const link = nodes.find(n => n.name === 'a' && n.attribs.href?.startsWith('https://tatrck.com/'));
+  assert.equal(link.attribs.href, 'https://tatrck.com/h/0Hu30_ch0fye?url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki&s=kuvalahjat-muki&model=CPA');
+  assert.equal(link.attribs.referrerpolicy, 'origin');
+  assert.equal(link.attribs.rel, 'sponsored');
 });

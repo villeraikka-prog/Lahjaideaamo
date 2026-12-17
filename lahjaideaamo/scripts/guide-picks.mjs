@@ -122,6 +122,10 @@ export function resolveGuidePick(slug, reference) {
   }
   const pick = kind === 'c' ? catalogPick(key) : kind === 't' ? tradePick(key) : extraPick(key);
   if (!pick.title || !pick.text || !pick.label) throw new Error('Incomplete guide selection: ' + reference);
+  if (slug === 'kuvalahjat' && key === 'lemmikit-3') {
+    pick.priceDate = '17.12.2026';
+    pick.href = 'https://tatrck.com/h/0Hu30_ch0fye?url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki&s=kuvalahjat-muki&model=CPA';
+  }
   const url = new URL(pick.href);
   if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
   const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
