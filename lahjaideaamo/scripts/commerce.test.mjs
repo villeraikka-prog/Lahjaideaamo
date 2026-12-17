@@ -209,3 +209,12 @@ test('photo guide preserves the issued mug subId, origin and sponsored label', (
   assert.equal(link.attribs.referrerpolicy, 'origin');
   assert.equal(link.attribs.rel, 'sponsored');
 });
+
+test('photo guide distinguishes the painting click without changing other placements or the product variant', () => {
+  const key = 'askartelu-omakuva';
+  const base = additions[key].url;
+  const get = slug => guideSelection(slug).picks.find(p => p.key === key).href;
+  assert.equal(get('lahja-vanhemmille'), base);
+  assert.equal(get('kuvalahjat'), base + '&clickref=kuvalahjat-omakuva');
+  assert.equal(new URL(get('kuvalahjat')).searchParams.get('u'), additions[key].sourceUrl);
+});

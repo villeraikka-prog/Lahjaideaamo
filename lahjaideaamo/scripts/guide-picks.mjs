@@ -126,6 +126,9 @@ export function resolveGuidePick(slug, reference) {
     pick.priceDate = '17.12.2026';
     pick.href = 'https://tatrck.com/h/0Hu30_ch0fye?url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki&s=kuvalahjat-muki&model=CPA';
   }
+  if (slug === 'kuvalahjat' && key === 'askartelu-omakuva' && new URL(pick.href).hostname === 'addrevenue.io') {
+    pick.href += '&clickref=kuvalahjat-omakuva';
+  }
   const url = new URL(pick.href);
   if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
   const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
