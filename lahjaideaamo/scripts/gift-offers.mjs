@@ -20,14 +20,14 @@ function tradeOffer(key, placementUrl, article) {
   const cost = (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.price);
   if (article) {
     return '<p><a rel="sponsored" href="' + href + '">' + shop + ' – ' + title + ' (mainoslinkki)</a>. ' +
-      escape(offer.note) + ' ' + cost + '. Hinta tarkistettu 3.12.2026.</p>';
+      escape(offer.note) + ' ' + cost + '. Hinta tarkistettu ' + escape(offer.checkedOn || '3.12.2026') + '.</p>';
   }
   const action = offer.shop === 'Lehtitukku' ? 'Katso lahjatilaus' : 'Katso tuote';
   return '<div class="guide-shop-offer" data-guide-offer="' + key + '" data-idea-id="' + escape(offer.theme + '-' + key) + '">' +
     '<img src="/tuote-tt-' + key + '.webp" width="640" height="500" loading="lazy" decoding="async" alt="' + title + '">' +
     '<div><p class="guide-offer-price"><strong>' + title + '</strong><span>' + cost + '</span></p><p>' + escape(offer.text) + '</p>' +
     '<p class="guide-offer-note">' + escape(offer.note) + '</p><p class="guide-offer-action"><a rel="sponsored" href="' + href + '">' +
-    action + ' – ' + shop + ' (mainoslinkki)</a></p><small>Hinta tarkistettu 3.12.2026.</small></div></div>';
+    action + ' – ' + shop + ' (mainoslinkki)</a></p><small>Hinta tarkistettu ' + escape(offer.checkedOn || '3.12.2026') + '.</small></div></div>';
 }
 
 function catalogOffer(key, slug) {

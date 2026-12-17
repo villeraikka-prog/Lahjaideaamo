@@ -4,7 +4,6 @@ const tradeGiftOffers = (() => {
     "Inessa": "https://affiliates.inessa.fi/c?c=13366&m=12&a=525413&r=",
     "HAVU": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=",
     "yvolve": "https://deals.yvolve.fi/c?c=38019&m=12&a=525413&r=",
-    "Evidensia": "https://partner.evidensia.fi/c?c=41041&m=12&a=525413&r=",
     "Digitukku": "https://deals.digitukku.fi/c?c=4626&m=12&a=525413&r=",
     "Virtasenkauppa": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_",
     "Bodylab": "https://tc.tradetracker.net/?c=36079&m=12&a=525413&r=",
@@ -326,26 +325,32 @@ const tradeGiftOffers = (() => {
       price: 29.99
     },
     {
-      key: "wobble",
-      theme: "lemmikit",
-      shop: "Evidensia",
-      brand: "LickiMat",
-      title: "Keinuva herkkukulho koiralle",
-      text: "Sipaise kupin sisäpintaan koiran omaa märkäruokaa. Kuppi keikkuu kuonon mukana, kun koira tavoittelee viimeistäkin suupalaa.",
-      note: "Kysy omistajalta, mistä koira pitää. Kulho on tarkoitettu nuoltavaksi, joten purulelua kaipaavalle kannattaa valita muuta.",
-      url: "https://kauppa.evidensia.fi/products/lickimat-wobble-vihrea",
-      price: 20.8
+      "key": "wobble",
+      "theme": "lemmikit",
+      "shop": "Muotitassu",
+      "brand": "Staey",
+      "title": "Moss Green -nuolumatto koiralle",
+      "text": "Sipaise koiran omaa märkäruokaa vihreän maton uriin. Kuono löytää kyllä viimeisenkin nokareen.",
+      "note": "Kysy omistajalta, mitä koira saa syödä. Matto on nuolemista varten, ei puruleluksi.",
+      "url": "https://muotitassu.fi/products/licking-mat-moss-green?variant=50477492699479&country=FI",
+      "price": 14,
+      "checkedOn": "17.12.2026",
+      "href": "https://in.muotitassu.fi/t/t?a=1956645098&as=2135692721&t=2&tk=1&cupa_sku=shopify_FI_9993731047767_50477492699479&fid=2520&epi=lahjavalitsin&epi2=lemmikit-wobble&url=https%3A%2F%2Fmuotitassu.fi%2Fproducts%2Flicking-mat-moss-green%3Fvariant%3D50477492699479%26country%3DFI",
+      "guideHref": "https://in.muotitassu.fi/t/t?a=1956645098&as=2135692721&t=2&tk=1&cupa_sku=shopify_FI_9993731047767_50477492699479&fid=2520&epi=lahja-koiranomistajalle&epi2=lemmikit-wobble&url=https%3A%2F%2Fmuotitassu.fi%2Fproducts%2Flicking-mat-moss-green%3Fvariant%3D50477492699479%26country%3DFI"
     },
     {
-      key: "hiiri",
-      theme: "lemmikit",
-      shop: "Evidensia",
-      brand: "Evidensia-kauppa",
-      title: "Nappulahiiri kissan kyläilytuliaiseksi",
-      text: "Täytä hiiri muutamalla kissan omalla nappulalla. Hauskinta on katsoa, keksiikö kissa heti, miten iltapalan saa tassulla ulos.",
-      note: "Hiiri on 9 cm korkea. Kauppa valitsee värin, herkut ostetaan erikseen.",
-      url: "https://kauppa.evidensia.fi/products/kissan-aktivointihiiri",
-      price: 6.4
+      "key": "hiiri",
+      "theme": "lemmikit",
+      "shop": "Proshop",
+      "brand": "Trixie",
+      "title": "Matatabi-pallo kissalle",
+      "text": "Kun kissa tökkää palloa tassullaan, sen sisällä helähtää kulkunen. Sopii kissalle, joka tykkää jahdata lattialla vieriviä leluja.",
+      "note": "Pallon halkaisija on 4 cm. Sujauta se pieneen rasiaan, ettei se karkaa matkalla sohvan alle.",
+      "url": "https://www.proshop.fi/Kissat/Trixie-Matatabi-Play-Ball-for-Cats-4cm/3185813",
+      "price": 8.05,
+      "checkedOn": "17.12.2026",
+      "href": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3185813&fid=2143&epi=lahjavalitsin&epi2=lemmikit-hiiri&url=https%3A%2F%2Fwww.proshop.fi%2FKissat%2FTrixie-Matatabi-Play-Ball-for-Cats-4cm%2F3185813",
+      "guideHref": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3185813&fid=2143&epi=mita-vieda-kylaan-kukkien-sijaan&epi2=lemmikit-hiiri&url=https%3A%2F%2Fwww.proshop.fi%2FKissat%2FTrixie-Matatabi-Play-Ball-for-Cats-4cm%2F3185813"
     },
     {
       key: "mikrofoni",
@@ -663,8 +668,8 @@ const tradeGiftOffers = (() => {
 
   return products.map(product => ({
     ...product,
-    href: productLink(product, 'valitsin'),
-    guideHref: productLink(product, 'opas')
+    href: product.href || productLink(product, 'valitsin'),
+    guideHref: product.guideHref || productLink(product, 'opas')
   }));
 })();
 

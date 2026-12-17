@@ -54,13 +54,15 @@ test('gift-card comparison preserves all original links and states missing value
   const expanded=comparison(slug,base);
   const page=applyGuideSelection(read(slug),slug,expanded);
   const cards=elements(page,'article').filter(el=>el.attribs['data-guide-selection']);
-  assert.equal(cards.length,6);
-  assert.equal(new Set(cards.map(el=>el.attribs.id)).size,6);
+  assert.equal(cards.length,7);
+  assert.equal(new Set(cards.map(el=>el.attribs.id)).size,7);
   for (const item of base.picks) assert.ok(sponsored(page).includes(item.href));
   const attrs=key=>cards.find(el=>el.attribs['data-guide-selection']===key).attribs;
+  assert.equal(attrs('musiikki-emp-5')['data-raja'],'5');
+  assert.match(page,/s=vertailu-emp/);
   assert.equal(attrs('scandic-lahjakortti')['data-raja'],'20');
   assert.match(attrs('antikvaari')['data-toimitus'],/itselle saajalle/);
-  assert.equal(cards.filter(el=>el.attribs['data-toimitus'].includes('tulosta')).length,3);
+  assert.equal(cards.filter(el=>el.attribs['data-toimitus'].includes('tulosta')).length,4);
   assert.equal(attrs('kahvi-sahkoinen-kahvikortti')['data-toimitus'],'');
   assert.equal(Number(attrs('pelaaminen-lisa-5')['data-raja']),24);
   assert.equal(Number(attrs('antikvaari')['data-raja']),10);

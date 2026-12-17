@@ -9191,7 +9191,140 @@ Object.assign(ideaAffiliateLinks, {
     "price": 12.9
   }
 });
+Object.assign(ideaAffiliateLinks, {
+  "askartelu-omakuva": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Fcustom-paint-by-numbers%3Fvariant%3D43677320675558",
+    "label": "Katso tuote – Paint By Numbers",
+    "shop": "Paint By Numbers",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.paintbynumbers.fi/products/custom-paint-by-numbers?variant=43677320675558",
+    "titleOverride": "Numeromaalaus omasta kuvasta",
+    "textOverride": "Valitse kuva, johon liittyy hyvä tarina. Saaja maalaa sen itse väri kerrallaan numeroidulle kankaalle.",
+    "noteOverride": "Koko 40 × 50 cm. Valitse tarkka kuva, jossa päähenkilö erottuu taustasta.",
+    "price": 44.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "paint-by-numbers",
+    "image": "/tuote-askartelu-omakuva.webp",
+    "imageAlt": "Koiran valokuva ja siitä tehty numeromaalaus"
+  },
+  "askartelu-revontulet": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Fnorthern-lights-and-pines-numeromaalaus%3Fvariant%3D58977779548485",
+    "label": "Katso tuote – Paint By Numbers",
+    "shop": "Paint By Numbers",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.paintbynumbers.fi/products/northern-lights-and-pines-numeromaalaus?variant=58977779548485",
+    "titleOverride": "Revontulet ja kuuset pienelle kankaalle",
+    "textOverride": "Maalaa ensin taivas ja jätä kuusten tummat ääriviivat viimeiseksi. Pieni 20 × 20 cm:n työ mahtuu keskeneräisenäkin kirjahyllyyn.",
+    "noteOverride": "Pakkauksessa on kehystetty kangas, akryylimaalit ja siveltimet.",
+    "price": 24.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "paint-by-numbers",
+    "image": "/tuote-askartelu-revontulet.webp",
+    "imageAlt": "Revontulet ja kuuset järven rannalla"
+  },
+  "lautapelit-kirje": {
+    "addToFinder": true,
+    "network": "Addrevenue",
+    "url": "https://addrevenue.io/t?c=3473422&a=985991&m=FI&u=https%3A%2F%2Fwww.unsolvedcases.fi%2Fproducts%2Fviimeinen-kirje%3Fvariant%3D51442166169947",
+    "label": "Katso tuote – ARKIV by Unsolved",
+    "shop": "ARKIV by Unsolved",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.unsolvedcases.fi/products/viimeinen-kirje?variant=51442166169947",
+    "titleOverride": "Viimeinen kirje – murhamysteeri",
+    "textOverride": "Mitä linnassa tapahtui talviaamuna? Tutkikaa kuulusteluja ja valokuvia. Kirjoittakaa kumpikin epäillyn nimi paperille ennen kuin vertaatte teorioitanne.",
+    "noteOverride": "Suomenkielinen peli. Ikäraja 15 vuotta.",
+    "price": 35,
+    "typesOverride": [
+      "esine",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "cold-case",
+    "image": "/tuote-lautapelit-kirje.webp",
+    "imageAlt": "Viimeinen kirje -pelin suomenkielinen kansi",
+    "minAge": 15
+  }
+});
+
 const digitalGiftCards = [
+  {
+    "id": "musiikki-emp",
+    "shop": "EMP",
+    "amounts": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      40,
+      50,
+      75,
+      100,
+      150,
+      200
+    ],
+    "title": "Lahjakortti bändipaitaa varten",
+    "text": "Tiedät lempibändin, mutta et paidan kokoa? Kirjoita korttiin ensimmäinen biisi, jonka kuulitte yhdessä. Saaja saa valita paidan itse.",
+    "note": "Voit antaa myös osan paidan hinnasta. Varaa sähköpostin saapumiseen muutama tunti.",
+    "alt": "EMP:n punainen lahjakortti",
+    "image": "/tuote-musiikki-emp.webp",
+    "url": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=valitsin-emp&model=CPC",
+    "network": "Takeads",
+    "reference": "valitsin-emp",
+    "sourceUrl": "https://www.emp.fi/tilaa-emp.fi-lahjakortteja/?forceThisShop=1",
+    "delivery": "Sähköpostiin muutamassa tunnissa",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "alsoIn": [
+      "vaatteet"
+    ],
+    "guideHref": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=vertailu-emp&model=CPC",
+    "checkedOn": "17.12.2026"
+  },
   {
     "id": "kalastus-virtanen",
     "shop": "Virtasenkauppa",
@@ -9555,13 +9688,13 @@ for (const card of digitalGiftCards) {
       text = 'Onko pilkkireppu jo nähnyt parhaat päivänsä? Anna Virtasenkaupan kortti ja lupaa lähteä mukaan, kun uusi varuste pääsee ensimmäistä kertaa jäälle.';
     }
     ideaAffiliateLinks[id] = {
-      addToFinder: true, cardId: card.id, deliveryLabel: card.delivery,
+      addToFinder: true, cardId: card.id, alsoIn: card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
       url: card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
       shop: card.shop, label: 'Valitse ' + price + ' € – ' + card.shop,
       checked: true, sponsored: true, matchType: 'service', priceScope: 'whole-gift', price,
-      checkedOn: '16.12.2026', modeOverride: 'Sähköinen',
+      checkedOn: card.checkedOn || '16.12.2026', modeOverride: 'Sähköinen',
       deliveryEvidence: {sourceUrl: music ? 'https://www.thomann.fi/basket_coupon.html' :
-        magazines ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.sourceUrl, checkedOn: '16.12.2026'},
+        magazines ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.sourceUrl, checkedOn: card.checkedOn || '16.12.2026'},
       titleOverride: title, textOverride: text, noteOverride: card.note || 'Valitse kortin arvo kaupassa.',
       typesOverride: ['kortti'], recipients: card.recipients, giftFamily: 'store-gift-card',
       image: card.image.replace('{summa}', price), imageAlt: card.alt, imageCaption: magazines ? 'Mallikortti' : 'Lahjakortti'

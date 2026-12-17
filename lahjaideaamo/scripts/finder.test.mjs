@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '0acb6843d03c5423977873e3d11a885c4289fb90fd32e53b9323e8da1e70eaea');
+    '2d83779d153a86ce892deebb887ba95bd2223061e351f808a79ff0b69b645415');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -768,6 +768,9 @@ test('all original active ideas remain selectable and results respect the select
       }
     }
   }
+  // The comparison has a lower starting amount than the finder's smallest ceiling.
+  assert.equal(ideasById.get('musiikki-emp-5').budgetCeiling, 5);
+  selectable.add('musiikki-emp-5');
   assert.deepEqual([...selectable].sort(), [...ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort());
 });
 
@@ -1262,11 +1265,11 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
       assert.equal(url.origin + url.pathname, 'https://addrevenue.io/t');
       assert.equal(url.searchParams.get('c'), '3473422');
       assert.equal(url.searchParams.get('m'), 'FI');
-      assert.equal(url.searchParams.get('a'), {'CoolGift':'988638', 'TeddyPost':'986315', 'ARKIV by Unsolved':'985991'}[offer.shop]);
+      assert.equal(url.searchParams.get('a'), {'CoolGift':'988638', 'TeddyPost':'986315', 'ARKIV by Unsolved':'985991', 'Paint By Numbers':'988640'}[offer.shop]);
       assert.equal(url.searchParams.get('u'), offer.sourceUrl);
     } else if (offer.network === 'Takeads' && offer.cardId) {
       assert.equal(url.hostname, 'tatrck.com');
-      assert.equal(url.searchParams.get('model'), 'CPA');
+      assert.equal(url.searchParams.get('model'), offer.shop === 'EMP' ? 'CPC' : 'CPA');
       assert.equal(url.searchParams.get('s'), offer.reference);
       assert.equal(url.searchParams.get('url'), offer.sourceUrl);
     } else if (offer.network === 'TradeTracker') {
@@ -1408,7 +1411,14 @@ test('partner gifts keep their product destination, product budget and age restr
       const ref = placement + '-' + offer.key;
       const target = new URL(offer.url);
       const path = target.pathname + target.search + target.hash;
-      if (offer.shop === 'Virtasenkauppa') {
+      if (['wobble','hiiri'].includes(offer.key)) {
+        assert.equal(params.get('url'), offer.url);
+        assert.equal(params.get('as'), '2135692721');
+        assert.equal(params.get('a'),offer.key === 'hiiri' ? '1875158455' : '1956645098');
+        assert.equal(params.get('epi'),placement === 'valitsin' ? 'lahjavalitsin' :
+          offer.key === 'hiiri' ? 'mita-vieda-kylaan-kukkien-sijaan' : 'lahja-koiranomistajalle');
+        assert.equal(params.get('epi2'),idea.id);
+      } else if (offer.shop === 'Virtasenkauppa') {
         assert.equal(link.hostname, target.hostname);
         assert.equal(params.get('tt'), '25224_12_525413_' + ref);
         assert.equal(params.get('r'), path);
@@ -1553,13 +1563,14 @@ test('electronic cards choose one eligible denomination per shop, including stri
     'kauneus-kicks': [14,15,20,35,49,50,75,100,150,151,300],
     'kalastus-virtanen': [20,30,40,50,60,70,80,90,100,150,200,300,400,500,1000],
     'kalastus-lehtitukku': [25,50,100,150],
+    'musiikki-emp': [5,10,15,20,25,30,40,50,60,75,100,120,150,200],
     'musiikki-thomann': Array.from({length:246}, (_,i) => i+5),
     'vaatteet-nanso': [20,30,40,50,60,70,80,90,100,120,150,200,250,300],
     'vaatteet-hersecret': [10,20,30,50,75,100,150,200,300,500]
   };
   const bands = {15:[0,14],35:[15,35],50:[0,49],75:[36,75],150:[76,150],300:[151,Infinity]};
   for (const [cardId, amounts] of Object.entries(values)) {
-    const interest = cardId.split('-')[0];
+    for (const interest of cardId === 'musiikki-emp' ? ['musiikki','vaatteet'] : [cardId.split('-')[0]]) {
     for (const budgetMode of ['band','max']) for (const budget of budgetMode === 'max' ? [15,20,35,50,75,100,150,300] : budgets) {
       const [min,max] = budgetMode === 'max' ? [0,budget] : bands[budget];
       const choices = amounts.filter(n => n >= min && n <= max);
@@ -1579,6 +1590,7 @@ test('electronic cards choose one eligible denomination per shop, including stri
         assert.equal(ideasById.get(card.id),card);
         assert.ok(card.link.label.includes(price + ' €'));
       }
+    }
     }
   }
 });

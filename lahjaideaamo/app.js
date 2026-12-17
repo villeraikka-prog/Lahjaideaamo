@@ -1039,7 +1039,7 @@
     // band use the first eligible value instead of inflating the gift.
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
-      if (!id.startsWith(interest + '-')) continue;
+      if (!id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
       const eligible = choices.filter(item => matchesBudget(item, {budget, budgetMode}));
       chosenCards.add(budgetMode === 'band' && budget === 300 ? eligible[0] : eligible.at(-1));
     }

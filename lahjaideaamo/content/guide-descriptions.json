@@ -209,7 +209,7 @@
   },
   "lahja-poikaystavalle": {
     "sushi": "Kumman makirulla pysyy paremmin kasassa? Kokeilkaa kahta eri täytettä ja vaihtakaa vuoroa. Silikonimaton voi pestä välillä.",
-    "lautapelit-vaajasalo": "Varaa ilta rikosjutulle. Toinen tutkii valokuvat, toinen asiakirjat. Verratkaa epäiltyjen nimiä ennen ratkaisua. Suomenkielinen peli yli 15-vuotiaille."
+    "lautapelit-kirje": "Linnan isäntä on kuollut. Lukekaa kuulustelut ja tutkikaa kuvat, mutta pitäkää omat epäilynne salassa loppuun asti. Peli on suomeksi. Ikäraja on 15 vuotta."
   },
   "lahja-pyorailijalle": {
     "rockbros": "Tarkista ensin, etteivät lasien sangat paina kypärän alla. Rockbrosin lasien mukana tulee erillinen kehys vahvuuslinsseille.",
@@ -250,6 +250,7 @@
     "urheiluhieronta": "Jos treenikaveri on toivonut hierontaa, tästä saa 50 minuutin ajan Helsinkiin. Hän voi sovittaa käynnin omaan harjoituskalenteriinsa."
   },
   "lahja-vanhemmille": {
+    "askartelu-omakuva": "Onko teillä kuva vanhasta kotitalosta tai mökkirannasta? Teetä siitä maalauspohja. Toinen voi aloittaa taivaasta ja toinen laiturista.",
     "elamykset-3": "Vanhemmille sunnuntai valmiissa pöydässä. Brunssi kahdelle Naantalin Kylpylän Le Soleilissa.",
     "kuvapalapeli": "Etsi lomakuva, josta vanhemmat kertovat eri tarinaa. Kootessa ehtii kuulla molemmat versiot. Mukana 120 palaa ja mallikuva."
   },
