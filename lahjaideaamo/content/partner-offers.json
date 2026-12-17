@@ -1,5 +1,24 @@
 [
   {
+    "id": "labyrinth-pakopeli",
+    "listingWindowOnly": true,
+    "shop": "Offerilla",
+    "label": "Pakopeli",
+    "title": "Labyrinth Games enintään kuudelle, 99 €",
+    "description": "Valitse Helsinki, Tampere tai Turku. Lahjakortti käy 1.1.–31.8.2027 maanantaista torstaihin, paitsi pyhäpäivinä. Korobox: DDD ei kuulu tarjoukseen. Tarkista vapaat ajat ennen ostoa.",
+    "action": "Katso huoneet ja ehdot",
+    "trackingUrl": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4575913&fid=2095&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Flabyrinth-games-pakohuonepeli-helsinki-tampere-turku%2F",
+    "startsAt": "2026-12-17T00:00:00+02:00",
+    "expiresAt": "2026-12-24T00:00:00+02:00",
+    "lastDay": "2026-12-23",
+    "image": {
+      "src": "/tuote-elamykset-labyrinth.webp",
+      "alt": "Labyrinth Gamesin pakohuone.",
+      "width": 750,
+      "height": 500
+    }
+  },
+  {
     "id": "elamyslahjat-joulukampanja",
     "image": {
       "src": "/tarjous-lasinpuhallus.webp",

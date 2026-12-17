@@ -9719,6 +9719,266 @@ Object.assign(ideaAffiliateLinks, {
   }
 });
 
+Object.assign(ideaAffiliateLinks, {
+  "koti-kuvamagneetit": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.smartphoto.fi/t/t?a=1802125976&as=2135692721&t=2&tk=1&cupa_sku=MagnetsHardboardSquare56mmSet4&fid=3000&epi=lahjavalitsin&epi2=koti-kuvamagneetit&url=https%3A%2F%2Fwww.smartphoto.fi%2Fkuvalahjat%2Fjaakaappimagneetit%3Fpvc%3DMagnetsHardboardSquare56mmSet4",
+    "label": "Katso tuote – Smartphoto",
+    "shop": "Smartphoto",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.smartphoto.fi/kuvalahjat/jaakaappimagneetit?pvc=MagnetsHardboardSquare56mmSet4",
+    "titleOverride": "Neljä kuvamagneettia",
+    "textOverride": "Valitse samasta paikasta kuva jokaiselta vuodenajalta. Mökkilaiturilla näyttää aika erilaiselta helmikuussa.",
+    "noteOverride": "Valitse neljän neliömagneetin pakkaus.",
+    "price": 13.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini"
+    ],
+    "giftFamily": "photo-magnets",
+    "image": "/tuote-koti-kuvamagneetit.webp",
+    "imageAlt": "Smartphoton kuvamagneetteja eri muodoissa."
+  },
+  "kirjat-kuvavuosi": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.smartphoto.fi/t/t?a=1802125976&as=2135692721&t=2&tk=1&cupa_sku=PhotobookCollection52&fid=3000&epi=lahjavalitsin&epi2=kirjat-kuvavuosi&url=https%3A%2F%2Fwww.smartphoto.fi%2Fvalokuvat-julisteet-taskukirja%2Fcollection-52-kuvavihko%3Fpvc%3DPhotobookCollection52",
+    "label": "Katso tuote – Smartphoto",
+    "shop": "Smartphoto",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.smartphoto.fi/valokuvat-julisteet-taskukirja/collection-52-kuvavihko?pvc=PhotobookCollection52",
+    "titleOverride": "Vuosi 52 kuvana",
+    "textOverride": "Poimi mukaan myös tavalliset tiistait. Kymmenen vuoden päästä se hassu kerhoreppu voi olla koko kirjan paras kuva.",
+    "noteOverride": "Collection 52 -kuvavihkon lähtöhinta.",
+    "price": 12.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "photo-book",
+    "image": "/tuote-kirjat-kuvavuosi.webp",
+    "imageAlt": "Avattu Smartphoton kuvavihko."
+  },
+  "lautapelit-kuvapakka": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.smartphoto.fi/t/t?a=1802125976&as=2135692721&t=2&tk=1&cupa_sku=PlayingCardsRegularIntFrontNBack&fid=3000&epi=lahjavalitsin&epi2=lautapelit-kuvapakka&url=https%3A%2F%2Fwww.smartphoto.fi%2Fkuvalahjat%2Fpelikortit%3Fpvc%3DPlayingCardsRegularIntFrontNBack",
+    "label": "Katso tuote – Smartphoto",
+    "shop": "Smartphoto",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.smartphoto.fi/kuvalahjat/pelikortit?pvc=PlayingCardsRegularIntFrontNBack",
+    "titleOverride": "Pelikortit omilla kuvilla",
+    "textOverride": "Kuka teistä on herttakuningas? Valitse kuvat korttien molemmille puolille ja haasta lahjan saaja heti ensimmäiseen erään.",
+    "noteOverride": "Valitse pakka, jossa voi muokata myös korttien kuvapuolta.",
+    "price": 17.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini"
+    ],
+    "giftFamily": "playing-cards",
+    "image": "/tuote-lautapelit-kuvapakka.webp",
+    "imageAlt": "Valokuvilla koristeltu korttipakka ja pelikortteja."
+  },
+  "vaatteet-haukku": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://in.sukkamestarit.com/t/t?a=1930327028&as=2135692721&t=2&tk=1&cupa_sku=79576-155-43-45&fid=3514&epi=lahjavalitsin&epi2=vaatteet-haukku&url=https%3A%2F%2Fsukkamestarit.com%2Fproducts%2Fhaukku",
+    "label": "Katso tuote – Sukkamestarit",
+    "shop": "Sukkamestarit",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://sukkamestarit.com/products/haukku",
+    "titleOverride": "Haukku-merinovillasukat",
+    "textOverride": "Nämä koirat pääsevät mukaan töihinkin. Haukku-sukat ovat sen verran ohuet, että ne mahtuvat kävelykenkiin. Saatavilla kokoa 43–45.",
+    "noteOverride": "Tarkista koko ennen tilausta.",
+    "price": 9.79,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "socks",
+    "image": "/tuote-vaatteet-haukku.webp",
+    "imageAlt": "Harmaat sukat, joissa on koirien kuvia."
+  },
+  "retkeily-retkikassi": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://ion.revolutionrace.fi/t/t?a=1658639263&as=2135692721&t=2&tk=1&cupa_sku=10819_2215-ONE&fid=734&epi=lahjavalitsin&epi2=retkeily-retkikassi&url=https%3A%2F%2Fwww.revolutionrace.fi%2Flaukut-reput%2Flaukut%2Fduffelilaukut%2Fpackable-duffel-bag-40l-unisex%3FSize%3DONE%26Color%3D2215",
+    "label": "Katso tuote – RevolutionRace",
+    "shop": "RevolutionRace",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.revolutionrace.fi/laukut-reput/laukut/duffelilaukut/packable-duffel-bag-40l-unisex?Size=ONE&Color=2215",
+    "titleOverride": "Omaan taskuunsa taittuva retkikassi",
+    "textOverride": "Keltainen 40 litran kassi erottuu mökkiporukan mustista laukuista. Tyhjänä sen saa taiteltua omaan sivutaskuunsa.",
+    "noteOverride": "RevolutionRace Packable Duffel Bag 40L, Golden Yellow.",
+    "price": 89,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "duffel-bag",
+    "image": "/tuote-retkeily-retkikassi.webp",
+    "imageAlt": "Keltainen RevolutionRacen matkakassi mustilla kantohihnoilla."
+  },
+  "vaatteet-paanu": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.svala.com/t/t?a=1982625744&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=vaatteet-paanu&url=https%3A%2F%2Fsvala.com%2Fproducts%2Fpaanu-merinovillapipo",
+    "label": "Katso tuote – Svala",
+    "shop": "Svala",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://svala.com/products/paanu-merinovillapipo",
+    "titleOverride": "Svalan Paanu-merinovillapipo",
+    "textOverride": "Jos pilkkijä pitää tuulella huppua, tupsu jää helposti tielle. Paanussa on leveä käänne ja sileä laki.",
+    "noteOverride": "Yksi koko. Tarkista värit kaupassa.",
+    "price": 59,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "beanie",
+    "image": "/tuote-vaatteet-paanu.webp",
+    "imageAlt": "Sininen Paanu-pipo, jossa on leveä käänne."
+  },
+  "kauneus-banila": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://on.bearel.fi/t/t?a=1747599577&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-banila&url=https%3A%2F%2Fbearel.fi%2Ffi%2Fkauppa%2Fbanila-co-clean-it-zero-pink-dazzle-mini-cleansing-balm-set%2F",
+    "label": "Katso tuote – Bearel",
+    "shop": "Bearel",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://bearel.fi/fi/kauppa/banila-co-clean-it-zero-pink-dazzle-mini-cleansing-balm-set/",
+    "titleOverride": "Banila Co -minipakkaus",
+    "textOverride": "Neljällä pienellä puhdistusbalmilla voi kokeilla, mikä irrottaa oman lempiripsivärin parhaiten. Mukana on hiusdonitsi.",
+    "noteOverride": "Pink Dazzle, 4 × 7 ml.",
+    "price": 13.49,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini"
+    ],
+    "giftFamily": "cleansing-balm",
+    "image": "/tuote-kauneus-banila.webp",
+    "imageAlt": "Banila Co Pink Dazzle vaaleanpunaisessa lahjapakkauksessa."
+  },
+  "kauneus-baiobay": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://pin.twistbe.fi/t/t?a=1206783285&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-baiobay&url=https%3A%2F%2Ftwistbe.fi%2Fproducts%2Fbaiobay-from-me-to-you-lahjapakkaus",
+    "label": "Katso tuote – Twistbe",
+    "shop": "Twistbe",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://twistbe.fi/products/baiobay-from-me-to-you-lahjapakkaus",
+    "titleOverride": "Baiobayn savinaamio ja kuorinta",
+    "textOverride": "Jos kylppärin hyllyltä löytyy aina savinaamio, tässä on seuraava. Mukana on myös kuorintavoide kasvoille ja huulille.",
+    "noteOverride": "From Me To You, kaksi 60 ml:n tuubia.",
+    "price": 45,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "clay-mask",
+    "image": "/tuote-kauneus-baiobay.webp",
+    "imageAlt": "Baiobay From Me To You -lahjarasia."
+  },
+  "kauneus-iltakylpy": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://ion.houseoforganic.fi/t/t?a=1621477545&as=2135692721&t=2&tk=1&cupa_sku=shopify_FI_10987048862024_55373034717512&fid=2521&epi=lahjavalitsin&epi2=kauneus-iltakylpy&url=https%3A%2F%2Fwww.houseoforganic.fi%2Fproducts%2Filtakylpy-joululahjapaketti-tuotesetti%3Fvariant%3D55373034717512%26country%3DFI",
+    "label": "Katso tuote – House of Organic",
+    "shop": "House of Organic",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.houseoforganic.fi/products/iltakylpy-joululahjapaketti-tuotesetti?variant=55373034717512&country=FI",
+    "titleOverride": "Iltakylpy ja Evolven öljyt",
+    "textOverride": "Kylpyammeen ystävälle yksi öljy kylpyveteen ja toinen iholle kylvyn jälkeen. Paketissa on myös kuivaharja.",
+    "noteOverride": "Evolve Zen Whisper -kylpyöljy ja vartaloöljy sekä kuivaharja.",
+    "price": 83.12,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "bath-oil",
+    "image": "/tuote-kauneus-iltakylpy.webp",
+    "imageAlt": "Kaksi Evolven öljypulloa ja kuivaharja punaisella taustalla."
+  }
+});
+
 const digitalGiftCards = [
   {
     "id": "musiikki-emp",

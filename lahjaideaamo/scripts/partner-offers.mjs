@@ -105,7 +105,7 @@ function offerCard(offer, slug, {listing = false, photo = false} = {}) {
   const headline = `<h3>${escape(title)}${price ? ', ' + escape(price) : ''}</h3>`;
   const kind = listing ? `<p class="partner-offer-kind">${escape(shop)} <span>·</span> ${escape(label)}</p>` : '';
   const shownDate = displayDate.format(new Date(lastDay + 'T12:00:00+02:00'));
-  const time = `<p class="guide-campaign-date">${price ? 'Tilaa viimeistään' : 'Voimassa'} <time datetime="${lastDay}">${shownDate}</time>${price ? '.' : ' asti.'}</p>`;
+  const time = offer.listingWindowOnly ? `<p class="guide-campaign-date">Esillä <time datetime="${lastDay}">${shownDate}</time> asti. Tarkista saatavuus.</p>` : `<p class="guide-campaign-date">${price ? 'Tilaa viimeistään' : 'Voimassa'} <time datetime="${lastDay}">${shownDate}</time>${price ? '.' : ' asti.'}</p>`;
   const photoTag = photo && image ? `<img src="${image.src}" width="${image.width}" height="${image.height}" alt="${escape(image.alt)}" loading="lazy" decoding="async">` : '';
   const copy = code ? `<div class="partner-code"><p>Tarjouskoodi <code>${escape(code)}</code></p><button type="button" data-copy-partner-code hidden>Kopioi koodi</button><span class="partner-code-feedback" role="status"></span></div>` : '';
   const labelText = code ? action : action + ' – ' + shop;

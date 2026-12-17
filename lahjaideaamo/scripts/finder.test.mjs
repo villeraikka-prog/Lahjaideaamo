@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '033f500be56602eb4a91f63cacbc1b6c40a63e62db45d235fffb6577c6c0996e');
+    'b58d68409aed86cafebfc7e4c6359c6150aa6de0fbfe29de2a1f11fc4492b21a');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -172,7 +172,7 @@ test('maximum-budget ties favour concrete whole gifts without losing quality, re
   assert.ok(gaming.slice(3).some(idea => idea.id === 'pelaaminen-0'), 'A DIY gift remains available under Show more');
   assert.ok(afterTies.ideaPools({...cases[2], budgetMode: 'max'}).targeted.slice(0, 3).every(idea => idea.id !== 'askartelu-0'));
   const earlierBeautyOffers = Object.fromEntries(Object.entries(catalogueOffers)
-    .filter(([id]) => !['kauneus-depend-crystal-nail-art', 'kauneus-malin-goetz-discovery'].includes(id)));
+    .filter(([id]) => !['kauneus-depend-crystal-nail-art', 'kauneus-malin-goetz-discovery', 'kauneus-banila', 'kauneus-baiobay', 'kauneus-iltakylpy'].includes(id)));
   const earlierBeauty = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierBeautyOffers) + ';',
     qualitySource, appSource].join('\n'));
   assert.ok(earlierBeauty.ideaPools({...cases[3], budgetMode: 'max'}).targeted.slice(0, 3).some(idea => idea.id === 'kauneus-0'),

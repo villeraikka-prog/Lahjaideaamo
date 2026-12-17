@@ -1,5 +1,6 @@
 {
   "lahja-leipojalle": ["kortti-keittio.webp","c:ruoka-myy","c:ruoka-nimiesiliina","c:ruoka-kakkuvuoka"],
+  "kosmetiikkalahjat": ["tuote-kauneus-iltakylpy.webp","c:kauneus-banila","c:kauneus-baiobay","c:kauneus-iltakylpy"],
   "kuvalahjat": ["kortti-rantapolku.webp","c:lemmikit-3","x:kuvapalapeli","c:askartelu-omakuva"],
   "lahja-lapselle": ["kortti-potkupyora.webp","t:vesimaalaus","c:retkeily-lasten-retkiopas","c:elamykset-lastenlauantai"],
   "lahja-7-vuotiaalle": ["kortti-noppapeli.webp","t:piirrajaarvaa","c:askartelu-kuumailmapallot","t:taika"],
@@ -61,7 +62,7 @@
   "18-vuotislahja": ["artikkeli-syntymapaiva-720.webp","x:elamykset-4","t:durin"],
   "rippilahja": ["artikkeli-korttiteksti-720.webp","t:roihu","c:elamykset-2","c:korut-lisa-6"],
   "ristiaislahja": ["artikkeli-kirjekuori-720.webp","x:pehmopupu","x:vauvan-haalari"],
-  "vuosipaivalahja": ["retkikahvit.webp","c:liikunta-reittipalapeli","x:scandic-lahjakortti"],
+  "vuosipaivalahja": ["retkikahvit.webp","c:liikunta-reittipalapeli","x:scandic-lahjakortti","c:lautapelit-kuvapakka"],
   "merkkipaivalahja": ["artikkeli-syntymapaiva-720.webp","x:koti-lisa-4","t:korpikello"],
   "lahja-miehelle": ["kortti-kalavesi.webp","c:musiikki-4","x:yleinen-2-4"],
   "lahja-naiselle": ["kortti-riipus.webp","c:askartelu-paintparty","c:kauneus-luomivaripuikot"],
