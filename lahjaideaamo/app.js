@@ -842,6 +842,11 @@
       for (const interest of new Set([theme, ...(offer.alsoIn || [])])) themedIdeas[interest].push(idea);
     }
   }
+  // Keep old saved gifts identifiable when the replacement is a different product.
+  for (const [oldId, newId] of [['retkeily-lisa-3', 'retkeily-leiparauta'], ['retkeily-lisa-4', 'retkeily-trangia']]) {
+    const previous = ideasById.get(oldId);
+    if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '17.12.2026';
+  }
   // Existing named café gift, available as an electronic voucher, fits both food searches.
   const cafeGift = ideasById.get('elamykset-lisa-1');
   if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);

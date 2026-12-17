@@ -9285,6 +9285,440 @@ Object.assign(ideaAffiliateLinks, {
   }
 });
 
+Object.assign(ideaAffiliateLinks, {
+  "kirjat-kuvamerkki": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.smartphoto.fi/t/t?a=1802125976&as=2135692721&t=2&tk=1&cupa_sku=Bookmark&fid=3000&epi=lahjavalitsin&epi2=kirjat-kuvamerkki&url=https%3A%2F%2Fwww.smartphoto.fi%2Fkuvalahjat%2Fkirjanmerkki%3Fpvc%3DBookmark",
+    "label": "Katso tuote – Smartphoto",
+    "shop": "Smartphoto",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.smartphoto.fi/kuvalahjat/kirjanmerkki?pvc=Bookmark",
+    "titleOverride": "Metallinen kirjanmerkki omasta kuvasta",
+    "textOverride": "Valitse kuva paikasta, jossa hän lukee mieluiten. Mökkilaituri kulkee kirjan välissä mukana myös marraskuun työmatkoilla.",
+    "noteOverride": "Valitse metallinen malli. Kapeaan merkkiin sopii pystykuva.",
+    "price": 9.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "bookmark",
+    "image": "/tuote-kirjat-kuvamerkki.webp",
+    "imageAlt": "Smartphoton metallinen kirjanmerkki esimerkkikuvalla"
+  },
+  "lautapelit-kuvamuisti": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.smartphoto.fi/t/t?a=1802125976&as=2135692721&t=2&tk=1&cupa_sku=MemoryGame&fid=3000&epi=lahjavalitsin&epi2=lautapelit-kuvamuisti&url=https%3A%2F%2Fwww.smartphoto.fi%2Fkuvalahjat%2Fmuistipeli%3Fpvc%3DMemoryGame",
+    "label": "Katso tuote – Smartphoto",
+    "shop": "Smartphoto",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.smartphoto.fi/kuvalahjat/muistipeli?pvc=MemoryGame",
+    "titleOverride": "Muistipeli omista kuvista",
+    "textOverride": "Kuka muistaa, missä mummon punainen pyörä oli? Valitse 15 tuttua kuvaa. Niistä syntyy 30 kortin peli, jossa lapsella on hyvät mahdollisuudet voittaa koko suku.",
+    "noteOverride": "Aloittakaa muutamalla parilla ja lisätkää kortteja kierros kerrallaan.",
+    "price": 18.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "lapsi"
+    ],
+    "giftFamily": "photo-memory",
+    "image": "/tuote-lautapelit-kuvamuisti.webp",
+    "imageAlt": "Smartphoton kuvamuistipelin kortteja pöydällä"
+  },
+  "ruoka-nimiesiliina": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.smartphoto.fi/t/t?a=1802125976&as=2135692721&t=2&tk=1&cupa_sku=ApronAdultsBlackCentralEmb&fid=3000&epi=lahjavalitsin&epi2=ruoka-nimiesiliina&url=https%3A%2F%2Fwww.smartphoto.fi%2Fkuvalahjat%2Fesiliina-painatuksella%2Fesiliina-nimella%3Fpvc%3DApronAdultsBlackCentralEmb",
+    "label": "Katso tuote – Smartphoto",
+    "shop": "Smartphoto",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.smartphoto.fi/kuvalahjat/esiliina-painatuksella/esiliina-nimella?pvc=ApronAdultsBlackCentralEmb",
+    "titleOverride": "Musta esiliina omalla kirjailulla",
+    "textOverride": "Kenen mukaan teillä nimetään perjantain pizzeria? Kirjauta nimi esiliinaan ja ota avatuksiin mukaan taikina.",
+    "noteOverride": "Aikuisten musta malli. Tarkista tekstin pituus ja kirjailun väri esikatselusta.",
+    "price": 22.95,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "cooking-apron",
+    "image": "/tuote-ruoka-nimiesiliina.webp",
+    "imageAlt": "Musta Smartphoto-esiliina, jossa on kirjailtu nimi"
+  },
+  "musiikki-valco": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://at.valco.fi/t/t?a=2020376426&as=2135692721&t=2&tk=1&cupa_sku=shopify_FI_14918420824390_54152601895238&fid=3518&epi=lahjavalitsin&epi2=musiikki-valco&url=https%3A%2F%2Fvalco.fi%2Fproducts%2Fvmk15-vastamelukuulokkeet%3Fvariant%3D54152601895238%26country%3DFI",
+    "label": "Katso tuote – Valco",
+    "shop": "Valco",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://valco.fi/products/vmk15-vastamelukuulokkeet?variant=54152601895238&country=FI",
+    "titleOverride": "Valco VMK15 -vastamelukuulokkeet",
+    "textOverride": "Tee työmatkan mittainen soittolista. Aloita biisillä, jonka te molemmat osaatte ulkoa, ja ujuta loppuun yksi uusi tuttavuus.",
+    "noteOverride": "Musta malli lepää korvien päällä. Varmista, että saaja pitää tällaisesta istuvuudesta.",
+    "price": 139,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini"
+    ],
+    "giftFamily": "headphones",
+    "image": "/tuote-musiikki-valco.webp",
+    "imageAlt": "Mustat Valco VMK15 -kuulokkeet käytössä"
+  },
+  "ruoka-vohvelit": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://in.kitchentime.fi/t/t?a=1871524954&as=2135692721&t=2&tk=1&cupa_sku=608101-01&fid=1988&epi=lahjavalitsin&epi2=ruoka-vohvelit&url=https%3A%2F%2Fwww.kitchentime.fi%2Ftuotemerkit%2Fobh-nordica%2Fselect-vohvelirauta-single-1-vohveli%2F%3FvariantId%3D608101-01",
+    "label": "Katso tuote – KitchenTime",
+    "shop": "KitchenTime",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.kitchentime.fi/tuotemerkit/obh-nordica/select-vohvelirauta-single-1-vohveli/?variantId=608101-01",
+    "titleOverride": "Vohvelirauta ja ensimmäinen sunnuntaibrunssi",
+    "textOverride": "Lupaa paistaa ensimmäinen satsi itse. Anna saajan päättää, tuleeko päälle hilloa ja kermavaahtoa vai savukalaa ja tilliä.",
+    "noteOverride": "OBH Nordica Select 6967 paistaa yhden vohvelin kerrallaan.",
+    "price": 29.99,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "waffle-iron",
+    "image": "/tuote-ruoka-vohvelit.webp",
+    "imageAlt": "Musta OBH Nordica Select 6967 -vohvelirauta",
+    "alsoIn": [
+      "koti"
+    ]
+  },
+  "ruoka-myy": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://in.kitchentime.fi/t/t?a=1871524954&as=2135692721&t=2&tk=1&cupa_sku=12465-03&fid=1988&epi=lahjavalitsin&epi2=ruoka-myy&url=https%3A%2F%2Fwww.kitchentime.fi%2Ftuotemerkit%2Fbengt-ek-design%2Fmuumi-ajastin%2F%3FvariantId%3D12465-03",
+    "label": "Katso tuote – KitchenTime",
+    "shop": "KitchenTime",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.kitchentime.fi/tuotemerkit/bengt-ek-design/muumi-ajastin/?variantId=12465-03",
+    "titleOverride": "Pikku Myy -keittiöajastin",
+    "textOverride": "Pakkaa Myy keksirasiaan ja piilota kannen alle lempikeksiesi ohje. Myy saa vahtia uunia seuraavalla leivontakerralla.",
+    "noteOverride": "Bengt Ek Designin mekaanisessa ajastimessa on aikaa enintään tunti.",
+    "price": 12,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "teini",
+      "tyokaveri"
+    ],
+    "giftFamily": "kitchen-timer",
+    "image": "/tuote-ruoka-myy.webp",
+    "imageAlt": "Pikku Myy punaisessa mekossa keittiöajastimen päällä"
+  },
+  "ruoka-kakkuvuoka": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://in.kitchentime.fi/t/t?a=1871524954&as=2135692721&t=2&tk=1&cupa_sku=640493-01&fid=1988&epi=lahjavalitsin&epi2=ruoka-kakkuvuoka&url=https%3A%2F%2Fwww.kitchentime.fi%2Ftuotemerkit%2Fblomsterbergs%2Fblomsterbergs-kakkuvuoka-slice-24x10-cm%2F%3FvariantId%3D640493-01",
+    "label": "Katso tuote – KitchenTime",
+    "shop": "KitchenTime",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.kitchentime.fi/tuotemerkit/blomsterbergs/blomsterbergs-kakkuvuoka-slice-24x10-cm/?variantId=640493-01",
+    "titleOverride": "Blomsterbergsin kuvioitu kakkuvuoka",
+    "textOverride": "Leivo vuoassa sitruunakakku ja vie molemmat lahjaksi. Kirjoita mukaan myös se pieni muutos, jonka teet aina alkuperäiseen reseptiin.",
+    "noteOverride": "Slice-vuoan halkaisija on 24 cm ja korkeus 10 cm.",
+    "price": 29.1,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "bundt-pan",
+    "image": "/tuote-ruoka-kakkuvuoka.webp",
+    "imageAlt": "Blomsterbergs Slice -kakkuvuoka ja sen uurrettu pinta"
+  },
+  "ruoka-paistoteras": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://in.kitchentime.fi/t/t?a=1871524954&as=2135692721&t=2&tk=1&cupa_sku=574243-01&fid=1988&epi=lahjavalitsin&epi2=ruoka-paistoteras&url=https%3A%2F%2Fwww.kitchentime.fi%2Ftuotemerkit%2Fkockums-jernverk%2Fkockums-leivontapizzakivi-reunalla%2F%3FvariantId%3D574243-01",
+    "label": "Katso tuote – KitchenTime",
+    "shop": "KitchenTime",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.kitchentime.fi/tuotemerkit/kockums-jernverk/kockums-leivontapizzakivi-reunalla/?variantId=574243-01",
+    "titleOverride": "Kockumsin paistoteräs kotiuuniin",
+    "textOverride": "Sopikaa pizzailta, johon kumpikin tuo yhden salaisen täytteen. Leipoja voi käyttää samaa terästä myös sämpylöille.",
+    "noteOverride": "Reunallinen hiiliteräslevy on 37 × 32 cm. Tarkista ensin uunin sisämitat.",
+    "price": 79,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "pizza-stone",
+    "image": "/tuote-ruoka-paistoteras.webp",
+    "imageAlt": "Musta Kockumsin paistoteräs korotetulla reunalla"
+  },
+  "retkeily-leiparauta": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://to.outdoorexperten.fi/t/t?a=1960533222&as=2135692721&t=2&tk=1&cupa_sku=1200048043&fid=2745&epi=lahjavalitsin&epi2=retkeily-leiparauta&url=https%3A%2F%2Foutdoorexperten.fi%2Ffi%2Farticles%2F1.891.221426%2Fifish-toastjarn",
+    "label": "Katso tuote – Outdoorexperten",
+    "shop": "Outdoorexperten",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://outdoorexperten.fi/fi/articles/1.891.221426/ifish-toastjarn",
+    "titleOverride": "Valurautainen leipärauta kahdelle",
+    "textOverride": "Laita kahden leivän väliin juustoa ja omenaa. Toisen täytteen saa keksiä retkikaveri. IFISHin rautaan mahtuu kaksi lämmintä leipää kerralla.",
+    "noteOverride": "Valurauta kulkee helpoimmin mökille tai lyhyelle eväsretkelle.",
+    "price": 31,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "camp-toast",
+    "image": "/tuote-retkeily-leiparauta.webp",
+    "imageAlt": "Avattu IFISH-leipärauta kahdelle leivälle"
+  },
+  "kahvi-lemmel": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://to.outdoorexperten.fi/t/t?a=1960533222&as=2135692721&t=2&tk=1&cupa_sku=6200010216&fid=2745&epi=lahjavalitsin&epi2=kahvi-lemmel&url=https%3A%2F%2Foutdoorexperten.fi%2Ffi%2Farticles%2F1.1526.296945%2Flemmel-kaffe-organic-dark-roast-250-g",
+    "label": "Katso tuote – Outdoorexperten",
+    "shop": "Outdoorexperten",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://outdoorexperten.fi/fi/articles/1.1526.296945/lemmel-kaffe-organic-dark-roast-250-g",
+    "titleOverride": "Lemmel Kaffen tumma pannukahvi",
+    "textOverride": "Vie mökille kahvipaketti, jonka kylkeen olet kirjoittanut oman vuorosi. Huomisaamuna sinä nouset ensimmäisenä kahvinkeittoon.",
+    "noteOverride": "Kokkaffe, 250 g. Sopii lahjaksi pannukahvin ystävälle.",
+    "price": 11.76,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "giftFamily": "coffee-beans",
+    "image": "/tuote-kahvi-lemmel.webp",
+    "imageAlt": "Musta Lemmel Kaffe Kokkaffe -kahvipussi",
+    "alsoIn": [
+      "retkeily"
+    ]
+  },
+  "retkeily-trangia": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://to.outdoorexperten.fi/t/t?a=1960533222&as=2135692721&t=2&tk=1&cupa_sku=1200030451&fid=2745&epi=lahjavalitsin&epi2=retkeily-trangia&url=https%3A%2F%2Foutdoorexperten.fi%2Ffi%2Farticles%2F1.892.112558%2Ftrangia-27-3-ul",
+    "label": "Katso tuote – Outdoorexperten",
+    "shop": "Outdoorexperten",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://outdoorexperten.fi/fi/articles/1.892.112558/trangia-27-3-ul",
+    "titleOverride": "Trangia 27-3 UL kahden hengen retkille",
+    "textOverride": "Kirjoita korttiin ensimmäisen retki-illallisen ruokalista. Yhdessä kattilassa kiehuu pasta ja toisessa kastike. Kumpi tiskaa?",
+    "noteOverride": "Pieneen keittimeen kuuluu spriipoltin, kaksi litran kattilaa ja paistinpannu. Varmista ensin, ettei saajalla jo ole keitintä.",
+    "price": 60,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "camping-stove",
+    "image": "/tuote-retkeily-trangia.webp",
+    "imageAlt": "Trangia 27-3 UL -retkikeitin"
+  },
+  "askartelu-mustekala": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10307452&fid=481&epi=lahjavalitsin&epi2=askartelu-mustekala&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Fpiirtaminen-askartelu%2Fdiy-askartelusetit%2F4m-kidzrobotix-rakenna-oma-mustekala-robotti",
+    "label": "Katso tuote – Jollyroom",
+    "shop": "Jollyroom",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/piirtaminen-askartelu/diy-askartelusetit/4m-kidzrobotix-rakenna-oma-mustekala-robotti",
+    "titleOverride": "Itse koottava mustekalarobotti",
+    "textOverride": "Rakentakaa 4M:n mustekala ja merkitkää pöydälle lähtöviiva. Arvatkaa, kulkeeko värisevä otus suoraan vai kääntyykö se kesken matkan.",
+    "noteOverride": "Ikäsuositus 8+. Paristot eivät kuulu pakkaukseen.",
+    "price": 12.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "robot-kit",
+    "image": "/tuote-askartelu-mustekala.webp",
+    "imageAlt": "4M KidzRobotix -mustekalarobotin rakennussarja",
+    "minAge": 8
+  },
+  "askartelu-kuumailmapallot": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10307448&fid=481&epi=lahjavalitsin&epi2=askartelu-kuumailmapallot&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Fpiirtaminen-askartelu%2Fdiy-askartelusetit%2F4m-kidzmaker-diy-setti-maalaa-omat-kuumailmapallot",
+    "label": "Katso tuote – Jollyroom",
+    "shop": "Jollyroom",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/piirtaminen-askartelu/diy-askartelusetit/4m-kidzmaker-diy-setti-maalaa-omat-kuumailmapallot",
+    "titleOverride": "Maalattavat kuumailmapallot",
+    "textOverride": "Millä väreillä oman pallon erottaisi taivaalta? Lapsi maalaa pallot ja aikuinen auttaa kokoamaan niistä riippuvan koristeen.",
+    "noteOverride": "4M KidzMaker, ikäsuositus 5+.",
+    "price": 9.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "paint-mobile",
+    "image": "/tuote-askartelu-kuumailmapallot.webp",
+    "imageAlt": "4M KidzMaker -pakkaus ja värikkäät kuumailmapallot",
+    "minAge": 5
+  },
+  "retkeily-luontoleikki": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10258040&fid=481&epi=lahjavalitsin&epi2=retkeily-luontoleikki&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Ftiede-tutkiminen%2Ftiedelelut%2Fkid-s-concept-tutkimussetti-13-osaa",
+    "label": "Katso tuote – Jollyroom",
+    "shop": "Jollyroom",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/tiede-tutkiminen/tiedelelut/kid-s-concept-tutkimussetti-13-osaa",
+    "titleOverride": "Pienen tutkimusretkeilijän leikkisetti",
+    "textOverride": "Piilota pihalle kolme käpyä ja piirrä niistä kartta. Kun kaikki kävyt löytyvät, vaihtakaa osia. Aikuinen saa tällä kertaa etsiä.",
+    "noteOverride": "Kid’s Conceptin 13-osainen setti on tarkoitettu leikkiin. Ikäsuositus 2+.",
+    "price": 15.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "nature-play",
+    "image": "/tuote-retkeily-luontoleikki.webp",
+    "imageAlt": "Kid’s Conceptin tutkimusleikin tarvikkeet ja kuvakortit",
+    "minAge": 2
+  },
+  "askartelu-auringonkukat": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10278841&fid=481&epi=lahjavalitsin&epi2=askartelu-auringonkukat&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Frakennuslelut-legot%2Frakennussarjat%2Flego-art-31215-vincent-van-gogh-auringonkukkia",
+    "label": "Katso tuote – Jollyroom",
+    "shop": "Jollyroom",
+    "sponsored": true,
+    "checked": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "17.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/rakennuslelut-legot/rakennussarjat/lego-art-31215-vincent-van-gogh-auringonkukkia",
+    "titleOverride": "Van Goghin auringonkukat LEGO-paloista",
+    "textOverride": "Anna kukkakimppu, jonka kokoamiseen saa varata monta iltaa. Valmiin taulun kuudentoista kukan terälehtiä voi vielä käännellä mieleisikseen. Setissä on 2 615 osaa.",
+    "noteOverride": "LEGO Art 31215 on tarkoitettu aikuisille.",
+    "price": 172.9,
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani"
+    ],
+    "giftFamily": "lego-model",
+    "image": "/tuote-askartelu-auringonkukat.webp",
+    "imageAlt": "LEGO Art Auringonkukkia -taulu ja pakkaus",
+    "minAge": 18
+  }
+});
+
 const digitalGiftCards = [
   {
     "id": "musiikki-emp",

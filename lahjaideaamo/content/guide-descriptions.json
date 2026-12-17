@@ -1,4 +1,9 @@
 {
+  "lahja-leipojalle": {
+    "ruoka-myy": "Kun pullat ovat uunissa, Pikku Myy ottaa ajan. Pakkaa tunnin ajastin leipurin omalla ohjeella tehtyjen korvapuustien kanssa.",
+    "ruoka-nimiesiliina": "Onko perheessä joku, jonka korvapuusteja tilataan joka juhlaan? Kirjauta mustaan esiliinaan hänen kotileipomonsa nimi.",
+    "ruoka-kakkuvuoka": "Anna vuoka ensimmäinen kakku valmiiksi leivottuna. Slice-vuoan uurteita pitkin sitruunakuorrute valuu kauniisti. Halkaisija on 24 cm."
+  },
   "kuvalahjat": {
     "lemmikit-3": "Valitse lähikuva, jossa lemmikillä on se tuttu kerjäävä katse. Valkoiseen 325 ml:n mukiin mahtuu myös lyhyt teksti. Tarjoushinta, normaalisti 12,99 €.",
     "kuvapalapeli": "Onko perheellä tapana ottaa joka kesä kuva samalla laiturilla? Teetä yhdestä otoksesta 120 palan palapeli ja arvuutelkaa vuosilukua.",
@@ -102,7 +107,7 @@
   "joululahja-ystavalle": {
     "askartelu-premium-2": "Valitkaa talvinen maisema ja maalatkaa siitä omat versionne. A4-lehtiön lisäksi mukana on 12 väriä, paletti ja kolme sivellintä.",
     "horror": "Paketoi mukaan kaksi iltaa teille kahdelle. Kumpaankin peliin menee noin tunti, joten ensimmäisen ehtii ratkaista jo joulunpyhinä.",
-    "kirjat-lisa-5": "Kolme taskuvihkoa ystävälle, jonka parhaat jutut pitäisi kirjoittaa muistiin. Aloita ensimmäinen vihko omalla suosikillasi."
+    "kirjat-kuvamerkki": "Teetä yhteisestä reissukuvasta metallinen kirjanmerkki. Sujauta se kirjaan juuri siihen kohtaan, jonka haluaisit ystäväsi lukevan."
   },
   "joululahjaideat": {
     "aalto": "Joulun välipäivinä palapeli saa vallata pöydän. Veneistä pääsee hyvin alkuun, mutta valkoisten vaahtopäiden kohdalla tarvitaan jo koko suku.",
@@ -119,10 +124,12 @@
     "floristin-kimppu": "Kerro floristille juhlan aihe, budjetti ja väritoive. Hän sitoo kimpun päivän kukista."
   },
   "lahja-10-vuotiaalle": {
+    "askartelu-mustekala": "Kootkaa mustekalarobotti ja veikatkaa, kumpaan suuntaan se lähtee, kun lonkerot alkavat väristä. Ikäsuositus 8+. Hanki paristot erikseen.",
     "goal-suomi": "Selostaako kymmenvuotias jo pihapelitkin? Veikatkaa seuraavan ottelun tulosta lehden reunaan. Goal Suomen tilaus kestää puoli vuotta.",
     "askartelu-glow-kristallit": "Miltä oma kide näyttää kolmantena päivänä? Ottakaa kuva joka aamu samasta kulmasta. Tarkista pakkauksen ikäsuositus ja seuratkaa kasvatusohjeita."
   },
   "lahja-7-vuotiaalle": {
+    "askartelu-kuumailmapallot": "Maalatkaa kuumailmapallot ja ripustakaa ne yhdessä lastenhuoneeseen. Synttärisankari saa päättää, minne lähdetään ensimmäisellä lennolla. Ikäsuositus 5+.",
     "piirrajaarvaa": "Arvaako ekaluokkalainen polkupyörän jo renkaasta? Tacticin pelissä saa arvata kesken piirroksen."
   },
   "lahja-alle-20-euroa": {

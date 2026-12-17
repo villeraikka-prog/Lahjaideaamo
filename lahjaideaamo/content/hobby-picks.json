@@ -63,8 +63,8 @@
         "Romaaneista",
         "Kirjanmerkki ja vihko kulkevat pokkarin välissä tai laukussa. Vanhaa suosikkia voi etsiä myös käytettynä.",
         [
-          "kirjat-lisa-0",
           "kirjat-lisa-5",
+          "kirjat-kuvamerkki",
           "antikvaari",
           "kirjat-6"
         ]
@@ -94,7 +94,7 @@
         [
           "kirjat-3",
           "aku",
-          "kirjat-lisa-0",
+          "kirjat-kuvamerkki",
           "kirjat-lisa-6"
         ]
       ],
@@ -227,6 +227,7 @@
         "Valitse tauolle jotain tarpeellista tai etsi uusi kohde, johon voitte lähteä yhdessä.",
         [
           "nokipannu",
+          "retkeily-leiparauta",
           "retki",
           "kahvi-lisa-3",
           "lintukiikarit"
@@ -237,6 +238,7 @@
         "Varmista ennen välineostosta, mitä rinkkaan mahtuu. Kevyt keitin ja leiripaikan istuin palvelevat eri tarpeita.",
         [
           "retkeily-premium-0",
+          "retkeily-trangia",
           "retkeily-lisa-7",
           "retki",
           "nokipannu",
@@ -248,6 +250,7 @@
         "Anna lasten valita ensimmäinen kohde. Lyhyelläkin polulla ehtii pysähtyä tutkimaan löytöjä.",
         [
           "retkeily-lasten-retkiopas",
+          "retkeily-luontoleikki",
           "kaleidoskooppi",
           "nokipannu",
           "retki"
@@ -267,6 +270,7 @@
         "En tiedä",
         "Reittivinkit ja evästauko sopivat myös hänelle, jolla on jo omat varusteet.",
         [
+          "kahvi-lemmel",
           "retki",
           "kahvi-lisa-3",
           "nokipannu"

@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '2d83779d153a86ce892deebb887ba95bd2223061e351f808a79ff0b69b645415');
+    '033f500be56602eb4a91f63cacbc1b6c40a63e62db45d235fffb6577c6c0996e');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1060,7 +1060,10 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(linkedBefore.length, 312);
-  for (const idea of linkedBefore) assert.equal(JSON.stringify(ideasById.get(idea.id)), JSON.stringify(idea), idea.id);
+  for (const idea of linkedBefore) {
+    const saved = ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? {...idea, unavailableSince:'17.12.2026'} : idea;
+    assert.equal(JSON.stringify(ideasById.get(idea.id)), JSON.stringify(saved), idea.id);
+  }
   const electronicIds = new Set(['elamykset-4', 'elamykset-lisa-0', 'elamykset-lisa-1',
     'elamykset-lisa-2', 'elamykset-lisa-4', 'elamykset-lisa-7']);
   for (const id of replacementIds) {
@@ -1605,5 +1608,15 @@ test('December finder refresh targets real selections and protects children and 
   for (const interest of Object.keys(themedIdeas)) for (const budget of [15,20,35,75,150,300]) {
     const {targeted} = ideaPools({interest,budget,budgetMode:'max',recipient:'lapsi'});
     assert.ok(targeted.every(i => i.budgetCeiling <= budget && !['askartelu-clover','askartelu-lisa-2','lautapelit-miniatyyrit'].includes(i.id)));
+  }
+});
+
+test('new camping gifts replace retired recommendations without taking over old favorites', () => {
+  for (const [oldId,id,budget] of [['retkeily-lisa-3','retkeily-leiparauta',35],['retkeily-lisa-4','retkeily-trangia',75]]) {
+    const pool = ideaPools({interest:'retkeily',budget,recipient:'ystava'}).targeted;
+    assert.ok(pool.some(x=>x.id===id));
+    assert.ok(!pool.some(x=>x.id===oldId));
+    assert.ok(ideasById.get(oldId).unavailableSince);
+    assert.ok(!ideaPools({interest:'retkeily',budget,today:true}).targeted.some(x=>x.id===id));
   }
 });
