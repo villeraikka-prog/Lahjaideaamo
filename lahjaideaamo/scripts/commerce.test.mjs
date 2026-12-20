@@ -155,21 +155,24 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
 });
 
 test('Takeads guide links retain the issued destination and the approved site origin', () => {
+  const guideLinks = {
+    "musiikinystavalle/index.html": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-musiikki&model=CPA",
+    "lahja-tanaan/index.html": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=tanaan-paita&model=CPA",
+    "sahkoinen-lahjakortti/index.html": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=vertailu-paita&model=CPA"
+  };
+  assert.equal(guideLinks['sahkoinen-lahjakortti/index.html'], additions['musiikki-kiertue-15'].guideHref);
+  for (const [file, href] of Object.entries(guideLinks)) {
+    if (file === 'sahkoinen-lahjakortti/index.html') continue; // Rendered at build time and checked in affiliate.test.mjs.
+    assert.ok(pages.find(page => page.file === file).nodes.some(node => node.name === 'a' && node.attribs.href === href), file);
+  }
   const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
   const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';
   const dogGuide = pages.find(page => page.file === 'lahja-koiranomistajalle/index.html');
   assert.ok(dogGuide.nodes.some(node => node.name === 'a' && node.attribs.href === issuedLink));
   assert.ok(dogGuide.nodes.some(node => node.name === 'img' && node.attribs.src === '/tuote-yoursurprise-kuvamuki.webp' && /esimerkki/.test(node.attribs.alt)));
   for (const {file, nodes} of pages) for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\/tatrck\.com\//.test(node.attribs?.href || ''))) {
-    const empLinks = {
-      "musiikinystavalle/index.html": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=opas-musiikki&model=CPC",
-      "lahja-tanaan/index.html": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=tanaan-emp&model=CPC",
-      "sahkoinen-lahjakortti/index.html": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=vertailu-emp&model=CPC"
-};
-    if (new URL(link.attribs.href).searchParams.get('model')?.toLowerCase() === 'cpc') {
-      assert.equal(link.attribs.href, empLinks[file], file);
-
-    } else assert.ok(issuedLinks.has(link.attribs.href), file);
+    assert.equal(new URL(link.attribs.href).searchParams.get('model').toLowerCase(), 'cpa', file);
+    assert.ok(issuedLinks.has(link.attribs.href) || guideLinks[file] === link.attribs.href, file);
     assert.equal(link.attribs.referrerpolicy, 'origin', file);
     assert.match(link.attribs.rel || '', /\bsponsored\b/, file);
     assert.doesNotMatch(link.attribs.rel || '', /\bnoreferrer\b/, file);

@@ -2,9 +2,9 @@ import {resolveGuidePick} from './guide-picks.mjs';
 
 // Recipient and interest are editorial suggestions. Never infer speed, the
 // destination mailbox or a budget from a product's digital format alone.
-const emp = 'musiikki-emp-5';
+const shirt = 'musiikki-kiertue-15';
 const options = [
-  [emp, 'teini ystava puoliso vanhempi', 'musiikki', 'tavara', 'tanaan itselle tulosta', 'Varaa muutama tunti', 'Anna bändipaidan valinta fanille. Saat sähköpostiin linkin, josta voit tulostaa kortin tai ladata sen PDF-tiedostona. Kortti käy kolme vuotta ostovuoden lopusta.', 'Katso kortti · EMP'],
+  [shirt, 'teini ystava puoliso vanhempi', 'musiikki', 'tavara', 'tanaan itselle tulosta', 'Sähköpostiin tai tulostettavaksi', 'Suunnitelkaa oma kiertuepaita ja painattakaa selkään yhteiset keikkapaikat. Lahjakortti käy viisi vuotta ostopäivästä. Sillä voi maksaa myös osan tilauksesta.', 'Katso kortti · Spreadshirt'],
   ['antikvaari', 'teini ystava vanhempi puoliso', 'kirjat', 'tavara', 'tanaan itselle saajalle', 'Heti maksun jälkeen sinulle tai saajalle', 'Kortti on voimassa vuoden. Jos etsit tiettyä kirjaa, tarkista ensin, että sen myyjä hyväksyy lahjakortin.', 'Katso kortti · Antikvaari'],
   ['kahvi-sahkoinen-kahvikortti', 'ystava vanhempi puoliso', 'kahvi', 'tavara', '', 'Sähköinen · tarkista toimitusaika', 'Kahvin ystävä saa valita paahdon itse. Kortti käy puoli vuotta myös myymälöissä. Tarkista kassalla, kenen sähköpostiin kortti tulee.', 'Katso kortti · KahviKaveri'],
   ['scandic-lahjakortti', 'pari vanhempi puoliso ystava', 'matka', 'elamys', 'itselle saajalle tulosta', 'PDF sinulle tai saajalle', 'Yö kahdelle aamiaisineen Suomessa alkaen 99 €. Majoitu 12 kuukauden kuluessa. Jos haluat antaa osan matkabudjetista, valitse arvokortti.', 'Katso kortit · Scandic'],
@@ -18,9 +18,9 @@ export function comparison(slug, selection) {
   const picks = options.map(([key, who, topic, kind, delivery, badge, text, label]) => {
     const pick = selection.picks.find(p => p.key === key) ||
       resolveGuidePick(slug, (key === 'naturelle-lahjakortti' ? 'x:' : 'c:') + key);
-    const price = key === emp ? '5–200 €' : key === 'scandic-lahjakortti' ? 'Arvokortti alk. 20 €' : pick.price;
+    const price = key === shirt ? '15, 25, 50 tai 100 €' : key === 'scandic-lahjakortti' ? 'Arvokortti alk. 20 €' : pick.price;
     const cost = price?.match(/\d+(?:,\d+)?/)?.[0]?.replace(',', '.') || '';
-    const title = key === emp ? 'EMP:n lahjakortti' : key === 'kahvi-sahkoinen-kahvikortti' ? 'KahviKaverin lahjakortti' : pick.title;
+    const title = key === shirt ? 'Spreadshirtin lahjakortti' : key === 'kahvi-sahkoinen-kahvikortti' ? 'KahviKaverin lahjakortti' : pick.title;
     return {...pick, price, title, text, note: '', label, badge,
       filter: ` data-saaja="${who}" data-aihe="${topic}" data-laji="${kind}" data-toimitus="${delivery}" data-raja="${cost}"`};
   });
@@ -35,7 +35,7 @@ export function comparison(slug, selection) {
         <select name="raja"><option value="">Ei ylärajaa</option><option value="10">Enintään 10 €</option><option value="20">Enintään 20 €</option><option value="30">Enintään 30 €</option><option value="50">Enintään 50 €</option></select>
       </label>
       <label>Kiinnostus
-        <select name="aihe"><option value="">Kaikki aiheet</option><option value="musiikki">Musiikki ja bändipaidat</option><option value="kirjat">Kirjat</option><option value="kahvi">Kahvi</option><option value="matka">Matkailu</option><option value="pelit">Pelit</option><option value="kauneus">Ihonhoito</option></select>
+        <select name="aihe"><option value="">Kaikki aiheet</option><option value="musiikki">Musiikki ja kiertuepaidat</option><option value="kirjat">Kirjat</option><option value="kahvi">Kahvi</option><option value="matka">Matkailu</option><option value="pelit">Pelit</option><option value="kauneus">Ihonhoito</option></select>
       </label>
       <label>Lahjan tyyppi
         <select name="laji"><option value="">Kaikki tyypit</option><option value="tavara">Tuotteet</option><option value="elamys">Elämykset</option></select>

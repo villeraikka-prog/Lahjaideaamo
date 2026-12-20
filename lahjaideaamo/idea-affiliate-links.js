@@ -3710,29 +3710,6 @@ const ideaAffiliateLinks = {
     "landingScope": "merchant-home",
     "landingCheckedOn": "2026-12-09"
   },
-  "koti-lisa-6": {
-    "url": "https://tatrck.com/h/0Hu30_ch0VNo?model=cpa&s=koti-lisa-6&url=https%3A%2F%2Froyaldesign.fi%2Fbubbles-vati-ovaali-35cm%3Fp%3D199514",
-    "label": "Lahjan osa: etsi vati RoyalDesignista",
-    "shop": "RoyalDesign",
-    "programId": "128498",
-    "matchType": "supplies",
-    "priceScope": "component",
-    "sourceSKU": "199514",
-    "productTitle": "Mateus Bubbles ovaali tarjoiluvati 35 cm, harmaa",
-    "price": 99.5,
-    "componentLabel": "Vati",
-    "remainingPartsLabel": "juustot",
-    "titleOverride": "Mateus Bubbles -vati juustoillalle",
-    "textOverride": "Täytä harmaa, ovaali 35 cm:n Mateus Bubbles -vati saajan lempijuustoilla. Juustot hankitaan erikseen; vati jää käyttöön herkuttelun jälkeen.",
-    "noteOverride": "Harmaan 35 cm:n Mateus Bubbles -vadin tuotehinta on 99,50 € (tarkistettu 9.12.2026). Juustot eivät sisälly tuotteeseen: valitse ne erikseen saajan maun ja kokonaisbudjetin mukaan. Budjettiluokka on arvio itse koottavalle lahjalle. Linkki avaa RoyalDesignin etusivun. Hae ”Mateus Bubbles vati 35 cm” ja valitse harmaa.",
-    "network": "Takeads",
-    "sponsored": true,
-    "checked": true,
-    "checkedOn": "9.12.2026",
-    "modeOverride": null,
-    "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
-  },
   "yleinen-2-7": {
     "matchType": "exact",
     "priceScope": "whole-gift",
@@ -11952,6 +11929,35 @@ Object.assign(ideaAffiliateLinks, {
     "giftFamily": "bath-oil",
     "image": "/tuote-kauneus-iltakylpy.webp",
     "imageAlt": "Kaksi Evolven öljypulloa ja kuivaharja punaisella taustalla."
+  },
+  "koti-juustolauta": {
+    "addToFinder": true,
+    "url": "https://do.younameit.fi/t/t?a=2057860461&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-juustolauta&url=https%3A%2F%2Fyounameit.fi%2Ftuote%2Ftarjoilulauta-ja-juustoveitset",
+    "sourceUrl": "https://younameit.fi/tuote/tarjoilulauta-ja-juustoveitset",
+    "label": "Katso juustolauta – You Name It",
+    "shop": "You Name It",
+    "network": "Adtraction",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "price": 49.9,
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Juustolauta omalla kaiverruksella",
+    "textOverride": "Mikä teidän juustobaarinne nimi olisi? Kaiverruta se lautaan ja kutsu ystävä juustoiltaan. Mukana tulee juustoveitsiä.",
+    "noteOverride": "Tarjoilulauta ja juustoveitset kaiverruksella. Juustot ostetaan erikseen.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "design-serving-platter",
+    "image": "/tuote-koti-juustolauta.webp",
+    "imageAlt": "Puinen tarjoilulauta, johon on kaiverrettu kaksi nimeä, ja juustoveitset."
   }
 });
 
@@ -12349,31 +12355,53 @@ const digitalGiftCards = [
     ]
   },
   {
-    "id": "musiikki-emp",
-    "shop": "EMP",
+    "id": "musiikki-kiertue",
+    "shop": "Spreadshirt",
     "amounts": [
-      5,
-      10,
       15,
-      20,
-      30,
-      40,
+      25,
       50,
-      75,
-      100,
-      150,
-      200
+      100
     ],
-    "title": "Lahjakortti bändipaitaa varten",
-    "text": "Tiedät lempibändin, mutta et paidan kokoa? Kirjoita korttiin ensimmäinen biisi, jonka kuulitte yhdessä. Saaja saa valita paidan itse.",
-    "note": "Voit antaa myös osan paidan hinnasta. Varaa sähköpostin saapumiseen muutama tunti.",
-    "alt": "EMP:n punainen lahjakortti",
-    "image": "/tuote-musiikki-emp.webp",
-    "url": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=valitsin-emp&model=CPC",
     "network": "Takeads",
-    "reference": "valitsin-emp",
-    "sourceUrl": "https://www.emp.fi/tilaa-emp.fi-lahjakortteja/?forceThisShop=1",
-    "delivery": "Sähköpostiin muutamassa tunnissa",
+    "url": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=valitsin-kiertue&model=CPA",
+    "reference": "valitsin-kiertue",
+    "sourceUrl": "https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja",
+    "checkedOn": "20.12.2026",
+    "delivery": "Sähköpostiin tai tulostettavaksi",
+    "title": "Teidän oma kiertuepaitanne",
+    "text": "Tampere, Turku ja mökin terassi. Mitkä keikat te muistatte vielä vuosien päästä? Suunnitelkaa paita, jonka selässä lukevat paikat ja päivämäärät. Spreadshirtin lahjakortilla voi maksaa myös osan tilauksesta.",
+    "note": "Tarkista myös toimituskulut.",
+    "image": "/tuote-vaatteet-spreadshirt.webp",
+    "alt": "Spreadshirtin sinivihreä lahjakortti.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "guideHref": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=vertailu-paita&model=CPA"
+  },
+  {
+    "id": "musiikki-lehtitukku",
+    "shop": "LehtiTukku",
+    "amounts": [
+      25,
+      50,
+      100,
+      150
+    ],
+    "title": "Musiikkilehti ja kolmen biisin soittolista",
+    "text": "Valitse kolme kappaletta, jotka haluaisit soittaa saajalle. Lähetä soittolista ja LehtiTukun lahjakortti samalla viestillä. Saaja voi käyttää kortin musiikkilehden tilaukseen ja maksaa tarvittaessa erotuksen.",
+    "alt": "LehtiTukun lahjakortin mallikuva",
+    "image": "/tuote-kalastus-lehtitukku-{summa}.webp",
+    "url": "https://tatrck.com/h/0Hu30_ch0VMZ?url=https%3A%2F%2Fwww.lehtitukku.fi%2Ffi%2Flahjakortti&s=valitsin-musa&model=CPA",
+    "network": "Takeads",
+    "reference": "valitsin-musa",
+    "sourceUrl": "https://www.lehtitukku.fi/fi/lahjakortti",
+    "delivery": "PDF sähköpostiin korttimaksun jälkeen",
     "recipients": [
       "kumppani",
       "ystava",
@@ -12381,11 +12409,59 @@ const digitalGiftCards = [
       "tyokaveri",
       "teini"
     ],
-    "alsoIn": [
-      "vaatteet"
-    ],
-    "guideHref": "https://tatrck.com/h/0Hu30_ch0TIT?url=https%3A%2F%2Fwww.emp.fi%2Ftilaa-emp.fi-lahjakortteja%2F%3FforceThisShop%3D1&s=vertailu-emp&model=CPC",
     "checkedOn": "20.12.2026"
+  },
+  {
+    "id": "musiikki-elamakerta",
+    "shop": "Antikvaari",
+    "amounts": [
+      10
+    ],
+    "network": "Circlewise",
+    "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti",
+    "sourceUrl": "https://www.antikvaari.fi/lahjakortti",
+    "checkedOn": "2.12.2026",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "title": "Kymppi rokkarin elämäkertaan",
+    "text": "Kenen keikkabussissa saaja olisi halunnut istua? Kirjoita korttiin oma veikkauksesi ja anna kymppi käytettyyn bändikirjaan. Tarkista Antikvaarista, että kirjan myyjä hyväksyy lahjakortin.",
+    "note": "Lahjakortti on voimassa vuoden.",
+    "image": "/kortti-kirjat-small.webp",
+    "alt": "Kirjoja lukupöydällä.",
+    "caption": "Kuvituskuva",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ]
+  },
+  {
+    "id": "vaatteet-saunavuoro",
+    "shop": "Finlayson",
+    "amounts": [
+      100,
+      200
+    ],
+    "network": "Adtraction",
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=vaatteet-saunavuoro&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Ffinlayson-gift-card",
+    "reference": "vaatteet-saunavuoro",
+    "sourceUrl": "https://www.finlayson.fi/products/finlayson-gift-card",
+    "checkedOn": "20.12.2026",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "title": "Oma kylpytakki saunailtoihin",
+    "text": "Varaa saunavuoro ja kirjoita kutsu Finlaysonin lahjakortin mukaan. Saaja voi valita oman kylpytakin, vaikkapa kuvan Annukan (99,95 €).",
+    "note": "Voimassa 12 kuukautta. Valitkaa koot ennen tilausta.",
+    "image": "/tuote-vaatteet-saunavuoro.webp",
+    "alt": "Finlaysonin vaalea, kukkakuvioinen Annukka-kylpytakki.",
+    "caption": "Esimerkkituote",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ]
   },
   {
     "id": "kalastus-virtanen",
@@ -12740,13 +12816,13 @@ for (const card of digitalGiftCards) {
       title = 'Pienen rantatutkijan retkiasu';
       text = 'Piirrä korttiin kartta parhaalle kivienkeräysrannalle. IVALOsta voi tilata vaikka keltaisen Manly-takin (95,70 €, koko 4–5 v) ja Walkiddyn meriaiheisen pipon ja tuubihuivin. Tarkista koot.';
     }
+    if (card.id === 'vaatteet-saunavuoro' && price === 200) {
+      title = 'Saunailta ja kaksi kylpytakkia';
+      text = 'Kumpi päättää saunamusiikin, kumpi valitsee iltapalan? Varatkaa ilta kahdelle. Finlaysonin lahjakortilla saa vaikka kaksi kuvan Annukka-kylpytakkia (99,95 € kappale).';
+    }
     if (card.id === 'vaatteet-retkella' && price === 200) {
       title = 'Kylpytakkikerho kahdelle';
       text = 'Keksikää kerholle salasana ja sopikaa vakituinen saunaillan herkku. Finlaysonin kortilla saa vaikka lapselle Retkellä-kylpytakin (64,95 €) ja aikuiselle Annukan (99,95 €).';
-    }
-    if (card.id === 'musiikki-emp' && price === 200) {
-      title = 'Oman bändin kiertuevaatteet';
-      text = 'Kootkaa porukalla lahja pienelle tai isolle rokkarille. EMP:n kortilla voi valita vaikka lempibändin hupparin ja paidan. Lasten koot kannattaa tarkistaa yhdessä aikuisen kanssa.';
     }
     if (card.id === 'kauneus-kicks' && [35, 50].includes(price)) {
       title = 'Kampausilta kotona';
@@ -12771,17 +12847,18 @@ for (const card of digitalGiftCards) {
       title = 'Kalakaverin varustekassa';
       text = 'Onko pilkkireppu jo nähnyt parhaat päivänsä? Anna Virtasenkaupan kortti ja lupaa lähteä mukaan, kun uusi varuste pääsee ensimmäistä kertaa jäälle.';
     }
+    if (card.id === 'vaatteet-hersecret') text += ' Hae etusivulta ”lahjakortti”.';
     ideaAffiliateLinks[id] = {
       addToFinder: true, cardId: card.id, alsoIn: card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
       url: card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
-      shop: card.shop, label: (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,
+      shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Etsi lahjakortti ' + price + ' € – HerSecret' :
+        (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,
       checked: true, sponsored: true, matchType: 'service', priceScope: 'whole-gift', price,
       checkedOn: card.checkedOn || '16.12.2026', modeOverride: 'Sähköinen',
       deliveryEvidence: {sourceUrl: music ? 'https://www.thomann.fi/basket_coupon.html' :
-        magazines ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.deliverySource || card.sourceUrl, checkedOn: card.checkedOn || '16.12.2026'},
+        card.shop === 'LehtiTukku' ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.deliverySource || card.sourceUrl, checkedOn: card.checkedOn || '16.12.2026'},
       titleOverride: title, textOverride: text, noteOverride: card.note || 'Valitse kortin arvo kaupassa.',
-      typesOverride: ['kortti'], recipients: ((card.id === 'musiikki-emp' && price === 200) ||
-        (card.id === 'kauneus-kicks' && [35, 50].includes(price)))
+      typesOverride: ['kortti'], recipients: card.id === 'kauneus-kicks' && [35, 50].includes(price)
         ? [...card.recipients, 'lapsi'] : card.recipients, giftFamily: 'store-gift-card',
       image: trip ? '/tuote-vaatteet-retkiasu.webp' : card.image.replace('{summa}', price),
       imageAlt: trip ? 'Lapsella on TWOTHIRDSin keltainen Manly-takki.' : card.alt,

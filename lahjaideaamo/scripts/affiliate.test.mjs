@@ -58,8 +58,8 @@ test('gift-card comparison preserves all original links and states missing value
   assert.equal(new Set(cards.map(el=>el.attribs.id)).size,7);
   for (const item of base.picks) assert.ok(sponsored(page).includes(item.href));
   const attrs=key=>cards.find(el=>el.attribs['data-guide-selection']===key).attribs;
-  assert.equal(attrs('musiikki-emp-5')['data-raja'],'5');
-  assert.match(page,/s=vertailu-emp/);
+  assert.equal(attrs('musiikki-kiertue-15')['data-raja'],'15');
+  assert.ok(sponsored(page).includes('https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=vertailu-paita&model=CPA'));
   assert.equal(attrs('scandic-lahjakortti')['data-raja'],'20');
   assert.match(attrs('antikvaari')['data-toimitus'],/itselle saajalle/);
   assert.equal(cards.filter(el=>el.attribs['data-toimitus'].includes('tulosta')).length,4);

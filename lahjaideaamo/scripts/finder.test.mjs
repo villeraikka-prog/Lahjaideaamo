@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'c785ad04599504fd493c529e3f43120f05b7ea7b4e34204bfa345f0a18de7cab');
+    '4e31f253cf4805e8042f8ce806ee7483e5cc7746a165154227516014694eb0b6');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -397,8 +397,7 @@ test('published additions target existing unlinked IDs and verified network chan
         '171816': {path: '/h/0Hu30_ch0fye', host: 'yoursurprise.fi'},
         '126455': {path: '/h/0Hu30_ch0Utt', host: 'getyourguide.com'},
         '161519': {path: '/h/0Hu30_ch0dRl', host: 'klook.com'},
-        '173196': {path: '/h/0Hu30_ch0gIC', host: 'hobbyhall.fi'},
-        '128498': {path: '/h/0Hu30_ch0VNo', host: 'royaldesign.fi'}
+        '173196': {path: '/h/0Hu30_ch0gIC', host: 'hobbyhall.fi'}
       };
       const program = programs[offer.programId];
       assert.ok(program, id);
@@ -523,7 +522,7 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions).filter(([id]) => !currentGapFillIds.has(id));
-  assert.deepEqual(entries.filter(([, offer]) => offer.network === 'Takeads').map(([id]) => id).sort(), ['lemmikit-3', 'elamykset-lisa-6', 'elamykset-premium-1', 'kalastus-7', 'liikunta-lisa-7', 'elamykset-1', 'korut-rumpu', 'koti-lisa-6'].sort());
+  assert.deepEqual(entries.filter(([, offer]) => offer.network === 'Takeads').map(([id]) => id).sort(), ['lemmikit-3', 'elamykset-lisa-6', 'elamykset-premium-1', 'kalastus-7', 'liikunta-lisa-7', 'elamykset-1', 'korut-rumpu'].sort());
   const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => offer.network !== 'Takeads'));
   assert.equal(Object.keys(earlierAdditions).length, 206);
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
@@ -532,10 +531,10 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   const earlierLinked = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(earlierLinked.length, 289);
   for (const idea of earlierLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
-  assert.equal(establishedIdeas.filter(idea => idea.link && !currentGapFillIds.has(idea.id)).length, 297);
+  assert.equal(establishedIdeas.filter(idea => idea.link && !currentGapFillIds.has(idea.id)).length, 296);
 
   const merchantHomeOffers = entries.filter(([, offer]) => offer.landingScope === 'merchant-home');
-  assert.equal(merchantHomeOffers.length, 7);
+  assert.equal(merchantHomeOffers.length, 6);
   for (const [id, offer] of merchantHomeOffers) {
     const idea = ideasById.get(id);
     assert.equal(offer.landingCheckedOn, '2026-12-09', id);
@@ -569,17 +568,17 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !currentGapFillIds.has(id)));
-  assert.equal(Object.keys(earlierAdditions).length, 214);
+  assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '5ab9dd501b295b4230e5f7157557c9a4807a7ec65d4e4afaf62b78c87ea19afd', 'Reviewed historical enrichment records changed');
+    'f305253435030fd2a085e4dfe5fb53cab17a51ea581347d1dcf3e5214eb86d48', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
   const priorLinked = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(priorLinked.length, 297);
+  assert.equal(priorLinked.length, 296);
   for (const idea of priorLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
-  assert.equal(establishedIdeas.filter(idea => idea.link && !stageThreeIds.has(idea.id) && !replacementIds.has(idea.id)).length, 301);
+  assert.equal(establishedIdeas.filter(idea => idea.link && !stageThreeIds.has(idea.id) && !replacementIds.has(idea.id)).length, 300);
   assert.deepEqual(entries.filter(([id]) => stageOneIds.has(id)).map(([id]) => id).sort(), [...stageOneIds].sort());
 
   for (const [id, price, tier] of [
@@ -631,18 +630,18 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !replacementIds.has(id)));
-  assert.equal(Object.keys(earlierAdditions).length, 218);
+  assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'c12a344701ff0ef08b8e5d37cd7ae10bcdf6a28278a6d9b89c788d9463edaf03', 'Reviewed enrichment records changed');
+    'e946fc3de0f04acbb38ee88a4ca4a8861d15cec5c9d4684661f7ba98612802df', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
   const priorLinked = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(priorLinked.length, 301);
+  assert.equal(priorLinked.length, 300);
   for (const idea of priorLinked) assert.equal(ideasById.get(idea.id).link.url, idea.link.url, idea.id);
   assert.deepEqual(entries.filter(([id]) => stageThreeIds.has(id)).map(([id]) => id).sort(), [...stageThreeIds].sort());
-  assert.equal(establishedIdeas.filter(idea => idea.link && !replacementIds.has(idea.id)).length, 301 + stageThreeIds.size);
+  assert.equal(establishedIdeas.filter(idea => idea.link && !replacementIds.has(idea.id)).length, 300 + stageThreeIds.size);
   for (const id of stageThreeIds) assert.equal(prior.ideasById.get(id).link, undefined, id);
 
   for (const [id, price, budget] of [
@@ -711,7 +710,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   }
 });
 
-test('Takeads prices the stated participants and keeps a platter component separate from the gift budget', () => {
+test('Takeads prices the stated participants and keeps old gifts out of active results', () => {
   for (const [id, price, shop] of [
     ['elamykset-lisa-6', 107, 'GetYourGuide'], ['elamykset-premium-1', 328, 'GetYourGuide'],
     ['kalastus-7', 89, 'GetYourGuide'], ['liikunta-lisa-7', 69, 'GetYourGuide'],
@@ -738,13 +737,14 @@ test('Takeads prices the stated participants and keeps a platter component separ
   assert.match(rock.note, /Hioma-aineet ja hiottavat kivet hankitaan erikseen/);
   assert.ok(existsSync(new URL('..' + rock.image, import.meta.url)));
   const platter = ideasById.get('koti-lisa-6');
-  assert.equal(platter.link.matchType, 'supplies');
-  assert.equal(platter.maxPrice, baseline.ideasById.get(platter.id).maxPrice);
-  assert.equal(platter.price, 'Vati 99,50 € + juustot');
-  assert.equal(platter.quote, baseline.ideasById.get(platter.id).quote);
-  assert.match(platter.link.label, /^Lahjan osa:/);
-  assert.match(platter.note, /Juustot eivät sisälly/);
-  assert.equal(platter.image, undefined);
+  assert.ok(platter.unavailableSince && !platter.link);
+  const board = ideasById.get('koti-juustolauta');
+  assert.equal(board.maxPrice, 49.90);
+  assert.equal(new URL(board.link.url).hostname, 'do.younameit.fi');
+  assert.ok(!ideasById.has('musiikki-emp-5'));
+  for (const offer of Object.values(catalogueOffers)) {
+    assert.doesNotMatch(offer.url + (offer.guideHref || ''), /emp\.fi|royaldesign\.fi|0Hu30_ch0(?:TIT|VNo)/i);
+  }
 });
 
 test('all original active ideas remain selectable and results respect the selected theme and budget', () => {
@@ -768,9 +768,6 @@ test('all original active ideas remain selectable and results respect the select
       }
     }
   }
-  // The comparison has a lower starting amount than the finder's smallest ceiling.
-  assert.equal(ideasById.get('musiikki-emp-5').budgetCeiling, 5);
-  selectable.add('musiikki-emp-5');
   assert.deepEqual([...selectable].sort(), [...ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort());
 });
 
@@ -1052,14 +1049,14 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(batchTwoAdditions))).digest('hex'),
     '7da8a96179da641a0796206fc7b3a4e2511b508c353fca1e55cd318876c1dd67', 'Approved batch-two offers changed');
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
-  assert.equal(Object.keys(earlierAdditions).length, 229);
+  assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '70c8a35dd628fc875c3165cb63d4d7ecc92df36016b79b58457bf49bbe81bb3c', 'Reviewed established enrichment records changed');
+    '67b5512dffbd341a86e6939208d378f42169cbb422ffc37b14900b9ceb25099b', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
-  assert.equal(linkedBefore.length, 312);
+  assert.equal(linkedBefore.length, 311);
   for (const idea of linkedBefore) {
     const retiredOn = ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? '17.12.2026'
       : ['retkeily-lisa-2','puutarha-4','liikunta-1','kauneus-1','kahvi-lisa-3'].includes(idea.id) ? '20.12.2026' : null;
@@ -1278,9 +1275,12 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
       assert.equal(url.searchParams.get('awinmid'), '70572');
       assert.equal(url.searchParams.get('clickref'), 'valitsin-fungo');
       assert.equal(url.searchParams.get('ued'), offer.sourceUrl);
+    } else if (offer.network === 'Circlewise' && offer.cardId === 'musiikki-elamakerta') {
+      assert.equal(url.href, 'https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti');
+      assert.equal(url.searchParams.get('r'), offer.sourceUrl);
     } else if (offer.network === 'Takeads' && offer.cardId) {
       assert.equal(url.hostname, 'tatrck.com');
-      assert.equal(url.searchParams.get('model'), offer.shop === 'EMP' ? 'CPC' : 'CPA');
+      assert.equal(url.searchParams.get('model'), 'CPA');
       assert.equal(url.searchParams.get('s'), offer.reference);
       assert.equal(url.searchParams.get('url'), offer.sourceUrl);
     } else if (offer.network === 'TradeTracker') {
@@ -1579,14 +1579,17 @@ test('electronic cards choose one eligible denomination per shop, including stri
     'kauneus-kicks': [14,15,20,35,49,50,75,100,150,151,300],
     'kalastus-virtanen': [20,30,40,50,60,70,80,90,100,150,200,300,400,500,1000],
     'kalastus-lehtitukku': [25,50,100,150],
-    'musiikki-emp': [5,10,15,20,25,30,40,50,60,75,100,120,150,200],
+    'musiikki-kiertue': [15,25,50,100],
+    'musiikki-elamakerta': [10],
+    'vaatteet-saunavuoro': [100,200],
+    'musiikki-lehtitukku': [25,50,100,150],
     'musiikki-thomann': Array.from({length:246}, (_,i) => i+5),
     'vaatteet-nanso': [20,30,40,50,60,70,80,90,100,120,150,200,250,300],
     'vaatteet-hersecret': [10,20,30,50,75,100,150,200,300,500]
   };
   const bands = {15:[0,14],35:[15,35],50:[0,49],75:[36,75],150:[76,150],300:[151,Infinity]};
   for (const [cardId, amounts] of Object.entries(values)) {
-    for (const interest of cardId === 'musiikki-emp' ? ['musiikki','vaatteet'] : [cardId.split('-')[0]]) {
+    const interest = cardId.split('-')[0];
     for (const budgetMode of ['band','max']) for (const budget of budgetMode === 'max' ? [15,20,35,50,75,100,150,300] : budgets) {
       const [min,max] = budgetMode === 'max' ? [0,budget] : bands[budget];
       const choices = amounts.filter(n => n >= min && n <= max);
@@ -1606,7 +1609,6 @@ test('electronic cards choose one eligible denomination per shop, including stri
         assert.equal(ideasById.get(card.id),card);
         assert.ok(card.link.label.includes(price + ' €'));
       }
-    }
     }
   }
 });

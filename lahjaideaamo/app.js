@@ -866,9 +866,23 @@
   const cafeGift = ideasById.get('elamykset-lisa-1');
   if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);
 
+  // Preserve shared lists without exposing retired tracking links to visitors.
+  const retiredGifts = [5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200].map(value => ({
+    id: 'musiikki-emp-' + value, title: value === 200 ? 'Oman bändin kiertuevaatteet' : 'Lahjakortti bändipaitaa varten',
+    price: priceFormat.format(value) + ' €', types: ['kortti'], unavailableSince: '20.12.2026',
+    text: 'EMP:n lahjakortti lempibändin fanille. Kirjoita korttiin, missä kuulitte bändin ensimmäisen kerran yhdessä.',
+    image: '/tuote-musiikki-emp.webp', imageAlt: 'EMP:n punainen lahjakortti', imageCaption: 'Lahjakortti'
+  }));
+  const platter = ideasById.get('koti-lisa-6');
+  if (platter && ideasById.has('koti-juustolauta')) {
+    platter.title = 'Mateus Bubbles -vati juustoillalle';
+    platter.text = 'Täytä harmaa, ovaali tarjoiluvati saajan lempijuustoilla.';
+    platter.unavailableSince = '20.12.2026';
+  }
+
   // The build only needs the final titles, including curated replacements.
   if (typeof document === 'undefined' && typeof module !== 'undefined') {
-    module.exports = Object.fromEntries([...ideasById].map(([id, idea]) => [id, idea.title]));
+    module.exports = Object.fromEntries([...ideasById.values(), ...retiredGifts].map(idea => [idea.id, idea.title]));
     return;
   }
 
@@ -933,6 +947,7 @@
   // Guide-only gifts are available to saved/shared lists without changing the
   // finder's eligibility, curated pools or existing stable product IDs.
   const favoriteIdeasById = new Map(ideasById);
+  for (const idea of retiredGifts) favoriteIdeasById.set(idea.id, idea);
   for (const idea of window.GUIDE_FAVORITE_IDEAS || []) {
     if (/^guide-[a-z0-9-]+$/.test(idea.id) && !favoriteIdeasById.has(idea.id)) favoriteIdeasById.set(idea.id, idea);
   }
@@ -1062,8 +1077,6 @@
     // band use the first eligible value instead of inflating the gift.
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
-      // Keep the existing music placement separate from children's clothing picks.
-      if (id === 'musiikki-emp' && interest === 'vaatteet' && recipient === 'lapsi') continue;
       if (!id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
       const eligible = choices.filter(item => (!recipient || item.recipients.includes(recipient)) &&
         matchesBudget(item, {budget, budgetMode}));

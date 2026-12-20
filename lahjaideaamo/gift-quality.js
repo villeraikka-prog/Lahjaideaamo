@@ -406,7 +406,7 @@ const giftQualityMap = {
   "koti-lisa-2": { score: 4, family: "personal-photo-print", concept: "personal-photo-print" },
   "koti-lisa-4": { score: 4, family: "flower-series", concept: "flower-series" },
   "koti-lisa-5": { score: 3, family: "bedding-set", concept: "bedding-set" },
-  "koti-lisa-6": { score: 4, family: "design-serving-platter", concept: "design-serving-platter" },
+  "koti-juustolauta": { score: 5, family: "design-serving-platter", concept: "design-serving-platter" },
   "koti-premium-0": { score: 4, family: "soundbar", concept: "soundbar" },
   "koti-premium-1": { score: 5, family: "home-projector", concept: "home-projector" },
 
