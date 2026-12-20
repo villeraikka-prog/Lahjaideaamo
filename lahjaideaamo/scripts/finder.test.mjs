@@ -40,6 +40,7 @@ const source = [offersSource, catalogueSource, qualitySource, appSource].join('\
 function loadFinder(script = source) {
   const sandbox = {window: {}, document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
   vm.runInNewContext(script.slice(0, script.indexOf('  function selectionUrl()')) +
+    script.slice(script.indexOf('  function affiliateReferrerPolicy('), script.indexOf('  function ideaLink(')) +
     script.slice(script.indexOf('  const themePhoto'), script.indexOf('  // Keep the card illustrated if')) +
     'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, maxBudgetLabels, budgetModeForUrl, matchesBudget, makeIdea, recipientLabels, recipientIdeas, isChildPick, ideasById, merchantKey, diverseFirst, discoveryOrder, surpriseChoices, openingIdeas, cardMedia}; })();', sandbox);
   return sandbox.finder;
@@ -106,11 +107,18 @@ test('a 300-euro maximum is finite and every main or surprise candidate stays wi
   assert.ok(ideaPools({interest: 'yllata', budget: 300, budgetMode: 'max'}).other.length > 3);
 });
 
+test('the child home search now fills the 15 euro cap without recovery', () => {
+  const filters = {interest:'koti', budget:15, recipient:'lapsi', type:'', today:true, budgetMode:'max'};
+  const items = ideaPools(filters).targeted;
+  assert.ok(items.length >= 3 && items.some(item => item.id === 'koti-iltasatu-10'));
+  assert.equal(nearbyOptions(filters, items.length).length, 0);
+});
+
 test('maximum-budget recovery preserves recipient and cap when relaxing another filter', () => {
   for (const filters of [
     {interest: 'pelaaminen', budget: 15, recipient: 'teini', type: 'esine', today: true},
     {interest: 'pelaaminen', budget: 15, recipient: 'teini', type: 'itse', today: true},
-    {interest: 'koti', budget: 15, recipient: 'lapsi', type: '', today: true}
+    {interest: 'korut', budget: 15, recipient: 'lapsi', type: '', today: true}
   ]) {
     filters.budgetMode = 'max';
     const before = ideaPools(filters).targeted.length;
@@ -1797,8 +1805,8 @@ test('small electronic gifts respect the recipient, exact band and tracking', ()
     ['elamykset', 'kumppani', 'elamykset-virtuaalilento', 11.7],
     ['liikunta', 'lapsi', 'liikunta-pikkugolf', 7],
     ['retkeily', 'lapsi', 'retkeily-katrilli', 14],
-    ['kalastus', 'teini', 'kirjat-lukuretki', 12.99],
-    ['lautapelit', '', 'kirjat-lukuretki', 12.99]
+    ['kalastus', 'lapsi', 'kirjat-lukuretki', 12.99],
+    ['kirjat', '', 'kirjat-lukuretki', 12.99]
   ]) {
     const filters = {interest, recipient, budget:15, budgetMode:'band', today:true};
     const pool = ideaPools(filters).targeted;
@@ -1811,7 +1819,7 @@ test('small electronic gifts respect the recipient, exact band and tracking', ()
     assert.equal(params.get('epi'), 'lahjavalitsin');
     assert.equal(params.get('epi2'), id);
     assert.equal(cardMedia(item, false).source, '/tuote-' + id + '.webp');
-    if (recipient === 'lapsi') {
+    if (id === 'retkeily-katrilli' || id === 'liikunta-pikkugolf') {
       assert.ok(!ideaPools({...filters,recipient:'ystava'}).targeted.some(x => x.id === id));
     }
   }
@@ -1826,5 +1834,33 @@ test('one reading subscription, flight or arcade visit per search even when seve
     const ids = ideaPools({interest, budget:100, budgetMode:'max', today:true}).targeted.map(x => x.id);
     assert.ok(ids.includes(large), large);
     assert.ok(!ids.includes(small), small);
+  }
+});
+
+test('small Today projects put a specific activity before the reading month and link to both offers', () => {
+  const cases = [
+    ['lautapelit-puistopakka',''], ['puutarha-versokisa','ystava'], ['lemmikit-tassupyyhe','teini'],
+    ['kalastus-varasaalis','teini'], ['koti-limubaari',''], ['koti-iltasatu','lapsi'],
+    ['askartelu-apila','lapsi'], ['askartelu-vahapaja','kumppani'], ['ruoka-suklaaraati','ystava'],
+    ['retkeily-kaakaoretki','vanhempi']
+  ];
+  for (const [key, recipient] of cases) {
+    const interest = key.split('-')[0];
+    const filters = {interest, recipient, today:true, budget:15, budgetMode:'band'};
+    const pools = ideaPools(filters);
+    assert.ok(!pools.other.some(item => item.id === 'kirjat-lukuretki'), key);
+    const items = openingIdeas(pools.targeted, 3, true, true, false, true);
+    const item = items.find(idea => idea.cardId === key);
+    assert.ok(item, key);
+    assert.equal(item.budgetCeiling, 10);
+    assert.equal(item.mode, 'Sähköinen');
+    assert.notEqual(items[0].id, 'kirjat-lukuretki', key);
+    const sample = new URL(item.sampleHref), card = new URL(item.link.url);
+    assert.equal(sample.hostname, card.hostname);
+    assert.equal(sample.searchParams.get('epi'), 'lahjavalitsin');
+    assert.equal(sample.searchParams.get('epi2'), key + '-kuva');
+    assert.notEqual(sample.searchParams.get('url'), card.searchParams.get('url'));
+    assert.ok(cardMedia(item).html.includes(item.sampleHref.replaceAll('&', '&amp;')));
+    assert.ok(!ideaPools({...filters,today:false}).targeted.includes(item));
   }
 });

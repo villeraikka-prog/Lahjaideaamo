@@ -836,6 +836,7 @@
       }
       if (offer.cardId && idea.mode === 'Sähköinen') {
         idea.cardId = offer.cardId;
+        if (isHttpsUrl(offer.sampleHref)) idea.sampleHref = offer.sampleHref;
         idea.deliveryLabel = offer.deliveryLabel;
         if (!cardOptions.has(offer.cardId)) cardOptions.set(offer.cardId, []);
         cardOptions.get(offer.cardId).push(idea);
@@ -1090,6 +1091,14 @@
     'kirjat-lukuretki', 'retkeily-katrilli'
   ]);
 
+  // The ten-euro activity cards have one use each. Only show them in
+  // their own topic, with no second version of the same store credit.
+  const smallActivities = new Set([
+    'koti-iltasatu', 'koti-limubaari', 'askartelu-apila', 'askartelu-vahapaja',
+    'lautapelit-puistopakka', 'kalastus-varasaalis', 'puutarha-versokisa',
+    'lemmikit-tassupyyhe', 'ruoka-suklaaraati', 'retkeily-kaakaoretki'
+  ]);
+
   // One subscription and one saved gift ID. Only surface it outside Books
   // if there is a specific reading suggestion for the search.
   function readingTip(interest, recipient) {
@@ -1128,8 +1137,11 @@
     // Only recommend store credit for a matching Today or gift-card search.
     // Max and “Alle 50 €” have different boundaries. For an open-ended
     // band use the first eligible value instead of inflating the gift.
+    const smallBudget = budget === 15 || (budgetMode === 'max' && budget === 20);
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
+      if (smallActivities.has(id) && (!smallBudget || interest === 'yllata' ||
+          (!recipient && choices[0].recipients.length === 1))) continue;
       if (!(interest === 'yllata' && type === 'kortti') && !id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
       const eligible = choices.filter(item => (!recipient || item.recipients.includes(recipient)) &&
         matchesBudget(item, {budget, budgetMode}));
@@ -1150,8 +1162,8 @@
       const card = ideasById.get(price === 20 ? 'kahvi-sahkoinen-kahvikortti' : 'kahvi-kaveri-' + price);
       return card && matchesBudget(card, {budget, budgetMode});
     });
-    const bookSearch = interest === 'kirjat' || interest === 'yllata';
-    const showReadingTip = today && (budget === 15 || (budgetMode === 'max' && budget === 20)) &&
+    const bookSearch = interest === 'kirjat' || (interest === 'yllata' && (!today || type === 'kortti'));
+    const showReadingTip = today && smallBudget &&
       Boolean(readingTip(interest, recipient));
     const matches = idea =>
       (today || type || !instantPicks.has(idea.id)) &&
@@ -1198,6 +1210,17 @@
     const theme = themedIdeas[interest];
     if (theme) {
       const rankedTheme = ranked(theme);
+      // Prefer a concrete activity within this band. Keep a reading tip
+      // when removing it would leave fewer than three choices.
+      const project = rankedTheme.find(item => smallActivities.has(item.cardId));
+      if (project) {
+        const removeIfSpare = id => {
+          const index = rankedTheme.findIndex(item => item.id === id);
+          if (index >= 0 && rankedTheme.length > categoryLimit) rankedTheme.splice(index, 1);
+        };
+        if (interest === 'kalastus') removeIfSpare('kalastus-1'); // another packed lunch
+        removeIfSpare('kirjat-lukuretki');
+      }
       // The smallest coffee/tea budget otherwise leads with two ways to prepare tea.
       if (interest === 'kahvi' && budget === 15) {
         const cocoa = rankedTheme.findIndex(idea => idea.id === 'kahvi-kaakaotikut');
@@ -1205,9 +1228,13 @@
       }
       const byGift = variedFirst(rankedTheme, idea => giftFamilies.get(idea.id) || idea.id);
       let targeted = curatedFirst(diverseFirst(variedFirst(byGift, idea => idea.types[0]), categoryLimit, idea => idea.types[0]), idea => idea.types[0], categoryLimit, recipient);
+      if (project && budgetMode === 'band' && targeted[0]?.id === 'kirjat-lukuretki') {
+        targeted = [project, ...targeted.filter(item => item !== project)];
+      }
       const destinations = new Set(targeted.map(originalDestination).filter(Boolean));
       const adjacent = ranked([...new Set(relatedInterests[interest].flatMap(key => themedIdeas[key]))])
-        .filter(idea => !targeted.includes(idea) && !destinations.has(originalDestination(idea)));
+        .filter(idea => !(project && idea.id === 'kirjat-lukuretki') &&
+          !targeted.includes(idea) && !destinations.has(originalDestination(idea)));
       if (budgetMode === 'max') {
         targeted = preferWholeGiftTies(targeted, recipient);
         return {targeted, other: orderSurprises(adjacent, targeted.slice(0, categoryLimit))};
@@ -2064,8 +2091,12 @@
     const imageAlt = (illustration?.alt || idea.imageAlt || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback +
       ' width="' + (delivery?.width || 506) + '" height="' + (delivery?.height || 405) + '" loading="lazy" decoding="async" alt="' + imageAlt + '">';
-    const picture = idea.link && linkImage ? '<a href="' + idea.link.url.replaceAll('&', '&amp;') + '"' + affiliateReferrerPolicy(idea.link.url) + ' ' +
-      (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + idea.link.label +
+    // The picture can show an item to use the credit on. The main button
+    // always opens the digital card, with separate attribution for the photo.
+    const pictureUrl = idea.sampleHref || idea.link?.url;
+    const pictureLabel = idea.sampleHref ? 'Katso esimerkkituote – ' + brand : idea.link?.label;
+    const picture = idea.link && linkImage ? '<a href="' + pictureUrl.replaceAll('&', '&amp;') + '"' + affiliateReferrerPolicy(pictureUrl) + ' ' +
+      (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + pictureLabel +
       (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
     return {brand, photo, source: originalSrc, html: '<div class="card-media">' + picture +
       '<span class="photo-caption">' + caption + '</span></div>'};

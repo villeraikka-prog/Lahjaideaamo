@@ -12963,6 +12963,272 @@ Object.assign(ideaAffiliateLinks, {
 
 const digitalGiftCards = [
   {
+    "id": "koti-iltasatu",
+    "shop": "Finlayson",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-iltasatu&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Ffinlayson-gift-card",
+    "reference": "koti-iltasatu",
+    "sourceUrl": "https://www.finlayson.fi/products/finlayson-gift-card",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-koti-iltasatu.webp",
+    "caption": "Esimerkkituote",
+    "title": "Iltasatu tyynyliinasta",
+    "text": "Miten leijona päätyi keskelle järveä? Keksikää kuvan eläimille oma iltasatu jo tänään. Finlaysonin kortin voi käyttää vaikkapa Seikkailu-tyynyliinaan. Tarkista koko, hinta ja toimituskulut.",
+    "alt": "Seikkailu-tyynyliinassa on leijona, karhu ja delfiini.",
+    "sampleHref": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-iltasatu-kuva&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Fseikkailu-tyynyliina",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "recipients": [
+      "lapsi"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "askartelu-apila",
+    "shop": "Finlayson",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-apila&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Ffinlayson-gift-card",
+    "reference": "askartelu-apila",
+    "sourceUrl": "https://www.finlayson.fi/products/finlayson-gift-card",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-askartelu-apila.webp",
+    "caption": "Esimerkkituote",
+    "title": "Salainen neliapila",
+    "text": "Anna lahjakortti ja lupaa opettaa pari kirjontapistoa. Etsikää Finlaysonin Söpö-kassista apila ja ommelkaa siihen neljäs lehti. Kassi ostetaan erikseen. Tarkista hinta ja toimituskulut.",
+    "alt": "Vihreä Söpö-kangaskassi, jossa on apilankukkia.",
+    "sampleHref": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-apila-kuva&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Fsopo-kangaskassi-1",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "recipients": [
+      "lapsi"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "lautapelit-puistopakka",
+    "shop": "Scandinavian Outdoor",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lautapelit-puistopakka&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fsos%2Fpalvelutuotteet%2Flahjakortit%2Flahjakortti%2F",
+    "reference": "lautapelit-puistopakka",
+    "sourceUrl": "https://scandinavianoutdoor.fi/sos/palvelutuotteet/lahjakortit/lahjakortti/",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-lautapelit-puistopakka.webp",
+    "caption": "Esimerkkituote",
+    "title": "Minne kortti vie?",
+    "text": "Anna lahjakortti Suomen kansallispuistot -pelikortteihin. Nostakaa kolme korttia. Voittaja valitsee niistä seuraavan retkikohteen. Valitse ”Oma määrä”. Toimituskulut erikseen.",
+    "alt": "Suomen kansallispuistot -pelikorttipakka.",
+    "sampleHref": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lautapelit-puistopakka-kuva&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fkarttakauppa%2Fvarusteet%2Fretkeily-ja-pientarvikkeet%2Fsuomen-kansalp-pelikortit%2F",
+    "delivery": "Sähköpostiin heti ilman erityistoiveita",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "kalastus-varasaalis",
+    "shop": "Scandinavian Outdoor",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kalastus-varasaalis&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fsos%2Fpalvelutuotteet%2Flahjakortit%2Flahjakortti%2F",
+    "reference": "kalastus-varasaalis",
+    "sourceUrl": "https://scandinavianoutdoor.fi/sos/palvelutuotteet/lahjakortit/lahjakortti/",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-kalastus-varasaalis.webp",
+    "caption": "Esimerkkituote",
+    "title": "Saalistakuu kalareissulle",
+    "text": "”Jos ei nappaa, syödään silti lohta.” Anna verkkokaupan lahjakortti lohi-parsakaalipastaa varten ja sopikaa kalareissu. Sinä tuot termoksessa kuumaa vettä. Valitse ”Oma määrä”. Toimituskulut erikseen.",
+    "alt": "Summit to Eatin lohi-parsakaalipasta ja valmis annos.",
+    "sampleHref": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kalastus-varasaalis-kuva&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fsummit-to-eat%2Fvarusteet%2Fruokailu-ja-astiat%2Fretkiruoat%2Fsalmon-and-broccoli-pasta%2F",
+    "delivery": "Sähköpostiin heti ilman erityistoiveita",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "puutarha-versokisa",
+    "shop": "Ruohonjuuri",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-versokisa&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fproducts%2Flahjakortti-verkkokauppaan",
+    "reference": "puutarha-versokisa",
+    "sourceUrl": "https://www.ruohonjuuri.fi/products/lahjakortti-verkkokauppaan",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-puutarha-versokisa.webp",
+    "caption": "Esimerkkituote",
+    "title": "Ikkunalaudan versokisa",
+    "text": "Anna lahjakortti auringonkukansiementen ostoon. Tuo itse multa ja kaksi matalaa rasiaa. Kylväkää omat rivit ja mitatkaa versot viikon päästä. Häviäjä tekee voileivät. Siemenet tilataan erikseen, tarkista toimituskulut.",
+    "alt": "Germlinen auringonkukansiemeniä versotukseen.",
+    "sampleHref": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-versokisa-kuva&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fproducts%2Fgermline-kuorellinen-auringonkukansiemen-100-g",
+    "delivery": "Verkkokaupan kortti sähköpostiin",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "askartelu-vahapaja",
+    "shop": "Ruohonjuuri",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-vahapaja&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fproducts%2Flahjakortti-verkkokauppaan",
+    "reference": "askartelu-vahapaja",
+    "sourceUrl": "https://www.ruohonjuuri.fi/products/lahjakortti-verkkokauppaan",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-askartelu-vahapaja.webp",
+    "caption": "Esimerkkituote",
+    "title": "Tilkuista eväskääreitä",
+    "text": "Vanha puuvillaliina saa toisen elämän eväsleivän ympärillä. Anna lahjakortti mehiläisvahaan ja varaa ilta vahakääreiden tekoon. Sinä tuot tilkut. Toimituskulut erikseen.",
+    "alt": "AM Eco Cosmeticsin keltaista mehiläisvahaa.",
+    "sampleHref": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-vahapaja-kuva&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fproducts%2Fam-eco-cosmetics-mehilaisvaha-100-g",
+    "delivery": "Verkkokaupan kortti sähköpostiin",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "lemmikit-tassupyyhe",
+    "shop": "Finlayson",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-tassupyyhe&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Ffinlayson-gift-card",
+    "reference": "lemmikit-tassupyyhe",
+    "sourceUrl": "https://www.finlayson.fi/products/finlayson-gift-card",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-lemmikit-tassupyyhe.webp",
+    "caption": "Esimerkkituote",
+    "title": "Oma pyyhe kuratassuille",
+    "text": "Lupaa hoitaa seuraava sadelenkki ja anna Finlaysonin lahjakortti koiran omaan tassupyyhkeeseen. Kirjailkaa kulmaan koiran nimi. Kuvan Koiruuksia-pyyhe tilataan erikseen. Tarkista päivän hinta ja toimituskulut.",
+    "alt": "Finlaysonin Koiruuksia-pyyhe, jossa koirat loikoilevat.",
+    "sampleHref": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-tassupyyhe-kuva&url=https%3A%2F%2Fwww.finlayson.fi%2Fproducts%2Fkoiruuksia-kasipyyhe",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "koti-limubaari",
+    "shop": "Vallila",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://on.vallila.fi/t/t?a=1591923547&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-limubaari&url=https%3A%2F%2Fwww.vallila.fi%2Fproducts%2Fgift-card",
+    "reference": "koti-limubaari",
+    "sourceUrl": "https://www.vallila.fi/products/gift-card",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-koti-limubaari.webp",
+    "caption": "Esimerkkituote",
+    "title": "Limubaari omaan keittiöön",
+    "text": "Sopikaa limumaistiaiset. Sinä tuot juomat, hän keksii baarille nimen. Vallilan kortin voi käyttää myöhemmin vaikka Jaffa-keittiöpyyhkeisiin. Tarkista hinta ja toimituskulut.",
+    "alt": "Vallilan Jaffa-keittiöpyyhe, jossa on oransseja limsapulloja.",
+    "sampleHref": "https://on.vallila.fi/t/t?a=1591923547&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-limubaari-kuva&url=https%3A%2F%2Fwww.vallila.fi%2Fproducts%2Fjaffa-keittiopyyhe-2-kpl",
+    "delivery": "Sähköpostiin maksun jälkeen",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "ruoka-suklaaraati",
+    "shop": "Ruohonjuuri",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-suklaaraati&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fproducts%2Flahjakortti-verkkokauppaan",
+    "reference": "ruoka-suklaaraati",
+    "sourceUrl": "https://www.ruohonjuuri.fi/products/lahjakortti-verkkokauppaan",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-ruoka-suklaaraati.webp",
+    "caption": "Esimerkkituote",
+    "title": "Kahden suklaan sokkotesti",
+    "text": "Tilatkaa lahjakortilla kahta valkosuklaata, vaikka matcha-mansikkaa ja suolattua pistaasia. Murra palat lautaselle. Tunnistaako hän maut silmät kiinni? Toimituskulut erikseen.",
+    "alt": "Benjamissimon matcha-mansikkavalkosuklaa.",
+    "sampleHref": "https://to.ruohonjuuri.fi/t/t?a=1771797213&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-suklaaraati-kuva&url=https%3A%2F%2Fwww.ruohonjuuri.fi%2Fproducts%2Fbenjamissimo-valkosuklaa-matcha-mansikka-60-g",
+    "delivery": "Verkkokaupan kortti sähköpostiin",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
+    "id": "retkeily-kaakaoretki",
+    "shop": "Scandinavian Outdoor",
+    "amounts": [
+      10
+    ],
+    "network": "Adtraction",
+    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-kaakaoretki&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Fsos%2Fpalvelutuotteet%2Flahjakortit%2Flahjakortti%2F",
+    "reference": "retkeily-kaakaoretki",
+    "sourceUrl": "https://scandinavianoutdoor.fi/sos/palvelutuotteet/lahjakortit/lahjakortti/",
+    "checkedOn": "21.12.2026",
+    "image": "/tuote-retkeily-kaakaoretki.webp",
+    "caption": "Esimerkkituote",
+    "title": "Tähtikahvila lähimetsässä",
+    "text": "Piirrä korttiin kartta lähimmälle tähtien katselupaikalle. Sinä tuot kuuman kaakaon, hän voi tilata lahjakortilla retkelle kaakaokeksejä. Valitse ”Oma määrä”. Toimituskulut erikseen.",
+    "alt": "Tactical Foodpackin pakastekuivattuja kaakaokeksipalloja.",
+    "sampleHref": "https://to.scandinavianoutdoor.fi/t/t?a=1487387927&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-kaakaoretki-kuva&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Ftactical-foodpack%2Fvarusteet%2Fruokailu-ja-astiat%2Fretkiruoat%2Ftactfood-coca-biscuit-balls-68g%2F%3Fht%3Dpa-697b3742b2c63acb981ebee4%257C69c267ffbe6925ffd2148e40%257C%252Ftactical-foodpack%252F%257C10%257C",
+    "delivery": "Sähköpostiin heti ilman erityistoiveita",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "note": "Kuvan tuote ostetaan erikseen."
+  },
+  {
     "id": "puutarha-karpaskukka",
     "shop": "Mulletoi",
     "amounts": [
@@ -14038,7 +14304,7 @@ for (const card of digitalGiftCards) {
     }
     if (card.id === 'vaatteet-hersecret') text += ' Hae etusivulta ”lahjakortti”.';
     ideaAffiliateLinks[id] = {
-      addToFinder: true, cardId: card.id, alsoIn: card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
+      addToFinder: true, cardId: card.id, sampleHref: card.sampleHref, alsoIn: card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
       url: card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
       shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Etsi lahjakortti ' + price + ' € – HerSecret' :
         (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,
