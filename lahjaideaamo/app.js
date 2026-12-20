@@ -1060,17 +1060,28 @@
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
       if (!id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
-      const eligible = choices.filter(item => matchesBudget(item, {budget, budgetMode}));
+      const eligible = choices.filter(item => (!recipient || item.recipients.includes(recipient)) &&
+        matchesBudget(item, {budget, budgetMode}));
       chosenCards.add(budgetMode === 'band' && budget === 300 ? eligible[0] : eligible.at(-1));
     }
     // Different denominations of the same online dog school are one gift.
     const dogSchool = ['lemmikit-koirakoulu', 'lemmikit-taitoa-tassuihin']
       .map(id => ideasById.get(id)).find(idea => idea && matchesBudget(idea, {budget, budgetMode}));
+    // Keep a single package for each activity, even under Show more.
+    const largerPackages = new Set(['korut-savikaksikko', 'kahvi-retkikunta', 'korut-korupaja-duo']
+      .filter(id => {
+        const item = ideasById.get(id);
+        return item && !item.unavailableSince && (!type || item.types.includes(type)) &&
+          (!recipient || item.recipients.includes(recipient)) && matchesBudget(item, {budget, budgetMode});
+      }));
     const coffeeValue = [100, 50, 20].find(price => {
       const card = ideasById.get(price === 20 ? 'kahvi-sahkoinen-kahvikortti' : 'kahvi-kaveri-' + price);
       return card && matchesBudget(card, {budget, budgetMode});
     });
     const matches = idea =>
+      (idea.id !== 'korut-savikoru' || !largerPackages.has('korut-savikaksikko')) &&
+      (idea.id !== 'kahvi-luoto' || !largerPackages.has('kahvi-retkikunta')) &&
+      (idea.id !== 'korut-korupaja' || !largerPackages.has('korut-korupaja-duo')) &&
       (idea.id !== 'lemmikit-koirakoulu' && idea.id !== 'lemmikit-taitoa-tassuihin' || idea === dogSchool) &&
       (idea.giftFamily !== 'coffee-merchant-gift-card' || idea.budgetCeiling === coffeeValue) &&
       (idea.id !== 'kauneus-kasvomaalaus' || recipient !== 'kumppani') &&

@@ -45,7 +45,7 @@ function loadFinder(script = source) {
   return sandbox.finder;
 }
 const baseline = loadFinder([offersSource, appSource].join('\n'));
-const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById,
+const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById, matchesBudget,
   merchantKey, diverseFirst, discoveryOrder, surpriseChoices, openingIdeas} = loadFinder();
 const establishedIdeas = [...ideasById.values()].filter(idea => !Object.hasOwn(newOffers, idea.id));
 const recipients = ['', ...Object.keys(recipientLabels)];
@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'b69f54f60a55b72c72865326dd92f6be8e6df9bd7b3f99863161af71e8e457e6');
+    'e9a697c5d3c49f3c7a7b83566267f76d42f9c93b286e5443e559171176f0798a');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1284,10 +1284,10 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
       assert.equal(url.searchParams.get('s'), offer.reference);
       assert.equal(url.searchParams.get('url'), offer.sourceUrl);
     } else if (offer.network === 'TradeTracker') {
-      assert.equal(url.hostname, ({Mulletoi:'affiliates.mulletoi.com', Lelufantti:'affiliates.lelufantti.com'})[offer.shop] || 'deals.yvolve.fi', id);
+      assert.equal(url.hostname, ({Kokkiman:'affiliates.kokkiman.com', Mulletoi:'affiliates.mulletoi.com', Lelufantti:'affiliates.lelufantti.com'})[offer.shop] || 'deals.yvolve.fi', id);
       assert.equal(url.pathname, '/c', id);
       assert.equal(url.searchParams.get('a'), '525413', id);
-      assert.equal(url.searchParams.get('r'), 'valitsin-' + (['Mulletoi','Lelufantti'].includes(offer.shop) ? id.split('-')[0] : id), id);
+      assert.equal(url.searchParams.get('r'), 'valitsin-' + (['Mulletoi','Lelufantti','Kokkiman'].includes(offer.shop) ? id.split('-')[0] : id), id);
       assert.equal(url.searchParams.get('u'), offer.sourceUrl, id);
     } else {
       assert.match(url.pathname, /\/t\/t$/, id);
@@ -1571,6 +1571,10 @@ test('Today band gaps have a matching e-gift, image and tracked product link', (
 test('electronic cards choose one eligible denomination per shop, including strict under-50', () => {
   const values = {
     'lautapelit-mulletoi': [30,50,100,150,200,300],
+    'vaatteet-spreadshirt': [15,25,50,100],
+    'kirjat-lukuposti': [100,150],
+    'askartelu-numerot': [25,50,100],
+    'ruoka-kokkiman': [200],
     'kauneus-twistbe': [10,20,30,40,50,70,100,150,200,300],
     'kauneus-kicks': [14,15,20,35,49,50,75,100,150,151,300],
     'kalastus-virtanen': [20,30,40,50,60,70,80,90,100,150,200,300,400,500,1000],
@@ -1694,4 +1698,40 @@ test('garden gifts under 20 euros display just one grow kit and preserve the alt
       assert.ok(targeted.some(x=>x.id === 'puutarha-bonsai'));
     }
   }
+});
+
+test('all 714 same-day bands have a main result and former gaps have a tracked electronic gift', () => {
+  const prior = new Map([
+    ['kauneus/lapsi/35', 'kauneus-kicks-35'],
+    ['askartelu/lapsi/35', 'askartelu-numerot-25'],
+    ['korut/lapsi/75', 'korut-korupaja-duo'],
+    ['kauneus/lapsi/75', 'kauneus-kicks-50'],
+    ['kirjat/lapsi/150', 'kirjat-lukuposti-150'],
+    ['kirjat/teini/150', 'kirjat-lukuposti-150'],
+    ['kirjat/tyokaveri/150', 'kirjat-lukuposti-150'],
+    ['korut/lapsi/150', 'korut-savikaksikko'],
+    ['korut/teini/150', 'korut-savikaksikko'],
+    ['kahvi/lapsi/150', 'kahvi-luoto'],
+    ['vaatteet/lapsi/150', 'vaatteet-spreadshirt-100'],
+    ['koti/lapsi/150', 'koti-finlayson-150'],
+    ['ruoka/lapsi/300', 'ruoka-kokkiman-200'],
+    ['kahvi/lapsi/300', 'kahvi-retkikunta'],
+    ['vaatteet/lapsi/300', 'musiikki-emp-200'],
+    ['lemmikit/lapsi/300', 'lemmikit-alpakat'],
+    ['lemmikit/teini/300', 'lemmikit-alpakat']
+  ]);
+  let total = 0;
+  for (const interest of Object.keys(themedIdeas)) for (const recipient of recipients) for (const budget of budgets) {
+    const {targeted} = ideaPools({interest,recipient,budget,budgetMode:'band',today:true});
+    const key = [interest,recipient,budget].join('/');
+    const first = openingIdeas(targeted,3,true);
+    assert.ok(first.length,key);
+    total++;
+    if (!prior.has(key)) continue;
+    const item = first.find(x=>x.id === prior.get(key));
+    assert.ok(item?.image && item.link?.sponsored && item.link.checked && item.mode === 'Sähköinen',key);
+    assert.ok(matchesBudget(item,{budget,budgetMode:'band'}),key);
+  }
+  assert.equal(total,714);
+  assert.equal(prior.size,17);
 });

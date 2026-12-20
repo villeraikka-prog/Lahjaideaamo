@@ -15,16 +15,19 @@
   },
   "30-vuotislahja": {
     "elamykset-lisa-0": "Synttäriretki maan alle? Lohjan Tytyrissä voi kiertää näyttelyt omaan tahtiin. Lippu on yhdelle.",
-    "retkihuopa": "Missä tutustuitte? Jos paikka sopii piknikille, vie päivänsankari sinne uudestaan. Kahden istuttava Emilie-huopa kulkee omassa pussissaan."
+    "retkihuopa": "Missä tutustuitte? Jos paikka sopii piknikille, vie päivänsankari sinne uudestaan. Kahden istuttava Emilie-huopa kulkee omassa pussissaan.",
+    "pelaaminen-kaivos": "Kerätkää neljän hengen porukka ja viekää päivänsankari Lohjalle. Maailma pitäisi pelastaa tunnissa, mutta kaivokseen saa jäädä seikkailemaan pelin jälkeenkin."
   },
   "40-vuotislahja": {
     "pizza": "Nimeä synttäripizza nelikymppisen mukaan ja kirjoita täytteet korttiin. Isolla pizzakivellä paistuu kerralla koko porukan maisteltava."
   },
   "50-vuotislahja": {
-    "elamykset-lisa-2": "Kolme tuntia kahdestaan Naantalin Kylpylässä. Jos viisikymppinen järjestää aina kaiken, hoida sinä tällä kertaa myös kyydit."
+    "elamykset-lisa-2": "Kolme tuntia kahdestaan Naantalin Kylpylässä. Jos viisikymppinen järjestää aina kaiken, hoida sinä tällä kertaa myös kyydit.",
+    "ruoka-pons": "Varaa pöytä kahdelle ja kirjoita korttiin kellonaika. Ponsin neljän ruokalajin illallisella ehtii vihdoin kertoa senkin tarinan, joka sukujuhlissa jää aina kesken."
   },
   "60-vuotislahja": {
-    "lintukiikarit": "Vie kuusikymppinen tutulle rannalle katsomaan, mitä vastarannalla oikein liikkuu. Kiikarit suurentavat kymmenkertaisesti."
+    "lintukiikarit": "Vie kuusikymppinen tutulle rannalle katsomaan, mitä vastarannalla oikein liikkuu. Kiikarit suurentavat kymmenkertaisesti.",
+    "askartelu-lasiesine": "Jos päivänsankari keräilee lasia, kokoelmasta saattaa vielä puuttua itse puhallettu esine. Bianco Blun puolen tunnin pajassa pärjää ensikertalainenkin. Työn saa aikaisintaan seuraavana päivänä."
   },
   "70-vuotislahja": {
     "kotipuutarha": "Mitä hän on saanut kasvamaan siellä, missä muut ovat luovuttaneet? Kirjoita muisto korttiin. Kotipuutarha tulee perille määräajan.",
@@ -35,7 +38,8 @@
     "yleinen-3-6": "Tunnistaako hän Reino-kuosin? Pinkki 130 × 170 cm:n peitto yltää nojatuolissa polvilta varpaisiin. Materiaali on villaa ja polyamidia."
   },
   "aineeton-joululahja": {
-    "elamykset-lisa-2": "Kun pyhien jälkeen tekee mieli ulos, menkää uimaan lämpimään ulkoaltaaseen. Naantalin Kylpylän kortilla kaksi pääsee kolmeksi tunniksi altaisiin ja saunoihin."
+    "elamykset-lisa-2": "Kun pyhien jälkeen tekee mieli ulos, menkää uimaan lämpimään ulkoaltaaseen. Naantalin Kylpylän kortilla kaksi pääsee kolmeksi tunniksi altaisiin ja saunoihin.",
+    "retkeily-kultaa": "Pakkaa kuoreen pieni kivi ja kutsu kesäksi Lappiin. Kahdelle aikuiselle ja kahdelle 4–12-vuotiaalle kuuluu kaksi yötä aamiaisineen, opastettu kullanhuuhdonta ja käynti Kultamuseossa."
   },
   "aineeton-lahja": {
     "pelaaminen-lisa-5": "Kumpi on flipperimestari? Tampereen Ikuri Arcadessa voitte kisata myös vanhoissa videopeleissä.",
@@ -48,7 +52,8 @@
   },
   "elakkeelle-jaamislahja": {
     "retki": "Nyt retkelle voi lähteä tiistainakin. Valitkaa Retki-lehdestä ensimmäinen kohde ja sopikaa, kumpi tekee eväsleivät. Tilaus on määräaikainen.",
-    "puutarha-kasvatussetti": "Kylvä basilikaa, tomaattia ja rucolaa geeliin. Mukana on ruukut, siemenet, geeliaineet ja ravinnepelletit."
+    "puutarha-kasvatussetti": "Kylvä basilikaa, tomaattia ja rucolaa geeliin. Mukana on ruukut, siemenet, geeliaineet ja ravinnepelletit.",
+    "puutarha-tonttu": "Kuka vahtii kasvimaata, kun eläkeläinen lähtee reissuun? Helsingissä tontun voi muovailla savesta kahdella kurssikerralla. Valmiin työn saa muutaman viikon kuluttua."
   },
   "haalahja": {
     "scandic-lahjakortti": "Jos hääpari kerää rahaa häämatkaan, kortilla voi maksaa osan hotelliyöstä. Osta Suomessa käytettävä kortti Suomen kaupasta. PDF:n saat itsellesi tai suoraan parille."
@@ -102,7 +107,8 @@
     "kahvi-lisa-1": "Taukohuoneen teenjuojalle kuusi makua, kymmenen pussia kutakin. Minkä hän avaa ensin?"
   },
   "joululahja-vanhemmille": {
-    "elamykset-lisa-7": "Ehtivätkö lapset ratkaista pulman ennen vanhempia? Exit Room Helsingissä 2–6 hengen porukalla menee alkuohjeineen noin 70 minuuttia. Vihjeitä saa pyytää."
+    "elamykset-lisa-7": "Ehtivätkö lapset ratkaista pulman ennen vanhempia? Exit Room Helsingissä 2–6 hengen porukalla menee alkuohjeineen noin 70 minuuttia. Vihjeitä saa pyytää.",
+    "retkeily-norpat": "Piilota kuoreen lupaus kyydistä Puumalaan. Kolmen tunnin veneretkellä on tarjolla pullakahvit ja lainakiikarit. Retkiä tehdään touko–elokuussa. Norppa päättää itse, näyttäytyykö se."
   },
   "joululahja-ystavalle": {
     "askartelu-premium-2": "Valitkaa talvinen maisema ja maalatkaa siitä omat versionne. A4-lehtiön lisäksi mukana on 12 väriä, paletti ja kolme sivellintä.",
@@ -121,7 +127,8 @@
     "ruoka-lisa-6": "Paahtaako hän juustokuminan itse? Mustassa graniittimorttelissa saa murskattua kokonaiset siemenet."
   },
   "kukat-lahjaksi": {
-    "floristin-kimppu": "Kerro floristille juhlan aihe, budjetti ja väritoive. Hän sitoo kimpun päivän kukista."
+    "floristin-kimppu": "Kerro floristille juhlan aihe, budjetti ja väritoive. Hän sitoo kimpun päivän kukista.",
+    "puutarha-bloom": "Jos et tiedä, valitsisiko hän yhden näyttävän kukan vai kimpun, lähtekää yhdessä Bloomiin. Kortti käy Helsingin ja Espoon myymälöissä. Sovi, että sinä kannat kukat kotiin."
   },
   "lahja-10-vuotiaalle": {
     "askartelu-mustekala": "Kootkaa mustekalarobotti ja veikatkaa, kumpaan suuntaan se lähtee, kun lonkerot alkavat väristä. Ikäsuositus 8+. Hanki paristot erikseen.",
@@ -159,7 +166,8 @@
     "kahvi-keramiikka": "Yksi tekee aamukahvin napista, toinen kaataa veden hitaasti pienissä erissä. Jälkimmäiselle 450 ml:n lasinen Chemex on omiaan.",
     "kahvi-sahkoinen-kahvikortti": "Jos et tiedä, onko kotona myllyä, jätä jauhatus kahvinjuojan päätettäväksi. Sähköisen kortin arvo on 20 euroa. Tarkista toimitusaika.",
     "kahvi-lisa-3": "Kahvikuppi toisessa kädessä, kotiavaimet toisessa. Tämän mukin saa auki yhdellä kädellä ja pestyä koneessa.",
-    "nokipannu": "Milloin joitte viimeksi kahvit nuotiolla? Puolentoista litran pannulla keität kahvit koko seurueelle. Muista pannujauhatus."
+    "nokipannu": "Milloin joitte viimeksi kahvit nuotiolla? Puolentoista litran pannulla keität kahvit koko seurueelle. Muista pannujauhatus.",
+    "kahvi-kuviot": "Jos maitovaahtoon piirretty sydän muistuttaa lähinnä perunaa, kokeile sapluunaa. Ripottele kaakao vaahdon päälle ja vie ensimmäinen kuppi sänkyyn."
   },
   "lahja-kalastajalle": {
     "pilkkiteltta": "Kalastaako hän talvellakin ja vieläpä porukalla? Kolmen hengen pilkkiteltassa kaverit mahtuvat samaan tuulensuojaan.",
@@ -221,7 +229,8 @@
   },
   "lahja-poikaystavalle": {
     "sushi": "Kumman makirulla pysyy paremmin kasassa? Kokeilkaa kahta eri täytettä ja vaihtakaa vuoroa. Silikonimaton voi pestä välillä.",
-    "lautapelit-kirje": "Linnan isäntä on kuollut. Lukekaa kuulustelut ja tutkikaa kuvat, mutta pitäkää omat epäilynne salassa loppuun asti. Peli on suomeksi. Ikäraja on 15 vuotta."
+    "lautapelit-kirje": "Linnan isäntä on kuollut. Lukekaa kuulustelut ja tutkikaa kuvat, mutta pitäkää omat epäilynne salassa loppuun asti. Peli on suomeksi. Ikäraja on 15 vuotta.",
+    "lemmikit-alpakat": "Kirjoita korttiin, että treffeille tulee kolmaskin. Yyterin arkipäiväretkeen kannattaa varata kolme tuntia, joista puolitoista patikoidaan alpakoiden kanssa. Molemmilla pitää olla tapaturmavakuutus."
   },
   "lahja-pyorailijalle": {
     "rockbros": "Tarkista ensin, etteivät lasien sangat paina kypärän alla. Rockbrosin lasien mukana tulee erillinen kehys vahvuuslinsseille.",
@@ -256,7 +265,8 @@
   },
   "lahja-tyttoystavalle": {
     "retkihuopa": "Palaa ensitreffien maisemiin. Kahden istuttavan huovan saa omaan pussiinsa, joten yllätys pysyy piilossa repussa eväiden alla.",
-    "korut-perhoskaulakoru": "Onko violetti hänen värinsä? Tarkista hopeaketjun pituus."
+    "korut-perhoskaulakoru": "Onko violetti hänen värinsä? Tarkista hopeaketjun pituus.",
+    "korut-savikaksikko": "Tehkää toisillenne korut samalla kurssilla Lahdessa. Hinta sisältää molempien materiaalit ja poltot. Valmiit työt saa noin neljässä viikossa."
   },
   "lahja-urheilijalle": {
     "liikunta-zlamball": "Jaa treeniporukka kahteen joukkueeseen. Saatte koskea palloon kolmesti ennen kuin se pitää pompauttaa verkosta vastustajalle.",
@@ -305,7 +315,9 @@
     "kahvi-lisa-3": "Kun toisessa kädessä on vaellussauva, mukin saa auki vapaalla kädellä. Retken jälkeen se kestää konepesun.",
     "lintukiikarit": "Pakkaa kiikarit repun päällimmäisiksi. Kymmenkertaisella suurennuksella voi katsella vastarannan lintuja jo ensimmäiseltä taukopaikalta.",
     "retkeily-lasten-retkiopas": "Antakaa lapsen valita Markus Hotakaisen oppaasta yksi asia, jota etsitte seuraavalla metsäretkellä. Kirja on käytetty.",
-    "kaleidoskooppi": "Pudonnut lehti tai pari heinänkortta riittää. Lapsi voi vaihtaa kaleidoskoopin lokeroon uuden löydön jokaisella tauolla."
+    "kaleidoskooppi": "Pudonnut lehti tai pari heinänkortta riittää. Lapsi voi vaihtaa kaleidoskoopin lokeroon uuden löydön jokaisella tauolla.",
+    "retkeily-tulukset": "Kutsu retkikaveri nuotiokahville ja sujauta tulukset kahvipussiin. Valitkaa luvallinen tulipaikka ja tarkistakaa maastopalovaroitukset ennen lähtöä.",
+    "retkeily-koydet": "Lupaa yhteinen kiipeilypäivä kesäksi. Espoon Huipun lippu on yhdelle aikuiselle ja yhdelle 100–120-senttiselle lapselle. Pituus kannattaa tarkistaa ennen ostoa."
   },
   "rippilahja": {
     "roihu": "Pieni liekki rippipäivän muistoksi. Käyttääkö nuori riippuvia koruja?",
@@ -338,6 +350,10 @@
   },
   "ystavanpaivalahja": {
     "kahvi-kaakaotikut": "Ystävänpäiväksi kuusi vaniljasuklaatikkua ja kolme kaakaotreffiä. Tarvitsette vain kuumaa maitoa ja molemmille oman mukin.",
-    "elamykset-2": "Helmikuun treffit sisällä. Hyvinkäällä pelaatte 15 hohtoväylää kahdestaan. Mailat ja pallot kuuluvat hintaan."
+    "elamykset-2": "Helmikuun treffit sisällä. Hyvinkäällä pelaatte 15 hohtoväylää kahdestaan. Mailat ja pallot kuuluvat hintaan.",
+    "kahvi-luoto": "Sopikaa jo helmikuussa, milloin lähdette Savonlinnaan suppailemaan. Retki kestää noin kaksi ja puoli tuntia. Laudat ja pienet eväät kuuluvat hintaan. Retkiä tehdään keväästä syksyyn sään mukaan."
+  },
+  "lahja-ihmiselle-jolla-on-kaikkea": {
+    "ruoka-pimeassa": "Miltä peruna maistuu, kun sitä ei näe? Arvatkaa kolmen ruokalajin aikana, mitä lautasella on. Ilta pitää varata etukäteen. Heinä- ja joulukuussa on tauko."
   }
 }

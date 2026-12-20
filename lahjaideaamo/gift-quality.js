@@ -11,6 +11,11 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "korut-savikaksikko": { score: 5, family: "jewelry-workshop", concept: "korut-savikoru" },
+  "lemmikit-alpakat": { score: 5, family: "alpaca-walk", concept: "alpaca-walk" },
+  "kahvi-luoto": { score: 5, family: "island-picnic", concept: "island-picnic" },
+  "kahvi-retkikunta": { score: 5, family: "island-picnic", concept: "island-picnic" },
+  "korut-korupaja-duo": { score: 4, family: "jewelry-workshop", concept: "korut-korupaja" },
   "lemmikit-koirakoulu": { score: 4, family: "dog-school", concept: "dog-school" },
   "ruoka-pimeassa": { score: 5, family: "dark-dining", concept: "dark-dining" },
   "ruoka-pons": { score: 4, family: "restaurant-menu", concept: "restaurant-menu" },
