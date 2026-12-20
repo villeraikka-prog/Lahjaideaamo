@@ -288,7 +288,7 @@ const ideaAffiliateLinks = {
       "teini"
     ],
     "giftFamily": "camp-chair",
-    "image": "https://www.proshop.fi/Images/600x800/3518143_c1964c51add6.jpg",
+    "image": "/tuote-retkeily-2-proshop.webp",
     "imageAlt": "Taittuva Atom Sportsin retkituoli LED-valoilla"
   },
   "retkeily-lisa-3": {
@@ -314,7 +314,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2586497",
     "price": 538.41,
-    "image": "https://www.proshop.fi/Images/600x800/2586497_6331e8f2d956.jpg",
+    "image": "/tuote-ruoka-yleiskone-proshop.webp",
     "productTitle": "KitchenAid Yleiskone 5KSM175PSEBK Artisan 4.7 L - Cast iron black"
   },
   "musiikki-6": {
@@ -327,7 +327,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3401849",
     "price": 79,
-    "image": "https://www.proshop.fi/Images/600x800/3401849_5abb1ecdbf6f.png",
+    "image": "/tuote-musiikki-6-proshop.webp",
     "productTitle": "JBL Tune 780NC Wireless Over-ear Noise Cancelling Headphones Black"
   },
   "kirjat-lukulaite": {
@@ -340,7 +340,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3443933",
     "price": 129.26,
-    "image": "https://www.proshop.fi/Images/600x800/3443933_ec773465adf2.jpg",
+    "image": "/tuote-kirjat-lukulaite-proshop.webp",
     "productTitle": "PocketBook Verse Lite - eBook reader - Linux 3.10.65 - 8 GB - 6\"\""
   },
   "puutarha-2": {
@@ -399,7 +399,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2673921",
     "price": 37.65,
-    "image": "https://www.proshop.fi/Images/600x800/2673921_8aeeff6ccba2.jpg",
+    "image": "/tuote-pelaaminen-4-proshop.webp",
     "productTitle": "Logitech G305 LIGHTSPEED - Valkoinen - Pelihiiri - Optinen - 6 painiketta - Valkoinen"
   },
   "pelaaminen-5": {
@@ -412,7 +412,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3266096",
     "price": 58.9,
-    "image": "https://www.proshop.fi/Images/600x800/3266096_47dfa2672fad.png",
+    "image": "/tuote-pelaaminen-5-proshop.webp",
     "productTitle": "SteelSeries Arctis Nova 1 - Gaming headset - musta"
   },
   "pelaaminen-6": {
@@ -425,7 +425,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3272133",
     "price": 59.99,
-    "image": "https://www.proshop.fi/Images/600x800/3272133_eefb4c07f0d4.jpg",
+    "image": "/tuote-pelaaminen-6-proshop.webp",
     "productTitle": "Lenovo Legion K510 Mechanical TKL Mini Pro - Pelinäppäimistö - Pohjoismainen - Musta"
   },
   "liikunta-1": {
@@ -488,7 +488,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3388033",
     "price": 19.48,
-    "image": "https://www.proshop.fi/Images/600x800/3388033_6634a23bc4db.jpg",
+    "image": "/tuote-liikunta-4-proshop.webp",
     "productTitle": "Trigger Point Therapy MB1 Massage ball Green"
   },
   "liikunta-6": {
@@ -504,7 +504,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3357737",
     "price": 79.9,
-    "image": "https://www.proshop.fi/Images/600x800/3357737_fcccc06cbded.jpg",
+    "image": "/tuote-liikunta-6-proshop.webp",
     "productTitle": "Amazfit Bip 6 - Black"
   },
   "kahvi-3": {
@@ -520,7 +520,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3313890",
     "price": 12.66,
-    "image": "https://www.proshop.fi/Images/600x800/3313890_74252bd11f65.jpg",
+    "image": "/tuote-kahvi-3-proshop.webp",
     "productTitle": "Kikkerland Lotus Tea Infuser"
   },
   "kahvi-6": {
@@ -535,7 +535,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3037735",
     "price": 96.57,
-    "image": "https://www.proshop.fi/Images/600x800/3037735_a1aab0b94b3f.jpg",
+    "image": "/tuote-kahvi-6-proshop.webp",
     "productTitle": "Zassenhaus Brasilia kahvimylly luonnollinen pyökki"
   },
   "kahvi-lisa-6": {
@@ -548,7 +548,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2288675",
     "price": 71.88,
-    "image": "https://www.proshop.fi/Images/600x800/2288675_12b739f1c772.jpg",
+    "image": "/tuote-kahvi-lisa-6-proshop.webp",
     "productTitle": "Bosch Vedenkeitin Styline TWK8611P - Valkoinen/antrasiitti - 2400 W"
   },
   "vaatteet-ompelukone": {
@@ -561,7 +561,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2885554",
     "price": 209.08,
-    "image": "https://www.proshop.fi/Images/600x800/2885554_6890055c9f04.jpg",
+    "image": "/tuote-vaatteet-ompelukone-proshop.webp",
     "productTitle": "Brother CS10S"
   },
   "lautapelit-1": {
@@ -609,7 +609,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3175744",
     "price": 16.87,
-    "image": "https://www.proshop.fi/Images/600x800/3175744_e9455b6b5ea2.jpg",
+    "image": "/tuote-lautapelit-3-proshop.webp",
     "productTitle": "Asmodee SKULL Nordic"
   },
   "lautapelit-lisa-1": {
@@ -659,7 +659,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2845459",
     "price": 72.14,
-    "image": "https://www.proshop.fi/Images/600x800/2845459_8c08249b253a.png",
+    "image": "/tuote-lautapelit-lisa-6-proshop.webp",
     "productTitle": "Pandemic Legacy Blue Season 1 (ENG) -lautapeli",
     "minAge": 13,
     "noteOverride": "Pandemic Legacy Season 1 Blue on englanninkielinen, ikäsuositus 13+. Varaa sama porukka koko kampanjaan; pelin osia muokataan pysyvästi."
@@ -693,7 +693,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2799750",
     "price": 83.78,
-    "image": "https://www.proshop.fi/Images/600x800/2799750_2e12419c393f.jpg",
+    "image": "/tuote-koti-6-proshop.webp",
     "productTitle": "Philips Hue Go - Bluetooth"
   },
   "koti-kaiutin": {
@@ -706,7 +706,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3386589",
     "price": 199,
-    "image": "https://www.proshop.fi/Images/600x800/3386589_85888a7dbeba.jpg",
+    "image": "/tuote-koti-kaiutin-proshop.webp",
     "productTitle": "JBL Charge 6 - Black"
   },
   "koti-lisa-2": {
@@ -766,7 +766,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3180087",
     "price": 77.58,
-    "image": "https://www.proshop.fi/Images/600x800/3180087_9e38ada99bf1.jpg",
+    "image": "/tuote-lemmikit-6-proshop.webp",
     "productTitle": "Dogman Pet Bed Classy Memory Foam Oval Beige Large 74x70x32cm"
   },
   "lemmikit-kiipeilypuu": {
@@ -779,7 +779,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3186096",
     "price": 107.54,
-    "image": "https://www.proshop.fi/Images/600x800/3186096_a0d04c9c0c72.jpg",
+    "image": "/tuote-lemmikit-kiipeilypuu-proshop.webp",
     "productTitle": "Trixie Cat Tree Acadia with Wall Mounting 46x160x37 cm Grey"
   },
   "lemmikit-lisa-3": {
@@ -792,7 +792,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3043567",
     "price": 12.92,
-    "image": "https://www.proshop.fi/Images/600x800/3043567_1b55c49b77a7.jpg",
+    "image": "/tuote-lemmikit-lisa-3-proshop.webp",
     "productTitle": "Trixie Dog Cat Activity Junior Sniffing Carpet 38cm",
     "modeOverride": null
   },
@@ -808,7 +808,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3393321",
     "price": 13.54,
-    "image": "https://www.proshop.fi/Images/600x800/3393321_8ec297acb47c.jpg",
+    "image": "/tuote-askartelu-1-proshop.webp",
     "productTitle": "POSCA PC-1M Paint Marker Set - 4 eri väriä",
     "modeOverride": null
   },
@@ -825,7 +825,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3295816",
     "price": 20.99,
-    "image": "https://www.proshop.fi/Images/600x800/3295816_dc80e863ff37.jpg",
+    "image": "/tuote-askartelu-2-proshop.webp",
     "productTitle": "Faber-Castell Watercolour 24ct cardboard box"
   },
   "askartelu-3": {
@@ -860,7 +860,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3426978",
     "price": 17.62,
-    "image": "https://www.proshop.fi/Images/600x800/3426978_48facf2b710b.jpg",
+    "image": "/tuote-askartelu-4-proshop.webp",
     "productTitle": "Fiskars Classic sysaks 13 cm"
   },
   "askartelu-6": {
@@ -875,7 +875,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2659392",
     "price": 44.99,
-    "image": "https://www.proshop.fi/Images/600x800/2659392_37b0e7292517.jpg",
+    "image": "/tuote-askartelu-6-proshop.webp",
     "productTitle": "Wacom Intuos Luova Kynä Pieni"
   },
   "askartelu-animaatio": {
@@ -944,7 +944,7 @@ const ideaAffiliateLinks = {
     "productTitle": "ABISKO LITE 2"
   },
   "vaatteet-1": {
-    "textOverride": "Finlaysonin Elefantti-merinosukat ovat pieni lahja kuoseista pitävälle. Malvan sävy kannattaa sovittaa saajan käyttämiin väreihin.",
+    "textOverride": "Jos tuttu norsukuosi löytyy jo keittiöpyyhkeistä, se voi ilahduttaa myös villasukissa. Nämä malvanväriset sukat ovat merinovillaa.",
     "titleOverride": "Finlayson Elefantti -merinosukat, malva",
     "url": "https://to.finlayson.fi/t/t?a=1712983675&as=2135692721&t=2&tk=1&cupa_sku=58376493859203&fid=1071&url=https://www.finlayson.fi/products/elefantti-naisten-merinosukat-1",
     "label": "Katso kuviolliset sukat – Finlayson",
@@ -1549,7 +1549,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2887843",
     "price": 16.32,
-    "image": "https://www.proshop.fi/Images/600x800/2887843_8269346a9b2d.png",
+    "image": "/tuote-yleinen-1-4-proshop.webp",
     "productTitle": "Lautapelit Sushi GO! (Pohjoismaat)",
     "modeOverride": null
   },
@@ -1615,7 +1615,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2981062",
     "price": 12.07,
-    "image": "https://www.proshop.fi/Images/600x800/2981062_126981007bb7.jpg",
+    "image": "/tuote-musiikki-2-proshop.webp",
     "productTitle": "Hama LP Inner Sleeves - CD/DVD sleeve"
   },
   "lautapelit-lisa-2": {
@@ -1628,7 +1628,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3305806",
     "price": 22.41,
-    "image": "https://www.proshop.fi/Images/600x800/3305806_c2f53308b3d5.jpg",
+    "image": "/tuote-lautapelit-lisa-2-proshop.webp",
     "productTitle": "Gigamic QUARTO MINI (Nordic + EN)",
     "modeOverride": null
   },
@@ -1642,7 +1642,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3115660",
     "price": 17.65,
-    "image": "https://www.proshop.fi/Images/600x800/3115660_40b61e817b6a.jpg",
+    "image": "/tuote-pelaaminen-lisa-2-proshop.webp",
     "productTitle": "Overcooked! 2 (Code in A Box) - Nintendo Switch - Toiminta",
     "modeOverride": null,
     "noteOverride": "Nintendo Switchin latauskoodi toimitetaan fyysisessä pakkauksessa postitse. Tarkista saajan pelilaite ja pelin kieli ennen ostoa."
@@ -1657,7 +1657,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3360042",
     "price": 649,
-    "image": "https://www.proshop.fi/Images/600x800/3360042_99febb2613cd.png",
+    "image": "/tuote-pelaaminen-premium-0-proshop.webp",
     "productTitle": "Nintendo Switch 2 - Mario Kart World"
   },
   "pelaaminen-premium-1": {
@@ -1670,7 +1670,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "2502109",
     "price": 169.9,
-    "image": "https://www.proshop.fi/Images/600x800/2502109_7480c9789843.jpg",
+    "image": "/tuote-pelaaminen-premium-1-proshop.webp",
     "productTitle": "Logitech G29 Driving Force Racing Wheel (PS5 / PS4 / PS3 / PC) - Wired Steering wheel & Pedal set - Sony PlayStation 4"
   },
   "askartelu-lisa-4": {
@@ -1685,7 +1685,7 @@ const ideaAffiliateLinks = {
   },
   "korut-1": {
     "noteOverride": "Pieni matkakorurasia, jonka tallennetut mitat ovat 10,7 × 10,4 × 3 cm. White Marble on tuotteen version nimi; aineistossa ei ole vahvistusta marmorimateriaalille.",
-    "textOverride": "Simiun pieni matkakorurasia pitää matkalle valitut korut yhdessä paikassa. Se sopii saajalle, joka ottaa lempikorujaan mukaan viikonloppureissuille.",
+    "textOverride": "Kun korvakorut pakkaa pieneen rasiaan, paria ei tarvitse etsiä viikonloppukassin pohjalta.",
     "titleOverride": "Simiu JEWTRA -matkakorurasia",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3453318&fid=2143&url=https://www.proshop.fi/Sisustus/Simiu-JEWTRA-Jewelry-Travel-Box-in-White-Marble-107-x-104-x-3cm/3453318",
     "label": "Pieni matkakorurasia: Simiu JEWTRA — Proshop",
@@ -1696,7 +1696,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "sourceSKU": "3453318",
     "price": 25.02,
-    "image": "https://www.proshop.fi/Images/600x800/3453318_7835ac857694.jpg",
+    "image": "/tuote-korut-1-proshop.webp",
     "productTitle": "Simiu JEWTRA - Jewelry Travel Box in White Marble - 10.7 x 10.4 x 3cm"
   },
   "korut-4": {
@@ -2300,7 +2300,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3149162",
     "productTitle": "National Geographic Kivi&Mineraali setti",
     "price": 13.07,
-    "image": "https://www.proshop.fi/Images/600x800/3149162_e1c46cd0f7d7.jpg",
+    "image": "/tuote-korut-2-proshop.webp",
     "modeOverride": null
   },
   "retkeily-5": {
@@ -2774,7 +2774,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Riihimäen Rocklandsin 1–4 hengen käynti vuokrakenkineen. Varmista salilta aloittelijan perehdytys; erillistä ohjattua tuntia ei luvata."
   },
   "liikunta-5": {
-    "textOverride": "Lahja sisältää 50 minuutin urheiluhieronnan yhdelle Helsingissä. Se sopii saajalle, joka on itse toivonut hierontaa.",
+    "textOverride": "Jos treenikaveri on puhunut hierontaan menosta jo monta viikkoa, tässä pieni sysäys. Lahjaan kuuluu 50 minuutin urheiluhieronta Helsingissä.",
     "titleOverride": "Urheiluhieronta yhdelle, 50 min",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Furheiluhieronta-50min%2F",
     "label": "Urheiluhieronta 50 min yhdelle – Helsinki – Elämyslahjat",
@@ -2915,7 +2915,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3319388",
     "productTitle": "Bambu Lab A1 Mini Combo - 3D Printterit - PETG",
     "price": 448.36,
-    "image": "https://www.proshop.fi/Images/600x800/3319388_368ab99c28e4.png",
+    "image": "/tuote-askartelu-premium-1-proshop.webp",
     "noteOverride": "Linkki on A1 mini Combo -pakettiin (AMS Lite mukana), joka on tilaustuote. Varaa filamentille oma budjetti ja varmista tulostimelle sopiva, tuuletettava tila."
   },
   "ruoka-atlas": {
@@ -2929,7 +2929,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3253558",
     "productTitle": "Marcato Atlas 150",
     "price": 96.31,
-    "image": "https://www.proshop.fi/Images/600x800/3253558_380bd7bf6ab9.jpg",
+    "image": "/tuote-ruoka-atlas-proshop.webp",
     "noteOverride": "Kiinnitin tarvitsee pöydänreunan. Linkki on mustaan 150 mm Atlas -malliin, joka on tilaustuote."
   },
   "yleinen-4-6": {
@@ -3127,7 +3127,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3455203",
     "price": 17.9,
     "productTitle": "Rockbros Polarized Cycling Glasses with UV Protection and Corrective Insert 14120008006 Gray Lenses - Black",
-    "image": "https://www.proshop.fi/Images/600x800/3455203_a3597aa0bbfd.jpg",
+    "image": "/tuote-kalastus-lisa-3-proshop.webp",
     "modeOverride": null
   },
   "kalastus-3": {
@@ -3141,7 +3141,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "2963825",
     "price": 9.56,
     "productTitle": "Raaco Lokerikko 6-7",
-    "image": "https://www.proshop.fi/Images/600x800/2963825_e15e0dad1a4f.jpg",
+    "image": "/tuote-kalastus-3-proshop.webp",
     "noteOverride": "Mittaa pisin uistin koukkuineen ja tarkista kiinteän lokeron koko. Rasia ei ole ilmoitettu vedenpitäväksi."
   },
   "retkeily-3": {
@@ -3200,7 +3200,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "3339262",
     "price": 31.9,
     "productTitle": "Clementoni Planetaario-projektori",
-    "image": "https://www.proshop.fi/Images/600x800/3339262_186f0c4eb28c.jpg",
+    "image": "/tuote-koti-tahtitaivas-proshop.webp",
     "noteOverride": "Clementoni 75098:n ikäsuositus on 8+. Tarkista pakkauksesta huoneeseen sopiva heijastusetäisyys.",
     "textOverride": "Pimentäkää huone ja katsokaa yhdessä tähtikuvioita, tähtiä ja planeettoja. Vaihdettavilla tähtidioilla näytös vaihtuu illasta toiseen.",
     "minAge": 8
@@ -3216,7 +3216,7 @@ const ideaAffiliateLinks = {
     "sourceSKU": "2662875",
     "productTitle": "Deeper START -heitettävä kaikuluotain",
     "price": 122.86,
-    "image": "https://www.proshop.fi/Images/600x800/2662875_d59b3d4138a6.png",
+    "image": "/tuote-kalastus-kalakaiku-proshop.webp",
     "noteOverride": "Deeper START on tilaustuote: toimitusarvio 9–13 arkipäivää. Tarkista puhelimen 2,4 GHz Wi-Fi sekä Fish Deeper -sovelluksen yhteensopivuus."
   },
   "ruoka-premium-0": {
@@ -3231,7 +3231,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Ooni Koda 12 -pizzauuni, 30 mbar",
     "noteOverride": "Linkki on Ooni Koda 12 -ulkopizzauuniin. Varmista kaasupullolle sopiva 30 mbar paineensäädin ja letku, pizzalapio sekä säilytystila; niitä ei luvata uunin mukaan.",
     "price": 375.93,
-    "image": "https://www.proshop.fi/Images/600x800/2998247_cb320fc2904c.jpg"
+    "image": "/tuote-ruoka-premium-0-proshop.webp"
   },
   "puutarha-mansikka": {
     "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hobbybox.fi%2Fistutuslaatikot",
@@ -3584,7 +3584,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Bearhill Huskyn koiria ja rekiä lumisella koiratarhalla",
     "imageCaption": "Palvelun kuva",
     "titleOverride": null,
-    "textOverride": "Running with the Pack vie kaksi aikuista Bearhill Huskyn talviselle 5 km:n valjakkoajelulle Rovaniemellä. Kokenut ajaja ohjaa valjakkoa; mukana on vierailu koiratarhalla.",
+    "textOverride": "Running with the Pack vie kaksi aikuista viiden kilometrin talviselle ajelulle Rovaniemellä. Bearhill Huskyn kokenut ajaja ohjaa valjakkoa. Pääsette myös käymään koiratarhalla.",
     "noteOverride": "Alkaen-hinta kahdelle aikuiselle. Talvivaihtoehdossa kokenut ajaja ohjaa 5 km:n valjakkoajelun; koko vierailu kestää noin 135 minuuttia. Lämmin juoma sisältyy. Pukeutukaa lämpimästi ja tarkistakaa valitun päivän hinta sekä noutopaikka. Linkki avaa GetYourGuiden etusivun. Hae ”Running with the Pack” ja valitse Bearhill Huskyn 5 km:n retki.",
     "typesOverride": [
       "elamys"
@@ -3671,7 +3671,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Suomenlinna-museon esittelykuva, historiallinen näkymä purjelaivoista ja linnoituksesta",
     "imageCaption": "Museon kuva",
     "titleOverride": "Suomenlinna-museon lippu",
-    "textOverride": "Suomenlinna Museum -lippu yhdelle aikuiselle valittuna päivänä sisältää näyttelyn ja 25 minuutin elokuvan. Museokortti tai Helsinki Card kattaa pääsyn jo valmiiksi; lauttamatka ei sisälly.",
+    "textOverride": "Suomenlinna Museum -lipulla yksi aikuinen pääsee valittuna päivänä näyttelyyn ja 25 minuutin elokuvaan. Museokortilla tai Helsinki Cardilla pääsee jo sisään. Lauttamatka maksetaan erikseen.",
     "noteOverride": "Alkaen-hinta yhdelle aikuiselle. Lippu on voimassa valittuna päivänä eikä sisällä lauttamatkaa. Museokortilla tai Helsinki Cardilla pääsee museoon jo valmiiksi, joten niiden omistajalle erillistä lippua ei tarvita. Linkki avaa Klookin etusivun. Hae ”Suomenlinna Museum ticket in Helsinki”.",
     "typesOverride": [
       "elamys"
@@ -3697,7 +3697,7 @@ const ideaAffiliateLinks = {
     "image": "/tuote-vevor-kivirumpu.webp",
     "imageAlt": "Hobby Hallin VEVOR KD-C3022 -kivirumpu",
     "titleOverride": "VEVOR KD-C3022 -kivirumpu omille löydöille",
-    "textOverride": "Kivirumpu omien löytöjen hiomiseen askartelua tai kokoelmaa varten. Hioma-aineet ja hiottavat kivet hankitaan erikseen; valitse hiontaan soveltuvat kivet valmistajan ohjeiden mukaan.",
+    "textOverride": "Miltä rantakivet näyttävät kiiltäviksi hiottuina? Tarkista valmistajan ohjeesta, mitkä kivet sopivat rumpuun. Kivet ja hioma-aineet hankitaan erikseen.",
     "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Pigiau EU, MB. Linkki avaa Hobby Hallin etusivun. Hae ”VEVOR KD-C3022”.",
     "typesOverride": [
       "esine"
@@ -3800,8 +3800,8 @@ const ideaAffiliateLinks = {
     "price": 100,
     "componentLabel": "Osuus mökkivuokrasta",
     "remainingPartsLabel": "ruoat ja mahdollinen vuokran loppuosuus",
-    "titleOverride": "100 € mökkivuokraan lautapeliviikonloppua varten",
-    "textOverride": "Anna saajalle 100 € osuus Koivuniemen tilan mökkivuokrasta Säkylässä tai Alastarolla. Sopikaa porukan kanssa peliviikonloppu ja kuka tuo ensimmäisen illan pelit ja ruoat.",
+    "titleOverride": "Satanen lautapeliporukan mökkivuokraan",
+    "textOverride": "Laita satanen porukan yhteiseen mökkivuokraan Koivuniemen tilalla Säkylässä tai Alastarolla. Sopikaa samalla, kuka tuo pelit ja kuka iltapalan.",
     "noteOverride": "100 € lahjakortti käy osamaksuksi mökkivuokraan. Koko viikonlopun hinta riippuu mökistä, ajasta ja porukasta; lahjakortti ei sisällä ruokia. Sopikaa mahdollinen loppuvuokra erikseen. Budjettiluokka on arvio itse koottavalle lahjalle.",
     "network": "Adtraction",
     "sponsored": true,
@@ -3821,7 +3821,7 @@ const ideaAffiliateLinks = {
     "image": "/tuote-fast-attack-hyrrakelasetti.webp",
     "imageAlt": "Abu Garcia Fast Attack Casting -setin kaksiosainen vapa ja hyrräkela",
     "titleOverride": "Abu Garcia Fast Attack -hyrräkelasetti",
-    "textOverride": "Anna jo virvelöivälle kalastajalle vapa ja hyrräkela seuraavaa taitoaskelta varten. Fast Attack Casting -setin vapa on 2,13 m pitkä; ensimmäisellä retkellä voitte opetella jarrun säätöä yhdessä.",
+    "textOverride": "Onko kalakaveri haaveillut hyrräkelasta? Fast Attack Casting -settiin kuuluu myös 2,13 metrin vapa. Kokeilkaa jarrun säätöä yhdessä ennen ensimmäistä heittoa.",
     "noteOverride": "Setti sisältää vavan ja hyrräkelan. Tarkista kelauskäsi sekä sopivuus saajan viehepainoille ennen tilausta. Myyjä Hobby Hallin kauppapaikalla on Marketon.",
     "typesOverride": [
       "esine"
@@ -4793,7 +4793,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Bialetti Smart Black -pressopannu, 1 l",
     "price": 39.9,
     "titleOverride": "Bialetti Smart Black -pressopannu, 1 l",
-    "textOverride": "Litrainen musta pressopannu kahvin valmistamiseen ilman sähköistä kahvinkeitintä. Lasinen pannu sopii saajalle, joka pitää rauhallisesta kahvihetkestä.",
+    "textOverride": "Litraisesta lasipannusta riittää kahvia aamupalapöytään kahdellekin. Mökillä veden voi kiehauttaa vaikka puuhellalla.",
     "noteOverride": "Jauhettu kahvi hankitaan erikseen. Pannua käytetään kuuman veden kanssa.",
     "typesOverride": [
       "esine"
@@ -5999,7 +5999,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Gabriel-korvamansetti ilman lävistystä",
     "price": 72,
     "titleOverride": "Gabriel-korvamansetti ilman lävistystä",
-    "textOverride": "April Pleasen Gabriel tuo korvaan kahden renkaan muodon ilman korvareikää. Kullattu messinkikoru sopii saajalle, joka haluaa kokeilla korvakorutyyliä ilman lävistystä.",
+    "textOverride": "April Pleasen kullattu messinkikoru näyttää kahdelta renkaalta. Sen saa kiinni korvan reunaan ilman lävistystä.",
     "noteOverride": "Hinta koskee yhtä korvamansettia. Materiaali on messinkiä, jonka pinnassa on 18 karaatin kultaus.",
     "typesOverride": [
       "esine"
@@ -6161,7 +6161,7 @@ const ideaAffiliateLinks = {
     "productTitle": "XL-kokoinen alusta pelihiirelle ja näppäimistölle",
     "price": 20.44,
     "titleOverride": "XL-kokoinen alusta pelihiirelle ja näppäimistölle",
-    "textOverride": "Deltacon 90 × 40 cm:n alusta kokoaa hiiren ja näppäimistön samalle kangaspinnalle. Laaja hiirimatto sopii saajalle, joka kaipaa lisää liikkumatilaa pelipöydälle.",
+    "textOverride": "Deltacon 90 × 40 cm:n matolle mahtuu näppäimistön lisäksi kunnon sivallus hiirellä. Mittaa ensin, paljonko pelipöydällä on tilaa.",
     "noteOverride": "Mittaa pöydän vapaa tila ennen ostoa. Tilattavissa tukkurilta; kaupan toimitusarvio on 5–9 arkipäivää.",
     "typesOverride": [
       "esine"
@@ -6403,10 +6403,10 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift",
     "replacesPlaceholder": true,
     "sourceUrl": "https://www.lindex.com/fi/p/8459050-7909-punainen-tossut-turkisjaljitelmaa",
-    "productTitle": "Pörröiset kotitossut punaisena",
+    "productTitle": "Punaiset pörrötossut",
     "price": 29.99,
-    "titleOverride": "Pörröiset kotitossut punaisena",
-    "textOverride": "Turkisjäljitelmästä tehdyt Lindex-tossut tuovat väriä koti-iltoihin. Kumipohjainen malli sopii saajalle, joka viihtyy kotona tossuissa.",
+    "titleOverride": "Punaiset pörrötossut",
+    "textOverride": "Punaiset Lindexin tekoturkistossut erottuvat sohvan altakin. Kumipohja on kätevä, jos kotona on liukkaat lattiat.",
     "noteOverride": "Koot 36/37, 38/39 ja 40/41. Varmista oikea koko, valitun koon saatavuus ja pohjan sopivuus saajan käyttöön.",
     "typesOverride": [
       "esine"
@@ -6424,7 +6424,7 @@ const ideaAffiliateLinks = {
     "minAge": 16,
     "modeOverride": null,
     "image": "/gift-placeholder-vaatteet-lisa-6.webp",
-    "imageAlt": "Pörröiset kotitossut punaisena",
+    "imageAlt": "Punaiset pörrötossut",
     "imageCaption": "Tuotekuva",
     "sourceSKU": "8459050-7909",
     "giftFamily": "clothing-faux-fur-slippers",
@@ -7206,7 +7206,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Kymmenen minuuttia kartingradalla",
     "price": 25,
     "titleOverride": "Kymmenen minuuttia kartingradalla",
-    "textOverride": "Anna yhdelle 10 minuutin ajo VM Karting Centerin sisäradalla Vantaalla. Mukana ovat ajoperehdytys ja kypärän käyttö. Ajajan on oltava vähintään 135 cm pitkä; kypärähuppu otetaan mukaan tai hankitaan erikseen.",
+    "textOverride": "VM Karting Centerin sisäradalla Vantaalla pääsee ajamaan kymmeneksi minuutiksi. Hintaan kuuluvat opastus ja kypärä. Kuskin pitää olla vähintään 135 cm pitkä. Kypärähuppu otetaan mukaan tai ostetaan erikseen.",
     "noteOverride": "Yhdelle ajajalle, vähimmäispituus 135 cm. Lainakypärän kanssa tarvitaan oma kypärähuppu tai paikan päältä ostettava 2 € huppu. Varaa ajankohta ja tarkista vapaat ajat. eLahja saapuu sähköpostiin verkkopankkimaksun jälkeen.",
     "typesOverride": [
       "elamys"
@@ -8520,7 +8520,7 @@ const ideaAffiliateLinks = {
       "vanhempi"
     ],
     "giftFamily": "bait-boat",
-    "image": "https://www.proshop.fi/Images/600x800/3474534_a567082ffd01.jpg",
+    "image": "/tuote-kalastus-syottivene-proshop.webp",
     "imageAlt": "Flytec V803 -syöttivene kauko-ohjaimineen"
   },
   "korut-sushi-kello": {

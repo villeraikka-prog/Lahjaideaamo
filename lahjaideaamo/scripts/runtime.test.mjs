@@ -834,7 +834,7 @@ test('a rent contribution stays explicitly partial in results and shared gift li
   for (const selector of ['#idea-results', '#favorites-list']) {
     const html = page.get(selector).innerHTML;
     assert.match(html, /Osuus mökkivuokrasta 100,00 € \+ ruoat ja mahdollinen vuokran loppuosuus/);
-    assert.match(html, /Anna saajalle 100 € osuus Koivuniemen tilan mökkivuokrasta/);
+    assert.match(html, /Laita satanen porukan yhteiseen mökkivuokraan Koivuniemen tilalla/);
     assert.match(html, /Osuus lahjasta: 100 € mökkivuokraan – Elämyslahjat/);
     assert.doesNotMatch(html, /lahjakortti käy osamaksuksi mökkivuokraan|Budjettiluokka on arvio itse koottavalle lahjalle/);
   }
@@ -968,5 +968,29 @@ test('filter reset retains both budget modes and clears hidden restrictions', as
     await page.get('#clear-filters').emit('click');
     assert.deepEqual(page.state().selection, {recipient:'', interest:'yllata', budget:75, budgetMode:mode, today:false, type:''});
     assert.equal(page.get('#clear-filters').hidden, true);
+  }
+});
+
+test('capped music picks preserve three distinct 100 euro ideas instead of a 5 euro filler', () => {
+  const page = boot({query:'?aihe=musiikki&budjetti=100&budjettimalli=max&tanaan=1'});
+  const top = page.state().lastSelection.slice(0, 3).map(id => page.idea(id));
+  assert.deepEqual(top.map(item => item.budgetCeiling), [100, 100, 100]);
+  assert.equal(new Set(top.map(item => item.link.shop)).size, 3);
+  assert.equal(new Set(top.map(item => item.image)).size, 3);
+  assert.ok(top.every(item => item.link.sponsored));
+});
+
+test('gift type counts include cards unlocked by the filter and disable empty choices', async () => {
+  for (const suffix of ['', '&tanaan=1']) {
+    const query = '?aihe=musiikki&budjetti=100&budjettimalli=max' + suffix;
+    const page = boot({query});
+    const filters = page.get('.finder-options');
+    filters.open = true;
+    await filters.emit('toggle');
+    for (const option of page.form.elements.type.options) {
+      const match = boot({query:query + '&tyyppi=' + option.value}).finder().matchingIds.length;
+      assert.ok(option.textContent.endsWith('(' + match + ')'));
+      assert.equal(option.disabled, !match);
+    }
   }
 });

@@ -61,7 +61,7 @@ test('embroidery does not match books and a genuine book still does', () => {
 test('earring example is clearly distinguished from the linked exact product', () => {
   const idea = {id: 'korut-3', title: 'Korvakorut kotimaiselta tekijältä', types: ['esine'], link: {matchType: 'exact', shop: 'IVALO', sponsored: true, url: 'https://affiliate.example.test/terra', label: 'Terra Mini'}};
   const html = sandbox.render(idea).html;
-  assert.match(html, /src="\/tuote-tt-roihu.webp"/);
+  assert.match(html, /src="\/idea-earrings.svg"/);
   assert.match(html, /Esimerkkikuva korvakoruista/);
   assert.match(html, /Kuvassa ei ole linkin Terra Mini -malli/);
   assert.doesNotMatch(html, /Tuotekuva|card-photo--product|kortti-riipus/);

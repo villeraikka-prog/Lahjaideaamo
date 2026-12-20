@@ -63,7 +63,7 @@
       ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.', undefined, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0C3BC4QG2?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}],
       ['Kirjailijailta kahdelle', 'Poimi kirjafestareilta haastattelu tai keskustelu, jonka aihe kiinnostaa teitä molempia.', ["elamys"], 'Osa tapahtumista vaatii ennakkoilmoittautumisen myös maksuttomiin tilaisuuksiin.'],
       ['Lahjakortti ääni- tai e-kirjoihin', 'Käytä saajan tuttua palvelua, jos hänellä on jo lukulaitteella oma kirjasto.', ["kortti"], 'Osa koodeista käy vain uusille tilaajille.'],
-      ['Viikonloppu lukemiseen', 'Varaa rauhallinen yöpaikka ja jätä ohjelmaan reilusti aikaa kirjoille.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
+      ['Viikonloppu lukemiseen', 'Varaa yö rauhallisesta majapaikasta. Pakatkaa mukaan se paksu kirja, jonka aloittamiseen ei ole muka koskaan aikaa.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
     ]},
     puutarha: {audience:'puutarhurille', items:[
       ['Siemenkirje ensi kevääksi', 'Jos sinulla on siemeniä kotona, jaa pari lajiketta pieniin paperipusseihin. Kirjoita päälle lajike ja kylvöaika.', ["itse"], 'Parvekkeelle sopivat eri kasvit kuin isolle kasvimaalle.'],
@@ -72,14 +72,14 @@
       ['Saviruukun maalaus yhdessä', 'Kirjoita korttiin kutsu ruukkumaalausiltaan. Hanki kaksi ruukkua ja maalit ennen sovittua iltaa.', ["elamys"], 'Valitse ulkoruukkuun säänkestävä maali.'],
       ['Oksasakset', 'Valitse sakset niiden oksien mukaan, joita saaja yleensä leikkaa.', ["esine"], 'Kokeilkaa kahvan kokoa ja selvittäkää kätisyys.'],
       ['Kierros taimistolla', 'Käykää valitsemassa taimi yhdessä ja pysähtykää paluumatkalla kahville.', ["elamys"], 'Kasvin on mahduttava sekä kuljetukseen että saajan pihaan tai parvekkeelle.'],
-      ['Istutuslaatikko', 'Kapeaan laatikkoon mahtuu parvekkeella yrttejä. Pihalle voi ottaa leveämmän mallin.', ["esine"], 'Mittaa paikka ja selvitä, mihin kasteluvesi valuu.'],
+      ['Istutuslaatikko', 'Mittaa parveke ennen ostoksia. Kapeassakin laatikossa kasvaa kesän mittaan monta nipullista basilikaa ja persiljaa.', ["esine"], 'Mittaa paikka ja selvitä, mihin kasteluvesi valuu.'],
       ['Puutarhakurssi tai käynti kasvihuoneella', 'Valitse aihe, jota saaja ei vielä tunne, tai käykää tutustumassa kasvihuoneiden kasveihin.', ["elamys"], 'Katso kurssin lähtötaso ennen ilmoittautumista.']
     ]},
     korut: {audience:'korujen ja kivien ystävälle', items:[
       ['Kiviretki rantaan', 'Menkää termarin kanssa etsimään rannan kiinnostavimmat kivet ja kuvatkaa löydöt.', ["elamys"], 'Suojelualueilla kiviä ei pidä ottaa mukaan.'],
       ['Mineraali tai pieni korurasia', 'Uusi kivinäyte sopii keräilijälle. Korurasian lokeroihin saa pienet sormukset erilleen.', ["esine"], 'Kysy, millaisia kiviä kokoelmasta vielä puuttuu.'],
       ['Kivinäyte tai pieni koru', 'Valitse näyte saajan lempimineraalista tai koru, jonka sävy sopii hänen käyttämiinsä koruihin.', ["esine"], 'Korussa metallilla ja mitalla on usein enemmän väliä kuin kiven värillä.'],
-      ['Korvakorut paikalliselta tekijältä', 'Katso, käyttääkö saaja pieniä nappeja vai roikkuvia koruja.', ["esine"], 'Tarkista korvareiät ja mahdollinen nikkeliallergia.'],
+      ['Korvakorut paikalliselta tekijältä', 'Globe Hopen ruskeat Terra Mini -korvakorut on helppo sujauttaa kortin väliin. Katso ensin, millaisia koruja hän käyttää.', ["esine"], 'Tarkista korvareiät ja mahdollinen nikkeliallergia.'],
       ['Korurasia ja kaulakoru', 'Pieni matkarasia pitää ketjun erillään muista koruista. Lisää ketju saajan tavallisimmin käyttämässä metallissa.', ["esine"], 'Mittaa tutun kaulakorun pituus, jos vain voit.'],
       ['Kivien tunnistusta tai korupaja', 'Kurssilla voi oppia tunnistamaan omia löytöjä. Korupajasta voi puolestaan saada mukaan itse tehdyn korun.', ["elamys"], 'Katso materiaalimaksut ja ikäraja.'],
       ['Hopeakoru paikalliselta tekijältä', 'Katso tekijän mallistosta muoto, jota saaja voisi käyttää arkenakin.', ["esine"], 'Tarkista palautusehdot ja ketjun pituus.'],
@@ -106,12 +106,12 @@
       ['Valmennuskerta tai viikonloppukurssi', 'Tunnilla voi kysyä yhdestä asiasta, johon oma harjoittelu on jumittanut.', ["elamys"], 'Sopikaa kouluttajan tyyli ja ajankohta saajan kanssa.']
     ]},
     kahvi: {audience:'kahvin ja teen ystävälle', items:[
-      ['Teemaistelu kotona', 'Pakkaa mukaan esimerkiksi mustaa, vihreää ja rooibosta. Kirjoita purkkeihin, mitä niissä on.', ["syotava"], 'Kysy, haluaako saaja kofeiinitonta.'],
+      ['Teemaistelu kotona', 'Valitse yhtä mustaa ja yhtä vihreää teetä sekä rooibosta. Kirjoita purkkien kylkeen haudutusajat ja sopikaa maisteluilta.', ["syotava"], 'Kysy, haluaako saaja kofeiinitonta.'],
       ['Kahvipussi pienpaahtimosta', 'Kerro paahtimolla, miten saaja keittää kahvinsa ja juoko hän sen mustana vai maidolla.', ["syotava"], 'Ilman myllyä pavut kannattaa pyytää valmiiksi jauhettuina.'],
       ['Aamiaisretki lempikahvilaan', 'Jos viikon paras hetki on pitkä aamiainen, sovi aamu valmiiksi ja tarjoa kahvi tai tee sekä saajan lempileivonnainen.', ["elamys"], 'Varmista kahvilan aukiolo, jos lupaat tietyn aamun.'],
       ['Käsimylly tai teenhaudutin', 'Käsimyllystä on iloa sille, joka ostaa kokonaisia papuja. Irtoteen ystävälle valitse väljä haudutin, jossa lehdet pääsevät avautumaan.', ["esine"], 'Espressolle tarvitaan hienompaan jauhatukseen yltävä mylly.'],
-      ['Maidonvaahdotin ja kahvipavut', 'Paketissa voi olla vaahdotin, pussillinen papuja ja ohje saajan lempikahviin.', ["esine"], 'Katso, toimiiko vaahdotin hänen käyttämällään maidolla tai kaurajuomalla.'],
-      ['Kahvien sokkomaistelu', 'Tilaa muutama pieni pussi eri paahtoja. Maistelkaa, erotatteko suosikkinne toisistaan.', ["syotava"], 'Jauhata pussit samalle karkeudelle, jos käytätte samaa keitintä.'],
+      ['Maidonvaahdotin ja kahvipavut', 'Pakkaa vaahdotin ja pussillinen papuja samaan pakettiin. Kirjoita korttiin, miten teet hänen lempikahvinsa.', ["esine"], 'Katso, toimiiko vaahdotin hänen käyttämällään maidolla tai kaurajuomalla.'],
+      ['Kahviraati kavereille', 'Kutsu kaverit kahville ja kata pöytään useampi paahto numeroiduissa kannuissa. Kerätkää äänet ennen kuin paljastat, mitä kukin joi.', ["syotava"], 'Jauhata pussit samalle karkeudelle, jos käytätte samaa keitintä.'],
       ['Vedenkeitin tai kahvimylly', 'Lämpötilasäädöstä on iloa erilaisia teelaatuja juovalle. Myllyssä tärkeämpää on tasainen jauhatus.', ["esine"], 'Kysy, mitä nykyisestä laitteesta puuttuu.'],
       ['Kahvikurssi tai osuus espressokoneeseen', 'Valitse kurssi, jossa pääsee säätämään espressoa ja vaahdottamaan maitoa, tai kootkaa porukalla saajan toivoma kone.', ["elamys"], 'Espressokone tarvitsee pöytätilaa, huoltoa ja usein erillisen myllyn.']
     ]},
@@ -132,7 +132,7 @@
       ['Kynttilä ja käsivoide', 'Yhdistä mietotuoksuinen kynttilä ja saajan suosikkivoide.', ["esine"], 'Jos saaja ei käytä tuoksuja kotona, ota tuoksuton kynttilä.'],
       ['Varapakkaus suosikkituotetta', 'Katso kylpyhuoneen hyllyltä, mikä purkki loppuu aina ensimmäisenä.', ["esine"], 'Saman sarjan lähes samanlaiset pakkaukset voivat sisältää eri tuotteita.'],
       ['Manikyyri tai kasvohoito', 'Anna lahjakortti tuttuun hoitolaan ja kirjoita mukaan, minkä hoidon ajattelit.', ["elamys"], 'Hoitolan pitää tarjota kortilla myös saajalle sopivia aikoja.'],
-      ['Hiustenmuotoilija tai ihonhoitosetti', 'Kysy, mikä laite tai tuotesarja saajalla on ollut mielessä.', ["esine"], 'Kokonainen ihonhoitosarja kannattaa valita yhdessä, jos iho on herkkä.'],
+      ['Hiustenmuotoilija tai ihonhoitosetti', 'Kysy, minkä laitteen tai ihonhoitosarjan hän on jo katsellut valmiiksi. Kylpyhuoneen hyllyltä voi löytyä hyvä vihje.', ["esine"], 'Kokonainen ihonhoitosarja kannattaa valita yhdessä, jos iho on herkkä.'],
       ['Kylpyläpäivä tai hoito kahdelle', 'Yhdistä hoito ja rauhallinen lounas tai varaa pelkkä kylpyläkäynti.', ["elamys"], 'Selvitä, sisältyykö kylpylän pääsymaksu hoidon hintaan.']
     ]},
     lautapelit: {audience:'lautapelaajalle', items:[
@@ -212,7 +212,7 @@
       ['Pussi saajan lempiherkkuja', 'Laita pussiin esimerkiksi lempikarkki, tuttu kahvi ja kortti, jossa kerrot, miksi valitsit juuri ne.', ["syotava"], 'Älä arvaa allergeeneja, jos et tunne saajan ruokavaliota.'],
       ['Aamupala valmiina pöydässä', 'Hanki saajalle hänen suosikkinsa ja kata pöytä ennen kuin kutsut hänet aamupalalle.', ["elamys"], 'Anna saajan päättää aamu, jos hänen kalenterinsa on täynnä.'],
       ['Antikvariaattikierros ja kirjalöytö', 'Käykää parissa antikvariaatissa ja maksa kirja, jonka saaja löytää.', ["elamys"], 'Valitse liikkeet, joihin pääsee helposti ja joissa on saajalle tuttua lukukieltä.'],
-      ['Taskukokoinen yhteispeli', 'Etsi peli, joka kulkee takintaskussa ja toimii kahdella pelaajalla.', ["esine"], 'Tarkista korttien kieli ja erän pituus.'],
+      ['Sushi Go! -korttipeli', 'Valitse yksi kortti ja anna loput vieruskaverille. Ehtiikö toinen napata viimeisen vanukkaan? Pöytään mahtuu 2–5 pelaajaa.', ["esine"], 'Tarkista korttien kieli ja erän pituus.'],
       ['Omatoiminen saunakierros', 'Valitse yleinen sauna, jossa ette ole käyneet, ja tarjoa jälkikäteen lämmin juoma.', ["elamys"], 'Katso, maksetaanko hinta yhdeltä vai kahdelta ja pitääkö vuoro varata.'],
       ['Oma pieni reseptivihko', 'Hanki vihko ja täytä ensimmäinen aukeama kahdella ruoalla, joita olette syöneet yhdessä.', ["esine","itse"], 'Jätä loput sivut tyhjiksi saajan omille resepteille.'],
       ['Lähileipomon lahjakortti', 'Sopii saajalle, joka pysähtyy leipomossa muutenkin. Kirjoita korttiin oma pullavinkkisi.', ["kortti"], 'Tarkista, tarjoaako leipomo sähköistä korttia ja kuinka kauan se on voimassa.']
@@ -299,7 +299,7 @@
     },
     musiikki: {
       'otamatone': [4, ["Pusheen Otamatone", "Pientä soitinta soitetaan liu’uttamalla sormea varrella ja puristamalla kissan suuta. Ensimmäinen haaste: arvaako toinen melodian?", ["esine"], "Tarkista paristot ja koko ennen tilausta.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0DLJG3BHD?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
-      'soitin': [8, ["Ensimmäinen sähkökitara ja pieni vahvistin","Vie saaja musiikkiliikkeeseen soittamaan muutamaa kitaraa. Kaulan tuntuma on parempi peruste valinnalle kuin kitaran väri kuvassa.",["esine"],"Katso, mitä soitinpaketti sisältää. Lapselle kannattaa sovittaa kokoa."]]
+      'soitin': [8, ["Ensimmäinen sähkökitara ja pieni vahvistin","Käykää kokeilemassa paria kitaraa ja pientä vahvistinta yhdessä. Kitaran kaulasta huomaa nopeasti, mikä tuntuu omassa kädessä hyvältä.",["esine"],"Katso, mitä soitinpaketti sisältää. Lapselle kannattaa sovittaa kokoa."]]
     },
     kirjat: {
       'muumiperhe': [2, ["Kolme Muumi-romaania samoissa kansissa", "Muumiperheen tarinassa ovat mukana Taikatalvi, Muumipappa ja meri sekä Muumilaakson marraskuu. Ensimmäisen luvun voitte lukea yhdessä.", ["esine"], "Kirjan tuotehinta oli 12 €. Tarkista tarjolla olevan kirjan kunto ja hinta.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Fmuumiperheen-tarina%2F62a31dd3eaa1ec176c388778", "sponsored": true}, [12, 12]]],
@@ -476,7 +476,7 @@
       ['Junaretki uuteen kaupunkiin', 'Valitse junaradan varrelta kaupunki, jonka läpi yleensä vain ajatte. Anna kortissa menopaluu ja ensimmäinen pysähdyspaikka asemalta.', ["elamys"], 'Katso viimeinen paluujuna ennen lähtöä.', 'Kutsu tänään']
     ],
     ruoka: {
-      1: ['Dumplingit kotikeittiöstä', 'Osta taikinalevyt ja tarvikkeet yhteen täytteeseen. Tarjoa ensimmäinen pannullinen saajalle.', ["syotava"], 'Katso täytteen ja dippikastikkeen allergeenit.', 'Itse tehty'],
+      1: ['Dumpling-ilta kotona', 'Hanki valmiit taikinalevyt ja tee yksi hyvä täyte. Paistakaa nyytit yhdessä ja syökää ensimmäinen pannullinen heti hellan ääressä.', ["syotava"], 'Katso täytteen ja dippikastikkeen allergeenit.', 'Itse tehty'],
       3: ['Oliiviöljyjen maisteluilta', 'Vie kaksi pientä pulloa erilaisia öljyjä ja tuoretta leipää. Verratkaa, mistä maistuu hedelmä ja mistä pippuri.', ["syotava"], 'Saman tuoreusluokan ja eri lajikkeiden vertailu on kiinnostavinta.', 'Nouto, jos saatavilla'],
       6: ['Ravintolalounas kahdelle', 'Yllätyslounas voi olla helpompi sovittaa kalenteriin kuin pitkä illallinen.', ["elamys"], 'Laske kahden ruoka ja juomat ennen kuin valitset paikan.', 'Kutsu tänään'],
       4: ['Juustolautanen pienjuustolasta', 'Pyydä juustotiskiltä kolme erilaista juustoa ja valitse mukaan hillo tai rapeaa leipää. Järjestä maistelu yhdessä, jos saaja pitää yllätysmauista.', ["syotava"], 'Kysy ruokavaliot ja pakkaa kylmää tarvitsevat juustot kylmälaukkuun.', 'Nouto, jos saatavilla']
@@ -1077,7 +1077,7 @@
     // band use the first eligible value instead of inflating the gift.
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
-      if (!id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
+      if (!(interest === 'yllata' && type === 'kortti') && !id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
       const eligible = choices.filter(item => (!recipient || item.recipients.includes(recipient)) &&
         matchesBudget(item, {budget, budgetMode}));
       chosenCards.add(budgetMode === 'band' && budget === 300 ? eligible[0] : eligible.at(-1));
@@ -1160,7 +1160,7 @@
     const candidates = ranked([...new Set([...personal, ...all, ...generalIdeas.flat()])]);
     const destinations = new Set();
     const other = candidates.filter(idea => {
-      const destination = originalDestination(idea);
+      const destination = idea.cardId ? 'card:' + merchantKey(idea) : originalDestination(idea);
       if (!destination) return true;
       if (destinations.has(destination)) return false;
       destinations.add(destination);
@@ -1453,9 +1453,13 @@
     ['musiikki-valco', 'musiikki-6'], ['koti-auringonlasku', 'koti-tahtitaivas'],
     ['lautapelit-7', 'lautapelit-lisa-7'], ['kalastus-2', 'kalastus-ahven'],
     ['lemmikit-kiipeilypuu', 'lemmikit-kissapuu'], ['liikunta-3', 'liikunta-boulderointi'],
-    ['ruoka-lisa-4', 'yleinen-2-6'], ['kauneus-6', 'kauneus-kampaus']
+    ['ruoka-lisa-4', 'yleinen-2-6'], ['kauneus-6', 'kauneus-kampaus'],
+    ['kahvi-5', 'kahvi-lisa-2']
   ]);
-  const conceptKey = idea => overlappingIdeas.get(idea.id) || idea.id;
+  const conceptKey = idea => {
+    const id = overlappingIdeas.get(idea.id) || idea.id;
+    return giftQuality[id]?.concept || id;
+  };
   function openingIdeas(ordered, limit, today, preferElectronic = true, discovery = false, allowOperators = false) {
     const ready = idea => idea.mode === 'Sähköinen' && idea.quote;
     const pool = today && preferElectronic
@@ -1472,10 +1476,17 @@
         if (first.includes(idea)) continue;
         const shop = merchantKey(idea);
         const count = shops.get(shop) || 0;
-        if (shop && count >= 2 && (today || pass < 3)) {
+        // Distinct activities sold by one ticket platform can otherwise
+        // get displaced by a token DIY idea far below the selected cap.
+        const distinctActivity = today && !preferElectronic && shop === 'elamyslahjat' && count === 2 &&
+          first.every(x => giftQuality[x.id]?.family !== giftQuality[idea.id]?.family) &&
+          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .5);
+        if (shop && count >= 2 && !distinctActivity && (today || pass < 3)) {
           if (pass !== 4 || !idea.operator || new Set([...first, idea].map(x => x.operator).filter(Boolean)).size !== 3) continue;
         }
-        const family = giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
+        // In capped searches a band shirt, a magazine and studio gear
+        // are different gifts even when paid for with store credit.
+        const family = (!preferElectronic && idea.cardId) || giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
         const image = cardMedia(idea, false).source;
         const topic = idea.id.split('-')[0];
         let target = idea.link?.url;
@@ -1485,7 +1496,13 @@
             (params.get('r')?.startsWith('https://') ? params.get('r') : target);
         }
         if (first.some(item => conceptKey(item) === conceptKey(idea)) || (target && targets.has(target))) continue;
-        if (pass < 3 && families.has(family)) continue;
+        if (pass < 3 && families.has(family)) {
+          // A second distinct workshop is preferable to a very cheap filler.
+          if (preferElectronic || first.filter(x => giftQuality[x.id]?.family === family).length >= 2 ||
+              pool.some(x => !first.includes(x) && x.budgetCeiling >= idea.budgetCeiling * .75 &&
+                !families.has(giftQuality[x.id]?.family || giftFamilies.get(x.id) || x.id) &&
+                !images.has(cardMedia(x, false).source) && (shops.get(merchantKey(x)) || 0) < 2)) continue;
+        }
         if (image && images.has(image)) continue;
         if (!pass && discovery && topics.has(topic)) continue;
         first.push(idea);
@@ -1827,16 +1844,82 @@
   };
 
   const ideaIllustrations = {
+    "vaatteet-2": "scarf",
+    "pelaaminen-2": "discount",
+    "puutarha-3": "paint",
+    "yleinen-3-5": "kayak",
+    "kalastus-lisa-0": "log",
+    "yleinen-2-5": "album",
+    "liikunta-lumilauta": "snowboard",
+    "retkeily-lisa-6": "poles",
+    "yleinen-2-1": "location",
+    "kahvi-kaakaobaari": "cocoa",
+    "yleinen-0-7": "jar",
+    "yleinen-0-5": "play",
+    "liikunta-0": "shoe",
+    "retkeily-1": "trail",
+    "yleinen-0-1": "flask",
+    "puutarha-mansikka": "berry",
+    "kahvi-1": "beans",
+    "kahvi-4": "latte",
+    "kahvi-5": "coffee",
+    "kahvi-astiasto": "teapot",
+    "kahvi-iltapaivatee": "tier",
+    "ruoka-1": "loaf",
+    "ruoka-0": "spices",
+    "ruoka-lisa-1": "dumpling",
+    "musiikki-lisa-0": "songbook",
+    "musiikki-soitin": "guitar",
+    "kirjat-7": "moon",
+    "kirjat-kuvakirjat": "shelf",
+    "kirjat-taikatalvi": "snow",
+    "kirjat-muumiperhe": "books",
+    "kirjat-sarja": "comic",
+    "kauneus-3": "wax",
+    "kauneus-letit": "bow",
+    "elamykset-6": "glasswork",
+    "elamykset-7": "key",
+    "elamykset-lisa-3": "camera",
+    "elamykset-premium-2": "dinner",
+    "liikunta-lisa-4": "jersey",
+    "retkeily-lisa-5": "compass",
+    "lemmikit-lisa-5": "portrait",
+    "vaatteet-lisa-0": "repair",
+    "koti-lisa-1": "landscape",
+    "askartelu-0": "scissors",
+    "puutarha-1": "cutting",
+    "lautapelit-lisa-7": "cabin",
+    "yleinen-0-0": "letter",
+    "yleinen-0-2": "sweet",
+    "yleinen-0-4": "chest",
+    "yleinen-1-0": "snapshot",
+    "yleinen-1-1": "treats",
+    "yleinen-1-2": "egg",
+    "yleinen-1-5": "sauna",
+    "yleinen-2-3": "ramen",
+    "yleinen-2-6": "board",
+    "yleinen-3-1": "suitcase",
+    "yleinen-3-2": "voucher",
+    "yleinen-3-3": "ticket",
+    "yleinen-3-7": "craft",
+    "yleinen-4-1": "balloon",
+    "yleinen-4-2": "family",
+    "yleinen-4-3": "tent",
+    "yleinen-4-4": "lock",
+    "yleinen-4-5": "city",
+    "yleinen-4-6": "poster",
+    "yleinen-4-7": "festival",
+
     "retkeily-lisa-0": "map",
     "retkeily-0": "lunch",
-    "kalastus-1": "lunch",
+    "kalastus-1": "basket",
     "liikunta-3": "climb",
     "liikunta-boulderointi": "rock",
     "liikunta-5": "massage",
     "liikunta-7": "gym",
     "musiikki-lisa-4": "mic",
     "musiikki-premium-0": "gig",
-    "lautapelit-pelitapahtuma": "gig",
+    "lautapelit-pelitapahtuma": "meeple",
     "kirjat-1": "bookmark",
     "kirjat-lisa-2": "parcel",
     "kirjat-lisa-4": "book",
@@ -1854,17 +1937,17 @@
     "lautapelit-0": "dice",
     "kahvi-teekutsut": "tea",
     "kahvi-rooibos": "biscuit",
-    "kahvi-lisa-2": "beans",
+    "kahvi-lisa-2": "tasting",
     "kahvi-teesalonki": "cake",
     "ruoka-5": "pan",
-    "yleinen-1-6": "pan",
+    "yleinen-1-6": "recipe",
     "vaatteet-painopaja": "shirt",
     "kauneus-0": "candle",
     "kauneus-5": "polish",
     "kauneus-7": "bath",
-    "kauneus-spa": "hotel",
+    "kauneus-spa": "pool",
     "elamykset-premium-0": "hotel",
-    "lemmikit-5": "camera",
+    "lemmikit-5": "paw",
     "lemmikit-0": "bone",
     "lemmikit-1": "tag",
     "koti-lisa-2": "frame",
@@ -1882,12 +1965,11 @@
     if (idea.textOnly) return {brand, html: ''};
     const scene = idea.id === 'askartelu-kudonta' ? 'kortti-lanka' : !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
-    // The verified Terra Mini offer has no stored product photo. Use an existing
-    // earring example with an explicit label, never a necklace or a claimed match.
+    // Keep the sketch distinct from Roihu's product photo.
     const illustration = !idea.image && idea.id === 'korut-3' ? {
-      src: '/tuote-tt-roihu.webp',
+      src: '/idea-earrings.svg',
       caption: 'Esimerkkikuva korvakoruista',
-      alt: 'Esimerkkikuva: puiset korvakorut. Kuvassa ei ole linkin Terra Mini -mallia.'
+      alt: 'Piirros korvakoruista. Kuvassa ei ole linkin Terra Mini -mallia.'
     } : null;
     const servicePhoto = Boolean(idea.image) && idea.link?.matchType === 'service';
     const productPhoto = idea.cardId || !illustration && !servicePhoto && (Boolean(idea.image) || key.startsWith('tuote-'));
@@ -1957,7 +2039,9 @@
     const opening = openingIdeas(orderedTargeted, categoryLimit, today, !byPrice, false, hasCategory && budgetMode === 'band');
     let alternatives;
     if (hasCategory) {
-      alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);
+      const shownImages = new Set(opening.map(item => cardMedia(item, false).source));
+      const surprises = surpriseChoices(other, opening, today).filter(item => !shownImages.has(cardMedia(item, false).source));
+      alternatives = rotateIdeas(closestFirst(surprises), rotation);
     } else {
       const discovered = discoveryOrder(other, byPrice ? 0 : rotation, recipient, budgetMode);
       alternatives = closestFirst(discovered);
@@ -2032,8 +2116,8 @@
     emptyNote.hidden = strictCount >= categoryLimit;
     if (!emptyNote.hidden) {
       emptyNote.querySelector('p').textContent = (strictCount
-        ? (strictCount === 1 ? 'Yksi idea sopii kaikkiin valintoihisi. ' : 'Kaksi ideaa sopii kaikkiin valintoihisi. ') : 'Näillä rajauksilla ei löytynyt yhtään ideaa. ')
-        + 'Kokeile toista rajausta' + (strictCount ? ', jos haluat lisää vaihtoehtoja.' : '.');
+        ? (strictCount === 1 ? 'Yksi idea sopii kaikkiin valintoihisi. ' : 'Kaksi ideaa sopii kaikkiin valintoihisi. ') : '')
+        + 'Kokeile toista rajausta' + (strictCount ? ', jos kaipaat lisää ideoita.' : '.');
       recoveryActions.innerHTML = recoveryOptions.map((option, i) =>
         '<button type="button" class="shuffle-button" data-option="' + i + '">' + option.label
         + ' (' + option.count + ' ' + (option.count === 1 ? 'idea' : 'ideaa') + ')</button>'
@@ -2086,13 +2170,11 @@
 
   function showTypeCounts() {
     if (!extraFilters.open) return;
-    const pools = ideaPools({...selection, type: ''});
-    const ideas = selection.interest === 'yllata' ? pools.other : pools.targeted;
-    const counts = new Map();
-    for (const idea of ideas) for (const type of idea.types) counts.set(type, (counts.get(type) || 0) + 1);
     for (const option of typeFilter.options) {
       const label = typeLabels[option.value] || 'Kaikki tyypit';
-      const count = option.value ? counts.get(option.value) || 0 : ideas.length;
+      // Choosing a type can enable additional gifts, notably store cards.
+      const count = matchingCount({...selection, type: option.value});
+      option.disabled = Boolean(option.value && !count && selection.type !== option.value);
       option.textContent = label + ' (' + count + ')';
     }
   }
@@ -2106,7 +2188,7 @@
       if (!option.disabled) option.textContent = budgetMode === 'max' ? option.value + ' €' : labels[option.value];
     }
     const selected = form.elements.budget.value;
-    if (!Object.hasOwn(labels, selected)) form.elements.budget.value = selected === '100' ? '150' : '15';
+    if (!Object.hasOwn(labels, selected)) form.elements.budget.value = selected === '100' ? '150' : selected === '20' ? '35' : '15';
     document.querySelector('#gift-budget-label').textContent = budgetMode === 'max' ? 'Enintään' : 'Hintaluokka';
   }
 
@@ -2130,7 +2212,7 @@
     url.hash = 'tulokset';
     history.replaceState(null, '', url);
     renderedSearch = location.search;
-    status.textContent = ideaCount ? title.textContent + '. Näytetään ' + lastSelection.length + ' ideaa.' : title.textContent + '.';
+    status.textContent = ideaCount ? title.textContent + '. Näytetään ' + lastSelection.length + (lastSelection.length === 1 ? ' idea.' : ' ideaa.') : title.textContent + '.';
   }
 
   let finderStarted = false;
@@ -2193,7 +2275,7 @@
     renderedSearch = location.search;
     title.focus({preventScroll: true});
     results.scrollIntoView();
-    status.textContent = 'Näytetään taas ensimmäiset ' + lastSelection.length + ' ideaa.';
+    status.textContent = 'Näytetään taas ensimmäiset ' + lastSelection.length + (lastSelection.length === 1 ? ' idea.' : ' ideaa.');
   });
 
   moreButton.addEventListener('click', () => {
