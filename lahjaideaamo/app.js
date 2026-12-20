@@ -126,7 +126,7 @@
       ['Laadukas käytetty takki', 'Etsikää yhdessä hyväkuntoinen takki, jollaisesta saaja on puhunut. Varatkaa palautukselle tai sovittamiselle aikaa.', ["esine"], 'Tarkista vuori, vetoketju ja mitat ennen ostoa.']
     ]},
     kauneus: {audience:'kauneudesta kiinnostuneelle', items:[
-      ['Oma ilta ilman menoja', 'Keitä saajalle teetä, ota esiin hänen tuttu kasvonaamionsa ja hoida illan kotihommat.', ["itse"], 'Uutta tuotetta ei tarvitse kokeilla, jos iho reagoi helposti.'],
+      ['Oma ilta ilman menoja', 'Anna kutsu kotikylpylään. Laita lempimusiikki soimaan, hauduta teetä ja tarjoa jalkakylpy. Sinä hoidat loppusiivouksen.', ["itse"], 'Uutta tuotetta ei tarvitse kokeilla, jos iho reagoi helposti.'],
       ['Käsivoide tai kasvonaamio', 'Monelle paras käsivoide on se, jonka tuoksun ja tuntuman hän tuntee jo.', ["esine"], 'Hajusteeton vaihtoehto on hyvä, jos tuoksumieltymys on epäselvä.'],
       ['Korealaisen kosmetiikan kasvonaamiot', 'Valitse pari erilaista naamiota sille, joka mielellään kokeilee uusia ihonhoitotuotteita.', ["esine"], 'Herkälle iholle sopii paremmin jo käytössä oleva tuote.'],
       ['Kynttilä ja käsivoide', 'Yhdistä mietotuoksuinen kynttilä ja saajan suosikkivoide.', ["esine"], 'Jos saaja ei käytä tuoksuja kotona, ota tuoksuton kynttilä.'],
@@ -847,6 +847,18 @@
     const previous = ideasById.get(oldId);
     if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '17.12.2026';
   }
+  // The old product remains identifiable in saved lists and specialist guides.
+  for (const [oldId, newId] of [
+    ['retkeily-lisa-2', 'retkeily-tulukset'],
+    ['puutarha-4', 'puutarha-bonsai'],
+    ['puutarha-lisa-6', 'puutarha-tonttu'],
+    ['liikunta-1', 'liikunta-koydenveto'],
+    ['kauneus-1', 'kauneus-viileys'],
+    ['kahvi-lisa-3', 'kahvi-kuviot']
+  ]) {
+    const previous = ideasById.get(oldId);
+    if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '20.12.2026';
+  }
   // Existing named café gift, available as an electronic voucher, fits both food searches.
   const cafeGift = ideasById.get('elamykset-lisa-1');
   if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);
@@ -1009,7 +1021,7 @@
   const unsuitableForChildren = new Set([
     'kahvi-mutteripannu', 'kahvi-2', 'kahvi-4', 'kahvi-6', 'kahvi-keramiikka', 'kahvi-lisa-4', 'kahvi-lisa-6',
     'kahvi-lisa-2', 'kahvi-lisa-3', 'kahvi-lisa-5', 'kahvi-lisa-7', 'kahvi-7', 'kahvi-iltapaivatee', 'kahvi-5',
-    'askartelu-clover', 'askartelu-lisa-2', 'lautapelit-miniatyyrit', 'koti-1', 'retkeily-2', 'kauneus-0', 'kahvi-1']);
+    'askartelu-clover', 'askartelu-lisa-2', 'lautapelit-miniatyyrit', 'koti-1', 'retkeily-2', 'kahvi-1']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([
     ['pelaaminen-0', 'peli-ilta'], ['pelaaminen-lisa-0', 'peli-ilta'],
@@ -1051,11 +1063,15 @@
       const eligible = choices.filter(item => matchesBudget(item, {budget, budgetMode}));
       chosenCards.add(budgetMode === 'band' && budget === 300 ? eligible[0] : eligible.at(-1));
     }
+    // Different denominations of the same online dog school are one gift.
+    const dogSchool = ['lemmikit-koirakoulu', 'lemmikit-taitoa-tassuihin']
+      .map(id => ideasById.get(id)).find(idea => idea && matchesBudget(idea, {budget, budgetMode}));
     const coffeeValue = [100, 50, 20].find(price => {
       const card = ideasById.get(price === 20 ? 'kahvi-sahkoinen-kahvikortti' : 'kahvi-kaveri-' + price);
       return card && matchesBudget(card, {budget, budgetMode});
     });
     const matches = idea =>
+      (idea.id !== 'lemmikit-koirakoulu' && idea.id !== 'lemmikit-taitoa-tassuihin' || idea === dogSchool) &&
       (idea.giftFamily !== 'coffee-merchant-gift-card' || idea.budgetCeiling === coffeeValue) &&
       (idea.id !== 'kauneus-kasvomaalaus' || recipient !== 'kumppani') &&
       (idea.id !== 'retkeily-lisa-1' || !recipient || recipient === 'lapsi') &&

@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'c6500b84dc4dd86347371754016fe9005faa7fa7600ef62c1530216bffc0c284');
+    'b69f54f60a55b72c72865326dd92f6be8e6df9bd7b3f99863161af71e8e457e6');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -172,7 +172,7 @@ test('maximum-budget ties favour concrete whole gifts without losing quality, re
   assert.ok(gaming.slice(3).some(idea => idea.id === 'pelaaminen-0'), 'A DIY gift remains available under Show more');
   assert.ok(afterTies.ideaPools({...cases[2], budgetMode: 'max'}).targeted.slice(0, 3).every(idea => idea.id !== 'askartelu-0'));
   const earlierBeautyOffers = Object.fromEntries(Object.entries(catalogueOffers)
-    .filter(([id]) => !['kauneus-depend-crystal-nail-art', 'kauneus-malin-goetz-discovery', 'kauneus-banila', 'kauneus-baiobay', 'kauneus-iltakylpy'].includes(id)));
+    .filter(([id]) => !['kauneus-depend-crystal-nail-art', 'kauneus-malin-goetz-discovery', 'kauneus-banila', 'kauneus-baiobay', 'kauneus-iltakylpy', 'kauneus-viileys'].includes(id)));
   const earlierBeauty = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierBeautyOffers) + ';',
     qualitySource, appSource].join('\n'));
   assert.ok(earlierBeauty.ideaPools({...cases[3], budgetMode: 'max'}).targeted.slice(0, 3).some(idea => idea.id === 'kauneus-0'),
@@ -222,7 +222,7 @@ test('a third merchant does not force a weak gift or a repeated gift family', ()
   const finder = loadFinder();
   const uncurated = loadFinder([offersSource, catalogueSource, appSource].join('\n'));
   const cases = [
-    ['kahvi', 35, '', ['kahvi-mutteripannu', 'kahvi-teekutsut', 'kahvi-lisa-3']],
+    ['kahvi', 35, '', ['kahvi-mutteripannu', 'kahvi-teekutsut', 'kahvi-lisa-2']],
     ['kahvi', 50, 'lapsi', ['kahvi-rooibos', 'kahvi-3', 'kahvi-kaakaotikut']],
     ['kauneus', 35, '', ['kauneus-naamio', 'kauneus-maskipaja', 'kauneus-lisa-4']],
     ['kauneus', 35, 'ystava', ['kauneus-maskipaja', 'kauneus-naamio', 'kauneus-lisa-4']],
@@ -1061,7 +1061,9 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(linkedBefore.length, 312);
   for (const idea of linkedBefore) {
-    const saved = ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? {...idea, unavailableSince:'17.12.2026'} : idea;
+    const retiredOn = ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? '17.12.2026'
+      : ['retkeily-lisa-2','puutarha-4','liikunta-1','kauneus-1','kahvi-lisa-3'].includes(idea.id) ? '20.12.2026' : null;
+    const saved = retiredOn ? {...idea, unavailableSince:retiredOn} : idea;
     assert.equal(JSON.stringify(ideasById.get(idea.id)), JSON.stringify(saved), idea.id);
   }
   const electronicIds = new Set(['elamykset-4', 'elamykset-lisa-0', 'elamykset-lisa-1',
@@ -1247,7 +1249,7 @@ test('surprises prioritize editorial quality, a distinct family, and a different
   const stronger = sampleIdea('kahvi-4', 'C');
   const equallyStrong = sampleIdea('kahvi-5', 'A');
   const ordinary = sampleIdea('kahvi-2', 'D');
-  const routine = sampleIdea('retkeily-lisa-2', 'E');
+  const routine = sampleIdea('kirjat-lisa-5', 'E');
   assert.deepEqual([...surpriseChoices([routine, ordinary, equallyStrong, stronger], main)], [stronger]);
   assert.deepEqual([...surpriseChoices([routine, ordinary, equallyStrong], main)], [equallyStrong]);
   assert.deepEqual([...surpriseChoices([routine, ordinary], main)], [ordinary]);
@@ -1569,6 +1571,7 @@ test('Today band gaps have a matching e-gift, image and tracked product link', (
 test('electronic cards choose one eligible denomination per shop, including strict under-50', () => {
   const values = {
     'lautapelit-mulletoi': [30,50,100,150,200,300],
+    'kauneus-twistbe': [10,20,30,40,50,70,100,150,200,300],
     'kauneus-kicks': [14,15,20,35,49,50,75,100,150,151,300],
     'kalastus-virtanen': [20,30,40,50,60,70,80,90,100,150,200,300,400,500,1000],
     'kalastus-lehtitukku': [25,50,100,150],
@@ -1655,5 +1658,40 @@ test('first three cards do not repeat a photo or gift concept, including same-da
     assert.equal(new Set(images).size,images.length,JSON.stringify(filters));
     assert.equal(new Set(first.map(item=>giftQuality[item.id].concept)).size,first.length,JSON.stringify(filters));
     if (budgetMode==='max' && !today) assert.equal(first.length,3,JSON.stringify(filters));
+  }
+});
+
+test('same-day activities fit the price band, recipient and delivery method', () => {
+  for (const [interest, recipient, budget, id] of [
+    ['liikunta', 'lapsi', 15, 'liikunta-lastenmaa'],
+    ['retkeily', 'lapsi', 35, 'retkeily-koydet'],
+    ['lemmikit', 'lapsi', 35, 'lemmikit-taitoa-tassuihin'],
+    ['lemmikit', 'ystava', 75, 'lemmikit-koirakoulu'],
+    ['ruoka', 'kumppani', 300, 'ruoka-pimeassa']
+  ]) {
+    const {targeted} = ideaPools({interest,recipient,budget,budgetMode:'band',today:true});
+    assert.ok(targeted.some(item => item.id === id && item.mode === 'Sähköinen'), id);
+  }
+  for (const [budget, price] of [[35, 29.9], [50, 49.9], [100, 49.9]]) {
+    const {targeted} = ideaPools({interest:'lemmikit',budget,budgetMode:'max',today:true});
+    const school = targeted.filter(x => ['lemmikit-koirakoulu','lemmikit-taitoa-tassuihin'].includes(x.id));
+    assert.equal(school.length, 1);
+    assert.equal(school[0].budgetCeiling, price);
+  }
+  for (const id of ['kahvi-kuviot','kauneus-viileys','puutarha-bonsai','retkeily-tulukset','liikunta-koydenveto']) {
+    assert.ok(!ideasById.get(id).mode, id);
+  }
+});
+
+test('garden gifts under 20 euros display just one grow kit and preserve the alternatives', () => {
+  for (const recipient of recipients) {
+    const {targeted} = ideaPools({interest:'puutarha', budgetMode:'max', budget:20, recipient});
+    const first = openingIdeas(targeted,3,false);
+    assert.ok(first.filter(x=>giftQuality[x.id].family === 'grow-kit').length <= 1);
+    if (!recipient) {
+      assert.ok(first.some(x=>x.budgetCeiling === 20));
+      assert.ok(targeted.some(x=>x.id === 'puutarha-lihansyoja'));
+      assert.ok(targeted.some(x=>x.id === 'puutarha-bonsai'));
+    }
   }
 });

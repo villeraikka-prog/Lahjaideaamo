@@ -8843,6 +8843,1094 @@ const ideaAffiliateLinks = {
       "checkedOn": "16.12.2026"
     }
   },
+  "lemmikit-koirakoulu": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-koirakoulu&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkoirakoulun-verkkokurssien-lahjakortti%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/koirakoulun-verkkokurssien-lahjakortti/",
+    "price": 49.9,
+    "productTitle": "Lahjakortti koirakoulun verkkokursseihin | Online",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Koirakoulu omassa olohuoneessa",
+    "textOverride": "Opetelkaa koiran kanssa uusi temppu. Lapselle kaveriksi aikuinen. Taitoa Tassuihin -verkkokursseille saa 49,90 € lahjakortin. Kalliimmasta kurssista saaja maksaa erotuksen.",
+    "noteOverride": "Lahjakortti koirakoulun verkkokursseihin | Online.",
+    "image": "/tuote-lemmikit-koirakoulu.webp",
+    "imageAlt": "Mustavalkoinen koira juoksee nurmella.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "dog-school"
+  },
+  "ruoka-pimeassa": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-pimeassa&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fillallinen-pimeassa-botta-kahdelle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/illallinen-pimeassa-botta-kahdelle/",
+    "price": 199.99,
+    "productTitle": "Dine in the Dark - Illallinen pimeässä kahdelle | Helsinki",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Illallinen pimeässä kahdelle Helsingissä",
+    "textOverride": "Tunnistatko annoksen, kun et näe sitä? Kolmen ruokalajin yllätysmenu syödään pilkkopimeässä. Varaa ilta etukäteen, heinä- ja joulukuussa on tauko.",
+    "noteOverride": "Dine in the Dark - Illallinen pimeässä kahdelle | Helsinki.",
+    "image": "/tuote-ruoka-pimeassa.webp",
+    "imageAlt": "Jälkiruoka erottuu pimeässä pienessä valokeilassa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "dark-dining"
+  },
+  "ruoka-pons": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-pons&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2F4-ruokalajin-menu-pons-2lle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/4-ruokalajin-menu-pons-2lle/",
+    "price": 174.0,
+    "productTitle": "Neljän ruokalajin illallinen Ravintola Ponsissa kahdelle | Tampere",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Neljä ruokalajia kahdelle Tampereella",
+    "textOverride": "Kutsu ystävä Ponsiin ja varaa pöytä valmiiksi. Ennen jälkiruokaa kumpikin saa arvata, minkä annoksen toinen tilaisi heti uudestaan.",
+    "noteOverride": "Neljän ruokalajin illallinen Ravintola Ponsissa kahdelle | Tampere.",
+    "image": "/tuote-ruoka-pons.webp",
+    "imageAlt": "Ponsin ravintolasali katettuine pöytineen.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "restaurant-menu"
+  },
+  "retkeily-norpat": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-norpat&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fnorpparetki-ekopaatilla-saimaalla-kahdelle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/norpparetki-ekopaatilla-saimaalla-kahdelle/",
+    "price": 150.0,
+    "productTitle": "Norpparetki ekopaatilla kahdelle | Puumala",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Norpparetkelle kahdestaan Puumalassa",
+    "textOverride": "Kolme tuntia Saimaalla, kiikarit lainaan ja pullakahvit veneessä. Opas tuntee norppien lempikalliot. Norppa itse päättää, tuleeko paikalle. Retket touko–elokuussa.",
+    "noteOverride": "Norpparetki ekopaatilla kahdelle | Puumala.",
+    "image": "/tuote-retkeily-norpat.webp",
+    "imageAlt": "Saimaannorppa lepää rantakalliolla.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "seal-cruise",
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "askartelu-akryylikaato": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-akryylikaato&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fakryylikaato-lapsen-kanssa-helsinki%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/akryylikaato-lapsen-kanssa-helsinki/",
+    "price": 66.0,
+    "productTitle": "Akryylikaato lapsen kanssa | Helsinki",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kaksi taulua ilman sivellintä",
+    "textOverride": "Helsingissä aikuinen ja 6–17-vuotias saavat kumpikin oman taulupohjan. Kaatakaa värit kankaalle ja katsokaa, mitä tapahtuu, kun pohjaa kallistaa.",
+    "noteOverride": "Akryylikaato lapsen kanssa | Helsinki.",
+    "image": "/tuote-askartelu-akryylikaato.webp",
+    "imageAlt": "Akryylivärejä ja marmorikuvioinen taulu.",
+    "recipients": [
+      "lapsi",
+      "teini",
+      "vanhempi"
+    ],
+    "giftFamily": "pour-painting",
+    "minAge": 6,
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "pelaaminen-nerf": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-nerf&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Funohtumaton-nerf-taistelu-lapsille-ja-vanhemmille-kerava%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/unohtumaton-nerf-taistelu-lapsille-ja-vanhemmille-kerava/",
+    "price": 130.0,
+    "productTitle": "Unohtumaton Nerf-taistelu lapsille ja vanhemmille | Kerava",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Nerf-peli kymmenelle Keravalla",
+    "textOverride": "Kenen joukkue nappaa lipun? Saatte tunniksi oman pelivuoron ja välineet puhallettavaan labyrinttiin. Peli sopii yli 8-vuotiaille.",
+    "noteOverride": "Unohtumaton Nerf-taistelu lapsille ja vanhemmille | Kerava.",
+    "image": "/tuote-pelaaminen-nerf.webp",
+    "imageAlt": "Nerf-areenan pelaaja suojalaseissa.",
+    "recipients": [
+      "lapsi",
+      "teini",
+      "vanhempi",
+      "ystava"
+    ],
+    "giftFamily": "nerf-arena",
+    "minAge": 9,
+    "alsoIn": [
+      "liikunta"
+    ],
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "retkeily-luontopako": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-luontopako&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fluontopakopeli-2-8-lle-helsinki-espoo-vantaa-nature%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/luontopakopeli-2-8-lle-helsinki-espoo-vantaa-nature/",
+    "price": 300.0,
+    "productTitle": "Luontopakopeli 2-8:lle | Helsinki | Espoo | Vantaa",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Pakopeli metsässä 2–8 hengelle",
+    "textOverride": "Valitkaa metsä Helsingistä, Espoosta tai Vantaalta. Ohjaaja tuo välineet, te ratkotte arvoitukset. Peli kestää 1–1,5 tuntia. Ikäsuositus 10 vuotta.",
+    "noteOverride": "Luontopakopeli 2-8:lle | Helsinki | Espoo | Vantaa.",
+    "image": "/tuote-retkeily-luontopako.webp",
+    "imageAlt": "Ryhmä selvittää vihjettä metsässä.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "outdoor-escape",
+    "minAge": 10,
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "pelaaminen-kaivos": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-kaivos&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaasylippu-ja-pakopeli-tytyriin-4lle-lohja%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paasylippu-ja-pakopeli-tytyriin-4lle-lohja/",
+    "price": 200.0,
+    "productTitle": "Pakopeli Tytyrissä + pääsylippu elämyskaivokseen 4 pelaajaa | Lohja",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Pakopeli neljälle Tytyrin kaivoksessa",
+    "textOverride": "Lohjalla peli alkaa lähes sata metriä maan alla. Teillä on tunti aikaa pelastaa maailma. Samalla lipulla pääsette tutkimaan kaivosta pelin jälkeenkin.",
+    "noteOverride": "Pakopeli Tytyrissä + pääsylippu elämyskaivokseen 4 pelaajaa | Lohja.",
+    "image": "/tuote-pelaaminen-kaivos.webp",
+    "imageAlt": "Kaivoskone Tytyrin maanalaisessa tunnelissa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "mine-escape",
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "lemmikit-poniajo": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-poniajo&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flasten-poni-ajelut%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lasten-poni-ajelut/",
+    "price": 89.0,
+    "productTitle": "Lasten ponielämysajo | Tampere",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Ohjakset omiin käsiin Teivossa",
+    "textOverride": "Ponifanille tunti Teivon ravikoulussa. Lapsi tutustuu poniin, auttaa valjastamisessa ja pääsee ohjastamaan kärryiltä ammattilaisen kanssa. Vähintään 5-vuotiaille.",
+    "noteOverride": "Lasten ponielämysajo | Tampere.",
+    "image": "/tuote-lemmikit-poniajo.webp",
+    "imageAlt": "Ponivaljakko Teivon raviradalla.",
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "pony-drive",
+    "minAge": 5,
+    "preferredRecipients": [
+      "lapsi"
+    ]
+  },
+  "askartelu-lasiesine": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-lasiesine&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fbianco-blu-n-lasinpuhalluskurssi%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/bianco-blu-n-lasinpuhalluskurssi/",
+    "price": 94.0,
+    "productTitle": "Bianco Blu:n lasinpuhallus- \"Oman lasiesineen teko\" | Fiskars",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Puhalla oma lasiesine Fiskarsissa",
+    "textOverride": "Kumpi syntyy kuumasta lasista, lintu vai pullo? Bianco Blun pajalla ensikertalainenkin pääsee kokeilemaan. Työn voi noutaa aikaisintaan seuraavana päivänä.",
+    "noteOverride": "Bianco Blu:n lasinpuhallus- \"Oman lasiesineen teko\" | Fiskars.",
+    "image": "/tuote-askartelu-lasiesine.webp",
+    "imageAlt": "Lasinpuhaltaja muotoilee kuumaa lasia.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "glass-blowing",
+    "alsoIn": [
+      "koti"
+    ]
+  },
+  "puutarha-tonttu": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-tonttu&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpuutarhatonttukurssi%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/puutarhatonttukurssi/",
+    "price": 149.0,
+    "productTitle": "Puutarhatonttukurssi | Helsinki",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Oman pihan vartija savesta",
+    "textOverride": "Tee tontulle vaikka naapurin viikset. Helsingin ryhmäkurssilla tonttu tehdään kahdella kerralla. Valmiin työn saa mukaansa muutaman viikon kuluttua. Ikäraja 9 vuotta.",
+    "noteOverride": "Puutarhatonttukurssi | Helsinki.",
+    "image": "/tuote-puutarha-tonttu.webp",
+    "imageAlt": "Käsin muovailtu savitonttu suippolakissa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "garden-sculpture",
+    "minAge": 9,
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "puutarha-bloom": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-bloom&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flahjakortti-20-kukkakauppaan%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lahjakortti-20-kukkakauppaan/",
+    "price": 20.0,
+    "productTitle": "20€ lahjakortti kukkakauppaan | Espoo | Helsinki",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kukkakauppatreffit ja 20 € kukkiin",
+    "textOverride": "Lähtekää yhdessä Bloomiin Helsinkiin tai Espooseen. Saaja valitsee kukat, sinä kannat kimpun kotiin. Lahjakortti käy Bloomin myymälöissä.",
+    "noteOverride": "20€ lahjakortti kukkakauppaan | Espoo | Helsinki.",
+    "image": "/tuote-puutarha-bloom.webp",
+    "imageAlt": "Vaaleanpunaisia kukkia valkoisessa maljakossa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "florist-credit"
+  },
+  "ruoka-villiyrtit": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-villiyrtit&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvilliyrttiretki-ryhmalle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/villiyrttiretki-ryhmalle/",
+    "price": 500.0,
+    "productTitle": "Villiyrttiretki 2-20:lle | Pääkaupunkiseutu",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Villiyrttiretki koko porukalle",
+    "textOverride": "Kootkaa 2–20 hengen porukka pääkaupunkiseudulle. Opas auttaa tunnistamaan syötäviä kasveja ja tarkistaa saaliin ennen kotiinlähtöä. Ryhmähinta, retket touko–elokuussa.",
+    "noteOverride": "Villiyrttiretki 2-20:lle | Pääkaupunkiseutu.",
+    "image": "/tuote-ruoka-villiyrtit.webp",
+    "imageAlt": "Villiyrttiretken antimia.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "wild-herb-walk"
+  },
+  "puutarha-bonsai": {
+    "shop": "Mulletoi",
+    "label": "Katso tuote – Mulletoi",
+    "network": "TradeTracker",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "Bonsain kasvatuspaketti",
+    "price": 19.9,
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-puutarha&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F3627%2Fbonsain-kasvatuspaketti",
+    "sourceUrl": "https://www.mulletoi.com/product/3627/bonsain-kasvatuspaketti",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kasvata oma bonsaipuu",
+    "textOverride": "Paketissa on neljää erilaista siementä. Sopikaa jo nyt, kumpi saa ensimmäisen taimen ja kumpi joutuu odottamaan seuraavaa. Kylvö kannattaa aloittaa keväällä.",
+    "noteOverride": "Bonsain kasvatuspaketti.",
+    "image": "/tuote-puutarha-bonsai.webp",
+    "imageAlt": "Bonsain kasvatuspakkaus.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "grow-kit"
+  },
+  "puutarha-avaruus": {
+    "shop": "Mulletoi",
+    "label": "Katso tuote – Mulletoi",
+    "network": "TradeTracker",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "Astronauttien viherhuone",
+    "price": 49.9,
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-puutarha&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F11007%2Fastronauttien-viherhuone",
+    "sourceUrl": "https://www.mulletoi.com/product/11007/astronauttien-viherhuone",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Astronautin pieni kasvihuone",
+    "textOverride": "Miten kasvi pärjää ilman multaa? Kylväkää siemenet geeliin ja pitäkää kuvapäiväkirjaa ensimmäisestä versosta lähtien. Mukana on myös lehtiprässi.",
+    "noteOverride": "Astronauttien viherhuone.",
+    "image": "/tuote-puutarha-avaruus.webp",
+    "imageAlt": "Pienoiskasvihuone, kasvatuspurkkeja ja siemeniä.",
+    "recipients": [
+      "lapsi",
+      "teini",
+      "vanhempi"
+    ],
+    "giftFamily": "space-greenhouse",
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "liikunta-koydenveto": {
+    "shop": "Mulletoi",
+    "label": "Katso tuote – Mulletoi",
+    "network": "TradeTracker",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "Tactic Köydenveto Pihapeli",
+    "price": 12.9,
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-liikunta&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F26341%2Ftactic-koydenveto-pihapeli",
+    "sourceUrl": "https://www.mulletoi.com/product/26341/tactic-koydenveto-pihapeli",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Suvun köydenvetomestaruus",
+    "textOverride": "Haasta synttäriporukka pihalle ja jaa joukkueet syntymäkuukauden mukaan. Tacticin köydenvetopeli sopii 5 vuotta täyttäneille.",
+    "noteOverride": "Tactic Köydenveto Pihapeli.",
+    "image": "/tuote-liikunta-koydenveto.webp",
+    "imageAlt": "Tacticin köydenvetopelin pakkaus.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "tug-of-war",
+    "minAge": 5,
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "retkeily-tulukset": {
+    "url": "https://to.scandinavianoutdoor.fi/t/t?a=1119705543&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-tulukset&url=https%3A%2F%2Fscandinavianoutdoor.fi%2Flight-my-fire%2Fvarusteet%2Fretkeily-ja-pientarvikkeet%2Ffiresteel-bio-army%2F%3Fcolor%3Doranssi",
+    "sourceUrl": "https://scandinavianoutdoor.fi/light-my-fire/varusteet/retkeily-ja-pientarvikkeet/firesteel-bio-army/?color=oranssi",
+    "price": 15.9,
+    "shop": "Scandinavian Outdoor",
+    "label": "Katso tulukset – Scandinavian Outdoor",
+    "network": "Adtraction",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "Light My Fire FireSteel Bio Army, oranssi",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Ensimmäinen kipinä retkellä",
+    "textOverride": "Pakkaa oranssit Light My Fire -tulukset mukaan ja kutsu saaja nuotiokahville. Toinen hoitaa kipinät, toinen tiskaa nokipannun.",
+    "noteOverride": "Light My Fire FireSteel Bio Army, oranssi.",
+    "image": "/tuote-retkeily-tulukset.webp",
+    "imageAlt": "Oranssit Light My Fire FireSteel Bio Army -tulukset.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "firesteel"
+  },
+  "kahvi-kuviot": {
+    "shop": "Mulletoi",
+    "label": "Katso tuote – Mulletoi",
+    "network": "TradeTracker",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "Cappuccinon Koristelusetti",
+    "price": 13.9,
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-kahvi&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27839%2Fcappuccinon-koristelusetti",
+    "sourceUrl": "https://www.mulletoi.com/product/27839/cappuccinon-koristelusetti",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Aurinko aamukahviin",
+    "textOverride": "Sirota kaakaota sapluunan läpi maitovaahdolle. Vie kuppi sänkyyn ja katso, kumpi hymyilee leveämmin, saaja vai cappuccino.",
+    "noteOverride": "Cappuccinon Koristelusetti.",
+    "image": "/tuote-kahvi-kuviot.webp",
+    "imageAlt": "Sirotin ja hymynaamaksi koristeltu kahvi.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "coffee-stencils"
+  },
+  "kauneus-viileys": {
+    "shop": "Mulletoi",
+    "label": "Katso tuote – Mulletoi",
+    "network": "TradeTracker",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "360° Lämpö / Kylmänaamio",
+    "price": 12.9,
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-kauneus&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29658%2F360-lampo--kylmanaamio",
+    "sourceUrl": "https://www.mulletoi.com/product/29658/360-lampo--kylmanaamio",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Viileä hetki silmille",
+    "textOverride": "Kirjoita viilennettävän geelimaskin pakettiin ”Silmät kiinni. Minä hoidan tänään tiskit.” Mukana on saksankielinen ohje.",
+    "noteOverride": "360° Lämpö / Kylmänaamio.",
+    "image": "/tuote-kauneus-viileys.webp",
+    "imageAlt": "Musta silmät peittävä geelimaski.",
+    "recipients": [
+      "kumppani",
+      "vanhempi",
+      "ystava"
+    ],
+    "giftFamily": "cooling-eye-mask"
+  },
+  "retkeily-saimaa": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-saimaa&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fretki-ekopaatilla-saimaalla%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/retki-ekopaatilla-saimaalla/",
+    "price": 35.0,
+    "productTitle": "Saimaaretki ekopaatilla | Puumala",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Puumalan saaristoon ekopaatilla",
+    "textOverride": "Anna yhdelle paikka opastetulle kesäristeilylle Saimaalle. Puolentoista tunnin retkeen kuuluvat pullakahvit ja lainakiikarit. Vähintään 12-vuotiaille.",
+    "noteOverride": "Saimaaretki ekopaatilla | Puumala.",
+    "image": "/tuote-retkeily-saimaa.webp",
+    "imageAlt": "Retkiveneen maisemia Saimaalta.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "saimaa-cruise",
+    "minAge": 12
+  },
+  "retkeily-koydet": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-koydet&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fseikkailua-koysiradoilla-aikuiselle-ja-lapselle-100-120-cm-espoo%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/seikkailua-koysiradoilla-aikuiselle-ja-lapselle-100-120-cm-espoo/",
+    "price": 35.0,
+    "productTitle": "Seikkailua köysiradoilla aikuiselle ja lapselle (100-120 cm) | Espoo",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Lapsen kanssa latvaradalle Espoossa",
+    "textOverride": "Kumpaa jännittää enemmän, lasta vai aikuista? Huipun kesälippu kattaa teidät molemmat, kun lapsi on 100–120 cm pitkä.",
+    "noteOverride": "Seikkailua köysiradoilla aikuiselle ja lapselle (100-120 cm) | Espoo.",
+    "image": "/tuote-retkeily-koydet.webp",
+    "imageAlt": "Kiipeilijät seikkailupuiston köysiradalla.",
+    "recipients": [
+      "lapsi",
+      "vanhempi"
+    ],
+    "giftFamily": "treetop-family",
+    "preferredRecipients": [
+      "lapsi"
+    ]
+  },
+  "liikunta-lastenmaa": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-lastenmaa&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fatrenaalin-seikkailupuisto-lastenmaa%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/atrenaalin-seikkailupuisto-lastenmaa/",
+    "price": 14.0,
+    "productTitle": "Atreenalin 3 tunnin seikkailulippu, lastenmaa | Lappeenranta",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Pienen kiipeilijän oma metsäseikkailu",
+    "textOverride": "Lappeenrannan Atreenalinin Lastenmaassa aikuinen auttaa maasta käsin. Lippu on alle 130-senttiselle lapselle, aikuinen tulee mukaan maksutta. Kesäkaudella.",
+    "noteOverride": "Atreenalin 3 tunnin seikkailulippu, lastenmaa | Lappeenranta.",
+    "image": "/tuote-liikunta-lastenmaa.webp",
+    "imageAlt": "Kypäräpäisiä lapsia seikkailuradalla.",
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "kids-climbing",
+    "alsoIn": [
+      "retkeily"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ]
+  },
+  "liikunta-ratakierros": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-ratakierros&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fseikkailupuisto-huippu-minigolf%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/seikkailupuisto-huippu-minigolf/",
+    "price": 11.0,
+    "productTitle": "Seikkailupuisto Huipun Seikkailuminigolf yhdelle | Espoo",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kierros seikkailuminigolfia Espoossa",
+    "textOverride": "Anna kesäksi yksi kierros Huipun 12 reiän radalla. Kirjoita korttiin oma veikkauksesi lyöntimäärästä ja pyydä kuva tuloskortista. Yli 12-vuotiaille.",
+    "noteOverride": "Seikkailupuisto Huipun Seikkailuminigolf yhdelle | Espoo.",
+    "image": "/tuote-liikunta-ratakierros.webp",
+    "imageAlt": "Pelaajia minigolfradalla.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "mini-golf",
+    "minAge": 13
+  },
+  "liikunta-verkot": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-verkot&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fseikkailupuisto-huippu-verkkoseikkailu-kahdelle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/seikkailupuisto-huippu-verkkoseikkailu-kahdelle/",
+    "price": 30.0,
+    "productTitle": "Seikkailupuisto Huipun Verkkoseikkailu kahdelle | Espoo",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kahdestaan puiden väliin pomppimaan",
+    "textOverride": "Espoon Huipussa hypitään puiden väliin viritetyillä verkoilla. Kesälippu on kahdelle. Alle 13-vuotias tarvitsee valvojan ja alle 5-vuotias aikuisen mukaan verkoille.",
+    "noteOverride": "Seikkailupuisto Huipun Verkkoseikkailu kahdelle | Espoo.",
+    "image": "/tuote-liikunta-verkot.webp",
+    "imageAlt": "Lapsia ja värikkäitä palloja seikkailuverkossa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "forest-nets",
+    "preferredRecipients": [
+      "lapsi",
+      "teini"
+    ]
+  },
+  "retkeily-atreenalin": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-atreenalin&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fatrenaalin-seikkailupuisto-aikuinen%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/atrenaalin-seikkailupuisto-aikuinen/",
+    "price": 29.0,
+    "productTitle": "Atreenalin 3 tunnin seikkailulippu, aikuinen | Lappeenranta",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kolme tuntia puiden latvoissa",
+    "textOverride": "Yksi aikuinen pääsee Lappeenrannan Atreenaliniin kokeilemaan eritasoisia ratoja. Pakkaa kortin kaveriksi saajan lempieväät ja sopikaa retkipäivä kesäksi.",
+    "noteOverride": "Atreenalin 3 tunnin seikkailulippu, aikuinen | Lappeenranta.",
+    "image": "/tuote-retkeily-atreenalin.webp",
+    "imageAlt": "Seikkailija kiipeilyradalla metsässä.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "treetop-adult",
+    "minAge": 18
+  },
+  "retkeily-kultaa": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-kultaa&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkullanhuuhdontaa-lapissa-perheelle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/kullanhuuhdontaa-lapissa-perheelle/",
+    "price": 492.0,
+    "productTitle": "Kahden päivän kullanhuuhdontaloma Lapissa perheelle | Tankavaara",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kaksi yötä kullankaivajina Tankavaarassa",
+    "textOverride": "Kahdelle aikuiselle ja kahdelle 4–12-vuotiaalle majoitus aamiaisineen, opastettua kullanhuuhdontaa ja Kultamuseo. Kesäretken löydöt saa pitää.",
+    "noteOverride": "Kahden päivän kullanhuuhdontaloma Lapissa perheelle | Tankavaara.",
+    "image": "/tuote-retkeily-kultaa.webp",
+    "imageAlt": "Lasiputki, jossa on kultahippuja.",
+    "recipients": [
+      "lapsi",
+      "vanhempi"
+    ],
+    "giftFamily": "gold-panning",
+    "preferredRecipients": [
+      "lapsi"
+    ]
+  },
+  "retkeily-veijari": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-veijari&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpuuhapuisto-veijari-perheelle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/puuhapuisto-veijari-perheelle/",
+    "price": 85.0,
+    "productTitle": "Perhelippu Puuhapuisto Veijariin | Kolkanlahti",
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "20.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Kaksi kesäpäivää Veijarissa",
+    "textOverride": "Neljän hengen perhelipulla voi käydä Kolkanlahden puuhapuistossa kahtena peräkkäisenä päivänä. Ensin polkuautoradalle vai katsomaan alpakoita?",
+    "noteOverride": "Perhelippu Puuhapuisto Veijariin | Kolkanlahti.",
+    "image": "/tuote-retkeily-veijari.webp",
+    "imageAlt": "Puuhapuisto Veijarin pomppupaikka ulkona.",
+    "recipients": [
+      "lapsi",
+      "vanhempi"
+    ],
+    "giftFamily": "family-park",
+    "preferredRecipients": [
+      "lapsi"
+    ]
+  },
+  "liikunta-taskukiekko": {
+    "shop": "Mulletoi",
+    "label": "Katso tuote – Mulletoi",
+    "network": "TradeTracker",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "productTitle": "Taskufrisbee",
+    "price": 15.9,
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=valitsin-liikunta&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F22358%2Ftaskufrisbee",
+    "sourceUrl": "https://www.mulletoi.com/product/22358/taskufrisbee",
+    "addToFinder": true,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "20.12.2026",
+    "priceScope": "whole-gift",
+    "titleOverride": "Frisbee takintaskuun",
+    "textOverride": "Taita kankainen kiekko pussiin ja piilota se retkireppuun. Kun vastaan tulee sopiva nurmikenttä, jätä eväät hetkeksi odottamaan.",
+    "noteOverride": "Taskufrisbee.",
+    "image": "/tuote-liikunta-taskukiekko.webp",
+    "imageAlt": "Sininen kangasfrisbee lennossa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "fabric-disc",
+    "alsoIn": [
+      "retkeily"
+    ]
+  },
   "lemmikit-taitoa-tassuihin": {
     "addToFinder": true,
     "typesOverride": [
@@ -8854,7 +9942,8 @@ const ideaAffiliateLinks = {
       "ystava",
       "vanhempi",
       "tyokaveri",
-      "teini"
+      "teini",
+      "lapsi"
     ],
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-taitoa-tassuihin&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkoirakoulun-verkkokurssit-lahjakortti%2F",
     "label": "Katso koirakoulun lahjakortti – Elämyslahjat",
@@ -8870,7 +9959,7 @@ const ideaAffiliateLinks = {
     "price": 29.9,
     "productTitle": "Lahjakortti koirakoulun verkkokursseihin | Online",
     "titleOverride": "Temppuja kotisohvan äärellä",
-    "textOverride": "Anna 29,90 € Taitoa Tassuihin -koirakoulun verkkokursseille. Saaja valitsee, mitä koiran kanssa opetellaan. Voit tarjoutua kuvaamaan ensimmäisen onnistumisen.",
+    "textOverride": "Anna 29,90 € Taitoa Tassuihin -koirakoulun verkkokursseille. Valitkaa yhdessä temppu ja kuvatkaa ensimmäinen onnistuminen. Lapselle kaveriksi aikuinen.",
     "noteOverride": "Tarkista valitun verkkokurssin hinta ennen ostoa.",
     "image": "/tuote-lemmikit-taitoa-tassuihin.webp",
     "imageAlt": "Koira nauttii rapsutuksista",
@@ -10215,6 +11304,40 @@ Object.assign(ideaAffiliateLinks, {
 
 const digitalGiftCards = [
   {
+    "id": "kauneus-twistbe",
+    "shop": "Twistbe",
+    "amounts": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      300
+    ],
+    "network": "Adtraction",
+    "url": "https://pin.twistbe.fi/t/t?a=1206783285&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kauneus-twistbe&url=https%3A%2F%2Ftwistbe.fi%2Fproducts%2Fsahkoinen-lahjakortti",
+    "reference": "kauneus-twistbe",
+    "sourceUrl": "https://twistbe.fi/products/sahkoinen-lahjakortti",
+    "checkedOn": "20.12.2026",
+    "delivery": "Sähköpostiin tilausvahvistuksen yhteydessä",
+    "title": "Oma hetki Twistben hoitolassa",
+    "text": "Anna lahjakortti kasvohoitoa varten. Saaja voi käyttää sen myös ihonhoitotuotteisiin Twistben myymälässä tai verkkokaupassa.",
+    "note": "Voimassa 12 kuukautta. Jos ostos maksaa enemmän, saaja maksaa erotuksen.",
+    "image": "/tuote-kauneus-twistbe.webp",
+    "alt": "Twistben vaalea lila lahjakortti",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini",
+      "tyokaveri"
+    ]
+  },
+  {
     "id": "musiikki-emp",
     "shop": "EMP",
     "amounts": [
@@ -10600,6 +11723,10 @@ for (const card of digitalGiftCards) {
     const music = card.id === 'musiikki-thomann';
     const magazines = card.id === 'kalastus-lehtitukku';
     let title = card.title, text = card.text;
+    if (card.id === 'kauneus-twistbe' && price <= 50) {
+      title = 'Kasvonaamioilta kahdelle';
+      text = 'Kirjoita korttiin ”Sinä valitset naamion, minä tuon leffan ja popcornit.” Twistben lahjakortilla voi maksaa osan ostoksesta tai koko summan.';
+    }
     if (music) {
       if (price <= 35) {
         title = 'Uudet kielet kitaristille';

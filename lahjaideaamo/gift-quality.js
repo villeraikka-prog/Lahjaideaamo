@@ -11,6 +11,34 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "lemmikit-koirakoulu": { score: 4, family: "dog-school", concept: "dog-school" },
+  "ruoka-pimeassa": { score: 5, family: "dark-dining", concept: "dark-dining" },
+  "ruoka-pons": { score: 4, family: "restaurant-menu", concept: "restaurant-menu" },
+  "retkeily-norpat": { score: 5, family: "seal-cruise", concept: "seal-cruise" },
+  "askartelu-akryylikaato": { score: 5, family: "pour-painting", concept: "pour-painting" },
+  "pelaaminen-nerf": { score: 5, family: "nerf-arena", concept: "nerf-arena" },
+  "retkeily-luontopako": { score: 5, family: "outdoor-escape", concept: "outdoor-escape" },
+  "pelaaminen-kaivos": { score: 5, family: "mine-escape", concept: "mine-escape" },
+  "lemmikit-poniajo": { score: 5, family: "pony-drive", concept: "pony-drive" },
+  "askartelu-lasiesine": { score: 5, family: "glass-blowing", concept: "glass-blowing" },
+  "puutarha-tonttu": { score: 5, family: "garden-sculpture", concept: "garden-sculpture" },
+  "puutarha-bloom": { score: 4, family: "florist-credit", concept: "florist-credit" },
+  "ruoka-villiyrtit": { score: 5, family: "wild-herb-walk", concept: "wild-herb-walk" },
+  "puutarha-bonsai": { score: 4, family: "grow-kit", concept: "grow-kit" },
+  "puutarha-avaruus": { score: 5, family: "space-greenhouse", concept: "space-greenhouse" },
+  "liikunta-koydenveto": { score: 4, family: "tug-of-war", concept: "tug-of-war" },
+  "retkeily-tulukset": { score: 4, family: "firesteel", concept: "firesteel" },
+  "kahvi-kuviot": { score: 4, family: "coffee-stencils", concept: "coffee-stencils" },
+  "kauneus-viileys": { score: 4, family: "cooling-eye-mask", concept: "cooling-eye-mask" },
+  "retkeily-saimaa": { score: 4, family: "saimaa-cruise", concept: "saimaa-cruise" },
+  "retkeily-koydet": { score: 5, family: "treetop-family", concept: "treetop-family" },
+  "liikunta-lastenmaa": { score: 5, family: "kids-climbing", concept: "kids-climbing" },
+  "liikunta-ratakierros": { score: 4, family: "mini-golf", concept: "mini-golf" },
+  "liikunta-verkot": { score: 5, family: "forest-nets", concept: "forest-nets" },
+  "retkeily-atreenalin": { score: 4, family: "treetop-adult", concept: "treetop-adult" },
+  "retkeily-kultaa": { score: 5, family: "gold-panning", concept: "gold-panning" },
+  "retkeily-veijari": { score: 4, family: "family-park", concept: "family-park" },
+  "liikunta-taskukiekko": { score: 4, family: "fabric-disc", concept: "fabric-disc" },
   "musiikki-karaoke": { score: 5, family: "karaoke-system", concept: "home-karaoke-set" },
   "kahvi-leikkikahvila": { score: 5, family: "pretend-cafe", concept: "pretend-cafe" },
   "liikunta-zlamball": { score: 5, family: "trampoline-ball", concept: "trampoline-ball" },
@@ -77,7 +105,6 @@ const giftQualityMap = {
   "retkeily-lintukiikarit": { score: 4, family: "birdwatching-binoculars", concept: "birdwatching-binoculars" },
   "retkeily-lisa-0": { score: 4, family: "personal-route-map", concept: "personal-route-map" },
   "retkeily-lisa-1": { score: 4, family: "field-microscope", concept: "retkeily-lisa-1" },
-  "retkeily-lisa-2": { score: 2, family: "map-pouch", concept: "map-pouch" },
   "retkeily-lisa-5": { score: 4, family: "orienteering-outing", concept: "orienteering-outing" },
   "retkeily-lisa-6": { score: 3, family: "trekking-poles", concept: "trekking-poles" },
   "retkeily-lisa-7": { score: 4, family: "premium-camp-chair", concept: "premium-camp-chair" },
@@ -158,7 +185,6 @@ const giftQualityMap = {
   "puutarha-1": { score: 4, family: "plant-cutting", concept: "plant-cutting" },
   "puutarha-2": { score: 4, family: "plant-stand", concept: "puutarha-2" },
   "puutarha-3": { score: 4, family: "pot-painting", concept: "pot-painting" },
-  "puutarha-4": { score: 2, family: "pruning-shears", concept: "pruning-shears" },
   "puutarha-5": { score: 4, family: "grow-kit", concept: "grow-kit" },
   "puutarha-6": { score: 3, family: "planter-box", concept: "planter-box" },
   "puutarha-7": { score: 3, family: "automatic-watering", concept: "automatic-watering" },
@@ -174,7 +200,6 @@ const giftQualityMap = {
   "puutarha-lisa-0": { score: 4, family: "skull-pot", concept: "puutarha-lisa-0" },
   "puutarha-lisa-3": { score: 4, family: "resurrection-plant", concept: "resurrection-plant" },
   "puutarha-lisa-4": { score: 4, family: "bird-feeder", concept: "window-mounted-bird-feeder" },
-  "puutarha-lisa-6": { score: 2, family: "automatic-watering", concept: "automatic-watering" },
 
   // korut
   "korut-0": { score: 4, family: "bracelet", concept: "galaxy-stone-bracelet" },
@@ -222,7 +247,6 @@ const giftQualityMap = {
 
   // liikunta
   "liikunta-0": { score: 4, family: "planned-walk-and-coffee", concept: "new-running-route-and-coffee" },
-  "liikunta-1": { score: 2, family: "running-belt", concept: "basic-running-phone-belt" },
   "liikunta-2": { score: 4, family: "padel-racket-bag", concept: "liikunta-2" },
   "liikunta-3": { score: 4, family: "climbing-introduction", concept: "roped-climbing-taster-for-two" },
   "liikunta-4": { score: 2, family: "massage-ball", concept: "standard-self-massage-ball" },
@@ -268,7 +292,6 @@ const giftQualityMap = {
   "kahvi-lisa-0": { score: 4, family: "chocolate-camera", concept: "kahvi-lisa-0" },
   "kahvi-lisa-1": { score: 4, family: "tea-tasting", concept: "tea-tasting" },
   "kahvi-lisa-2": { score: 4, family: "coffee-tasting", concept: "coffee-tasting" },
-  "kahvi-lisa-3": { score: 2, family: "travel-mug", concept: "travel-mug" },
   "kahvi-lisa-4": { score: 3, family: "coffee-scale", concept: "coffee-scale" },
   "kahvi-lisa-5": { score: 4, family: "coffee-subscription", concept: "coffee-subscription" },
   "kahvi-lisa-6": { score: 3, family: "tea-kettle", concept: "tea-kettle" },
@@ -299,7 +322,6 @@ const giftQualityMap = {
 
   // kauneus
   "kauneus-0": { score: 4, family: "protected-rest-evening", concept: "take-chores-and-give-evening-off" },
-  "kauneus-1": { score: 2, family: "hand-cream", concept: "routine-hand-cream" },
   "kauneus-luomivaripuikot": { score: 4, family: "eyeshadow-stick-set", concept: "kauneus-luomivaripuikot" },
   "kauneus-2": { score: 4, family: "hairdresser-play", concept: "kauneus-2" },
   "kauneus-3": { score: 3, family: "candle-and-cream-bundle", concept: "generic-candle-hand-cream-bundle" },
