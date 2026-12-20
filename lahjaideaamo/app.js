@@ -845,6 +845,21 @@
       for (const interest of new Set([theme, ...(offer.alsoIn || [])])) themedIdeas[interest].push(idea);
     }
   }
+  // Some older activity listings predate the operator field. The third slot
+  // can use the same ticket seller only for three different providers.
+  for (const [id, operator] of Object.entries({
+    'pelaaminen-lisa-5': 'Ikuri Arcade', 'pelaaminen-nerf': 'ASA Extreme Areena',
+    'pelaaminen-tilan-mysteeri': 'Olipa kerran elämystila', 'liikunta-7': 'JohannasFit',
+    'liikunta-boulderointi': 'Rocklands', 'liikunta-verkot': 'Seikkailupuisto Huippu',
+    'kahvi-7': 'SK InnovaConsult', 'korut-lasihelmet': 'Flame Glass Studios Oy',
+    'korut-kivihionta': 'Ylamaa Mystique', 'korut-lisa-6': 'SÖLV',
+    'retkeily-nuuksio': 'Wild Frame Adventures Oy', 'retkeily-luontopako': 'Nature Escape',
+    'retkeily-karhukoju': 'Martinselkosen Matkailu', 'ruoka-7': 'Caverna',
+    'puutarha-kukkaseppele': 'Uniikki Kustom', 'askartelu-5': 'Sael Studios'
+  })) {
+    const item = ideasById.get(id);
+    if (item?.link?.shop === 'Elämyslahjat' && item.mode) item.operator ??= operator;
+  }
   // Keep old saved gifts identifiable when the replacement is a different product.
   for (const [oldId, newId] of [['retkeily-lisa-3', 'retkeily-leiparauta'], ['retkeily-lisa-4', 'retkeily-trangia']]) {
     const previous = ideasById.get(oldId);
@@ -1087,7 +1102,7 @@
       .map(id => ideasById.get(id)).find(idea => idea && matchesBudget(idea, {budget, budgetMode}));
     // Keep a single package for each activity, even under Show more.
     const largerPackages = new Set(['korut-savikaksikko', 'kahvi-retkikunta', 'korut-korupaja-duo',
-      'korut-korukolmikko', 'korut-liekkipari']
+      'korut-korukolmikko', 'korut-liekkipari', 'puutarha-maljakko', 'ruoka-pimeassa']
       .filter(id => {
         const item = ideasById.get(id);
         return item && !item.unavailableSince && (!type || item.types.includes(type)) &&
@@ -1098,6 +1113,8 @@
       return card && matchesBudget(card, {budget, budgetMode});
     });
     const matches = idea =>
+      (idea.id !== 'puutarha-bloom' || !largerPackages.has('puutarha-maljakko')) &&
+      (idea.id !== 'ruoka-pimeaturku' || !largerPackages.has('ruoka-pimeassa')) &&
       (idea.id !== 'korut-savikoru' || !largerPackages.has('korut-savikaksikko')) &&
       (idea.id !== 'kahvi-luoto' || !largerPackages.has('kahvi-retkikunta')) &&
       (idea.id !== 'korut-liekki' || !largerPackages.has('korut-liekkipari')) &&
@@ -1123,7 +1140,12 @@
     // A curated recipient match takes precedence over having a shop link.
     const rank = idea => (recipient === 'lapsi' && isChildPick(idea) ? 12 : 0)
       + (picks.includes(idea) ? 6 : 0) + (idea.link ? 2 : 0) + (idea.quote ? 1 : 0);
-    const ranked = ideas => ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
+    const ranked = ideas => {
+      const results = ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
+      // The older two-month SLURP offer uses legacy recipient rules.
+      return results.some(item => item.id === 'kahvi-lisa-5')
+        ? results.filter(item => item.id !== 'kahvi-paahtimot') : results;
+    };
     const theme = themedIdeas[interest];
     if (theme) {
       const rankedTheme = ranked(theme);

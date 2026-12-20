@@ -234,7 +234,7 @@ const tradeGiftOffers = (() => {
       text: "Kasvien kasvattajalle, jolla on jo ikkunalauta täynnä pistokkaita. Paketissa on kärpäsloukun ja tötterölehden siemeniä, pienet ruukut ja nimikyltit ensimmäisille taimille.",
       note: "Anna talvella paketin mukana lupaus kevään kylvöpäivästä. Itäminen vaatii valoa ja kärsivällisyyttä.",
       url: "https://www.mulletoi.com/product/29411/lihansyojakasvin-kasvatuspaketti",
-      price: 19.9
+      price: 24.9
     },
     {
       key: "roihu",

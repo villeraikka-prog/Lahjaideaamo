@@ -46,7 +46,7 @@ function loadFinder(script = source) {
 }
 const baseline = loadFinder([offersSource, appSource].join('\n'));
 const {ideaPools, nearbyOptions, themedIdeas, budgetLabels, recipientLabels, ideasById, matchesBudget,
-  merchantKey, diverseFirst, discoveryOrder, surpriseChoices, openingIdeas} = loadFinder();
+  merchantKey, diverseFirst, discoveryOrder, surpriseChoices, openingIdeas, cardMedia} = loadFinder();
 const establishedIdeas = [...ideasById.values()].filter(idea => !Object.hasOwn(newOffers, idea.id));
 const recipients = ['', ...Object.keys(recipientLabels)];
 const budgets = Object.keys(budgetLabels).map(Number);
@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '4e31f253cf4805e8042f8ce806ee7483e5cc7746a165154227516014694eb0b6');
+    'a429912caba0baafae39fb269685592aeff96bd82110ca0592276c19b5912ac7');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1572,7 +1572,10 @@ test('electronic cards choose one eligible denomination per shop, including stri
   const values = {
     'lautapelit-mulletoi': [30,50,100,150,200,300],
     'vaatteet-spreadshirt': [15,25,50,100],
-    'kirjat-lukuposti': [100,150],
+    'kirjat-lukuposti': [50,100,150],
+    'puutarha-karpaskukka': [30], 'puutarha-lehtitukku': [25,50,100],
+    'lemmikit-spreadshirt': [15,25,50], 'ruoka-kokkaus': [30,50],
+    'koti-juustohiiret': [50], 'askartelu-astronautti': [50],
     'askartelu-numerot': [25,50,100],
     'ruoka-kokkiman': [200],
     'kauneus-twistbe': [10,20,30,40,50,70,100,150,200,300],
@@ -1696,7 +1699,8 @@ test('garden gifts under 20 euros display just one grow kit and preserve the alt
     assert.ok(first.filter(x=>giftQuality[x.id].family === 'grow-kit').length <= 1);
     if (!recipient) {
       assert.ok(first.some(x=>x.budgetCeiling === 20));
-      assert.ok(targeted.some(x=>x.id === 'puutarha-lihansyoja'));
+      assert.ok(!targeted.some(x=>x.id === 'puutarha-lihansyoja'));
+      assert.equal(ideasById.get('puutarha-lihansyoja').budgetCeiling, 24.9);
       assert.ok(targeted.some(x=>x.id === 'puutarha-bonsai'));
     }
   }
@@ -1750,4 +1754,35 @@ test('all 714 same-day bands have a main result and former gaps have a tracked e
   }
   assert.equal(total,714);
   assert.equal(prior.size,17);
+});
+
+test('Today fills specific bands with distinct, tracked gifts and respects delivery and age', () => {
+  for (const [interest, budget, expected] of [
+    ['pelaaminen', 35, 'pelaaminen-laser'], ['kirjat', 35, 'kirjat-nextory'],
+    ['kahvi', 35, 'kahvi-paahtimot'], ['puutarha', 75, 'puutarha-lehtitukku-50'],
+    ['ruoka', 75, 'ruoka-kokkaus-50'], ['korut', 150, 'korut-puusormus'],
+    ['kalastus', 300, 'kalastus-rovaniemi']
+  ]) {
+    const filters = {interest, recipient: '', today: true, budgetMode: 'band', budget};
+    const first = openingIdeas(ideaPools(filters).targeted, 3, true, true, false, true);
+    assert.equal(first.length, 3, interest);
+    const item = first.find(x => x.id === expected);
+    assert.ok(item?.mode === 'Sähköinen' && item.link.checked && item.link.sponsored, expected);
+    assert.equal(new Set(first.map(x => cardMedia(x, false).source)).size, 3);
+    assert.equal(new Set(first.map(x => giftQuality[x.id].concept)).size, 3);
+    assert.ok(first.every(x => matchesBudget(x, filters)));
+  }
+  for (const recipient of ['lapsi', 'teini']) {
+    const {targeted} = ideaPools({interest:'pelaaminen', recipient, today:true, budget:35});
+    assert.ok(!targeted.some(x => x.id === 'pelaaminen-bario'));
+    assert.ok(targeted.some(x => x.id === 'pelaaminen-laser'));
+  }
+  for (const [interest, small, large] of [
+    ['kahvi','kahvi-paahtimot','kahvi-lisa-5'],
+    ['puutarha','puutarha-bloom','puutarha-maljakko']
+  ]) {
+    const {targeted} = ideaPools({interest, budgetMode:'max', budget:75, today:true});
+    assert.ok(targeted.some(x => x.id === large));
+    assert.ok(!targeted.some(x => x.id === small));
+  }
 });
