@@ -210,4 +210,8 @@ if (cloudflare) {
   }
 }
 await writeEventCatalog(root, shopPages);
+if (cloudflare) {
+  const {checkRelease} = await import('./release-check.mjs');
+  await checkRelease();
+}
 console.log('Built ' + generated.size + ' blog pages and the existing Lahjaideaamo site.');

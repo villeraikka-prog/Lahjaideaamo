@@ -38,3 +38,6 @@ These rules apply to the nested Lahjaideaamo site, not the other site in this re
 ## Release
 
 Production uses **Cloudflare Workers Builds: lahjaideaamo**. The repository's other Cloudflare Pages project and legacy Vercel integration are not this site's production deployment.
+
+- Publish Lahjaideaamo through the GitHub repository villeraikka-prog/Lahjaideaamo, branch main, Worker root lahjaideaamo. Start with a clean checkout of the latest GitHub main. A local folder named origin or master can be stale. Use a normal fast-forward push only, never a forced push, direct production Wrangler deploy or a build from a historical copy. This also applies to the offers automation.
+- Before pushing, run npm test, npm run build -- --cloudflare and node scripts/release-check.mjs from lahjaideaamo. The Cloudflare deploy command also requires the production comparison. Do not bypass it. Review intentional route retirements with redirects and keep saved idea IDs readable. Check the deployed commit, live sitemap, guide links and finder after publication.

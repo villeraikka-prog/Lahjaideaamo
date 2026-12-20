@@ -11,6 +11,14 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "musiikki-karaoke": { score: 5, family: "karaoke-system", concept: "home-karaoke-set" },
+  "kahvi-leikkikahvila": { score: 5, family: "pretend-cafe", concept: "pretend-cafe" },
+  "liikunta-zlamball": { score: 5, family: "trampoline-ball", concept: "trampoline-ball" },
+  "kirjat-kirjavalo": { score: 5, family: "folding-book-light", concept: "folding-book-light" },
+  "koti-auringonlasku": { score: 5, family: "sunset-projector", concept: "sunset-projector" },
+  "kahvi-arvostelu": { score: 5, family: "personal-review", concept: "personal-review" },
+  "koti-fungo": { score: 4, family: "portable-table-light", concept: "portable-table-light" },
+  "kahvi-piirrosmuki": { score: 5, family: "child-drawing", concept: "child-drawing" },
   // yleinen
   "yleinen-0-0": { score: 4, family: "personal-letter", concept: "personal-letter" },
   "yleinen-0-1": { score: 3, family: "picnic-outing", concept: "picnic-outing" },
@@ -54,7 +62,7 @@ const giftQualityMap = {
   "yleinen-4-7": { score: 5, family: "festival-break", concept: "festival-break" },
 
   // retkeily
-  "retkeily-0": { score: 3, family: "picnic-outing", concept: "picnic-outing" },
+  "retkeily-0": { score: 4, family: "personal-snack-box", concept: "trail-snack-tasting" },
   "retkeily-1": { score: 3, family: "picnic-outing", concept: "picnic-outing" },
   "retkeily-2": { score: 4, family: "camp-chair", concept: "retkeily-2" },
   "retkeily-3": { score: 5, family: "camping-cup-kit", concept: "retkeily-3" },

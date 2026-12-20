@@ -26,7 +26,7 @@
   const priceFormat = new Intl.NumberFormat('fi-FI', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const catalog = {
     retkeily: {audience:'retkeilijälle', items:[
-      ['Retkieväsrasia kotona', 'Pakkaa eväsrasiaan voileivät, pieni herkku ja kartta seuraavalle retkelle.', ["itse"], 'Valitse eväitä, jotka kestävät repussa retken ajan.'],
+      ['Retkieväiden sokkomaistelu', 'Piilota eväsrasiaan kolme erilaista kuivattua hedelmää. Maistakaa silmät kiinni ja valitkaa seuraavan vaelluksen voittaja.', ["itse"], 'Valitse eväitä, jotka kestävät repussa retken ajan.'],
       ['Lähiretki ja termarikahvit', 'Tutki kartalta lähiseudun polku, jolla ette ole käyneet. Ota mukaan termari ja suklaata.', ["elamys"], 'Talvella lyhytkin lenkki voi olla liukas ja hidas.'],
       ['Retkipyyhe tai istuinalusta', 'Jos retkikaverisi pulahtaa joka järveen, ohut pyyhe kulkee repussa. Pitkistä evästauoista nauttivalle valitsisin taittuvan istuinalustan.', ["esine"], 'Kurkaa ensin, löytyykö sama varuste jo repusta.'],
       ['Kuksa ja makkaratikku', 'Puukuppi ja kokoon taittuva tikku sopivat tutulle nuotiokaverille. Ehdota kortissa retkipäivää.', ["esine"], 'Kuksa pestään käsin ja kuivataan ilmavasti.'],
@@ -425,7 +425,7 @@
   // Extra ideas use the budget slots of the original catalog. A category can fill only the slots it needs.
   const extraCatalog = {
     retkeily: [
-      ['Retkikartta, johon on merkitty tauot', 'Tulosta kartta ja ympyröi laavu, lyhyt reitti ja paikka, jossa tarjoat kahvit.', ["itse"], 'Reitin pitää sopia sen kauden oloihin, jolloin olette menossa.', 'Kutsu tänään'],
+      ['Oma aarrekartta', 'Piirrä lähimetsän karttaan kolme rastia. Kirjoita jokaiseen vihje, jonka avulla saaja löytää seuraavan. Viimeisellä odottaa kirje sinulta.', ["itse"], 'Reitin pitää sopia sen kauden oloihin, jolloin olette menossa.', 'Kutsu tänään'],
       ['Rakkolaastarit retkireppuun', 'Kokoa pieni laastaripussi varpaille ja kantapäille, jos saaja tekee pitkiä päiväretkiä.', ["esine"], 'Varmista, onko repussa jo ensiapupussi vaihtolaastareineen.', 'Nouto, jos saatavilla'],
       ['Vedenpitävä karttatasku', 'Paperikartan voi taittaa taskuun niin, että päivän reitti näkyy molemmin puolin.', ["esine"], 'Mittaa kartta taitettuna ja tarkista sulkimen tiiviys.', 'Nouto, jos saatavilla'],
       ['Kuivapussi vaihtovaatteille', 'Päiväretkelle riittää tilaa kuiville sukille ja paidalle. Pidemmälle reissulle voi valita suuremman pussin.', ["esine"], 'Liian iso pussi vie pienessä repussa turhaan tilaa.'],
@@ -998,15 +998,18 @@
     kauneus: ['vaatteet', 'korut'], lautapelit: ['pelaaminen'], koti: ['askartelu', 'ruoka'],
     lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
   };
-  const adultPicks = new Set(['retkeily-lintukiikarit', 'liikunta-suppilauta', 'kahvi-espressobaari', 'vaatteet-saunatakki', 'lemmikit-kissapuu', 'korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
+  const adultPicks = new Set(['liikunta-suppilauta', 'kahvi-espressobaari', 'vaatteet-saunatakki', 'lemmikit-kissapuu', 'korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
   const childPicks = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'liikunta-puistokiekko', 'pelaaminen-minecraftjuliste', 'kalastus-itaranta', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'pelaaminen-aksolotli', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
-  const olderPicks = new Set(['korut-sormus', 'kauneus-peilipoyta', 'ruoka-farkkuessu', 'lautapelit-koronapeli', 'elamykset-retkihuopa', 'vaatteet-mangapinssit', 'puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
+  const olderPicks = new Set(['retkeily-lintukiikarit', 'korut-sormus', 'kauneus-peilipoyta', 'ruoka-farkkuessu', 'lautapelit-koronapeli', 'elamykset-retkihuopa', 'vaatteet-mangapinssit', 'puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
   const forChildren = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
   const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
-  const unsuitableForChildren = new Set(['askartelu-clover', 'askartelu-lisa-2', 'lautapelit-miniatyyrit', 'koti-1', 'retkeily-2', 'kauneus-0', 'kahvi-1']);
+  const unsuitableForChildren = new Set([
+    'kahvi-mutteripannu', 'kahvi-2', 'kahvi-4', 'kahvi-6', 'kahvi-keramiikka', 'kahvi-lisa-4', 'kahvi-lisa-6',
+    'kahvi-lisa-2', 'kahvi-lisa-3', 'kahvi-lisa-5', 'kahvi-lisa-7', 'kahvi-7', 'kahvi-iltapaivatee', 'kahvi-5',
+    'askartelu-clover', 'askartelu-lisa-2', 'lautapelit-miniatyyrit', 'koti-1', 'retkeily-2', 'kauneus-0', 'kahvi-1']);
   // Keep similar gifts available further down the list.
   const giftFamilies = new Map([
     ['pelaaminen-0', 'peli-ilta'], ['pelaaminen-lisa-0', 'peli-ilta'],
@@ -1399,6 +1402,7 @@
   // Keep the closest price first. Prefer different gifts within the same
   // price range, then relax the presentation preferences before losing results.
   const overlappingIdeas = new Map([
+    ['musiikki-valco', 'musiikki-6'], ['koti-auringonlasku', 'koti-tahtitaivas'],
     ['lautapelit-7', 'lautapelit-lisa-7'], ['kalastus-2', 'kalastus-ahven'],
     ['lemmikit-kiipeilypuu', 'lemmikit-kissapuu'], ['liikunta-3', 'liikunta-boulderointi'],
     ['ruoka-lisa-4', 'yleinen-2-6'], ['kauneus-6', 'kauneus-kampaus']
@@ -1429,7 +1433,7 @@
         }
         if (first.some(item => conceptKey(item) === conceptKey(idea)) || (target && targets.has(target))) continue;
         if (pass < 3 && families.has(family)) continue;
-        if (pass < 2 && image && images.has(image)) continue;
+        if (image && images.has(image)) continue;
         if (!pass && discovery && topics.has(topic)) continue;
         first.push(idea);
         families.add(family);

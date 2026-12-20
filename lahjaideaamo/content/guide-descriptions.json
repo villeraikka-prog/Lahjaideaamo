@@ -1,8 +1,8 @@
 {
   "lahja-leipojalle": {
-    "ruoka-myy": "Kun pullat ovat uunissa, Pikku Myy ottaa ajan. Pakkaa tunnin ajastin leipurin omalla ohjeella tehtyjen korvapuustien kanssa.",
+    "ruoka-myy": "Jälkitoimituksessa. Tarkista toimitusaika. Kun pullat ovat uunissa, Pikku Myy ottaa ajan. Pakkaa tunnin ajastin leipurin omalla ohjeella tehtyjen korvapuustien kanssa.",
     "ruoka-nimiesiliina": "Onko perheessä joku, jonka korvapuusteja tilataan joka juhlaan? Kirjauta mustaan esiliinaan hänen kotileipomonsa nimi.",
-    "ruoka-kakkuvuoka": "Anna vuoka ensimmäinen kakku valmiiksi leivottuna. Slice-vuoan uurteita pitkin sitruunakuorrute valuu kauniisti. Halkaisija on 24 cm."
+    "ruoka-kakkuvuoka": "Jälkitoimituksessa. Tarkista toimitusaika. Anna vuoka ja siinä leipomasi sitruunakakku. Slice-vuoan uurteita pitkin sitruunakuorrute valuu kauniisti. Halkaisija on 24 cm."
   },
   "kuvalahjat": {
     "lemmikit-3": "Valitse lähikuva, jossa lemmikillä on se tuttu kerjäävä katse. Valkoiseen 325 ml:n mukiin mahtuu myös lyhyt teksti. Tarjoushinta, normaalisti 12,99 €.",
@@ -259,6 +259,7 @@
     "korut-perhoskaulakoru": "Onko violetti hänen värinsä? Tarkista hopeaketjun pituus."
   },
   "lahja-urheilijalle": {
+    "liikunta-zlamball": "Jaa treeniporukka kahteen joukkueeseen. Saatte koskea palloon kolmesti ennen kuin se pitää pompauttaa verkosta vastustajalle.",
     "urheiluhieronta": "Jos treenikaveri on toivonut hierontaa, tästä saa 50 minuutin ajan Helsinkiin. Hän voi sovittaa käynnin omaan harjoituskalenteriinsa."
   },
   "lahja-vanhemmille": {
@@ -276,6 +277,7 @@
     "askartelu-paintparty": "Osta ystävälle kahden tunnin maalausilta hänen kotikaupungistaan. Ohjaus ja tarvikkeet kuuluvat hintaan. Tarkista päivä ja varaa itsellesi oma lippu, jos lähdet mukaan."
   },
   "lukijalle": {
+    "kirjat-kirjavalo": "Tämän kirjan voi jättää yöksi auki. Haitariksi taitetut sivut hohtavat lämpimästi, ja kansien väliin voi piilottaa kirjasuosituksen.",
     "antikvaari": "Puuttuuko sarjasta juuri se kolmas osa? Sähköpostiin tulevalla lahjakortilla lukija voi ostaa sen itse, kun sopiva painos löytyy.",
     "kirjat-5": "Jos Potterit ovat hyllyssä lukujärjestyksessä, Dobby voi ottaa paikan viimeisen osan vierestä ja pitää kirjat pystyssä.",
     "kirjat-pakohuonekirja": "Dekkareiden lukijalle tilaisuus laatia arvoitukset itse. Katleena Kortesuon kirja opastaa oman pakohuoneen rakentamisessa. Tämä kappale on käytetty."

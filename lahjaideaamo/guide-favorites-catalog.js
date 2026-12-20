@@ -82,6 +82,258 @@ const guideFavoriteIdeas = [
       "checkedOn": "10.12.2026",
       "sourceSKU": "3271714"
     }
+  },
+  {
+    "id": "guide-pick-kuvapalapeli",
+    "title": "Palapeli omasta valokuvasta",
+    "text": "Valitse kuva yhteisestä reissusta tai juhlapäivästä. 120 palan palapelin mukana tulee painettu mallikuva yhteistä kokoamishetkeä varten.",
+    "image": "/tuote-partyking-oma-kuva-palapeli.jpg",
+    "imageAlt": "Esimerkki omasta valokuvasta tehdystä palapelistä",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "19,90 €",
+    "maxPrice": 19.9,
+    "link": {
+      "url": "https://ion.partyking.fi/t/t?a=1954025329&as=2135692721&t=2&tk=1&epi=suosikit&epi2=kuvapalapeli&url=www.partyking.fi%2Fsuunnittele-oma-palapeli-81304.html",
+      "label": "Katso lahja – Partyking",
+      "shop": "Partyking",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-retropaidat",
+    "title": "Retropaita lempijoukkueelta",
+    "text": "Poimi seuran paita kaudelta, josta saaja puhuu vieläkin. Linkki vie paitavalikoimaan. Tarkista koko ja mallin toimitusaika.",
+    "image": "/opas-kuvitus-retropaita.webp",
+    "imageAlt": "Viininpunainen ja vaalea raidallinen retrojalkapallopaita",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "esine"
+    ],
+    "price": "Tarkista hinta kaupasta",
+    "link": {
+      "url": "https://www.awin1.com/cread.php?awinmid=126139&awinaffid=3170904&clickref=lahja-jalkapallofanille&ued=https%3A%2F%2Ffansjerseyhub1.com%2Fcollections%2Fretro-jerseys",
+      "label": "Selaa retropaitoja – FansJerseyHub",
+      "shop": "FansJerseyHub",
+      "sponsored": true,
+      "matchType": "category"
+    }
+  },
+  {
+    "id": "guide-pick-antikvaari",
+    "title": "Antikvaarin sähköinen lahjakortti",
+    "text": "Lukijalle, joka etsii vanhaa suosikkiaan tai puuttuvaa osaa kirjasarjasta. Lahjakortti lähetetään saajan sähköpostiin.",
+    "image": "/kortti-kirjat-small.webp",
+    "imageAlt": "Kirjoja kotona lukupöydällä",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "kortti"
+    ],
+    "price": "alkaen 10 €",
+    "link": {
+      "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti",
+      "label": "Katso lahja – Antikvaari",
+      "shop": "Antikvaari",
+      "sponsored": true,
+      "matchType": "service"
+    }
+  },
+  {
+    "id": "guide-pick-naturelle-lahjakortti",
+    "title": "Naturellen digitaalinen lahjakortti",
+    "text": "Anna ihonhoidosta pitävän poimia kaupasta omat suosikkinsa. Saat koodin tilausvahvistuksen mukana sähköpostiisi.",
+    "image": "/kortti-voide.webp",
+    "imageAlt": "Pullo ihonhoitotuotetta ja pyyhkeitä",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "kortti"
+    ],
+    "price": "alkaen 20 €",
+    "link": {
+      "url": "https://c.trackmytarget.com/?a=mribw2&i=ig5rnu&r=https%3A%2F%2Fnaturelle.fi%2Fproducts%2Fdigitaalinen-lahjakortti-verkkokauppaan",
+      "label": "Katso lahja – Naturelle",
+      "shop": "Naturelle",
+      "sponsored": true,
+      "matchType": "service"
+    }
+  },
+  {
+    "id": "guide-pick-scandic-lahjakortti",
+    "title": "Scandicin hotellilahjakortti",
+    "text": "Lahjakortti sopii osaksi hotelliyön budjettia. Jos kortti käytetään Suomessa, osta se Suomen lahjakorttikaupasta. Voit tilata PDF:n omaan tai saajan sähköpostiin.",
+    "image": "/artikkeli-kirjekuori-720.webp",
+    "imageAlt": "Kirjekuori valmiina lahjatervehdykseen",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "kortti"
+    ],
+    "price": "Tarkista hinta kaupasta",
+    "link": {
+      "url": "https://www.awin1.com/cread.php?awinmid=21885&awinaffid=3170904&ued=https%3A%2F%2Fwww.scandichotels.com%2Ffi%2Ftarjoukset%2Flahjakortti",
+      "label": "Katso hotellilahjakortit – Scandic",
+      "shop": "Scandic",
+      "sponsored": true,
+      "matchType": "service"
+    }
+  },
+  {
+    "id": "guide-pick-kakkulapio",
+    "title": "Kakkulapio ja -veitsi kaiverruksella",
+    "text": "Kaiverruta lapioon ja veitseen parin nimet tai hääpäivä. Samaa settiä voi käyttää vielä vuosipäiväkakkuun. Kaiverrus sisältyy hintaan.",
+    "image": "/opas-younameit-kakkulapiosetti.png",
+    "imageAlt": "Kaiverrettu kakkulapio ja kakkuveitsi",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "44,90 €",
+    "maxPrice": 44.9,
+    "link": {
+      "url": "https://do.younameit.fi/t/t?a=2057860459&as=2135692721&t=2&tk=1&epi=suosikit&epi2=kakkulapio&url=younameit.fi%2Ftuote%2Fkakkulapiosetti-kaiverruksella",
+      "label": "Katso lahja – You Name It",
+      "shop": "You Name It",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-floristin-kimppu",
+    "title": "Floristin kokoama kimppu",
+    "text": "Kerro, kenelle ja mihin juhlaan kimppu tulee. Paikallinen floristi sitoo kimpun kukista, joita hänellä on sillä hetkellä.",
+    "image": "/tuote-interflora-sesonkikimppu.webp",
+    "imageAlt": "Floristin avoimen kukkatuotteen esimerkkikimppu",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "esine"
+    ],
+    "price": "Tarkista hinta kaupasta",
+    "link": {
+      "url": "https://in.interflora.fi/t/t?a=1099905546&as=2135692721&t=2&tk=1&epi=suosikit&epi2=floristin-kimppu&url=https%3A%2F%2Fshop.interflora.fi%2Ffi%2Ffi%2Fproduct%2F252",
+      "label": "Katso floristin kukkatuote – Interflora",
+      "shop": "Interflora",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-clover-merkit",
+    "title": "Cloverin avattavat silmukkamerkit",
+    "text": "Neulojalle, joka tekee töitä eri vahvuisilla langoilla. Avattavan merkin voi kiinnittää suoraan silmukkaan.",
+    "image": "/kortti-silmukat.webp",
+    "imageAlt": "Avattavia silmukkamerkkejä neuletyön vieressä",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "esine"
+    ],
+    "price": "Tarkista hinta kaupasta",
+    "link": {
+      "url": "https://www.amazon.de/gp/product/B01N32JYNT?tag=villeraikka-21&creatorsDisableRedirect=true",
+      "label": "Katso lahja – Amazon.de",
+      "shop": "Amazon.de",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-pehmopupu",
+    "title": "Teddykompaniet-pupu lapsen nimellä",
+    "text": "Henkilökohtainen muisto nimiäisiin. 30 cm:n pupuun kirjailtu nimi sisältyy hintaan. Varmista kirjoitusasu vanhemmilta.",
+    "image": "/opas-younameit-pehmopupu.png",
+    "imageAlt": "Lapsen nimellä brodeerattu Teddykompaniet-pehmopupu",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "44,90 €",
+    "maxPrice": 44.9,
+    "link": {
+      "url": "https://do.younameit.fi/t/t?a=2057860459&as=2135692721&t=2&tk=1&epi=suosikit&epi2=pehmopupu&url=younameit.fi%2Ftuote%2Fpehmolelu-nimella-pupu",
+      "label": "Katso lahja – You Name It",
+      "shop": "You Name It",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-vauvan-haalari",
+    "title": "Lindexin merinovillahaalari vauvalle",
+    "text": "Pehmeä sataprosenttinen merinovillahaalari tulevaan vuodenaikaan. Kysy vanhemmilta mieluinen koko ja väri.",
+    "image": "/opas-lindex-merinohaalari-8582898.webp",
+    "imageAlt": "Lindexin vaaleanpunainen merinovillahaalari",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "39,99 €",
+    "maxPrice": 39.99,
+    "link": {
+      "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&epi=suosikit&epi2=vauvan-haalari&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F8582898-7351-pinkki-haalariasu-merinovillaa",
+      "label": "Katso lahja – Lindex",
+      "shop": "Lindex",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-kukkalahetys-valikoima",
+    "title": "Itse valittu kukkalähetys",
+    "text": "Valitse syntymäpäivään värikäs kimppu tai osanottoon hillitty kukkatervehdys. Tarkista vastaanottajan osoite ennen tilausta.",
+    "image": "/opas-kukat-lahjaksi.webp",
+    "imageAlt": "Vaalea ruusuista ja valkoisista kukista sidottu kimppu",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "esine"
+    ],
+    "price": "Tarkista hinta kaupasta",
+    "link": {
+      "url": "https://in.interflora.fi/t/t?a=1099905546&as=2135692721&t=2&tk=1&epi=suosikit&epi2=kukkalahetys-valikoima",
+      "label": "Selaa kukkalähetyksiä – Interflora",
+      "shop": "Interflora",
+      "sponsored": true,
+      "matchType": "category"
+    }
+  },
+  {
+    "id": "guide-pick-ecooking-kalenteri",
+    "title": "Ecooking Advent Calendar 2026",
+    "text": "Neljä hajusteetonta täysikokoista tuotetta kasvoille ja vartalolle. Sopii sille, joka käyttää mieluummin muutaman purkin loppuun.",
+    "image": "/kalenteri-ecooking.webp",
+    "imageAlt": "Ecookingin punainen neljän luukun kalenteri",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "80,90 €",
+    "maxPrice": 80.9,
+    "link": {
+      "url": "https://go.kicks.fi/t/t?a=1204771835&as=2135692721&t=2&tk=1&epi=suosikit&epi2=ecooking-kalenteri&url=https%3A%2F%2Fwww.kicks.fi%2Fecooking-advent-calendar",
+      "label": "Katso lahja – KICKS",
+      "shop": "KICKS",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-nivea-men-kalenteri",
+    "title": "Nivea Men -joulukalenteri",
+    "text": "Kalenterin 24 luukusta paljastuu muun muassa kasvo- ja huulivoiteita. Sopii sille, jonka kylppärissä Niveaa on jo valmiiksi. Katso hinta ja saatavuus kaupasta.",
+    "image": "/opas-kuvitus-kalenteri.webp",
+    "imageAlt": "Tummansininen luukullinen joulukalenteri ja ihonhoitotuotteita",
+    "imageCaption": "Kuvituskuva",
+    "types": [
+      "esine"
+    ],
+    "price": "Tarkista hinta kaupasta",
+    "link": {
+      "url": "https://track.adtraction.com/t/t?a=1875158454&as=2135692721&t=2&tk=1&epi=suosikit&epi2=nivea-men-kalenteri&url=https%3A%2F%2Fwww.proshop.fi%2FJoulukalenterit%2FNivea-Men-Advent-Calendar%2F3504272",
+      "label": "Katso lahja – Proshop",
+      "shop": "Proshop",
+      "sponsored": true,
+      "matchType": "exact"
+    }
   }
 ];
 if (typeof window !== 'undefined') window.GUIDE_FAVORITE_IDEAS = guideFavoriteIdeas;
