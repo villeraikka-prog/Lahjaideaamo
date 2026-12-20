@@ -68,7 +68,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'e9a697c5d3c49f3c7a7b83566267f76d42f9c93b286e5443e559171176f0798a');
+    'c785ad04599504fd493c529e3f43120f05b7ea7b4e34204bfa345f0a18de7cab');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1716,7 +1716,7 @@ test('all 714 same-day bands have a main result and former gaps have a tracked e
     ['koti/lapsi/150', 'koti-finlayson-150'],
     ['ruoka/lapsi/300', 'ruoka-kokkiman-200'],
     ['kahvi/lapsi/300', 'kahvi-retkikunta'],
-    ['vaatteet/lapsi/300', 'musiikki-emp-200'],
+    ['vaatteet/lapsi/300', 'vaatteet-tekstiilimaalaus'],
     ['lemmikit/lapsi/300', 'lemmikit-alpakat'],
     ['lemmikit/teini/300', 'lemmikit-alpakat']
   ]);
@@ -1724,10 +1724,24 @@ test('all 714 same-day bands have a main result and former gaps have a tracked e
   for (const interest of Object.keys(themedIdeas)) for (const recipient of recipients) for (const budget of budgets) {
     const {targeted} = ideaPools({interest,recipient,budget,budgetMode:'band',today:true});
     const key = [interest,recipient,budget].join('/');
-    const first = openingIdeas(targeted,3,true);
+    const first = openingIdeas(targeted,3,true,true,false,true);
     assert.ok(first.length,key);
     total++;
     if (!prior.has(key)) continue;
+    assert.equal(first.length,3,key);
+    assert.equal(new Set(first.map(x => x.image)).size,3,key);
+    assert.equal(new Set(first.map(x => giftQuality[x.id].concept)).size,3,key);
+    assert.equal(new Set(first.map(x => catalogueOffers[x.id].sourceUrl)).size,3,key);
+    for (const gift of first) {
+      assert.ok(gift.image && gift.link?.sponsored && gift.link.checked && gift.mode === 'Sähköinen',gift.id);
+      assert.ok(matchesBudget(gift,{budget,budgetMode:'band'}),gift.id);
+    }
+    if (new Set(first.map(merchantKey)).size === 1) {
+      assert.equal(new Set(first.map(x => x.operator).filter(Boolean)).size,3,key);
+      assert.equal(openingIdeas(targeted,3,true).length,2,key);
+      const duplicate = {...first[2],operator:first[0].operator};
+      assert.equal(openingIdeas([...first.slice(0,2),duplicate],3,true,true,false,true).length,2,key);
+    }
     const item = first.find(x=>x.id === prior.get(key));
     assert.ok(item?.image && item.link?.sponsored && item.link.checked && item.mode === 'Sähköinen',key);
     assert.ok(matchesBudget(item,{budget,budgetMode:'band'}),key);

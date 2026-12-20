@@ -831,6 +831,9 @@
       }
     }
     if (addToFinder) {
+      if (offer.shop === 'Elämyslahjat' && offer.operator && idea.mode === 'Sähköinen') {
+        idea.operator = offer.operator;
+      }
       if (offer.cardId && idea.mode === 'Sähköinen') {
         idea.cardId = offer.cardId;
         idea.deliveryLabel = offer.deliveryLabel;
@@ -1059,6 +1062,8 @@
     // band use the first eligible value instead of inflating the gift.
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
+      // Keep the existing music placement separate from children's clothing picks.
+      if (id === 'musiikki-emp' && interest === 'vaatteet' && recipient === 'lapsi') continue;
       if (!id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
       const eligible = choices.filter(item => (!recipient || item.recipients.includes(recipient)) &&
         matchesBudget(item, {budget, budgetMode}));
@@ -1068,7 +1073,8 @@
     const dogSchool = ['lemmikit-koirakoulu', 'lemmikit-taitoa-tassuihin']
       .map(id => ideasById.get(id)).find(idea => idea && matchesBudget(idea, {budget, budgetMode}));
     // Keep a single package for each activity, even under Show more.
-    const largerPackages = new Set(['korut-savikaksikko', 'kahvi-retkikunta', 'korut-korupaja-duo']
+    const largerPackages = new Set(['korut-savikaksikko', 'kahvi-retkikunta', 'korut-korupaja-duo',
+      'korut-korukolmikko', 'korut-liekkipari']
       .filter(id => {
         const item = ideasById.get(id);
         return item && !item.unavailableSince && (!type || item.types.includes(type)) &&
@@ -1081,7 +1087,9 @@
     const matches = idea =>
       (idea.id !== 'korut-savikoru' || !largerPackages.has('korut-savikaksikko')) &&
       (idea.id !== 'kahvi-luoto' || !largerPackages.has('kahvi-retkikunta')) &&
+      (idea.id !== 'korut-liekki' || !largerPackages.has('korut-liekkipari')) &&
       (idea.id !== 'korut-korupaja' || !largerPackages.has('korut-korupaja-duo')) &&
+      (!largerPackages.has('korut-korukolmikko') || (idea.id !== 'korut-korupaja' && idea.id !== 'korut-korupaja-duo')) &&
       (idea.id !== 'lemmikit-koirakoulu' && idea.id !== 'lemmikit-taitoa-tassuihin' || idea === dogSchool) &&
       (idea.giftFamily !== 'coffee-merchant-gift-card' || idea.budgetCeiling === coffeeValue) &&
       (idea.id !== 'kauneus-kasvomaalaus' || recipient !== 'kumppani') &&
@@ -1435,20 +1443,25 @@
     ['ruoka-lisa-4', 'yleinen-2-6'], ['kauneus-6', 'kauneus-kampaus']
   ]);
   const conceptKey = idea => overlappingIdeas.get(idea.id) || idea.id;
-  function openingIdeas(ordered, limit, today, preferElectronic = true, discovery = false) {
+  function openingIdeas(ordered, limit, today, preferElectronic = true, discovery = false, allowOperators = false) {
     const ready = idea => idea.mode === 'Sähköinen' && idea.quote;
     const pool = today && preferElectronic
       ? [...ordered.filter(ready), ...ordered.filter(i => !ready(i))] : ordered;
     const first = [];
     const families = new Set(), images = new Set(), targets = new Set(), topics = new Set();
     const shops = new Map();
-    for (let pass = 0; pass <= 3 && first.length < limit; pass++) {
+    // Last resort for an exact Today band: three independently run
+    // experiences can share a ticket seller. Never displace a different shop.
+    const lastPass = today && allowOperators ? 4 : 3;
+    for (let pass = 0; pass <= lastPass && first.length < limit; pass++) {
       for (const idea of pool) {
         if (first.length === limit) break;
         if (first.includes(idea)) continue;
         const shop = merchantKey(idea);
         const count = shops.get(shop) || 0;
-        if (shop && count >= 2 && (today || pass < 3)) continue;
+        if (shop && count >= 2 && (today || pass < 3)) {
+          if (pass !== 4 || !idea.operator || new Set([...first, idea].map(x => x.operator).filter(Boolean)).size !== 3) continue;
+        }
         const family = giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
         const image = cardMedia(idea, false).source;
         const topic = idea.id.split('-')[0];
@@ -1928,7 +1941,7 @@
     const closestFirst = ideas => byPrice
       ? [...ideas].sort((a, b) => b.budgetCeiling - a.budgetCeiling) : ideas;
     const orderedTargeted = closestFirst(targeted);
-    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !byPrice);
+    const opening = openingIdeas(orderedTargeted, categoryLimit, today, !byPrice, false, hasCategory && budgetMode === 'band');
     let alternatives;
     if (hasCategory) {
       alternatives = rotateIdeas(closestFirst(surpriseChoices(other, opening, today)), rotation);

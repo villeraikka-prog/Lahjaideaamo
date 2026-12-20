@@ -11,6 +11,18 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "korut-liekki": { score: 5, family: "jewelry-workshop", concept: "korut-liekki" },
+  "korut-liekkipari": { score: 5, family: "jewelry-workshop", concept: "korut-liekki" },
+  "korut-korukolmikko": { score: 4, family: "jewelry-workshop", concept: "korut-korupaja" },
+  "koti-savipari": { score: 5, family: "clay-cups", concept: "clay-cups" },
+  "kahvi-sarvikota": { score: 5, family: "canoe-cafe", concept: "canoe-cafe" },
+  "ruoka-runnihovi": { score: 5, family: "history-dinner", concept: "history-dinner" },
+  "vaatteet-tekstiilimaalaus": { score: 5, family: "denim-workshop", concept: "denim-workshop" },
+  "lemmikit-landella": { score: 5, family: "farm-stay", concept: "farm-stay" },
+  "lemmikit-issikat": { score: 5, family: "iceland-horses", concept: "iceland-horses" },
+  "lemmikit-tallikaverit": { score: 5, family: "pony-care", concept: "pony-care" },
+  "kirjat-satukausi": { score: 5, family: "story-theatre", concept: "story-theatre" },
+  "kirjat-omatarina": { score: 5, family: "guided-writing", concept: "guided-writing" },
   "korut-savikaksikko": { score: 5, family: "jewelry-workshop", concept: "korut-savikoru" },
   "lemmikit-alpakat": { score: 5, family: "alpaca-walk", concept: "alpaca-walk" },
   "kahvi-luoto": { score: 5, family: "island-picnic", concept: "island-picnic" },
