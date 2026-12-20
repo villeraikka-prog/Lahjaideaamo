@@ -609,6 +609,11 @@ const giftQualityMap = {
   "ruoka-pimeaturku": { score: 5, family: "ruoka-pimeaturku", concept: "ruoka-pimeaturku" },
   "liikunta-sukellus": { score: 5, family: "liikunta-sukellus", concept: "liikunta-sukellus" },
   "retkeily-metsakylpy": { score: 5, family: "retkeily-metsakylpy", concept: "retkeily-metsakylpy" },
+  "pelaaminen-flipperi": { score: 5, family: "arcade-visit", concept: "arcade-visit" },
+  "kirjat-lukuretki": { score: 5, family: "kirjat-nextory", concept: "kirjat-nextory" },
+  "elamykset-virtuaalilento": { score: 5, family: "virtual-flight", concept: "virtual-flight" },
+  "liikunta-pikkugolf": { score: 5, family: "mini-golf", concept: "mini-golf" },
+  "retkeily-katrilli": { score: 5, family: "retkeily-katrilli", concept: "retkeily-katrilli" },
 };
 
 const cardOffers = typeof module !== 'undefined' ? require('./idea-affiliate-links.js') :

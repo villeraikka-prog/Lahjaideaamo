@@ -764,9 +764,13 @@ test('all original active ideas remain selectable and results respect the select
   for (const interest of Object.keys(themedIdeas)) for (const budgetMode of ['band', 'max']) {
     for (const budget of budgetMode === 'band' ? budgets : [15,20,35,50,75,100,150,300]) {
       for (const item of ideaPools({interest,budget,budgetMode,today:true}).targeted) {
-        if (item.cardId) selectable.add(item.id);
+        selectable.add(item.id);
       }
     }
+  }
+  // Some small electronic tickets only show up for a child on a same-day search.
+  for (const interest of Object.keys(themedIdeas)) {
+    for (const item of ideaPools({interest,budget:15,recipient:'lapsi',today:true}).targeted) selectable.add(item.id);
   }
   assert.deepEqual([...selectable].sort(), [...ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort());
 });
@@ -1784,5 +1788,43 @@ test('Today fills specific bands with distinct, tracked gifts and respects deliv
     const {targeted} = ideaPools({interest, budgetMode:'max', budget:75, today:true});
     assert.ok(targeted.some(x => x.id === large));
     assert.ok(!targeted.some(x => x.id === small));
+  }
+});
+
+test('small electronic gifts respect the recipient, exact band and tracking', () => {
+  for (const [interest, recipient, id, price] of [
+    ['pelaaminen', 'ystava', 'pelaaminen-flipperi', 12],
+    ['elamykset', 'kumppani', 'elamykset-virtuaalilento', 11.7],
+    ['liikunta', 'lapsi', 'liikunta-pikkugolf', 7],
+    ['retkeily', 'lapsi', 'retkeily-katrilli', 14],
+    ['kalastus', 'teini', 'kirjat-lukuretki', 12.99],
+    ['lautapelit', '', 'kirjat-lukuretki', 12.99]
+  ]) {
+    const filters = {interest, recipient, budget:15, budgetMode:'band', today:true};
+    const pool = ideaPools(filters).targeted;
+    const item = pool.find(x => x.id === id);
+    assert.ok(item, id);
+    assert.equal(item.budgetCeiling, price);
+    assert.equal(item.mode, 'Sähköinen');
+    assert.match(item.deliveryLabel, /sähköpostiin/);
+    const params = new URL(item.link.url).searchParams;
+    assert.equal(params.get('epi'), 'lahjavalitsin');
+    assert.equal(params.get('epi2'), id);
+    assert.equal(cardMedia(item, false).source, '/tuote-' + id + '.webp');
+    if (recipient === 'lapsi') {
+      assert.ok(!ideaPools({...filters,recipient:'ystava'}).targeted.some(x => x.id === id));
+    }
+  }
+});
+
+test('one reading subscription, flight or arcade visit per search even when several packages fit', () => {
+  for (const [interest, small, large] of [
+    ['kirjat','kirjat-lukuretki','kirjat-nextory'],
+    ['elamykset','elamykset-virtuaalilento','elamykset-lisa-4'],
+    ['pelaaminen','pelaaminen-flipperi','pelaaminen-lisa-5']
+  ]) {
+    const ids = ideaPools({interest, budget:100, budgetMode:'max', today:true}).targeted.map(x => x.id);
+    assert.ok(ids.includes(large), large);
+    assert.ok(!ids.includes(small), small);
   }
 });

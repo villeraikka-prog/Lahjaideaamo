@@ -4,6 +4,214 @@
  * Supplies, categories and components retain the original gift and illustration.
  */
 const ideaAffiliateLinks = {
+  "pelaaminen-flipperi": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-flipperi&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpeli-ilta-vanhan-ajan-pelihallissa%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/peli-ilta-vanhan-ajan-pelihallissa/",
+    "price": 12.0,
+    "productTitle": "Peli-ilta vanhan ajan pelihallissa | Tampere",
+    "addToFinder": true,
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "21.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "21.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "titleOverride": "Flipperi-ilta Tampereella",
+    "textOverride": "Montako pistettä saat yhdellä pallolla? Ikuri Arcaden torstai-illassa saa pelata niin paljon kuin ehtii. Yhden hengen lippuun kuuluu myös kahvi, tee tai limu. Suositus yli 4-vuotiaille.",
+    "noteOverride": "Peli-ilta vanhan ajan pelihallissa | Tampere.",
+    "image": "/tuote-pelaaminen-flipperi.webp",
+    "imageAlt": "Ikuri Arcaden valaistut flipperit ja peliautomaatit.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "pelaaminen-flipperi",
+    "operator": "Ikuri Arcade",
+    "minAge": 5
+  },
+  "kirjat-lukuretki": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-lukuretki&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Faanikirja-1kk-30-tuntia-neljalle-profiilille%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/aanikirja-1kk-30-tuntia-neljalle-profiilille/",
+    "price": 12.99,
+    "productTitle": "30 h äänikirjasovelluksen luku- ja kuunteluaikaa - 1 kk | Online",
+    "addToFinder": true,
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "21.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "21.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "titleOverride": "Lukukuukausi ja oma kirjavinkki",
+    "textOverride": "Kirjoita korttiin sen kirjan nimi, jota et itse malttanut laskea käsistäsi. Nextoryssa saa lukea ja kuunnella yhteensä 30 tuntia kuukauden aikana.",
+    "noteOverride": "30 h äänikirjasovelluksen luku- ja kuunteluaikaa - 1 kk | Online.",
+    "image": "/tuote-kirjat-lukuretki.webp",
+    "imageAlt": "Äänikirja puhelimen näytöllä Nextoryn sovelluksessa.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "kirjat-lukuretki",
+    "operator": "Nextory",
+    "alsoIn": [
+      "retkeily",
+      "kalastus",
+      "lemmikit",
+      "puutarha",
+      "lautapelit",
+      "koti",
+      "askartelu",
+      "korut",
+      "ruoka"
+    ]
+  },
+  "elamykset-virtuaalilento": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-virtuaalilento&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvirtuaali-elokuva-elaemys%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/virtuaali-elokuva-elaemys/",
+    "price": 11.7,
+    "productTitle": "Flying Cinema -virtuaalielokuvaelämys | Helsinki",
+    "addToFinder": true,
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "21.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "21.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "titleOverride": "Vartissa Suomen halki",
+    "textOverride": "Katajanokalla Helsingissä pääsee lentämään Suomen yllä liikkuvassa 3D-katsomossa. Lippu yhdelle, ikäraja 5 vuotta. Ei suositella aistiherkille tai matkapahoinvoinnista kärsiville.",
+    "noteOverride": "Flying Cinema -virtuaalielokuvaelämys | Helsinki.",
+    "image": "/tuote-elamykset-virtuaalilento.webp",
+    "imageAlt": "Flying Cineman katsojia 3D-lasit silmillä.",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "elamykset-virtuaalilento",
+    "operator": "Flying Cinema Tour Of Helsinki",
+    "minAge": 5
+  },
+  "liikunta-pikkugolf": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-pikkugolf&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fseikkailupuisto-huippu-minigolf-lapselle%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/seikkailupuisto-huippu-minigolf-lapselle/",
+    "price": 7.0,
+    "productTitle": "Seikkailupuisto Huipun Seikkailuminigolf lapselle | Espoo",
+    "addToFinder": true,
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "21.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "21.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "titleOverride": "Minigolfia vesiesteillä",
+    "textOverride": "Huipun 12 reiän seikkailuminigolfissa Espoossa on myös vesieste. Kesälippu yhdelle alle 12-vuotiaalle sisältää välineet. Alle 5-vuotias pelaa maksutta pelaavan aikuisen kanssa.",
+    "noteOverride": "Seikkailupuisto Huipun Seikkailuminigolf lapselle | Espoo.",
+    "image": "/tuote-liikunta-pikkugolf.webp",
+    "imageAlt": "Lapsi ja minigolfmaila Huipun radalla.",
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "liikunta-pikkugolf",
+    "operator": "Seikkailupuisto Huippu",
+    "minAge": 5
+  },
+  "retkeily-katrilli": {
+    "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-katrilli&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fmaisemaristeily-punkaharjulla-harjumaisemissa-lapselle-savonlinna%2F",
+    "sourceUrl": "https://www.elamyslahjat.fi/lahjat/maisemaristeily-punkaharjulla-harjumaisemissa-lapselle-savonlinna/",
+    "price": 14.0,
+    "productTitle": "Maisemaristeily Punkaharjulla harjumaisemissa lapselle | Savonlinna",
+    "addToFinder": true,
+    "shop": "Elämyslahjat",
+    "programId": "2048058237",
+    "network": "Adtraction",
+    "label": "Katso lahjakortti – Elämyslahjat",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "21.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "service",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://www.elamyslahjat.fi/elahja/",
+      "checkedOn": "21.12.2026"
+    },
+    "imageCaption": "Palvelun kuva",
+    "titleOverride": "Punkaharju laivan kannelta",
+    "textOverride": "Pakatkaa kiikarit mukaan ja laskekaa, montako saarta näette. Lastenlippu 90 minuutin kesäristeilylle M/S Katrillilla. Tarkista lähtöpäivä ja varaa viimeistään edellisenä päivänä. Aikuisen lippu erikseen.",
+    "noteOverride": "Maisemaristeily Punkaharjulla harjumaisemissa lapselle | Savonlinna.",
+    "image": "/tuote-retkeily-katrilli.webp",
+    "imageAlt": "Laiva Punkaharjun järvimaisemassa.",
+    "recipients": [
+      "lapsi"
+    ],
+    "giftFamily": "retkeily-katrilli",
+    "operator": "Blue Lake Cruises"
+  },
   "kirjat-nextory": {
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/aanikirja-1kk-rajatonta-yhdelle/",
     "productTitle": "Rajattomasti äänikirjasovelluksen luku- ja kuunteluaikaa yhdelle - 1 kk | Online",

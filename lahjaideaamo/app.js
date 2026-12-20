@@ -1083,6 +1083,44 @@
   const isChildPick = idea => idea.recipients
     ? idea.preferredRecipients.includes('lapsi') : childPicks.has(idea.id);
 
+  // Keep the normal gift selection stable. Offer these smaller packages
+  // for same-day delivery or an explicit gift card / experience search.
+  const instantPicks = new Set([
+    'pelaaminen-flipperi', 'elamykset-virtuaalilento', 'liikunta-pikkugolf',
+    'kirjat-lukuretki', 'retkeily-katrilli'
+  ]);
+
+  // One subscription and one saved gift ID. Only surface it outside Books
+  // if there is a specific reading suggestion for the search.
+  function readingTip(interest, recipient) {
+    const child = recipient === 'lapsi';
+    switch (interest) {
+      case 'kalastus': return child
+        ? 'Lukekaa Paten kalastuskirja ja sopikaa oma onkiretki. Norjaan asti ei tarvitse lähteä.'
+        : 'Jyri Kuusisalon Ahvenen viemää vie kalaan kaikkina vuodenaikoina. Kirjoita korttiin seuraavan yhteisen reissun lähtöpaikka.';
+      case 'puutarha': return child
+        ? 'Valitkaa Lavatarhuri-kirjasta yksi kasvi ja kylväkää se yhdessä. Kuka muistaa kastella?'
+        : 'Mitä parvekkeella voisi kasvattaa ensi kesänä? Valitkaa Lavatarhuri-kirjasta yksi syötävä kokeilu.';
+      case 'lautapelit': return 'Haasta hänet shakkiin. Mika Karttusen oppaasta Shakki, matti! voi opetella avauksen, jota vastustaja ei osaa odottaa.';
+      case 'lemmikit': return child
+        ? 'Lukekaa yhdessä Kaverimme koira ja laskekaa seuraavalla kävelyllä, montako rotua tunnistatte.'
+        : 'Miksi yksi koira säikkyy ääniä ja toinen ei? Vinkkaa koiraihmiselle Katriina Tiiran kirjaa Koirien käyttäytyminen ja persoonallisuus.';
+      case 'retkeily': return child
+        ? 'Lukekaa Seikkailijan retkikirjaa. Lapsi pakkaa repun. Aikuinen saa tarkistaa eväät.'
+        : 'Jouni Laaksosen Päiväretkeilijän Suomi – Ahvenanmaalta Nurmekseen esittelee sata retkeä. Hän valitsee kohteen, sinä teet eväät.';
+      case 'askartelu': return child
+        ? 'Taitelkaa paperista pingviini ja rapu. Origami for Little Hands on englanniksi, mutta kuvat näyttävät taitokset.'
+        : 'Leikatkaa vanhoista lehdistä paperineliöitä ja kokeilkaa taittelua. Origami 101 opastaa kuvien avulla englanniksi.';
+      case 'korut': return child ? '' : 'Kaivakaa helmet esiin ja tehkää toisillenne rannekorut. Englanninkielinen Bead Jewelry 101 näyttää työvaiheet valokuvin.';
+      case 'koti': return child
+        ? 'Lukekaa Isä, rakennetaan maja! ja tehkää olohuoneeseen oma maja. Sohvatyynyt saavat kerrankin jäädä lattialle.'
+        : 'Siirtäkää nojatuoli ikkunan viereen ja kokeilkaa, syntyisikö siihen lukunurkka. Lisää ideoita löytyy Frida Ramstedtin kirjasta Tyylikäs koti.';
+      case 'ruoka': return child ? 'Leipokaa Ison pahan suden suklaaruudut. Ohje löytyy Mikki Hiiren keittokirjasta. Aikuinen hoitaa uunin.' : '';
+      case 'kirjat': return child ? 'Paten kalastuskirjassa isä ja Pate lähtevät Norjaan. Kuunnelkaa yhdessä, miten hyvin reissu menee putkeen.' : '';
+      default: return '';
+    }
+  }
+
   function ideaPools({interest, budget, budgetMode = 'band', today, type, recipient}) {
     // Only one version of a personalised gift, even when expanding all results.
     const softToy = ideasById.get('koti-felix');
@@ -1112,7 +1150,14 @@
       const card = ideasById.get(price === 20 ? 'kahvi-sahkoinen-kahvikortti' : 'kahvi-kaveri-' + price);
       return card && matchesBudget(card, {budget, budgetMode});
     });
+    const bookSearch = interest === 'kirjat' || interest === 'yllata';
+    const showReadingTip = today && (budget === 15 || (budgetMode === 'max' && budget === 20)) &&
+      Boolean(readingTip(interest, recipient));
     const matches = idea =>
+      (today || type || !instantPicks.has(idea.id)) &&
+      (idea.id !== 'kirjat-lukuretki' || bookSearch || showReadingTip) &&
+      (idea.id !== 'liikunta-pikkugolf' || recipient === 'lapsi') &&
+      (idea.id !== 'retkeily-katrilli' || recipient === 'lapsi') &&
       (idea.id !== 'puutarha-bloom' || !largerPackages.has('puutarha-maljakko')) &&
       (idea.id !== 'ruoka-pimeaturku' || !largerPackages.has('ruoka-pimeassa')) &&
       (idea.id !== 'korut-savikoru' || !largerPackages.has('korut-savikaksikko')) &&
@@ -1142,9 +1187,13 @@
       + (picks.includes(idea) ? 6 : 0) + (idea.link ? 2 : 0) + (idea.quote ? 1 : 0);
     const ranked = ideas => {
       const results = ideas.filter(matches).sort((a, b) => rank(b) - rank(a));
-      // The older two-month SLURP offer uses legacy recipient rules.
-      return results.some(item => item.id === 'kahvi-lisa-5')
-        ? results.filter(item => item.id !== 'kahvi-paahtimot') : results;
+      // Choose the larger package only when it survived the same filters.
+      const ids = new Set(results.map(item => item.id));
+      return results.filter(item =>
+        (item.id !== 'kahvi-paahtimot' || !ids.has('kahvi-lisa-5')) &&
+        (item.id !== 'pelaaminen-flipperi' || !ids.has('pelaaminen-lisa-5')) &&
+        (item.id !== 'elamykset-virtuaalilento' || !ids.has('elamykset-lisa-4')) &&
+        (item.id !== 'kirjat-lukuretki' || !ids.has('kirjat-nextory')));
     };
     const theme = themedIdeas[interest];
     if (theme) {
@@ -2083,6 +2132,20 @@
     const initialCount = firstIdeas.length + Number(hasCategory && Boolean(surprise));
     ideaCount = ideas.length;
     lastSelection = ideas.slice(0, Math.max(initialCount, expandedCount));
+    const tip = readingTip(interest, recipient);
+    if (tip) {
+      const readingTitles = {
+        kalastus: 'Kuukausi kalajuttuja', puutarha: 'Lukukuukausi viherpeukalolle',
+        lautapelit: 'Shakki-ilta ja lukukuukausi', lemmikit: 'Lukukuukausi koiraihmiselle',
+        retkeily: 'Retkilukemista kuukaudeksi', askartelu: 'Origami-ilta ja lukukuukausi',
+        korut: 'Korukirja ja lukukuukausi', ruoka: 'Leivontaa ja lukemista',
+        koti: recipient === 'lapsi' ? 'Lukukuukausi omassa majassa' : 'Lukukuukausi sisustajalle'
+      };
+      lastSelection = lastSelection.map(idea => idea.id !== 'kirjat-lukuretki' ? idea : {
+        ...idea, title: readingTitles[interest] || idea.title,
+        text: tip + ' Nextoryn lahjakortilla saa kuukaudeksi 30 tuntia luku- ja kuunteluaikaa.'
+      });
+    }
     if (!ideaCount) title.textContent = 'Näillä valinnoilla ei löytynyt lahjaa';
     else if (recipient) title.textContent = 'Lahjaideoita ' + recipientLabels[recipient];
     else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita alkuun';
@@ -2097,7 +2160,7 @@
     }
     const restoreShuffleFocus = document.activeElement === shuffleButton;
     grid.innerHTML = lastSelection.map((idea, index) => {
-      const isSurprise = idea === surprise && (giftQuality[idea.id]?.score || 3) >= 3;
+      const isSurprise = idea.id === surprise?.id && (giftQuality[idea.id]?.score || 3) >= 3;
       const media = cardMedia(idea);
       const occasion = idea.mode === 'Sähköinen' ? (idea.deliveryLabel || 'Tarkista sähköinen toimitus') : idea.mode;
       const kind = ideaKind(idea);
