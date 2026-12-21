@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lahjaideaamo.fi/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahjaoppaat/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahjaoppaat/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-lapselle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-7-vuotiaalle/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-10-vuotiaalle/</loc><lastmod>2026-12-16</lastmod></url>
@@ -13,7 +13,7 @@
   <url><loc>https://lahjaideaamo.fi/lahja-tyttoystavalle/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-poikaystavalle/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-vanhemmille/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahja-kalastajalle/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-kalastajalle/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-pilkkijalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-urheilijalle/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-pyorailijalle/</loc><lastmod>2026-12-10</lastmod></url>
@@ -23,13 +23,13 @@
   <url><loc>https://lahjaideaamo.fi/lahja-mokkeilijalle/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/kokkaajalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/musiikinystavalle/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lukijalle/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lukijalle/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/puutarhurille/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-lintuharrastajalle/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/joululahjaideat/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-ihmiselle-jolla-on-kaikkea/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/viime-hetken-lahja/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahja-tanaan/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-tanaan/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/joululahja-alle-20-euroa/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/pikkujoululahja/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/aineeton-joululahja/</loc><lastmod>2026-12-10</lastmod></url>
@@ -76,7 +76,7 @@
   <url><loc>https://lahjaideaamo.fi/lahja-naiselle/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-alle-20-euroa/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/lahja-alle-50-euroa/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://lahjaideaamo.fi/lahja-kahdelle/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/lahja-kahdelle/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/tietosuoja/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/30-vuotislahja/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/40-vuotislahja/</loc><lastmod>2026-12-21</lastmod></url>
@@ -93,4 +93,5 @@
   <url><loc>https://lahjaideaamo.fi/herkkulahja-jouluksi/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/kosmetiikkajoulukalenterit/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://lahjaideaamo.fi/tarjoukset/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://lahjaideaamo.fi/elamyslahjat/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

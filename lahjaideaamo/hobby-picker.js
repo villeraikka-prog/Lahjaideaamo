@@ -15,11 +15,13 @@
     const active = Boolean(topic || limit.value);
     const pool = topic ? topic.dataset.keys.split(' ').map(key => catalog.get(key)) : cards;
     const matches = active ? pool.filter(card => !limit.value || +card.dataset.cents <= Number(limit.value) * 100) : initial;
-    const visible = matches.slice(0, 3);
+    const visible = active && form.hasAttribute('data-show-matches')
+      ? [...matches].sort((a, b) => a.dataset.cents - b.dataset.cents)
+      : matches.slice(0, 3);
     for (const card of cards) card.hidden = !visible.includes(card);
     // Keep reading and keyboard order identical to the editorial order.
     grid.prepend(...visible);
-    grid.dataset.count = String(visible.length);
+    grid.dataset.count = String(Math.min(3, visible.length));
     section.dataset.guidePlacement = active ? 'hobby-picker' : 'quick-picks';
     reset.disabled = !active;
     const count = visible.length === 1 ? 'Yksi ehdotus. ' : visible.length + ' ehdotusta. ';

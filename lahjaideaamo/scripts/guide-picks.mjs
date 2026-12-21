@@ -158,11 +158,15 @@ function hobbySelection(slug, picks) {
       options.set(key, resolveGuidePick(slug, prefix + ':' + key));
     }
   }
-  const limits = [20, 30, 50, 100];
+  const experiences = slug === 'elamyslahjat';
+  const choices = experiences
+    ? [...topics, ['Kaikki paikkakunnat', 'Elämykset edullisimmasta kalleimpaan.', [...options.keys()]]]
+    : topics;
+  const limits = experiences ? [15, 20, 30, 50, 100, 150, 210] : [20, 30, 50, 100];
   const controls = '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>' +
-    '<form class="hobby-picker" hidden>' +
+    '<form class="hobby-picker" hidden' + (experiences ? ' data-show-matches' : '') + '>' +
     '<fieldset><legend>' + escape(question) + '</legend>' +
-    '<div class="hobby-options">' + topics.map(([label, hint, keys], i) =>
+    '<div class="hobby-options">' + choices.map(([label, hint, keys], i) =>
       '<label><input type="radio" name="topic" value="' + i + '" data-hint="' + escape(hint) +
       '" data-keys="' + keys.join(' ') + '"><span>' + escape(label) + '</span></label>').join('') +
     '</div></fieldset><label class="hobby-price">Enimmäishinta<select name="limit">' +

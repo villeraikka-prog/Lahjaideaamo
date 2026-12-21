@@ -82,8 +82,9 @@
       ],
       [
         "Kirjoittamisesta",
-        "Kirjoita vihkon alkuun yhteinen muisto. Arvoituksista pitävälle voit antaa myös tehtävän suunnitella oma pakopeli.",
+        "Jatkaako hän mieluummin tarinaa vai keksiikö arvoituksen? Vihkoon mahtuvat molemmat.",
         [
+          "kirjat-taikakauppa",
           "kirjat-lisa-5",
           "kirjat-pakohuonekirja",
           "kirjat-lisa-0"
@@ -212,8 +213,9 @@
       ],
       [
         "En tiedä",
-        "Tauolla tarvittavat välineet sopivat eri kalastustapoihin.",
+        "Kalakaverille voi luvata kahvit tai tarjoutua laittamaan ruokaa päivän saaliista.",
         [
+          "kalastus-keittokirja",
           "kalastus-onkisetti",
           "kahvi-lisa-3",
           "nokipannu"
@@ -330,6 +332,77 @@
           "lautapelit-2",
           "labyrintti",
           "kirjat-pakohuonekirja"
+        ]
+      ]
+    ]
+  },
+  "elamyslahjat": {
+    "question": "Missä päin elämys saisi olla?",
+    "topics": [
+      [
+        "Helsinki",
+        "Jätkäsaareen kahville tai pelaamaan Karvaamokujalle.",
+        [
+          "kahvi-churrot",
+          "liikunta-reaktion"
+        ]
+      ],
+      [
+        "Tampere",
+        "Pelivuoro on yhdelle avoimessa ryhmässä. Hierontaan varataan oma aika.",
+        [
+          "liikunta-reaktion",
+          "kauneus-senvana"
+        ]
+      ],
+      [
+        "Turku",
+        "Varmista ennen ostoa, että saat vähintään kolme pelaajaa mukaan.",
+        [
+          "pelaaminen-talonmies"
+        ]
+      ],
+      [
+        "Lahti",
+        "Yhdelle radalle mahtuu viisi keilaajaa.",
+        [
+          "liikunta-keilarata"
+        ]
+      ],
+      [
+        "Pyhtää",
+        "Syömään kahdestaan tai sisäsurffaamaan porukalla.",
+        [
+          "ruoka-aeronamnam",
+          "liikunta-surffi"
+        ]
+      ],
+      [
+        "Jyväskylä",
+        "Värikuulapeliin tarvitaan kuusi vähintään 14-vuotiasta pelaajaa.",
+        [
+          "pelaaminen-varikuula"
+        ]
+      ],
+      [
+        "Savonlinna",
+        "Tämä retki tehdään kesällä.",
+        [
+          "kahvi-luoto"
+        ]
+      ],
+      [
+        "Oulu",
+        "Hinta sisältää kahden hengen illallisen.",
+        [
+          "ruoka-illallinen"
+        ]
+      ],
+      [
+        "Rovaniemi",
+        "Hemmotteluhetki yhdelle.",
+        [
+          "kauneus-rovaniemi"
         ]
       ]
     ]

@@ -69,7 +69,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '1cfabdc7a8f67df5b40691a9d1476a0da8ed23f1ac7f39f41eb1b862bab8767d');
+    '62c05f69e115284b11b024b6281549079669c32d6569fb59ae3de8749f5562d0');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -180,7 +180,7 @@ test('maximum-budget ties favour concrete whole gifts without losing quality, re
   assert.ok(gaming.slice(3).some(idea => idea.id === 'pelaaminen-0'), 'A DIY gift remains available under Show more');
   assert.ok(afterTies.ideaPools({...cases[2], budgetMode: 'max'}).targeted.slice(0, 3).every(idea => idea.id !== 'askartelu-0'));
   const earlierBeautyOffers = Object.fromEntries(Object.entries(catalogueOffers)
-    .filter(([id]) => !['kauneus-depend-crystal-nail-art', 'kauneus-malin-goetz-discovery', 'kauneus-banila', 'kauneus-baiobay', 'kauneus-iltakylpy', 'kauneus-viileys'].includes(id)));
+    .filter(([id]) => !['kauneus-senvana', 'kauneus-rovaniemi', 'askartelu-hedelmasaippua', 'kauneus-depend-crystal-nail-art', 'kauneus-malin-goetz-discovery', 'kauneus-banila', 'kauneus-baiobay', 'kauneus-iltakylpy', 'kauneus-viileys'].includes(id)));
   const earlierBeauty = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierBeautyOffers) + ';',
     qualitySource, appSource].join('\n'));
   assert.ok(earlierBeauty.ideaPools({...cases[3], budgetMode: 'max'}).targeted.slice(0, 3).some(idea => idea.id === 'kauneus-0'),
@@ -246,9 +246,12 @@ test('a third merchant does not force a weak gift or a repeated gift family', ()
     const filters = {interest, budget, recipient};
     const pool = finder.ideaPools(filters).targeted;
     const current = pool.slice(0, 3), previous = oldIds.map(id => finder.ideasById.get(id));
-    const score = idea => giftQuality[idea.id].score;
+    // The historical comparison includes the retired trimmer, no longer in the active metadata.
+    const review = idea => idea.id === 'kauneus-lisa-4'
+      ? {score: 2, family: 'beard-trimmer', concept: 'standard-beard-trimmer'} : giftQuality[idea.id];
+    const score = idea => review(idea).score;
     const weak = items => items.filter(idea => score(idea) <= 2).length;
-    const families = items => new Set(items.map(idea => giftQuality[idea.id].family)).size;
+    const families = items => new Set(items.map(idea => review(idea).family)).size;
     const ranks = items => items.map(idea => (finder.recipientIdeas[recipient]?.includes(idea) ? 6 : 0)
       + (recipient === 'lapsi' && finder.isChildPick(idea) ? 12 : 0)).sort((a, b) => b - a);
     const beforeRanks = ranks(previous);
@@ -259,12 +262,12 @@ test('a third merchant does not force a weak gift or a repeated gift family', ()
     assert.ok(current.reduce((sum, idea) => sum + score(idea), 0) >= previous.reduce((sum, idea) => sum + score(idea), 0));
     assert.ok(ranks(current).every((rank, index) => rank >= beforeRanks[index]), 'Recipient relevance: ' + JSON.stringify(filters));
     assert.ok(families(current) >= families(previous));
-    for (const key of [idea => giftQuality[idea.id].concept, conceptOf, idea => idea.types[0]]) {
+    for (const key of [idea => review(idea).concept, conceptOf, idea => idea.types[0]]) {
       assert.ok(new Set(current.map(key)).size >= new Set(previous.map(key)).size, JSON.stringify(filters));
     }
     assert.deepEqual([...pool].map(idea => idea.id).sort(),
       [...uncurated.ideaPools(filters).targeted].map(idea => idea.id).sort());
-    assert.ok(oldIds.every(id => pool.some(idea => idea.id === id)), 'Earlier gifts remain under Show more');
+    assert.ok(oldIds.every(id => id === 'kauneus-lisa-4' ? finder.ideasById.get(id).unavailableSince : pool.some(idea => idea.id === id)), 'Earlier gifts remain under Show more');
   }
 });
 
@@ -1070,7 +1073,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(linkedBefore.length, 311);
   for (const idea of linkedBefore) {
-    const retiredOn = ['liikunta-lisa-4', 'pelaaminen-1', 'liikunta-lisa-0', 'liikunta-4'].includes(idea.id) ? '21.12.2026'
+    const retiredOn = ['kalastus-3', 'askartelu-clover', 'kauneus-lisa-4', 'liikunta-lisa-4', 'pelaaminen-1', 'liikunta-lisa-0', 'liikunta-4'].includes(idea.id) ? '21.12.2026'
       : ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? '17.12.2026'
       : ['retkeily-lisa-2','puutarha-4','liikunta-1','kauneus-1','kahvi-lisa-3'].includes(idea.id) ? '20.12.2026' : null;
     const saved = retiredOn ? {...idea, unavailableSince:retiredOn} : idea;

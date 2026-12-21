@@ -880,6 +880,9 @@
   }
   // Keep the original titles on saved cards when a new gift takes their place.
   for (const [oldId, newId] of [
+    ['kalastus-3', 'kalastus-keittokirja'],
+    ['askartelu-clover', 'askartelu-hedelmasaippua'],
+    ['kauneus-lisa-4', 'kauneus-senvana'],
     ['liikunta-lisa-4', 'liikunta-stiga'],
     ['pelaaminen-1', 'pelaaminen-iq'],
     ['liikunta-lisa-0', 'liikunta-keilarata'],
@@ -1589,7 +1592,7 @@
         // an alternative to an activity from a different family.
         const distinctActivity = !preferElectronic && shop === 'elamyslahjat' && count === 2 &&
           first.every(x => giftQuality[x.id]?.family !== giftQuality[idea.id]?.family) &&
-          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .65 &&
+          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .8 &&
             first.filter(y => giftQuality[y.id]?.family === giftQuality[x.id]?.family).length < 2);
         if (shop && count >= 2 && !distinctActivity && (today || pass < 3)) {
           if (pass !== 4 || !idea.operator || new Set([...first, idea].map(x => x.operator).filter(Boolean)).size !== 3) continue;

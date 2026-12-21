@@ -1,4 +1,17 @@
 {
+  "elamyslahjat": {
+    "ruoka-aeronamnam": "Kaksi vapaavalintaista pasta-annosta Aeronautica Arenalla. Hintaan kuuluvat molemmat annokset. Kortti käy kolme kuukautta ravintolan aukioloaikoina.",
+    "liikunta-reaktion": "Yhden pelaajan paikka 90 minuutin avoimessa turnauksessa. Lajeihin kuuluu istumajalkapallo. Valitse avoimet pelit. Kortti käy kolme kuukautta.",
+    "pelaaminen-talonmies": "Pakohuone 3–6 pelaajalle, ikäraja 8 vuotta. Kortti käy kaksi kuukautta. Varaa peli viimeistään kaksi viikkoa ennen kortin vanhenemista.",
+    "kahvi-churrot": "Jätkäsaaren Victoria’s Cafe & Bakeryssa kahvit ja kuusi churroa kahdelle. Valitse churrot. Kortti käy kolme kuukautta keittiön aukioloaikoina.",
+    "liikunta-keilarata": "Rata tunniksi 1–5 pelaajalle Lahden Keilahallissa. Kenkävuokra 2,50 € pelaajalta erikseen. Kortti käy kaksi kuukautta myös hohtokeilaukseen.",
+    "kauneus-senvana": "Senvana Studiossa hierotaan 45 minuutin ajan päätä, niskaa ja hartioita. Kortti käy kolme kuukautta. Varaa aika viimeistään viikkoa ennen kortin vanhenemista.",
+    "kauneus-rovaniemi": "Valitse Jembraodynasty Wellness & Span jalkakylpy ja pedikyyri yhdelle. Hoito kestää 35–45 minuuttia. Kortti käy kuusi kuukautta.",
+    "liikunta-surffi": "Koko allas ja ohjaaja tunniksi, suositus enintään kymmenen henkeä. Pituusraja on 107 cm bodyboardilla ja 122 cm flowboardilla. Kortti käy kolme kuukautta.",
+    "pelaaminen-varikuula": "Huviholvin kolmen tunnin peli kuudelle Majakoskella. Mukana ohjaus, varusteet ja tuhat kuulaa jokaiselle. Ikäraja 14 vuotta. Kortti käy kolme kuukautta.",
+    "kahvi-luoto": "Kesäinen SUP-retki kahdelle Savonlinnasta. Laudat ja pienet eväät kuuluvat hintaan. Ota mukaan termarillinen kahvia ja valitse yhteinen kesäpäivä.",
+    "ruoka-illallinen": "Hagia Sofiassa Oulussa jaatte mezejä ja maistatte eri liharuokia. Kolmen ruokalajin illallisen hinta kattaa molemmat ruokailijat."
+  },
   "lahja-leipojalle": {
     "ruoka-nimiesiliina": "Onko perheessä joku, jonka korvapuusteja tilataan joka juhlaan? Kirjauta mustaan esiliinaan hänen kotileipomonsa nimi.",
     "ruoka-muumitalo": "Kenestä tulee Muumitalon rakennusmestari? Anna muotit ja lupaa tulla talkoisiin. Koristelussa saa sitten käyttää koko karkkikaapin.",
@@ -177,6 +190,7 @@
     "kahvi-kuviot": "Jos maitovaahtoon piirretty sydän muistuttaa lähinnä perunaa, kokeile sapluunaa. Ripottele kaakao vaahdon päälle ja vie ensimmäinen kuppi sänkyyn."
   },
   "lahja-kalastajalle": {
+    "kalastus-keittokirja": "Jos et tiedä, millä hän kalastaa, tiedät ehkä, mitä hän kokkaa. Merkitse kirjaan resepti, jonka lupaat tehdä seuraavasta saaliista. Käytetty kirja vuodelta 2000.",
     "pilkkiteltta": "Kalastaako hän talvellakin ja vieläpä porukalla? Kolmen hengen pilkkiteltassa kaverit mahtuvat samaan tuulensuojaan.",
     "kahvi-lisa-3": "Vapa toisessa kädessä, kahvi toisessa. Mukin saa auki yhdellä kädellä ja kotona sen voi laittaa tiskikoneeseen.",
     "itaranta": "Ensimmäiselle pilkkireissulle lähtevän ei tarvitse opetella solmuja heti aamusta. Korkkikahvaiseen vapaan on kiinnitetty siima ja pystypilkki.",
@@ -297,6 +311,7 @@
     "askartelu-paintparty": "Osta ystävälle kahden tunnin maalausilta hänen kotikaupungistaan. Ohjaus ja tarvikkeet kuuluvat hintaan. Tarkista päivä ja varaa itsellesi oma lippu, jos lähdet mukaan."
   },
   "lukijalle": {
+    "kirjat-taikakauppa": "Pieni taikakauppa sopii lukijalle, joka keksii aina paremman lopun. Kirjoita korttiin tarinan ensimmäinen lause ja pyydä jatkoa. Käytetty kirja.",
     "kirjat-kirjavalo": "Tämän kirjan voi jättää yöksi auki. Haitariksi taitetut sivut hohtavat lämpimästi, ja kansien väliin voi piilottaa kirjasuosituksen.",
     "antikvaari": "Puuttuuko sarjasta juuri se kolmas osa? Sähköpostiin tulevalla lahjakortilla lukija voi ostaa sen itse, kun sopiva painos löytyy.",
     "kirjat-5": "Jos Potterit ovat hyllyssä lukujärjestyksessä, Dobby voi ottaa paikan viimeisen osan vierestä ja pitää kirjat pystyssä.",

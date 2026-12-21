@@ -6838,7 +6838,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Kolme Moleskine-vihkoa omille tarinoille",
     "price": 13.43,
     "titleOverride": "Kolme Moleskine-vihkoa omille tarinoille",
-    "textOverride": "Taskukokoiset Cahier-vihkot kulkevat mukana, kun mieleen tulee tarinan alku, repliikki tai lukuvinkki. Kolmen vihkon paketista voi varata kullekin oman aiheen.",
+    "textOverride": "Nimeä kolme Moleskine-vihkoa: ”Mitä oikeasti tapahtui”, ”Mitä olisi pitänyt sanoa” ja ”Miten kerron tämän muille”. Kirjoita ensimmäiseksi teidän kahden versiot samasta sattumuksesta.",
     "noteOverride": "Pakkaus sisältää kolme 9 × 14 cm:n vihkoa, joissa on 64 sivua kussakin.",
     "typesOverride": [
       "esine"
@@ -14261,6 +14261,348 @@ digitalGiftCards.push(...[
   }
 ]);
 Object.assign(ideaAffiliateLinks, {
+  "liikunta-reaktion": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4304662&fid=2095&epi=lahjavalitsin&epi2=liikunta-reaktion&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Freaktion-party-games-avoimet-pelit-tai-yksityispelit-helsinki-tampere%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/reaktion-party-games-avoimet-pelit-tai-yksityispelit-helsinki-tampere/",
+    "price": 19,
+    "titleOverride": "Reaktionin pelit Helsingissä tai Tampereella",
+    "textOverride": "Jalkapalloa istuen? Reaktionin avoimessa turnauksessa kokeillaan kolmea lajia 90 minuutissa. Hinta on yhdelle pelaajalle. Sähköinen lahjakortti käy kolme kuukautta.",
+    "noteOverride": "Reaktion Party Games - Avoimet pelit tai yksityispelit | jopa -50 % | Helsinki & Tampere - Avoimet pelit",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "party-sports",
+    "image": "/tuote-liikunta-reaktion.webp",
+    "imageAlt": "Pelaajat istuvat kentällä ja tavoittelevat palloa jaloillaan",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/reaktion-party-games-avoimet-pelit-tai-yksityispelit-helsinki-tampere/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Reaktion Party Games",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "elamykset"
+    ],
+    "participants": 1
+  },
+  "ruoka-aeronamnam": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=3680092&fid=2095&epi=lahjavalitsin&epi2=ruoka-aeronamnam&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fkaksi-vapaavalintaista-pasta-annosta-pyhtaa-aeronautica-arena%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/kaksi-vapaavalintaista-pasta-annosta-pyhtaa-aeronautica-arena/",
+    "price": 25,
+    "titleOverride": "Pasta kahdelle Pyhtäällä",
+    "textOverride": "Sopikaa treffit Aeronautica Arenalle. Aeronamnamissa kumpikin saa valita oman pasta-annoksensa. Sähköinen lahjakortti käy kolme kuukautta.",
+    "noteOverride": "Kaksi vapaavalintaista pasta-annosta | -30 % | Pyhtää - Kaksi vapaavalintaista pasta-annosta",
+    "typesOverride": [
+      "kortti",
+      "elamys",
+      "syotava"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "pasta-date",
+    "image": "/tuote-ruoka-aeronamnam.webp",
+    "imageAlt": "Aeronamnam-ravintolan kahden pasta-annoksen lahjakortti",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/kaksi-vapaavalintaista-pasta-annosta-pyhtaa-aeronautica-arena/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Aeronamnam",
+    "imageCaption": "Palvelun kuva",
+    "participants": 2
+  },
+  "kauneus-rovaniemi": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4478027&fid=2095&epi=lahjavalitsin&epi2=kauneus-rovaniemi&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fhilot-hieronta-pedikyyri-rovaniemi-jembraodynasty%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/hilot-hieronta-pedikyyri-rovaniemi-jembraodynasty/",
+    "price": 40,
+    "titleOverride": "Jalkakylpy ja pedikyyri Rovaniemellä",
+    "textOverride": "Pitkän päivän päätteeksi 35–45 minuuttia jalat ylhäällä. Valitse Jembraodynasty Wellness & Span jalkakylpy ja pedikyyri. Sähköinen lahjakortti käy kuusi kuukautta.",
+    "noteOverride": "Hilot-hieronta tai jalkakylpy ja pedikyyri Rovaniemellä – alk. 40 € - Jalkakylpy ja pedikyyri 35-45 min",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "giftFamily": "pedicure",
+    "image": "/tuote-kauneus-rovaniemi.webp",
+    "imageAlt": "Jalkakylpy puisessa vadissa",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/hilot-hieronta-pedikyyri-rovaniemi-jembraodynasty/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Jembraodynasty Wellness & Spa",
+    "imageCaption": "Palvelun kuva",
+    "participants": 1
+  },
+  "kauneus-senvana": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4557171&fid=2095&epi=lahjavalitsin&epi2=kauneus-senvana&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fintialainen-paahieronta-senvana-studio-tampere%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/intialainen-paahieronta-senvana-studio-tampere/",
+    "price": 35,
+    "titleOverride": "Päähieronta Tampereella",
+    "textOverride": "Senvana Studion 45 minuutin hieronnassa käsitellään myös niskaa ja hartioita. Sähköinen kortti käy kolme kuukautta. Varaa aika viimeistään viikkoa ennen kortin vanhenemista.",
+    "noteOverride": "Intialainen päähieronta | Säästä jopa 49 % | Tampere - Senvana Indian Head Massage (45 min)",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "giftFamily": "head-massage",
+    "image": "/tuote-kauneus-senvana.webp",
+    "imageAlt": "Rentouttava päähieronta",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/intialainen-paahieronta-senvana-studio-tampere/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Senvana Studio",
+    "imageCaption": "Palvelun kuva",
+    "participants": 1
+  },
+  "liikunta-surffi": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=3285984&fid=2095&epi=lahjavalitsin&epi2=liikunta-surffi&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Faltaan-yksityisvuokraus-ja-surffiohjaus-saunalla-loungella-pyhtaa-aeronautica-arena%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/altaan-yksityisvuokraus-ja-surffiohjaus-saunalla-loungella-pyhtaa-aeronautica-arena/",
+    "price": 209,
+    "titleOverride": "Surffiallas omalle porukalle Pyhtäällä",
+    "textOverride": "Aeronautica Arenan sisäsurffia tunti ohjaajan kanssa. Suositus on enintään kymmenen henkeä. Pituusraja on laudasta riippuen 107 tai 122 cm. Sähköinen kortti käy kolme kuukautta.",
+    "noteOverride": "Altaan yksityisvuokraus ja surffiohjaus saunalla + loungella tai ilman | -30 % | Pyhtää - Koko altaan yksityisvuokraus 60 minuutiksi ohjaajan kanssa",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "indoor-surf",
+    "image": "/tuote-liikunta-surffi.webp",
+    "imageAlt": "Surffaaja Aeronautica Arenan sisäaallolla",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/altaan-yksityisvuokraus-ja-surffiohjaus-saunalla-loungella-pyhtaa-aeronautica-arena/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Aeronautica Arena",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "elamykset"
+    ]
+  },
+  "pelaaminen-varikuula": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4455215&fid=2095&epi=lahjavalitsin&epi2=pelaaminen-varikuula&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fpaintball-jyvaskyla-6-hengelle-huviholvi%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/paintball-jyvaskyla-6-hengelle-huviholvi/",
+    "price": 207,
+    "titleOverride": "Värikuulapeli kuudelle Jyväskylässä",
+    "textOverride": "Huviholvin kolmen tunnin peliin kuuluvat ohjaus, varusteet ja tuhat kuulaa jokaiselle. Ikäraja on 14 vuotta. Tulkaa paikalle puoli tuntia ennen peliä. Sähköinen kortti käy kolme kuukautta.",
+    "noteOverride": "Paintball Jyväskylä – 3 h pelipaketti 6 hengelle 207 € | Huviholvi - 3 h paintball pelipaketti 6 hengelle",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "paintball",
+    "image": "/tuote-pelaaminen-varikuula.webp",
+    "imageAlt": "Kuusi pelaajaa suojahaalareissa ja maskeissa",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/paintball-jyvaskyla-6-hengelle-huviholvi/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Huviholvi",
+    "imageCaption": "Palvelun kuva",
+    "minAge": 14,
+    "alsoIn": [
+      "elamykset"
+    ]
+  },
+  "kalastus-keittokirja": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Finlandia Kirja",
+    "programId": "1710657556",
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657561&as=2135692721&t=2&tk=1&cupa_sku=1817406&fid=1049&epi=lahjavalitsin&epi2=kalastus-keittokirja&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fmatti-j-saromaa-kalamiehen-keittokirja-1817406",
+    "label": "Katso tuote – Finlandia Kirja",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.finlandiakirja.fi/fi/matti-j-saromaa-kalamiehen-keittokirja-1817406",
+    "price": 9.5,
+    "titleOverride": "Kalamiehen keittokirja",
+    "textOverride": "Sujauta Matti J. Särömaan keittokirjan väliin lappu. ”Sinä valitset reseptin, minä tiskaan. Jos kala ei syö, käyn kaupassa.” Käytetty kirja vuodelta 2000.",
+    "noteOverride": "Matti J. Särömaa : Kalamiehen keittokirja : Eli mitä jokaisen urheilukalastajan tulisi tietää",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "fish-recipes",
+    "image": "/tuote-kalastus-keittokirja.webp",
+    "imageAlt": "Matti J. Särömaan Kalamiehen keittokirja"
+  },
+  "kirjat-taikakauppa": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Finlandia Kirja",
+    "programId": "1710657556",
+    "url": "https://do.finlandiakirja.fi/t/t?a=1710657561&as=2135692721&t=2&tk=1&cupa_sku=2525830&fid=1049&epi=lahjavalitsin&epi2=kirjat-taikakauppa&url=https%3A%2F%2Fwww.finlandiakirja.fi%2Ffi%2Fanne-leinonen-mervi-heikkila-pieni-taikakauppa-2525830",
+    "label": "Katso tuote – Finlandia Kirja",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.finlandiakirja.fi/fi/anne-leinonen-mervi-heikkila-pieni-taikakauppa-2525830",
+    "price": 10,
+    "titleOverride": "Pieni taikakauppa – fantastinen kirjoitusopas",
+    "textOverride": "Kirjoita korttiin tarinan alku. ”Kauppias pyysi maksuksi viime yön unta.” Anna jatko saajan käsiin. Anne Leinosen ja Mervi Heikkilän kirjoitusopas on käytetty kirja.",
+    "noteOverride": "Anne Leinonen ym. : Pieni taikakauppa : Fantastinen kirjoitusopas",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "fantasy-writing",
+    "image": "/tuote-kirjat-taikakauppa.webp",
+    "imageAlt": "Pieni taikakauppa – fantastinen kirjoitusopas"
+  },
+  "askartelu-hedelmasaippua": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Jollyroom",
+    "programId": "1329809397",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10321407&fid=481&epi=lahjavalitsin&epi2=askartelu-hedelmasaippua&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Fpiirtaminen-askartelu%2Fdiy-askartelusetit%2Fcreativ-company-diy-setti-saippua-hedelma",
+    "label": "Katso tuote – Jollyroom",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/piirtaminen-askartelu/diy-askartelusetit/creativ-company-diy-setti-saippua-hedelma",
+    "price": 27.9,
+    "titleOverride": "Tee itse hedelmäsaippuoita",
+    "textOverride": "Creativ Companyn paketissa on saippuamassaa, väriä, muotteja ja pieni lahjapussi. Sopikaa etukäteen, kuka saa ensimmäisen onnistuneen saippuan. Ikäsuositus 7+.",
+    "noteOverride": "Creativ Company DIY-setti Saippua Hedelmä",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "soap-crafting",
+    "alsoIn": ["kauneus"],
+    "image": "/tuote-askartelu-hedelmasaippua.webp",
+    "imageAlt": "Creativ Companyn hedelmäsaippuoiden askartelupakkaus",
+    "minAge": 7
+  },
   "liikunta-heittopeli": {
     "addToFinder": true,
     "network": "Adtraction",
