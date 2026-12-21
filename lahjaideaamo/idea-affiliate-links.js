@@ -14261,6 +14261,38 @@ digitalGiftCards.push(...[
   }
 ]);
 Object.assign(ideaAffiliateLinks, {
+  "liikunta-heittopeli": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Jollyroom",
+    "programId": "1329809397",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10072879&fid=481&epi=lahjavalitsin&epi2=liikunta-heittopeli&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Fpelit-palapelit%2Fseurapelit%2Ftactic-classic-bean-bag-heittopeli",
+    "label": "Katso tuote – Jollyroom",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/pelit-palapelit/seurapelit/tactic-classic-bean-bag-heittopeli",
+    "price": 18.9,
+    "titleOverride": "Tacticin Bean Bag -heittopeli",
+    "textOverride": "Kumpi voittaa mökin ensimmäisen heittokisan? Pisteitä saa jo siitä, että pussi jää laudalle. Reikään osunut heitto on vielä arvokkaampi.",
+    "noteOverride": "Tactic Classic Bean Bag Heittopeli",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "bean-bag-toss",
+    "image": "/tuote-liikunta-heittopeli.webp",
+    "imageAlt": "Tacticin Bean Bag -peli, heittolaudat ja värikkäät pussit"
+  },
   "liikunta-stiga": {
     "addToFinder": true,
     "network": "Adtraction",

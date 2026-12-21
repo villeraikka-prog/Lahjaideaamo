@@ -409,6 +409,7 @@ export const eventIdeaIds = [
   "liikunta-brunssi",
   "liikunta-fillari",
   "liikunta-goal-suomi",
+  "liikunta-heittopeli",
   "liikunta-jousikisa",
   "liikunta-kausikortti",
   "liikunta-keilarata",

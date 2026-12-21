@@ -69,7 +69,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '32a64961f173b40e7410cbf9b84bafa9b83166e6da0684b026d496db54108776');
+    '1cfabdc7a8f67df5b40691a9d1476a0da8ed23f1ac7f39f41eb1b862bab8767d');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1339,6 +1339,15 @@ test('reviewed maximum searches keep three different gifts and photos in price o
     assert.equal(new Set(main.map(item => cardMedia(item, false).source)).size, 3, context);
     assert.equal(main[0].budgetCeiling, ordered[0].budgetCeiling, context);
     assert.ok(main.every((item, index) => !index || item.budgetCeiling <= main[index - 1].budgetCeiling), context);
+  }
+});
+
+test('a €20 sports item search has three different games, not two frisbees', () => {
+  for (const recipient of recipients) {
+    const {targeted} = ideaPools({interest: 'liikunta', type: 'esine', budget: 20, budgetMode: 'max', recipient});
+    const cards = openingIdeas([...targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
+    assert.deepEqual(Array.from(cards, idea => idea.id),
+      ['liikunta-heittopeli', 'liikunta-taskukiekko', 'liikunta-koydenveto']);
   }
 });
 

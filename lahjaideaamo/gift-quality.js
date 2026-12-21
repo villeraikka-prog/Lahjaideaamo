@@ -11,6 +11,7 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "liikunta-heittopeli": { score: 4, family: "bean-bag-toss", concept: "liikunta-heittopeli" },
   "liikunta-stiga": { score: 5, family: "table-football", concept: "liikunta-stiga" },
   "liikunta-molkky": { score: 4, family: "molkky", concept: "liikunta-molkky" },
   "koti-aalto18": { score: 5, family: "glass-vase", concept: "koti-aalto18" },
