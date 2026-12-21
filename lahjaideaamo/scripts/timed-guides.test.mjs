@@ -152,7 +152,7 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
       assert.ok(config.assets.run_worker_first.includes('/' + slug), canonical);
       assert.ok(config.assets.run_worker_first.includes(canonical + '*'), canonical);
       for (const id of ids) {
-        const {startsAt, expiresAt, lastDay, title, price, code} = catalog.find(offer => offer.id === id);
+        const {startsAt, expiresAt, lastDay, title, price, code, network} = catalog.find(offer => offer.id === id);
         const start = Date.parse(startsAt);
         const end = Date.parse(expiresAt);
         const marker = 'data-partner-offer="' + id + '"';
@@ -169,7 +169,9 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
             const body = await response.text();
             assert.ok(body.includes(content), suffix);
             assert.equal(body.includes(marker), active, suffix + id);
-            assert.equal(body.includes('epi2=' + id + '"') || body.includes('epi2=' + id + '&amp;'), active, suffix + id);
+            const ref = (network === 'Awin' ? 'clickref2=' : 'epi2=') + id;
+            assert.equal(body.includes(ref + '"') || body.includes(ref + '&amp;'), active, suffix + id);
+            if (code) assert.equal(body.includes('<code>' + code + '</code>'), active, suffix + id);
             assert.equal(body.includes(highlight), active && hasHighlight, suffix + id);
             if (slug === 'herkkulahja-jouluksi') {
               assert.ok(body.includes('epi2=panda-tehtaanmyymala"'));
@@ -180,7 +182,7 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
       if (slug === 'tarjoukset') {
         reset({now: Date.parse('2028-01-01T00:00:00+02:00'), html});
         const empty = await (await fetchGuide(canonical)).text();
-        assert.doesNotMatch(empty, /data-partner-offer=|CFSALE|epi2=/);
+        assert.doesNotMatch(empty, /data-partner-offer=|CFSALE|epi2=|clickref2=/);
         assert.match(empty, /class="partner-offer-empty">Tällä hetkellä ei ole voimassa olevia etuja/);
       }
     }

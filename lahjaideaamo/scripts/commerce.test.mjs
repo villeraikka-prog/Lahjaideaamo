@@ -7,7 +7,7 @@ import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
 import {fillGiftOffers} from './gift-offers.mjs';
 import {applyGuideSelection, guideSelection} from './guide-picks.mjs';
-import {fillPartnerOffers} from './partner-offers.mjs';
+import {fillPartnerOffers, taggedPartnerUrl} from './partner-offers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const additions = createRequire(import.meta.url)('../idea-affiliate-links.js');
@@ -113,6 +113,7 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
       ['kahvikaveri-kahvit', 'on.kahvikaveri.fi', '1893886427', 'https://www.kahvikaveri.fi/c/kahvi/']
     ],
     'tarjoukset': [
+      ['pop-kolme-kahdella', 'at.polarnopyret.fi', '1714248024', 'https://www.polarnopyret.fi/lastenvaatteet/kampanjat/ota-3-maksa-2'],
       ['nanso-kausiale', 'pin.nanso.com', '2124517590', null],
       ['smartphoto-kuvalahjat', 'at.smartphoto.fi', '1802125974', 'smartphoto.fi'],
       ['kicks-joulukalenteri', 'go.kicks.fi', '1204771835', 'https://www.kicks.fi/joulukalenteri'],
@@ -222,4 +223,22 @@ test('photo guide distinguishes the painting click without changing other placem
   assert.equal(get('lahja-vanhemmille'), base);
   assert.equal(get('kuvalahjat'), base + '&clickref=kuvalahjat-omakuva');
   assert.equal(new URL(get('kuvalahjat')).searchParams.get('u'), additions[key].sourceUrl);
+});
+
+test('the Awin campaign keeps its original publisher, destination and both references', () => {
+  const id = 'nettilamppu-jouluale';
+  const page = pages.find(p => p.file === 'tarjoukset/index.html');
+  const links = page.nodes.filter(n => n.name === 'a' && n.attribs.href?.includes('clickref2=' + id));
+  assert.equal(links.length, 1);
+  const {href, rel} = links[0].attribs;
+  assert.equal(rel, 'sponsored');
+  const validate = url => taggedPartnerUrl(url, 'tarjoukset', id, 'Awin');
+  assert.equal(validate(href), href);
+  for (const [k,v] of [['clickref','other'], ['clickref2','other'], ['awinaffid','1'], ['awinmid','2'], ['ued','https://example.org/']]) {
+    const changed = new URL(href);
+    changed.searchParams.set(k, v);
+    assert.throws(() => validate(changed.href));
+  }
+  assert.throws(() => validate(href + '&awinaffid=1'));
+  assert.throws(() => validate(href.replace('www.awin1.com', 'other.example')));
 });

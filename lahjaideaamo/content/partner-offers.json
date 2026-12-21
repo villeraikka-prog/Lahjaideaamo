@@ -74,6 +74,44 @@
     "lastDay": "2026-12-26"
   },
   {
+    "id": "pop-kolme-kahdella",
+    "shop": "Polarn O. Pyret",
+    "label": "Jäsenetu",
+    "title": "Kolme lastenvaatetta kahden hinnalla",
+    "description": "Kokoa sisaruksille paketti vaikka collegehousuista ja jarrusukista. Kirjaudu PO.P+‑jäsenenä ja valitse kolme kampanjatuotetta. Edullisin on ilmainen. Etua ei voi yhdistää muihin tarjouksiin.",
+    "action": "Katso kampanjatuotteet",
+    "trackingUrl": "https://at.polarnopyret.fi/t/t?a=1714248024&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.polarnopyret.fi%2Flastenvaatteet%2Fkampanjat%2Fota-3-maksa-2",
+    "startsAt": "2025-07-01T01:00:00+03:00",
+    "expiresAt": "2027-01-01T00:00:00+02:00",
+    "lastDay": "2026-12-31",
+    "image": {
+      "src": "/tarjous-pop.jpg",
+      "width": 675,
+      "height": 900,
+      "alt": "Polarn O. Pyretin pehmeät lasten collegehousut."
+    }
+  },
+  {
+    "id": "nettilamppu-jouluale",
+    "network": "Awin",
+    "shop": "Nettilamppu",
+    "label": "Tarjouskoodi",
+    "title": "Valaisimista 10–13 % lisäalennusta",
+    "description": "Pöytävalaisin sopii lahjaksi uuteen kotiin. Saat koodilla 10 % alennusta vähintään 99 euron ostoksista ja 13 % vähintään 149 eurosta. Etu koskee valtaosaa tuotteista. Tarkista alennus ostoskorissa. Vain yksi koodi tilausta kohden.",
+    "action": "Katso Nettilampun tarjoukset",
+    "code": "JOULUALE",
+    "trackingUrl": "https://www.awin1.com/cread.php?awinmid=70572&awinaffid=3170904&campaign=&clickref=tarjoukset&clickref2=nettilamppu-jouluale&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fwww.nettilamppu.fi%2Fc%2Ftarjoukset&platform=pl",
+    "startsAt": "2026-12-21T00:01:00+02:00",
+    "expiresAt": "2026-12-27T23:59:00+02:00",
+    "lastDay": "2026-12-27",
+    "image": {
+      "src": "/tarjous-elodie.jpg",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Punavalkoinen NOLA Elodie -pöytävalaisin."
+    }
+  },
+  {
     "id": "ruohonjuuri-juuri-kolme",
     "image": {
       "src": "/tarjous-juuri.webp",

@@ -51,7 +51,20 @@ export function getPartnerGuideLink(id) {
   return guideLinks[id];
 }
 
-export function taggedPartnerUrl(trackingUrl, placement, id) {
+export function taggedPartnerUrl(trackingUrl, placement, id, network = 'Adtraction') {
+  if (network !== 'Adtraction') {
+    // Network-issued URLs already include the placement. Never rebuild them as Adtraction links.
+    const link = new URL(trackingUrl);
+    const q = link.searchParams;
+    const only = (key, value) => q.getAll(key).length === 1 && q.get(key) === value;
+    if (network !== 'Awin' || link.origin !== 'https://www.awin1.com' || link.pathname !== '/cread.php' ||
+        link.username || link.password || link.hash || !validId.test(id) || !validId.test(placement) ||
+        !only('awinaffid', '3170904') || !only('clickref', placement) || !only('clickref2', id) ||
+        !only('awinmid', '70572') || !only('ued', 'https://www.nettilamppu.fi/c/tarjoukset')) {
+      throw new Error('Unverified partner offer link for ' + placement + '/' + id);
+    }
+    return trackingUrl;
+  }
   const url = new URL(trackingUrl);
   const query = url.searchParams;
   if (url.protocol !== 'https:' || url.pathname !== '/t/t' || !/^\d+$/.test(query.get('a')) ||
@@ -68,8 +81,8 @@ export function taggedPartnerUrl(trackingUrl, placement, id) {
   return url.href;
 }
 
-function affiliateLink(trackingUrl, label, slug, id, className = '') {
-  return `<a${className ? ' class="' + className + '"' : ''} href="${escape(taggedPartnerUrl(trackingUrl, slug, id))}" rel="sponsored" referrerpolicy="origin">${escape(label)} (mainoslinkki)</a>`;
+function affiliateLink(trackingUrl, label, slug, id, className = '', network) {
+  return `<a${className ? ' class="' + className + '"' : ''} href="${escape(taggedPartnerUrl(trackingUrl, slug, id, network))}" rel="sponsored" referrerpolicy="origin">${escape(label)} (mainoslinkki)</a>`;
 }
 
 // Decorative, local editorial images. Only a supplied campaign asset describes an actual offer.
@@ -88,6 +101,8 @@ const listingArt = new Map([
 function listingImage(id, image, title) {
   const discount = title.match(/(?:jopa )?−\d+ %/i)?.[0];
   const benefit = discount ? discount.replace(/^jopa/, 'Jopa') :
+    id === 'pop-kolme-kahdella' ? '3 kahden hinnalla' :
+    id === 'nettilamppu-jouluale' ? 'Jopa −13 %' :
     title.includes('Päivän designlahja') ? 'Päivän tarjous' :
     title.startsWith('Femina-vuositilaukseen') ? 'Kaupan päälle' :
     title.startsWith('5 € alennusta') ? '−5 €' : '';
@@ -109,7 +124,7 @@ function offerCard(offer, slug, {listing = false, photo = false} = {}) {
   const photoTag = photo && image ? `<img src="${image.src}" width="${image.width}" height="${image.height}" alt="${escape(image.alt)}" loading="lazy" decoding="async">` : '';
   const copy = code ? `<div class="partner-code"><p>Tarjouskoodi <code>${escape(code)}</code></p><button type="button" data-copy-partner-code hidden>Kopioi koodi</button><span class="partner-code-feedback" role="status"></span></div>` : '';
   const labelText = code ? action : action + ' – ' + shop;
-  const link = affiliateLink(trackingUrl, labelText, slug, id, photoTag ? '' : 'guide-cta');
+  const link = affiliateLink(trackingUrl, labelText, slug, id, photoTag ? '' : 'guide-cta', offer.network);
   const body = `${listing ? listingImage(id, image, title) : ''}${kind}${headline}<p>${escape(description)}</p>${copy}${time}
     ${photoTag ? '<p class="guide-offer-action">' + link + '</p>' : link}`;
   return `<div${listing ? ' id="' + id + '"' : ''} class="${photoTag ? 'guide-shop-offer partner-offer-photo' : 'guide-campaign'} partner-offer-card" data-partner-offer="${id}" data-starts-at="${startsAt}" data-expires-at="${expiresAt}">
