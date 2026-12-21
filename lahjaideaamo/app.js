@@ -878,6 +878,16 @@
     const previous = ideasById.get(oldId);
     if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '20.12.2026';
   }
+  // Keep the original titles on saved cards when a new gift takes their place.
+  for (const [oldId, newId] of [
+    ['liikunta-lisa-4', 'liikunta-stiga'],
+    ['pelaaminen-1', 'pelaaminen-iq'],
+    ['liikunta-lisa-0', 'liikunta-keilarata'],
+    ['liikunta-4', 'liikunta-molkky']
+  ]) {
+    const previous = ideasById.get(oldId);
+    if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '21.12.2026';
+  }
   // Existing named café gift, available as an electronic voucher, fits both food searches.
   const cafeGift = ideasById.get('elamykset-lisa-1');
   if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);
@@ -1574,11 +1584,13 @@
         if (first.includes(idea)) continue;
         const shop = merchantKey(idea);
         const count = shops.get(shop) || 0;
-        // Distinct activities sold by one ticket platform can otherwise
-        // get displaced by a token DIY idea far below the selected cap.
-        const distinctActivity = today && !preferElectronic && shop === 'elamyslahjat' && count === 2 &&
+        // With a price cap, a third distinct activity on the same ticket
+        // platform beats a much cheaper filler. A third escape room isn't
+        // an alternative to an activity from a different family.
+        const distinctActivity = !preferElectronic && shop === 'elamyslahjat' && count === 2 &&
           first.every(x => giftQuality[x.id]?.family !== giftQuality[idea.id]?.family) &&
-          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .5);
+          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .65 &&
+            first.filter(y => giftQuality[y.id]?.family === giftQuality[x.id]?.family).length < 2);
         if (shop && count >= 2 && !distinctActivity && (today || pass < 3)) {
           if (pass !== 4 || !idea.operator || new Set([...first, idea].map(x => x.operator).filter(Boolean)).size !== 3) continue;
         }

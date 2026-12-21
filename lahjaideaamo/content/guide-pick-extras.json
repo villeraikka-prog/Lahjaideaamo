@@ -41,19 +41,6 @@
     "illustration": true,
     "text": "50 minuuttia urheiluhierontaa Helsingissä. Sopii yhdelle juoksijalle, joka on itse toivonut hierontaa. Hän saa varata ajan, joka sopii omaan viikkoon."
   },
-  "retropaidat": {
-    "source": [
-      "lahja-jalkapallofanille",
-      "retro-jerseys"
-    ],
-    "shop": "FansJerseyHub",
-    "image": "opas-kuvitus-retropaita.webp",
-    "imageAlt": "Viininpunainen ja vaalea raidallinen retrojalkapallopaita",
-    "illustration": true,
-    "title": "Retropaita lempijoukkueelta",
-    "text": "Poimi seuran paita kaudelta, josta saaja puhuu vieläkin. Linkki vie paitavalikoimaan. Tarkista koko ja mallin toimitusaika.",
-    "label": "Selaa retropaitoja – FansJerseyHub"
-  },
   "antikvaari": {
     "source": [
       "sahkoinen-lahjakortti",

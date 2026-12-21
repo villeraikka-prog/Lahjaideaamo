@@ -64,7 +64,7 @@ export function prepareGuideFavorites(picks) {
     const price = pick.price || 'Tarkista hinta kaupasta';
     const amount = Number(price.match(/\d+(?:,\d+)?/)?.[0]?.replace(',', '.'));
     const service = card || pick.key === 'urheiluhieronta';
-    const category = ['retropaidat','kukkalahetys-valikoima'].includes(pick.key);
+    const category = pick.key === 'kukkalahetys-valikoima';
     editorialIds.set(pick.key, id);
     guideFavoriteIdeas.push({
       id, title: pick.title, text: pick.text, image: pick.image, imageAlt: pick.imageAlt || pick.title,

@@ -48,6 +48,7 @@
         "En tiedä",
         "Lahjaksi voi antaa peli-illan tai luettavaa ilman tietoa laitteesta tai pelitilistä.",
         [
+          "pelaaminen-iq",
           "pelaaminen-lisa-5",
           "pelit",
           "pelaaminen-minecraft-vihko",
@@ -238,6 +239,7 @@
         "Yöksi metsään",
         "Varmista ennen välineostosta, mitä rinkkaan mahtuu. Kevyt keitin ja leiripaikan istuin palvelevat eri tarpeita.",
         [
+          "retkeily-wave",
           "retkeily-tulukset",
           "retkeily-premium-0",
           "retkeily-trangia",
@@ -297,6 +299,7 @@
         "Lapsiperhe",
         "Valitse peli nuorimman pelaajan mukaan. Laivanupotuksessa kaksi voi aloittaa heti, piirtämiseen saa mukaan koko perheen.",
         [
+          "lautapelit-muumikimble",
           "piirrajaarvaa",
           "lautapelit-2",
           "lautapelit-pelipoyta"
@@ -315,6 +318,7 @@
         "Yksi pelaaja",
         "Yksin ratkottava pulma kulkee taskussa. Pakohuonekirjan avulla voi puolestaan rakentaa arvoituksia muille.",
         [
+          "pelaaminen-iq",
           "kirjat-pakohuonekirja",
           "labyrintti"
         ]

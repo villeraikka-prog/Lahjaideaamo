@@ -21,6 +21,16 @@
   },
   "ideas": [
     {
+      "id": "guide-pick-retropaidat",
+      "title": "Retropaita lempijoukkueelta",
+      "text": "Valitse paita kaudelta, josta saaja puhuu vieläkin.",
+      "image": "/opas-kuvitus-retropaita.webp",
+      "imageAlt": "Raidallinen jalkapallopaita",
+      "types": ["esine"],
+      "price": "Hinta vaihtelee",
+      "unavailableSince": "21.12.2026"
+    },
+    {
       "id": "guide-vm-karting-two",
       "title": "VM Karting kahdelle, Vantaa",
       "text": "Nuori ja kaveri ajavat kumpikin oman 10 minuutin ajovuoronsa. Perehdytys ja kypärät kuuluvat lahjaan. Vähimmäispituus on 135 cm; kummallekin tarvitaan oma tai erikseen hankittava kypärähuppu.",

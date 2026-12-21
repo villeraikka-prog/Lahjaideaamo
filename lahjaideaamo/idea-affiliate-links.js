@@ -14260,6 +14260,401 @@ digitalGiftCards.push(...[
     ]
   }
 ]);
+Object.assign(ideaAffiliateLinks, {
+  "liikunta-stiga": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Jollyroom",
+    "programId": "1329809397",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10165258&fid=481&epi=lahjavalitsin&epi2=liikunta-stiga&url=https%3A%2F%2Fwww.jollyroom.fi%2Fvapaa-aika-harrastukset%2Fpoytapelit%2Fpoytajalkapallo%2Fstiga-poytajalkapallo-world-champs",
+    "label": "Katso tuote – Jollyroom",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/vapaa-aika-harrastukset/poytapelit/poytajalkapallo/stiga-poytajalkapallo-world-champs",
+    "price": 98.9,
+    "titleOverride": "STIGA World Champs -pöytäjalkapallo",
+    "textOverride": "Kirjoita korttiin ensimmäisen kotiottelun aika. Toinen valitsee joukkueet, toinen saa selostaa. Hidastukset hoidetaan itse.",
+    "noteOverride": "STIGA Pöytäjalkapallo World Champs",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "table-football",
+    "image": "/tuote-liikunta-stiga.webp",
+    "imageAlt": "STIGAn World Champs -pöytäjalkapallopeli",
+    "minAge": 3,
+    "alsoIn": [
+      "pelaaminen"
+    ]
+  },
+  "liikunta-molkky": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Jollyroom",
+    "programId": "1329809397",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=451257&fid=481&epi=lahjavalitsin&epi2=liikunta-molkky&url=https%3A%2F%2Fwww.jollyroom.fi%2Fvapaa-aika-harrastukset%2Fulkopelit%2Fheittopelit%2Fmolkky-original-puulaatikossa",
+    "label": "Katso tuote – Jollyroom",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/vapaa-aika-harrastukset/ulkopelit/heittopelit/molkky-original-puulaatikossa",
+    "price": 44.9,
+    "titleOverride": "Mölkky puisessa laatikossa",
+    "textOverride": "Nimeä pihamestaruus saajan mukaan ja merkitse avausottelu pistevihkoon. Voittoon tarvitaan tasan 50 pistettä. Ikäsuositus 6+.",
+    "noteOverride": "Mölkky Original Puulaatikossa",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "molkky",
+    "image": "/tuote-liikunta-molkky.webp",
+    "imageAlt": "Mölkyn numeroidut keilat, heittokapula ja puulaatikko",
+    "minAge": 6
+  },
+  "koti-aalto18": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "KitchenOne",
+    "programId": "1577687404",
+    "url": "https://on.kitchenone.fi/t/t?a=1577687409&as=2135692721&t=2&tk=1&cupa_sku=58932&fid=381&epi=lahjavalitsin&epi2=koti-aalto18&url=https%3A%2F%2Fwww.kitchenone.fi%2Fp%2Fiittala-aalto-maljakko-18-cm_58932",
+    "label": "Katso tuote – KitchenOne",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.kitchenone.fi/p/iittala-aalto-maljakko-18-cm_58932",
+    "price": 115.99,
+    "titleOverride": "Iittalan valkoinen Aalto-maljakko",
+    "textOverride": "Anna 18-senttinen maljakko niin, että siinä on jo yksi kukka. Valitse samaa lajia kuin hänen hääkimpussaan tai lapsuudenkodin pihassa.",
+    "noteOverride": "Iittala Aalto maljakko 18 cm, valkoinen",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "giftFamily": "glass-vase",
+    "image": "/tuote-koti-aalto18.jpg",
+    "imageAlt": "Valkoinen 18 cm korkea Iittalan Aalto-maljakko"
+  },
+  "ruoka-kastehelmi": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "KitchenTime",
+    "programId": "1871524949",
+    "url": "https://in.kitchentime.fi/t/t?a=1871524954&as=2135692721&t=2&tk=1&cupa_sku=14165-01&fid=1988&epi=lahjavalitsin&epi2=ruoka-kastehelmi&url=https%3A%2F%2Fwww.kitchentime.fi%2Ftuotemerkit%2Fiittala%2Fkastehelmi-kakkuvati%2F%3FvariantId%3D14165-01",
+    "label": "Katso tuote – KitchenTime",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.kitchentime.fi/tuotemerkit/iittala/kastehelmi-kakkuvati/?variantId=14165-01",
+    "price": 48.27,
+    "titleOverride": "Iittala Kastehelmi -kakkuvati",
+    "textOverride": "Tee ensimmäinen tarjoilu itse. Lado jalalliselle lasivadille saajan lempileivoksia ja sido käsin kirjoitettu resepti vatiin nauhalla. Vadin halkaisija on 31,5 cm.",
+    "noteOverride": "Iittala Kastehelmi kakkuvati 31,5 cm",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "giftFamily": "cake-stand",
+    "image": "/tuote-ruoka-kastehelmi.webp",
+    "imageAlt": "Jalallinen kirkas Kastehelmi-kakkuvati"
+  },
+  "retkeily-wave": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Staypro",
+    "programId": "1263495577",
+    "url": "https://go.staypro.fi/t/t?a=1487385247&as=2135692721&t=2&tk=1&cupa_sku=1210011&fid=458&epi=lahjavalitsin&epi2=retkeily-wave&url=https%3A%2F%2Fwww.staypro.fi%2Fkoneet-tyokalut%2Fkasityokalut%2Fveitset-monitoimityokalut%2Fmonitoimityokalu%2Fleatherman-wave-plus-monitoimityokalu-1210011",
+    "label": "Katso tuote – Staypro",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.staypro.fi/koneet-tyokalut/kasityokalut/veitset-monitoimityokalut/monitoimityokalu/leatherman-wave-plus-monitoimityokalu-1210011",
+    "price": 124.9,
+    "titleOverride": "Leatherman Wave Plus",
+    "textOverride": "Sille, jolta muu porukka aina kysyy, olisiko mukana pihtejä. Wave Plus kulkee nailonkotelossa ja auttaa vaikkapa retkikeittimen pienen ruuvin kanssa.",
+    "noteOverride": "Leatherman Wave Plus Monitoimityökalu",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
+    ],
+    "giftFamily": "multitool",
+    "image": "/tuote-retkeily-wave.webp",
+    "imageAlt": "Avattu Leatherman Wave Plus -monitoimityökalu",
+    "minAge": 18
+  },
+  "ruoka-muumitalo": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "KitchenTime",
+    "programId": "1871524949",
+    "url": "https://in.kitchentime.fi/t/t?a=1871524954&as=2135692721&t=2&tk=1&cupa_sku=606333-01&fid=1988&epi=lahjavalitsin&epi2=ruoka-muumitalo&url=https%3A%2F%2Fwww.kitchentime.fi%2Ftuotemerkit%2Fmartinex%2Fmuumitalo-piparkakkumuotti%2F%3FvariantId%3D606333-01",
+    "label": "Katso tuote – KitchenTime",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.kitchentime.fi/tuotemerkit/martinex/muumitalo-piparkakkumuotti/?variantId=606333-01",
+    "price": 13.3,
+    "titleOverride": "Martinexin Muumitalo-piparkakkumuotit",
+    "textOverride": "Kutsukaa porukka piparitalkoisiin. Yksi kaulii, toinen leikkaa talon osat ja kolmas yrittää pitää katon kasassa kuorrutteen kuivuessa.",
+    "noteOverride": "Martinex Muumitalo Piparkakkumuotti Harmaa",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "vanhempi",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "gingerbread-house",
+    "image": "/tuote-ruoka-muumitalo.webp",
+    "imageAlt": "Martinexin metalliset piparkakkumuotit Muumitalon osia varten",
+    "minAge": 6,
+    "alsoIn": [
+      "askartelu"
+    ]
+  },
+  "pelaaminen-iq": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Jollyroom",
+    "programId": "1329809397",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10135465&fid=481&epi=lahjavalitsin&epi2=pelaaminen-iq&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Fpelit-palapelit%2Flasten-pelit%2Fsmart-games-peli-iq-puzzler-pro",
+    "label": "Katso tuote – Jollyroom",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/pelit-palapelit/lasten-pelit/smart-games-peli-iq-puzzler-pro",
+    "price": 14.9,
+    "titleOverride": "SmartGames IQ Puzzler Pro",
+    "textOverride": "Yhden pelaajan pulmapelissä on 120 tehtävää. Ensin palat pitää saada mahtumaan laudalle, sitten niistä kootaan pyramidi. Ikäsuositus 6+.",
+    "noteOverride": "Smart Games Peli IQ Puzzler Pro",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "logic-puzzle",
+    "image": "/tuote-pelaaminen-iq.webp",
+    "imageAlt": "SmartGames IQ Puzzler Pro -pulmapelin värikkäät palat ja kotelo",
+    "minAge": 6,
+    "alsoIn": [
+      "lautapelit"
+    ]
+  },
+  "lautapelit-muumikimble": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Jollyroom",
+    "programId": "1329809397",
+    "url": "https://id.jollyroom.fi/t/t?a=1487384753&as=2135692721&t=2&tk=1&cupa_sku=10345434&fid=481&epi=lahjavalitsin&epi2=lautapelit-muumikimble&url=https%3A%2F%2Fwww.jollyroom.fi%2Flelut%2Fpelit-palapelit%2Flasten-pelit%2Fmuumi-peli",
+    "label": "Katso tuote – Jollyroom",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://www.jollyroom.fi/lelut/pelit-palapelit/lasten-pelit/muumi-peli",
+    "price": 22.9,
+    "titleOverride": "Muumi-Kimble",
+    "textOverride": "Kuka saa painaa noppaa ensimmäisenä? Muumi-Kimblen ehtii pelata iltapalan ja iltasadun välissä. 2–4 pelaajaa, noin 20 minuuttia, ikäsuositus 4+.",
+    "noteOverride": "Muumi Kimble Peli",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "vanhempi",
+      "ystava"
+    ],
+    "preferredRecipients": ["lapsi"],
+    "giftFamily": "kimble",
+    "image": "/tuote-lautapelit-muumikimble.webp",
+    "imageAlt": "Tacticin Muumi-Kimble, pelilauta ja pelinappulat",
+    "minAge": 4
+  },
+  "kahvi-churrot": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=3623401&fid=2095&epi=lahjavalitsin&epi2=kahvi-churrot&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fchurrot-tai-empanadakset-kahdelle-helsinki-jatkasaari-victorias-cafe-bakery%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/churrot-tai-empanadakset-kahdelle-helsinki-jatkasaari-victorias-cafe-bakery/",
+    "price": 8.9,
+    "titleOverride": "Churrot ja kahvit kahdelle Helsingissä",
+    "textOverride": "Kuusi churroa ja kahvit kahdelle Jätkäsaaren Victoria’s Cafe & Bakeryssa. Sähköinen lahjakortti käy kolmen kuukauden ajan keittiön aukioloaikoina.",
+    "noteOverride": "Churrot tai empanadakset kahdelle | jopa -38 % | Helsinki, Jätkäsaari Churrot kahdelle",
+    "typesOverride": [
+      "kortti",
+      "syotava",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "cafe-treat",
+    "image": "/tuote-kahvi-churrot.webp",
+    "imageAlt": "Churroja, dippikastiketta ja kahvia",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/churrot-tai-empanadakset-kahdelle-helsinki-jatkasaari-victorias-cafe-bakery/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Victoria’s Cafe & Bakery",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "ruoka"
+    ]
+  },
+  "liikunta-keilarata": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4477528&fid=2095&epi=lahjavalitsin&epi2=liikunta-keilarata&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fkeilaus-lahti-hohtokeilaus%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/keilaus-lahti-hohtokeilaus/",
+    "price": 13,
+    "titleOverride": "Tunti keilausta Lahdessa",
+    "textOverride": "Lahden Keilahallissa koko porukka mahtuu samalle radalle (1–5 pelaajaa). Myös hohtokeilaus käy. Kenkävuokra 2,50 € pelaajalta maksetaan erikseen. Sähköinen lahjakortti on voimassa kaksi kuukautta.",
+    "noteOverride": "Keilaus tai hohtokeilaus Lahdessa – 1 h jopa 5 henkilölle vain 13 €, säästä 61 % - Tunnin keilaus tai hohtokeilaus 1-5 hlölle",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "bowling",
+    "image": "/tuote-liikunta-keilarata.webp",
+    "imageAlt": "Keilapallo osuu keiloihin radan päässä",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/keilaus-lahti-hohtokeilaus/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Lahden Keilahalli",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "elamykset"
+    ]
+  },
+  "pelaaminen-talonmies": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4308101&fid=2095&epi=lahjavalitsin&epi2=pelaaminen-talonmies&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fescaperoom-huusmans-pakohuonepeli-3-6-henkilolle-turku%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "21.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/escaperoom-huusmans-pakohuonepeli-3-6-henkilolle-turku/",
+    "price": 79,
+    "titleOverride": "Talonmiehen verstas Turussa",
+    "textOverride": "Kuka porukasta huomaa ensimmäisen vihjeen? Huusman’sin pakohuone 3–6 pelaajalle, ikäraja 8 vuotta. Lahjakortti on voimassa kaksi kuukautta. Varaa peli viimeistään kaksi viikkoa ennen sen vanhenemista.",
+    "noteOverride": "Pakohuone Turku – 3–6 henkilölle 79 € | Huusman’s - Pakohuonepeli 3-6 henkilölle",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "escape-room-experience",
+    "image": "/tuote-pelaaminen-talonmies.webp",
+    "imageAlt": "Escape Room Huusman’sin avaimenreikä ja tunnus",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/escaperoom-huusmans-pakohuonepeli-3-6-henkilolle-turku/",
+      "checkedOn": "21.12.2026"
+    },
+    "operator": "Escape Room Huusman’s",
+    "imageCaption": "Palvelun kuva",
+    "minAge": 8,
+    "alsoIn": [
+      "elamykset"
+    ]
+  }
+});
+
 for (const card of digitalGiftCards) {
   for (const price of card.amounts) {
     const id = card.id + '-' + price;

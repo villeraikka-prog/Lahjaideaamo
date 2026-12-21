@@ -1,6 +1,18 @@
 // Generated from content/guide-favorites.json. Existing finder IDs are never replaced.
 const guideFavoriteIdeas = [
   {
+    "id": "guide-pick-retropaidat",
+    "title": "Retropaita lempijoukkueelta",
+    "text": "Valitse paita kaudelta, josta saaja puhuu vieläkin.",
+    "image": "/opas-kuvitus-retropaita.webp",
+    "imageAlt": "Raidallinen jalkapallopaita",
+    "types": [
+      "esine"
+    ],
+    "price": "Hinta vaihtelee",
+    "unavailableSince": "21.12.2026"
+  },
+  {
     "id": "guide-vm-karting-two",
     "title": "VM Karting kahdelle, Vantaa",
     "text": "Nuori ja kaveri ajavat kumpikin oman 10 minuutin ajovuoronsa. Perehdytys ja kypärät kuuluvat lahjaan. Vähimmäispituus on 135 cm; kummallekin tarvitaan oma tai erikseen hankittava kypärähuppu.",
@@ -101,25 +113,6 @@ const guideFavoriteIdeas = [
       "shop": "Partyking",
       "sponsored": true,
       "matchType": "exact"
-    }
-  },
-  {
-    "id": "guide-pick-retropaidat",
-    "title": "Retropaita lempijoukkueelta",
-    "text": "Poimi seuran paita kaudelta, josta saaja puhuu vieläkin. Linkki vie paitavalikoimaan. Tarkista koko ja mallin toimitusaika.",
-    "image": "/opas-kuvitus-retropaita.webp",
-    "imageAlt": "Viininpunainen ja vaalea raidallinen retrojalkapallopaita",
-    "imageCaption": "Kuvituskuva",
-    "types": [
-      "esine"
-    ],
-    "price": "Tarkista hinta kaupasta",
-    "link": {
-      "url": "https://www.awin1.com/cread.php?awinmid=126139&awinaffid=3170904&clickref=lahja-jalkapallofanille&ued=https%3A%2F%2Ffansjerseyhub1.com%2Fcollections%2Fretro-jerseys",
-      "label": "Selaa retropaitoja – FansJerseyHub",
-      "shop": "FansJerseyHub",
-      "sponsored": true,
-      "matchType": "category"
     }
   },
   {

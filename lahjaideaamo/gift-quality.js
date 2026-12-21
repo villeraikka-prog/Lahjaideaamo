@@ -11,6 +11,17 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "liikunta-stiga": { score: 5, family: "table-football", concept: "liikunta-stiga" },
+  "liikunta-molkky": { score: 4, family: "molkky", concept: "liikunta-molkky" },
+  "koti-aalto18": { score: 5, family: "glass-vase", concept: "koti-aalto18" },
+  "ruoka-kastehelmi": { score: 4, family: "cake-stand", concept: "ruoka-kastehelmi" },
+  "retkeily-wave": { score: 4, family: "multitool", concept: "retkeily-wave" },
+  "ruoka-muumitalo": { score: 5, family: "gingerbread-house", concept: "ruoka-muumitalo" },
+  "pelaaminen-iq": { score: 4, family: "logic-puzzle", concept: "pelaaminen-iq" },
+  "lautapelit-muumikimble": { score: 4, family: "kimble", concept: "lautapelit-muumikimble" },
+  "kahvi-churrot": { score: 4, family: "cafe-treat", concept: "kahvi-churrot" },
+  "liikunta-keilarata": { score: 4, family: "bowling", concept: "liikunta-keilarata" },
+  "pelaaminen-talonmies": { score: 5, family: "escape-room-experience", concept: "pelaaminen-talonmies" },
   "korut-liekki": { score: 5, family: "jewelry-workshop", concept: "korut-liekki" },
   "korut-liekkipari": { score: 5, family: "jewelry-workshop", concept: "korut-liekki" },
   "korut-korukolmikko": { score: 4, family: "jewelry-workshop", concept: "korut-korupaja" },
@@ -240,7 +251,6 @@ const giftQualityMap = {
 
   // pelaaminen
   "pelaaminen-0": { score: 4, family: "game-night", concept: "personal-two-player-game-invitation" },
-  "pelaaminen-1": { score: 2, family: "desk-mat", concept: "generic-xl-gaming-desk-mat" },
   "pelaaminen-2": { score: 3, family: "video-game", concept: "selected-wishlist-video-game" },
   "pelaaminen-3": { score: 4, family: "controller-holder", concept: "boba-fett-controller-holder" },
   "pelaaminen-4": { score: 3, family: "gaming-mouse", concept: "wireless-gaming-mouse" },
@@ -266,7 +276,6 @@ const giftQualityMap = {
   "liikunta-0": { score: 4, family: "planned-walk-and-coffee", concept: "new-running-route-and-coffee" },
   "liikunta-2": { score: 4, family: "padel-racket-bag", concept: "liikunta-2" },
   "liikunta-3": { score: 4, family: "climbing-introduction", concept: "roped-climbing-taster-for-two" },
-  "liikunta-4": { score: 2, family: "massage-ball", concept: "standard-self-massage-ball" },
   "liikunta-5": { score: 3, family: "sports-massage", concept: "single-sports-massage-session" },
   "liikunta-6": { score: 4, family: "sports-watch", concept: "entry-sports-watch" },
   "liikunta-7": { score: 3, family: "personal-training", concept: "single-personal-training-session" },
@@ -281,9 +290,7 @@ const giftQualityMap = {
   "liikunta-kroketti": { score: 4, family: "croquet-set", concept: "family-garden-croquet-set" },
   "liikunta-suppilauta": { score: 5, family: "sup-board", concept: "own-inflatable-sup-board" },
   "liikunta-puistokiekko": { score: 4, family: "frisbee-game", concept: "frisbee-and-shared-park-challenge" },
-  "liikunta-lisa-0": { score: 2, family: "skipping-rope", concept: "basic-training-skipping-rope" },
   "liikunta-lisa-3": { score: 4, family: "table-tennis-set", concept: "two-table-tennis-bats-and-balls" },
-  "liikunta-lisa-4": { score: 5, family: "fan-shirt", concept: "favorite-team-retro-shirt" },
   "liikunta-lisa-5": { score: 4, family: "slideboard", concept: "home-skating-slideboard" },
   "liikunta-lisa-7": { score: 4, family: "guided-paddling", concept: "guided-first-canoe-trip-nuuksio" },
 
@@ -579,7 +586,7 @@ const giftQualityMap = {
   "retkeily-nuuksio": { score: 4, family: "retkeily-nuuksio", concept: "retkeily-nuuksio" },
   "retkeily-karhukoju": { score: 4, family: "retkeily-karhukoju", concept: "retkeily-karhukoju" },
   "retkeily-hiiden-aarre": { score: 4, family: "retkeily-hiiden-aarre", concept: "retkeily-hiiden-aarre" },
-  "pelaaminen-tilan-mysteeri": { score: 4, family: "pelaaminen-tilan-mysteeri", concept: "pelaaminen-tilan-mysteeri" },
+  "pelaaminen-tilan-mysteeri": { score: 4, family: "escape-room-experience", concept: "pelaaminen-tilan-mysteeri" },
   "korut-lasihelmet": { score: 4, family: "jewelry-workshop", concept: "korut-lasihelmet" },
   "kirjat-kirjoitushetki": { score: 4, family: "kirjat-kirjoitushetki", concept: "kirjat-kirjoitushetki" },
   "kahvi-kaveri-100": { score: 3, family: "coffee-merchant-gift-card", concept: "kahvi-kaveri-100" },
@@ -599,7 +606,7 @@ const giftQualityMap = {
   "korut-puusormus": { score: 5, family: "korut-puusormus", concept: "korut-puusormus" },
   "korut-hopeapaja": { score: 5, family: "korut-hopeapaja", concept: "korut-hopeapaja" },
   "kalastus-rovaniemi": { score: 5, family: "kalastus-rovaniemi", concept: "kalastus-rovaniemi" },
-  "lautapelit-exite": { score: 5, family: "lautapelit-exite", concept: "lautapelit-exite" },
+  "lautapelit-exite": { score: 5, family: "escape-room-experience", concept: "lautapelit-exite" },
   "puutarha-maljakko": { score: 5, family: "puutarha-maljakko", concept: "puutarha-maljakko" },
   "koti-soijakynttila": { score: 5, family: "koti-soijakynttila", concept: "koti-soijakynttila" },
   "retkeily-jousi": { score: 5, family: "retkeily-jousi", concept: "retkeily-jousi" },

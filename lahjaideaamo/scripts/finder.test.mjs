@@ -69,7 +69,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'a429912caba0baafae39fb269685592aeff96bd82110ca0592276c19b5912ac7');
+    '32a64961f173b40e7410cbf9b84bafa9b83166e6da0684b026d496db54108776');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1070,7 +1070,8 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(linkedBefore.length, 311);
   for (const idea of linkedBefore) {
-    const retiredOn = ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? '17.12.2026'
+    const retiredOn = ['liikunta-lisa-4', 'pelaaminen-1', 'liikunta-lisa-0', 'liikunta-4'].includes(idea.id) ? '21.12.2026'
+      : ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? '17.12.2026'
       : ['retkeily-lisa-2','puutarha-4','liikunta-1','kauneus-1','kahvi-lisa-3'].includes(idea.id) ? '20.12.2026' : null;
     const saved = retiredOn ? {...idea, unavailableSince:retiredOn} : idea;
     assert.equal(JSON.stringify(ideasById.get(idea.id)), JSON.stringify(saved), idea.id);
@@ -1341,6 +1342,43 @@ test('reviewed maximum searches keep three different gifts and photos in price o
   }
 });
 
+test('a low-priced bowling voucher does not displace a distinct activity near the cap', () => {
+  for (const [budget, today, expected] of [[100, false, [100, 90, 85]], [35, true, [34, 30, 25]]]) {
+    const {targeted} = ideaPools({interest: 'liikunta', type: 'elamys', budget, budgetMode: 'max', today});
+    const cards = openingIdeas([...targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling), 3, today, false);
+    assert.deepEqual(Array.from(cards, idea => idea.budgetCeiling), expected);
+    assert.equal(new Set(cards.map(idea => giftQuality[idea.id].family)).size, 3);
+  }
+});
+
+test('Today gaming results do not open with three escape rooms when a group game fits', () => {
+  const {targeted} = ideaPools({interest: 'pelaaminen', budget: 150, budgetMode: 'band', today: true, recipient: ''});
+  const cards = openingIdeas(targeted, 3, true, true, false, true);
+  assert.equal(cards.length, 3);
+  assert.ok(cards.some(idea => idea.id === 'pelaaminen-nerf'));
+  assert.ok(cards.some(idea => idea.id === 'pelaaminen-talonmies'));
+});
+
+test('children’s experiences under the cap keep Lastenlauantai first and show three distinct activities', () => {
+  const {targeted} = ideaPools({interest: 'elamykset', recipient: 'lapsi', budget: 15, budgetMode: 'max'});
+  // render() orders capped searches by price before selecting the opening cards.
+  const cards = openingIdeas([...targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
+  assert.deepEqual(Array.from(cards, idea => idea.id),
+    ['elamykset-lastenlauantai', 'liikunta-keilarata', 'elamykset-ilmailumuseo']);
+  assert.deepEqual(Array.from(cards, idea => idea.budgetCeiling), [15, 13, 12]);
+  assert.equal(new Set(cards.map(idea => giftQuality[idea.id].family)).size, 3);
+  assert.equal(new Set(cards.map(idea => cardMedia(idea, false).source)).size, 3);
+});
+
+test('a teen gamer gets a playable puzzle and the SNES mug within the €15 cap', () => {
+  const {targeted} = ideaPools({interest: 'pelaaminen', recipient: 'teini', budget: 15, budgetMode: 'max'});
+  const cards = openingIdeas([...targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
+  assert.equal(cards[0].id, 'pelaaminen-iq');
+  assert.ok(cards.some(idea => idea.id === 'pelaaminen-snes-muki'));
+  assert.ok(cards.every(idea => idea.budgetCeiling <= 15));
+  assert.equal(new Set(cards.map(idea => giftQuality[idea.id].family)).size, 3);
+});
+
 test('small budgets open with three choices in the audited gaps', () => {
   const examples = [
     ['koti', 'lapsi', 'koti-aurinkokuntatarrat'],
@@ -1349,9 +1387,7 @@ test('small budgets open with three choices in the audited gaps', () => {
     ['kauneus', 'teini', 'kauneus-kasvomaalaus'],
     ['askartelu', 'lapsi', 'askartelu-yksisarviskiteet'],
     ['askartelu', 'tyokaveri', 'kirjat-pakohuonekirja'],
-    ['elamykset', 'lapsi', 'elamykset-lastenlauantai'],
     ['kahvi', '', 'kahvi-kaakaotikut'],
-    ['pelaaminen', 'teini', 'pelaaminen-snes-muki'],
     ['vaatteet', 'lapsi', 'vaatteet-peppi-rannekorut']
   ];
   for (const [interest, recipient, featured] of examples) {
