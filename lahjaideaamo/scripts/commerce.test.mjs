@@ -113,6 +113,8 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
       ['kahvikaveri-kahvit', 'on.kahvikaveri.fi', '1893886427', 'https://www.kahvikaveri.fi/c/kahvi/']
     ],
     'tarjoukset': [
+      ['nanso-kausiale', 'pin.nanso.com', '2124517590', null],
+      ['smartphoto-kuvalahjat', 'at.smartphoto.fi', '1802125974', 'smartphoto.fi'],
       ['kicks-joulukalenteri', 'go.kicks.fi', '1204771835', 'https://www.kicks.fi/joulukalenteri'],
       ['elamyslahjat-joulukampanja', 'id.elamyslahjat.fi', '2048058240', 'https://www.elamyslahjat.fi/kampanja/joulu-kampanja/'],
       ['ruohonjuuri-juuri-kolme', 'to.ruohonjuuri.fi', '1771797213', 'https://www.ruohonjuuri.fi/collections/juuri-by-ruohonjuuri'],

@@ -19,6 +19,43 @@
     }
   },
   {
+    "id": "nanso-kausiale",
+    "shop": "Nanso",
+    "label": "Kampanja",
+    "title": "Valitut yöasut jopa −40 %",
+    "description": "Vilukissalle sopii Omppu-sarjan flanelliyöpaita. Saman sarjan pyjamapaidan ja -housut voi ostaa erikseen, vaikka eri kokoisina.",
+    "action": "Katso yöasut",
+    "trackingUrl": "https://pin.nanso.com/t/t?a=2124517590&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-12-15T01:00:00+02:00",
+    "expiresAt": "2026-12-23T00:00:00+02:00",
+    "lastDay": "2026-12-22",
+    "image": {
+      "src": "/tarjous-nanso-omppu.jpg",
+      "alt": "Nanson vaaleanpunainen Omppu-flanelliyöpaita.",
+      "width": 400,
+      "height": 533
+    }
+  },
+  {
+    "id": "smartphoto-kuvalahjat",
+    "shop": "Smartphoto",
+    "label": "Tarjouskoodi",
+    "title": "Kuvalahjat jopa −40 %",
+    "description": "Kokoa vuoden parhaista kuvista kirja tai seinäkalenteri. Koodilla saat 10 % alennusta ilman vähimmäisostosta, 30 eurosta alkaen 25 % ja 60 eurosta alkaen 40 %. Ei koske lahjakortteja tai henkilökohtaisia tervehdyskortteja. Ei voi yhdistää muihin tarjouksiin. Toimitus maksetaan erikseen.",
+    "action": "Katso Smartphoton kuvalahjat",
+    "code": "XM26AFS",
+    "trackingUrl": "https://at.smartphoto.fi/t/t?a=1802125974&as=2135692721&t=2&tk=1&url=smartphoto.fi",
+    "startsAt": "2026-10-15T01:00:00+03:00",
+    "expiresAt": "2027-01-04T00:00:00+02:00",
+    "lastDay": "2027-01-03",
+    "image": {
+      "src": "/tuote-kirjat-kuvavuosi.webp",
+      "alt": "Avattu Smartphoton kuvavihko.",
+      "width": 780,
+      "height": 537
+    }
+  },
+  {
     "id": "elamyslahjat-joulukampanja",
     "image": {
       "src": "/tarjous-lasinpuhallus.webp",
