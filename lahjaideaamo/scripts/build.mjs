@@ -201,6 +201,9 @@ if (cloudflare) {
           const url = new URL(href, new URL(route, origin));
           if (url.origin === origin.origin && url.hash) references.push([route, url.pathname, decodeURIComponent(url.hash.slice(1))]);
         }
+        if (route === '/' || html.includes('class="hub-index"') || html.includes('class="guide-ages"') || html.includes('class="voucher-workspace"')) {
+          assets += '  <link rel="stylesheet" href="/browse.css">\n  <script defer src="/browse.js"></script>\n';
+        }
         await writeFile(path, fillResponsiveImages(html.replace('</head>', assets + '</head>')));
       }
     }
