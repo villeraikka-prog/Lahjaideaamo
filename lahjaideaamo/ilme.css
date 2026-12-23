@@ -770,3 +770,16 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   background:#e4f2e9; color:#20483a; font-weight:700; font-size:.8125rem; line-height:1.35;
   white-space:normal; overflow-wrap:anywhere;
 }
+/* Same price and shop as the linked guide. Keep the whole tile clickable. */
+.home-shelf-caption .shelf-shop {
+  display:block;
+  margin-top:5px;
+  color:#355350;
+  font:650 13px/1.35 var(--sans);
+  overflow-wrap:anywhere;
+}
+.home-shelf-caption > div { min-width:0; }
+@media (max-width:640px) {
+  .home-shelf-caption .shelf-shop {font-size:12px;}
+  .home-shelf-caption h3 {line-height:1.24;}
+}

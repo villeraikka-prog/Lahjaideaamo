@@ -18,7 +18,7 @@ export const finderOptions = {
     ["korut", "Korut ja kivet"],
     ["pelaaminen", "Videopelit"],
     ["liikunta", "Liikunta ja treeni"],
-    ["kahvi", "Kahvi ja tee"],
+    ["kahvi", "Kahvi, tee ja kaakao"],
     ["vaatteet", "Vaatteet ja tyyli"],
     ["kauneus", "Kauneus"],
     ["lautapelit", "Lautapelit"],

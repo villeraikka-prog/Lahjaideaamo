@@ -23,6 +23,10 @@ export function fillHomeShelf(html) {
     if (links.has(href)) throw new Error('Duplicate gift shelf idea: ' + href);
     links.add(href);
     const photo = responsiveImage(image, sizes);
+    const price = pick?.price || entry.price;
+    const seller = pick?.shop || entry.seller;
+    const shopLine = seller ? '<small class="shelf-shop">' +
+      (price ? escape(price) + ' · ' : '') + escape(seller) + '</small>' : '';
     const variants = photo ? ' srcset="' + escape(photo.srcset) + '" sizes="' + escape(photo.sizes) + '"' +
       ' width="' + photo.width + '" height="' + photo.height + '"' : '';
     return '<article data-shelf-tags="' + escape(entry.tags.join(' ')) + '">\n' +
@@ -30,7 +34,7 @@ export function fillHomeShelf(html) {
       '    <img' + (entry.contain ? ' class="home-shelf-product"' : '') + ' src="' + escape(photo?.src || image) + '"' +
       variants + ' alt="" decoding="async" loading="lazy">\n' +
       '    <div class="home-shelf-caption"><div><p>' + escape(entry.label) + '</p><h3>' + escape(title) +
-      '</h3></div><span aria-hidden="true">↗</span></div>\n' +
+      '</h3>' + shopLine + '</div><span aria-hidden="true">↗</span></div>\n' +
       '  </a>\n</article>';
   });
   for (const tag of tags) {

@@ -42,7 +42,7 @@ function loadFinder(script = source) {
   vm.runInNewContext(script.slice(0, script.indexOf('  function selectionUrl()')) +
     script.slice(script.indexOf('  function affiliateReferrerPolicy('), script.indexOf('  function ideaLink(')) +
     script.slice(script.indexOf('  const themePhoto'), script.indexOf('  // Keep the card illustrated if')) +
-    'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, maxBudgetLabels, budgetModeForUrl, matchesBudget, makeIdea, recipientLabels, recipientIdeas, isChildPick, ideasById, merchantKey, diverseFirst, discoveryOrder, surpriseChoices, openingIdeas, cardMedia}; })();', sandbox);
+    'globalThis.finder = {ideaPools, nearbyOptions, themedIdeas, budgetLabels, maxBudgetLabels, budgetModeForUrl, matchesBudget, makeIdea, recipientLabels, recipientIdeas, isChildPick, ideasById, merchantKey, diverseFirst, discoveryOrder, surpriseChoices, openingIdeas, cardMedia, recipientOpening}; })();', sandbox);
   return sandbox.finder;
 }
 const baseline = loadFinder([offersSource, appSource].join('\n'));
@@ -1910,5 +1910,66 @@ test('small Today projects put a specific activity before the reading month and 
     assert.notEqual(sample.searchParams.get('url'), card.searchParams.get('url'));
     assert.ok(cardMedia(item).html.includes(item.sampleHref.replaceAll('&', '&amp;')));
     assert.ok(!ideaPools({...filters,today:false}).targeted.includes(item));
+  }
+});
+
+test('a child can use a cocoa outing card under a maximum, never in the wrong price band', () => {
+  const request = {interest:'kahvi', recipient:'lapsi', today:false, budget:50, budgetMode:'max', type:'kortti'};
+  const card = ideaPools(request).targeted.find(item => item.id === 'retkeily-kaakaoretki-10');
+  assert.ok(card?.link && card.sampleHref);
+  assert.equal(card.budgetCeiling, 10);
+  assert.match(card.text, /kaakao/);
+  assert.ok(!ideaPools({...request, budgetMode:'band'}).targeted.includes(card));
+  assert.ok(!ideaPools({...request, type:'esine'}).targeted.includes(card));
+});
+test('recipient openings keep all choices and vary the first relevant gift', () => {
+  const {recipientOpening} = loadFinder();
+  const unique = new Set();
+  for (const interest of Object.keys(themedIdeas)) {
+    const leaders = new Set();
+    for (const recipient of Object.keys(recipientLabels)) {
+      for (const budget of [15, 20, 35, 50, 75, 100, 150, 300]) {
+        const input = {budget, budgetMode:'max', recipient, interest, today:false, type:''};
+        const {targeted} = ideaPools(input);
+        const src = [...targeted].sort((a,b) => b.budgetCeiling - a.budgetCeiling);
+        const shown = recipientOpening(src, input);
+        const itemInput = {...input, type: 'esine'};
+        const items = [...ideaPools(itemInput).targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling);
+        const physical = recipientOpening(items, itemInput);
+        assert.equal(physical.length, items.length);
+        assert.deepEqual([...physical].map(x => x.budgetCeiling), items.map(x => x.budgetCeiling));
+        assert.ok(physical.every(x => items.includes(x) && x.types.includes('esine')));
+        assert.equal(shown.length, src.length);
+        assert.ok(shown.every(x => src.includes(x) && x.budgetCeiling <= budget));
+        assert.deepEqual([...shown].map(x => x.id).sort(), src.map(x => x.id).sort());
+        for (const change of [{today:true}, {type:'kortti'}, {budgetMode:'band'}]) {
+          assert.equal(recipientOpening(src, {...input, ...change}), src);
+        }
+        if (budget === 50) {
+          const first = openingIdeas(shown, 3, false, false)[0];
+          leaders.add(first.id);
+          unique.add(first.id);
+          assert.notEqual(first.id, 'kirjat-hevoshullu');
+        }
+      }
+    }
+    assert.ok(leaders.size >= 3, interest + ': different readers deserve different options');
+  }
+  assert.ok(unique.size >= 67);
+});
+
+test('each recipient has three options per topic in capped same-day and object searches', () => {
+  for (const recipient of Object.keys(recipientLabels)) {
+    for (const interest of Object.keys(themedIdeas)) {
+      for (const filters of [{today:true, type:''}, {today:false, type:'esine'}]) {
+        const {targeted} = ideaPools({interest,recipient,budget:50,budgetMode:'max',...filters});
+        const sample = openingIdeas(targeted, 3, filters.today, false);
+        assert.equal(sample.length, 3, recipient + '/' + interest);
+        for (const x of sample) {
+          assert.ok(x.link && x.budgetCeiling <= 50);
+          assert.ok(filters.today ? !!x.mode : x.types.includes('esine'));
+        }
+      }
+    }
   }
 });

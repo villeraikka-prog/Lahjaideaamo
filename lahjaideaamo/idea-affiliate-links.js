@@ -13202,6 +13202,7 @@ const digitalGiftCards = [
   },
   {
     "id": "retkeily-kaakaoretki",
+    "alsoIn": ["kahvi"],
     "shop": "Scandinavian Outdoor",
     "amounts": [
       10
@@ -13494,14 +13495,19 @@ const digitalGiftCards = [
     "sourceUrl": "https://www.smartphoto.fi/lahjakortit?pvc=GiftVoucher2",
     "checkedOn": "20.12.2026",
     "delivery": "Sähköpostiin pian, maksu luottokortilla",
-    "title": "Rasia ensimmäisille koruille",
-    "text": "Ottakaa kuva lapsen aarteista ja tilatkaa se Smartphoton kortilla rasian kanteen. Rasia alkaen 21,95 € + postikulut. Käyttäkää loput samalla kertaa vaikka valokuviin.",
+    "title": "Korurasia omalla kuvalla",
+    "text": "Valitkaa rasian kanteen kuva tärkeästä päivästä tai lapsen omista aarteista. Rasia maksaa Smartphotolla alkaen 21,95 € ja lisäksi postikulut. Käyttäkää lahjakortti kerralla, loput vaikka valokuviin.",
     "note": "Osta luottokortilla. Käytä koodi kerralla, loppusummaa ei hyvitetä. Huomioi toimituskulut.",
     "image": "/tuote-korut-muistorasia.webp",
     "alt": "Smartphoton metallirasia, jonka kannessa on kuvakollaasi.",
     "caption": "Esimerkkituote",
     "recipients": [
-      "lapsi"
+      "lapsi",
+      "teini",
+      "ystava",
+      "vanhempi",
+      "kumppani",
+      "tyokaveri"
     ]
   },
   {

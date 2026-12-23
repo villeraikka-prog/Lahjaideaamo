@@ -1151,9 +1151,12 @@
     // Max and “Alle 50 €” have different boundaries. For an open-ended
     // band use the first eligible value instead of inflating the gift.
     const smallBudget = budget === 15 || (budgetMode === 'max' && budget === 20);
+    // Same-day and gift card searches under a maximum include lower-priced
+    // activity cards. Denominations still obey the actual selected price range.
+    const includeSmallCards = smallBudget || (budgetMode === 'max' && (type === 'kortti' || today));
     const chosenCards = new Set();
     if (today || type === 'kortti') for (const [id, choices] of cardOptions) {
-      if (smallActivities.has(id) && (!smallBudget || interest === 'yllata' ||
+      if (smallActivities.has(id) && (!includeSmallCards || interest === 'yllata' ||
           (!recipient && choices[0].recipients.length === 1))) continue;
       if (!(interest === 'yllata' && type === 'kortti') && !id.startsWith(interest + '-') && !themedIdeas[interest]?.includes(choices[0])) continue;
       const eligible = choices.filter(item => (!recipient || item.recipients.includes(recipient)) &&
@@ -1220,7 +1223,12 @@
         (item.id !== 'elamykset-virtuaalilento' || !ids.has('elamykset-lisa-4')) &&
         (item.id !== 'kirjat-lukuretki' || !ids.has('kirjat-nextory')));
     };
-    const theme = themedIdeas[interest];
+    // Both items are invitations to an activity. Only extend the capped
+    // Experiences search when a tangible gift is specifically requested.
+    const activityItems = budgetMode === 'max' && type === 'esine' && interest === 'elamykset'
+      ? ['liikunta-siirrettava-frisbeekori', 'kirjat-pakohuonekirja'].map(id => ideasById.get(id)).filter(Boolean)
+      : [];
+    const theme = activityItems.length ? [...new Set([...themedIdeas[interest], ...activityItems])] : themedIdeas[interest];
     if (theme) {
       const rankedTheme = ranked(theme);
       // Prefer a concrete activity within this band. Keep a reading tip
@@ -1571,6 +1579,176 @@
     const id = overlappingIdeas.get(idea.id) || idea.id;
     return giftQuality[id]?.concept || id;
   };
+  // Choices for different people in the same hobby, in editorial order.
+  const giftShortlists = {
+    retkeily: {
+      kumppani: 'retkeily-leiparauta retkeily-3 retkeily-saimaa retkeily-1 koti-muurla-emalimuki',
+      ystava: 'retkeily-atreenalin retkeily-4 retkeily-retki liikunta-taskukiekko kahvi-lemmel',
+      vanhempi: 'retkeily-3 retkeily-retki retkeily-4 retkeily-2 kahvi-lemmel',
+      lapsi: 'retkeily-koydet liikunta-siirrettava-frisbeekori retkeily-lisa-1 retkeily-lasten-retkiopas retkeily-kaleidoskooppi',
+      teini: 'retkeily-4 liikunta-siirrettava-frisbeekori retkeily-saimaa liikunta-taskukiekko koti-muurla-emalimuki',
+      tyokaveri: 'retkeily-retki retkeily-3 retkeily-atreenalin kahvi-lemmel koti-muurla-emalimuki',
+    },
+    ruoka: {
+      kumppani: 'ruoka-4 ruoka-fondue ruoka-aeronamnam ruoka-lisa-1 kahvi-churrot',
+      ystava: 'ruoka-fondue ruoka-farkkuessu ruoka-beethoven ruoka-2 ruoka-sushi',
+      vanhempi: 'ruoka-kastehelmi ruoka-vohvelit ruoka-kakkuvuoka ruoka-muumitalo ruoka-myy',
+      lapsi: 'ruoka-hattarakone ruoka-muumitalo kahvi-kaakaotikut ruoka-suomimuotti',
+      teini: 'ruoka-2 ruoka-hattarakone ruoka-fondue ruoka-sushi kahvi-kaakaotikut',
+      tyokaveri: 'ruoka-farkkuessu ruoka-beethoven ruoka-kastehelmi ruoka-myy ruoka-2',
+    },
+    musiikki: {
+      kumppani: 'musiikki-3 musiikki-4 musiikki-lisa-3 musiikki-5 musiikki-1',
+      ystava: 'musiikki-4 musiikki-3 musiikki-lisa-3 musiikki-5 musiikki-1',
+      vanhempi: 'musiikki-0 musiikki-3 musiikki-4 musiikki-1 musiikki-2',
+      lapsi: 'musiikki-lisa-3 musiikki-0 musiikki-mikrofoni musiikki-5 musiikki-biisivihko',
+      teini: 'musiikki-3 musiikki-4 musiikki-0 musiikki-biisivihko musiikki-1',
+      tyokaveri: 'musiikki-lisa-3 musiikki-4 musiikki-0 musiikki-5 musiikki-2',
+    },
+    kirjat: {
+      kumppani: 'kirjat-2 kirjat-kirjavalo kirjat-nextory kirjat-kuvamerkki kirjat-muumiperhe kirjat-taikatalvi',
+      ystava: 'kirjat-kirjavalo kirjat-lisa-2 kirjat-2 kirjat-6 kirjat-taikakauppa kirjat-lisa-0',
+      vanhempi: 'kirjat-nextory kirjat-2 kirjat-kirjavalo kirjat-muumiperhe kirjat-kuvamerkki',
+      lapsi: 'kirjat-3 kirjat-aku kirjat-muumiperhe kirjat-lisa-6 kirjat-taikatalvi',
+      teini: 'kirjat-aku kirjat-2 kirjat-taikakauppa kirjat-pakohuonekirja kirjat-6',
+      tyokaveri: 'kirjat-lisa-2 kirjat-nextory kirjat-2 kirjat-lisa-0 kirjat-muumiperhe kirjat-pakohuonekirja',
+    },
+    puutarha: {
+      kumppani: 'puutarha-kukkaseppele puutarha-3 puutarha-2 puutarha-bonsai puutarha-lemmikinkylvo',
+      ystava: 'puutarha-2 puutarha-kukkaseppele puutarha-lihansyoja puutarha-lisa-0 puutarha-1',
+      vanhempi: 'puutarha-kotipuutarha puutarha-2 puutarha-kasvatussetti puutarha-lisa-4 puutarha-0',
+      lapsi: 'puutarha-avaruus puutarha-lihansyoja puutarha-lisa-3',
+      teini: 'puutarha-lihansyoja puutarha-avaruus puutarha-5 puutarha-lisa-0 puutarha-bonsai',
+      tyokaveri: 'puutarha-kasvatussetti puutarha-kotipuutarha puutarha-2 puutarha-bonsai puutarha-1',
+    },
+    korut: {
+      kumppani: 'korut-lisa-3 korut-7 korut-roihu korut-3 korut-0',
+      ystava: 'korut-korupaja korut-1 korut-lisa-4 korut-3',
+      vanhempi: 'korut-7 korut-roihu korut-korupaja korut-lisa-1 korut-3',
+      lapsi: 'korut-perhoskaulakoru korut-2 vaatteet-peppi-rannekorut',
+      teini: 'korut-roihu korut-perhoskaulakoru korut-korupaja korut-0 korut-3',
+      tyokaveri: 'korut-1 korut-korupaja korut-roihu korut-lisa-4 korut-lisa-1',
+    },
+    pelaaminen: {
+      kumppani: 'pelaaminen-lisa-5 pelaaminen-7 pelaaminen-laser pelaaminen-lisa-2 pelaaminen-zelda',
+      ystava: 'pelaaminen-7 pelaaminen-lisa-5 pelaaminen-4 pelaaminen-bario pelaaminen-snes-muki',
+      vanhempi: 'pelaaminen-pelit pelaaminen-lisa-5 pelaaminen-4 pelaaminen-snes-muki pelaaminen-lisa-2',
+      lapsi: 'pelaaminen-aksolotli pelaaminen-yoshi-pehmo pelaaminen-laser pelaaminen-minecraft-vihko pelaaminen-minecraftjuliste',
+      teini: 'pelaaminen-4 pelaaminen-7 pelaaminen-aksolotli pelaaminen-zelda pelaaminen-minecraft-vihko',
+      tyokaveri: 'pelaaminen-zelda pelaaminen-pelit pelaaminen-lisa-5 pelaaminen-7 pelaaminen-snes-muki pelaaminen-bario',
+    },
+    liikunta: {
+      kumppani: 'liikunta-tanssipari liikunta-3 liikunta-verkot liikunta-keilarata liikunta-taskukiekko',
+      ystava: 'liikunta-3 liikunta-boulderointi liikunta-siirrettava-frisbeekori liikunta-reaktion liikunta-taskukiekko',
+      vanhempi: 'liikunta-molkky liikunta-reittijuliste liikunta-keilarata liikunta-koydenveto',
+      lapsi: 'liikunta-siirrettava-frisbeekori liikunta-goal-suomi liikunta-lastenmaa',
+      teini: 'liikunta-goal-suomi pelaaminen-laser liikunta-boulderointi liikunta-heittopeli liikunta-taskukiekko',
+      tyokaveri: 'koti-cornhole liikunta-molkky liikunta-lisa-3 liikunta-taskukiekko liikunta-keilarata',
+    },
+    kahvi: {
+      kumppani: 'kahvi-mutteripannu kahvi-keramiikka kahvi-2 kahvi-churrot kahvi-kuviot',
+      ystava: 'kahvi-keramiikka kahvi-2 kahvi-lisa-2 kahvi-arvostelu kahvi-3',
+      vanhempi: 'kahvi-2 kahvi-mutteripannu kahvi-lisa-4 elamykset-lisa-1 kahvi-lisa-1',
+      lapsi: 'kahvi-leikkikahvila kahvi-teekutsut kahvi-piirrosmuki kahvi-kaakaotikut kahvi-rooibos',
+      teini: 'kahvi-lisa-2 kahvi-kaakaotikut kahvi-kuviot kahvi-lisa-1',
+      tyokaveri: 'kahvi-arvostelu kahvi-lisa-2 kahvi-lemmel kahvi-1 kahvi-lisa-1',
+    },
+    vaatteet: {
+      kumppani: 'vaatteet-5 vaatteet-4 vaatteet-lisa-6 vaatteet-6 vaatteet-1',
+      ystava: 'vaatteet-farkkupaja vaatteet-0 vaatteet-lisa-3 vaatteet-6 vaatteet-korttitasku',
+      vanhempi: 'vaatteet-0 vaatteet-3 vaatteet-4 vaatteet-1 vaatteet-haukku',
+      lapsi: 'vaatteet-lisa-3 vaatteet-yksisarviscollege vaatteet-1 vaatteet-peppi-rannekorut',
+      teini: 'vaatteet-korttitasku vaatteet-3 vaatteet-lisa-3 vaatteet-6 vaatteet-1',
+      tyokaveri: 'vaatteet-3 vaatteet-0 vaatteet-lisa-3 vaatteet-1 vaatteet-6',
+    },
+    kauneus: {
+      kumppani: 'kauneus-senvana kauneus-malin-goetz-discovery kauneus-baiobay kauneus-naamio',
+      ystava: 'kauneus-malin-goetz-discovery kauneus-3 kauneus-baiobay kauneus-naamio kauneus-banila',
+      vanhempi: 'kauneus-rovaniemi kauneus-3 kauneus-baiobay kauneus-viileys',
+      lapsi: 'kauneus-2 askartelu-hedelmasaippua',
+      teini: 'kauneus-luomivaripuikot kauneus-maskipaja kauneus-depend-crystal-nail-art',
+      tyokaveri: 'kauneus-3',
+    },
+    lautapelit: {
+      kumppani: 'lautapelit-lisa-2 lautapelit-vaajasalo lautapelit-lisa-3 lautapelit-1 kirjat-pakohuonekirja',
+      ystava: 'lautapelit-vaajasalo lautapelit-kirje lautapelit-pelipoyta lautapelit-3 lautapelit-2',
+      vanhempi: 'lautapelit-6 lautapelit-pelipoyta lautapelit-muumikimble lautapelit-kuvamuisti lautapelit-kuvapakka',
+      lapsi: 'lautapelit-muumikimble kalastus-ensipeli lautapelit-kuvamuisti lautapelit-piirrajaarvaa lautapelit-1',
+      teini: 'lautapelit-lisa-3 lautapelit-kissaflipperi lautapelit-chocobo pelaaminen-iq lautapelit-1',
+      tyokaveri: 'lautapelit-pelipoyta lautapelit-kirje lautapelit-lisa-2 lautapelit-3',
+    },
+    koti: {
+      kumppani: 'koti-juustolauta koti-fungo koti-3 koti-kuvamagneetit koti-lisa-1',
+      ystava: 'koti-krysanteemi koti-7 koti-durin koti-0 koti-muurla-emalimuki',
+      vanhempi: 'koti-4 koti-3 ruoka-vohvelit koti-muurla-emalimuki koti-kuvamagneetit',
+      lapsi: 'koti-felix koti-tahtitaivas koti-2 koti-aurinkokuntatarrat',
+      teini: 'koti-tahtitaivas koti-auringonlasku koti-0 koti-aurinkokuntatarrat',
+      tyokaveri: 'koti-7 koti-3 koti-fungo koti-muurla-emalimuki koti-lisa-1',
+    },
+    lemmikit: {
+      kumppani: 'lemmikit-muotokuva lemmikit-lisa-6 lemmikit-koirakoulu lemmikit-3 lemmikit-lisa-0',
+      ystava: 'lemmikit-lisa-6 lemmikit-2 lemmikit-4 lemmikit-pekonifrisbee lemmikit-3',
+      vanhempi: 'lemmikit-koirakoulu lemmikit-2 lemmikit-3 lemmikit-lisa-3 lemmikit-lisa-0',
+      lapsi: 'lemmikit-3 lemmikit-1 lemmikit-kissanminttukuplat',
+      teini: 'lemmikit-2 lemmikit-muotokuva lemmikit-4 lemmikit-3 lemmikit-lisa-0',
+      tyokaveri: 'lemmikit-4 lemmikit-3 lemmikit-lisa-0 lemmikit-lisa-3 lemmikit-pekonifrisbee',
+    },
+    elamykset: {
+      kumppani: 'elamykset-retkihuopa elamykset-5 elamykset-filmikuvausretki elamykset-2 elamykset-lisa-1',
+      ystava: 'elamykset-filmikuvausretki elamykset-5 elamykset-4 liikunta-reaktion liikunta-keilarata',
+      vanhempi: 'elamykset-lisa-3 elamykset-retkihuopa elamykset-5 elamykset-lisa-0 elamykset-ilmailumuseo',
+      lapsi: 'elamykset-lisa-4 elamykset-taika elamykset-lastenlauantai elamykset-lisa-0 elamykset-ilmailumuseo',
+      teini: 'elamykset-4 elamykset-lisa-4 liikunta-reaktion elamykset-2',
+      tyokaveri: 'elamykset-5 elamykset-lisa-3 elamykset-retkihuopa liikunta-keilarata elamykset-lisa-1',
+    },
+    kalastus: {
+      kumppani: 'kalastus-lisa-4 kalastus-5 kalastus-4 kalastus-lisa-3 kalastus-lisa-0',
+      ystava: 'kalastus-valoa kalastus-ahven kalastus-lisa-4 kalastus-lisa-3 kalastus-keittokirja',
+      vanhempi: 'kalastus-4 kalastus-5 kalastus-ahven kalastus-keittokirja kalastus-lisa-0',
+      lapsi: 'kalastus-ensipeli kalastus-lisa-0 kalastus-0 kalastus-1',
+      teini: 'kalastus-junior kalastus-ahven kalastus-lisa-3 kalastus-lisa-0',
+      tyokaveri: 'kalastus-onkisetti kalastus-lisa-4 kalastus-valoa kalastus-lisa-3 kalastus-keittokirja',
+    },
+    askartelu: {
+      kumppani: 'askartelu-omakuva askartelu-premium-2 askartelu-paintparty askartelu-aalto askartelu-1',
+      ystava: 'askartelu-paintparty askartelu-jaateloauto askartelu-hedelmasaippua askartelu-lisa-0',
+      vanhempi: 'askartelu-premium-2 askartelu-revontulet askartelu-omakuva askartelu-4 ruoka-muumitalo',
+      lapsi: 'askartelu-astro askartelu-jungle askartelu-mysteerikemia askartelu-glow-kristallit askartelu-yksisarviskiteet',
+      teini: 'askartelu-jaateloauto askartelu-6 askartelu-3 askartelu-aalto askartelu-1',
+      tyokaveri: 'askartelu-revontulet askartelu-premium-2 askartelu-2 askartelu-lisa-0',
+    },
+  };
+
+  // The shortlists only reorder already eligible results. A shop card, age,
+  // family, individual gift type or the delivery promise can never bypass the
+  // ordinary filters. Old price-band URLs retain their original selection.
+  function recipientOpening(ordered, {recipient, interest, budget, budgetMode, today, type}) {
+    if (budgetMode !== 'max' || today || (type && type !== 'esine') || !recipient || interest === 'yllata') return ordered;
+    const ids = giftShortlists[interest]?.[recipient]?.split(' ') || [];
+    const choices = new Map(ordered.map(idea => [idea.id, idea]));
+    const opening = [];
+    const shops = new Set();
+    const ceiling = Math.min(budget, ordered[0]?.budgetCeiling || budget);
+    const floor = ceiling * (budget <= 55 ? .30 : .57);
+    for (const id of ids) {
+      const idea = choices.get(id);
+      if (!idea || idea.budgetCeiling < floor || !idea.link) continue;
+      const shop = merchantKey(idea);
+      if (shops.has(shop)) continue;
+      opening.push(idea);
+      shops.add(shop);
+      if (opening.length === 3) break;
+    }
+    const rest = ordered.filter(idea => !opening.includes(idea));
+    // A horse magazine is a specialist interest even among young readers.
+    const general = rest.filter(x => x.id !== 'kirjat-hevoshullu');
+    const specialist = rest.filter(x => x.id === 'kirjat-hevoshullu');
+    const curated = [...opening, ...general, ...specialist];
+    // The physical-item filter promises descending price order. Within
+    // equally priced items the recipient still decides which appears first.
+    return type === 'esine' ? curated.sort((a, b) => b.budgetCeiling - a.budgetCeiling) : curated;
+  }
+
   function openingIdeas(ordered, limit, today, preferElectronic = true, discovery = false, allowOperators = false) {
     const ready = idea => idea.mode === 'Sähköinen' && idea.quote;
     const pool = today && preferElectronic
@@ -2148,11 +2326,11 @@
     window.LahjaEvents?.setFinderContext({...selection, budget_mode: budgetMode});
     const {targeted, other} = ideaPools(selection);
     const hasCategory = interest !== 'yllata';
-    // Cap searches use the closest eligible price, including the two lowest caps.
+    // Price is the fallback order after choosing a recipient-specific opening.
     const byPrice = budgetMode === 'max';
     const closestFirst = ideas => byPrice
       ? [...ideas].sort((a, b) => b.budgetCeiling - a.budgetCeiling) : ideas;
-    const orderedTargeted = closestFirst(targeted);
+    const orderedTargeted = recipientOpening(closestFirst(targeted), selection);
     const opening = openingIdeas(orderedTargeted, categoryLimit, today, !byPrice, false, hasCategory && budgetMode === 'band');
     let alternatives;
     if (hasCategory) {

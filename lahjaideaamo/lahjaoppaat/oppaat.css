@@ -103,3 +103,19 @@
   }
   .guide-main .hub-section-cover .hub-direction { margin-top: 8px; font-size: .8125rem; line-height: 1.5; }
 }
+/* Make room for long Finnish compounds before the category grid collapses. */
+.hub-features .hub-side .hub-caption, .hub-shelf a > div { min-width:0; }
+.hub-features .hub-side .hub-caption h2,
+.hub-shelf a strong,
+.hub-section-cover h2 { overflow-wrap:anywhere; hyphens:auto; }
+@media (max-width:460px) {
+  .guide-main .hub-shelf { grid-template-columns:minmax(0,1fr); }
+  .guide-main .hub-shelf img { width:52px; }
+  .guide-main .hub-shelf a { gap:14px; padding:8px; }
+  .guide-main .hub-shelf a strong { font-size:1.075rem; }
+}
+@media (max-width:400px) {
+  .guide-main .hub-section-cover { grid-template-columns:minmax(0,1fr) 26%; }
+  .guide-main .hub-section-cover > div { padding:14px; }
+  .guide-main .hub-section-cover h2 { font-size:clamp(1.25rem,6.1vw,1.5rem); }
+}
