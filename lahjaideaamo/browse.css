@@ -145,3 +145,96 @@
   .guide-content article :is([id], a[href], button, select, input, summary) { scroll-margin-top: calc(var(--age-top, 66px) + 70px); }
 }
 @media print { .age-rail, .guide-search, .guide-chips, .guide-count { display: none; } }
+
+/* Saved ideas: the media and price share a header, long text and actions get the full row. */
+.home-page section.favorites:has(#favorites-list) {padding:0; border:0; background:none; box-shadow:none}
+#favorites-title {font-size:clamp(23px,5vw,30px); letter-spacing:-.035em}
+#favorites-note {font-size:14px; margin:6px 0 12px}
+#favorites-disclosure {font-size:12px; margin:8px 0}
+#favorites-card:not([hidden]) {display:inline-flex; align-items:center; min-height:44px; margin-top:12px}
+#gift-compare .compare-toggle {width:100%; min-height:46px; border-radius:12px}
+.home-page #favorites-list {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:14px; align-items:stretch}
+.home-page #favorites-list li {
+ display:grid; grid-template-columns:74px minmax(0,1fr) 44px; grid-template-rows:auto auto 1fr;
+ gap:5px 11px; padding:14px; background:white; border-radius:16px; border:1px solid #dedfeb; align-items:center; min-width:0;
+}
+#favorites-list li > div:not(.card-media) {display:contents}
+.home-page #favorites-list li .card-media {grid-area:1/1/3/2; width:74px; height:74px; margin:0; border-radius:11px; overflow:hidden}
+.home-page #favorites-list li .card-media img {width:100%; height:100%; margin:0}
+#favorites-list li > div > strong {grid-area:1/2; align-self:end; font-size:16px; line-height:1.24; overflow-wrap:anywhere}
+#favorites-list li > div:not(.card-media) > span {grid-area:2/2; align-self:start; margin:0; color:#3543cb; font-size:15px; font-weight:750}
+#favorites-list li:not(:has(.card-media)) > div > :is(strong,span) {grid-column:1/3}
+#favorites-list li > div > :is(p,div:not(.card-media),a,small) {grid-column:1/-1; margin:0; min-width:0}
+.home-page #favorites-list li p:not(.shopping-option) {font-size:14px; line-height:1.5; margin:6px 0; align-self:start}
+.home-page #favorites-list li :is(.shopping-option,.approved-offer-cta,.partner-item) {margin:0; width:100%; display:grid; grid-template-columns:1fr; gap:4px}
+.home-page #favorites-list li :is(.shopping-option,.approved-offer-cta,.partner-item) a {
+ display:flex; align-items:center; justify-content:center; width:100%; box-sizing:border-box; background:#3542c4; color:white;
+ border-radius:11px; min-height:44px; padding:9px; font-size:14px; line-height:1.35; text-align:center; text-decoration:none; overflow-wrap:anywhere
+}
+.home-page #favorites-list li small {font-size:12px; text-align:center; margin:0}
+.home-page #favorites-list li > button[aria-label] {
+ grid-area:1/3/3/4; display:grid; place-items:center; background:#eeeffc; color:#3543cb; width:44px; height:44px;
+ border-radius:50%; font-size:0; line-height:0; border:none; margin:0; padding:0; min-width:0
+}
+.home-page #favorites-list li > button[aria-label]::before {
+ content:""; width:22px; height:22px; margin:0; background:currentColor; filter:none;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21L3 12C-2 6 6-1 12 6C18-1 26 6 21 12Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.home-page #favorites-list li > button[aria-pressed=false]::before {content:"+"; mask:none; background:none; font:600 22px/1 sans-serif}
+#favorites-list :is(a,button):focus-visible, #home-shelf-filters button:focus-visible {outline:3px solid #253199; outline-offset:2px}
+
+/* Salvia */
+body.home-page .home-gift-shelf {
+ background:linear-gradient(155deg,#dfede1,#f3f5e6 85%); border:0; border-radius:20px; box-shadow:none; padding:clamp(12px,1.6vw,22px)
+}
+#home-shelf-title {color:#193d32; letter-spacing:-.04em}
+#home-shelf-next {background:#204b40; color:white; border-radius:12px; font-size:14px; min-height:44px; padding:0 14px; border:0}
+#home-shelf-next::after {content:" →"; white-space:pre}
+#home-shelf-next:hover {background:#153a30}
+#home-shelf-filters {margin:3px 0 12px; gap:0 20px; justify-content:flex-start; border-bottom:1px solid #1b44342b; flex-wrap:wrap}
+#home-shelf-filters button {background:none; color:#315246; border:0; border-radius:0; padding:0 3px; font-size:14px; font-weight:650; min-height:44px}
+#home-shelf-filters button[aria-pressed=true] {color:#193d32; box-shadow:inset 0 -3px #193d32}
+#home-shelf-grid {gap:14px}
+.home-page #home-shelf-grid a.home-shelf-card {border:0; box-shadow:none; background:transparent; border-radius:12px; height:100%}
+.home-page #home-shelf-grid a.home-shelf-card > img {width:100%; height:clamp(135px,14vw,200px); border-radius:13px; flex:none}
+.home-page #home-shelf-grid a.home-shelf-card:not(.shelf-context) > img.home-shelf-product {object-fit:contain; background:white; padding:3px; box-sizing:border-box}
+.home-page #home-shelf-grid .home-shelf-card .home-shelf-caption {padding:9px 1px 5px; gap:4px}
+#home-shelf-grid .home-shelf-caption h3 {line-height:1.24; letter-spacing:-.025em; color:#192e2a}
+.home-page #home-shelf-grid .home-shelf-card .home-shelf-caption p {font-size:13px; color:#415e54; margin-bottom:3px}
+#home-shelf-grid .home-shelf-caption > span {color:#123f30; background:#ffffffaf}
+@media (max-width:600px) {
+ #home-shelf-title {font-size:clamp(19px,5.75vw,24px)}
+ #home-shelf-next {font-size:13px; padding:0 10px}
+ #home-shelf-filters {justify-content:space-between; gap:0; margin:2px 0 10px}
+ #home-shelf-filters button {font-size:clamp(11px,3.15vw,14px); padding:0 2px}
+ #home-shelf-grid {gap:9px}
+ .home-page #home-shelf-grid a.home-shelf-card > img {height:clamp(106px,30.5vw,168px)}
+ .home-page #home-shelf-grid .home-shelf-card .home-shelf-caption {padding:7px 1px 5px}
+ .home-page #home-shelf-grid .home-shelf-card .home-shelf-caption p {font-size:12px}
+ #home-shelf-grid .home-shelf-caption h3 {font-size:15px}
+ #home-shelf-grid > article:nth-child(3) {border-top:1px solid #1b443422; padding-top:10px}
+ #home-shelf-grid > article:nth-child(3) .home-shelf-card {gap:10px}
+}
+
+/* Preserve the whole product. Only illustrative photographs fill the frame. */
+.home-page :is(#idea-results,#favorites-list) .card-media:not(.editorial-scene) :is(img.card-photo--product,.approved-photo img) {object-fit:contain; background:white; padding:2px; box-sizing:border-box}
+.home-page :is(#idea-results,#favorites-list) .card-media.editorial-scene img {object-fit:cover; padding:0}
+.home-page #idea-results .result-copy h3 {letter-spacing:-.025em; line-height:1.24; overflow-wrap:anywhere}
+.home-page #idea-results .result-copy .card-price {color:#3543bd; font-weight:750; line-height:1.3}
+.home-page #idea-results .result-copy .result-label {color:#50566b; line-height:1.45; margin-top:3px}
+.home-page #idea-results .result-story p {line-height:1.5}
+@media (max-width:600px) {
+ .home-page #idea-results .result-copy h3 {font-size:17px}
+ .home-page #idea-results .result-copy .card-price {font-size:16px}
+ .home-page #idea-results .result-copy .result-label {font-size:12px}
+ .home-page #idea-results .result-story p {font-size:14px}
+ .home-page #idea-results .result-bottom .price-source {font-size:12px; grid-row:4; margin:0}
+}
+
+
+.home-page #favorites-list li .photo-caption {inset:auto 0 0; padding:1px; text-align:center; line-height:1.2}
+@media (max-width:380px) {
+ #home-shelf-grid .home-shelf-caption > span {display:none}
+ #home-shelf-grid .home-shelf-caption {grid-template-columns:minmax(0,1fr)}
+ #home-shelf-grid .home-shelf-caption h3 {font-size:14px}
+}

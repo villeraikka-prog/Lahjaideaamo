@@ -117,7 +117,7 @@
         <section class="home-gift-shelf" aria-labelledby="home-shelf-title">
           <div class="home-shelf-heading">
             <h2 id="home-shelf-title">Poimi lahja</h2>
-            <button type="button" class="home-shelf-next" id="home-shelf-next" aria-controls="home-shelf-grid" hidden>Katso seuraavat 3</button>
+            <button type="button" class="home-shelf-next" id="home-shelf-next" aria-controls="home-shelf-grid" hidden>Seuraavat 3</button>
           </div>
           <div id="home-shelf-filters" class="home-shelf-filters" role="group" aria-label="Rajaa lahjahyllyn ideoita" hidden>
             <button type="button" data-shelf-filter="kaikki" aria-pressed="true">Kaikki</button>
@@ -184,14 +184,13 @@
       <section class="favorites" id="suosikit" aria-labelledby="favorites-title" hidden>
         <div class="favorites-heading">
           <h3 id="favorites-title" tabindex="-1">Suosikit</h3>
-          <button class="copy-button" id="copy-favorites" type="button">Kopioi listan linkki</button>
+          <button class="copy-button" id="copy-favorites" type="button">Kopioi linkki</button>
         </div>
         <div class="copy-fallback" id="favorites-fallback" hidden>
           <label for="favorites-link">Kopioi lista tästä osoitteesta.</label>
           <textarea id="favorites-link" rows="2" readonly></textarea>
         </div>
         <p id="favorites-note">Suosikkisi tallentuvat tähän selaimeen.</p>
-        <a id="favorites-card" href="/valitse-yksi-kolmesta/" hidden>Poimi suosikkeja kolmen lahjan korttiin</a>
         <p class="commercial-note" id="favorites-disclosure" hidden>Lista sisältää mainoslinkkejä. Jos ostat linkin kautta, Lahjaideaamo voi saada palkkion.</p>
         <div id="gift-compare" hidden>
           <button type="button" class="compare-toggle" aria-expanded="false" aria-controls="compare-panel">Vertaa lahjoja</button>
@@ -208,6 +207,7 @@
           </div>
         </div>
         <ul class="favorites-list" id="favorites-list"></ul>
+        <a id="favorites-card" href="/valitse-yksi-kolmesta/" hidden>Poimi suosikkeja kolmen lahjan korttiin</a>
       </section>
       <div id="removed-favorite" class="removed-favorite" hidden>
         <span></span>

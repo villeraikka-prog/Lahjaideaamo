@@ -1893,10 +1893,10 @@
     return saved ? 'Tallennettu' : 'Tallenna';
   }
 
-  function saveButton(idea) {
+  function saveButton(idea, inList = false) {
     const saved = savedIds.includes(idea.id);
     return '<button class="save-idea" type="button" data-idea="' + idea.id +
-      '" aria-pressed="' + saved + '" aria-label="' + saveLabel(saved) + ' – ' + idea.title.replaceAll('"', '&quot;') +
+      '" aria-pressed="' + saved + '" aria-label="' + (inList && saved ? 'Poista suosikeista' : saveLabel(saved)) + ' – ' + idea.title.replaceAll('"', '&quot;') +
       '">' + saveLabel(saved) + '</button>';
   }
 
@@ -1937,6 +1937,7 @@
     navFavorites.textContent = (sharedIds.length ? 'Jaettu lista' : 'Suosikit') + ' (' + ids.length + ')';
     favoritesTitle.textContent = sharedIds.length ? 'Jaettu lahjalista' : 'Suosikit';
     favoritesJump.textContent = favoritesTitle.textContent + ' (' + ids.length + ')';
+    if (ids.length) favoritesTitle.textContent = favoritesJump.textContent;
     favoritesNote.textContent = sharedIds.length
       ? 'Tämä linkki näyttää jakajan valitsemat ideat. Tallenna haluamasi omaan listaasi.'
       : canStore ? 'Suosikit säilyvät tässä selaimessa. Linkillä voit jakaa listan tai avata sen toisella laitteella.' : 'Suosikit säilyvät, kunnes suljet tai lataat sivun uudelleen.';
@@ -1945,7 +1946,7 @@
       return '<li data-idea-id="' + idea.id + '">' + cardMedia(idea, false).html + '<div class="saved-copy"><strong>' + idea.title + '</strong><span>' + idea.price + '</span>' +
         '<p>' + idea.text + '</p>' +
         (idea.unavailableSince ? '<p class="saved-catalog-status">Ei enää lahjavalitsimen valikoimassa</p>' : '') +
-        ideaLink(idea) + '</div>' + saveButton(idea) + '</li>';
+        ideaLink(idea) + '</div>' + saveButton(idea, true) + '</li>';
     }).join('');
     if (!ids.length) favoritesNote.textContent = 'Lista on vielä tyhjä. Paina lahjaidean Tallenna-painiketta, niin löydät sen täältä.';
     if (sharedIds.length) {
@@ -1958,7 +1959,7 @@
       favoritesNote.append(' ', ownLink);
     }
     window.LahjaComparison?.update(ids.map(id => favoriteIdeasById.get(id)), {cardMedia, ideaLink, ideaKind, typeLabels});
-    copyFavorites.textContent = 'Kopioi listan linkki';
+    copyFavorites.textContent = 'Kopioi linkki';
     favoritesFallback.hidden = true;
     window.LahjaEvents?.observe();
   }
@@ -2749,7 +2750,7 @@
       const pages = Math.ceil(activeCards.length / shelfPageSize);
       const page = 1 + shelfStart / shelfPageSize;
       shelfNext.hidden = pages <= 1;
-      shelfNext.textContent = page === pages ? 'Katso alusta' : 'Katso seuraavat 3';
+      shelfNext.textContent = page === pages ? 'Katso alusta' : 'Seuraavat 3';
       if (previous && pageNumber) {
         previous.hidden = pageNumber.hidden = pages <= 1;
         previous.disabled = page === 1;
