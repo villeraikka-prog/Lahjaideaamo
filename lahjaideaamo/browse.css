@@ -270,3 +270,12 @@ body.home-page .home-gift-shelf {
   dialog.mobile-preview #voucher-export-actions {align-items:stretch}
   dialog.mobile-preview #voucher-export-actions button {height:auto; margin:0}
 }
+
+@media screen {
+  .home-page #home-shelf-grid .shelf-shop {font-variant-numeric:tabular-nums; color:#315346}
+  .home-page #home-shelf-grid a.home-shelf-card:not(.shelf-context) > img.home-shelf-product,
+  .home-page :is(#idea-results,#favorites-list) .card-media:not(.editorial-scene) img.card-photo--product {padding:0; object-fit:contain}
+  .home-page :is(#home-shelf-grid,#home-shelf-filters,#idea-results) :is(a,button):focus-visible {
+    outline:3px solid #243596; outline-offset:3px; box-shadow:0 0 0 3px white;
+  }
+}
