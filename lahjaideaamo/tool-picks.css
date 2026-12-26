@@ -12,3 +12,10 @@
 .tool-picks a:hover strong {text-decoration:underline}
 @media(max-width:580px){.tool-picks a[data-cents]{grid-template-columns:58px minmax(0,1fr);gap:4px 12px;font-size:.91rem}.tool-picks img{grid-row:span 2}.tool-picks b{grid-column:2}}
 @media print{.tool-picks{display:none!important}}
+
+.split-panel ~ .tool-picks {margin:20px auto; padding:16px; background:#eff1fb; border-radius:18px}
+.split-panel ~ .tool-picks a[data-cents] {border:1px solid #dde1ec; min-height:72px; box-sizing:border-box}
+.split-panel ~ .tool-picks a:focus-visible {outline:3px solid #243596; outline-offset:2px}
+.split-panel ~ .tool-picks b {font-variant-numeric:tabular-nums; color:#3039aa}
+
+.guide-main .split-panel ~ .tool-picks h2 {margin-top:0; font-size:clamp(1.2rem,3vw,1.5rem)}

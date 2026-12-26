@@ -13,7 +13,7 @@
 
   {"guide":"18-vuotislahja","pick":"elamykset-4","title":"Karting-ajo lahjaksi","label":"Vauhtia radalla","tags":["elamys"]},
   {"guide":"lukijalle","pick":"kirjat-lisa-0","title":"Liiskattu Kisu -kirjanmerkki","label":"Lukijalle","tags":["alle-20"]},
-  {"guide":"tulostettava-lahjakortti","anchor":"voucher-ideas","title":"Kortti ja lupaus","label":"Tee itse","image":"/artikkeli-korttiteksti-720.webp","tags":["alle-20","itse"]},
+  {"guide":"tulostettava-lahjakortti","anchor":"voucher-ideas","price":"Maksuton pohja","seller":"Lahjaideaamo","title":"Kortti ja lupaus","label":"Tee itse","image":"/artikkeli-korttiteksti-720.webp","tags":["alle-20","itse"]},
 
   {"guide":"lahja-ihmiselle-jolla-on-kaikkea","pick":"elamykset-lisa-0","title":"Retki Tytyrin kaivokseen","label":"Elämys Lohjalla","tags":["elamys","alle-20"]},
   {"guide":"joululahja-teinille","pick":"musiikki-3","title":"Ukulele koottavaksi","label":"Soittajalle","image":"/tuote-ukulele-koottava-640.webp","tags":["itse"]},

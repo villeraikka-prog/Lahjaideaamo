@@ -81,6 +81,12 @@
           </form>
           <noscript><p>Jaa lahjan hinta maksajien määrällä. Jos summa ei mene tasan sentin tarkkuudella, lisää sentti niin monelle osallistujalle kuin jaosta jää senttejä yli.</p></noscript>
           <output class="split-output" id="split-output" for="total-price group-size separate-share fixed-share" aria-live="polite"></output>
+          <button type="button" class="button" id="split-copy" hidden>Kopioi viesti ryhmälle</button>
+          <p role="status" id="split-copy-status"></p>
+          <div class="copy-fallback" id="split-copy-fallback" hidden>
+            <label for="split-copy-text">Viesti ryhmälle</label>
+            <textarea id="split-copy-text" rows="3" readonly></textarea>
+          </div>
         </section>
         <!-- tool-picks -->
         <h2>Esimerkkejä yhteislahjan jakamisesta</h2>

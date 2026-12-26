@@ -25,7 +25,35 @@
     field.focus();
   }
 
+  const copy = document.querySelector('#split-copy');
+  const status = document.querySelector('#split-copy-status');
+  const fallback = document.querySelector('#split-copy-fallback');
+  const text = document.querySelector('#split-copy-text');
+  let revision = 0;
+
+  copy.addEventListener('click', async () => {
+    if (!output.textContent) return;
+    const message = 'Moi! Näin jaamme lahjan hinnan.\n' + output.textContent;
+    const current = revision;
+    try {
+      await navigator.clipboard.writeText(message);
+      if (current !== revision) return;
+      fallback.hidden = true;
+      status.textContent = 'Viesti kopioitu.';
+    } catch {
+      if (current !== revision) return;
+      text.value = message;
+      fallback.hidden = false;
+      status.textContent = 'Kopioi valittu teksti.';
+      text.focus();
+      text.select();
+    }
+  });
+
   function clearResult() {
+    revision++;
+    copy.hidden = fallback.hidden = true;
+    status.textContent = text.value = '';
     output.textContent = '';
     error.hidden = true;
     error.textContent = '';
@@ -72,6 +100,7 @@
       : separate.checked ? payers + ' × ' + format(share) : format(share) + ' henkilöltä';
     const first = separate.checked ? 'Sovittu osuus ' + format(agreed) + '. Loput ' : '';
     output.textContent = first + detail + '. Yhteensä ' + format(cents) + '.';
+    copy.hidden = false;
     output.scrollIntoView({block: 'nearest'});
   });
   syncFixedShare();

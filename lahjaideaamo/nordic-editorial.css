@@ -766,3 +766,58 @@
   .guide-main .hub-topic-nav a {justify-content:center;min-height:44px;}
   .guide-main .hub-topic-nav a:last-child {grid-column:1/-1;}
 }
+
+/* Shared tool controls and card details */
+@media screen {
+  .guide-return:not([hidden]) {
+    display:grid; place-items:center; position:fixed; z-index:8; right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom)); width:44px; height:44px; padding:0;
+    border-radius:50%; border:1px solid #c9cde6; background:#fff; color:#3039aa;
+    box-shadow:0 3px 14px #15183422; font:600 23px/1 system-ui; cursor:pointer;
+  }
+  body:has(dialog[open]) .guide-return {display:none}
+  .guide-return:focus-visible, :is(.split-panel,.split-suggestions,.voucher-workspace,#home-shelf-grid,#home-shelf-filters,.guide-selection) :is(a,button,input,textarea,select):focus-visible {
+    outline:3px solid #243596; outline-offset:3px; box-shadow:0 0 0 3px white;
+  }
+  .guide-main .split-panel {background:white; border:1px solid #dce0eb; border-radius:18px}
+  .split-panel [hidden] {display:none!important}
+  #split-form .button, .split-panel #split-copy {
+    background:#3542bd; color:white; border:0; min-height:46px; border-radius:12px;
+    padding:11px 18px; font-weight:700; font-size:1rem; line-height:1.35; cursor:pointer;
+  }
+  .split-panel #split-copy {background:#eceefd; color:#29359f; margin-top:10px}
+  #split-form .button:hover, .split-panel #split-copy:hover {background:#25318f; color:white}
+  .split-panel #split-output:not(:empty) {
+    display:block; margin:16px 0 0; border:0; border-radius:12px; padding:16px;
+    background:#edf6f1; color:#173f34; font-size:1.125rem; line-height:1.45; font-weight:700;
+    font-variant-numeric:tabular-nums; scroll-margin-bottom:78px;
+  }
+  #split-copy-status:empty {margin:0}
+  #split-copy-text {width:100%; font:inherit; box-sizing:border-box}
+  .guide-main .guide-selection-card .guide-selection-heading .guide-selection-price,
+  .home-page #idea-results .card-price {font-variant-numeric:tabular-nums; color:#3039aa; font-weight:750; line-height:1.3}
+  .guide-main .guide-selection-card :is(.guide-selection-shop,.partner-item,.approved-offer-cta) small,
+  .home-page #idea-results .result-bottom .price-source {font-size:.8125rem; color:#50566b; line-height:1.4; overflow-wrap:anywhere}
+  .guide-main .guide-selection-card .guide-selection-image:not(.editorial-scene) img {
+    object-fit:contain; object-position:center; padding:0; box-sizing:border-box; width:100%;
+  }
+  .home-page #home-shelf-grid .home-shelf-caption .shelf-shop {color:#315346; font-variant-numeric:tabular-nums; line-height:1.35}
+  .guide-main .guide-selection-card :is(button,a[rel~=sponsored]), .home-page .save-idea {min-height:44px}
+}
+@media screen and (max-width:600px) {
+  .guide-main .guide-hero.guide-edition-hero > div:first-child {padding:14px 16px 12px}
+  .guide-main .guide-hero.guide-edition-hero h1 {font-size:clamp(1.72rem,7.6vw,2.25rem); line-height:1.1}
+  .guide-main .guide-hero.guide-edition-hero > div .guide-intro {margin:8px 0; line-height:1.44; font-size:1rem}
+  .guide-main .guide-hero.guide-edition-hero > div .guide-date {margin:6px 0 0; font-size:13px; line-height:1.4}
+  .guide-main .guide-hero.guide-edition-hero > img {height:clamp(84px,24vw,124px); min-height:0; object-fit:cover}
+  .guide-main .guide-hero.guide-edition-hero .guide-edition-nav {margin-top:5px; gap:2px 12px}
+  .guide-main .guide-hero.guide-edition-hero .guide-edition-nav a {min-height:40px; display:inline-flex; align-items:center}
+  #split-form .button, .split-panel #split-copy {width:100%}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes shelf-enter {from {opacity:.55; transform:translateY(4px)} to {opacity:1; transform:none}}
+  @keyframes saved-pulse {50% {scale:1.045}}
+  #home-shelf-grid > article {animation:shelf-enter .22s ease-out}
+  :is(.result-card,.guide-selection-card,.split-suggestions) button[aria-pressed=true] {animation:saved-pulse .26s ease-out}
+}
+@media print {.guide-return {display:none}}

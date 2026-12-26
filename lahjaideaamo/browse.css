@@ -238,3 +238,35 @@ body.home-page .home-gift-shelf {
  #home-shelf-grid .home-shelf-caption {grid-template-columns:minmax(0,1fr)}
  #home-shelf-grid .home-shelf-caption h3 {font-size:14px}
 }
+
+.voucher-editor .preview-open, dialog.mobile-preview:not([open]) { display:none }
+@media screen and (max-width:999px) {
+  .voucher-page .voucher-editor .preview-open {
+    display:block; position:sticky; top:82px; z-index:3;
+    justify-self:center; border:none; border-radius:24px; padding:10px 20px; min-height:46px;
+    color:white; background:#3441bd; box-shadow:0 4px 16px #20265130;
+  }
+  .voucher-editor :is(input,textarea,select,button) { scroll-margin-block:148px 18px }
+  .voucher-editor:has(.preview-open) .voucher-preview-link {display:none}
+  .voucher-editor .preview-open {width:100%}
+}
+@media screen {
+  html:has(dialog.mobile-preview[open]) {overflow:hidden}
+  dialog.mobile-preview[open] {
+    position:fixed; inset:0; margin:auto; padding:0 14px 14px; box-sizing:border-box;
+    background:#f7f8fc; border:0; border-radius:18px; width:min(94vw,440px);
+    max-height:94vh; max-height:94dvh; overflow:auto; overscroll-behavior:contain;
+  }
+  dialog.mobile-preview::backdrop {background:#11162c99}
+  dialog.mobile-preview > button {
+    position:sticky; top:0; z-index:2; width:100%; min-height:48px; border:0;
+    font:inherit; font-weight:700; color:#3039aa; background:#f7f8fc; cursor:pointer;
+  }
+  .voucher-page dialog.mobile-preview .voucher-output {position:static; width:100%; margin:0; padding:0}
+  .voucher-page dialog.mobile-preview #voucher-export-actions {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .voucher-page dialog.mobile-preview #voucher-export-actions button {min-width:0; min-height:44px; padding:8px; font-size:14px; overflow-wrap:anywhere}
+  dialog.mobile-preview button:focus-visible {outline-offset:-3px}
+  dialog.mobile-preview .voucher-output-controls .voucher-edit-link {display:none}
+  dialog.mobile-preview #voucher-export-actions {align-items:stretch}
+  dialog.mobile-preview #voucher-export-actions button {height:auto; margin:0}
+}

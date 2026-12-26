@@ -171,3 +171,55 @@
     reveal();
   }
 })();
+
+// Keep the live card, its export handlers and its print layout in one place.
+(() => {
+  const editor = document.querySelector('.voucher-editor');
+  const output = document.querySelector('.voucher-output');
+  if (!editor || !output || !window.HTMLDialogElement?.prototype.showModal) return;
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'preview-open';
+  trigger.textContent = 'Esikatsele korttia';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  editor.querySelector('h2').after(trigger);
+  const header = document.querySelector('.site-header');
+  if (header && window.ResizeObserver) {
+    new ResizeObserver(() => {
+      trigger.style.top = (header.offsetHeight + 6) + 'px';
+    }).observe(header);
+  }
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'mobile-preview';
+  dialog.setAttribute('aria-label', trigger.textContent);
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '← Jatka muokkausta';
+  close.autofocus = true;
+  dialog.append(close);
+  output.after(dialog);
+
+  function restore() {
+    if (dialog.contains(output)) dialog.before(output);
+  }
+  function dismiss() {
+    dialog.close();
+    restore();
+  }
+  trigger.addEventListener('click', () => {
+    dialog.append(output);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  close.addEventListener('click', dismiss);
+  dialog.addEventListener('close', () => { if (!dialog.open) restore(); });
+  output.querySelector('.voucher-edit-link')?.addEventListener('click', () => {
+    if (dialog.open) dismiss();
+  });
+  window.addEventListener('beforeprint', dismiss);
+  matchMedia('(min-width: 1000px)').addEventListener('change', e => {
+    if (e.matches && dialog.open) dismiss();
+  });
+})();

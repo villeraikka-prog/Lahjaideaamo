@@ -106,3 +106,27 @@
   compactNavigation.addEventListener('change', sizeHomeMenu);
   sizeHomeMenu();
 })();
+
+// A return route on long guides, outside the reading flow.
+(() => {
+  const title = document.querySelectorAll('.guide-main .guide-hero h1')[0];
+  if (!title || !document.querySelector('.guide-main .guide-selection, .guide-main .guide-shortcuts')) return;
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'guide-return';
+  up.textContent = '↑';
+  up.setAttribute('aria-label', 'Takaisin oppaan alkuun');
+  up.hidden = true;
+  document.body.append(up);
+  function update() {
+    up.hidden = window.scrollY < window.innerHeight * 1.8;
+  }
+  up.addEventListener('click', () => {
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();

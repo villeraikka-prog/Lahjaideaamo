@@ -26,7 +26,7 @@ export function fillHomeShelf(html) {
     const price = pick?.price || entry.price;
     const seller = pick?.shop || entry.seller;
     const shopLine = seller ? '<small class="shelf-shop">' +
-      (price ? escape(price) + ' · ' : '') + escape(seller) + '</small>' : '';
+      escape(price || 'Hinta kaupassa') + ' · ' + escape(seller) + '</small>' : '';
     const variants = photo ? ' srcset="' + escape(photo.srcset) + '" sizes="' + escape(photo.sizes) + '"' +
       ' width="' + photo.width + '" height="' + photo.height + '"' : '';
     return '<article data-shelf-tags="' + escape(entry.tags.join(' ')) + '">\n' +
