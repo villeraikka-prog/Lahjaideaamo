@@ -725,6 +725,27 @@
     try { return typeof value === 'string' && new URL(value).protocol === 'https:'; }
     catch { return false; }
   };
+  // Source photos from the linked experience pages. Use only for complete, verified gifts.
+  const experiencePhotos = {
+    'yleinen-1-5': ['/palvelu-yleinen-1-5-26.webp', 'Sipoonjoen perinnesaunan sisäänkäynti'],
+    'yleinen-3-5': ['/palvelu-yleinen-3-5-26.webp', 'Kanootti ilta-auringossa'],
+    'yleinen-4-1': ['/palvelu-yleinen-4-1-26.webp', 'Kuumailmapalloja lähtöpaikalla'],
+    'yleinen-4-2': ['/palvelu-yleinen-4-2-26.webp', 'Muotokuva tiiliseinän vieressä'],
+    'yleinen-4-3': ['/palvelu-yleinen-4-3-26.webp', 'Minivilla Peikonpesä iltavalaistuksessa'],
+    'musiikki-lisa-4': ['/palvelu-musiikki-lisa-4-26.webp', 'Mikrofoni esiintymislavalla'],
+    'korut-kivihionta': ['/palvelu-korut-kivihionta-26.webp', 'Kivien hiontaa työpajassa'],
+    'liikunta-3': ['/palvelu-liikunta-3-26.webp', 'Kiipeilijä sisäseinällä'],
+    'liikunta-5': ['/palvelu-liikunta-5-26.webp', 'Urheiluhieronta hoitopöydällä'],
+    'liikunta-7': ['/palvelu-liikunta-7-26.webp', 'Ohjattu harjoitus kuntosalilla'],
+    'liikunta-boulderointi': ['/palvelu-liikunta-boulderointi-26.webp', 'Kiipeilijä boulderointiseinällä'],
+    'kahvi-teesalonki': ['/palvelu-kahvi-teesalonki-26.webp', 'Teesalongin pöytiä ja tuoleja'],
+    'kauneus-spa': ['/palvelu-kauneus-spa-26.webp', 'Spa Hotel Runnin hotellihuone'],
+    'lemmikit-5': ['/palvelu-lemmikit-5-26.webp', 'Valkoinen koira valokuvaajan ottamassa muotokuvassa'],
+    'elamykset-6': ['/palvelu-elamykset-6-26.webp', 'Kuuman lasin muotoilua'],
+    'kalastus-premium-0': ['/palvelu-kalastus-premium-0-26.webp', 'Kalastusta veneestä'],
+    'askartelu-5': ['/palvelu-askartelu-5-26.webp', 'Keramiikkapajan työpöytä'],
+    'askartelu-lisa-6': ['/palvelu-askartelu-lisa-6-26.webp', 'Lasiesineen valmistusta Bianco Blussa']
+  };
   const cardOptions = new Map();
   for (const [id, offer] of Object.entries(affiliateAdditions)) {
     let idea = ideasById.get(id);
@@ -829,6 +850,10 @@
       if (typeof offer.imageCaption === 'string' && offer.imageCaption.trim().length <= 120) {
         idea.imageCaption = offer.imageCaption.trim();
       }
+    }
+    if (wholeServiceImage && offer.shop === 'Elämyslahjat' && !idea.image && experiencePhotos[id]) {
+      [idea.image, idea.imageAlt] = experiencePhotos[id];
+      idea.imageCaption = 'Palvelun kuva';
     }
     if (addToFinder) {
       if (offer.shop === 'Elämyslahjat' && offer.operator && idea.mode === 'Sähköinen') {

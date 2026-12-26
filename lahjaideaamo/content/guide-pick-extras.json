@@ -1,24 +1,17 @@
 {
   "kalastus-syottivene": {
-    "catalog": "kalastus-syottivene",
-    "image": "kortti-kalavesi.webp",
-    "imageAlt": "",
-    "illustration": true
+    "catalog": "kalastus-syottivene"
   },
   "rockbros": {
     "catalog": "kalastus-lisa-3",
-    "image": "opas-kuvitus-ajolasit.webp",
-    "imageAlt": "Tummalinssiset, kasvoja myötäilevät pyöräilylasit",
-    "illustration": true,
     "title": "Rockbrosin polarisoivat ajolasit",
     "text": "Pyöräilijälle, joka ajaa auringossa tai vaihtelevassa säässä. Lasien mukana on kehys vahvuuslinsseille. Tarkista istuvuus kypärän kanssa."
   },
   "juoksuvyo": {
     "catalog": "liikunta-1",
-    "image": "opas-kuvitus-juoksuvyo.webp",
-    "imageAlt": "Juoksuvyö, jossa on litteä vetoketjutasku puhelimelle",
-    "illustration": true,
-    "label": "Katso juoksuvyö – Proshop"
+    "label": "Katso juoksuvyö – Proshop",
+    "image": "tuote-wozinsky-wrbbk1.webp",
+    "imageAlt": "Musta Wozinsky WRBBK1 -juoksuvyö"
   },
   "amazfit": {
     "source": [
@@ -36,10 +29,9 @@
   },
   "urheiluhieronta": {
     "catalog": "liikunta-5",
-    "image": "opas-kuvitus-urheiluhieronta.webp",
-    "imageAlt": "Hieroja käsittelee juoksijan pohjetta",
-    "illustration": true,
-    "text": "50 minuuttia urheiluhierontaa Helsingissä. Sopii yhdelle juoksijalle, joka on itse toivonut hierontaa. Hän saa varata ajan, joka sopii omaan viikkoon."
+    "text": "50 minuuttia urheiluhierontaa Helsingissä. Sopii yhdelle juoksijalle, joka on itse toivonut hierontaa. Hän saa varata ajan, joka sopii omaan viikkoon.",
+    "image": "palvelu-liikunta-5-26.webp",
+    "imageAlt": "Urheiluhieronta hoitopöydällä"
   },
   "antikvaari": {
     "source": [
@@ -120,9 +112,6 @@
   },
   "fiskars-sakset": {
     "catalog": "askartelu-4",
-    "image": "opas-kuvitus-sakset.webp",
-    "imageAlt": "Pienet sakset langan ja kankaan leikkaamiseen",
-    "illustration": true,
     "text": "Pienet 13 cm:n sakset mahtuvat ompelu- tai neulepussiin ja sopivat langanpäiden katkaisuun. Tarkista kätisyys.",
     "label": "Katso ompelusakset – Proshop"
   },
@@ -185,9 +174,8 @@
       "epi2=nivea-men"
     ],
     "shop": "Proshop",
-    "image": "opas-kuvitus-kalenteri.webp",
-    "imageAlt": "Tummansininen luukullinen joulukalenteri ja ihonhoitotuotteita",
-    "illustration": true,
+    "image": "tuote-nivea-men-3504272.webp",
+    "imageAlt": "Nivea Men -joulukalenteri jalkapallostadionin kuvalla",
     "title": "Nivea Men -joulukalenteri",
     "text": "Kalenterin 24 luukusta paljastuu muun muassa kasvo- ja huulivoiteita. Sopii sille, jonka kylppärissä Niveaa on jo valmiiksi. Katso hinta ja saatavuus kaupasta."
   },

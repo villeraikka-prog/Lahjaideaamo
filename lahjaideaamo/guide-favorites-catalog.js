@@ -313,9 +313,9 @@ const guideFavoriteIdeas = [
     "id": "guide-pick-nivea-men-kalenteri",
     "title": "Nivea Men -joulukalenteri",
     "text": "Kalenterin 24 luukusta paljastuu muun muassa kasvo- ja huulivoiteita. Sopii sille, jonka kylppärissä Niveaa on jo valmiiksi. Katso hinta ja saatavuus kaupasta.",
-    "image": "/opas-kuvitus-kalenteri.webp",
-    "imageAlt": "Tummansininen luukullinen joulukalenteri ja ihonhoitotuotteita",
-    "imageCaption": "Kuvituskuva",
+    "image": "/tuote-nivea-men-3504272.webp",
+    "imageAlt": "Nivea Men -joulukalenteri jalkapallostadionin kuvalla",
+    "imageCaption": "Tuotekuva",
     "types": [
       "esine"
     ],
