@@ -69,7 +69,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '62c05f69e115284b11b024b6281549079669c32d6569fb59ae3de8749f5562d0');
+    'fc2bc52e63b22a84e2a78f1dfc6392efc89172c0617fe8adb2849aab9df02fd7');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1073,7 +1073,8 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const linkedBefore = [...prior.ideasById.values()].filter(idea => idea.link);
   assert.equal(linkedBefore.length, 311);
   for (const idea of linkedBefore) {
-    const retiredOn = ['kalastus-3', 'askartelu-clover', 'kauneus-lisa-4', 'liikunta-lisa-4', 'pelaaminen-1', 'liikunta-lisa-0', 'liikunta-4'].includes(idea.id) ? '21.12.2026'
+    const retiredOn = ['kirjat-lisa-5', 'musiikki-2', 'vaatteet-2'].includes(idea.id) ? '26.12.2026'
+      : ['kalastus-3', 'askartelu-clover', 'kauneus-lisa-4', 'liikunta-lisa-4', 'pelaaminen-1', 'liikunta-lisa-0', 'liikunta-4'].includes(idea.id) ? '21.12.2026'
       : ['retkeily-lisa-3','retkeily-lisa-4'].includes(idea.id) ? '17.12.2026'
       : ['retkeily-lisa-2','puutarha-4','liikunta-1','kauneus-1','kahvi-lisa-3'].includes(idea.id) ? '20.12.2026' : null;
     const saved = retiredOn ? {...idea, unavailableSince:retiredOn} : idea;
@@ -1262,7 +1263,10 @@ test('surprises prioritize editorial quality, a distinct family, and a different
   const stronger = sampleIdea('kahvi-4', 'C');
   const equallyStrong = sampleIdea('kahvi-5', 'A');
   const ordinary = sampleIdea('kahvi-2', 'D');
-  const routine = sampleIdea('kirjat-lisa-5', 'E');
+  // The last score-2 gift left the catalogue. Keep exercising the low-quality fallback.
+  const {surpriseChoices} = loadFinder([offersSource, catalogueSource, qualitySource,
+    "window.GIFT_QUALITY_MAP['test-routine'] = {score:2,family:'notebook',concept:'plain-notebook'};", appSource].join('\n'));
+  const routine = sampleIdea('test-routine', 'E');
   assert.deepEqual([...surpriseChoices([routine, ordinary, equallyStrong, stronger], main)], [stronger]);
   assert.deepEqual([...surpriseChoices([routine, ordinary, equallyStrong], main)], [equallyStrong]);
   assert.deepEqual([...surpriseChoices([routine, ordinary], main)], [ordinary]);

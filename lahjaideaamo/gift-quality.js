@@ -11,6 +11,12 @@
  * Only editorial ranking metadata belongs here: no prices, URLs or card copy.
  */
 const giftQualityMap = {
+  "kirjat-isakirja": { score: 5, family: "memory-book", concept: "kirjat-isakirja" },
+  "musiikki-bowie": { score: 4, family: "fan-gift", concept: "musiikki-bowie" },
+  "ruoka-prinsessalakritsi": { score: 4, family: "liquorice", concept: "ruoka-prinsessalakritsi" },
+  "lautapelit-karkkiruletti": { score: 4, family: "candy-game", concept: "lautapelit-karkkiruletti" },
+  "kirjat-koiramerkit": { score: 4, family: "bookmark", concept: "kirjat-koiramerkit" },
+  "musiikki-yksisarvisrasia": { score: 4, family: "music-box", concept: "musiikki-yksisarvisrasia" },
   "liikunta-reaktion": { score: 5, family: "party-sports", concept: "liikunta-reaktion" },
   "ruoka-aeronamnam": { score: 4, family: "pasta-date", concept: "ruoka-aeronamnam" },
   "kauneus-rovaniemi": { score: 4, family: "pedicure", concept: "kauneus-rovaniemi" },
@@ -177,7 +183,6 @@ const giftQualityMap = {
   // musiikki
   "musiikki-0": { score: 4, family: "harmonica", concept: "diatonic-harmonica" },
   "musiikki-1": { score: 4, family: "record", concept: "selected-used-record" },
-  "musiikki-2": { score: 3, family: "record-sleeves", concept: "vinyl-inner-sleeves" },
   "musiikki-3": { score: 4, family: "instrument-building-kit", concept: "build-own-ukulele" },
   "musiikki-4": { score: 4, family: "tongue-drum", concept: "eight-note-steel-tongue-drum" },
   "musiikki-5": { score: 4, family: "music-party-game", concept: "movie-music-quiz-game" },
@@ -215,7 +220,6 @@ const giftQualityMap = {
   "kirjat-lisa-0": { score: 4, family: "bookmark", concept: "novelty-cat-bookmark" },
   "kirjat-lisa-2": { score: 5, family: "mystery-book-bundle", concept: "clue-wrapped-book-surprises" },
   "kirjat-lisa-4": { score: 5, family: "special-edition-book", concept: "illustrated-favorite-book-edition" },
-  "kirjat-lisa-5": { score: 2, family: "notebook", concept: "plain-notebook-multipack" },
   "kirjat-lisa-6": { score: 4, family: "sound-book", concept: "funny-toddler-button-sound-book" },
 
   // puutarha
@@ -334,7 +338,6 @@ const giftQualityMap = {
   // vaatteet
   "vaatteet-0": { score: 4, family: "beanie", concept: "wool-beanie" },
   "vaatteet-1": { score: 3, family: "socks", concept: "patterned-gift-socks" },
-  "vaatteet-2": { score: 3, family: "scarf", concept: "style-matched-scarf" },
   "vaatteet-3": { score: 3, family: "beanie", concept: "wool-beanie" },
   "vaatteet-4": { score: 3, family: "pyjama", concept: "cotton-pyjama-set" },
   "vaatteet-5": { score: 4, family: "pyjama", concept: "cotton-pyjama-set" },
@@ -501,8 +504,8 @@ const giftQualityMap = {
   "askartelu-0": { score: 4, family: "curated-craft-project-kit", concept: "personal-small-craft-project-kit" },
   "askartelu-1": { score: 4, family: "paint-marker-set", concept: "posca-specialty-paint-markers" },
   "askartelu-2": { score: 3, family: "watercolour-paints", concept: "watercolour-paint-refill-set" },
-  "askartelu-3": { score: 4, family: "embroidery-kit", concept: "punch-needle-tote-bag-kit" },
   "askartelu-4": { score: 3, family: "sewing-scissors", concept: "small-quality-sewing-scissors" },
+  "askartelu-3": { score: 4, family: "embroidery-kit", concept: "punch-needle-tote-bag-kit" },
   "askartelu-5": { score: 4, family: "ceramics-workshop", concept: "handbuilt-clay-workshop-for-two" },
   "askartelu-6": { score: 4, family: "graphics-tablet", concept: "small-digital-drawing-tablet" },
   "askartelu-7": { score: 3, family: "craft-workshop", concept: "unspecified-craft-workshop" },

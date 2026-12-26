@@ -916,6 +916,15 @@
     const previous = ideasById.get(oldId);
     if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '21.12.2026';
   }
+  // Retire only once the checked replacement is loaded. Keep saved IDs intact.
+  for (const [oldId, newId] of [
+    ['kirjat-lisa-5', 'kirjat-koiramerkit'],
+    ['musiikki-2', 'musiikki-bowie'],
+    ['vaatteet-2', 'musiikki-bowie']
+  ]) {
+    const previous = ideasById.get(oldId);
+    if (previous && ideasById.get(newId)?.link?.checked) previous.unavailableSince = '26.12.2026';
+  }
   // Existing named café gift, available as an electronic voucher, fits both food searches.
   const cafeGift = ideasById.get('elamykset-lisa-1');
   if (cafeGift?.link) for (const interest of ['kahvi', 'ruoka']) themedIdeas[interest].push(cafeGift);
@@ -1616,7 +1625,7 @@
     },
     ruoka: {
       kumppani: 'ruoka-4 ruoka-fondue ruoka-aeronamnam ruoka-lisa-1 kahvi-churrot',
-      ystava: 'ruoka-fondue ruoka-farkkuessu ruoka-beethoven ruoka-2 ruoka-sushi',
+      ystava: 'ruoka-fondue ruoka-prinsessalakritsi ruoka-farkkuessu ruoka-beethoven ruoka-2 ruoka-sushi',
       vanhempi: 'ruoka-kastehelmi ruoka-vohvelit ruoka-kakkuvuoka ruoka-muumitalo ruoka-myy',
       lapsi: 'ruoka-hattarakone ruoka-muumitalo kahvi-kaakaotikut ruoka-suomimuotti',
       teini: 'ruoka-2 ruoka-hattarakone ruoka-fondue ruoka-sushi kahvi-kaakaotikut',
@@ -1624,19 +1633,19 @@
     },
     musiikki: {
       kumppani: 'musiikki-3 musiikki-4 musiikki-lisa-3 musiikki-5 musiikki-1',
-      ystava: 'musiikki-4 musiikki-3 musiikki-lisa-3 musiikki-5 musiikki-1',
-      vanhempi: 'musiikki-0 musiikki-3 musiikki-4 musiikki-1 musiikki-2',
-      lapsi: 'musiikki-lisa-3 musiikki-0 musiikki-mikrofoni musiikki-5 musiikki-biisivihko',
+      ystava: 'musiikki-4 musiikki-bowie musiikki-3 musiikki-lisa-3 musiikki-5 musiikki-1',
+      vanhempi: 'musiikki-0 musiikki-3 musiikki-4 musiikki-bowie musiikki-1',
+      lapsi: 'musiikki-yksisarvisrasia musiikki-lisa-3 musiikki-0 musiikki-mikrofoni musiikki-5 musiikki-biisivihko',
       teini: 'musiikki-3 musiikki-4 musiikki-0 musiikki-biisivihko musiikki-1',
-      tyokaveri: 'musiikki-lisa-3 musiikki-4 musiikki-0 musiikki-5 musiikki-2',
+      tyokaveri: 'musiikki-lisa-3 musiikki-4 musiikki-0 musiikki-5',
     },
     kirjat: {
       kumppani: 'kirjat-2 kirjat-kirjavalo kirjat-nextory kirjat-kuvamerkki kirjat-muumiperhe kirjat-taikatalvi',
       ystava: 'kirjat-kirjavalo kirjat-lisa-2 kirjat-2 kirjat-6 kirjat-taikakauppa kirjat-lisa-0',
-      vanhempi: 'kirjat-nextory kirjat-2 kirjat-kirjavalo kirjat-muumiperhe kirjat-kuvamerkki',
+      vanhempi: 'kirjat-isakirja kirjat-nextory kirjat-2 kirjat-kirjavalo kirjat-muumiperhe kirjat-kuvamerkki',
       lapsi: 'kirjat-3 kirjat-aku kirjat-muumiperhe kirjat-lisa-6 kirjat-taikatalvi',
       teini: 'kirjat-aku kirjat-2 kirjat-taikakauppa kirjat-pakohuonekirja kirjat-6',
-      tyokaveri: 'kirjat-lisa-2 kirjat-nextory kirjat-2 kirjat-lisa-0 kirjat-muumiperhe kirjat-pakohuonekirja',
+      tyokaveri: 'kirjat-koiramerkit kirjat-lisa-2 kirjat-nextory kirjat-2 kirjat-lisa-0 kirjat-muumiperhe kirjat-pakohuonekirja',
     },
     puutarha: {
       kumppani: 'puutarha-kukkaseppele puutarha-3 puutarha-2 puutarha-bonsai puutarha-lemmikinkylvo',
@@ -1699,7 +1708,7 @@
       ystava: 'lautapelit-vaajasalo lautapelit-kirje lautapelit-pelipoyta lautapelit-3 lautapelit-2',
       vanhempi: 'lautapelit-6 lautapelit-pelipoyta lautapelit-muumikimble lautapelit-kuvamuisti lautapelit-kuvapakka',
       lapsi: 'lautapelit-muumikimble kalastus-ensipeli lautapelit-kuvamuisti lautapelit-piirrajaarvaa lautapelit-1',
-      teini: 'lautapelit-lisa-3 lautapelit-kissaflipperi lautapelit-chocobo pelaaminen-iq lautapelit-1',
+      teini: 'lautapelit-lisa-3 lautapelit-karkkiruletti lautapelit-kissaflipperi lautapelit-chocobo pelaaminen-iq lautapelit-1',
       tyokaveri: 'lautapelit-pelipoyta lautapelit-kirje lautapelit-lisa-2 lautapelit-3',
     },
     koti: {

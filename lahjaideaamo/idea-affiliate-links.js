@@ -4,6 +4,217 @@
  * Supplies, categories and components retain the original gift and illustration.
  */
 const ideaAffiliateLinks = {
+  "kirjat-isakirja": {
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=17419&fid=413&epi=lahjavalitsin&epi2=kirjat-isakirja&url=https%3A%2F%2Fwww.coolstuff.fi%2Fjuhlapaivat%2Fisanpaivalahjat%2Fthings-i-love-about-dad-taytettava-kirja-pid-17419",
+    "sourceUrl": "https://www.coolstuff.fi/juhlapaivat/isanpaivalahjat/things-i-love-about-dad-taytettava-kirja-pid-17419",
+    "price": 9.9,
+    "productTitle": "Things I Love About Dad täytettävä kirja",
+    "addToFinder": true,
+    "shop": "Coolstuff",
+    "programId": "1099569212",
+    "network": "Adtraction",
+    "label": "Katso tuote – Coolstuff",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "26.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Isälle kirja, jonka täytät itse",
+    "textOverride": "Minkä isän hokeman osaat ulkoa? Täytä kirja omilla vastauksillasi ja jätä viimeiselle sivulle teille kahdelle tuttu vitsi. Kysymykset ovat englanniksi.",
+    "noteOverride": "Things I Love About Dad täytettävä kirja.",
+    "image": "/tuote-kirjat-isakirja.webp",
+    "imageAlt": "Keltakantinen Things I Love About Dad -kirja",
+    "recipients": [
+      "vanhempi"
+    ],
+    "preferredRecipients": [
+      "vanhempi"
+    ],
+    "giftFamily": "memory-book",
+    "alsoIn": [],
+    "minAge": 0
+  },
+  "musiikki-bowie": {
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=21528&fid=413&epi=lahjavalitsin&epi2=musiikki-bowie&url=https%3A%2F%2Fwww.coolstuff.fi%2Fp%2Fdavid-bowie-muki-and-sukat-lahjasetti",
+    "sourceUrl": "https://www.coolstuff.fi/p/david-bowie-muki-and-sukat-lahjasetti",
+    "price": 24.95,
+    "productTitle": "David Bowie Muki & Sukat Lahjasetti",
+    "addToFinder": true,
+    "shop": "Coolstuff",
+    "programId": "1099569212",
+    "network": "Adtraction",
+    "label": "Katso tuote – Coolstuff",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "26.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Bowien salama mukissa ja sukissa",
+    "textOverride": "Laita Bowie soimaan ja tarjoile aamukahvi uudesta mukista. Sukat voi rullata yllätykseksi mukin sisään. Ne sopivat kokoon 41–45.",
+    "noteOverride": "David Bowie Muki & Sukat Lahjasetti.",
+    "image": "/tuote-musiikki-bowie.webp",
+    "imageAlt": "David Bowie -lahjapakkaus, muki ja sukat",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "teini"
+    ],
+    "preferredRecipients": [],
+    "giftFamily": "fan-gift",
+    "alsoIn": [
+      "vaatteet"
+    ],
+    "minAge": 0
+  },
+  "ruoka-prinsessalakritsi": {
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=27829&fid=413&epi=lahjavalitsin&epi2=ruoka-prinsessalakritsi&url=https%3A%2F%2Fwww.coolstuff.fi%2Fp%2Fhaupt-lakrits-prinsesstarta",
+    "sourceUrl": "https://www.coolstuff.fi/p/haupt-lakrits-prinsesstarta",
+    "price": 15.95,
+    "productTitle": "Haupt Lakrits Prinsesstårta",
+    "addToFinder": true,
+    "shop": "Coolstuff",
+    "programId": "1099569212",
+    "network": "Adtraction",
+    "label": "Katso tuote – Coolstuff",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "26.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "exact",
+    "typesOverride": [
+      "syotava"
+    ],
+    "titleOverride": "Prinsessakakku lakritsina",
+    "textOverride": "Vihreän kuoren alta löytyy suolalakritsia, valkosuklaata ja vadelmaa. Vie purkki sille, joka kahvipöydässä aina leikkaa kakusta marsipaanin itselleen.",
+    "noteOverride": "Haupt Lakrits Prinsesstårta.",
+    "image": "/tuote-ruoka-prinsessalakritsi.webp",
+    "imageAlt": "Haupt Lakritsin vihreitä Prinsesstårta-lakritseja purkissa",
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "preferredRecipients": [],
+    "giftFamily": "liquorice",
+    "alsoIn": [],
+    "minAge": 0
+  },
+  "lautapelit-karkkiruletti": {
+    "url": "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=16498&fid=413&epi=lahjavalitsin&epi2=lautapelit-karkkiruletti&url=https%3A%2F%2Fwww.coolstuff.fi%2Flelut-pelit%2Fpelit%2Fbeanboozled-jelly-beans-pid-16498",
+    "sourceUrl": "https://www.coolstuff.fi/lelut-pelit/pelit/beanboozled-jelly-beans-pid-16498",
+    "price": 14.95,
+    "productTitle": "BeanBoozled Jelly Beans Box 7th Edition",
+    "addToFinder": true,
+    "shop": "Coolstuff",
+    "programId": "1099569212",
+    "network": "Adtraction",
+    "label": "Katso tuote – Coolstuff",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "26.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "exact",
+    "typesOverride": [
+      "syotava",
+      "esine"
+    ],
+    "titleOverride": "BeanBoozled-karkkiruletti",
+    "textOverride": "Pyöräytä kiekkoa ja poimi oikeanvärinen karkki. Vieruskaveri sai päärynän. Sinä saat pian selville, miksi pöydässä on myös lautasliinoja.",
+    "noteOverride": "BeanBoozled Jelly Beans Box 7th Edition.",
+    "image": "/tuote-lautapelit-karkkiruletti.webp",
+    "imageAlt": "BeanBoozled-pelin värikäs kiekko ja karkkeja",
+    "recipients": [
+      "ystava",
+      "kumppani",
+      "teini",
+      "tyokaveri"
+    ],
+    "preferredRecipients": [],
+    "giftFamily": "candy-game",
+    "alsoIn": [],
+    "minAge": 12
+  },
+  "kirjat-koiramerkit": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3310710&fid=2143&epi=lahjavalitsin&epi2=kirjat-koiramerkit&url=https%3A%2F%2Fwww.proshop.fi%2FGadget%2FKikkerland-Magnetic-Dog-Bookmarks%2F3310710",
+    "sourceUrl": "https://www.proshop.fi/Gadget/Kikkerland-Magnetic-Dog-Bookmarks/3310710",
+    "price": 7.42,
+    "productTitle": "Kikkerland Magnetic Dog Bookmarks",
+    "addToFinder": true,
+    "shop": "Proshop",
+    "programId": "1875158453",
+    "network": "Adtraction",
+    "label": "Katso tuote – Proshop",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "26.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Kahdeksan koiraa kirjan väliin",
+    "textOverride": "Valitse koirista se, joka muistuttaa eniten saajan omaa. Napsauta magneettinen kirjanmerkki lempikohtasi kohdalle ja anna kirja lainaan.",
+    "noteOverride": "Kikkerland Magnetic Dog Bookmarks.",
+    "image": "/tuote-kirjat-koiramerkit.webp",
+    "imageAlt": "Kikkerlandin kahdeksan koiranmuotoista kirjanmerkkiä",
+    "recipients": [
+      "vanhempi",
+      "ystava",
+      "tyokaveri",
+      "kumppani",
+      "teini"
+    ],
+    "preferredRecipients": [],
+    "giftFamily": "bookmark",
+    "alsoIn": [
+      "lemmikit"
+    ],
+    "minAge": 0
+  },
+  "musiikki-yksisarvisrasia": {
+    "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3503544&fid=2143&epi=lahjavalitsin&epi2=musiikki-yksisarvisrasia&url=https%3A%2F%2Fwww.proshop.fi%2FVauva-ja-taaperolelut%2FLillie-Ellie-Lillie-and-Ellie-Music-Box-Unicorn%2F3503544",
+    "sourceUrl": "https://www.proshop.fi/Vauva-ja-taaperolelut/Lillie-Ellie-Lillie-and-Ellie-Music-Box-Unicorn/3503544",
+    "price": 18.09,
+    "productTitle": "Lillie & Ellie Lillie and Ellie - Music Box - Unicorn",
+    "addToFinder": true,
+    "shop": "Proshop",
+    "programId": "1875158453",
+    "network": "Adtraction",
+    "label": "Katso tuote – Proshop",
+    "checked": true,
+    "sponsored": true,
+    "checkedOn": "26.12.2026",
+    "priceScope": "whole-gift",
+    "matchType": "exact",
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Yksisarvisen soittorasia",
+    "textOverride": "Vedä avaimesta ja avaa kansi. Yksisarvinen pyörii sävelmän tahdissa. Piilota rasiaan vielä pieni viesti, jonka lapsi löytää itse.",
+    "noteOverride": "Lillie & Ellie Lillie and Ellie - Music Box - Unicorn.",
+    "image": "/tuote-musiikki-yksisarvisrasia.webp",
+    "imageAlt": "Vaaleanpunainen Lillie & Ellie -soittorasia ja pyörivä yksisarvinen",
+    "recipients": [
+      "lapsi"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "giftFamily": "music-box",
+    "alsoIn": [
+      "korut"
+    ],
+    "minAge": 6
+  },
   "pelaaminen-flipperi": {
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-flipperi&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpeli-ilta-vanhan-ajan-pelihallissa%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/peli-ilta-vanhan-ajan-pelihallissa/",
