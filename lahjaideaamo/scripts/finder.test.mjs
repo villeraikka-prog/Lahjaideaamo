@@ -71,7 +71,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '654cd75a11ce4cd92295ec16e26ee134ab3b1311579820c823024121a09e037a');
+    '3421582da97334bfb7fa980699394335ca34dc39d1076fc706e5c40481e6e608');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -178,7 +178,8 @@ test('maximum-budget ties favour concrete whole gifts without losing quality, re
     }
   }
   const gaming = afterTies.ideaPools({...cases[0], budgetMode: 'max'}).targeted;
-  assert.ok(gaming.slice(0, 3).some(idea => idea.id === 'pelaaminen-lisa-4'));
+  const byPrice = [...gaming].sort((a,b) => b.budgetCeiling - a.budgetCeiling);
+  assert.ok(afterTies.openingIdeas(byPrice,3,false,false).some(idea => idea.id === 'pelaaminen-lisa-4'));
   assert.ok(gaming.slice(3).some(idea => idea.id === 'pelaaminen-0'), 'A DIY gift remains available under Show more');
   assert.ok(afterTies.ideaPools({...cases[2], budgetMode: 'max'}).targeted.slice(0, 3).every(idea => idea.id !== 'askartelu-0'));
   const earlierBeautyOffers = Object.fromEntries(Object.entries(catalogueOffers)
@@ -1365,7 +1366,7 @@ test('a €20 sports item search has three different games, not two frisbees', (
 });
 
 test('a low-priced bowling voucher does not displace a distinct activity near the cap', () => {
-  for (const [budget, today, expected] of [[100, false, [100, 90, 85]], [35, true, [34, 30, 25]]]) {
+  for (const [budget, today, expected] of [[100, false, [100, 90, 85]], [35, true, [34, 30, 29]]]) {
     const {targeted} = ideaPools({interest: 'liikunta', type: 'elamys', budget, budgetMode: 'max', today});
     const cards = openingIdeas([...targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling), 3, today, false);
     assert.deepEqual(Array.from(cards, idea => idea.budgetCeiling), expected);
@@ -1378,7 +1379,9 @@ test('Today gaming results do not open with three escape rooms when a group game
   const cards = openingIdeas(targeted, 3, true, true, false, true);
   assert.equal(cards.length, 3);
   assert.ok(cards.some(idea => idea.id === 'pelaaminen-nerf'));
-  assert.ok(cards.some(idea => idea.id === 'pelaaminen-talonmies'));
+  assert.ok(cards.some(idea => idea.id === 'pelaaminen-labyrinth'));
+  assert.ok(targeted.some(idea => idea.id === 'pelaaminen-talonmies'));
+  assert.ok(new Set(cards.map(merchantKey)).size > 1);
 });
 
 test('children’s experiences under the cap keep Lastenlauantai first and show three distinct activities', () => {
@@ -1392,11 +1395,12 @@ test('children’s experiences under the cap keep Lastenlauantai first and show 
   assert.equal(new Set(cards.map(idea => cardMedia(idea, false).source)).size, 3);
 });
 
-test('a teen gamer gets a playable puzzle and the SNES mug within the €15 cap', () => {
+test('a teen gamer gets a puzzle and a playable activity, and can still find the SNES mug under €15', () => {
   const {targeted} = ideaPools({interest: 'pelaaminen', recipient: 'teini', budget: 15, budgetMode: 'max'});
   const cards = openingIdeas([...targeted].sort((a, b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
   assert.equal(cards[0].id, 'pelaaminen-iq');
-  assert.ok(cards.some(idea => idea.id === 'pelaaminen-snes-muki'));
+  assert.ok(cards.some(idea => idea.id === 'pelaaminen-minicurling'));
+  assert.ok(targeted.some(idea => idea.id === 'pelaaminen-snes-muki'));
   assert.ok(cards.every(idea => idea.budgetCeiling <= 15));
   assert.equal(new Set(cards.map(idea => giftQuality[idea.id].family)).size, 3);
 });
@@ -1604,7 +1608,12 @@ test('personalised route and nursery gifts stay distinct, including expanded res
   ]) {
     const {targeted} = ideaPools({interest, budget, recipient, budgetMode:'max'});
     const main = openingIdeas([...targeted].sort((a,b) => b.budgetCeiling - a.budgetCeiling), 3, false, false);
-    assert.ok(main.some(i => i.id === id), id);
+    if (interest === 'liikunta') {
+      assert.ok(main.some(i => i.id === 'liikunta-luhtajoki'));
+      assert.ok(targeted.some(i => i.id === id), id);
+      const physical = ideaPools({interest,budget,recipient,budgetMode:'max',type:'esine'}).targeted;
+      assert.ok(openingIdeas([...physical].sort((a,b)=>b.budgetCeiling-a.budgetCeiling),3,false,false).some(i=>i.id===id),id);
+    } else assert.ok(main.some(i => i.id === id), id);
     assert.equal(new Set(main.map(i => giftQuality[i.id].family)).size, 3);
   }
 });
@@ -1828,7 +1837,7 @@ test('all 714 same-day bands have a main result and former gaps have a tracked e
 
 test('Today fills specific bands with distinct, tracked gifts and respects delivery and age', () => {
   for (const [interest, budget, expected] of [
-    ['pelaaminen', 35, 'pelaaminen-laser'], ['kirjat', 35, 'kirjat-nextory'],
+    ['pelaaminen', 35, 'pelaaminen-trackman'], ['kirjat', 35, 'kirjat-nextory'],
     ['kahvi', 35, 'kahvi-paahtimot'], ['puutarha', 75, 'puutarha-lehtitukku-50'],
     ['ruoka', 75, 'ruoka-kokkaus-50'], ['korut', 150, 'korut-puusormus'],
     ['kalastus', 300, 'kalastus-rovaniemi']
@@ -2013,4 +2022,22 @@ test('finder tags programme landing pages without changing their destination', (
     assert.equal(params.get('epi2'), idea.id);
   }
   assert.equal(openingIdeas(hotel, 3, false, false).length, 1);
+});
+
+test('verified electronic gifts diversify the capped Today selection without losing price or availability', () => {
+  for (const [interest, budget, id] of [
+    ['liikunta', 35, 'pelaaminen-trackman'], ['pelaaminen', 15, 'pelaaminen-minicurling'],
+    ['liikunta', 50, 'liikunta-luhtajoki'], ['liikunta',150,'liikunta-eazygolf']
+  ]) {
+    const {targeted} = ideaPools({interest,recipient:'ystava',today:true,budgetMode:'max',budget});
+    const top = openingIdeas([...targeted].sort((a,b)=>b.budgetCeiling-a.budgetCeiling),3,true,false);
+    assert.ok(top.some(x=>x.id===id), id);
+    assert.equal(top.length,3);
+    assert.ok(new Set(top.map(merchantKey)).size>1);
+    assert.ok(top.every(x=>x.budgetCeiling<=budget));
+  }
+  const expired=loadFinder(source,'2027-08-01T10:00:00Z');
+  const saved=expired.ideasById.get('pelaaminen-labyrinth');
+  assert.ok(saved.unavailableSince && !saved.link);
+  assert.ok(!expired.ideaPools({interest:'pelaaminen',today:true,budgetMode:'max',budget:150}).targeted.includes(saved));
 });

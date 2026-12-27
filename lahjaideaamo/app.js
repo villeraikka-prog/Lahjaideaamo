@@ -813,6 +813,11 @@
     // A verified postal product cannot inherit the generic idea's same-day
     // pickup or electronic-delivery flag.
     if (offer.unavailableSince) idea.unavailableSince = offer.unavailableSince;
+    if (offer.orderUntil && Date.now() >= Date.parse(offer.orderUntil)) {
+      idea.unavailableSince = new Date(offer.orderUntil).toLocaleDateString('fi-FI', {timeZone: 'Europe/Helsinki'});
+      idea.link = undefined;
+      idea.note = 'Tämä tarjous ei ole enää mukana lahjavalitsimessa.';
+    }
     if (replacesPlaceholder || offer.modeOverride === 'Sähköinen') {
       idea.mode = undefined;
       const delivery = offer.deliveryEvidence;
@@ -821,6 +826,7 @@
         isHttpsUrl(delivery.sourceUrl) && typeof delivery.checkedOn === 'string' && delivery.checkedOn.trim()) {
         idea.mode = 'Sähköinen';
         if (delivery.sourceUrl === 'https://www.elamyslahjat.fi/elahja/') idea.deliveryLabel = 'eLahja sähköpostiin maksun jälkeen';
+        if (offer.shop === 'Offerilla' && delivery.sourceUrl.startsWith('https://offerilla.com/tuote/')) idea.deliveryLabel = 'Lahjakortti sähköpostiin';
       }
     } else if (offer.modeOverride === null) idea.mode = undefined;
     // Only a verified whole gift can replace the original price estimate. A

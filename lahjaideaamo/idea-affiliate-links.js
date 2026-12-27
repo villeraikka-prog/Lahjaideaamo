@@ -14527,6 +14527,293 @@ digitalGiftCards.push(...[
   }
 ]);
 Object.assign(ideaAffiliateLinks, {
+  "pelaaminen-minicurling": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=3557809&fid=2095&epi=lahjavalitsin&epi2=pelaaminen-minicurling&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fminicurling-ammuntasimulaattori-tai-boulebar-pelit-bowler-turku%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/minicurling-ammuntasimulaattori-tai-boulebar-pelit-bowler-turku/",
+    "price": 12,
+    "titleOverride": "Minicurlingia Turussa",
+    "textOverride": "Kuka saa kiven lähimmäksi keskustaa? Bowlerin pöydän ääreen mahtuu 2–8 pelaajaa tunniksi ma–to. Varaa viimeistään kaksi viikkoa ennen kortin vanhenemista.",
+    "noteOverride": "Tunti 2–8 pelaajalle ma–to. Varaa vähintään kaksi viikkoa ennen kortin vanhenemista.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini",
+      "lapsi"
+    ],
+    "giftFamily": "mini-curling",
+    "image": "/tuote-pelaaminen-minicurling.webp",
+    "imageAlt": "Minicurlingia Turussa",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/minicurling-ammuntasimulaattori-tai-boulebar-pelit-bowler-turku/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "Bowler",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "liikunta",
+      "elamykset"
+    ]
+  },
+  "liikunta-viikinpadel": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4336900&fid=2095&epi=lahjavalitsin&epi2=liikunta-viikinpadel&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fpadel-viikki-padelvuorot-helsinki-viikki-2%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/padel-viikki-padelvuorot-helsinki-viikki-2/",
+    "price": 16,
+    "titleOverride": "Padelvuoro Helsingissä",
+    "textOverride": "Kerää nelikko Viikkiin tunniksi pelaamaan. Hinta koskee valittuja aamu-, päivä- ja iltavuoroja. Mailavuokra 5 €/kpl, pallot erikseen.",
+    "noteOverride": "Valitut aamu-, päivä- ja iltavuorot. Mailavuokra 5 €/kpl, pallot erikseen.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "padel",
+    "image": "/tuote-liikunta-viikinpadel.webp",
+    "imageAlt": "Padelvuoro Helsingissä",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/padel-viikki-padelvuorot-helsinki-viikki-2/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "Padel Viikki",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": []
+  },
+  "liikunta-ponihetki": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4384212&fid=2095&epi=lahjavalitsin&epi2=liikunta-ponihetki&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Ftutustumistunti-talutusratsastus-tai-5-x-sarjakortti-nvl-equestrian-vihti%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/tutustumistunti-talutusratsastus-tai-5-x-sarjakortti-nvl-equestrian-vihti/",
+    "price": 29,
+    "titleOverride": "Ponin hoitoa ja talutusratsastusta Vihdissä",
+    "textOverride": "Ensin hoidetaan ponia ohjaajan kanssa, sitten noustaan satulaan. Valitse 45 minuutin hoito- ja ratsastushetki. Vain uusille asiakkaille.",
+    "noteOverride": "Uusille asiakkaille. Valitse talutusratsastus ja hoitotuokio.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini"
+    ],
+    "giftFamily": "horse-riding",
+    "image": "/tuote-liikunta-ponihetki.webp",
+    "imageAlt": "Ponin hoitoa ja talutusratsastusta Vihdissä",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/tutustumistunti-talutusratsastus-tai-5-x-sarjakortti-nvl-equestrian-vihti/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "NVL Equestrian",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "elamykset"
+    ]
+  },
+  "liikunta-luhtajoki": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4598578&fid=2095&epi=lahjavalitsin&epi2=liikunta-luhtajoki&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fratsastuksen-tutustumistunti-pienryhmassa-luhtajoen-ratsutila%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/ratsastuksen-tutustumistunti-pienryhmassa-luhtajoen-ratsutila/",
+    "price": 49,
+    "titleOverride": "Tunti satulassa Nurmijärvellä",
+    "textOverride": "Puhutaanko teillä yhä lapsuuden lempiponista? Luhtajoella pääsee tunniksi satulaan 2–3 hengen ryhmässä. Hinta on yhdelle.",
+    "noteOverride": "Hinta yhdelle. Ratsastusta on tunti.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "horse-riding",
+    "image": "/tuote-liikunta-luhtajoki.webp",
+    "imageAlt": "Tunti satulassa Nurmijärvellä",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/ratsastuksen-tutustumistunti-pienryhmassa-luhtajoen-ratsutila/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "Luhtajoen ratsutila",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "elamykset"
+    ]
+  },
+  "pelaaminen-trackman": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4509675&fid=2095&epi=lahjavalitsin&epi2=pelaaminen-trackman&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fgolfsimulaattorivuoro-kaksi-tuntia-yhden-hinnalla%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/golfsimulaattorivuoro-kaksi-tuntia-yhden-hinnalla/",
+    "price": 29,
+    "titleOverride": "Kaksi tuntia golfia Jyväskylässä",
+    "textOverride": "Valitkaa TrackManissa kenttä, jolle ette ihan heti lentäisi. Kahden tunnin vuoro on tarkoitettu Väylällä-palvelun uusille asiakkaille.",
+    "noteOverride": "Vain Väylällä-palvelun uusille asiakkaille. Yksi kahden tunnin vuoro.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "golf-simulator",
+    "image": "/tuote-pelaaminen-trackman.webp",
+    "imageAlt": "Kaksi tuntia golfia Jyväskylässä",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/golfsimulaattorivuoro-kaksi-tuntia-yhden-hinnalla/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "Väylällä",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "liikunta"
+    ]
+  },
+  "liikunta-eazygolf": {
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4502086&fid=2095&epi=lahjavalitsin&epi2=liikunta-eazygolf&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Fgolfharjoittelun-10-kerran-sarjakortti-eazy-golf-tampere%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/golfharjoittelun-10-kerran-sarjakortti-eazy-golf-tampere/",
+    "price": 120,
+    "titleOverride": "Kymmenen golfvuoroa Tampereella",
+    "textOverride": "Haasta kaveri kymmenen kierroksen mittaiseen kisaan golfsimulaattorissa. Eazy Golfin päiväkortilla pääsee pelaamaan arkisin klo 6–15.",
+    "noteOverride": "Valitse Eazy Golfin 10 kerran päiväkortti. Vuorot arkisin klo 6–15.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri"
+    ],
+    "giftFamily": "golf-simulator",
+    "image": "/tuote-liikunta-eazygolf.webp",
+    "imageAlt": "Kymmenen golfvuoroa Tampereella",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/golfharjoittelun-10-kerran-sarjakortti-eazy-golf-tampere/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "Eazy Golf",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": []
+  },
+  "pelaaminen-labyrinth": {
+    "orderUntil": "2027-07-31T21:00:00Z",
+    "addToFinder": true,
+    "network": "Adtraction",
+    "shop": "Offerilla",
+    "programId": "1120954277",
+    "url": "https://id.offerilla.com/t/t?a=1487386207&as=2135692721&t=2&tk=1&cupa_sku=4575913&fid=2095&epi=lahjavalitsin&epi2=pelaaminen-labyrinth&url=https%3A%2F%2Fofferilla.com%2Ftuote%2Flabyrinth-games-pakohuonepeli-helsinki-tampere-turku%2F",
+    "label": "Katso lahjakortti – Offerilla",
+    "checked": true,
+    "sponsored": true,
+    "matchType": "service",
+    "priceScope": "whole-gift",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://offerilla.com/tuote/labyrinth-games-pakohuonepeli-helsinki-tampere-turku/",
+    "price": 99,
+    "titleOverride": "Pakohuone omalle porukalle",
+    "textOverride": "Enintään kuudelle pelaajalle. Valitse Helsinki, Turku tai Tampere. Peliaika ma–to 1.1.–31.8.2027, ei pyhinä. Korobox ei kuulu tarjoukseen.",
+    "noteOverride": "Peliaika ma–to 1.1.–31.8.2027, ei pyhinä. Korobox ei kuulu tarjoukseen.",
+    "typesOverride": [
+      "kortti",
+      "elamys"
+    ],
+    "recipients": [
+      "kumppani",
+      "ystava",
+      "vanhempi",
+      "tyokaveri",
+      "teini"
+    ],
+    "giftFamily": "escape-room",
+    "image": "/tuote-pelaaminen-labyrinth.webp",
+    "imageAlt": "Pakohuone omalle porukalle",
+    "modeOverride": "Sähköinen",
+    "deliveryEvidence": {
+      "sourceUrl": "https://offerilla.com/tuote/labyrinth-games-pakohuonepeli-helsinki-tampere-turku/",
+      "checkedOn": "27.12.2026"
+    },
+    "operator": "Labyrinth Games",
+    "imageCaption": "Palvelun kuva",
+    "alsoIn": [
+      "elamykset"
+    ]
+  },
   "liikunta-reaktion": {
     "addToFinder": true,
     "network": "Adtraction",
