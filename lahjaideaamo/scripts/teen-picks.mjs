@@ -67,7 +67,10 @@ export function teenSelection(slug, picks, resolve, parsePrice) {
     keys.add(item.key);
     const filter = ' data-cents="' + cents + '" data-min="' + min + '" data-best="' + preferred +
       '" data-topics="' + groups + '"' + (defaults.has(ref) ? ' data-default' : ' hidden');
-    return {...item, filter, text, note: null};
+    const expires = Date.parse(source?.saleEnds);
+    const sale = Number.isFinite(expires) && source.regularPrice * 100 > cents
+      ? ' data-expiry="' + expires + '" data-regular="' + Math.round(source.regularPrice * 100) + '"' : '';
+    return {...item, filter: filter + sale, text, note: null};
   });
   const ordered = picks.map(item => items.find(entry => entry.reference === item.reference));
   if (ordered.some(item => !item)) throw Error('Missing teen default');

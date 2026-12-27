@@ -304,7 +304,6 @@ const ideaAffiliateLinks = {
       "lautapelit",
       "koti",
       "askartelu",
-      "korut",
       "ruoka"
     ]
   },
@@ -3347,31 +3346,78 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "puutarha-kasvihuone": {
-    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hobbybox.fi%2Fkasvihuoneet",
-    "label": "Kasvihuonevalikoima — Hobbybox",
+    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-kasvihuone&url=https%3A%2F%2Fwww.hobbybox.fi%2Flykke-minikasvihuone-sundsvall-241x122x195cm",
+    "label": "Katso tuote – Hobbybox",
     "shop": "Hobbybox",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://www.hobbybox.fi/lykke-minikasvihuone-sundsvall-241x122x195cm",
+    "priceScope": "whole-gift",
+    "price": 379.0,
+    "productTitle": "Lykke Minikasvihuone Sundsvall 241x122x195cm",
+    "modeOverride": null,
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Sundsvall-kasvihuone tomaateille",
+    "textOverride": "Sujauta kortin väliin pussillinen kirsikkatomaatin siemeniä ja lupaa tulla kokoamisavuksi. Sopikaa samalla, kuka kastelee taimet lomaviikolla.",
+    "noteOverride": "Varaa tilaa 241 × 122 cm. Korkeus on 195 cm.",
+    "image": "/tuote-puutarha-kasvihuone-hb.jpg",
+    "imageAlt": "Lykke Minikasvihuone Sundsvall 241x122x195cm",
+    "imageCaption": "Tuotekuva",
+    "regularPrice": 499,
+    "saleEnds": "2026-12-27T22:00:00Z"
   },
   "puutarha-6": {
-    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hobbybox.fi%2Fistutuslaatikot",
-    "label": "Istutuslaatikot ja lavakaulukset — Hobbybox",
+    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-6&url=https%3A%2F%2Fwww.hobbybox.fi%2Ffornorth-lavakaulus-180x90x30cm-musta",
+    "label": "Katso tuote – Hobbybox",
     "shop": "Hobbybox",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://www.hobbybox.fi/fornorth-lavakaulus-180x90x30cm-musta",
+    "priceScope": "whole-gift",
+    "price": 79.9,
+    "productTitle": "Fornorth Lavakaulus 180x90x30cm, musta",
+    "modeOverride": null,
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Fornorth-lavakaulus omalle kasvimaalle",
+    "textOverride": "Anna lahjaksi pieni kasvimaa ja ensimmäiset kylvötalkoot. Toiseen päähän sokerihernettä, toiseen retiisejä. Niitä pääsee maistelemaan eri aikaan.",
+    "noteOverride": "Lavakaulus on 180 × 90 cm ja 30 cm korkea. Multa hankitaan erikseen.",
+    "image": "/tuote-puutarha-6-hb.jpg",
+    "imageAlt": "Fornorth Lavakaulus 180x90x30cm, musta",
+    "imageCaption": "Tuotekuva",
+    "sourceSKU": "6438543021277"
   },
   "musiikki-soitin": {
-    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.hobbybox.fi%2Fsahkokitarat",
-    "label": "Sähkökitaravalikoima — Hobbybox",
+    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=musiikki-soitin&url=https%3A%2F%2Fwww.hobbybox.fi%2Flykke-sahkokitarasetti-melody-koko-3-4-36-5-w-vahvistin",
+    "label": "Katso tuote – Hobbybox",
     "shop": "Hobbybox",
     "sponsored": true,
     "checked": true,
-    "matchType": "category",
-    "checkedOn": "9.12.2026"
+    "matchType": "exact",
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://www.hobbybox.fi/lykke-sahkokitarasetti-melody-koko-3-4-36-5-w-vahvistin",
+    "priceScope": "whole-gift",
+    "price": 109.0,
+    "productTitle": "Lykke Sähkökitarasetti Melody, koko 3/4, 36\", 5 W vahvistin",
+    "modeOverride": null,
+    "typesOverride": [
+      "esine"
+    ],
+    "titleOverride": "Lykke Melody -sähkökitara ja vahvistin",
+    "textOverride": "Kenen biisin hän haluaisi oppia ensimmäisenä? Kirjoita korttiin lupaus kuunnella myös ne ensimmäiset sata harjoituskertaa. Mukana on 5 watin vahvistin.",
+    "noteOverride": "Tämä on tavallista pienempi 3/4-kokoinen kitara.",
+    "image": "/tuote-musiikki-soitin-hb.jpg",
+    "imageAlt": "Lykke Sähkökitarasetti Melody, koko 3/4, 36\", 5 W vahvistin",
+    "imageCaption": "Tuotekuva",
+    "regularPrice": 179,
+    "saleEnds": "2026-12-27T22:00:00Z"
   },
   "askartelu-kudonta": {
     "url": "https://go.adt242.com/t/t?a=1875158454&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.proshop.fi%2FLanka-tarvikkeet",
@@ -8983,18 +9029,18 @@ const ideaAffiliateLinks = {
   },
   "liikunta-siirrettava-frisbeekori": {
     "addToFinder": true,
-    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-siirrettava-frisbeekori&url=https%3A%2F%2Fwww.hobbybox.fi%2F1st-disc-pop-up-frisbeegolfkorisetti-kiekoilla",
+    "url": "https://in.hobbybox.fi/t/t?a=1728576336&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-siirrettava-frisbeekori&url=https%3A%2F%2Fwww.hobbybox.fi%2Fpolardisc-starter-frisbeegolfkori-setti",
     "label": "Katso kori- ja kiekkosetti — Hobbybox",
     "shop": "Hobbybox",
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "10.12.2026",
-    "sourceUrl": "https://www.hobbybox.fi/1st-disc-pop-up-frisbeegolfkorisetti-kiekoilla",
-    "titleOverride": "Frisbeegolfkori ja kiekot",
-    "textOverride": "Kootkaa pihalle oma heittorata. 1st Disc Pop up -setissä on siirrettävä kori ja kiekot, joten pääsette kokeilemaan peliä samalla lahjalla.",
-    "noteOverride": "Valitse setti, jossa tulevat mukana kori ja kiekot.",
-    "price": 29.9,
+    "checkedOn": "27.12.2026",
+    "sourceUrl": "https://www.hobbybox.fi/polardisc-starter-frisbeegolfkori-setti",
+    "titleOverride": "Polardisc-kori ja kolme kiekkoa",
+    "textOverride": "Pystyttäkää kori pihalle ja sopikaa, mistä kukin heittää. Ensimmäisen kierroksen voittaja saa keksiä seuraavat heittopaikat.",
+    "noteOverride": "Mukana on putteri, lähestymiskiekko ja draiveri.",
+    "price": 69.9,
     "typesOverride": [
       "esine"
     ],
@@ -9011,14 +9057,16 @@ const ideaAffiliateLinks = {
       "teini"
     ],
     "giftFamily": "disc-golf-set",
-    "image": "/lahja-liikunta-siirrettava-frisbeekori.webp",
-    "imageAlt": "Frisbeegolfkori ja kiekot",
-    "imageCaption": "Tuotekuvassa näkyy kori",
+    "image": "/tuote-liikunta-siirrettava-frisbeekori-hb.jpg",
+    "imageAlt": "Polardisc Starter frisbeegolfkori-setti",
+    "imageCaption": "Tuotekuva",
     "alsoIn": [
       "retkeily"
     ],
-    "sourceSKU": "IP81819",
-    "sourceFeedId": 1342
+    "sourceSKU": "6438543008230",
+    "productTitle": "Polardisc Starter frisbeegolfkori-setti",
+    "regularPrice": 94.8,
+    "saleEnds": "2026-12-27T22:00:00Z"
   },
   "liikunta-berg-buzzy": {
     "addToFinder": true,
@@ -14196,6 +14244,7 @@ const digitalGiftCards = [
   },
   {
     "id": "vaatteet-hersecret",
+    "checkedOn": "27.12.2026",
     "shop": "HerSecret",
     "amounts": [
       10,
@@ -14208,8 +14257,8 @@ const digitalGiftCards = [
       200,
       300
     ],
-    "title": "Lahjakortti juhla-asuun",
-    "text": "Juhla-asu on jo valmiina, mutta mitä sen kanssa pukisi? Anna saajan valita HerSecretistä mieleisensä asusteet.",
+    "title": "Korut tai asusteet juhla-asuun",
+    "text": "Onko juhlamekko jo valittu? Anna lahjakortti koruihin ja lähde makutuomariksi. Saaja päättää, sopivatko asuun näyttävät korvakorut vai pieni riipus.",
     "alt": "HerSecretin oranssi lahjakortti",
     "image": "/tuote-vaatteet-hersecret-kortti.webp",
     "url": "https://tatrck.com/h/0Hu30_ch0TMd?url=https%3A%2F%2Fwww.hersecret.fi%2Flahjakortti%2F&s=valitsin-hersecret&model=CPA",
@@ -15288,11 +15337,11 @@ for (const card of digitalGiftCards) {
       title = 'Kalakaverin varustekassa';
       text = 'Onko pilkkireppu jo nähnyt parhaat päivänsä? Anna Virtasenkaupan kortti ja lupaa lähteä mukaan, kun uusi varuste pääsee ensimmäistä kertaa jäälle.';
     }
-    if (card.id === 'vaatteet-hersecret') text += ' Hae etusivulta ”lahjakortti”.';
+
     ideaAffiliateLinks[id] = {
-      addToFinder: true, cardId: card.id, sampleHref: card.sampleHref, alsoIn: card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
+      addToFinder: true, cardId: card.id, sampleHref: card.sampleHref, alsoIn: card.id === 'vaatteet-hersecret' && price <= 20 ? ['korut'] : card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
       url: card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
-      shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Etsi lahjakortti ' + price + ' € – HerSecret' :
+      shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Katso lahjakortti ' + price + ' € – HerSecret' :
         (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,
       checked: true, sponsored: true, matchType: 'service', priceScope: 'whole-gift', price,
       checkedOn: card.checkedOn || '16.12.2026', modeOverride: 'Sähköinen',

@@ -30,6 +30,14 @@
   const {age, topic, limit} = form.elements;
   let offset = 0;
   function show(reason) {
+    // Keep the filter and the amount on a card in sync after a timed promotion.
+    for (const item of all) {
+      if (item.expiry && Number(item.expiry) <= Date.now() && item.cents !== item.regular) {
+        item.card.dataset.cents = item.cents = item.regular;
+        item.card.querySelector('.guide-selection-price').textContent =
+          (Number(item.cents) / 100).toLocaleString('fi-FI', {style: 'currency', currency: 'EUR'});
+      }
+    }
     const years = Number(age.value), cap = Number(limit.value);
     const active = Boolean(years || cap || topic.value !== 'yllata' || reason === 'more');
     const choices = active ? shortlist(all, years, topic.value, cap) : initial;

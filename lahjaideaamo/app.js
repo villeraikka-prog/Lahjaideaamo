@@ -781,6 +781,10 @@
     if (addToFinder) idea = makeIdea([offer.titleOverride, offer.textOverride, offer.typesOverride, offer.noteOverride], id, 0);
     idea.link = {url: offer.url, label: offer.label, sponsored: true, checked: true,
       shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
+    // Keep catalogue links reusable in guides. Attribute only the finder placement here.
+    if (!idea.link.url.includes('&epi=') && /^https:\/\/[^/]+\/t\/t\?a=\d+&as=2135692721&/.test(idea.link.url)) {
+      idea.link.url = idea.link.url.replace('&url=', '&epi=lahjavalitsin&epi2=' + encodeURIComponent(id) + '&url=');
+    }
     // Keep the stable ID while describing the actual linked gift, including a
     // complete replacement of an unlinked placeholder's former concept.
     for (const field of ['title', 'text', 'note']) {
@@ -824,11 +828,14 @@
         const oldCheck = ' Tuotehinta tarkistettu ' + idea.quote.checked + '.';
         if (idea.note.endsWith(oldCheck)) idea.note = idea.note.slice(0, -oldCheck.length);
       }
-      idea.quote = {price: offer.price, checked: offer.checkedOn};
-      idea.maxPrice = offer.price;
-      idea.budgetCeiling = offer.priceFrom === true ? null : offer.price;
-      idea.price = (offer.priceFrom === true ? 'alkaen ' : '') + priceFormat.format(offer.price) + ' €';
-      idea.tier = offer.price < 15 ? 0 : offer.price <= 35 ? 1 : offer.price <= 75 ? 2 : offer.price <= 150 ? 3 : 4;
+      // A time-limited discount must not leave the item in a cheaper band.
+      const currentPrice = offer.regularPrice > offer.price && Date.parse(offer.saleEnds) <= Date.now()
+        ? offer.regularPrice : offer.price;
+      idea.quote = {price: currentPrice, checked: offer.checkedOn};
+      idea.maxPrice = currentPrice;
+      idea.budgetCeiling = offer.priceFrom === true ? null : currentPrice;
+      idea.price = (offer.priceFrom === true ? 'alkaen ' : '') + priceFormat.format(currentPrice) + ' €';
+      idea.tier = currentPrice < 15 ? 0 : currentPrice <= 35 ? 1 : currentPrice <= 75 ? 2 : currentPrice <= 150 ? 3 : 4;
       idea.note += (offer.matchType === 'service' ? ' Palvelun hinta tarkistettu ' : ' Tuotehinta tarkistettu ') + offer.checkedOn + '.';
     }
     // A verified component price is labelled separately; it never becomes the
@@ -1167,7 +1174,6 @@
       case 'askartelu': return child
         ? 'Taitelkaa paperista pingviini ja rapu. Origami for Little Hands on englanniksi, mutta kuvat näyttävät taitokset.'
         : 'Leikatkaa vanhoista lehdistä paperineliöitä ja kokeilkaa taittelua. Origami 101 opastaa kuvien avulla englanniksi.';
-      case 'korut': return child ? '' : 'Kaivakaa helmet esiin ja tehkää toisillenne rannekorut. Englanninkielinen Bead Jewelry 101 näyttää työvaiheet valokuvin.';
       case 'koti': return child
         ? 'Lukekaa Isä, rakennetaan maja! ja tehkää olohuoneeseen oma maja. Sohvatyynyt saavat kerrankin jäädä lattialle.'
         : 'Siirtäkää nojatuoli ikkunan viereen ja kokeilkaa, syntyisikö siihen lukunurkka. Lisää ideoita löytyy Frida Ramstedtin kirjasta Tyylikäs koti.';
@@ -1257,10 +1263,10 @@
         (item.id !== 'elamykset-virtuaalilento' || !ids.has('elamykset-lisa-4')) &&
         (item.id !== 'kirjat-lukuretki' || !ids.has('kirjat-nextory')));
     };
-    // Both items are invitations to an activity. Only extend the capped
+    // These items are invitations to an activity. Only extend the capped
     // Experiences search when a tangible gift is specifically requested.
     const activityItems = budgetMode === 'max' && type === 'esine' && interest === 'elamykset'
-      ? ['liikunta-siirrettava-frisbeekori', 'kirjat-pakohuonekirja'].map(id => ideasById.get(id)).filter(Boolean)
+      ? ['liikunta-siirrettava-frisbeekori', 'liikunta-molkky', 'kirjat-pakohuonekirja'].map(id => ideasById.get(id)).filter(Boolean)
       : [];
     const theme = activityItems.length ? [...new Set([...themedIdeas[interest], ...activityItems])] : themedIdeas[interest];
     if (theme) {
@@ -1804,7 +1810,7 @@
         // an alternative to an activity from a different family.
         const distinctActivity = !preferElectronic && shop === 'elamyslahjat' && count === 2 &&
           first.every(x => giftQuality[x.id]?.family !== giftQuality[idea.id]?.family) &&
-          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .8 &&
+          !pool.some(x => merchantKey(x) !== shop && x.budgetCeiling >= idea.budgetCeiling * .77 &&
             first.filter(y => giftQuality[y.id]?.family === giftQuality[x.id]?.family).length < 2);
         if (shop && count >= 2 && !distinctActivity && (today || pass < 3)) {
           if (pass !== 4 || !idea.operator || new Set([...first, idea].map(x => x.operator).filter(Boolean)).size !== 3) continue;

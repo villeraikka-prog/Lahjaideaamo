@@ -37,8 +37,10 @@ function sortedObjectFields(value) {
 }
 const source = [offersSource, catalogueSource, qualitySource, appSource].join('\n');
 // Exercise the same catalog and selection function as the browser, before DOM event wiring.
-function loadFinder(script = source) {
-  const sandbox = {window: {}, document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams};
+// Pin the snapshot clock. A separate regression exercises both sides of the sale.
+function loadFinder(script = source, stamp = '2026-12-27T12:00:00Z') {
+  const sandbox = {window: {}, document: {querySelector: () => ({})}, location: {search: ''}, URL, URLSearchParams,
+    Date: class extends Date { static now() { return Date.parse(stamp); } }};
   vm.runInNewContext(script.slice(0, script.indexOf('  function selectionUrl()')) +
     script.slice(script.indexOf('  function affiliateReferrerPolicy('), script.indexOf('  function ideaLink(')) +
     script.slice(script.indexOf('  const themePhoto'), script.indexOf('  // Keep the card illustrated if')) +
@@ -69,7 +71,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'fc2bc52e63b22a84e2a78f1dfc6392efc89172c0617fe8adb2849aab9df02fd7');
+    '654cd75a11ce4cd92295ec16e26ee134ab3b1311579820c823024121a09e037a');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -425,7 +427,9 @@ test('published additions target existing unlinked IDs and verified network chan
       assert.equal(url.searchParams.get('as'), '2135692721', id);
       assert.equal(url.searchParams.get('t'), '2', id);
     }
-    assert.equal(ideasById.get(id).link.url, offer.url, id);
+    const tracked = url.pathname === '/t/t' && url.searchParams.get('as') === '2135692721' && !url.searchParams.has('epi')
+      ? offer.url.replace('&url=', '&epi=lahjavalitsin&epi2=' + id + '&url=') : offer.url;
+    assert.equal(ideasById.get(id).link.url, tracked, id);
     if (offer.matchType === 'exact' || offer.priceScope === 'whole-gift') {
       assert.ok(Number.isFinite(offer.price) && offer.price > 0, id);
       assert.equal(ideasById.get(id).maxPrice, offer.price, id);
@@ -582,7 +586,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '0ccad240eb0978d43408c487bbbf5eed2db3c6995b6d8272e45abd6c246b271d', 'Reviewed historical enrichment records changed');
+    '53196e4900623f8eb992055f78656f9ed57b61f27981afe52a426d9b040318fc', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -644,7 +648,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '6511282214e110f23e6f01bd161eb8d5afba9e60a4f3f2e503c4f21f7ae32949', 'Reviewed enrichment records changed');
+    '66d02e233a69b7fef9d667e19f7a6618805642e8f7d728e2d9615e822d93e6e9', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1066,7 +1070,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'e3a1c45ecfea74af1c283b6f294b7d851ac3da6aa2fec98a3196977c289772cc', 'Reviewed established enrichment records changed');
+    'a39ce5e0a1c8add62d33ee8bc566c47d938bc6487272d3860b6f506ec1b9485a', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1088,7 +1092,9 @@ test('Placeholder replacements and approved curations preserve untouched offers 
       assert.equal(old.link, undefined, 'Only an unlinked placeholder or approved curation may change: ' + id);
     }
     assert.equal(offer.replacesPlaceholder, true, id);
-    assert.equal(idea.link.url, offer.url, id);
+    const tagged = offer.url.includes('&as=2135692721&') && !offer.url.includes('&epi=')
+      ? offer.url.replace('&url=', '&epi=lahjavalitsin&epi2=' + id + '&url=') : offer.url;
+    assert.equal(idea.link.url, tagged, id);
     assert.equal(idea.maxPrice, offer.price, id);
     if (electronicIds.has(id)) {
       assert.equal(offer.matchType, 'service', id);
@@ -1974,6 +1980,26 @@ test('each recipient has three options per topic in capped same-day and object s
           assert.ok(filters.today ? !!x.mode : x.types.includes('esine'));
         }
       }
+    }
+  }
+});
+
+test('jewellery today stays on topic and physical products respect the end of the sale', () => {
+  for (const recipient of recipients) {
+    const {targeted} = ideaPools({interest:'korut', recipient, budget:15, budgetMode:'max', today:true});
+    assert.ok(!targeted.some(x=>x.id==='kirjat-lukuretki'));
+    if (recipient==='ystava') assert.ok(targeted.some(x=>x.id==='vaatteet-hersecret-10'));
+  }
+  for(const [stamp,prices] of [['2026-12-27T21:59:59Z',[109,379,79.9]],['2026-12-27T22:00:00Z',[179,499,79.9]]]){
+    const f=loadFinder(source, stamp);
+    for(const [idx,id] of ['musiikki-soitin','puutarha-kasvihuone','puutarha-6'].entries()){
+      const x=f.ideasById.get(id);
+      assert.equal(x.budgetCeiling,prices[idx]);
+      assert.equal(x.mode,undefined);
+      assert.equal(x.link.matchType,'exact');
+      const q=new URL(x.link.url).searchParams;
+      assert.equal(q.get('epi2'),id);
+      assert.equal(q.get('url'),affiliateAdditions[id].sourceUrl);
     }
   }
 });
