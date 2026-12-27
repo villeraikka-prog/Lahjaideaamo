@@ -428,7 +428,7 @@ test('published additions target existing unlinked IDs and verified network chan
       assert.equal(url.searchParams.get('t'), '2', id);
     }
     const tracked = url.pathname === '/t/t' && url.searchParams.get('as') === '2135692721' && !url.searchParams.has('epi')
-      ? offer.url.replace('&url=', '&epi=lahjavalitsin&epi2=' + id + '&url=') : offer.url;
+      ? offer.url.replace(/(?=&url=|$)/, '&epi=lahjavalitsin&epi2=' + id) : offer.url;
     assert.equal(ideasById.get(id).link.url, tracked, id);
     if (offer.matchType === 'exact' || offer.priceScope === 'whole-gift') {
       assert.ok(Number.isFinite(offer.price) && offer.price > 0, id);
@@ -1093,7 +1093,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
     }
     assert.equal(offer.replacesPlaceholder, true, id);
     const tagged = offer.url.includes('&as=2135692721&') && !offer.url.includes('&epi=')
-      ? offer.url.replace('&url=', '&epi=lahjavalitsin&epi2=' + id + '&url=') : offer.url;
+      ? offer.url.replace(/(?=&url=|$)/, '&epi=lahjavalitsin&epi2=' + id) : offer.url;
     assert.equal(idea.link.url, tagged, id);
     assert.equal(idea.maxPrice, offer.price, id);
     if (electronicIds.has(id)) {
@@ -2002,4 +2002,15 @@ test('jewellery today stays on topic and physical products respect the end of th
       assert.equal(q.get('url'),affiliateAdditions[id].sourceUrl);
     }
   }
+});
+
+test('finder tags programme landing pages without changing their destination', () => {
+  const hotel = [...ideasById.values()].filter(x => x.link?.url.includes('dot.omenahotels.com/t/t?'));
+  assert.ok(hotel.length > 1);
+  for (const idea of hotel) {
+    const params = new URL(idea.link.url).searchParams;
+    assert.equal(params.get('epi'), 'lahjavalitsin');
+    assert.equal(params.get('epi2'), idea.id);
+  }
+  assert.equal(openingIdeas(hotel, 3, false, false).length, 1);
 });

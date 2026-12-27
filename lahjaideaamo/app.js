@@ -783,7 +783,9 @@
       shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
     // Keep catalogue links reusable in guides. Attribute only the finder placement here.
     if (!idea.link.url.includes('&epi=') && /^https:\/\/[^/]+\/t\/t\?a=\d+&as=2135692721&/.test(idea.link.url)) {
-      idea.link.url = idea.link.url.replace('&url=', '&epi=lahjavalitsin&epi2=' + encodeURIComponent(id) + '&url=');
+      const tag = '&epi=lahjavalitsin&epi2=' + encodeURIComponent(id);
+      idea.link.url = idea.link.url.includes('&url=')
+        ? idea.link.url.replace('&url=', tag + '&url=') : idea.link.url + tag;
     }
     // Keep the stable ID while describing the actual linked gift, including a
     // complete replacement of an unlinked placeholder's former concept.
@@ -1134,7 +1136,9 @@
 
   // A shared supplies/category destination does not make two gift ideas identical.
   // Preserve the established product deduplication without hiding ideas we enrich.
-  const originalDestination = idea => idea.link?.matchType ? undefined : idea.link?.url;
+  // A programme's landing page stays the same across finder placements.
+  const finderDestination = idea => idea.link?.url?.replace(/&epi=lahjavalitsin&epi2=[^&#]+$/, '');
+  const originalDestination = idea => idea.link?.matchType ? undefined : finderDestination(idea);
   const isChildPick = idea => idea.recipients
     ? idea.preferredRecipients.includes('lapsi') : childPicks.has(idea.id);
 
@@ -1820,7 +1824,7 @@
         const family = (!preferElectronic && idea.cardId) || giftQuality[idea.id]?.family || giftFamilies.get(idea.id) || idea.id;
         const image = cardMedia(idea, false).source;
         const topic = idea.id.split('-')[0];
-        let target = idea.link?.url;
+        let target = finderDestination(idea);
         if (target) {
           const params = new URL(target).searchParams;
           target = params.get('url') || params.get('u') ||
@@ -1853,7 +1857,7 @@
     const families = new Set(mainIdeas.map(family));
     const merchants = mainIdeas.map(merchantKey).filter(Boolean);
     const candidates = ideas.filter(idea => score(idea) >= 3 && !families.has(family(idea)) &&
-      !mainIdeas.some(item => conceptKey(item) === conceptKey(idea) || (item.link && item.link.url === idea.link?.url)) &&
+      !mainIdeas.some(item => conceptKey(item) === conceptKey(idea) || (item.link && finderDestination(item) === finderDestination(idea))) &&
       (!today || !merchantKey(idea) || merchants.filter(shop => shop === merchantKey(idea)).length < 2));
     const stronger = candidates.filter(idea => score(idea) >= 4);
     const eligible = stronger.length ? stronger : candidates;
