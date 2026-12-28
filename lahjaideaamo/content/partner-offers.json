@@ -1,5 +1,23 @@
 [
   {
+    "id": "nanso-talviale",
+    "shop": "Nanso",
+    "label": "Talviale",
+    "title": "Nanson talviale jopa −50 %",
+    "description": "Uuteen kotiin tai mökille sopii Nanson Omppu-pussilakanasetti. Roosa ja harmaanvihreä setti maksavat nyt 63,69 € kappaleelta. Alennus vaihtelee tuotteittain.",
+    "action": "Katso talviale",
+    "trackingUrl": "https://pin.nanso.com/t/t?a=2124518019&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-12-23T01:00:00+02:00",
+    "expiresAt": "2027-01-05T00:00:00+02:00",
+    "lastDay": "2027-01-04",
+    "image": {
+      "src": "/tarjous-nanso-omppu-koti.webp",
+      "alt": "Roosat Nanson Omppu-pussilakanat ja tyynyliinat.",
+      "width": 690,
+      "height": 920
+    }
+  },
+  {
     "id": "labyrinth-pakopeli",
     "listingWindowOnly": true,
     "shop": "Offerilla",
@@ -37,15 +55,33 @@
     }
   },
   {
+    "id": "godies-talviale",
+    "shop": "Godies",
+    "label": "Talviale",
+    "title": "Ihonhoitoa ja meikkejä jopa −50 %",
+    "description": "NOBEn Forest Elixir -päivä- ja yövoiteen saa nyt puoleen hintaan, 19,95 eurolla. Ale ei koske bokseja, joulukalentereita eikä GRWM by Susanna -tuotteita. Tarjoukset ovat voimassa niin kauan kuin tuotteita riittää.",
+    "action": "Katso talvialen tuotteet",
+    "trackingUrl": "https://track.adtraction.com/t/t?a=2145969121&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-12-23T01:00:00+02:00",
+    "expiresAt": "2027-01-12T00:00:00+02:00",
+    "lastDay": "2027-01-11",
+    "image": {
+      "src": "/tarjous-godies-nobe.webp",
+      "alt": "NOBE Forest Elixir -päivä- ja yövoide.",
+      "width": 740,
+      "height": 740
+    }
+  },
+  {
     "id": "smartphoto-kuvalahjat",
     "shop": "Smartphoto",
     "label": "Tarjouskoodi",
-    "title": "Kuvalahjat jopa −40 %",
-    "description": "Kokoa vuoden parhaista kuvista kirja tai seinäkalenteri. Koodilla saat 10 % alennusta ilman vähimmäisostosta, 30 eurosta alkaen 25 % ja 60 eurosta alkaen 40 %. Ei koske lahjakortteja tai henkilökohtaisia tervehdyskortteja. Ei voi yhdistää muihin tarjouksiin. Toimitus maksetaan erikseen.",
-    "action": "Katso Smartphoton kuvalahjat",
-    "code": "XM26AFS",
+    "title": "Kuvakirjat ja kalenterit −40 %",
+    "description": "Kokoa isovanhemmille kuvakalenteri ja merkitse siihen valmiiksi lasten syntymäpäivät. Koodi käy vähintään 17,95 euron tilaukseen. Alennusta ei saa premium-paperista, lahjarasiasta eikä lisäkehyksistä. Ei muita etuja samaan tilaukseen. Toimitus maksetaan erikseen.",
+    "action": "Katso Smartphoton kuvakirjat ja kalenterit",
+    "code": "BD26AFS",
     "trackingUrl": "https://at.smartphoto.fi/t/t?a=1802125974&as=2135692721&t=2&tk=1&url=smartphoto.fi",
-    "startsAt": "2026-10-15T01:00:00+03:00",
+    "startsAt": "2026-12-26T01:00:00+02:00",
     "expiresAt": "2027-01-04T00:00:00+02:00",
     "lastDay": "2027-01-03",
     "image": {
@@ -53,6 +89,44 @@
       "alt": "Avattu Smartphoton kuvavihko.",
       "width": 780,
       "height": 537
+    }
+  },
+  {
+    "id": "newport-talviale",
+    "shop": "Newport",
+    "label": "Talviale",
+    "title": "Valitut pyyhkeet −50 %",
+    "description": "Kaksi nimikoitua käsipyyhettä on kiva tupaantuliainen. Poimi parille omat värit ja ompele ripustuslenkkeihin nimikirjaimet. Alennus koskee valittuja pyyhkeitä.",
+    "action": "Katso pyyhkeet ja muut alelöydöt",
+    "trackingUrl": "https://in.newport.fi/t/t?a=2145677941&as=2135692721&t=2&tk=1",
+    "startsAt": "2026-12-22T01:00:00+02:00",
+    "expiresAt": "2027-01-04T00:00:00+02:00",
+    "lastDay": "2027-01-03",
+    "image": {
+      "src": "/tarjous-newport-fisher.webp",
+      "alt": "Newportin viininpunaisia Fisher Island -pyyhkeitä.",
+      "width": 740,
+      "height": 740
+    }
+  },
+  {
+    "id": "nettilamppu-uusivuosi",
+    "network": "Awin",
+    "shop": "Nettilamppu",
+    "label": "Tarjouskoodi",
+    "title": "Valaisimista jopa −16 % lisäalennusta",
+    "description": "Saat koodilla 11 % alennusta, kun ostat vähintään 109 eurolla. Vähintään 159 eurolla saat 14 % ja 249 eurolla 16 %. Toimitusta ei lasketa mukaan. Yksi käyttökerta per asiakas, ei muita koodeja. Osa merkeistä on rajattu pois. Palautus voi poistaa edun.",
+    "action": "Katso Nettilampun tarjoukset ja ehdot",
+    "code": "UUSI",
+    "trackingUrl": "https://www.awin1.com/cread.php?awinmid=70572&awinaffid=3170904&campaign=&clickref=tarjoukset&clickref2=nettilamppu-uusivuosi&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fwww.nettilamppu.fi%2Fc%2Ftarjoukset&platform=pl",
+    "startsAt": "2026-12-28T00:01:00+02:00",
+    "expiresAt": "2027-01-03T23:59:00+02:00",
+    "lastDay": "2027-01-03",
+    "image": {
+      "src": "/tarjous-elodie.jpg",
+      "width": 1600,
+      "height": 1600,
+      "alt": "Punavalkoinen NOLA Elodie -pöytävalaisin."
     }
   },
   {
@@ -254,8 +328,9 @@
     "action": "Katso vuositilaustarjous",
     "trackingUrl": "https://track.adtraction.com/t/t?a=2125342687&as=2135692721&t=2&tk=1",
     "startsAt": "2026-10-30T01:00:00+02:00",
-    "expiresAt": "2027-01-01T00:00:00+02:00",
-    "lastDay": "2026-12-31"
+    "expiresAt": "2026-12-28T00:00:00+02:00",
+    "lastDay": "2026-12-27",
+    "listingWindowOnly": true
   },
   {
     "id": "kahvikaveri-jouluale",
@@ -267,8 +342,8 @@
     },
     "shop": "KahviKaveri",
     "label": "Kampanja",
-    "title": "KahviKaverin joulualessa jopa −55 %",
-    "description": "Kampanjassa on kahveja, astioita ja kahvitarvikkeita. Alennus vaihtelee tuotteittain.",
+    "title": "Kahvia ja astioita joulualesta",
+    "description": "Kokoa kahvihetki kahdelle. Caprisetten neljän kahvin lahjapakkaus maksaa 24,80 € ja Homlan Cirgratta-muki 7,69 € kappaleelta. Valitse kahvi papuina tai jauhettuna.",
     "action": "Katso joulualen valikoima",
     "trackingUrl": "https://on.kahvikaveri.fi/t/t?a=2140738608&as=2135692721&t=2&tk=1",
     "startsAt": "2026-12-07T01:00:00+02:00",
@@ -285,7 +360,8 @@
     "code": "CFSALE",
     "trackingUrl": "https://on.kahvikaveri.fi/t/t?a=1893886427&as=2135692721&t=2&tk=1&url=www.kahvikaveri.fi",
     "startsAt": "2025-10-21T01:00:00+03:00",
-    "expiresAt": "2028-01-01T00:00:00+02:00",
-    "lastDay": "2027-12-31"
+    "expiresAt": "2026-12-28T00:00:00+02:00",
+    "lastDay": "2026-12-27",
+    "listingWindowOnly": true
   }
 ]
