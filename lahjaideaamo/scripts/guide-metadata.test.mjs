@@ -83,7 +83,17 @@ test('gift guides render two or three supported recommendations through the shar
       assert.equal(card.parent.parent.attribs['data-guide-placement'], 'quick-picks', slug);
       assert.equal(getElementsByTagName('img', card.children).length, 1, slug);
       assert.equal(getElementsByTagName('h3', card.children).length, 1, slug);
-      const [link] = getElementsByTagName('a', card.children);
+      const links = getElementsByTagName('a', card.children);
+      const sponsored = links.filter(a => a.attribs.rel === 'sponsored');
+      assert.equal(sponsored.length, 1, slug);
+      const [link] = sponsored;
+      const bag = slug === 'lahja-neulojalle' && card.attribs['data-guide-selection'] === 'yarwo-tree';
+      assert.equal(links.length, bag ? 2 : 1, slug);
+      if (bag) {
+        const direct = links.find(a => a !== link);
+        assert.equal(direct.attribs.href, new URL(link.attribs.href).searchParams.get('url'));
+        assert.equal(new URL(direct.attribs.href).hostname, 'hobbyhall.fi');
+      }
       assert.equal(link.attribs.rel, 'sponsored', slug);
       const url = new URL(link.attribs.href);
       if (url.pathname === '/t/t' && url.searchParams.has('as')) {

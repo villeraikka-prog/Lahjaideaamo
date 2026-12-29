@@ -42,15 +42,27 @@ test('guide and article copy omits shipping charges from gift advice', () => {
 
 // Exact CPA URLs issued for these placements. Never accept arbitrary tracker hosts.
 const guideProducts = {
-  'lahja-pelaajalle/index.html': [
-    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fplaystation-store-lahjakortti-20%2F26100&s=opas-pelaaja-ps&model=CPA',
-    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fxbox-lahjakortti-10-eur%2F72622&s=opas-pelaaja-xbox&model=CPA',
-    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fnintendo-eshop-kortti-15%2F50811&s=opas-pelaaja-eshop&model=CPA'
-  ],
   'lahja-neulojalle/index.html': [
     'https://tatrck.com/h/0Hu30_ch0gIC?url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840&s=opas-neuloja&model=CPA'
   ],
 };
+
+test('untracked game cards link directly to the Finnish products and Yarwo has a direct fallback', () => {
+  const games = pages.find(page => page.file === 'lahja-pelaajalle/index.html');
+  for (const href of [
+    'https://startselect.com/fi-fi/playstation-store-lahjakortti-20/26100',
+    'https://startselect.com/fi-fi/xbox-lahjakortti-10-eur/72622',
+    'https://startselect.com/fi-fi/nintendo-eshop-kortti-15/50811',
+  ]) {
+    const link = games.nodes.find(node => node.name === 'a' && node.attribs?.href === href);
+    assert.ok(link && !link.attribs.rel?.includes('sponsored'), href);
+  }
+  const bag = resolveGuidePick('lahja-neulojalle', 'x:yarwo-tree');
+  assert.equal(bag.productPage, new URL(bag.href).searchParams.get('url'));
+  assert.equal(new URL(bag.href).searchParams.get('s'), 'opas-neuloja');
+  assert.equal(new URL(bag.productPage).searchParams.get('id'), '100001840');
+  assert.equal(bag.label, 'Avaa Hobby Hall');
+});
 
 test('shopping-option links use an affiliate route with a sponsored disclosure', () => {
   for (const {file, nodes} of pages) {

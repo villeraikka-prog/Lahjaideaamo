@@ -237,6 +237,12 @@ function renderPick(pick, slug) {
   if (!pick.filter?.includes('data-topics') && shortCopy.has(pick.key)) pick = {...pick, ...shortCopy.get(pick.key)};
   const {key, title, image, imageAlt, href, label, price, priceDate, note, illustration} = pick;
   const text = descriptions[slug]?.[key] ?? pick.text;
+  // Some affiliate redirects land on the storefront. Keep the exact item accessible as well.
+  const productPage = pick.productPage;
+  if (productPage && (new URL(href).searchParams.get('url') !== productPage || new URL(productPage).protocol !== 'https:')) {
+    throw new Error('Unmatched product page: ' + key);
+  }
+  const direct = productPage ? ' <a href="' + escape(productPage) + '">Suoraan tuotteeseen</a>' : '';
   const action = pick.shop && (label.length > 35 || /^Katso (tuote|lahja) [–—]/.test(label) || pick.filter?.includes('data-cents'))
     ? 'Katso kaupasta · ' + pick.shop : label.replace('floristin kukkatuote', 'kukkakimppu');
   const favorite = pickFavoriteId(pick);
@@ -250,7 +256,7 @@ function renderPick(pick, slug) {
     '<div class="guide-selection-copy"><div class="guide-selection-heading"><h3>' + escape(title) + '</h3>' +
     (price ? '<p class="guide-selection-price">' + escape(price) + '</p>' : '') + '</div>' +
     '<div class="guide-selection-details">' +
-    (pick.badge ? '<strong class="shop-delivery">' + escape(pick.badge) + '</strong>' : '') + '<p>' + escape(text) + '</p>' +
+    (pick.badge ? '<strong class="shop-delivery">' + escape(pick.badge) + '</strong>' : '') + '<p>' + escape(text) + direct + '</p>' +
     (note ? '<p class="guide-selection-note">' + escape(note) + '</p>' : '') + '</div>' +
     '<div class="guide-selection-shop"><a href="' + escape(href) + '" rel="sponsored" referrerpolicy="origin" aria-label="' +
     escape(action) + ' (mainoslinkki), ' + escape(title) + '">' + escape(action) +

@@ -235,7 +235,7 @@ const guideFavoriteIdeas = [
   {
     "id": "guide-pick-yarwo-tree",
     "title": "Yarwo Tree -neulekassi",
-    "text": "Keskeneräiselle neuleelle, kerille ja puikoille. Myyjä on Pro Baltic. Kuvan langat ja puikot eivät kuulu hintaan.",
+    "text": "Kassi kerille, puikoille ja keskeneräiselle neuleelle. Myyjä on Pro Baltic. Hae koodilla 100001840.",
     "image": "/opas-yarwo.jpg",
     "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
     "imageCaption": "Tuotekuva",
@@ -246,7 +246,7 @@ const guideFavoriteIdeas = [
     "maxPrice": 49.44,
     "link": {
       "url": "https://tatrck.com/h/0Hu30_ch0gIC?url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840&s=opas-neuloja&model=CPA",
-      "label": "Katso lahja – Hobby Hall",
+      "label": "Avaa Hobby Hall",
       "shop": "Hobby Hall",
       "sponsored": true,
       "matchType": "exact"
