@@ -59,7 +59,9 @@ test('gift-card comparison preserves all original links and states missing value
   for (const item of base.picks) assert.ok(sponsored(page).includes(item.href));
   const attrs=key=>cards.find(el=>el.attribs['data-guide-selection']===key).attribs;
   assert.equal(attrs('musiikki-kiertue-15')['data-raja'],'15');
-  assert.ok(sponsored(page).includes('https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-sahkoinen-paita&model=CPA'));
+  const shirt = elements(page,'a').find(a => a.attribs.href === 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+  assert.ok(shirt && !shirt.attribs.rel?.includes('sponsored'));
+  assert.doesNotMatch(shirt.attribs['aria-label'], /mainoslinkki/);
   assert.equal(attrs('scandic-lahjakortti')['data-raja'],'20');
   assert.match(attrs('antikvaari')['data-toimitus'],/itselle saajalle/);
   assert.equal(cards.filter(el=>el.attribs['data-toimitus'].includes('tulosta')).length,4);

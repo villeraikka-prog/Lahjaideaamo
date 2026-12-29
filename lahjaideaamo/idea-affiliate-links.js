@@ -4795,10 +4795,10 @@ const ideaAffiliateLinks = {
     "network": "Takeads",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
+    "checkedOn": "30.12.2026",
     "modeOverride": null,
     "landingScope": "exact-product",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "elamykset-lisa-6": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=elamykset-lisa-6&url=https%3A%2F%2Fwww.getyourguide.com%2Fhelsinki-l13%2Fhelsinki-kallio-foodie-walking-tour-with-drinks-t1178484%2F",
@@ -4827,7 +4827,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "modeOverride": null,
     "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "elamykset-premium-1": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=elamykset-premium-1&url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frunning-with-the-pack-5km-husky-ride-and-a-kennel-tour-t462648%2F",
@@ -4856,7 +4856,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "modeOverride": null,
     "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "kalastus-7": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=kalastus-7&url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frovaniemi-summer-autumn-fishing-tour-in-lapland-bbq-t1494187%2F",
@@ -4885,7 +4885,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "modeOverride": null,
     "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "liikunta-lisa-7": {
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=liikunta-lisa-7&url=https%3A%2F%2Fwww.getyourguide.com%2Ffi-fi%2Fhelsinki-l13%2Fnuuksion-kansallispuisto-nuuksio-opastettu-melontaretki-t967270%2F",
@@ -4914,7 +4914,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "modeOverride": null,
     "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "elamykset-1": {
     "url": "https://tatrck.com/h/0Hu30_ch0dRl?model=cpa&s=elamykset-1&url=https%3A%2F%2Fwww.klook.com%2Factivity%2F138531-suomenlinna-museum-ticket-in-helsinki%2F",
@@ -4943,7 +4943,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "modeOverride": null,
     "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "korut-rumpu": {
     "url": "https://tatrck.com/h/0Hu30_ch0gIC?model=cpa&s=korut-rumpu&url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259",
@@ -4953,22 +4953,22 @@ const ideaAffiliateLinks = {
     "matchType": "exact",
     "sourceSKU": "117946259",
     "productTitle": "VEVOR KD-C3022 -kivirumpu, 1,81 kg",
-    "price": 106.57,
+    "price": 85.91,
     "image": "/tuote-vevor-kivirumpu.webp",
     "imageAlt": "Hobby Hallin VEVOR KD-C3022 -kivirumpu",
     "titleOverride": "VEVOR KD-C3022 -kivirumpu omille löydöille",
     "textOverride": "Miltä rantakivet näyttävät kiiltäviksi hiottuina? Tarkista valmistajan ohjeesta, mitkä kivet sopivat rumpuun. Kivet ja hioma-aineet hankitaan erikseen.",
-    "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Pigiau EU, MB. Linkki avaa Hobby Hallin etusivun. Hae ”VEVOR KD-C3022”.",
+    "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Kodustaar FI. Linkki avaa Hobby Hallin etusivun. Hae ”VEVOR KD-C3022”.",
     "typesOverride": [
       "esine"
     ],
     "network": "Takeads",
     "sponsored": true,
     "checked": true,
-    "checkedOn": "9.12.2026",
+    "checkedOn": "30.12.2026",
     "modeOverride": null,
     "landingScope": "merchant-home",
-    "landingCheckedOn": "2026-12-09"
+    "landingCheckedOn": "2026-12-30"
   },
   "yleinen-2-7": {
     "matchType": "exact",
@@ -13665,11 +13665,9 @@ const digitalGiftCards = [
       25,
       50
     ],
-    "network": "Takeads",
-    "url": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=valitsin-lemmikit&model=CPA",
-    "reference": "valitsin-lemmikit",
+    "network": "Direct",
     "sourceUrl": "https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja",
-    "checkedOn": "21.12.2026",
+    "checkedOn": "30.12.2026",
     "delivery": "Sähköpostiin tai tulostettavaksi",
     "title": "Lemmikin oma fanipaita",
     "text": "Kuka teillä johtaa taloutta? Suunnitelkaa paita, jossa on lemmikin kuva ja sen virallinen titteli, vaikka ”Sohvan valtias”. Kortilla voi maksaa paidan painatuksineen tai osan hinnasta.",
@@ -13923,11 +13921,9 @@ const digitalGiftCards = [
       50,
       100
     ],
-    "network": "Takeads",
-    "url": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=valitsin-spread&model=CPA",
-    "reference": "valitsin-spread",
+    "network": "Direct",
     "sourceUrl": "https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja",
-    "checkedOn": "20.12.2026",
+    "checkedOn": "30.12.2026",
     "delivery": "Sähköpostiin tai tulostettavaksi",
     "title": "Oma piirros paidan selkään",
     "text": "Miltä perheen koira näyttäisi supersankarina? Piirtäkää se yhdessä ja suunnitelkaa kuvasta paita. Kortilla voi maksaa osan painatuksesta ja paidasta tai koko tilauksen.",
@@ -14092,11 +14088,9 @@ const digitalGiftCards = [
       50,
       100
     ],
-    "network": "Takeads",
-    "url": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=valitsin-kiertue&model=CPA",
-    "reference": "valitsin-kiertue",
+    "network": "Direct",
     "sourceUrl": "https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja",
-    "checkedOn": "20.12.2026",
+    "checkedOn": "30.12.2026",
     "delivery": "Sähköpostiin tai tulostettavaksi",
     "title": "Teidän oma kiertuepaitanne",
     "text": "Tampere, Turku ja mökin terassi. Mitkä keikat te muistatte vielä vuosien päästä? Suunnitelkaa paita, jonka selässä lukevat paikat ja päivämäärät. Spreadshirtin lahjakortilla voi maksaa myös osan tilauksesta.",
@@ -14110,8 +14104,7 @@ const digitalGiftCards = [
       "tyokaveri",
       "teini",
       "lapsi"
-    ],
-    "guideHref": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=vertailu-paita&model=CPA"
+    ]
   },
   {
     "id": "musiikki-lehtitukku",
@@ -14273,6 +14266,8 @@ const digitalGiftCards = [
     "url": "https://tatrck.com/h/0Hu30_ch0TMd?url=https%3A%2F%2Fwww.hersecret.fi%2Flahjakortti%2F&s=valitsin-hersecret&model=CPA",
     "network": "Takeads",
     "reference": "valitsin-hersecret",
+    "landingScope": "merchant-home",
+    "landingCheckedOn": "2026-12-30",
     "sourceUrl": "https://www.hersecret.fi/lahjakortti/",
     "delivery": "Heti sähköpostiin",
     "recipients": [
@@ -14302,10 +14297,8 @@ const digitalGiftCards = [
     "text": "Nuottiteline, kuulokkeet vai sittenkin se yksi puuttuva johto? Anna soittajan valita itse. Thomannin lahjakortin voi käyttää myös osissa.",
     "alt": "Thomannin lahjakortti, jossa on kitara",
     "image": "/tuote-musiikki-thomann-kortti.webp",
-    "url": "https://tatrck.com/h/0Hu30_ch0YQj?url=https%3A%2F%2Fwww.thomann.de%2Ffi%2Fbasket_coupon.html&s=valitsin-thomann&model=CPA",
-    "network": "Takeads",
-    "reference": "valitsin-thomann",
-    "sourceUrl": "https://www.thomann.de/fi/basket_coupon.html",
+    "network": "Direct",
+    "sourceUrl": "https://www.thomann.fi/basket_coupon.html",
     "delivery": "Sähköposti tai PDF",
     "recipients": [
       "kumppani",
@@ -15679,13 +15672,13 @@ for (const card of digitalGiftCards) {
 
     ideaAffiliateLinks[id] = {
       addToFinder: true, cardId: card.id, sampleHref: card.sampleHref, alsoIn: card.id === 'vaatteet-hersecret' && price <= 20 ? ['korut'] : card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
-      url: card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
+      url: card.network === 'Direct' ? card.sourceUrl : card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
+      ...(card.landingScope ? {landingScope: card.landingScope, landingCheckedOn: card.landingCheckedOn} : {}),
       shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Katso lahjakortti ' + price + ' € – HerSecret' :
         (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,
-      checked: true, sponsored: true, matchType: 'service', priceScope: 'whole-gift', price,
+      checked: true, sponsored: card.network !== 'Direct', matchType: 'service', priceScope: 'whole-gift', price,
       checkedOn: card.checkedOn || '16.12.2026', modeOverride: 'Sähköinen',
-      deliveryEvidence: {sourceUrl: music ? 'https://www.thomann.fi/basket_coupon.html' :
-        card.shop === 'LehtiTukku' ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.deliverySource || card.sourceUrl, checkedOn: card.checkedOn || '16.12.2026'},
+      deliveryEvidence: {sourceUrl: card.shop === 'LehtiTukku' ? 'https://www.lehtitukku.fi/fi/lahjakortti-info' : card.deliverySource || card.sourceUrl, checkedOn: card.checkedOn || '16.12.2026'},
       titleOverride: title, textOverride: text, noteOverride: card.note || 'Valitse kortin arvo kaupassa.',
       typesOverride: ['kortti'], recipients: card.id === 'kauneus-kicks' && [35, 50].includes(price)
         ? [...card.recipients, 'lapsi'] : card.recipients, giftFamily: 'store-gift-card',

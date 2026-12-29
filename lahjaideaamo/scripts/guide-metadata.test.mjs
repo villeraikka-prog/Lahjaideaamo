@@ -85,6 +85,12 @@ test('gift guides render two or three supported recommendations through the shar
       assert.equal(getElementsByTagName('h3', card.children).length, 1, slug);
       const links = getElementsByTagName('a', card.children);
       const sponsored = links.filter(a => a.attribs.rel === 'sponsored');
+      if (slug === 'lahja-teinille' && card.attribs['data-guide-selection'] === 'musiikki-kiertue-15') {
+        assert.equal(links.length, 1);
+        assert.equal(links[0].attribs.href, 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+        assert.equal(sponsored.length, 0);
+        continue;
+      }
       assert.equal(sponsored.length, 1, slug);
       const [link] = sponsored;
       const bag = slug === 'lahja-neulojalle' && card.attribs['data-guide-selection'] === 'yarwo-tree';

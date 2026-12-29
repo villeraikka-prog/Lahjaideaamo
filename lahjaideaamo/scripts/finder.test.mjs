@@ -559,7 +559,8 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   assert.equal(merchantHomeOffers.length, 6);
   for (const [id, offer] of merchantHomeOffers) {
     const idea = ideasById.get(id);
-    assert.equal(offer.landingCheckedOn, '2026-12-09', id);
+    assert.equal(offer.landingCheckedOn, '2026-12-30', id);
+    assert.equal(idea.link.productPage, new URL(offer.url).searchParams.get('url'), id);
     assert.match(idea.link.label, /\betsi\b/i, id);
     assert.match(idea.note, /Linkki avaa .+ etusivun\. Hae /, id);
   }
@@ -573,7 +574,7 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   assert.equal(mug.link.matchType, 'exact');
   assert.equal(mug.maxPrice, 11.69);
   assert.equal(mug.quote.price, 11.69);
-  assert.equal(mug.quote.checked, '9.12.2026');
+  assert.equal(mug.quote.checked, '30.12.2026');
   assert.deepEqual([...mug.types], ['esine']);
   assert.equal(mug.mode, undefined);
   assert.equal(mug.image, '/tuote-yoursurprise-kuvamuki.webp');
@@ -593,7 +594,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'dd5bd75c01cb94675b6200004c95ffd799f785672830207e967bfa0c9a3f04d6', 'Reviewed historical enrichment records changed');
+    'ff9fce296ddeb91d5e1e2d1754fb9288f57b907cbd0062f45e76e9dbe1f0335c', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -655,7 +656,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '17a9a3541d3f9b781e1719dcd333b564f3f42d4f680ec6197c487e328990b45e', 'Reviewed enrichment records changed');
+    '03736bea68ba77ee726a4a1c5425ad9010a11d4e1b2566216e8592c5a25da2c2', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -755,7 +756,8 @@ test('Takeads prices the stated participants and keeps old gifts out of active r
   assert.equal(ideasById.get('liikunta-lisa-7').minAge, 10);
 
   const rock = ideasById.get('korut-rumpu');
-  assert.equal(rock.maxPrice, 106.57);
+  assert.equal(rock.maxPrice, 85.91);
+  assert.equal(rock.quote.checked, '30.12.2026');
   assert.match(rock.note, /Hioma-aineet ja hiottavat kivet hankitaan erikseen/);
   assert.ok(existsSync(new URL('..' + rock.image, import.meta.url)));
   const platter = ideasById.get('koti-lisa-6');
@@ -797,9 +799,23 @@ test('all original active ideas remain selectable and results respect the select
   assert.deepEqual([...selectable].sort(), [...ideasById.values()].filter(idea => !idea.unavailableSince).map(idea => idea.id).sort());
 });
 
+// No FI sales route is available for these cards. A plain link must never count as a paid click.
+function directCard(idea) {
+  const match = /^(musiikki-thomann|vaatteet-spreadshirt|lemmikit-spreadshirt|musiikki-kiertue)-(\d+)$/.exec(idea.id);
+  if (!match) return false;
+  assert.equal(idea.cardId, match[1]);
+  assert.equal(idea.link.sponsored, false);
+  assert.equal(idea.link.url, match[1] === 'musiikki-thomann'
+    ? 'https://www.thomann.fi/basket_coupon.html' : 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+  assert.equal(catalogueOffers[idea.id].network, 'Direct');
+  assert.equal(idea.link.url, catalogueOffers[idea.id].sourceUrl);
+  return true;
+}
+
 test('gift shopping actions go to external stores, Hobby Hall links retain their destination and publisher', () => {
   for (const idea of ideasById.values()) {
     if (!idea.link) continue;
+    if (directCard(idea)) continue;
     assert.equal(idea.link.sponsored, true, 'An external shopping action needs a verified affiliate destination: ' + idea.id);
     const url = new URL(idea.link.url);
     assert.equal(url.protocol, 'https:');
@@ -1077,7 +1093,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '3d824f90f0942c90b74412665974d14c0d97fcdbcfd1003e13dde5192214e365', 'Reviewed established enrichment records changed');
+    'c2bb4cc98f457a20d012bd5c2f5f59211536705de0f9c74d52dff916fc153b53', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1297,16 +1313,18 @@ test('surprises prioritize editorial quality, a distinct family, and a different
   assert.deepEqual([...surpriseChoices([sampleIdea('pelaaminen-minecraft-vihko', 'C')], [sampleIdea('pelaaminen-minecraftjuliste', 'B')])], []);
 });
 
-test('new finder ideas carry exact, tracked offers and enter only their intended pools', () => {
+test('new finder ideas carry exact, verified offers and enter only their intended pools', () => {
   for (const [id, offer] of Object.entries(newOffers)) {
     const idea = ideasById.get(id);
     assert.ok(!baseline.ideasById.has(id));
-    assert.ok(idea?.link?.checked && idea.link.sponsored, id);
+    assert.ok(idea?.link?.checked && (directCard(idea) || idea.link.sponsored), id);
     assert.equal(idea.budgetCeiling, offer.price, id);
     assert.equal(idea.title, offer.titleOverride, id);
     const url = new URL(idea.link.url);
     assert.equal(url.protocol, 'https:', id);
-    if (offer.network === 'Addrevenue') {
+    if (offer.network === 'Direct') {
+      assert.ok(directCard(idea), id);
+    } else if (offer.network === 'Addrevenue') {
       assert.equal(url.origin + url.pathname, 'https://addrevenue.io/t');
       assert.equal(url.searchParams.get('c'), '3473422');
       assert.equal(url.searchParams.get('m'), 'FI');
@@ -1325,6 +1343,7 @@ test('new finder ideas carry exact, tracked offers and enter only their intended
       assert.equal(url.hostname, 'tatrck.com');
       assert.equal(url.searchParams.get('model'), 'CPA');
       assert.equal(url.searchParams.get('s'), offer.reference);
+      assert.equal(idea.link.productPage, offer.cardId === 'vaatteet-hersecret' ? offer.sourceUrl : undefined);
       assert.equal(url.searchParams.get('url'), offer.sourceUrl);
     } else if (offer.network === 'TradeTracker') {
       assert.equal(url.hostname, ({Kokkiman:'affiliates.kokkiman.com', Mulletoi:'affiliates.mulletoi.com', Lelufantti:'affiliates.lelufantti.com'})[offer.shop] || 'deals.yvolve.fi', id);
@@ -1801,7 +1820,7 @@ test('garden gifts under 20 euros display just one grow kit and preserve the alt
   }
 });
 
-test('all 714 same-day bands have a main result and former gaps have a tracked electronic gift', () => {
+test('all 714 same-day bands have a main result and former gaps have a verified electronic gift', () => {
   const prior = new Map([
     ['kauneus/lapsi/35', 'kauneus-kicks-35'],
     ['askartelu/lapsi/35', 'askartelu-numerot-25'],
@@ -1834,7 +1853,7 @@ test('all 714 same-day bands have a main result and former gaps have a tracked e
     assert.equal(new Set(first.map(x => giftQuality[x.id].concept)).size,3,key);
     assert.equal(new Set(first.map(x => catalogueOffers[x.id].sourceUrl)).size,3,key);
     for (const gift of first) {
-      assert.ok(gift.image && gift.link?.sponsored && gift.link.checked && gift.mode === 'Sähköinen',gift.id);
+      assert.ok(gift.image && (directCard(gift) || gift.link?.sponsored) && gift.link.checked && gift.mode === 'Sähköinen',gift.id);
       assert.ok(matchesBudget(gift,{budget,budgetMode:'band'}),gift.id);
     }
     if (new Set(first.map(merchantKey)).size === 1) {
@@ -1844,7 +1863,7 @@ test('all 714 same-day bands have a main result and former gaps have a tracked e
       assert.equal(openingIdeas([...first.slice(0,2),duplicate],3,true,true,false,true).length,2,key);
     }
     const item = first.find(x=>x.id === prior.get(key));
-    assert.ok(item?.image && item.link?.sponsored && item.link.checked && item.mode === 'Sähköinen',key);
+    assert.ok(item?.image && (directCard(item) || item.link?.sponsored) && item.link.checked && item.mode === 'Sähköinen',key);
     assert.ok(matchesBudget(item,{budget,budgetMode:'band'}),key);
   }
   assert.equal(total,714);

@@ -752,7 +752,13 @@
     const theme = id.split('-')[0];
     const addToFinder = offer?.addToFinder === true;
     if (addToFinder ? idea || !Object.hasOwn(themedIdeas, theme) || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id) : !idea || idea.link) continue;
-    if (!offer || offer.sponsored !== true || offer.checked !== true ||
+    // Retain the selected sum and saved IDs when a card has no Finnish affiliate route.
+    const directCard = addToFinder && offer.network === 'Direct' && offer.sponsored === false &&
+      offer.sourceUrl === offer.url && (offer.cardId === 'musiikki-thomann'
+        ? offer.url === 'https://www.thomann.fi/basket_coupon.html'
+        : ['vaatteet-spreadshirt', 'musiikki-kiertue', 'lemmikit-spreadshirt'].includes(offer.cardId) &&
+          offer.url === 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+    if (!offer || (!directCard && offer.sponsored !== true) || offer.checked !== true ||
       !['exact', 'category', 'supplies', 'service'].includes(offer.matchType) ||
       typeof offer.label !== 'string' || !offer.label.trim()) continue;
     try { if (new URL(offer.url).protocol !== 'https:') continue; } catch { continue; }
@@ -779,8 +785,17 @@
         offer.alsoIn.some(interest => interest === theme || !Object.hasOwn(themedIdeas, interest))))
     )) continue;
     if (addToFinder) idea = makeIdea([offer.titleOverride, offer.textOverride, offer.typesOverride, offer.noteOverride], id, 0);
-    idea.link = {url: offer.url, label: offer.label, sponsored: true, checked: true,
+    idea.link = {url: offer.url, label: offer.label, sponsored: offer.sponsored, checked: true,
       shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
+    // Takeads may correctly attribute the visit but drop the product on redirect.
+    if (offer.landingScope === 'merchant-home' && offer.network === 'Takeads') {
+      const tracker = new URL(offer.url);
+      const target = tracker.searchParams.get('url');
+      if (tracker.origin === 'https://tatrck.com' && isHttpsUrl(target) &&
+          (offer.sourceUrl ? target === offer.sourceUrl : offer.sourceSKU && target.includes(offer.sourceSKU))) {
+        idea.link.productPage = target;
+      }
+    }
     // Keep catalogue links reusable in guides. Attribute only the finder placement here.
     if (!idea.link.url.includes('&epi=') && /^https:\/\/[^/]+\/t\/t\?a=\d+&as=2135692721&/.test(idea.link.url)) {
       const tag = '&epi=lahjavalitsin&epi2=' + encodeURIComponent(id);
@@ -1959,10 +1974,14 @@
   function ideaLink(idea) {
     if (idea.unavailableSince) return '';
     if (!idea.link) return '';
-    const rel = idea.link.sponsored ? ' rel="sponsored" aria-label="' + idea.link.label + ' (mainoslinkki)"' : '';
-    return '<p class="shopping-option"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
-      '"' + rel + affiliateReferrerPolicy(idea.link.url) + '>' + idea.link.label + '<span aria-hidden="true"> ↗</span></a>' +
-      (idea.link.sponsored ? '<small>Mainoslinkki</small>' : '') + '</p>';
+    const action = productAction(idea);
+    const rel = action.sponsored ? ' rel="sponsored" aria-label="' + action.label + ' (mainoslinkki)"' : '';
+    const button = '<p class="shopping-option"><a href="' + action.url.replaceAll('&', '&amp;') +
+      '"' + rel + affiliateReferrerPolicy(action.url) + '>' + action.label + '<span aria-hidden="true"> ↗</span></a>' +
+      (action.sponsored ? '<small>Mainoslinkki</small>' : '') + '</p>';
+    if (!idea.link.productPage) return button;
+    return button + '<small class="shop-home"><a href="' + idea.link.url.replaceAll('&', '&amp;') +
+      '" rel="sponsored" referrerpolicy="origin">' + idea.link.shop + ' – etusivu (mainoslinkki)</a></small>';
   }
 
   const removedFavorite = document.querySelector('#removed-favorite');
@@ -2301,6 +2320,13 @@
     "kalastus-2": "fish",
     "ruoka-lisa-4": "cheese"
   };
+  function productAction(idea) {
+    if (!idea.link?.productPage) return idea.link;
+    const label = idea.cardId ? idea.link.label : idea.link.shop === 'GetYourGuide' ? 'Katso retki' :
+      idea.link.shop === 'Klook' ? 'Katso museolippu' : 'Katso tuote';
+    return {url: idea.link.productPage, label, sponsored: false};
+  }
+
   function cardMedia(idea, linkImage = true) {
     const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
@@ -2337,11 +2363,12 @@
       ' width="' + (delivery?.width || 506) + '" height="' + (delivery?.height || 405) + '" loading="lazy" decoding="async" alt="' + imageAlt + '">';
     // The picture can show an item to use the credit on. The main button
     // always opens the digital card, with separate attribution for the photo.
-    const pictureUrl = idea.sampleHref || idea.link?.url;
-    const pictureLabel = idea.sampleHref ? 'Katso esimerkkituote – ' + brand : idea.link?.label;
+    const action = productAction(idea);
+    const pictureUrl = idea.sampleHref || action?.url;
+    const pictureLabel = idea.sampleHref ? 'Katso esimerkkituote – ' + brand : action?.label;
     const picture = idea.link && linkImage ? '<a href="' + pictureUrl.replaceAll('&', '&amp;') + '"' + affiliateReferrerPolicy(pictureUrl) + ' ' +
-      (idea.link.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + pictureLabel +
-      (idea.link.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
+      (action.sponsored ? 'rel="sponsored" ' : '') + 'aria-label="' + idea.title + ' – ' + pictureLabel +
+      (action.sponsored ? ' (mainoslinkki)' : '') + '">' + img + '</a>' : img;
     return {brand, photo, source: originalSrc, html: '<div class="card-media">' + picture +
       '<span class="photo-caption">' + caption + '</span></div>'};
   }

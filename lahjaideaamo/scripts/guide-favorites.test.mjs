@@ -174,8 +174,14 @@ test('teen picker keeps the original fallback and respects age, interests and ma
     assert.ok(id && Number(cents) > 0 && Number(min) >= 13 && Number(best) >= Number(min));
     const links = walk(node).filter(n => n.name === 'a');
     assert.equal(links.length, 1);
-    assert.equal(links[0].attribs.rel, 'sponsored');
-    assert.match(links[0].attribs['aria-label'], /mainoslinkki/);
+    if (id === 'musiikki-kiertue-15') {
+      assert.equal(links[0].attribs.href, 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+      assert.equal(links[0].attribs.rel, undefined);
+      assert.doesNotMatch(links[0].attribs['aria-label'], /mainoslinkki/);
+    } else {
+      assert.equal(links[0].attribs.rel, 'sponsored');
+      assert.match(links[0].attribs['aria-label'], /mainoslinkki/);
+    }
     return {cents, min, best, topics, id};
   });
   assert.equal(new Set(items.map(item => item.id)).size, items.length);

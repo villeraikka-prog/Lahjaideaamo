@@ -9,10 +9,8 @@ import {getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
 
 const readJson = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url), 'utf8'));
 const guides = readJson('guide-picks');
-const shirtLinks = {
-  "lahja-teinille": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-teini-paita&model=CPA",
-  "sahkoinen-lahjakortti": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-sahkoinen-paita&model=CPA"
-};
+// The former campaign has no reliable FI sales tracking. Keep the actual gift card.
+const directShirt = 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja';
 const descriptions = readJson('guide-descriptions');
 const hobbies = readJson('hobby-picks');
 const extras = readJson('guide-pick-extras');
@@ -62,7 +60,9 @@ function sourceHref([slug, fragment]) {
 
 function catalogPick(key, overrides = {}) {
   const offer = Object.hasOwn(catalog, key) ? catalog[key] : null;
-  if (!offer?.checked || !offer.sponsored || offer.unavailableSince || !['exact', 'service'].includes(offer.matchType) ||
+  const direct = key === 'musiikki-kiertue-15' && offer?.network === 'Direct' &&
+    offer.sponsored === false && offer.url === directShirt && offer.sourceUrl === directShirt;
+  if (!offer?.checked || (!offer.sponsored && !direct) || offer.unavailableSince || !['exact', 'service'].includes(offer.matchType) ||
       !offer.checkedOn || !Number.isFinite(offer.price) || !offer.label) {
     throw new Error('Unverified catalogue guide selection: ' + key);
   }
@@ -75,6 +75,7 @@ function catalogPick(key, overrides = {}) {
     imageAlt: offer.imageAlt,
     illustration: offer.imageCaption === 'Kuvituskuva',
     href: offer.guideHref || offer.url,
+    sponsored: offer.sponsored,
     label: offer.label,
     price,
     priceDate: offer.checkedOn,
@@ -127,20 +128,20 @@ export function resolveGuidePick(slug, reference) {
   }
   const pick = kind === 'c' ? catalogPick(key) : kind === 't' ? tradePick(key) : extraPick(key);
   if (!pick.title || !pick.text || !pick.label) throw new Error('Incomplete guide selection: ' + reference);
+  if (slug === 'lahja-koiranomistajalle' && key === 'lemmikit-3') pick.href = sourceHref([slug, 's=opas-koira-muki&']);
   if (slug === 'kuvalahjat' && key === 'lemmikit-3') {
-    pick.priceDate = '17.12.2026';
     pick.href = 'https://tatrck.com/h/0Hu30_ch0fye?url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki&s=kuvalahjat-muki&model=CPA';
   }
   if (slug === 'kuvalahjat' && key === 'askartelu-omakuva' && new URL(pick.href).hostname === 'addrevenue.io') {
     pick.href += '&clickref=kuvalahjat-omakuva';
   }
-  if (key === 'musiikki-kiertue-15' && Object.hasOwn(shirtLinks, slug)) pick.href = shirtLinks[slug];
   if (['kahvi-piirrosmuki','koti-fuzzy','liikunta-reittijuliste'].includes(key) && new URL(pick.href).hostname === 'addrevenue.io') {
     const ref = 'clickref=' + slug + '-' + key;
     pick.href = pick.href.includes('&clickref=') ? pick.href.replace(/&clickref=[^&]*/, '&' + ref) : pick.href + '&' + ref;
   }
   const url = new URL(pick.href);
-  if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
+  if (pick.sponsored === false ? key !== 'musiikki-kiertue-15' || pick.href !== directShirt
+    : url.protocol !== 'https:' || !url.search) throw new Error('Invalid guide destination: ' + reference);
   const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
     : tradeReference(pick.href, slug, key);
   return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};
@@ -245,6 +246,8 @@ function renderPick(pick, slug) {
   const direct = productPage ? ' <a href="' + escape(productPage) + '">Suoraan tuotteeseen</a>' : '';
   const action = pick.shop && (label.length > 35 || /^Katso (tuote|lahja) [–—]/.test(label) || pick.filter?.includes('data-cents'))
     ? 'Katso kaupasta · ' + pick.shop : label.replace('floristin kukkatuote', 'kukkakimppu');
+  const commercial = pick.sponsored !== false;
+  const attributes = commercial ? ' rel="sponsored" referrerpolicy="origin"' : '';
   const favorite = pickFavoriteId(pick);
   const favoriteAttr = favorite ? ' data-idea-id="' + escape(favorite) + '" data-favorite-id="' + escape(favorite) + '"' : '';
   const priceLabel = price && priceDate ? '<small>Hinta tarkistettu ' + escape(priceDate) + '.</small>' : '<small aria-hidden="true"></small>';
@@ -258,9 +261,9 @@ function renderPick(pick, slug) {
     '<div class="guide-selection-details">' +
     (pick.badge ? '<strong class="shop-delivery">' + escape(pick.badge) + '</strong>' : '') + '<p>' + escape(text) + direct + '</p>' +
     (note ? '<p class="guide-selection-note">' + escape(note) + '</p>' : '') + '</div>' +
-    '<div class="guide-selection-shop"><a href="' + escape(href) + '" rel="sponsored" referrerpolicy="origin" aria-label="' +
-    escape(action) + ' (mainoslinkki), ' + escape(title) + '">' + escape(action) +
-    ' <span>(mainoslinkki)</span></a>' + priceLabel + '</div>' + (favorite ? favoriteControl(favorite, title) : '') + '</div></article>';
+    '<div class="guide-selection-shop"><a href="' + escape(href) + '"' + attributes + ' aria-label="' +
+    escape(action) + (commercial ? ' (mainoslinkki)' : '') + ', ' + escape(title) + '">' + escape(action) +
+    (commercial ? ' <span>(mainoslinkki)</span>' : '') + '</a>' + priceLabel + '</div>' + (favorite ? favoriteControl(favorite, title) : '') + '</div></article>';
 }
 
 function withoutRepeatedCards(html, picks) {

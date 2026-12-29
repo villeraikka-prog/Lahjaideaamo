@@ -71,7 +71,8 @@ export function prepareGuideFavorites(picks) {
       imageCaption: pick.illustration ? 'Kuvituskuva' : 'Tuotekuva',
       types: [card ? 'kortti' : service ? 'elamys' : 'esine'], price,
       ...(Number.isFinite(amount) && !price.startsWith('alkaen') ? {maxPrice: amount} : {}),
-      link: {url: new URL(pick.originalHref).pathname === '/t/t' ? taggedPartnerUrl(pick.originalHref, 'suosikit', pick.key) : pick.originalHref, label: pick.label, shop: pick.shop, sponsored: true,
+      link: {url: new URL(pick.originalHref).pathname === '/t/t' ? taggedPartnerUrl(pick.originalHref, 'suosikit', pick.key) : pick.originalHref, label: pick.label, shop: pick.shop, sponsored: pick.sponsored !== false,
+        ...(pick.productPage ? {productPage: pick.productPage} : {}),
         matchType: category ? 'category' : service ? 'service' : 'exact'}
     });
   }

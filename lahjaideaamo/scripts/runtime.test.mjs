@@ -983,7 +983,12 @@ test('capped music picks preserve three distinct 100 euro ideas instead of a 5 e
   assert.deepEqual(top.map(item => item.budgetCeiling), [100, 100, 100]);
   assert.equal(new Set(top.map(item => item.link.shop)).size, 3);
   assert.equal(new Set(top.map(item => item.image)).size, 3);
-  assert.ok(top.every(item => item.link.sponsored));
+  for (const {link} of top) {
+    if (link.shop === 'Thomann' || link.shop === 'Spreadshirt') {
+      assert.equal(link.sponsored, false);
+      assert.equal(link.url, link.shop === 'Thomann' ? 'https://www.thomann.fi/basket_coupon.html' : 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+    } else assert.equal(link.sponsored, true);
+  }
 });
 
 test('gift type counts include cards unlocked by the filter and disable empty choices', async () => {
@@ -998,5 +1003,23 @@ test('gift type counts include cards unlocked by the filter and disable empty ch
       assert.ok(option.textContent.endsWith('(' + match + ')'));
       assert.equal(option.disabled, !match);
     }
+  }
+});
+
+test('storefront redirects keep a separate disclosed action and an exact primary destination in shared lists', () => {
+  const walk = n => [n, ...(n.children || []).flatMap(walk)];
+  for (const id of ['korut-rumpu','elamykset-1','elamykset-lisa-6','elamykset-premium-1','liikunta-lisa-7','kalastus-7','vaatteet-hersecret-20']) {
+    const page = boot({query: '?ideat=' + id + '#suosikit'});
+    const nodes = walk(parseDocument(page.get('#favorites-list').innerHTML));
+    const links = nodes.filter(node => node.name === 'a');
+    const tracker = links.find(n => n.attribs.rel === 'sponsored');
+    const target = new URL(tracker.attribs.href);
+    assert.equal(target.origin, 'https://tatrck.com', id);
+    assert.equal(target.searchParams.get('s'), id.startsWith('vaatteet-') ? 'valitsin-hersecret' : id);
+    assert.equal(tracker.attribs.referrerpolicy, 'origin');
+    assert.match(tracker.children[0].data, /etusivu \(mainoslinkki\)/);
+    assert.equal(links.length, 2, id);
+    assert.equal(links[0].attribs.href, target.searchParams.get('url'), id);
+    assert.equal(links[0].attribs.rel, undefined, id);
   }
 });

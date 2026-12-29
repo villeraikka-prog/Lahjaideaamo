@@ -183,14 +183,16 @@ test('offer and guide links have unique EPI placements and keep exact Adtraction
 
 test('Takeads guide links retain the issued destination and the approved site origin', () => {
   const guideLinks = {
-    "musiikinystavalle/index.html": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-musiikki&model=CPA",
-    "lahja-tanaan/index.html": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=tanaan-paita&model=CPA",
-    "sahkoinen-lahjakortti/index.html": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=vertailu-paita&model=CPA"
+    'lahja-koiranomistajalle/index.html': 'https://tatrck.com/h/0Hu30_ch0fye?url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki&s=opas-koira-muki&model=CPA',
+    'lahja-kalastajalle/index.html': 'https://tatrck.com/h/0Hu30_ch0Utt?url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frovaniemi-summer-autumn-fishing-tour-in-lapland-bbq-t1494187%2F&s=opas-kala-retki&model=CPA'
   };
-  assert.equal(guideLinks['sahkoinen-lahjakortti/index.html'], additions['musiikki-kiertue-15'].guideHref);
   for (const [file, href] of Object.entries(guideLinks)) {
-    if (file === 'sahkoinen-lahjakortti/index.html') continue; // Rendered at build time and checked in affiliate.test.mjs.
     assert.ok(pages.find(page => page.file === file).nodes.some(node => node.name === 'a' && node.attribs.href === href), file);
+  }
+  for (const file of ['musiikinystavalle/index.html', 'lahja-tanaan/index.html']) {
+    const link = pages.find(page => page.file === file).nodes.find(n => n.attribs?.href === 'https://www.spreadshirt.fi/suunnittele/lahjat/lahjakortteja');
+    assert.ok(link && !link.attribs.rel?.includes('sponsored'), file);
+    assert.doesNotMatch(text(link), /mainoslinkki/);
   }
   const subIds = Object.values(guideProducts).flat().map(url => new URL(url).searchParams.get('s'));
   assert.ok(subIds.every(Boolean) && new Set(subIds).size === subIds.length, 'Takeads needs a distinct subId per guide product');
@@ -199,13 +201,21 @@ test('Takeads guide links retain the issued destination and the approved site or
     for (const url of urls) assert.ok(page.nodes.some(node => node.name === 'a' && node.attribs?.href === url), file);
   }
   const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
-  const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';
+  const issuedLink = guideLinks['lahja-koiranomistajalle/index.html'];
+  for (const [file, id] of [['lahja-koiranomistajalle/index.html','lemmikit-3'], ['lahja-kalastajalle/index.html','kalastus-7']]) {
+    const src = new URL(additions[id].url), guide = new URL(guideLinks[file]);
+    assert.equal(guide.pathname, src.pathname);
+    assert.equal(guide.searchParams.get('url'), src.searchParams.get('url'));
+    assert.notEqual(guide.searchParams.get('s'), src.searchParams.get('s'));
+  }
+  assert.equal(guideSelection('lahja-koiranomistajalle').picks.find(p => p.key === 'lemmikit-3').href, issuedLink);
   const dogGuide = pages.find(page => page.file === 'lahja-koiranomistajalle/index.html');
   assert.ok(dogGuide.nodes.some(node => node.name === 'a' && node.attribs.href === issuedLink));
   assert.ok(dogGuide.nodes.some(node => node.name === 'img' && node.attribs.src === '/tuote-yoursurprise-kuvamuki.webp' && /esimerkki/.test(node.attribs.alt)));
   for (const {file, nodes} of pages) for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\/tatrck\.com\//.test(node.attribs?.href || ''))) {
     assert.equal(new URL(link.attribs.href).searchParams.get('model').toLowerCase(), 'cpa', file);
-    assert.ok(issuedLinks.has(link.attribs.href) || guideLinks[file] === link.attribs.href || guideProducts[file]?.includes(link.attribs.href), file);
+    assert.ok(guideLinks[file] === link.attribs.href || guideProducts[file]?.includes(link.attribs.href), file);
+    assert.ok(!issuedLinks.has(link.attribs.href), 'Do not reuse finder attribution in ' + file);
     assert.equal(link.attribs.referrerpolicy, 'origin', file);
     assert.match(link.attribs.rel || '', /\bsponsored\b/, file);
     assert.doesNotMatch(link.attribs.rel || '', /\bnoreferrer\b/, file);
@@ -215,13 +225,14 @@ test('Takeads guide links retain the issued destination and the approved site or
   })) {
     const guide = pages.find(page => page.file === file);
     for (const id of ids) {
-      assert.ok(guide.nodes.some(node => node.name === 'a' && node.attribs.href === additions[id].url), file + ': ' + id);
+      assert.ok(guide.nodes.some(node => node.name === 'a' && node.attribs.href === guideLinks[file]), file + ': ' + id);
       assert.ok(guide.nodes.some(node => node.name === 'img' && node.attribs.src === additions[id].image && node.attribs.alt), file + ': ' + id);
       const offerCard = guide.nodes.find(node => node.attribs?.['data-idea-id'] === id);
       assert.ok(offerCard, file + ': ' + id);
-      assert.match(text(offerCard), /Linkki avaa .+ etusivun\. Hae /, file + ': ' + id);
-      const affiliateAction = walk(offerCard).find(node => node.name === 'a' && node.attribs.href === additions[id].url);
-      assert.match(text(affiliateAction), /^Etsi /, file + ': ' + id);
+      const direct = walk(offerCard).find(node => node.name === 'a' && node.attribs.href === new URL(guideLinks[file]).searchParams.get('url'));
+      assert.ok(direct && !direct.attribs.rel?.includes('sponsored'));
+      const affiliateAction = walk(offerCard).find(node => node.name === 'a' && node.attribs.href === guideLinks[file]);
+      assert.match(text(affiliateAction), /etusivulle \(mainoslinkki\)/, file + ': ' + id);
     }
   }
 });

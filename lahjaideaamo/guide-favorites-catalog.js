@@ -249,6 +249,7 @@ const guideFavoriteIdeas = [
       "label": "Avaa Hobby Hall",
       "shop": "Hobby Hall",
       "sponsored": true,
+      "productPage": "https://hobbyhall.fi/fi/lapset/koulutarvikkeet/askartelu-ja-kasityotarvikkeet/neulomistarvikkeet/yarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja?id=100001840",
       "matchType": "exact"
     }
   },
