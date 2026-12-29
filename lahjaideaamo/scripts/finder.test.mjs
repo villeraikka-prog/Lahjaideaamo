@@ -23,7 +23,8 @@ const stageThreeIds = new Set(['korut-lisa-6', 'kauneus-varit', 'koti-lisa-4', '
 const curationBatchOneIds = new Set(['yleinen-2-7', 'lautapelit-lisa-1', 'kauneus-4', 'korut-4']);
 const curationBatchTwoIds = new Set(['lautapelit-lisa-4', 'musiikki-4']);
 const curationBatchThreeIds = new Set(['retkeily-2', 'retkeily-3', 'koti-1', 'puutarha-2', 'liikunta-2', 'lemmikit-4']);
-const reviewedDec29 = new Set(["kahvi-kaakaotikut","kahvi-luoto","elamykset-2","lautapelit-1","kirjat-pakohuonekirja","pelaaminen-iq","askartelu-glow-kristallit","lautapelit-pelipoyta","pelaaminen-lisa-5","kirjat-kuvamerkki","pelaaminen-laser","elamykset-virtuaalilento","askartelu-1","kahvi-paahtimot","askartelu-mustekala","pelaaminen-snes-muki","kirjat-lisa-5","korut-perhoskaulakoru","pelaaminen-3","liikunta-lisa-3","pelaaminen-yoshi-pehmo","pelaaminen-minecraft-vihko","kauneus-kasvomaalaus","kauneus-kampaus","pelaaminen-premium-1","pelaaminen-1","kauneus-lisa-1","kauneus-maskipaja","liikunta-lisa-5","liikunta-siirrettava-frisbeekori","musiikki-0","kahvi-sahkoinen-kahvikortti","musiikki-5","korut-0","musiikki-3","askartelu-premium-2","elamykset-4","pelaaminen-anime-hahmo"]);
+// 29 Dec: new price evidence, same finder links. Keep guide attribution independent.
+const reviewedDec29 = new Set(["kahvi-2","kahvi-lisa-5","kahvi-lisa-7","kahvi-lisa-4","kahvi-lemmel","koti-muurla-emalimuki","kahvi-churrot","yleinen-1-4","kahvi-lisa-0","koti-fungo","liikunta-keilarata","retkeily-lasten-retkiopas","elamykset-lastenlauantai","koti-fuzzy","koti-soijakynttila","koti-juustolauta","korut-savikaksikko","ruoka-aeronamnam","lautapelit-lisa-3","lemmikit-alpakat","korut-1","askartelu-paintparty","ruoka-kastehelmi","elamykset-ilmailumuseo","korut-korupaja","korut-lisa-6","koti-aalto18","kahvi-piirrosmuki","koti-5","elamykset-3","ruoka-vohvelit","retkeily-luontoleikki","kahvi-kaakaotikut","kahvi-luoto","elamykset-2","lautapelit-1","kirjat-pakohuonekirja","pelaaminen-iq","askartelu-glow-kristallit","lautapelit-pelipoyta","pelaaminen-lisa-5","kirjat-kuvamerkki","pelaaminen-laser","elamykset-virtuaalilento","askartelu-1","kahvi-paahtimot","askartelu-mustekala","pelaaminen-snes-muki","kirjat-lisa-5","korut-perhoskaulakoru","pelaaminen-3","liikunta-lisa-3","pelaaminen-yoshi-pehmo","pelaaminen-minecraft-vihko","kauneus-kasvomaalaus","kauneus-kampaus","pelaaminen-premium-1","pelaaminen-1","kauneus-lisa-1","kauneus-maskipaja","liikunta-lisa-5","liikunta-siirrettava-frisbeekori","musiikki-0","kahvi-sahkoinen-kahvikortti","musiikki-5","korut-0","musiikki-3","askartelu-premium-2","elamykset-4","pelaaminen-anime-hahmo"]);
 const decemberRefresh = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","kalastus-lisa-4","puutarha-lisa-0","yleinen-2-4","yleinen-2-2","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const newCurations = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const curationIds = new Set([...curationBatchOneIds, ...curationBatchTwoIds, ...curationBatchThreeIds, ...newCurations]);
@@ -592,7 +593,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'e6ef4c154c32b68e82d3fbd834f58cf4b625e9369fd8518d29aa57b70ac32071', 'Reviewed historical enrichment records changed');
+    '4b6cb7a875dfcfb95dd2d19b79dec2204e7b93c9df68ca49ea93eb53d0268ae0', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -654,7 +655,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '29bced028e04af9151b49159f115bed30fbb98daeb4f3a40dcb89cb5ea8c9ee4', 'Reviewed enrichment records changed');
+    'd2f6ced739273be59a37510016ac8aa61733e40604f681bdc84b761f42da0449', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1076,7 +1077,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '6606a708a042685c5a79b94bc3fc44d3386ecf1555c1244080cb3641f8cf4b2d', 'Reviewed established enrichment records changed');
+    'd5a400632057e35bee3a907ec65830b53854bbe28f4a7a43ceca786fce8d7ee8', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);

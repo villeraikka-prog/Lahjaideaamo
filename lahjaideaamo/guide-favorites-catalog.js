@@ -96,6 +96,26 @@ const guideFavoriteIdeas = [
     }
   },
   {
+    "id": "guide-pick-vauvan-haalari",
+    "title": "Lindexin merinovillahaalari vauvalle",
+    "text": "Pehmeä sataprosenttinen merinovillahaalari tulevaan vuodenaikaan. Kysy vanhemmilta mieluinen koko ja väri.",
+    "image": "/opas-lindex-merinohaalari-8582898.webp",
+    "imageAlt": "Lindexin vaaleanpunainen merinovillahaalari",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "39,99 €",
+    "maxPrice": 39.99,
+    "link": {
+      "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&epi=suosikit&epi2=vauvan-haalari&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F8582898-7351-pinkki-haalariasu-merinovillaa",
+      "label": "Katso lahja – Lindex",
+      "shop": "Lindex",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
     "id": "guide-pick-kuvapalapeli",
     "title": "Palapeli omasta valokuvasta",
     "text": "Valitse kuva yhteisestä reissusta tai juhlapäivästä. 120 palan palapelin mukana tulee painettu mallikuva yhteistä kokoamishetkeä varten.",
@@ -193,25 +213,6 @@ const guideFavoriteIdeas = [
     }
   },
   {
-    "id": "guide-pick-floristin-kimppu",
-    "title": "Floristin kokoama kimppu",
-    "text": "Kerro, kenelle ja mihin juhlaan kimppu tulee. Paikallinen floristi sitoo kimpun kukista, joita hänellä on sillä hetkellä.",
-    "image": "/tuote-interflora-sesonkikimppu.webp",
-    "imageAlt": "Floristin avoimen kukkatuotteen esimerkkikimppu",
-    "imageCaption": "Kuvituskuva",
-    "types": [
-      "esine"
-    ],
-    "price": "Tarkista hinta kaupasta",
-    "link": {
-      "url": "https://in.interflora.fi/t/t?a=1099905546&as=2135692721&t=2&tk=1&epi=suosikit&epi2=floristin-kimppu&url=https%3A%2F%2Fshop.interflora.fi%2Ffi%2Ffi%2Fproduct%2F252",
-      "label": "Katso floristin kukkatuote – Interflora",
-      "shop": "Interflora",
-      "sponsored": true,
-      "matchType": "exact"
-    }
-  },
-  {
     "id": "guide-pick-clover-merkit",
     "title": "Cloverin avattavat silmukkamerkit",
     "text": "Neulojalle, joka tekee töitä eri vahvuisilla langoilla. Avattavan merkin voi kiinnittää suoraan silmukkaan.",
@@ -251,21 +252,20 @@ const guideFavoriteIdeas = [
     }
   },
   {
-    "id": "guide-pick-vauvan-haalari",
-    "title": "Lindexin merinovillahaalari vauvalle",
-    "text": "Pehmeä sataprosenttinen merinovillahaalari tulevaan vuodenaikaan. Kysy vanhemmilta mieluinen koko ja väri.",
-    "image": "/opas-lindex-merinohaalari-8582898.webp",
-    "imageAlt": "Lindexin vaaleanpunainen merinovillahaalari",
-    "imageCaption": "Tuotekuva",
+    "id": "guide-pick-floristin-kimppu",
+    "title": "Floristin kokoama kimppu",
+    "text": "Kerro, kenelle ja mihin juhlaan kimppu tulee. Paikallinen floristi sitoo kimpun kukista, joita hänellä on sillä hetkellä.",
+    "image": "/tuote-interflora-sesonkikimppu.webp",
+    "imageAlt": "Floristin avoimen kukkatuotteen esimerkkikimppu",
+    "imageCaption": "Kuvituskuva",
     "types": [
       "esine"
     ],
-    "price": "39,99 €",
-    "maxPrice": 39.99,
+    "price": "Tarkista hinta kaupasta",
     "link": {
-      "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&epi=suosikit&epi2=vauvan-haalari&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F8582898-7351-pinkki-haalariasu-merinovillaa",
-      "label": "Katso lahja – Lindex",
-      "shop": "Lindex",
+      "url": "https://in.interflora.fi/t/t?a=1099905546&as=2135692721&t=2&tk=1&epi=suosikit&epi2=floristin-kimppu&url=https%3A%2F%2Fshop.interflora.fi%2Ffi%2Ffi%2Fproduct%2F252",
+      "label": "Katso floristin kukkatuote – Interflora",
+      "shop": "Interflora",
       "sponsored": true,
       "matchType": "exact"
     }

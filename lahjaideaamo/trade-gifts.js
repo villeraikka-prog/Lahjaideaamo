@@ -407,8 +407,8 @@ const tradeGiftOffers = (() => {
       text: "Sujauta pannun sisään lappu, jossa lukee reitti ja retkipäivä. Puolentoista litran pannusta riittää kahvia myös mukaan lähteville ystäville.",
       note: "Teräspannun voi ripustaa kahvasta tulen ylle. Kahvi ja eväät hankitaan erikseen.",
       url: "https://www.virtasenkauppa.fi/nuotiopannu-15-l-haghus-90797",
-      price: 24.9,
-      fromPrice: true
+      price: 19.9,
+      checkedOn: "29.12.2026"
     },
     {
       key: "brunssi",

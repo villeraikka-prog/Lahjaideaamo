@@ -138,7 +138,22 @@ function render(target,i,mono,msg='',name=''){
   c.fillText(name.trim(),300,627,490);
   return true;
 }
+const select=$('greeting');
+const folded=select.hasAttribute('data-fold');
+const filename=folded?'onnittelukortti':'ystavanpaivakortti';
 let model=0,started=false;
+function chooseGreeting(){
+  if(!folded){ $('words').value=greetings[select.selectedIndex]; return; }
+  const option=select.selectedOptions[0];
+  $('words').value=option.dataset.text||'';
+  if(option.dataset.model) model=Number(option.dataset.model);
+  $('coloring').checked=select.value==='aiti';
+}
+if(folded){
+  const key=new URLSearchParams(location.search).get('viesti');
+  select.value=[...select.options].some(o=>o.value===key)?key:'synttarit';
+  chooseGreeting();
+}
 const thumbs=designs.map(([name],i)=>{
   const button=document.createElement('button'), thumb=document.createElement('canvas');
   thumb.width=240;thumb.height=300;
@@ -152,14 +167,14 @@ function update(initial=false){
   if(initial!==true&&!started){started=true;track('tool_start')}
   thumbs.forEach((button,j)=>{
     button.setAttribute('aria-pressed',String(j===model));
-    render(button.firstChild,j,$('coloring').checked,'Ystävälle');
+    render(button.firstChild,j,$('coloring').checked,folded?'Onnea!':'Ystävälle');
   });
   const ok=render(canvas,model,$('coloring').checked,$('words').value,$('signed').value);
   canvas.setAttribute('aria-label',designs[model][0]+'. '+$('words').value+' '+$('signed').value);
   status.textContent=ok?'':'Lyhennä viestiä tai poista tyhjiä rivejä, jotta teksti mahtuu kortille.';
   for(const id of ['pdf','png','send'])$(id).disabled=!ok;
 }
-$('greeting').onchange=()=>{$('words').value=greetings[$('greeting').selectedIndex];update()};
+$('greeting').onchange=()=>{chooseGreeting();update()};
 $('words').oninput=()=>{$('greeting').selectedIndex=0;update()};
 $('signed').oninput=$('coloring').onchange=()=>update();
 update(true);
@@ -169,6 +184,13 @@ function sheet(){
   paper.width=2100; paper.height=2970;
   const ctx=paper.getContext('2d');
   ctx.fillStyle='white';ctx.fillRect(0,0,2100,2970);
+  if(folded){
+    // Leave the upper half blank for the back of a folded A5 landscape card.
+    ctx.drawImage(canvas,510,1552);
+    ctx.fillStyle='#999';
+    for(const x of [54,2016])ctx.fillRect(x,1484,30,2);
+    return paper;
+  }
   const piece=document.createElement('canvas');piece.width=912;piece.height=1140;
   for(let j=0;j<4;j++){
     const x=103+(j%2)*982,y=310+Math.floor(j/2)*1250;
@@ -193,10 +215,10 @@ for(const id of ['png','send','pdf']) $(id).onclick=async()=>{
       blob=new Blob([jpegToPdf(new Uint8Array(await jpg.arrayBuffer()),paper.width,paper.height,true)],{type:'application/pdf'});
     } else blob=await canvasBlob(canvas,'image/png');
     if(id==='send'){
-      await navigator.share({files:[new File([blob],'ystavanpaivakortti.png',{type:'image/png'})]});
+      await navigator.share({files:[new File([blob],filename+'.png',{type:'image/png'})]});
     } else {
       const url=URL.createObjectURL(blob), a=document.createElement('a');
-      a.href=url;a.download='ystavanpaivakortti.'+id;document.body.append(a);a.click();a.remove();
+      a.href=url;a.download=filename+'.'+id;document.body.append(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
     }
     track('card_'+id);

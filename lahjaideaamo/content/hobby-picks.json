@@ -117,52 +117,49 @@
     "topics": [
       [
         "Suodatin",
-        "Valmiiksi jauhettu kahvi on kätevä, jos kotona ei ole myllyä. Käsin suodattava voi innostua vaa’asta.",
+        "Ilman myllyä valitse valmiiksi suodatinkarkeudelle jauhettua kahvia.",
         [
-          "kahvi-keramiikka",
-          "kahvi-lisa-4",
           "kahvi-lisa-5",
-          "kahvi-sahkoinen-kahvikortti",
-          "kahvi-lisa-3"
-        ]
-      ],
-      [
-        "Espresso",
-        "Tarkista, mahtuuko vaaka kupin kanssa koneen alle. Kurssilla kumpikin pääsee harjoittelemaan.",
-        [
-          "kahvi-kuviot",
           "kahvi-lisa-4",
-          "kahvi-lisa-7",
-          "kahvi-sahkoinen-kahvikortti",
-          "kahvi-lisa-3"
-        ]
-      ],
-      [
-        "Pressopannu",
-        "Pressopannuun sopii karkea jauhatus. Litran pannusta riittää kahvia useampaan mukiin.",
-        [
-          "kahvi-2",
-          "kahvi-lisa-4",
-          "kahvi-sahkoinen-kahvikortti",
-          "kahvi-lisa-3"
-        ]
-      ],
-      [
-        "Retkellä",
-        "Valmiin kahvin voi ottaa mukaan mukissa. Nokipannu sopii retkille, joilla kahvi keitetään taukopaikalla.",
-        [
-          "nokipannu",
-          "kahvi-lisa-3",
           "kahvi-sahkoinen-kahvikortti"
         ]
       ],
       [
+        "Espresso",
+        "Kysy, jauhaako kone pavut itse. Varmista, että vaaka mahtuu kupin alle.",
+        [
+          "kahvi-lisa-7",
+          "kahvi-lisa-4",
+          "kahvi-lisa-5",
+          "kahvi-sahkoinen-kahvikortti"
+        ]
+      ],
+      [
+        "Pressopannu",
+        "Pressopannuun sopii karkeampi jauhatus.",
+        [
+          "kahvi-2",
+          "kahvi-lisa-5",
+          "kahvi-lisa-4",
+          "kahvi-sahkoinen-kahvikortti"
+        ]
+      ],
+      [
+        "Retkellä",
+        "Valitse pannujauhatus, jos kahvi keitetään nuotiolla.",
+        [
+          "nokipannu",
+          "kahvi-lemmel",
+          "koti-muurla-emalimuki"
+        ]
+      ],
+      [
         "En tiedä",
-        "Kun et tiedä keitintä tai paahtoastetta, anna hänen valita kahvinsa itse.",
+        "Jätä kahvin valinta saajalle tai tarjoa kahvihetki kaupungilla.",
         [
           "kahvi-sahkoinen-kahvikortti",
-          "kahvi-lisa-3",
-          "kahvi-lisa-7"
+          "kahvi-churrot",
+          "kahvi-lisa-5"
         ]
       ]
     ]
@@ -403,6 +400,38 @@
         "Hemmotteluhetki yhdelle.",
         [
           "kauneus-rovaniemi"
+        ]
+      ]
+    ]
+  },
+  "lahja-alle-50-euroa": {
+    "question": "Paljonko lahja saa maksaa?",
+    "topics": [
+      [
+        "Alle 30 €",
+        "Kolme ideaa noin 25 eurolla.",
+        [
+          "korut-1",
+          "ruoka-aeronamnam",
+          "lautapelit-lisa-3"
+        ]
+      ],
+      [
+        "Alle 40 €",
+        "Tässä hintaluokassa voit antaa myös tekemistä.",
+        [
+          "lautapelit-pelipoyta",
+          "koti-soijakynttila",
+          "kahvi-2"
+        ]
+      ],
+      [
+        "Alle 50 €",
+        "Lähes viidenkympin lahjoja.",
+        [
+          "askartelu-paintparty",
+          "koti-juustolauta",
+          "ruoka-kastehelmi"
         ]
       ]
     ]

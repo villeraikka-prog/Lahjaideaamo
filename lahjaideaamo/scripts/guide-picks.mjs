@@ -25,7 +25,7 @@ const partnerImageHosts = new Set(['cdn.coolstuff.com', 'cdn.shopify.com', 'imag
   'plytix-files.com', 'www.nordicnest.fi', 'www.proshop.fi', 'younameit.fi']);
 const validKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const excludedSlugs = new Set(['lahjaoppaat', 'tarjoukset', 'tietoa', 'tietosuoja',
-  'lahjakortin-teksti', 'ystavanpaivakortti', 'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
+  'onnittelukortti', 'lahjakortin-teksti', 'ystavanpaivakortti', 'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
 
 export function checkGuideCoverage(slugs) {
   const missing = slugs.filter(slug => !excludedSlugs.has(slug) && !Object.hasOwn(guides, slug));
@@ -89,7 +89,7 @@ function tradePick(key) {
     tradeId: offer.theme + '-' + key,
     shop: offer.shop, title: offer.title, text: offer.text, note: offer.note, image: 'tuote-tt-' + key + '.webp',
     label, price: (offer.fromPrice ? 'alkaen ' : '') + euros.format(offer.price),
-    priceDate: '3.12.2026', href: offer.guideHref
+    priceDate: offer.checkedOn || '3.12.2026', href: offer.guideHref
   };
 }
 
@@ -134,6 +134,10 @@ export function resolveGuidePick(slug, reference) {
     pick.href += '&clickref=kuvalahjat-omakuva';
   }
   if (key === 'musiikki-kiertue-15' && Object.hasOwn(shirtLinks, slug)) pick.href = shirtLinks[slug];
+  if (['kahvi-piirrosmuki','koti-fuzzy'].includes(key) && new URL(pick.href).hostname === 'addrevenue.io') {
+    const ref = 'clickref=' + slug + '-' + key;
+    pick.href = pick.href.includes('&clickref=') ? pick.href.replace(/&clickref=[^&]*/, '&' + ref) : pick.href + '&' + ref;
+  }
   const url = new URL(pick.href);
   if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
   const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
@@ -154,8 +158,8 @@ export function guideSelection(slug) {
 
 // Reuse existing product records, including their original price evidence and images.
 function hobbySelection(slug, picks) {
-  const budget = slug === 'lahja-alle-20-euroa';
-  const {question, topics} = budget ? {
+  const budget = slug === 'lahja-alle-20-euroa' || slug === 'lahja-alle-50-euroa';
+  const {question, topics} = slug === 'lahja-alle-20-euroa' ? {
     question: 'Paljonko lahja saa maksaa?',
     topics: [
       ['Alle 10 €', 'Kympistä jää vielä vähän yli.', ['kirjat-kuvamerkki','kirjat-pakohuonekirja','pelaaminen-snes-muki']],

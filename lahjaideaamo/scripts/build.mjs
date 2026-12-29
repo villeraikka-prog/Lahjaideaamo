@@ -177,7 +177,7 @@ if (cloudflare) {
         html = markShopLinks(html);
         const shop = route === '/' || html.includes('data-guide-offer="');
         if (shop) shopPages.set(route, html);
-        if (shop || ['/ystavanpaivakortti/', '/lahjakortin-teksti/', '/tulostettava-lahjakortti/', '/valitse-yksi-kolmesta/'].includes(route) ||
+        if (shop || ['/onnittelukortti/', '/ystavanpaivakortti/', '/lahjakortin-teksti/', '/tulostettava-lahjakortti/', '/valitse-yksi-kolmesta/'].includes(route) ||
             cardTexts.entries.some(entry => route === '/blog/' + entry.article + '/')) {
           const attr = shop ? ' data-shop-page="' + route + '"' : '';
           // The homepage already loads the tracker before app.js initializes the finder.

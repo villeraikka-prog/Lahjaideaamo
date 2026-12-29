@@ -97,6 +97,26 @@
         "checkedOn": "10.12.2026",
         "sourceSKU": "3271714"
       }
+    },
+    {
+      "id": "guide-pick-vauvan-haalari",
+      "title": "Lindexin merinovillahaalari vauvalle",
+      "text": "Pehmeä sataprosenttinen merinovillahaalari tulevaan vuodenaikaan. Kysy vanhemmilta mieluinen koko ja väri.",
+      "image": "/opas-lindex-merinohaalari-8582898.webp",
+      "imageAlt": "Lindexin vaaleanpunainen merinovillahaalari",
+      "imageCaption": "Tuotekuva",
+      "types": [
+        "esine"
+      ],
+      "price": "39,99 €",
+      "maxPrice": 39.99,
+      "link": {
+        "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&epi=suosikit&epi2=vauvan-haalari&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F8582898-7351-pinkki-haalariasu-merinovillaa",
+        "label": "Katso lahja – Lindex",
+        "shop": "Lindex",
+        "sponsored": true,
+        "matchType": "exact"
+      }
     }
   ]
 }

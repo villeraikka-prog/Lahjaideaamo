@@ -15,7 +15,8 @@
     "published_at": "2026-12-13T10:00:00Z",
     "hero_image_url": "/lehti-kolme-toivetta.svg",
     "hero_image_alt": "Kolmen vaihtoehdon lahjakortti ja kynä avoimen kirjekuoren päällä.",
-    "category": "kaytanto"
+    "category": "kaytanto",
+    "modified_at": "2026-12-29T11:00:00Z"
   },
   {
     "slug": "lahja-budjetin-mukaan",
@@ -92,7 +93,7 @@
     "title": "50-vuotiskortti – valmiit onnittelutekstit viisikymppiselle",
     "meta_description": "Mitä kirjoittaa 50-vuotiskorttiin? Valitse lyhyt, hauska tai lämmin onnitteluteksti ystävälle, puolisolle, vanhemmalle tai työkaverille.",
     "published_at": "2026-11-30T08:54:21.970Z",
-    "modified_at": "2026-12-16T00:00:00Z",
+    "modified_at": "2026-12-29T11:00:00Z",
     "hero_image_url": "/lehti-kortti.jpg",
     "hero_image_alt": "Onnittelukortissa on paikka nimelle, yhteiselle muistolle ja terveisille.",
     "category": "juhlat"

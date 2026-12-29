@@ -109,6 +109,46 @@ test('hobby pickers have priced, distinct and purchasable results for every supp
   }
 });
 
+test('current guide prices and placement references match the checked products', () => {
+  const find = (slug, key) => guideSelection(slug).picks.find(p => p.key === key);
+  for (const [slug, key, price] of [['tupaantuliaislahja','ruoka-vohvelit','29,99 €'], ['lahja-lapselle','retkeily-luontoleikki','19,90 €']]) {
+    const pick = find(slug,key);
+    assert.equal(pick.price.replaceAll('\u00a0',' '), price);
+    assert.equal(pick.priceDate, '29.12.2026');
+  }
+  const lamp = new URL(find('18-vuotislahja','koti-fungo').href).searchParams;
+  assert.equal(lamp.get('awinaffid'), '3170904');
+  assert.equal(lamp.get('clickref'), '18-vuotislahja-fungo');
+  assert.ok(lamp.get('ued').endsWith('10015105.html'));
+  for (const slug of ['lahja-opettajalle','aitienpaivalahja']) {
+    assert.equal(new URL(find(slug,'kahvi-piirrosmuki').href).searchParams.get('clickref'),slug+'-kahvi-piirrosmuki');
+  }
+});
+
+test('both budget guides show three distinct choices strictly below each advertised limit', () => {
+  for (const [slug, limits] of [['lahja-alle-20-euroa',[10,15,20]], ['lahja-alle-50-euroa',[30,40,50]]]) {
+    const nodes = walk(parseDocument(applyGuideSelection(read(slug),slug,guideSelection(slug))));
+    const cards = new Map(nodes.filter(n => n.attribs?.['data-cents']).map(n => [n.attribs['data-guide-selection'], n]));
+    const choices = nodes.filter(n => n.attribs?.['data-keys']);
+    assert.equal(choices.length, limits.length);
+    const used = new Set();
+    for (const [index, choice] of choices.entries()) {
+      const keys = choice.attribs['data-keys'].split(' ');
+      assert.equal(keys.length, 3);
+      const images = new Set();
+      for (const key of keys) {
+        const card = cards.get(key);
+        assert.ok(!used.has(key) && +card.attribs['data-cents'] < limits[index] * 100, key);
+        used.add(key);
+        const children = walk(card);
+        images.add(children.find(n => n.name === 'img').attribs.src);
+        assert.equal(children.filter(n => n.name === 'a' && n.attribs.rel === 'sponsored').length,1);
+      }
+      assert.equal(images.size,3);
+    }
+  }
+});
+
 test('references preserve encoded destinations and unrelated partner links', () => {
   for (const slug of ['lahja-kalastajalle','lahja-lautapelaajalle']) {
     for (const item of guideSelection(slug).picks) {

@@ -87,7 +87,7 @@
     "title": "Kakkulapio ja -veitsi kaiverruksella",
     "text": "Kaiverruta lapioon ja veitseen parin nimet tai hääpäivä. Samaa settiä voi käyttää vielä vuosipäiväkakkuun. Kaiverrus sisältyy hintaan.",
     "price": "44,90 €",
-    "priceDate": "9.12.2026",
+    "priceDate": "29.12.2026",
     "sourceOfferKey": "younameit-kakkulapiosetti"
   },
   "floristin-kimppu": {
@@ -138,22 +138,8 @@
     "title": "Teddykompaniet-pupu lapsen nimellä",
     "text": "Henkilökohtainen muisto nimiäisiin. 30 cm:n pupuun kirjailtu nimi sisältyy hintaan. Varmista kirjoitusasu vanhemmilta.",
     "price": "44,90 €",
-    "priceDate": "9.12.2026",
+    "priceDate": "29.12.2026",
     "sourceOfferKey": "younameit-pehmopupu"
-  },
-  "vauvan-haalari": {
-    "source": [
-      "ristiaislahja",
-      "8582898-7351"
-    ],
-    "shop": "Lindex",
-    "image": "opas-lindex-merinohaalari-8582898.webp",
-    "imageAlt": "Lindexin vaaleanpunainen merinovillahaalari",
-    "title": "Lindexin merinovillahaalari vauvalle",
-    "text": "Pehmeä sataprosenttinen merinovillahaalari tulevaan vuodenaikaan. Kysy vanhemmilta mieluinen koko ja väri.",
-    "price": "39,99 €",
-    "priceDate": "9.12.2026",
-    "sourceOfferKey": "lindex-merinohaalari-8582898"
   },
   "ecooking-kalenteri": {
     "source": [
@@ -327,5 +313,24 @@
     "image": "tuote-g29.webp",
     "title": "Logitech G29 -ratti ja polkimet",
     "text": "Autopeleihin PC:llä tai PlayStationilla (PS3, PS4 tai PS5). Tarkista pelin yhteensopivuus ja paikka ratin kiinnitykselle."
+  },
+  "yleinen-1-4": {
+    "catalog": "yleinen-1-4",
+    "title": "Sushi Go! illanistujaisiin",
+    "text": "Kerää korteista oma sushiateria. Kun vaihdat käsikortit naapurin kanssa, näet, mitä hän jätti sinulle.",
+    "priceDate": "29.12.2026"
+  },
+  "kahvi-lisa-0": {
+    "catalog": "kahvi-lisa-0",
+    "image": "opas-kahvi-lisa-0.jpg",
+    "priceDate": "29.12.2026"
+  },
+  "lautapelit-lisa-3": {
+    "catalog": "lautapelit-lisa-3",
+    "image": "opas-lautapelit-lisa-3.jpg",
+    "title": "EXIT-palapeli The Sacred Temple",
+    "text": "Englanninkielinen pakopeli 1–4 pelaajalle. Valitse kaupasta The Sacred Temple. Palapelistä löytyy vihjeitä arvoituksiin.",
+    "imageAlt": "EXIT Puzzle, The Sacred Temple",
+    "priceDate": "29.12.2026"
   }
 }

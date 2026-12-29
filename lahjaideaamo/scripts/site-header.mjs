@@ -7,7 +7,7 @@ const sections = [
   ['/blog/', 'Artikkelit']
 ];
 
-const independentPages = new Set(['/lahjakortin-teksti/', '/ystavanpaivakortti/', '/valitse-yksi-kolmesta/', '/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/', '/tarjoukset/']);
+const independentPages = new Set(['/lahjakortin-teksti/', '/onnittelukortti/', '/ystavanpaivakortti/', '/valitse-yksi-kolmesta/', '/tietoa/', '/tietosuoja/', '/secret-santa-arvonta/', '/yhteislahjalaskuri/', '/tarjoukset/']);
 
 export function hasEditorialRail(path) {
   return path !== '/' && !independentPages.has(path) && path !== '/tulostettava-lahjakortti/';
@@ -49,7 +49,7 @@ export function siteHeader(path) {
   const discovery = `<details class="nav-discover"><summary>Selaa ideoita <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="nav-discover-panel">
       <div class="rail-group" id="rail-recipients"${home ? ' hidden' : ''}><span class="rail-heading">Kenelle lahja?</span>${filterGroup('recipient', home)}</div>
       <div class="rail-group" id="rail-interests"${home ? ' hidden' : ''}><span class="rail-heading">Mistä hän pitää?</span>${filterGroup('interest', home)}</div>
-      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/ystavanpaivakortti/">Ystävänpäiväkortti</a><a href="/lahjakortin-teksti/">Lahjakortin teksti</a><a href="/valitse-yksi-kolmesta/">Valitse yksi kolmesta</a><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a data-quick-gift href="/lahja-tanaan/">Lahja tänään</a></div>
+      <div class="rail-group nav-tools"><span class="rail-heading">Avuksi lahjahetkeen</span><a href="/ystavanpaivakortti/">Ystävänpäiväkortti</a><a href="/onnittelukortti/">Onnittelukortti</a><a href="/lahjakortin-teksti/">Lahjakortin teksti</a><a href="/valitse-yksi-kolmesta/">Valitse yksi kolmesta</a><a href="/yhteislahjalaskuri/">Yhteislahjalaskuri</a><a href="/secret-santa-arvonta/">Secret Santa -arvonta</a><a data-quick-gift href="/lahja-tanaan/">Lahja tänään</a></div>
     </div></details>`;
   const offers = `<a href="/tarjoukset/"${path === '/tarjoukset/' ? ' aria-current="page"' : ''}>Tarjoukset</a>`;
   return `<header class="site-header"><div class="topbar wrap">

@@ -10,6 +10,7 @@
   const choicePage = '/valitse-yksi-kolmesta/';
   const articlePages = (window.LahjaCardTexts?.entries || []).map(entry => '/blog/' + entry.article + '/');
   const studioPages = {
+  '/onnittelukortti/': ['tool_start','card_png','card_pdf','card_send'],
   '/ystavanpaivakortti/': ['tool_start','card_png','card_pdf','card_send'],
   '/lahjakortin-teksti/': ['tool_start','text_copy','text_transfer']
 };

@@ -62,6 +62,7 @@
     }
   </script>
   <script defer src="/web-analytics.js"></script>
+  <link rel="stylesheet" href="./kori.css">
 </head>
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
@@ -77,7 +78,7 @@
     <section class="guide-picks" aria-label="Nopeat lahjaideat">
       <ul class="guide-pick-list" role="list">
         <li><a href="#tyyli"><span class="guide-pick-context">Kun et tunne tyyliä</span><strong>Tuore leipä ja hyvä levite</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="https://c.trackmytarget.com/?a=txa79v&amp;i=ig5rnu&amp;r=https%3A%2F%2Fdjusie.com%2Ffi%2Fproducts%2Fdoor-to-harmony-art-print" rel="sponsored"><span class="guide-pick-context">Djusie · Mainoslinkki</span><strong>Suomessa painettu taidejuliste</strong><span class="guide-pick-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="#lahjakori"><span class="guide-pick-context">15, 30 tai 50 €</span><strong>Kokoa lahjakori ja tulosta ostoslista</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
         <li><a href="#valmis-koti"><span class="guide-pick-context">Jo kalustettuun kotiin</span><strong>Tarjoa apua muuton jälkeisiin töihin</strong><span class="guide-pick-arrow" aria-hidden="true">→</span></a></li>
       </ul>
     </section>
@@ -91,6 +92,23 @@
           <dt>Uuden naapuruston kartta</dt><dd>Merkitse karttaan ruokakauppa, mukava kävelyreitti ja oma lempikahvilasi lähistöltä. Lisää yksi vinkki, jonka olisit itse halunnut tietää muuttaessa.</dd>
           <dt>Lahjakortti lähipaikkaan</dt><dd>Kysy, mistä he jo pitävät uudella alueella. Myös lähikaupan kortti voi tulla käyttöön, kun muuton jälkeen pitää täydentää monta kaappia.</dd>
         </dl>
+        <h2 id="lahjakori">Mitä lahjakoriin 15, 30 tai 50 eurolla?</h2>
+        <p>Ensimmäiseen aamuun voi riittää leipä, hillo ja kahvi. Jos kahvinkeitin on vielä laatikossa, vie mieluummin leffailta. Käytä korina saajan omaa kauppakassia tai paperipussia.</p>
+        <form class="basket" hidden aria-labelledby="lahjakori">
+          <div class="basket-settings">
+            <label>Korin sisältö<select name="theme"><option value="aamu">Ensimmäinen aamu</option><option value="ilta">Leffailta uudessa kodissa</option></select></label>
+            <label>Budjetti<select name="budget"><option>15 €</option><option selected>30 €</option><option>50 €</option></select></label>
+          </div>
+          <p>Summat ovat esimerkkejä. Vaihda ne kaupan hintoihin ja poista rasti, jos jätät jotakin pois.</p>
+          <div class="basket-items"></div>
+          <output aria-live="polite"></output>
+          <label>Viesti pakettikorttiin<textarea rows="3" maxlength="120" name="message"></textarea></label>
+          <button type="submit">Lataa ostoslista ja pakettikortti (PDF)</button>
+          <small>Leikkaa kortti arkin alareunasta. Hinnat jäävät ostoslistaan.</small>
+          <span role="status"></span>
+        </form>
+        <noscript><p>Leffailtaan saat 15 eurolla esimerkiksi popcornit, juomat ja makeiset. Lisää 30 euron koriin nachot ja salsa, 50 euron koriin myös pehmeä torkkupeitto.</p></noscript>
+        <script defer src="./kori.js"></script>
         <h2 id="ensikoti">Ensimmäiseen omaan kotiin</h2>
         <h3 id="ensikodin-tarkistuslista">Tarkistuslista ensimmäiseen omaan kotiin</h3>
         <ul class="guide-bullets">
@@ -128,7 +146,7 @@
         <!-- gift-offer: durin -->
         <h3>Ensimmäinen brunssi uudessa kodissa</h3>
         <p>Jos keittiöön mahtuu vielä yksi laite, vie taikina valmiina kannellisessa pullossa. Muuttolaatikoista tarvitsee löytää vain lautaset.</p>
-        <!-- catalog-offer: ruoka-vohvelit -->
+        <p><a href="#lahjaehdotus-ruoka-vohvelit">Katso vohvelirauta brunssille</a> tai <a href="/onnittelukortti/?viesti=koti">tulosta kortti uuteen kotiin</a>.</p>
         <h2 id="valmis-koti">Kun asunto on jo kalustettu</h2>
         <p><strong>Ensimmäinen kuva uudesta kodista.</strong> Ota luvalla kuva porukasta muuttolaatikoiden keskellä. Teetä siitä pieni vedos ja kirjoita taakse muuttopäivä.</p>
         <dl class="guide-list">

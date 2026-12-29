@@ -11,7 +11,7 @@
   {"guide":"lahja-kahvin-ystavalle","pick":"kahvi-lisa-7","label":"Kahvin ystävälle","tags":["elamys"]},
   {"guide":"joululahja-teinille","pick":"aksolotli","title":"Aksolotli-valaisin","label":"Minecraft-fanille","contain":true,"tags":[]},
 
-  {"guide":"18-vuotislahja","pick":"elamykset-4","title":"Karting-ajo lahjaksi","label":"Vauhtia radalla","tags":["elamys"]},
+  {"guide":"18-vuotislahja","pick":"elamykset-2","title":"Hohtominigolf kahdelle","label":"Treffit radalla","tags":["elamys"]},
   {"guide":"lukijalle","pick":"kirjat-lisa-0","title":"Liiskattu Kisu -kirjanmerkki","label":"Lukijalle","tags":["alle-20"]},
   {"guide":"tulostettava-lahjakortti","anchor":"voucher-ideas","price":"Maksuton pohja","seller":"Lahjaideaamo","title":"Kortti ja lupaus","label":"Tee itse","image":"/artikkeli-korttiteksti-720.webp","tags":["alle-20","itse"]},
 
@@ -21,7 +21,7 @@
 
   {"guide":"joululahja-lapselle","pick":"kaleidoskooppi","title":"Kaleidoskooppi pienelle tutkijalle","label":"Lapselle","contain":true,"tags":["alle-20"]},
   {"guide":"lahja-ystavalle","pick":"askartelu-paintparty","title":"Ohjattu maalausilta","label":"Elämys taiteilijalle","tags":["elamys"]},
-  {"guide":"tupaantuliaislahja","pick":"durin","title":"Morian portit avaimille","label":"Tolkienin ystävälle","contain":true,"tags":[]},
+  {"guide":"tupaantuliaislahja","pick":"koti-juustolauta","title":"Juustolauta kaiverruksella","label":"Uuteen kotiin","contain":true,"tags":[]},
 
   {"guide":"syntymapaivalahja-aikuiselle","pick":"kauneus-malin-goetz-discovery","title":"Tuoksujen sokkotesti","label":"Kuusi tuoksua","contain":true,"tags":[]},
   {"guide":"lahja-vanhemmille","pick":"elamykset-3","label":"Elämys Naantalissa","tags":["elamys"]},
