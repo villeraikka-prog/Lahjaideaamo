@@ -161,11 +161,11 @@ export function guideSelection(slug) {
 function hobbySelection(slug, picks) {
   const budget = slug === 'lahja-alle-20-euroa' || slug === 'lahja-alle-50-euroa';
   const {question, topics} = slug === 'lahja-alle-20-euroa' ? {
-    question: 'Paljonko lahja saa maksaa?',
+    question: 'Valitse hintaväli',
     topics: [
-      ['Alle 10 €', 'Kympistä jää vielä vähän yli.', ['kirjat-kuvamerkki','kirjat-pakohuonekirja','pelaaminen-snes-muki']],
-      ['Alle 15 €', 'Nämä maksavat kympistä vajaaseen viiteentoista euroon.', ['kahvi-kaakaotikut','lautapelit-1','pelaaminen-iq']],
-      ['Alle 20 €', 'Näistä jää rahaa vielä korttiinkin.', ['askartelu-glow-kristallit','pelaaminen-3','kauneus-maskipaja']]
+      ['Alle 10 €', 'Hinnat ilman toimituskuluja.', ['kirjat-kuvamerkki','kirjat-pakohuonekirja','pelaaminen-snes-muki']],
+      ['10–14,99 €', 'Hinnat ilman toimituskuluja.', ['kahvi-kaakaotikut','lautapelit-1','pelaaminen-iq']],
+      ['15–19,99 €', 'Hinnat ilman toimituskuluja.', ['askartelu-glow-kristallit','pelaaminen-3','kauneus-maskipaja']]
     ]
   } : hobbies[slug];
   const options = new Map(picks.map(item => [item.key, item]));
@@ -187,15 +187,17 @@ function hobbySelection(slug, picks) {
         '<option value="' + (i+1) + '">' + (i+1) + '</option>').join('') + '</select></label>'
     : '';
   const controls = '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>' +
-    (slug === 'lahja-pelaajalle' ? '<p>Ostatko peliä tai lahjakorttia? <a href="#alustat">Tarkista ensin laite ja pelitili</a>.</p>' : '') +
-    '<form class="hobby-picker" hidden' + (budget ? ' data-budget' : '') + (experiences ? ' data-show-matches' : '') + '>' +
+    (slug === 'lahja-pelaajalle' ? '<p>Ostatko peliä tai lahjakorttia? <a href="#alustat">Tarkista pelitili ja lahjakortti taulukosta</a>.</p>' : '') +
+    '<form class="hobby-picker" hidden' + (budget ? ' data-budget' : '') + (slug === 'lahja-alle-20-euroa' ? ' data-bands' : '') + (experiences ? ' data-show-matches' : '') + '>' +
     '<fieldset><legend>' + escape(question) + '</legend>' +
     '<div class="hobby-options">' + choices.map(([label, hint, keys], i) =>
       '<label><input type="radio" name="topic" value="' + i + '" data-hint="' + escape(hint) +
-      '" data-keys="' + keys.join(' ') + '"><span>' + escape(label) + '</span></label>').join('') +
+      '"' + (slug === 'lahja-pelaajalle' ? ' data-platform="' + escape(label) + '"' : '') +
+      ' data-keys="' + keys.join(' ') + '"><span>' + escape(label) + '</span></label>').join('') +
     '</div></fieldset>' + groupControl + '<label class="hobby-price">' + (experiences ? 'Budjetti yhteensä' : 'Enimmäishinta') + '<select name="limit">' +
     '<option value="">Ei rajaa</option>' + limits.map(n => '<option value="' + n + '">' + n + ' €</option>').join('') +
     '</select></label>' + (experiences ? '</div>' : '') + '<div class="hobby-summary"><output aria-live="polite"></output>' +
+    (slug === 'lahja-pelaajalle' ? '<a href="#alustat" data-platform-link hidden></a>' : '') +
     '<button type="reset" disabled>Tyhjennä valinnat</button></div></form>' +
     '<script defer src="/hobby-picker.js"></script>';
   const items = [...options.values()].map((item, index) => {

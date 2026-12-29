@@ -2034,13 +2034,14 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
+    "checkedOn": "29.12.2026",
     "sourceSKU": "3295816",
-    "price": 20.99,
+    "price": 29.7,
     "image": "/tuote-askartelu-2-proshop.webp",
     "productTitle": "Faber-Castell Watercolour 24ct cardboard box"
   },
   "askartelu-3": {
+    "unavailableSince": "29.12.2026",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3325677&fid=2143&url=https://www.proshop.fi/Askartelu-ja-taidetarvikkeet/Creativ-Company-Craft-Kit-Punch-Needle-Tote-Bag/3325677",
     "label": "Kirjontaprojekti: punch needle -kassi — Proshop",
     "shop": "Proshop",
@@ -2069,7 +2070,7 @@ const ideaAffiliateLinks = {
     "sponsored": true,
     "checked": true,
     "matchType": "exact",
-    "checkedOn": "9.12.2026",
+    "checkedOn": "29.12.2026",
     "sourceSKU": "3426978",
     "price": 17.62,
     "image": "/tuote-askartelu-4-proshop.webp",
@@ -2881,7 +2882,7 @@ const ideaAffiliateLinks = {
     "matchType": "exact",
     "checkedOn": "29.12.2026",
     "sourceSKU": "2502109",
-    "price": 231.35,
+    "price": 231.16,
     "image": "/tuote-pelaaminen-premium-1-proshop.webp",
     "productTitle": "Logitech G29 Driving Force Racing Wheel (PS5 / PS4 / PS3 / PC) - Wired Steering wheel & Pedal set - Sony PlayStation 4"
   },
@@ -7367,6 +7368,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "korut-lisa-4": {
+    "unavailableSince": "29.12.2026",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3313857&fid=2143&url=https://www.proshop.fi/Sisustus/Kikkerland-Bonsai-Jewelry-Tree/3313857",
     "label": "Katso tuote – Proshop",
     "shop": "Proshop",
@@ -7612,6 +7614,7 @@ const ideaAffiliateLinks = {
     "availability": "orderable_size_selection"
   },
   "vaatteet-farkkupaja": {
+    "unavailableSince": "29.12.2026",
     "url": "https://do.lindex.com/t/t?a=1200829640&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.lindex.com%2Ffi%2Fp%2F3014646-1131-ruskea-viikonloppulaukku",
     "label": "Katso tuote – Lindex",
     "shop": "Lindex",
@@ -13064,7 +13067,7 @@ Object.assign(ideaAffiliateLinks, {
     "checked": true,
     "matchType": "exact",
     "priceScope": "whole-gift",
-    "checkedOn": "20.12.2026",
+    "checkedOn": "29.12.2026",
     "sourceUrl": "https://www.revolutionrace.fi/laukut-reput/laukut/duffelilaukut/packable-duffel-bag-40l-unisex?Size=ONE&Color=2215",
     "titleOverride": "Omaan taskuunsa taittuva retkikassi",
     "textOverride": "Keltainen 40 litran kassi erottuu mökkiporukan mustista laukuista. Tyhjänä sen saa taiteltua omaan sivutaskuunsa.",

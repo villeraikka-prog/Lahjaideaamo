@@ -115,15 +115,26 @@
     "text": "Pienet 13 cm:n sakset mahtuvat ompelu- tai neulepussiin ja sopivat langanpäiden katkaisuun. Tarkista kätisyys.",
     "label": "Katso ompelusakset – Proshop"
   },
+  "yarwo-tree": {
+    "source": ["lahja-neulojalle", "100001840"],
+    "shop": "Hobby Hall",
+    "image": "opas-yarwo.jpg",
+    "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
+    "price": "49,44 €",
+    "priceDate": "29.12.2026",
+    "title": "Yarwo Tree -neulekassi",
+    "text": "Keskeneräiselle neuleelle, kerille ja puikoille. Myyjä on Pro Baltic. Kuvan langat ja puikot eivät kuulu hintaan."
+  },
   "clover-merkit": {
     "source": [
       "lahja-neulojalle",
       "B01N32JYNT"
     ],
     "shop": "Amazon.de",
-    "image": "kortti-silmukat.webp",
-    "imageAlt": "Avattavia silmukkamerkkejä neuletyön vieressä",
-    "illustration": true,
+    "image": "clover-3033.jpg",
+    "imageAlt": "Clover 3033, avattavat silmukkamerkit kolmessa koossa",
+    "price": "13,95 €",
+    "priceDate": "29.12.2026",
     "title": "Cloverin avattavat silmukkamerkit",
     "text": "Neulojalle, joka tekee töitä eri vahvuisilla langoilla. Avattavan merkin voi kiinnittää suoraan silmukkaan."
   },
@@ -239,10 +250,6 @@
   "kahvi-keramiikka": {
     "catalog": "kahvi-keramiikka",
     "note": "Tarvitset myös Chemex-suodatinpapereita ja suodatinkahvia."
-  },
-  "askartelu-3": {
-    "catalog": "askartelu-3",
-    "text": "Tee kangaskassiin kuvio tuftausneulalla. Paketissa on kassin lisäksi malli, ohjeet ja tarvikkeet. Valmiin kassin voit antaa lahjaksi tai paketoida koko askartelusetin."
   },
   "kahvi-lisa-5": {
     "catalog": "kahvi-lisa-5",

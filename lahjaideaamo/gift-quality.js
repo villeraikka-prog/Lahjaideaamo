@@ -265,7 +265,6 @@ const giftQualityMap = {
   "korut-sormus": { score: 4, family: "ring", concept: "wood-titanium-ring" },
   "korut-lisa-1": { score: 4, family: "handmade-jewellery-roll", concept: "personal-handmade-jewellery-roll" },
   "korut-lisa-3": { score: 4, family: "ring", concept: "green-crystal-chain-ring" },
-  "korut-lisa-4": { score: 3, family: "jewellery-stand", concept: "bonsai-jewellery-tree" },
   "korut-lisa-6": { score: 5, family: "jewellery-workshop", concept: "solv-cast-own-silver-ring" },
 
   // pelaaminen
@@ -348,7 +347,6 @@ const giftQualityMap = {
   "vaatteet-7": { score: 4, family: "sweater", concept: "cashmere-merino-sweater" },
   "vaatteet-ompelukone": { score: 5, family: "sewing-machine", concept: "first-sewing-machine" },
   "vaatteet-lenkkarit": { score: 4, family: "sneakers", concept: "specific-wanted-colorway-sneakers" },
-  "vaatteet-farkkupaja": { score: 3, family: "weekend-bag", concept: "basic-short-trip-weekend-bag" },
   "vaatteet-painopaja": { score: 4, family: "personalized-shirt-making", concept: "paint-own-shirt-together" },
   "vaatteet-usva": { score: 4, family: "shoulder-bag", concept: "globe-hope-usva-shoulder-bag" },
   "vaatteet-visarusetti": { score: 5, family: "bow-tie", concept: "curly-birch-bow-tie" },
@@ -506,7 +504,6 @@ const giftQualityMap = {
   "askartelu-1": { score: 4, family: "paint-marker-set", concept: "posca-specialty-paint-markers" },
   "askartelu-2": { score: 3, family: "watercolour-paints", concept: "watercolour-paint-refill-set" },
   "askartelu-4": { score: 3, family: "sewing-scissors", concept: "small-quality-sewing-scissors" },
-  "askartelu-3": { score: 4, family: "embroidery-kit", concept: "punch-needle-tote-bag-kit" },
   "askartelu-5": { score: 4, family: "ceramics-workshop", concept: "handbuilt-clay-workshop-for-two" },
   "askartelu-6": { score: 4, family: "graphics-tablet", concept: "small-digital-drawing-tablet" },
   "askartelu-7": { score: 3, family: "craft-workshop", concept: "unspecified-craft-workshop" },

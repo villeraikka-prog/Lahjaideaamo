@@ -76,7 +76,8 @@ const tradeGiftOffers = (() => {
       text: "Pujota lippaaseen seteli tai taiteltu viesti. Saaja näkee yllätyksen heti, mutta kansi aukeaa vasta, kun hän ohjaa kuulan sokkelon läpi.",
       note: "Hinta koskee tyhjää lipasta. Päätä rahalahjan summa erikseen.",
       url: "https://www.mulletoi.com/product/27846/labyrinttilipas",
-      price: 11.9
+      checkedOn: "29.12.2026",
+      price: 9.9
     },
     {
       key: "pullo", theme: "lautapelit", shop: "Mulletoi", brand: "Mulletoi",

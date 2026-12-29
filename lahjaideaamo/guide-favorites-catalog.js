@@ -216,17 +216,38 @@ const guideFavoriteIdeas = [
     "id": "guide-pick-clover-merkit",
     "title": "Cloverin avattavat silmukkamerkit",
     "text": "Neulojalle, joka tekee töitä eri vahvuisilla langoilla. Avattavan merkin voi kiinnittää suoraan silmukkaan.",
-    "image": "/kortti-silmukat.webp",
-    "imageAlt": "Avattavia silmukkamerkkejä neuletyön vieressä",
-    "imageCaption": "Kuvituskuva",
+    "image": "/clover-3033.jpg",
+    "imageAlt": "Clover 3033, avattavat silmukkamerkit kolmessa koossa",
+    "imageCaption": "Tuotekuva",
     "types": [
       "esine"
     ],
-    "price": "Tarkista hinta kaupasta",
+    "price": "13,95 €",
+    "maxPrice": 13.95,
     "link": {
       "url": "https://www.amazon.de/gp/product/B01N32JYNT?tag=villeraikka-21&creatorsDisableRedirect=true",
       "label": "Katso lahja – Amazon.de",
       "shop": "Amazon.de",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
+    "id": "guide-pick-yarwo-tree",
+    "title": "Yarwo Tree -neulekassi",
+    "text": "Keskeneräiselle neuleelle, kerille ja puikoille. Myyjä on Pro Baltic. Kuvan langat ja puikot eivät kuulu hintaan.",
+    "image": "/opas-yarwo.jpg",
+    "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "49,44 €",
+    "maxPrice": 49.44,
+    "link": {
+      "url": "https://tatrck.com/h/0Hu30_ch0gIC?url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840&s=opas-neuloja&model=CPA",
+      "label": "Katso lahja – Hobby Hall",
+      "shop": "Hobby Hall",
       "sponsored": true,
       "matchType": "exact"
     }

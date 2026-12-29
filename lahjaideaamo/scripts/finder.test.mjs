@@ -70,14 +70,14 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
     const pools = ideaPools({interest, budget, recipient});
     rows.push([interest, budget, recipient, pools.targeted.map(idea => idea.id), pools.other.map(idea => idea.id)]);
   }
-  for (const id of ['koti-0', 'musiikki-lisa-3', 'kauneus-depend-crystal-nail-art', 'pelaaminen-labyrinth', 'pelaaminen-talonmies', 'liikunta-2', 'kahvi-keramiikka']) {
+  for (const id of ['koti-0', 'musiikki-lisa-3', 'kauneus-depend-crystal-nail-art', 'pelaaminen-labyrinth', 'pelaaminen-talonmies', 'liikunta-2', 'kahvi-keramiikka', 'askartelu-3', 'korut-lisa-4', 'vaatteet-farkkupaja']) {
     assert.equal(ideasById.get(id).unavailableSince, '29.12.2026');
     assert.ok(rows.every(row => !row[3].includes(id) && !row[4].includes(id)));
   }
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '63fc06580088ec9088d0c3de8cfe48f00cdd9a160c0a3e134271bd32a3a5275a');
+    'faeaca80729a3ad80a71905bb57681c6fbc9165e98639b4adca7d376b48da20e');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -593,7 +593,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '3ac4959c700df057576bbc2f3a8623297e32973ec62a005cfb8fe532ca84c90c', 'Reviewed historical enrichment records changed');
+    'dd5bd75c01cb94675b6200004c95ffd799f785672830207e967bfa0c9a3f04d6', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -655,7 +655,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'ff2ee4d58b7f7754611fba283521a0a2f112311835200c5f22241fc5e63e50fe', 'Reviewed enrichment records changed');
+    '17a9a3541d3f9b781e1719dcd333b564f3f42d4f680ec6197c487e328990b45e', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1077,7 +1077,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'a1580a306a8af02b28ea8b3c6b0f1b3d666fda802fbb140f401dd3166e3c1dec', 'Reviewed established enrichment records changed');
+    '3d824f90f0942c90b74412665974d14c0d97fcdbcfd1003e13dde5192214e365', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1123,8 +1123,18 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   }
 });
 
+test('the discontinued embroidery kit remains readable in saved lists but leaves all searches', () => {
+  const idea = ideasById.get('askartelu-3');
+  assert.match(idea.title, /kangaskassi/);
+  assert.equal(idea.unavailableSince, '29.12.2026');
+  for (const today of [true, false]) {
+    const pools = ideaPools({interest: 'askartelu', budget: 35, today});
+    assert.ok(![...pools.targeted, ...pools.other].some(item => item.id === idea.id));
+  }
+});
+
 test('postal products stay available without appearing as same-day or electronic gifts', () => {
-  for (const id of ['retkeily-2', 'askartelu-3', 'pelaaminen-lisa-2', 'kauneus-lisa-2']) {
+  for (const id of ['retkeily-2', 'pelaaminen-lisa-2', 'kauneus-lisa-2']) {
     const idea = ideasById.get(id);
     assert.ok(baseline.ideasById.get(id).mode, id);
     assert.equal(idea.mode, undefined, id);

@@ -40,6 +40,18 @@ test('guide and article copy omits shipping charges from gift advice', () => {
   }
 });
 
+// Exact CPA URLs issued for these placements. Never accept arbitrary tracker hosts.
+const guideProducts = {
+  'lahja-pelaajalle/index.html': [
+    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fplaystation-store-lahjakortti-20%2F26100&s=opas-pelaaja&model=CPA',
+    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fxbox-lahjakortti-10-eur%2F72622&s=opas-pelaaja&model=CPA',
+    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fnintendo-eshop-kortti-15%2F50811&s=opas-pelaaja&model=CPA'
+  ],
+  'lahja-neulojalle/index.html': [
+    'https://tatrck.com/h/0Hu30_ch0gIC?url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840&s=opas-neuloja&model=CPA'
+  ],
+};
+
 test('shopping-option links use an affiliate route with a sponsored disclosure', () => {
   for (const {file, nodes} of pages) {
     const shopping = nodes.filter(node => (node.attribs?.class || '').split(/\s+/).includes('shopping-option'));
@@ -50,7 +62,7 @@ test('shopping-option links use an affiliate route with a sponsored disclosure',
       const url = new URL(href);
       const base = url.pathname === '/t/t' && url.searchParams.has('as') ? href.replace(/&epi2?=[^&]*/g, '') : href;
       const legacyTracking = /trackmytarget\.com|kaalimato\.com\/\?a=|[?&](?:tag|awinaffid)=|[?&]a=525413\b/;
-      assert.ok(verifiedCatalogLinks.has(href) || verifiedCatalogLinks.has(base) || legacyTracking.test(href), file + ': ' + href);
+      assert.ok(verifiedCatalogLinks.has(href) || verifiedCatalogLinks.has(base) || legacyTracking.test(href) || guideProducts[file]?.includes(href), file + ': ' + href);
     }
   }
 });
@@ -168,6 +180,10 @@ test('Takeads guide links retain the issued destination and the approved site or
     if (file === 'sahkoinen-lahjakortti/index.html') continue; // Rendered at build time and checked in affiliate.test.mjs.
     assert.ok(pages.find(page => page.file === file).nodes.some(node => node.name === 'a' && node.attribs.href === href), file);
   }
+  for (const [file, urls] of Object.entries(guideProducts)) {
+    const page = pages.find(page => page.file === file);
+    for (const url of urls) assert.ok(page.nodes.some(node => node.name === 'a' && node.attribs?.href === url), file);
+  }
   const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
   const issuedLink = 'https://tatrck.com/h/0Hu30_ch0fye?model=cpa&s=lemmikit-3&url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki';
   const dogGuide = pages.find(page => page.file === 'lahja-koiranomistajalle/index.html');
@@ -175,7 +191,7 @@ test('Takeads guide links retain the issued destination and the approved site or
   assert.ok(dogGuide.nodes.some(node => node.name === 'img' && node.attribs.src === '/tuote-yoursurprise-kuvamuki.webp' && /esimerkki/.test(node.attribs.alt)));
   for (const {file, nodes} of pages) for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\/tatrck\.com\//.test(node.attribs?.href || ''))) {
     assert.equal(new URL(link.attribs.href).searchParams.get('model').toLowerCase(), 'cpa', file);
-    assert.ok(issuedLinks.has(link.attribs.href) || guideLinks[file] === link.attribs.href, file);
+    assert.ok(issuedLinks.has(link.attribs.href) || guideLinks[file] === link.attribs.href || guideProducts[file]?.includes(link.attribs.href), file);
     assert.equal(link.attribs.referrerpolicy, 'origin', file);
     assert.match(link.attribs.rel || '', /\bsponsored\b/, file);
     assert.doesNotMatch(link.attribs.rel || '', /\bnoreferrer\b/, file);

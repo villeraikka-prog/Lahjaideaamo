@@ -180,3 +180,27 @@
 .hobby-picker[data-budget] { grid-template-columns: minmax(0,1fr); gap: 12px; }
 .hobby-picker[data-budget] .hobby-price { display:none; }
 .hobby-picker[data-budget] .hobby-options span { min-height:44px; }
+
+/* Match the device picker to its gift card instructions, also in stacked rows. */
+.guide-table .guide-stack-table tr.platform-selected > :is(th, td) { background: #eeefff; }
+.guide-stack-table .platform-selected > th { box-shadow: inset 3px 0 #4348c8; }
+.guide-stack-table .platform-match:not([hidden]), .platform-merchant {
+  display: block;
+  margin-top: .25rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: #484f66;
+}
+.guide-stack-table .platform-match:not([hidden]) { color: #373cac; font-weight: 700; }
+.hobby-summary [data-platform-link]:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.hobby-summary:has([data-platform-link]:not([hidden])) { flex-wrap: wrap; }
+.guide-stack-table tr[data-platform] { scroll-margin-top: 112px; }
+@media (max-width: 640px) {
+  .guide-stack-table tr[data-platform] > th { border-radius: 11px 11px 0 0; }
+  .guide-stack-table tr[data-platform] > td:last-child { border-radius: 0 0 11px 11px; }
+}

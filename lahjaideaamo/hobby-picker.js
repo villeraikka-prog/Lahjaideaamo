@@ -9,6 +9,8 @@
   const output = form.querySelector('output');
   const reset = form.querySelector('button');
   const limit = form.elements.limit;
+  const platformLink = form.querySelector('[data-platform-link]');
+  const platformRows = platformLink ? document.querySelectorAll('tr[data-platform]') : [];
 
   const party = form.elements.party;
   const euros = new Intl.NumberFormat('fi-FI', {style:'currency', currency:'EUR'});
@@ -22,6 +24,18 @@
 
   function update() {
     const topic = form.querySelector('input:checked');
+    if (platformLink) {
+      let selected;
+      for (const row of platformRows) {
+        const match = row.dataset.platform === topic?.dataset.platform;
+        row.classList.toggle('platform-selected', match);
+        row.querySelector('.platform-match').hidden = !match;
+        if (match) selected = row;
+      }
+      platformLink.hidden = !selected;
+      platformLink.hash = selected?.id || 'alustat';
+      platformLink.textContent = selected ? 'Katso ' + (selected.dataset.platform === 'PC' ? 'Steam' : selected.dataset.platform) + '-kortti' : '';
+    }
     const people = Number(party?.value || 0);
     const active = Boolean(topic || limit.value || people);
     const cost = card => groupPrice(card, people);
@@ -46,7 +60,7 @@
     reset.disabled = !active;
     const count = visible.length === 1 ? 'Yksi ehdotus. ' : visible.length + ' ehdotusta. ';
     const budget = form.hasAttribute('data-budget');
-    output.textContent = !active ? (party ? 'Valitse ryhmän koko, niin näet yhteishinnan. Voit rajata myös paikkakunnan.' : budget ? 'Valitse hintaraja. Hinnat eivät sisällä postikuluja.' : 'Valitse sopiva vaihtoehto tai rajaa hinnan mukaan.')
+    output.textContent = !active ? (party ? 'Valitse ryhmän koko, niin näet yhteishinnan. Voit rajata myös paikkakunnan.' : budget ? (form.hasAttribute('data-bands') ? 'Jokainen hintaväli näyttää eri lahjat. Hinnat ilman toimituskuluja.' : 'Valitse hintaraja. Hinnat eivät sisällä postikuluja.') : 'Valitse sopiva vaihtoehto tai rajaa hinnan mukaan.')
       : party && !visible.length ? 'Ei osumia näillä valinnoilla. Kokeile muita paikkakuntia tai muuta rajausta.'
       : party ? count + (people ? 'Hinta koko ryhmälle.' : 'Valitse osallistujamäärä, niin näet koko ryhmän hinnan.') + (topic ? ' ' + topic.dataset.hint : '') + (people && visible.some(card => card.dataset.rate === 'shoes') ? ' Kenkävuokra on mukana hinnassa.' : '')
       : !visible.length ? 'Tähän hintaan ei löytynyt sopivaa lahjaa. Kokeile toista hintarajaa.'

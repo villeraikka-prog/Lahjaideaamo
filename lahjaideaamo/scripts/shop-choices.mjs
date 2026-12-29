@@ -14,12 +14,12 @@ const choices = {
     ],
     15: [
       ['elamykset-2', 'Kaverin kanssa Hyvinkäällä', 'Hohtominigolf kahdelle', 'Kumpi selviää 15 väylästä vähemmillä lyönneillä? Välineet kuuluvat hintaan. Rata ei ole esteetön.'],
-      ['askartelu-3', 'Käsillä tekijälle', 'Kirjottava kangaskassi', 'Kassiin saa tehdä oman kuvion. Pakkauksessa on myös neula, langat ja kehys, joten työn voi aloittaa heti.']
+      ['liikunta-lisa-3', 'Pingikseen', 'Stiga Sonic V2 kahdelle', 'Kaksi mailaa ja kolme palloa riittävät, jos pingispöytä löytyy jo koululta tai lähipuistosta. Häviäjä hakee pallot.']
     ],
     17: [
       ['musiikki-5', 'Leffailtaan', 'Tiskijukka Leffamusaa', 'Tunnistaako hän elokuvan jo alkumusiikista? Tässä pelissä kaverit arvaavat kappaleita vuorotellen. Mukaan mahtuu 2–8 pelaajaa.'],
       ['pelaaminen-lisa-5', 'Kaverin kanssa', 'Pelihalli-ilta Tampereella', 'Osta Ikuri Arcadeen kaksi 12 euron lippua samalle yleisövuorolle. Varmista ennen ostoa, että molemmat pääsevät paikalle.'],
-      ['vaatteet-farkkupaja', 'Yökylään', 'Viikonloppulaukku', 'Jos nuori kuljettaa vaihtovaatteita kauppakassissa, vetoketjullinen laukku helpottaa lähtöä. Avaimet saa sisätaskuun.']
+      ['retkeily-retkikassi', 'Yökylään', 'Viikonloppulaukku', '40 litran kassiin mahtuvat vaihtovaatteet ja yöpuku. Tyhjänä sen saa taiteltua omaan taskuunsa.']
     ]
   },
   'joululahja-tyokaverille': {
@@ -28,26 +28,26 @@ const choices = {
   'lahja-teinipojalle': {
     14: [['lautapelit-1', 'Kaksinpeliin', 'Gobblet', 'Kolmen suora näyttää helpolta, kunnes vastustaja piilottaa nappulasi isomman alle. Sopikaa heti alkuun, että uusintaottelun saa pyytää.']],
     17: [
-      ['vaatteet-farkkupaja', 'Viikonloppureissulle', 'Vetoketjullinen matkakassi', 'Pakkaa mukaan käsin kirjoitettu matkalupaus. Kerro, mille välille ostat lipun ja saako hän valita päivän.'],
+      ['retkeily-retkikassi', 'Viikonloppureissulle', 'Taittuva matkakassi', 'Pakkaa mukaan käsin kirjoitettu matkalupaus. Kerro, mille välille ostat lipun ja saako hän valita päivän.'],
       ['kirjat-pakohuonekirja', 'Pulmien tekijälle', 'Oma pakohuone', 'Anna kirja ja lupaa toimia ensimmäisenä koekaniinina. Nuori saa suunnitella pulmat ja sinä tuot eväät.']
     ]
   },
   'lahja-teinitytolle': {
-    15: [['askartelu-3', 'Käsitöistä pitävälle', 'Kirjontapakkaus ja kangaskassi', 'Mukana on neula, lankaa ja kirjontakehys. Harjoitelkaa ensin pienellä kuviolla kassin kulmassa.']],
+    15: [['askartelu-2', 'Omille kuville', 'Faber-Castellin 24 vesiväriä', 'Ehdota yhteistä maalausiltaa. Valitkaa sama kuva malliksi ja näyttäkää lopputulos toisillenne vasta lopussa.']],
     17: [
       ['elamykset-2', 'Kahdelle Hyvinkäällä', 'Hohtominigolf kaverin kanssa', 'Kierrokseen kuuluu 15 väylää ja pelivälineet kummallekin. Rata ei ole esteetön.'],
-      ['korut-lisa-4', 'Lempikoruille', 'Kikkerlandin korupuu', 'Jos korut jäävät yöksi pöydän reunalle, anna niille oma paikka. Korujen kokoa tai tyyliä ei tarvitse arvata.']
+      ['korut-1', 'Lempikoruille', 'Simiu-matkakorurasia', 'Pieneen rasiaan voi sujauttaa kirppisrahan. Jos reissulla löytyy korvakorut, niille on jo kotimatkaksi paikka.']
     ]
   },
   'joululahja-teinille': {
     16: [['musiikki-5', 'Loman peli-iltaan', 'Tiskijukka Leffamusaa', 'Kuka perheessä tunnistaa eniten elokuvasävelmiä? Musiikkipeliä voi pelata kaksin tai jopa kahdeksan hengen porukalla.']],
     17: [
-      ['vaatteet-farkkupaja', 'Lomamatkalle', 'Viikonloppulaukku', 'Pakkaa laukkuun itse tehty retkikutsu. Nuori voi päättää kohteen, kun sovitte ensin matkabudjetin.'],
+      ['retkeily-retkikassi', 'Lomamatkalle', 'Viikonloppulaukku', 'Pakkaa laukkuun itse tehty retkikutsu. Nuori voi päättää kohteen, kun sovitte ensin matkabudjetin.'],
       ['musiikki-3', 'Soittajalle', 'Itse koottava ukulele', 'Kootkaa soitin joululomalla ja opetelkaa yhdessä ensimmäinen sointu. Puupintaan voi maalata oman kuvion.']
     ]
   },
   '18-vuotislahja': {
-    matka: [['vaatteet-farkkupaja', 'Ensimmäiselle omalle reissulle', 'Viikonloppulaukku', 'Anna laukun mukana lupaus ensimmäisestä junalipusta. Kirjoita korttiin, paljonko osallistut matkaan.']],
+    matka: [['retkeily-retkikassi', 'Ensimmäiselle omalle reissulle', 'Viikonloppulaukku', 'Anna laukun mukana lupaus ensimmäisestä junalipusta. Kirjoita korttiin, paljonko osallistut matkaan.']],
     koti: [['kahvi-2', 'Omaan keittiöön', 'Bialetti Smart Black, 1 l', 'Jos asunnossa on jo vedenkeitin, pressopannulla saa aamukahvit ilman erillistä kahvinkeitintä. Kysy ensin, juoko hän kahvia.']]
   },
   'lahja-pelaajalle': {

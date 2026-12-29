@@ -99,7 +99,7 @@
     "retkeily-wave": "Jos isä korjaa reissussakin kaiken itse, sujauta monitoimityökalun koteloon lappu. ”Tällä kertaa minä pystytän teltan.”"
   },
   "itse-tehty-joululahja": {
-    "askartelu-3": "Tuftaa kuvio itse ja pakkaa lahja valmiiseen kangaskassiin. Aloittelija saa mallin, ohjeet ja tarvikkeet samasta paketista."
+    "askartelu-2": "Maalaa jokaiselle oma pakettikortti. Saatko lahjan saajan arvaamaan jo kuvasta, kenelle paketti kuuluu?"
   },
   "joululahja-50-100-euroa": {
     "pizza": "Joulun välipäiville oma pizzeria. Kääri ison pizzakiven mukaan ruokalista, jolle jokainen saa nimetä yhden pizzan ja valita täytteet.",
@@ -133,7 +133,7 @@
   },
   "joululahja-puolisolle": {
     "fondue": "Pilko hedelmät ja sulata kumppanisi lempisuklaa. Kahdenkeskisen jouluillan ainoa kiistakysymys on, voittaako banaani mandariinin.",
-    "vaatteet-farkkupaja": "Piilota laukun sisätaskuun viesti, josta selviää, minne lähdette viikonlopuksi. Ruskean laukun saa kiinni vetoketjulla."
+    "retkeily-retkikassi": "Piilota kassin sisään retkikutsu. Pieneen tilaan taittuvan laukun voi ottaa myös mukaan varakassiksi."
   },
   "joululahja-tyokaverille": {
     "kahvi-lisa-1": "Taukohuoneen teenjuojalle kuusi makua, kymmenen pussia kutakin. Minkä hän avaa ensin?"
@@ -211,7 +211,7 @@
     "nokipannu": "Parhaasta kalapaikasta ei hiiskuta, mutta kahville voi kutsua muutkin. Puolentoista litran pannusta riittää koko venekunnalle."
   },
   "lahja-kasityoharrastajalle": {
-    "askartelu-3": "Jos hän on puhunut tuftauksesta, kangaskassista on helppo aloittaa. Mukana on malli, ohjeet ja tarvikkeet kuvion tekemiseen tuftausneulalla.",
+    "askartelu-2": "Anna värejä omien mallien luonnosteluun. Samasta kuviosta voi maalata kolme väriversiota ennen kuin ostaa ensimmäistäkään lankakerää.",
     "fiskars-sakset": "Ompelukoneen vierelle omat pienet sakset, joilla saa langanpäät siistiksi. Pituus 13 cm. Tarkista, kummalla kädellä hän leikkaa."
   },
   "lahja-koiranomistajalle": {
@@ -244,8 +244,8 @@
     "askartelu-paintparty": "Onko hän haaveillut maalaamisesta, mutta siveltimet ovat vielä kaupassa? Kahden tunnin lippuun yhdelle kuuluvat ohjaus ja tarvikkeet. Tarkista päivä ja paikka."
   },
   "lahja-neulojalle": {
-    "clover-merkit": "Missä kavennukset alkoivatkaan? Kiinnitä avattava merkki suoraan silmukkaan.",
-    "fiskars-sakset": "Pienet 13 cm:n sakset mahtuvat sukkaneuleen mukana pussiin. Tarkista kätisyys, niin langanpäiden katkaisu sujuu tutulla kädellä."
+    "clover-merkit": "Rasiassa on 36 merkkiä kolmessa koossa. Pienimmät sopivat sukkiin ja isoimmat paksumpaan lankaan. Tarkista hinta Suomen toimitusosoitteella.",
+    "fiskars-sakset": "Jos keittiösakset löytyvät aina lankakorista, omille pikkusaksille on käyttöä. Nämä ovat 13 cm pitkät."
   },
   "lahja-opettajalle": {
     "koti-muurla-emalimuki": "Lukeeko opettaja luokalle Muumeja? Kääräise lapsen piirros 2,5 dl:n mukiin.",
@@ -290,7 +290,7 @@
     "liikunta-lisa-5": "Luisteluliikkeitä voi treenata kotonakin. Mittaa ensin, kuinka paljon lattialle jää tilaa, kun maton rullaa pois.",
     "askartelu-lisa-0": "Villasta syntyy pieniä merieläimiä neulahuovuttamalla. Minkä niistä nuori tekisi ensimmäisenä?",
     "askartelu-premium-2": "Jääkö uuden lehtiön ensimmäinen sivu aina tyhjäksi? Kokeile siihen kaikkia pakkauksen vesivärejä vierekkäin.",
-    "vaatteet-farkkupaja": "Yökylään perjantaina ja suoraan treeneihin lauantaina? Laukkuun voi pakata viikonlopun vaihtovaatteet kerralla."
+    "retkeily-retkikassi": "Yökylään perjantaina ja suoraan treeneihin lauantaina? Laukkuun voi pakata viikonlopun vaihtovaatteet kerralla."
   },
   "lahja-teinipojalle": {
     "musiikki-5": "Kuka tunnistaa leffan ensimmäisistä sävelistä? Jakautukaa joukkueisiin ja antakaa perheen leffahullulle kerrankin kunnon vastus.",

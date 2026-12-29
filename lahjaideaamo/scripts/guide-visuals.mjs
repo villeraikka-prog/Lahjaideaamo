@@ -12,11 +12,6 @@ const bodyVisuals = new Map([
     alt: 'Tulostettava keikkakutsu, jossa on paikka artistin, keikkapaikan ja seuralaisen nimelle.',
     href: '/blog/keikkalippu-lahjaksi/', label: 'Katso kolme tapaa paljastaa keikkayllätys'
   }],
-  ['lahja-neulojalle', {
-    anchor: 'pieni', src: '/kortti-silmukat.webp', width: 412, height: 412,
-    alt: 'Neuletyö, pienet sakset ja erivärisiä silmukkamerkkejä.',
-    label: 'Avattava merkki kiinnittyy suoraan silmukkaan. Pienet sakset kulkevat projektipussissa.'
-  }],
   ['lahja-opettajalle', {
     anchor: 'kortti', src: '/artikkeli-korttiteksti-720.webp', width: 720, height: 480,
     alt: 'Käsi kirjoittaa tervehdystä avoimeen korttiin.',

@@ -195,3 +195,32 @@ test('teen picker keeps the original fallback and respects age, interests and ma
   assert.notDeepEqual(shortlist(items,13,'pelaaminen',0).slice(0,3), shortlist(items,17,'pelaaminen',0).slice(0,3));
   assert.ok(shortlist(items,0,'yllata',0).every(item => Number(item.min) === 13));
 });
+
+test('the three under-20 price bands are disjoint and match all nine products', () => {
+  const slug = 'lahja-alle-20-euroa';
+  const nodes = walk(parseDocument(applyGuideSelection(read(slug), slug, guideSelection(slug))));
+  const cards = new Map(nodes.filter(n => n.attribs?.['data-cents']).map(n =>
+    [n.attribs['data-guide-selection'], Number(n.attribs['data-cents'])]));
+  const bands = nodes.filter(n => n.attribs?.['data-keys']).map(n => n.attribs['data-keys'].split(' '));
+  assert.equal(bands.length, 3);
+  assert.equal(new Set(bands.flat()).size, 9);
+  for (const [i, keys] of bands.entries()) {
+    assert.equal(keys.length, 3);
+    for (const key of keys) {
+      assert.ok(cards.get(key) >= [0, 1000, 1500][i] && cards.get(key) < [1000, 1500, 2000][i], key);
+    }
+  }
+});
+
+test('each known gaming device has one matching gift card row, with its own help link', () => {
+  const slug = 'lahja-pelaajalle';
+  const nodes = walk(parseDocument(applyGuideSelection(read(slug), slug, guideSelection(slug))));
+  const rows = nodes.filter(n => n.name === 'tr' && n.attribs['data-platform']);
+  const devices = nodes.filter(n => n.name === 'input' && n.attribs['data-platform']).map(n => n.attribs['data-platform']);
+  assert.deepEqual(devices, ['PC', 'PlayStation', 'Xbox', 'Nintendo', 'En tiedä']);
+  assert.deepEqual(rows.map(n => n.attribs['data-platform']), devices.slice(0, 4));
+  for (const row of rows) {
+    assert.ok(row.attribs.id);
+    assert.ok(walk(row).some(n => n.name === 'a' && n.attribs.href.startsWith('https://') && !n.attribs.rel));
+  }
+});
