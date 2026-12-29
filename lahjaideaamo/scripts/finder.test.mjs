@@ -24,7 +24,7 @@ const curationBatchOneIds = new Set(['yleinen-2-7', 'lautapelit-lisa-1', 'kauneu
 const curationBatchTwoIds = new Set(['lautapelit-lisa-4', 'musiikki-4']);
 const curationBatchThreeIds = new Set(['retkeily-2', 'retkeily-3', 'koti-1', 'puutarha-2', 'liikunta-2', 'lemmikit-4']);
 // 29 Dec: new price evidence, same finder links. Keep guide attribution independent.
-const reviewedDec29 = new Set(["kahvi-2","kahvi-lisa-5","kahvi-lisa-7","kahvi-lisa-4","kahvi-lemmel","koti-muurla-emalimuki","kahvi-churrot","yleinen-1-4","kahvi-lisa-0","koti-fungo","liikunta-keilarata","retkeily-lasten-retkiopas","elamykset-lastenlauantai","koti-fuzzy","koti-soijakynttila","koti-juustolauta","korut-savikaksikko","ruoka-aeronamnam","lautapelit-lisa-3","lemmikit-alpakat","korut-1","askartelu-paintparty","ruoka-kastehelmi","elamykset-ilmailumuseo","korut-korupaja","korut-lisa-6","koti-aalto18","kahvi-piirrosmuki","koti-5","elamykset-3","ruoka-vohvelit","retkeily-luontoleikki","kahvi-kaakaotikut","kahvi-luoto","elamykset-2","lautapelit-1","kirjat-pakohuonekirja","pelaaminen-iq","askartelu-glow-kristallit","lautapelit-pelipoyta","pelaaminen-lisa-5","kirjat-kuvamerkki","pelaaminen-laser","elamykset-virtuaalilento","askartelu-1","kahvi-paahtimot","askartelu-mustekala","pelaaminen-snes-muki","kirjat-lisa-5","korut-perhoskaulakoru","pelaaminen-3","liikunta-lisa-3","pelaaminen-yoshi-pehmo","pelaaminen-minecraft-vihko","kauneus-kasvomaalaus","kauneus-kampaus","pelaaminen-premium-1","pelaaminen-1","kauneus-lisa-1","kauneus-maskipaja","liikunta-lisa-5","liikunta-siirrettava-frisbeekori","musiikki-0","kahvi-sahkoinen-kahvikortti","musiikki-5","korut-0","musiikki-3","askartelu-premium-2","elamykset-4","pelaaminen-anime-hahmo"]);
+const reviewedDec29 = new Set(["kahvi-2","kahvi-lisa-5","kahvi-lisa-7","kahvi-lisa-4","kahvi-lemmel","koti-muurla-emalimuki","kahvi-churrot","yleinen-1-4","kahvi-lisa-0","koti-fungo","liikunta-keilarata","retkeily-lasten-retkiopas","elamykset-lastenlauantai","koti-fuzzy","koti-soijakynttila","koti-juustolauta","korut-savikaksikko","ruoka-aeronamnam","lautapelit-lisa-3","lemmikit-alpakat","korut-1","askartelu-paintparty","ruoka-kastehelmi","elamykset-ilmailumuseo","korut-korupaja","korut-lisa-6","koti-aalto18","kahvi-piirrosmuki","koti-5","elamykset-3","ruoka-vohvelit","retkeily-luontoleikki","kahvi-kaakaotikut","kahvi-luoto","elamykset-2","lautapelit-1","kirjat-pakohuonekirja","pelaaminen-iq","askartelu-glow-kristallit","lautapelit-pelipoyta","pelaaminen-lisa-5","kirjat-kuvamerkki","pelaaminen-laser","elamykset-virtuaalilento","askartelu-1","kahvi-paahtimot","askartelu-mustekala","pelaaminen-snes-muki","kirjat-lisa-5","korut-perhoskaulakoru","pelaaminen-3","liikunta-lisa-3","pelaaminen-yoshi-pehmo","pelaaminen-minecraft-vihko","kauneus-kasvomaalaus","kauneus-kampaus","pelaaminen-premium-1","pelaaminen-1","kauneus-lisa-1","kauneus-maskipaja","liikunta-lisa-5","liikunta-siirrettava-frisbeekori","musiikki-0","kahvi-sahkoinen-kahvikortti","musiikki-5","korut-0","musiikki-3","askartelu-premium-2","elamykset-4","pelaaminen-anime-hahmo","liikunta-reaktion","pelaaminen-minicurling","liikunta-tanssipari","liikunta-verkot","liikunta-viikinpadel","pelaaminen-varikuula","pelaaminen-nerf","retkeily-jousi","ruoka-illallinen","retkeily-norpat","liikunta-surffi","kauneus-rovaniemi","kauneus-senvana","pelaaminen-tilan-mysteeri","liikunta-5","liikunta-1","liikunta-reittijuliste","liikunta-6","pelaaminen-trackman","liikunta-luhtajoki","elamykset-lisa-2","kalastus-lisa-3","puutarha-maljakko","elamykset-lisa-4","elamykset-lisa-5","kauneus-malin-goetz-discovery","pelaaminen-kaivos","ruoka-paistoteras","ruoka-pons","askartelu-lasiesine","puutarha-lisa-4"]);
 const decemberRefresh = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","kalastus-lisa-4","puutarha-lisa-0","yleinen-2-4","yleinen-2-2","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const newCurations = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const curationIds = new Set([...curationBatchOneIds, ...curationBatchTwoIds, ...curationBatchThreeIds, ...newCurations]);
@@ -70,14 +70,14 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
     const pools = ideaPools({interest, budget, recipient});
     rows.push([interest, budget, recipient, pools.targeted.map(idea => idea.id), pools.other.map(idea => idea.id)]);
   }
-  for (const id of ['koti-0', 'musiikki-lisa-3', 'kauneus-depend-crystal-nail-art']) {
+  for (const id of ['koti-0', 'musiikki-lisa-3', 'kauneus-depend-crystal-nail-art', 'pelaaminen-labyrinth', 'pelaaminen-talonmies', 'liikunta-2', 'kahvi-keramiikka']) {
     assert.equal(ideasById.get(id).unavailableSince, '29.12.2026');
     assert.ok(rows.every(row => !row[3].includes(id) && !row[4].includes(id)));
   }
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'c316700fdd03d1690b026dc69f913e368bdbe978e9f27473636a77beb265a3de');
+    '63fc06580088ec9088d0c3de8cfe48f00cdd9a160c0a3e134271bd32a3a5275a');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -593,7 +593,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '4b6cb7a875dfcfb95dd2d19b79dec2204e7b93c9df68ca49ea93eb53d0268ae0', 'Reviewed historical enrichment records changed');
+    '3ac4959c700df057576bbc2f3a8623297e32973ec62a005cfb8fe532ca84c90c', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -655,7 +655,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'd2f6ced739273be59a37510016ac8aa61733e40604f681bdc84b761f42da0449', 'Reviewed enrichment records changed');
+    'ff2ee4d58b7f7754611fba283521a0a2f112311835200c5f22241fc5e63e50fe', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1077,7 +1077,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'd5a400632057e35bee3a907ec65830b53854bbe28f4a7a43ceca786fce8d7ee8', 'Reviewed established enrichment records changed');
+    'a1580a306a8af02b28ea8b3c6b0f1b3d666fda802fbb140f401dd3166e3c1dec', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1385,8 +1385,8 @@ test('Today gaming results do not open with three escape rooms when a group game
   const cards = openingIdeas(targeted, 3, true, true, false, true);
   assert.equal(cards.length, 3);
   assert.ok(cards.some(idea => idea.id === 'pelaaminen-nerf'));
-  assert.ok(cards.some(idea => idea.id === 'pelaaminen-labyrinth'));
-  assert.ok(targeted.some(idea => idea.id === 'pelaaminen-talonmies'));
+  assert.ok(cards.some(idea => idea.id === 'pelaaminen-jarvenpaa'));
+  assert.ok(targeted.every(idea => !['pelaaminen-labyrinth','pelaaminen-talonmies'].includes(idea.id)));
   assert.ok(new Set(cards.map(merchantKey)).size > 1);
 });
 

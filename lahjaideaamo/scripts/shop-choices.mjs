@@ -58,7 +58,7 @@ const choices = {
   },
   'lahja-kahvin-ystavalle': {
     vertailu: [
-      ['kahvi-keramiikka', 'Kun hän jauhaa pavut itse', 'Chemex Classic, 3 kuppia', 'Pieneen pannuun mahtuu 450 ml. Valitse se, jos hän kaataa veden mielellään käsin ja nauttii aamukahvista rauhassa.'],
+      ['kahvi-paahtimot', 'Kun hän kokeilee mielellään uusia makuja', 'Kuukauden kahvit pienpaahtimoilta', 'Valitse SLURPin kuukauden lahja. Postiluukusta kolahtaa kahden viikon välein 200 grammaa kahvia, yhteensä kaksi pussia. Saaja valitsee itse pavut tai jauhatuksen.'],
       ['kahvi-sahkoinen-kahvikortti', 'Kun et tunne keitintä', 'KahviKaverin lahjakortti', 'Saaja voi valita oman paahtonsa ja sopivan jauhatuksen. Valitse sähköinen 20 euron kortti ja tarkista toimitusaika kassalla.']
     ]
   }

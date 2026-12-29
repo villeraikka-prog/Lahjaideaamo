@@ -22,8 +22,8 @@ const giftQualityMap = {
   "liikunta-ponihetki": { score: 5, family: "horse-riding", concept: "liikunta-ponihetki" },
   "liikunta-luhtajoki": { score: 5, family: "horse-riding", concept: "liikunta-luhtajoki" },
   "pelaaminen-trackman": { score: 4, family: "golf-simulator", concept: "golf-simulator" },
+  "pelaaminen-jarvenpaa": { score: 5, family: "escape-room-experience", concept: "pelaaminen-jarvenpaa" },
   "liikunta-eazygolf": { score: 4, family: "golf-simulator", concept: "golf-simulator" },
-  "pelaaminen-labyrinth": { score: 5, family: "escape-room-experience", concept: "pelaaminen-labyrinth" },
   "liikunta-reaktion": { score: 5, family: "party-sports", concept: "liikunta-reaktion" },
   "ruoka-aeronamnam": { score: 4, family: "pasta-date", concept: "ruoka-aeronamnam" },
   "kauneus-rovaniemi": { score: 4, family: "pedicure", concept: "kauneus-rovaniemi" },
@@ -44,7 +44,6 @@ const giftQualityMap = {
   "lautapelit-muumikimble": { score: 4, family: "kimble", concept: "lautapelit-muumikimble" },
   "kahvi-churrot": { score: 4, family: "cafe-treat", concept: "kahvi-churrot" },
   "liikunta-keilarata": { score: 4, family: "bowling", concept: "liikunta-keilarata" },
-  "pelaaminen-talonmies": { score: 5, family: "escape-room-experience", concept: "pelaaminen-talonmies" },
   "korut-liekki": { score: 5, family: "jewelry-workshop", concept: "korut-liekki" },
   "korut-liekkipari": { score: 5, family: "jewelry-workshop", concept: "korut-liekki" },
   "korut-korukolmikko": { score: 4, family: "jewelry-workshop", concept: "korut-korupaja" },
@@ -294,7 +293,6 @@ const giftQualityMap = {
 
   // liikunta
   "liikunta-0": { score: 4, family: "planned-walk-and-coffee", concept: "new-running-route-and-coffee" },
-  "liikunta-2": { score: 4, family: "padel-racket-bag", concept: "liikunta-2" },
   "liikunta-3": { score: 4, family: "climbing-introduction", concept: "roped-climbing-taster-for-two" },
   "liikunta-5": { score: 3, family: "sports-massage", concept: "single-sports-massage-session" },
   "liikunta-6": { score: 4, family: "sports-watch", concept: "entry-sports-watch" },
@@ -331,7 +329,6 @@ const giftQualityMap = {
   "kahvi-rooibos": { score: 4, family: "tea-tasting", concept: "tea-tasting" },
   "kahvi-teekutsut": { score: 4, family: "children-tea-party", concept: "children-tea-party" },
   "kahvi-kaakaobaari": { score: 4, family: "hot-chocolate-kit", concept: "hot-chocolate-kit" },
-  "kahvi-keramiikka": { score: 4, family: "coffee-brewer", concept: "coffee-brewer" },
   "kahvi-espressobaari": { score: 4, family: "espresso-machine", concept: "espresso-machine" },
   "kahvi-lisa-0": { score: 4, family: "chocolate-camera", concept: "kahvi-lisa-0" },
   "kahvi-lisa-1": { score: 4, family: "tea-tasting", concept: "tea-tasting" },

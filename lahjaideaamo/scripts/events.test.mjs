@@ -16,6 +16,18 @@ const request = (body = event, init = {}) => new Request(origin + '/api/events',
   body: JSON.stringify(body), ...init
 });
 
+test('group gift tools count only the action on the matching page, never the entered data', () => {
+  for (const [name, page] of [['experience_filter','/elamyslahjat/'], ['split_result','/yhteislahjalaskuri/']]) {
+    const action = {version:1, name, page, viewport:'compact'};
+    assert.ok(validEvent(action));
+    for (const extra of [{page:'/'}, {budget:50}, {party:5}, {total:199}, {idea_id:'elamykset-2'}]) {
+      assert.equal(validEvent({...action, ...extra}), false);
+    }
+    assert.ok(validEvent({...action, name:'page_view'}));
+  }
+  assert.ok(validEvent({...event, page:'/yhteislahjalaskuri/', idea_id:'elamykset-2'}));
+});
+
 test('collector records a known event and no request identifiers or free text', async () => {
   const logged = [];
   const response = await collectEvent(request(event, {headers: {origin, 'content-type': 'application/json',

@@ -101,8 +101,24 @@
     const first = separate.checked ? 'Sovittu osuus ' + format(agreed) + '. Loput ' : '';
     output.textContent = first + detail + '. Yhteensä ' + format(cents) + '.';
     copy.hidden = false;
+    if (prefilling) return;
+    window.LahjaEvents?.track('split_result');
     output.scrollIntoView({block: 'nearest'});
   });
   syncFixedShare();
   form.hidden = false;
+
+  // Links from the guides carry a public worked example. Never report the amounts.
+  let prefilling = false;
+  const query = new URLSearchParams(location.search);
+  const amount = query.get('summa') || '';
+  const count = query.get('maksajia') || '';
+  if (/^[0-9]{1,7}([.,][0-9]{1,2})?$/.test(amount) && parseCents(amount) <= 100000000 &&
+      /^[0-9]{1,4}$/.test(count) && +count >= 2 && +count <= 1000 && parseCents(amount) >= +count) {
+    total.value = amount.replace('.', ',');
+    people.value = count;
+    prefilling = true;
+    form.requestSubmit();
+    prefilling = false;
+  }
 })();

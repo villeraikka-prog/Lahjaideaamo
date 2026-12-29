@@ -162,9 +162,10 @@ const tradeGiftOffers = (() => {
       key: "kotipuutarha", theme: "puutarha", shop: "Lehtitukku", brand: "Kotipuutarha",
       title: "Neljä Kotipuutarhaa ensi kesän suunnitelmiin",
       text: "Anna määräaikaisen Kotipuutarha-lahjatilauksen mukana tyhjä siemenpussi. Pyydä kirjoittamaan siihen yksi kasvi, jota saaja haluaa tänä vuonna kokeilla.",
-      note: "Valitse määräaikainen lahjatilaus, 4 numeroa.",
+      note: "Valitse määräaikainen lahjatilaus, 4 diginumeroa.",
       url: "https://www.lehtitukku.fi/fi/kotipuutarha",
-      price: 39
+      checkedOn: "29.12.2026",
+      price: 59.6
     },
     {
       key: "fillari", theme: "liikunta", shop: "Lehtitukku", brand: "Fillari",
@@ -172,6 +173,7 @@ const tradeGiftOffers = (() => {
       text: "Anna Fillarin digivuosi määräaikaisena lahjatilauksena pyöräilijälle, jonka varustehyllystä löytyy jo kaikkea. Saaja voi poimia luettavaa oman harrastuksensa mukaan.",
       note: "Valitse määräaikainen lahjatilaus, 12 kk diginä.",
       url: "https://www.lehtitukku.fi/fi/fillari",
+      checkedOn: "29.12.2026",
       price: 69
     },
     {
@@ -443,6 +445,7 @@ const tradeGiftOffers = (() => {
       text: "Pihalintuja seuraavalle lahja alkaa jo siitä, kun valitsette yhdessä paikan pöntölle. Keväällä saaja voi tähyillä keittiön ikkunasta, kuka sen löytää.",
       note: "Käsin tehdyn pöntön lentoaukko on mitoitettu sinitiaiselle. Varmista, että ripustukseen on lupa ja pöntön pääsee myöhemmin puhdistamaan.",
       url: "https://www.virtasenkauppa.fi/linnunpontto-sinitiaiselle-toinen-luonto-91038",
+      checkedOn: "29.12.2026",
       price: 39.9,
       fromPrice: true
     },
@@ -543,6 +546,7 @@ const tradeGiftOffers = (() => {
       text: "Pakkaa kiikarit ja kaksi eväsleipää ja lähtekää lintutorniin. Kymmenkertainen suurennus sopii rannalta kaukana uivien lintujen tarkkailuun.",
       note: "RD Open Bridge 10×42 on vedenpitävä. Hyvä yhteislahja harrastajalle, joka kaipaa omia kiikareita.",
       url: "https://www.virtasenkauppa.fi/kiikarit-rd-open-bridge-1042-carson-90815",
+      checkedOn: "29.12.2026",
       price: 219
     },
     {

@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
 import {fillGiftOffers} from './gift-offers.mjs';
-import {applyGuideSelection, guideSelection} from './guide-picks.mjs';
+import {applyGuideSelection, guideSelection, resolveGuidePick} from './guide-picks.mjs';
 import {fillPartnerOffers, taggedPartnerUrl} from './partner-offers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -181,10 +181,7 @@ test('Takeads guide links retain the issued destination and the approved site or
     assert.doesNotMatch(link.attribs.rel || '', /\bnoreferrer\b/, file);
   }
   for (const [file, ids] of Object.entries({
-    'aineeton-lahja/index.html': ['elamykset-1', 'elamykset-lisa-6'],
-    'lahja-kalastajalle/index.html': ['kalastus-7'],
-    'lahja-kahdelle/index.html': ['elamykset-premium-1'],
-    'lahja-urheilijalle/index.html': ['liikunta-lisa-7']
+    'lahja-kalastajalle/index.html': ['kalastus-7']
   })) {
     const guide = pages.find(page => page.file === file);
     for (const id of ids) {
@@ -196,6 +193,19 @@ test('Takeads guide links retain the issued destination and the approved site or
       const affiliateAction = walk(offerCard).find(node => node.name === 'a' && node.attribs.href === additions[id].url);
       assert.match(text(affiliateAction), /^Etsi /, file + ': ' + id);
     }
+  }
+});
+
+test('experience and sport guides lead to specific offers instead of marketplace searches', () => {
+  for (const [slug, key] of [['aineeton-lahja','korut-korupaja'], ['lahja-kahdelle','retkeily-jousi'], ['lahja-urheilijalle','liikunta-viikinpadel']]) {
+    const guide = pages.find(page => page.file === slug + '/index.html');
+    assert.ok(!guide.nodes.some(n => n.name === 'a' && n.attribs.href?.includes('tatrck.com')));
+    const offer = guideSelection(slug).picks.find(p => p.key === key);
+    const query = new URL(offer.href).searchParams;
+    assert.equal(query.get('epi'), slug);
+    assert.equal(query.get('epi2'), key);
+    assert.equal(query.get('url'), additions[key].sourceUrl);
+    assert.ok(offer.image && offer.imageAlt);
   }
 });
 
@@ -220,7 +230,8 @@ test('photo guide distinguishes the painting click without changing other placem
   const key = 'askartelu-omakuva';
   const base = additions[key].url;
   const get = slug => guideSelection(slug).picks.find(p => p.key === key).href;
-  assert.equal(get('lahja-vanhemmille'), base);
+  assert.equal(resolveGuidePick('lahja-vanhemmille', 'c:' + key).href, base);
+  assert.ok(guideSelection('lahja-vanhemmille').picks.some(p => p.key === 'elamykset-lisa-4'));
   assert.equal(get('kuvalahjat'), base + '&clickref=kuvalahjat-omakuva');
   assert.equal(new URL(get('kuvalahjat')).searchParams.get('u'), additions[key].sourceUrl);
 });

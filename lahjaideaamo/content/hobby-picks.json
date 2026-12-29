@@ -337,11 +337,99 @@
     "question": "Missä päin elämys saisi olla?",
     "topics": [
       [
+        "Espoo",
+        "Tanssitunnille pääsee ympäri vuoden, hyppimään kesällä.",
+        [
+          "liikunta-tanssipari",
+          "liikunta-verkot"
+        ]
+      ],
+      [
         "Helsinki",
-        "Jätkäsaareen kahville tai pelaamaan Karvaamokujalle.",
+        "Kahvit Jätkäsaaressa, pelit Karvaamokujalla tai padelia Viikissä.",
         [
           "kahvi-churrot",
-          "liikunta-reaktion"
+          "liikunta-reaktion",
+          "liikunta-viikinpadel"
+        ]
+      ],
+      [
+        "Hyvinkää",
+        "Hohtominigolfia kahdestaan.",
+        [
+          "elamykset-2"
+        ]
+      ],
+      [
+        "Jyväskylä",
+        "Värikuulapeliin tarvitaan kuusi vähintään 14-vuotiasta pelaajaa.",
+        [
+          "pelaaminen-varikuula"
+        ]
+      ],
+      [
+        "Järvenpää",
+        "Valitkaa yhdessä yksi neljästä huoneesta.",
+        [
+          "pelaaminen-jarvenpaa"
+        ]
+      ],
+      [
+        "Kerava",
+        "Tarkista pelaajien iät ennen varausta.",
+        [
+          "pelaaminen-laser",
+          "pelaaminen-nerf"
+        ]
+      ],
+      [
+        "Lahti",
+        "Yhdelle radalle mahtuu enintään viisi pelaajaa.",
+        [
+          "liikunta-keilarata"
+        ]
+      ],
+      [
+        "Marttila",
+        "Valitkaa retkipäivä touko–syyskuulta.",
+        [
+          "retkeily-jousi"
+        ]
+      ],
+      [
+        "Oulu",
+        "Hinta sisältää kahden hengen illallisen.",
+        [
+          "ruoka-illallinen"
+        ]
+      ],
+      [
+        "Puumala",
+        "Risteily kahdelle Saimaalla.",
+        [
+          "retkeily-norpat"
+        ]
+      ],
+      [
+        "Pyhtää",
+        "Syömään kahdestaan tai sisäsurffaamaan porukalla.",
+        [
+          "ruoka-aeronamnam",
+          "liikunta-surffi"
+        ]
+      ],
+      [
+        "Rovaniemi",
+        "Hemmotteluhetki yhdelle.",
+        [
+          "kauneus-rovaniemi"
+        ]
+      ],
+      [
+        "Savonlinna",
+        "Tämä retki tehdään kesällä.",
+        [
+          "kahvi-luoto"
         ]
       ],
       [
@@ -354,55 +442,101 @@
       ],
       [
         "Turku",
-        "Varmista ennen ostoa, että saat vähintään kolme pelaajaa mukaan.",
+        "Pöytäcurlingia keskustassa tai mysteeri Tortinmäessä.",
         [
-          "pelaaminen-talonmies"
-        ]
-      ],
-      [
-        "Lahti",
-        "Yhdelle radalle mahtuu viisi keilaajaa.",
-        [
-          "liikunta-keilarata"
-        ]
-      ],
-      [
-        "Pyhtää",
-        "Syömään kahdestaan tai sisäsurffaamaan porukalla.",
-        [
-          "ruoka-aeronamnam",
-          "liikunta-surffi"
-        ]
-      ],
-      [
-        "Jyväskylä",
-        "Värikuulapeliin tarvitaan kuusi vähintään 14-vuotiasta pelaajaa.",
-        [
-          "pelaaminen-varikuula"
-        ]
-      ],
-      [
-        "Savonlinna",
-        "Tämä retki tehdään kesällä.",
-        [
-          "kahvi-luoto"
-        ]
-      ],
-      [
-        "Oulu",
-        "Hinta sisältää kahden hengen illallisen.",
-        [
-          "ruoka-illallinen"
-        ]
-      ],
-      [
-        "Rovaniemi",
-        "Hemmotteluhetki yhdelle.",
-        [
-          "kauneus-rovaniemi"
+          "pelaaminen-minicurling",
+          "pelaaminen-tilan-mysteeri"
         ]
       ]
-    ]
+    ],
+    "groups": {
+      "kahvi-churrot": [
+        2,
+        2
+      ],
+      "liikunta-reaktion": [
+        1,
+        10,
+        "tickets"
+      ],
+      "liikunta-viikinpadel": [
+        4,
+        4
+      ],
+      "kauneus-senvana": [
+        1,
+        1
+      ],
+      "pelaaminen-minicurling": [
+        2,
+        8
+      ],
+      "pelaaminen-tilan-mysteeri": [
+        1,
+        4
+      ],
+      "liikunta-keilarata": [
+        1,
+        5,
+        "shoes"
+      ],
+      "ruoka-aeronamnam": [
+        2,
+        2
+      ],
+      "liikunta-surffi": [
+        2,
+        10
+      ],
+      "pelaaminen-varikuula": [
+        6,
+        6
+      ],
+      "kahvi-luoto": [
+        2,
+        2
+      ],
+      "ruoka-illallinen": [
+        2,
+        2
+      ],
+      "kauneus-rovaniemi": [
+        1,
+        1
+      ],
+      "liikunta-tanssipari": [
+        2,
+        2
+      ],
+      "liikunta-verkot": [
+        2,
+        2
+      ],
+      "pelaaminen-laser": [
+        2,
+        2
+      ],
+      "pelaaminen-nerf": [
+        10,
+        10
+      ],
+      "elamykset-2": [
+        2,
+        2
+      ],
+      "retkeily-jousi": [
+        2,
+        2
+      ],
+      "retkeily-norpat": [
+        2,
+        2
+      ],
+      "pelaaminen-jarvenpaa": [
+        4,
+        6
+      ]
+    }
   },
   "lahja-alle-50-euroa": {
     "question": "Paljonko lahja saa maksaa?",
@@ -432,6 +566,54 @@
           "askartelu-paintparty",
           "koti-juustolauta",
           "ruoka-kastehelmi"
+        ]
+      ]
+    ]
+  },
+  "lahja-urheilijalle": {
+    "question": "Mihin hän lähtisi mukaan?",
+    "topics": [
+      [
+        "Pallopelit",
+        "Onko helpompi saada koolle nelikko vai löytää vapaa pingispöytä?",
+        [
+          "liikunta-viikinpadel",
+          "liikunta-lisa-3",
+          "liikunta-siirrettava-frisbeekori"
+        ]
+      ],
+      [
+        "Lenkille",
+        "Varmista ennen ostoa, mitä lenkkivarusteita hän jo käyttää.",
+        [
+          "juoksuvyo",
+          "liikunta-reittijuliste",
+          "liikunta-6"
+        ]
+      ],
+      [
+        "Uusi laji",
+        "Tarkista paikkakunta ja sopiva aika ennen varausta.",
+        [
+          "pelaaminen-trackman",
+          "liikunta-luhtajoki",
+          "retkeily-jousi"
+        ]
+      ],
+      [
+        "Treeni kotona",
+        "Pihalle heittopaikka tai sisälle tilaa luistelupotkuille.",
+        [
+          "liikunta-siirrettava-frisbeekori",
+          "liikunta-lisa-5"
+        ]
+      ],
+      [
+        "Lepopäivä",
+        "Hierontaan Helsinkiin tai kylpylään Naantaliin.",
+        [
+          "urheiluhieronta",
+          "elamykset-lisa-2"
         ]
       ]
     ]

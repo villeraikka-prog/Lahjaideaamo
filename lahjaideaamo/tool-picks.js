@@ -22,8 +22,9 @@
   const output = document.querySelector('#split-output');
   if (output) {
     const total = document.querySelector('#total-price');
-    new MutationObserver(() => show(output.textContent ? Math.round(Number(total.value.replace(/\s/g,'').replace(',','.')) * 100) : 0))
-      .observe(output,{childList:true});
+    const update = () => show(output.textContent ? Math.round(Number(total.value.replace(/\s/g,'').replace(',','.')) * 100) : 0);
+    new MutationObserver(update).observe(output,{childList:true});
+    update();
   }
   const end = document.querySelector('#draw-end');
   if (end) {

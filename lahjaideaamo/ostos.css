@@ -89,6 +89,7 @@
   padding: clamp(16px, 2vw, 24px);
   border-radius: 16px;
 }
+.hobby-limits { display:grid; gap:12px; min-width:0; }
 .hobby-picker fieldset { padding: 0; border: 0; min-width: 0; margin: 0; }
 .hobby-picker legend, .hobby-price { padding: 0; font: 730 1rem/1.4 var(--sans); }
 .hobby-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -134,6 +135,9 @@
   .hobby-options span { padding-inline: 11px; }
   .hobby-price { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .hobby-price select { width: auto; margin: 0; }
+  .hobby-limits { grid-template-columns: repeat(auto-fit,minmax(min(100%, 8.5rem),1fr)); }
+  .hobby-limits .hobby-price { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+  .hobby-limits select { width:100%; min-width:0; }
   .hobby-summary { align-items: start; flex-direction: column; gap: 2px; }
 }
 @media (max-width: 720px) {

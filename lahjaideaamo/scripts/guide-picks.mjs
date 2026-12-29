@@ -73,6 +73,7 @@ function catalogPick(key, overrides = {}) {
     text: offer.textOverride,
     image: offer.image?.startsWith('/') ? offer.image.slice(1) : offer.image,
     imageAlt: offer.imageAlt,
+    illustration: offer.imageCaption === 'Kuvituskuva',
     href: offer.guideHref || offer.url,
     label: offer.label,
     price,
@@ -134,7 +135,7 @@ export function resolveGuidePick(slug, reference) {
     pick.href += '&clickref=kuvalahjat-omakuva';
   }
   if (key === 'musiikki-kiertue-15' && Object.hasOwn(shirtLinks, slug)) pick.href = shirtLinks[slug];
-  if (['kahvi-piirrosmuki','koti-fuzzy'].includes(key) && new URL(pick.href).hostname === 'addrevenue.io') {
+  if (['kahvi-piirrosmuki','koti-fuzzy','liikunta-reittijuliste'].includes(key) && new URL(pick.href).hostname === 'addrevenue.io') {
     const ref = 'clickref=' + slug + '-' + key;
     pick.href = pick.href.includes('&clickref=') ? pick.href.replace(/&clickref=[^&]*/, '&' + ref) : pick.href + '&' + ref;
   }
@@ -180,6 +181,11 @@ function hobbySelection(slug, picks) {
     ? [...topics, ['Kaikki paikkakunnat', 'Elämykset edullisimmasta kalleimpaan.', [...options.keys()]]]
     : topics;
   const limits = experiences ? [15, 20, 30, 50, 100, 150, 210] : [20, 30, 50, 100];
+  const groupControl = experiences
+    ? '<div class="hobby-limits"><label class="hobby-price">Osallistujia<select name="party">' +
+      '<option value="">Ei rajaa</option>' + Array.from({length:10}, (_, i) =>
+        '<option value="' + (i+1) + '">' + (i+1) + '</option>').join('') + '</select></label>'
+    : '';
   const controls = '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>' +
     (slug === 'lahja-pelaajalle' ? '<p>Ostatko peliä tai lahjakorttia? <a href="#alustat">Tarkista ensin laite ja pelitili</a>.</p>' : '') +
     '<form class="hobby-picker" hidden' + (budget ? ' data-budget' : '') + (experiences ? ' data-show-matches' : '') + '>' +
@@ -187,16 +193,21 @@ function hobbySelection(slug, picks) {
     '<div class="hobby-options">' + choices.map(([label, hint, keys], i) =>
       '<label><input type="radio" name="topic" value="' + i + '" data-hint="' + escape(hint) +
       '" data-keys="' + keys.join(' ') + '"><span>' + escape(label) + '</span></label>').join('') +
-    '</div></fieldset><label class="hobby-price">Enimmäishinta<select name="limit">' +
+    '</div></fieldset>' + groupControl + '<label class="hobby-price">' + (experiences ? 'Budjetti yhteensä' : 'Enimmäishinta') + '<select name="limit">' +
     '<option value="">Ei rajaa</option>' + limits.map(n => '<option value="' + n + '">' + n + ' €</option>').join('') +
-    '</select></label><div class="hobby-summary"><output aria-live="polite"></output>' +
+    '</select></label>' + (experiences ? '</div>' : '') + '<div class="hobby-summary"><output aria-live="polite"></output>' +
     '<button type="reset" disabled>Tyhjennä valinnat</button></div></form>' +
     '<script defer src="/hobby-picker.js"></script>';
   const items = [...options.values()].map((item, index) => {
     const cents = parsePrice(item.price);
     if (!cents || !item.priceDate) throw Error('Missing hobby price: ' + item.key);
     const filter = ' data-cents="' + cents + '"' + (index < picks.length ? ' data-default' : ' hidden');
-    return {...item, filter};
+    if (!experiences) return {...item, filter};
+    const [min, max, rate = 'group'] = hobbies[slug].groups[item.key] ?? [];
+    if (!min || min > max || !max || max > 10 || !['group','tickets','shoes'].includes(rate)) {
+      throw Error('Missing or invalid group size: ' + item.key);
+    }
+    return {...item, filter: filter + ' data-min="' + min + '" data-max="' + max + '" data-rate="' + rate + '"'};
   });
   return {controls, items};
 }

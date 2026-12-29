@@ -556,14 +556,20 @@ test('gift calculator divides cents exactly, clears stale shares and validates i
   const separate = get('#separate-share');
   const fixed = get('#fixed-share');
   form.elements = {total: get('#total-price'), people: get('#group-size'), fixed};
+  form.requestSubmit = () => form.submit({preventDefault() {}});
+  const actions = [];
   vm.runInNewContext(readFileSync(new URL('../yhteislahjalaskuri/laskuri.js', import.meta.url), 'utf8'),
-    {document: {querySelector: get}});
+    {document: {querySelector: get}, URLSearchParams, location:{search:'?summa=99&maksajia=5'},
+      window:{LahjaEvents:{track:name => actions.push(name)}}});
   const result = () => get('#split-output').textContent.replace(/\s/g, ' ');
   const submit = () => form.submit({preventDefault() {}});
+  assert.equal(result(), '19,80 € henkilöltä. Yhteensä 99,00 €.');
+  assert.deepEqual(actions, []);
   assert.ok(fixed.disabled && get('#fixed-fields').hidden);
   form.elements.total.value = '100';
   form.elements.people.value = '3';
   submit();
+  assert.deepEqual(actions, ['split_result']);
   assert.equal(result(), '2 × 33,33 € ja 1 × 33,34 €. Yhteensä 100,00 €.');
   separate.checked = true;
   separate.change();
