@@ -43,9 +43,9 @@ test('guide and article copy omits shipping charges from gift advice', () => {
 // Exact CPA URLs issued for these placements. Never accept arbitrary tracker hosts.
 const guideProducts = {
   'lahja-pelaajalle/index.html': [
-    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fplaystation-store-lahjakortti-20%2F26100&s=opas-pelaaja&model=CPA',
-    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fxbox-lahjakortti-10-eur%2F72622&s=opas-pelaaja&model=CPA',
-    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fnintendo-eshop-kortti-15%2F50811&s=opas-pelaaja&model=CPA'
+    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fplaystation-store-lahjakortti-20%2F26100&s=opas-pelaaja-ps&model=CPA',
+    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fxbox-lahjakortti-10-eur%2F72622&s=opas-pelaaja-xbox&model=CPA',
+    'https://tatrck.com/h/0Hu30_ch0eZN?url=https%3A%2F%2Fstartselect.com%2Ffi-fi%2Fnintendo-eshop-kortti-15%2F50811&s=opas-pelaaja-eshop&model=CPA'
   ],
   'lahja-neulojalle/index.html': [
     'https://tatrck.com/h/0Hu30_ch0gIC?url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840&s=opas-neuloja&model=CPA'
@@ -180,6 +180,8 @@ test('Takeads guide links retain the issued destination and the approved site or
     if (file === 'sahkoinen-lahjakortti/index.html') continue; // Rendered at build time and checked in affiliate.test.mjs.
     assert.ok(pages.find(page => page.file === file).nodes.some(node => node.name === 'a' && node.attribs.href === href), file);
   }
+  const subIds = Object.values(guideProducts).flat().map(url => new URL(url).searchParams.get('s'));
+  assert.ok(subIds.every(Boolean) && new Set(subIds).size === subIds.length, 'Takeads needs a distinct subId per guide product');
   for (const [file, urls] of Object.entries(guideProducts)) {
     const page = pages.find(page => page.file === file);
     for (const url of urls) assert.ok(page.nodes.some(node => node.name === 'a' && node.attribs?.href === url), file);
