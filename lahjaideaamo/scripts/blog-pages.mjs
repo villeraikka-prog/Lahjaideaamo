@@ -177,6 +177,10 @@ const nextSteps = new Map([
     ['/blog/50-v-kortti/#mita-50-vuotiskorttiin-kirjoitetaan', 'Muotoile henkilökohtainen onnittelu'],
     ['/blog/onnittelut-80-vuotiaalle-naiselle/#onnittelut-juhlapuheessa', 'Sano onnittelut lyhyessä puheessa']
   ]],
+  ['avaa-kun-kirjeet-ystavalle', [
+    ['/ystavanpaivakortti/', 'Tee kuoreen sopiva ystävänpäiväkortti'],
+    ['/lahjakortin-teksti/', 'Löydä sanat yhteiselle lahjalle']
+  ]],
   ['koti-ilta-lahjaksi', [
     ['/lahja-kahdelle/', 'Lisää lahjaideoita kahdelle'],
     ['/tulostettava-lahjakortti/?pohja=kahdelle#voucher-editor', 'Tee kutsu kahdelle']

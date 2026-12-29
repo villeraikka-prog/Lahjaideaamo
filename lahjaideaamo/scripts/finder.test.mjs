@@ -23,6 +23,7 @@ const stageThreeIds = new Set(['korut-lisa-6', 'kauneus-varit', 'koti-lisa-4', '
 const curationBatchOneIds = new Set(['yleinen-2-7', 'lautapelit-lisa-1', 'kauneus-4', 'korut-4']);
 const curationBatchTwoIds = new Set(['lautapelit-lisa-4', 'musiikki-4']);
 const curationBatchThreeIds = new Set(['retkeily-2', 'retkeily-3', 'koti-1', 'puutarha-2', 'liikunta-2', 'lemmikit-4']);
+const reviewedDec29 = new Set(["kahvi-kaakaotikut","kahvi-luoto","elamykset-2","lautapelit-1","kirjat-pakohuonekirja","pelaaminen-iq","askartelu-glow-kristallit","lautapelit-pelipoyta","pelaaminen-lisa-5","kirjat-kuvamerkki","pelaaminen-laser","elamykset-virtuaalilento","askartelu-1","kahvi-paahtimot","askartelu-mustekala","pelaaminen-snes-muki","kirjat-lisa-5","korut-perhoskaulakoru","pelaaminen-3","liikunta-lisa-3","pelaaminen-yoshi-pehmo","pelaaminen-minecraft-vihko","kauneus-kasvomaalaus","kauneus-kampaus","pelaaminen-premium-1","pelaaminen-1","kauneus-lisa-1","kauneus-maskipaja","liikunta-lisa-5","liikunta-siirrettava-frisbeekori","musiikki-0","kahvi-sahkoinen-kahvikortti","musiikki-5","korut-0","musiikki-3","askartelu-premium-2","elamykset-4","pelaaminen-anime-hahmo"]);
 const decemberRefresh = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","kalastus-lisa-4","puutarha-lisa-0","yleinen-2-4","yleinen-2-2","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const newCurations = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const curationIds = new Set([...curationBatchOneIds, ...curationBatchTwoIds, ...curationBatchThreeIds, ...newCurations]);
@@ -68,10 +69,14 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
     const pools = ideaPools({interest, budget, recipient});
     rows.push([interest, budget, recipient, pools.targeted.map(idea => idea.id), pools.other.map(idea => idea.id)]);
   }
+  for (const id of ['koti-0', 'musiikki-lisa-3', 'kauneus-depend-crystal-nail-art']) {
+    assert.equal(ideasById.get(id).unavailableSince, '29.12.2026');
+    assert.ok(rows.every(row => !row[3].includes(id) && !row[4].includes(id)));
+  }
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    '3421582da97334bfb7fa980699394335ca34dc39d1076fc706e5c40481e6e608');
+    'c316700fdd03d1690b026dc69f913e368bdbe978e9f27473636a77beb265a3de');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -587,7 +592,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '53196e4900623f8eb992055f78656f9ed57b61f27981afe52a426d9b040318fc', 'Reviewed historical enrichment records changed');
+    'e6ef4c154c32b68e82d3fbd834f58cf4b625e9369fd8518d29aa57b70ac32071', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -649,7 +654,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '66d02e233a69b7fef9d667e19f7a6618805642e8f7d728e2d9615e822d93e6e9', 'Reviewed enrichment records changed');
+    '29bced028e04af9151b49159f115bed30fbb98daeb4f3a40dcb89cb5ea8c9ee4', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1071,7 +1076,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'a39ce5e0a1c8add62d33ee8bc566c47d938bc6487272d3860b6f506ec1b9485a', 'Reviewed established enrichment records changed');
+    '6606a708a042685c5a79b94bc3fc44d3386ecf1555c1244080cb3641f8cf4b2d', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1112,7 +1117,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
     assert.ok(idea.title && idea.text && idea.note, id);
     assert.ok(offer.sourceUrl?.startsWith('https://'), id);
     assert.ok(idea.image && (idea.image.startsWith('/') ? existsSync(new URL('..' + idea.image, import.meta.url)) : new URL(idea.image).protocol === 'https:'), 'Missing verified local image: ' + id);
-    assert.equal(idea.quote.checked, id === 'elamykset-lisa-2' ? '16.12.2026' : curationBatchThreeIds.has(id) || decemberRefresh.has(id) ? '15.12.2026' : '9.12.2026', id);
+    assert.equal(idea.quote.checked, reviewedDec29.has(id) ? '29.12.2026' : id === 'elamykset-lisa-2' ? '16.12.2026' : curationBatchThreeIds.has(id) || decemberRefresh.has(id) ? '15.12.2026' : '9.12.2026', id);
     assert.ok(['exact', 'service'].includes(offer.matchType), 'A replacement must name the purchasable gift: ' + id);
   }
 });

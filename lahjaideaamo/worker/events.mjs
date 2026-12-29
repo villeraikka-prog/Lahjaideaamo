@@ -3,10 +3,14 @@ import {eventIdeaIds, eventCardTexts, eventShopPages} from './event-catalog.mjs'
 const giftPages = new Set(eventShopPages);
 const choicePage = '/valitse-yksi-kolmesta/';
 const voucherPage = '/tulostettava-lahjakortti/';
-const pages = new Set([...giftPages, voucherPage, choicePage, ...Object.values(eventCardTexts)]);
+const studioPages = {
+  '/ystavanpaivakortti/': ['tool_start','card_png','card_pdf','card_send'],
+  '/lahjakortin-teksti/': ['tool_start','text_copy','text_transfer']
+};
+const pages = new Set([...Object.keys(studioPages), ...giftPages, voucherPage, choicePage, ...Object.values(eventCardTexts)]);
 const guideSlugs = new Set([...giftPages].filter(page => page !== '/').map(page => page.slice(1, -1)));
 const ideas = new Set(eventIdeaIds);
-const names = new Set(['page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+const names = new Set([...Object.values(studioPages).flat(), 'page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
   'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
   'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason',
@@ -33,6 +37,11 @@ export function validEvent(event) {
       Object.keys(event).some(key => !fields.has(key)) || event.version !== 1 ||
       !names.has(event.name) || !pages.has(event.page)) return false;
   if ('viewport' in event && !['compact', 'wide'].includes(event.viewport)) return false;
+  if (Object.hasOwn(studioPages,event.page)) {
+    return (event.name === 'page_view' || studioPages[event.page].includes(event.name)) &&
+      Object.keys(event).every(k => ['version','name','page','viewport'].includes(k));
+  }
+  if (Object.values(studioPages).flat().includes(event.name)) return false;
   if (event.name === 'page_view' || event.name === 'compare_open') {
     const tool = [choicePage, voucherPage].includes(event.page);
     return (tool || (event.name === 'page_view' && giftPages.has(event.page))) &&

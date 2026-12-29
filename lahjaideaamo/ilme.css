@@ -783,3 +783,21 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .home-shelf-caption .shelf-shop {font-size:12px;}
   .home-shelf-caption h3 {line-height:1.24;}
 }
+
+[data-valentine][hidden], .teen-guide .age-reading[hidden], .delivery-options[hidden] { display: none !important; }
+.february-links, .delivery-options {
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0;
+}
+.february-links a, .delivery-options button {
+  display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; cursor:pointer;
+  border-radius:22px; border:1px solid #c6ccdf; color:#273271; background:#fff;
+  text-decoration:none; font:680 .92rem/1.35 var(--sans);
+}
+.february-links a {background:#fff1f4;border-color:#ecd0d7;color:#823a58}
+.delivery-options button:hover, .february-links a:hover {background:#edf0ff;color:#2d3692}
+.delivery-options button[aria-pressed=true] {color:white; background:#4247cc; border-color:#4247cc}
+.teen-actions [data-age-article] {font-size:.92rem; padding:8px 0}
+@media (max-width:640px) {
+  .teen-guide .guide-edition-hero > img {display:none}
+  .teen-guide .guide-edition-hero {display:block}
+}

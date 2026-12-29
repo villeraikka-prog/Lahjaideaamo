@@ -1,4 +1,5 @@
 {
+  "lahja-12-vuotiaalle": ["tuote-askartelu-mustekala.webp","c:askartelu-mustekala","c:pelaaminen-laser","c:lautapelit-1"],
   "elamyslahjat": ["tuote-kahvi-luoto.webp","c:ruoka-aeronamnam","c:liikunta-reaktion","c:pelaaminen-talonmies"],
   "lahja-leipojalle": ["kortti-keittio.webp","c:ruoka-muumitalo","c:ruoka-nimiesiliina","c:ruoka-kastehelmi"],
   "kosmetiikkalahjat": ["tuote-kauneus-iltakylpy.webp","c:kauneus-banila","c:kauneus-baiobay","c:kauneus-iltakylpy"],
@@ -67,7 +68,7 @@
   "merkkipaivalahja": ["artikkeli-syntymapaiva-720.webp","x:koti-lisa-4","t:korpikello","c:ruoka-kastehelmi"],
   "lahja-miehelle": ["kortti-kalavesi.webp","c:musiikki-4","x:yleinen-2-4"],
   "lahja-naiselle": ["kortti-riipus.webp","c:askartelu-paintparty","c:kauneus-luomivaripuikot"],
-  "lahja-alle-20-euroa": ["kortti-suklaa.webp","c:lautapelit-2","c:koti-muurla-emalimuki","c:kauneus-depend-crystal-nail-art"],
+  "lahja-alle-20-euroa": ["kortti-suklaa.webp","c:kirjat-kuvamerkki","c:kahvi-kaakaotikut","c:askartelu-glow-kristallit"],
   "lahja-alle-50-euroa": ["kortti-paketti.webp","c:koti-7","c:lautapelit-pelipoyta","c:askartelu-paintparty"],
   "lahja-kahdelle": ["retkikahvit.webp","c:elamykset-2","t:fondue","c:lautapelit-vaajasalo"],
   "30-vuotislahja": ["artikkeli-syntymapaiva-720.webp","c:elamykset-lisa-0","t:retkihuopa","c:pelaaminen-kaivos"],
@@ -79,8 +80,8 @@
   "joululahja-tyokaverille": ["kortti-paketti.webp","x:kahvi-lisa-1","c:kahvi-lisa-0"],
   "joululahja-appivanhemmille": ["artikkeli-joulupaketit-720.webp","t:kotipuutarha","x:ruoka-lisa-6","c:liikunta-molkky"],
   "joululahja-kummilapselle": ["sininen-hetki-lahja-pieni.webp","c:koti-felix","c:retkeily-lasten-retkiopas","t:astro"],
-  "lahja-teinipojalle": ["kortti-ohjain.webp","c:pelaaminen-anime-hahmo","c:koti-0","x:elamykset-4"],
-  "lahja-teinitytolle": ["kortti-riipus.webp","c:kauneus-depend-crystal-nail-art","x:korut-perhoskaulakoru","t:hevoshullu"],
+  "lahja-teinipojalle": ["kortti-ohjain.webp","c:pelaaminen-anime-hahmo","c:musiikki-5","x:elamykset-4"],
+  "lahja-teinitytolle": ["kortti-riipus.webp","c:kauneus-kasvomaalaus","x:korut-perhoskaulakoru","t:hevoshullu"],
   "kukat-lahjaksi": ["opas-kukat-lahjaksi.webp","x:floristin-kimppu","x:kukkalahetys-valikoima","c:puutarha-bloom"],
   "herkkulahja-jouluksi": ["kortti-suklaa.webp","c:yleinen-1-7","c:ruoka-3","c:kahvi-kaakaotikut"],
   "kosmetiikkajoulukalenterit": ["kalenteri-ecooking.webp","x:ecooking-kalenteri","x:nivea-men-kalenteri"]

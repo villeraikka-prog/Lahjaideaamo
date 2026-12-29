@@ -9,15 +9,19 @@
   if (shop === page && !giftPages.includes(page)) giftPages.push(page);
   const choicePage = '/valitse-yksi-kolmesta/';
   const articlePages = (window.LahjaCardTexts?.entries || []).map(entry => '/blog/' + entry.article + '/');
+  const studioPages = {
+  '/ystavanpaivakortti/': ['tool_start','card_png','card_pdf','card_send'],
+  '/lahjakortin-teksti/': ['tool_start','text_copy','text_transfer']
+};
   const voucherPage = '/tulostettava-lahjakortti/';
-  if (![...giftPages, voucherPage, choicePage, ...articlePages].includes(page) ||
+  if (![...giftPages, ...Object.keys(studioPages), voucherPage, choicePage, ...articlePages].includes(page) ||
       !['lahjaideaamo.fi', 'localhost', '127.0.0.1'].includes(location.hostname) ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
   const sourceGuide = new URLSearchParams(location.search).get('opas');
   const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
-  const events = new Set(['page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+  const events = new Set([...Object.values(studioPages).flat(), 'page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
     'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
   const cardEvents = new Set(['card_text_copy', 'card_text_open']);
   let finder = {};
@@ -30,8 +34,10 @@
     if (!events.has(name) || sent >= 120) return;
     const event = {version: 1, name, page};
     if (typeof window.matchMedia === 'function') event.viewport = window.matchMedia('(max-width: 760px)').matches ? 'compact' : 'wide';
-    if (name === 'page_view') {
-      if (shop !== page && ![voucherPage, choicePage].includes(page)) return;
+    if (studioPages[page]?.includes(name)) {
+      // Only a fixed action and the layout class travel with studio events.
+    } else if (name === 'page_view') {
+      if (shop !== page && !studioPages[page] && ![voucherPage, choicePage].includes(page)) return;
     } else if (name === 'compare_open') {
       if (![voucherPage, choicePage].includes(page)) return;
     } else if (name === 'voucher_preview') {
@@ -166,7 +172,7 @@
   }, {capture: true});
 
   document.addEventListener('click', event => {
-    const ageLink = event.target.closest?.('.guide-ages a');
+    const ageLink = event.target.closest?.('.guide-ages a, .age-rail a');
     if (ageLink && page === '/lahja-teinille/') {
       const match = ageLink.getAttribute('href')?.match(/^#(1[3-7])(?:-vuotiaalle)?$/);
       if (match) track('teen_age', {surface:'guide', placement:'teen-' + match[1]});
@@ -192,7 +198,7 @@
     }
   }
 
-  if (document.currentScript && (shop === page || [voucherPage, choicePage].includes(page))) {
+  if (document.currentScript && (shop === page || studioPages[page] || [voucherPage, choicePage].includes(page))) {
     // Defer counting a pre-rendered page until it is visible.
     const count = () => {
       if (document.visibilityState !== 'visible') return;

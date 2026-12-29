@@ -7,7 +7,7 @@ const options = [
   [shirt, 'teini ystava puoliso vanhempi', 'musiikki', 'tavara', 'tanaan itselle tulosta', 'Sähköpostiin tai tulostettavaksi', 'Suunnitelkaa oma kiertuepaita ja painattakaa selkään yhteiset keikkapaikat. Lahjakortti käy viisi vuotta ostopäivästä. Sillä voi maksaa myös osan tilauksesta.', 'Katso kortti · Spreadshirt'],
   ['antikvaari', 'teini ystava vanhempi puoliso', 'kirjat', 'tavara', 'tanaan itselle saajalle', 'Heti maksun jälkeen sinulle tai saajalle', 'Kortti on voimassa vuoden. Jos etsit tiettyä kirjaa, tarkista ensin, että sen myyjä hyväksyy lahjakortin.', 'Katso kortti · Antikvaari'],
   ['kahvi-sahkoinen-kahvikortti', 'ystava vanhempi puoliso', 'kahvi', 'tavara', '', 'Sähköinen · tarkista toimitusaika', 'Kahvin ystävä saa valita paahdon itse. Kortti käy puoli vuotta myös myymälöissä. Tarkista kassalla, kenen sähköpostiin kortti tulee.', 'Katso kortti · KahviKaveri'],
-  ['scandic-lahjakortti', 'pari vanhempi puoliso ystava', 'matka', 'elamys', 'itselle saajalle tulosta', 'PDF sinulle tai saajalle', 'Yö kahdelle aamiaisineen Suomessa alkaen 99 €. Majoitu 12 kuukauden kuluessa. Jos haluat antaa osan matkabudjetista, valitse arvokortti.', 'Katso kortit · Scandic'],
+  ['scandic-lahjakortti', 'pari vanhempi puoliso ystava', 'matka', 'elamys', 'itselle saajalle tulosta', 'PDF sinulle tai saajalle', 'Anna osuus hotelliyöstä. Jos varaus pitää maksaa jo varatessa, arvokortti ei käy sen maksamiseen.', 'Katso kortit · Scandic'],
   ['naturelle-lahjakortti', 'ystava puoliso vanhempi teini', 'kauneus', 'tavara', 'tanaan itselle', 'Koodi sinulle maksun jälkeen', 'Anna saajan valita ihonhoitotuotteet itse. Koodi on voimassa vuoden, ja koko summa on käytettävä kerralla.', 'Katso kortti · Naturelle'],
   ['elamykset-2', 'teini ystava puoliso pari vanhempi', 'pelit', 'elamys', 'tanaan itselle tulosta', 'eLahja sinulle maksun jälkeen', 'Hohtominigolf Hyvinkäällä. Hintaan kuuluvat välineet ja 15 väylää kahdelle. Kortti käy kolme vuotta. Rata ei ole esteetön.', 'Katso kierros · Elämyslahjat'],
   ['pelaaminen-lisa-5', 'teini ystava puoliso pari', 'pelit', 'elamys', 'tanaan itselle tulosta', 'eLahja sinulle maksun jälkeen', 'Flippereitä Tampereella. Kortti käy kolme vuotta. Valitse kaksi 12 euron lippua samalle yleisövuorolle ja tarkista ikärajat ennen maksua.', 'Katso liput · Elämyslahjat']
@@ -27,6 +27,11 @@ export function comparison(slug, selection) {
   return {...selection, picks, controls: `<div class="compare-start" id="vertaile">
     <h2 id="lahjaehdotukset">Vertaa sähköisiä lahjakortteja</h2>
     <p>Haluatko sujauttaa kortin kuoreen? Valitse toimitustavaksi ”Tulostettava”. Jos lahjan pitää tulla perille tänään, tarkista lähetysaika vielä kassalla.</p>
+    <div class="delivery-options" hidden role="group" aria-label="Toimituksen pikavalinnat">
+      <button type="button" data-deliver="tanaan">Tarvitsen tänään</button>
+      <button type="button" data-deliver="saajalle">Suoraan saajalle</button>
+      <button type="button" data-deliver="tulosta">Tulostan itse</button>
+    </div>
     <form class="gift-filters" aria-label="Rajaa lahjakortteja" hidden>
       <label>Kenelle?
         <select name="saaja"><option value="">Kaikille</option><option value="teini">Teinille</option><option value="ystava">Ystävälle</option><option value="puoliso">Puolisolle</option><option value="pari">Parille</option><option value="vanhempi">Vanhemmalle</option></select>

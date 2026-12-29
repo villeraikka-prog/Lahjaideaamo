@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf7">
+  <title>Lahjakortin teksti – kirjoita oma viesti lahjakorttiin | Lahjaideaamo</title>
+  <meta name="description" content="Mitä kirjoittaa itse tehtyyn lahjakorttiin? Valitse lahja ja viestin sävy. Kopioi ehdotus tai vie se suoraan tulostettavaan lahjakorttipohjaan.">
+  <link rel="canonical" href="https://lahjaideaamo.fi/lahjakortin-teksti/">
+  <meta property="og:url" content="https://lahjaideaamo.fi/lahjakortin-teksti/">
+  <meta property="og:title" content="Lahjakortin teksti – kirjoita oma viesti lahjakorttiin">
+  <meta property="og:description" content="Mitä kirjoittaa itse tehtyyn lahjakorttiin? Valitse lahja ja viestin sävy. Kopioi ehdotus tai vie se suoraan tulostettavaan lahjakorttipohjaan.">
+  <meta property="og:image" content="https://lahjaideaamo.fi/ystavanpaivakortti/kortit.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/korttipaja.css">
+  <script type="module" src="./teksti.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <!-- site-header -->
+  <main class="wrap studio" id="sisalto" tabindex="-1">
+    <h1>Mitä kirjoittaa lahjakorttiin?</h1>
+    <p>Valitse lahja ja sävy. Saat valmiin tekstin, jota voit muokata ennen kuin viet sen korttiin.</p>
+    <div class="studio-layout">
+      <section class="studio-controls" aria-label="Lahjan tiedot">
+        <label for="who">Kenelle?</label>
+        <select id="who"><option>Ystävälle</option><option>Kumppanille</option><option>Vanhemmalle</option><option>Lapselle</option><option>Muulle läheiselle</option></select>
+        <label for="what">Mitä lupaat?</label>
+        <select id="what"><option>Yhteinen illallinen</option><option>Retkipäivä</option><option>Vapaa ilta</option><option>Leffailta</option><option>Aamupala</option><option>Oma lahja</option></select>
+        <label id="other" hidden>Oma lahja<input maxlength="60" placeholder="Esim. kaksi tuntia puutarha-apua"></label>
+        <label for="tone">Sävy</label>
+        <select id="tone"><option>Lämmin</option><option>Hauska</option><option>Selkeä ja lyhyt</option></select>
+        <label for="when">Milloin? <small>(vapaaehtoinen)</small></label>
+        <input id="when" placeholder="Esim. ensi lauantaina klo 15" maxlength="45">
+        <label class="studio-check"><input type="checkbox" id="pay"> Minä maksan kulut</label>
+        <button type="button" id="fresh">Muodosta uusi teksti</button>
+      </section>
+      <section class="studio-sheet" aria-labelledby="ehdotus">
+        <h2 id="ehdotus">Lahjakortin teksti</h2>
+        <label>Lahja<input id="promise" maxlength="64"></label>
+        <label>Viesti<textarea id="message" rows="6" maxlength="240"></textarea></label>
+        <p role="status"></p>
+        <div class="studio-actions"><button type="button" id="copy">Kopioi teksti</button><button type="button" id="open" class="studio-primary">Vie lahjakorttiin</button></div>
+        <small>Voit vielä vaihtaa pohjaa ja lisätä nimet ennen latausta. Viestisi pysyy tässä selaimessa.</small>
+      </section>
+    </div>
+    <noscript>Kirjoitusapu tarvitsee JavaScriptin. Voit myös kopioida mallin alta.</noscript>
+    <div class="studio-info">
+      <section><h2>Itse tehdyn lahjakortin teksti</h2><p>Kerro, mitä olet jo sopinut ja mikä jää saajan päätettäväksi. Jos lupaat lastenhoitoillan, anna pari päivää, joina pääset varmasti.</p>
+        <blockquote>”Tulen lukemaan iltasadun ja hoidan nukutuksen. Miltä kuulostaisi jompikumpi maaliskuun kahdesta ensimmäisestä perjantaista?”</blockquote>
+      </section>
+      <section><h2>Kun lahja on yhteistä aikaa</h2><blockquote>”Kerran kuussa kahville, koko kevään ajan. Ensimmäinen kerta on jo kalenterissa. Minä tuon korvapuustit, sinä saat keittää sen maailman vahvimman kahvin.”</blockquote>
+        <p><a href="/tulostettava-lahjakortti/#voucher-ideas">Katso kaikki 21 valmista lahjakorttitekstiä</a> tai <a href="/sahkoinen-lahjakortti/">vertaa sähköisiä lahjakortteja</a>.</p>
+      </section>
+    </div>
+  </main>
+  <!-- site-footer -->
+</body>
+</html>

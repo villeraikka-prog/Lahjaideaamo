@@ -356,6 +356,22 @@
     }
     updatePreview();
   }
+  if (params.get('siirto') === '1') {
+    try {
+      const transfer = JSON.parse(sessionStorage.getItem('lahja-siirto'));
+      sessionStorage.removeItem('lahja-siirto');
+      if (!transfer || !(transfer.expires > Date.now()) || !templates.has(transfer.template) ||
+          typeof transfer.gift !== 'string' || typeof transfer.message !== 'string' ||
+          transfer.gift.length > 64 || transfer.message.length > 240) throw Error();
+      example.value = '';
+      selectTemplate(transfer.template);
+      gift.value = transfer.gift;
+      message.value = transfer.message;
+      updatePreview();
+      presetStatus.textContent = 'Viesti on kortissa. Lisää halutessasi nimet.';
+    } catch { presetStatus.textContent = 'Viestiä ei löytynyt. Voit palata kirjoitusapuun ja tuoda sen uudelleen.'; }
+    history.replaceState(null, '', location.pathname + '#voucher-editor');
+  }
   editor.hidden = false;
   const outputControls = document.querySelector('.voucher-output-controls');
   if (outputControls) outputControls.hidden = false;

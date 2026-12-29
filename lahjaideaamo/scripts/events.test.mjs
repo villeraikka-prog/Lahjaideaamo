@@ -233,11 +233,14 @@ test('private daily counters group only public commerce dimensions and expire ol
         if (request.method === 'POST') return super.fetch(request);
         this.sql.exec("INSERT INTO totals VALUES ('2001-01-01','/','page_view','','',1)");
         await this.alarm();
+        if (new URL(request.url).pathname === '/qa/layout') {
+          return Response.json(this.sql.exec("SELECT name,viewport,n FROM by_layout ORDER BY name,viewport").toArray());
+        }
         return Response.json(this.sql.exec('SELECT * FROM totals ORDER BY name').toArray());
       }
     }
     export default {fetch(request, env, ctx) {
-      if (new URL(request.url).pathname === '/qa') {
+      if (['/qa','/qa/layout'].includes(new URL(request.url).pathname)) {
         return env.DAILY_COUNTS.get(env.DAILY_COUNTS.idFromName('commerce')).fetch(request);
       }
       return handler.fetch(request, env, ctx);
@@ -266,6 +269,18 @@ test('private daily counters group only public commerce dimensions and expire ol
   assert.equal(rows[1].n, 1);
   assert.equal(rows[2].name, 'page_view');
   assert.equal(rows[2].n, 1);
+  const card = {version:1, page:'/ystavanpaivakortti/', name:'card_pdf', viewport:'compact'};
+  const text = {...card, page:'/lahjakortin-teksti/', name:'text_transfer', viewport:'wide'};
+  for (const payload of [card,text]) {
+    assert.equal(await send({...payload, message:'oma teksti'}),400);
+    assert.equal(await send({...payload, page:'/'}),400);
+    assert.equal(await send(payload),204);
+  }
+  assert.equal(await send({...card, name:'text_transfer'}),400);
+  const layouts = await (await worker.fetch(origin + '/qa/layout')).json();
+  assert.deepEqual(layouts.filter(row => row.name === click.name).map(row => row.viewport), ['compact','wide']);
+  assert.ok(layouts.some(row => row.name === card.name && row.viewport === 'compact' && row.n === 1));
+  assert.ok(layouts.some(row => row.name === text.name && row.viewport === 'wide' && row.n === 1));
 });
 
 test('age shortcuts, picker results and favorites comparisons are limited to the intended surfaces', () => {

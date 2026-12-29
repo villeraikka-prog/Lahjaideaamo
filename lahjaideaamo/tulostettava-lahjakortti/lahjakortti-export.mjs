@@ -11,15 +11,15 @@ function joinBytes(parts) {
   return result;
 }
 
-export function jpegToPdf(jpeg, width = rasterSize.width, height = rasterSize.height) {
+export function jpegToPdf(jpeg, width = rasterSize.width, height = rasterSize.height, fullPage = false) {
   if (!(jpeg instanceof Uint8Array) || jpeg[0] !== 0xff || jpeg[1] !== 0xd8 ||
       !Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
     throw new TypeError('Kortin kuvatiedosto ei valmistunut.');
   }
-  const x = 31 * MM_TO_PT, y = 43.5 * MM_TO_PT;
-  const w = 148 * MM_TO_PT, h = 210 * MM_TO_PT;
+  const x = fullPage ? 0 : 31 * MM_TO_PT, y = fullPage ? 0 : 43.5 * MM_TO_PT;
+  const w = (fullPage ? 210 : 148) * MM_TO_PT, h = (fullPage ? 297 : 210) * MM_TO_PT;
   const marks = [];
-  for (const [cx, cy, dx, dy] of [[x, y, -1, -1], [x + w, y, 1, -1],
+  if (!fullPage) for (const [cx, cy, dx, dy] of [[x, y, -1, -1], [x + w, y, 1, -1],
     [x, y + h, -1, 1], [x + w, y + h, 1, 1]]) {
     marks.push(`${number(cx + dx * 2 * MM_TO_PT)} ${number(cy)} m ${number(cx + dx * 5 * MM_TO_PT)} ${number(cy)} l`);
     marks.push(`${number(cx)} ${number(cy + dy * 2 * MM_TO_PT)} m ${number(cx)} ${number(cy + dy * 5 * MM_TO_PT)} l`);

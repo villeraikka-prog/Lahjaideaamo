@@ -201,7 +201,6 @@ const giftQualityMap = {
   "musiikki-mikrofoni": { score: 4, family: "karaoke-microphone", concept: "home-karaoke-microphone" },
   "musiikki-biisivihko": { score: 4, family: "fan-notebook", concept: "kpop-songwriting-notebook" },
   "musiikki-lisa-0": { score: 5, family: "memory-book", concept: "personal-gig-memory-book" },
-  "musiikki-lisa-3": { score: 4, family: "lego-model", concept: "lego-record-player" },
   "musiikki-lisa-4": { score: 4, family: "singing-lesson", concept: "first-singing-lessons" },
   "musiikki-lisa-6": { score: 5, family: "studio-recording-session", concept: "record-own-song-in-studio" },
   "musiikki-premium-0": { score: 5, family: "concert-trip", concept: "concert-and-hotel-trip" },
@@ -383,7 +382,6 @@ const giftQualityMap = {
   "kauneus-lisa-1": { score: 4, family: "scrunchies", concept: "kauneus-lisa-1" },
   "kauneus-lisa-2": { score: 4, family: "fragrance-discovery-set", concept: "ysl-mini-fragrance-discovery-set" },
   "kauneus-lisa-6": { score: 5, family: "perfume-workshop", concept: "design-own-perfume-for-two" },
-  "kauneus-depend-crystal-nail-art": { score: 4, family: "nail-polish", concept: "design-nail-art-together" },
   "kauneus-malin-goetz-discovery": { score: 5, family: "fragrance-discovery-set", concept: "blind-perfume-tasting-kit" },
 
   // lautapelit
@@ -413,7 +411,6 @@ const giftQualityMap = {
   "lautapelit-lisa-7": { score: 3, family: "board-game-cottage-weekend", concept: "contribution-to-board-game-cottage-weekend" },
 
   // koti
-  "koti-0": { score: 4, family: "lava-lamp", concept: "lava-lamp" },
   "koti-1": { score: 4, family: "candleholder", concept: "koti-1" },
   "koti-2": { score: 3, family: "mug", concept: "generic-mug" },
   "koti-3": { score: 4, family: "mug", concept: "design-mug" },

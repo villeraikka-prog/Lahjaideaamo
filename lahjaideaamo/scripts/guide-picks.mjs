@@ -9,6 +9,10 @@ import {getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
 
 const readJson = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url), 'utf8'));
 const guides = readJson('guide-picks');
+const shirtLinks = {
+  "lahja-teinille": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-teini-paita&model=CPA",
+  "sahkoinen-lahjakortti": "https://tatrck.com/h/0Hu30_ch0QSt?url=https%3A%2F%2Fwww.spreadshirt.fi%2Fsuunnittele%2Flahjat%2Flahjakortteja&s=opas-sahkoinen-paita&model=CPA"
+};
 const descriptions = readJson('guide-descriptions');
 const hobbies = readJson('hobby-picks');
 const extras = readJson('guide-pick-extras');
@@ -21,7 +25,7 @@ const partnerImageHosts = new Set(['cdn.coolstuff.com', 'cdn.shopify.com', 'imag
   'plytix-files.com', 'www.nordicnest.fi', 'www.proshop.fi', 'younameit.fi']);
 const validKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const excludedSlugs = new Set(['lahjaoppaat', 'tarjoukset', 'tietoa', 'tietosuoja',
-  'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
+  'lahjakortin-teksti', 'ystavanpaivakortti', 'tulostettava-lahjakortti', 'valitse-yksi-kolmesta', 'yhteislahjalaskuri', 'secret-santa-arvonta']);
 
 export function checkGuideCoverage(slugs) {
   const missing = slugs.filter(slug => !excludedSlugs.has(slug) && !Object.hasOwn(guides, slug));
@@ -129,6 +133,7 @@ export function resolveGuidePick(slug, reference) {
   if (slug === 'kuvalahjat' && key === 'askartelu-omakuva' && new URL(pick.href).hostname === 'addrevenue.io') {
     pick.href += '&clickref=kuvalahjat-omakuva';
   }
+  if (key === 'musiikki-kiertue-15' && Object.hasOwn(shirtLinks, slug)) pick.href = shirtLinks[slug];
   const url = new URL(pick.href);
   if (url.protocol !== 'https:' || !url.search) throw new Error('Invalid sponsored destination: ' + reference);
   const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
@@ -149,7 +154,15 @@ export function guideSelection(slug) {
 
 // Reuse existing product records, including their original price evidence and images.
 function hobbySelection(slug, picks) {
-  const {question, topics} = hobbies[slug];
+  const budget = slug === 'lahja-alle-20-euroa';
+  const {question, topics} = budget ? {
+    question: 'Paljonko lahja saa maksaa?',
+    topics: [
+      ['Alle 10 €', 'Kympistä jää vielä vähän yli.', ['kirjat-kuvamerkki','kirjat-pakohuonekirja','pelaaminen-snes-muki']],
+      ['Alle 15 €', 'Nämä maksavat kympistä vajaaseen viiteentoista euroon.', ['kahvi-kaakaotikut','lautapelit-1','pelaaminen-iq']],
+      ['Alle 20 €', 'Näistä jää rahaa vielä korttiinkin.', ['askartelu-glow-kristallit','pelaaminen-3','kauneus-maskipaja']]
+    ]
+  } : hobbies[slug];
   const options = new Map(picks.map(item => [item.key, item]));
   for (const [, , keys] of topics) {
     for (const key of keys) {
@@ -164,7 +177,8 @@ function hobbySelection(slug, picks) {
     : topics;
   const limits = experiences ? [15, 20, 30, 50, 100, 150, 210] : [20, 30, 50, 100];
   const controls = '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>' +
-    '<form class="hobby-picker" hidden' + (experiences ? ' data-show-matches' : '') + '>' +
+    (slug === 'lahja-pelaajalle' ? '<p>Ostatko peliä tai lahjakorttia? <a href="#alustat">Tarkista ensin laite ja pelitili</a>.</p>' : '') +
+    '<form class="hobby-picker" hidden' + (budget ? ' data-budget' : '') + (experiences ? ' data-show-matches' : '') + '>' +
     '<fieldset><legend>' + escape(question) + '</legend>' +
     '<div class="hobby-options">' + choices.map(([label, hint, keys], i) =>
       '<label><input type="radio" name="topic" value="' + i + '" data-hint="' + escape(hint) +
@@ -257,7 +271,7 @@ function withoutRepeatedCards(html, picks) {
 
 export function applyGuideSelection(html, slug, {cover, picks, controls}) {
   const picker = slug === 'lahja-teinille' ? teenSelection(slug, picks, resolveGuidePick, parsePrice)
-    : Object.hasOwn(hobbies, slug) ? hobbySelection(slug, picks) : null;
+    : Object.hasOwn(hobbies, slug) || slug === 'lahja-alle-20-euroa' ? hobbySelection(slug, picks) : null;
   html = withoutRepeatedCards(html, picks);
   const hero = /<header\b[^>]*class="[^"]*\bguide-hero\b[^"]*"[^>]*>([\s\S]*?)<\/header>/;
   const intro = html.match(/<meta name="description" content="([^"]+)">/)?.[1];

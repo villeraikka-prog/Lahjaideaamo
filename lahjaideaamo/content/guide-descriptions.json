@@ -1,4 +1,9 @@
 {
+  "lahja-12-vuotiaalle": {
+    "askartelu-mustekala": "Kokoa mustekala ja katso, miten sen lonkerot liikkuvat. Ota rakenteluiltaan mukaan aikuinen, jos pienet osat tuottavat päänvaivaa.",
+    "pelaaminen-laser": "Kaksi paikkaa Keravan lasersotaan. Kutsu paras kaveri mukaan ja sovi kyyti jo ennen kuin annat lahjan.",
+    "lautapelit-1": "Kolmen suora kahdelle. Ison nappulan alle voi piilottaa vastustajan nappulan juuri, kun hän luulee voittaneensa."
+  },
   "elamyslahjat": {
     "ruoka-aeronamnam": "Kaksi vapaavalintaista pasta-annosta Aeronautica Arenalla. Hintaan kuuluvat molemmat annokset. Kortti käy kolme kuukautta ravintolan aukioloaikoina.",
     "liikunta-reaktion": "Yhden pelaajan paikka 90 minuutin avoimessa turnauksessa. Lajeihin kuuluu istumajalkapallo. Valitse avoimet pelit. Kortti käy kolme kuukautta.",
@@ -279,6 +284,7 @@
     "vaatteet-farkkupaja": "Yökylään perjantaina ja suoraan treeneihin lauantaina? Laukkuun voi pakata viikonlopun vaihtovaatteet kerralla."
   },
   "lahja-teinipojalle": {
+    "musiikki-5": "Kuka tunnistaa leffan ensimmäisistä sävelistä? Jakautukaa joukkueisiin ja antakaa perheen leffahullulle kerrankin kunnon vastus.",
     "pelaaminen-anime-hahmo": "Demon Slayerin Tanjiro mahtuu mangarivin viereen. Nendoroid-hahmon asentoa voi vaihtaa.",
     "elamykset-4": "Nyt nuori saa kellottaa oman kierroksensa Vantaalla. Mukana opastus ja lainakypärä."
   },

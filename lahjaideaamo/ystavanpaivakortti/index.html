@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf7">
+  <title>Ilmainen ystävänpäiväkortti – lähetä kuva tai tulosta PDF | Lahjaideaamo</title>
+  <meta name="description" content="Tee ystävänpäiväkortti omalla viestillä. Tallenna kuva puhelimeen tai tulosta neljä erilaista korttia A4:lle. Myös väritettävät mallit lapsille.">
+  <link rel="canonical" href="https://lahjaideaamo.fi/ystavanpaivakortti/">
+  <meta property="og:url" content="https://lahjaideaamo.fi/ystavanpaivakortti/">
+  <meta property="og:title" content="Ilmainen ystävänpäiväkortti – lähetä kuva tai tulosta PDF">
+  <meta property="og:description" content="Tee ystävänpäiväkortti omalla viestillä. Tallenna kuva puhelimeen tai tulosta neljä erilaista korttia A4:lle. Myös väritettävät mallit lapsille.">
+  <meta property="og:image" content="https://lahjaideaamo.fi/ystavanpaivakortti/kortit.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/korttipaja.css">
+  <script type="module" src="./kortti.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <!-- site-header -->
+  <main class="wrap studio" id="sisalto" tabindex="-1">
+    <h1>Ystävänpäiväkortti</h1>
+    <p>Kirjoita oma tervehdys tai poimi valmis viesti. Tallenna kortti puhelimeen tai tulosta neljä korttia samalle arkille.</p>
+    <div class="studio-layout">
+      <section class="studio-controls" aria-labelledby="mallit">
+        <h2 id="mallit">Valitse kortti</h2>
+        <div class="studio-models" role="group" aria-labelledby="mallit"></div>
+        <label class="studio-check"><input type="checkbox" id="coloring"> Väritettävä versio</label>
+        <label for="greeting">Tervehdys</label>
+        <select id="greeting"><option value="">Kirjoitan itse</option><option selected>Ystävälle</option><option>Paras kaveri</option><option>Koulukaverille</option><option>Rakkaalle</option><option>Kauas</option><option>Kiitos</option><option>Lyhyt runo</option></select>
+        <textarea id="words" aria-label="Kortin viesti" rows="3" maxlength="125">Hyvää ystävänpäivää!</textarea>
+        <label for="signed">Allekirjoitus <small>(vapaaehtoinen)</small></label>
+        <input id="signed" maxlength="32" placeholder="Esim. Terveisin Elli">
+        <a class="studio-jump" href="#esikatselu">Katso korttia ja lataa</a>
+      </section>
+      <section class="studio-sheet" id="esikatselu" aria-label="Kortin esikatselu">
+        <canvas width="1080" height="1350" aria-label="Ystävänpäiväkortin esikatselu"></canvas>
+        <div class="studio-actions">
+          <button type="button" id="png" class="studio-primary">Tallenna kuva</button>
+          <button type="button" id="send" hidden>Jaa kortti</button>
+          <button type="button" id="pdf">Tulosta 4 korttia (PDF)</button>
+        </div>
+        <label class="studio-check"><input type="checkbox" id="mixed"> Neljä eri kuvitusta samalla viestillä</label>
+        <p role="status"></p>
+        <small>Ilmainen. Kirjoittamasi teksti pysyy selaimessasi.</small>
+      </section>
+    </div>
+    <noscript>Ota JavaScript käyttöön kortin muokkausta varten.</noscript>
+    <div class="studio-info">
+      <section><h2>Ystävänpäiväkortit koko luokalle</h2>
+        <p>Valitse väritettävä malli ja neljä eri kuvitusta. Voit jättää viestin tyhjäksi, jos haluat kirjoittaa tervehdykset käsin. Tulosta PDF A4-paperille todellisessa koossa ja leikkaa merkkien mukaan.</p>
+        <img src="kortit.jpg" alt="Kolme korttimallia, joissa on kahvikupit, sydänkirje ja kirsikat" width="1200" height="630" loading="lazy">
+      </section>
+      <section><h2>Mitä kirjoittaisin ystävälle?</h2>
+        <p>Palauta mieleen yksi aivan tavallinen hetki. ”Tykkään siitä, että lähdet mun kanssa kävelylle, vaikka sanon jo ovella, että tänään en kyllä jaksa jutella.”</p>
+        <p>Haluatko lähettää kortin WhatsAppissa? Valitse Tallenna kuva ja liitä ladattu PNG viestiin. Jos laite tukee suoraa jakoa, voit valita myös Jaa kortti.</p>
+        <p><a href="/blog/avaa-kun-kirjeet-ystavalle/">Kirjoita muutama Avaa kun -kirje</a> tai katso <a href="/ystavanpaivalahja/">pienet ystävänpäivälahjat ja yhteiset menot</a>.</p>
+      </section>
+    </div>
+  </main>
+  <!-- site-footer -->
+</body>
+</html>

@@ -3,7 +3,8 @@
   const quickLinks = document.querySelectorAll('[data-quick-gift]');
   const advent = document.querySelectorAll('[data-advent]');
   const ordinary = document.querySelectorAll('[data-ordinary]');
-  if (quickLinks.length || advent.length) {
+  const valentine = document.querySelectorAll('[data-valentine]');
+  if (quickLinks.length || advent.length || valentine.length) {
     const start = Date.parse('2026-12-16T00:00:00+02:00');
     const end = Date.parse('2026-12-25T00:00:00+02:00');
     let timer;
@@ -16,8 +17,16 @@
       }
       for (const item of advent) item.hidden = !active;
       for (const item of ordinary) item.hidden = active;
+      // In Finland both boundaries are in standard time (UTC+2).
+      const year = new Date(now + 7200000).getUTCFullYear();
+      const until = Date.UTC(year, 1, 15, -2);
+      for (const item of valentine) item.hidden = now >= until;
+      const next = now < until ? until : Date.UTC(year + 1, 0, 1, -2);
       clearTimeout(timer);
-      if (now < end) timer = setTimeout(refreshSeason, Math.min(86400000, (active ? end : start) - now));
+      if (now < end || valentine.length) {
+        const change = now < start ? start : active ? end : next;
+        timer = setTimeout(refreshSeason, Math.min(86400000, change - now));
+      }
     }
     refreshSeason();
     window.addEventListener('pageshow', refreshSeason);

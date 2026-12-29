@@ -9,6 +9,14 @@
   const share = form.querySelector('.compare-share');
   const status = share.querySelector('span');
   const manual = share.querySelector('input');
+  const quick = section.querySelector('.delivery-options');
+  const buttons = section.querySelectorAll('[data-deliver]');
+  for (const button of buttons) button.addEventListener('click', () => {
+    const field = form.elements.toimitus;
+    field.value = field.value === button.dataset.deliver ? '' : button.dataset.deliver;
+    change();
+  });
+  if (quick) quick.hidden = false;
   function restore() {
     const params = new URLSearchParams(location.search);
     for (const field of fields) {
@@ -48,6 +56,7 @@
   function update() {
     manual.hidden = true;
     status.textContent = '';
+    for (const button of buttons) button.setAttribute('aria-pressed', String(form.elements.toimitus.value === button.dataset.deliver));
     let count = 0;
     for (const card of cards) {
       const match = fields.every(({name, value}) => {

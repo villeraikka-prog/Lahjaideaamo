@@ -4,7 +4,7 @@
     "topics": [
       [
         "PC",
-        "Mittaa pöydältä tila hiirelle ja näppäimistölle. Jos mitat jäävät arvoitukseksi, pelilehti on helppo yllätys.",
+        "Kysy, ostaako hän pelinsä Steamista vai toisesta kaupasta. Hiirimattoa varten riittää, että tiedät pöydän mitat.",
         [
           "pelaaminen-1",
           "pelit",
@@ -15,7 +15,7 @@
       ],
       [
         "PlayStation",
-        "Ratti sopii autopelien ystävälle. Tarkista konsolin malli ja pelin rattituki ennen ostoa.",
+        "Tarkista PlayStation-tilin maa ennen lahjakortin ostoa. Rattia varten tarvitset myös konsolin mallin ja pelin nimen.",
         [
           "pelaaminen-3",
           "pelaaminen-premium-1",
@@ -26,7 +26,7 @@
       ],
       [
         "Xbox",
-        "Jos et tiedä Xboxin mallia, valitse ohjainteline tai peliaiheinen lahja, joka ei vaadi asennusta.",
+        "Xbox-lahjakortilla voi ostaa pelejä. Jos hän pyysi lisää peliaikaa, kysy, mikä Game Pass -tilaus hänellä on.",
         [
           "pelaaminen-3",
           "pelaaminen-minecraft-vihko",
@@ -36,17 +36,17 @@
       ],
       [
         "Nintendo",
-        "Tunnistatko lempipelin? Mario-fanille sopii Yoshi ja vanhojen konsolien ystävälle SNES-muki.",
+        "Tarkista Nintendo-tilin maa ja valuutta ennen eShop-kortin ostoa. Yoshi-pehmon kanssa niistä ei tarvitse välittää.",
         [
           "pelaaminen-yoshi-pehmo",
           "pelaaminen-snes-muki",
-          "zelda",
+          "pelaaminen-iq",
           "pelit"
         ]
       ],
       [
         "En tiedä",
-        "Lahjaksi voi antaa peli-illan tai luettavaa ilman tietoa laitteesta tai pelitilistä.",
+        "Pyydä kuva ohjaimesta tai kysy, mitä hän pelaa ja missä. Pelihalli-illan voi sopia ilman salapoliisityötä.",
         [
           "pelaaminen-iq",
           "pelaaminen-lisa-5",

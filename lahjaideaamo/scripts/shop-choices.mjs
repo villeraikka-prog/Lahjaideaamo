@@ -43,7 +43,7 @@ const choices = {
     16: [['musiikki-5', 'Loman peli-iltaan', 'Tiskijukka Leffamusaa', 'Kuka perheessä tunnistaa eniten elokuvasävelmiä? Musiikkipeliä voi pelata kaksin tai jopa kahdeksan hengen porukalla.']],
     17: [
       ['vaatteet-farkkupaja', 'Lomamatkalle', 'Viikonloppulaukku', 'Pakkaa laukkuun itse tehty retkikutsu. Nuori voi päättää kohteen, kun sovitte ensin matkabudjetin.'],
-      ['musiikki-lisa-3', 'Levyhyllyn koristeeksi', 'Rakennettava LEGO-levysoitin', 'Tämä pienoismalli sopii joululoman rakennusprojektiksi. Sillä ei voi soittaa levyjä.']
+      ['musiikki-3', 'Soittajalle', 'Itse koottava ukulele', 'Kootkaa soitin joululomalla ja opetelkaa yhdessä ensimmäinen sointu. Puupintaan voi maalata oman kuvion.']
     ]
   },
   '18-vuotislahja': {

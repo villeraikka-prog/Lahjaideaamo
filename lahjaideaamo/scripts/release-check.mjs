@@ -7,7 +7,7 @@ import quality from '../gift-quality.js';
 const origin = 'https://lahjaideaamo.fi';
 const output = fileURLToPath(new URL('../dist/site/', import.meta.url));
 const favorites = '/valitse-yksi-kolmesta/suosikit.json';
-const protectedPaths = ['/kuvalahjat/', '/lahja-leipojalle/', '/kosmetiikkalahjat/', '/aineeton-lahja/'];
+const protectedPaths = ['/kuvalahjat/', '/lahja-leipojalle/', '/kosmetiikkalahjat/', '/aineeton-lahja/', '/blog/avaa-kun-kirjeet-ystavalle/'];
 const paths = xml => Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => {
   const url = new URL(m[1]);
   if (url.origin !== origin || !/^\/(?:[a-z0-9-]+\/)*$/.test(url.pathname)) throw Error('Invalid public path ' + url);

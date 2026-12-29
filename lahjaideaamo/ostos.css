@@ -172,3 +172,7 @@
 .guide-selection-image img[src="/gift-placeholder-kahvi-keramiikka.jpg"] { scale:1.2; }
 .guide-selection-image img[src="/tuote-tt-aksolotli.webp"] { scale:1.2; }
 .guide-selection-image img[src="/tuote-tt-chocobo.webp"] { scale:1.2; }
+
+.hobby-picker[data-budget] { grid-template-columns: minmax(0,1fr); gap: 12px; }
+.hobby-picker[data-budget] .hobby-price { display:none; }
+.hobby-picker[data-budget] .hobby-options span { min-height:44px; }

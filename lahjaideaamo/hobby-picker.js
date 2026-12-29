@@ -25,9 +25,10 @@
     section.dataset.guidePlacement = active ? 'hobby-picker' : 'quick-picks';
     reset.disabled = !active;
     const count = visible.length === 1 ? 'Yksi ehdotus. ' : visible.length + ' ehdotusta. ';
-    output.textContent = !active ? 'Valitse sopiva vaihtoehto tai rajaa hinnan mukaan.'
+    const budget = form.hasAttribute('data-budget');
+    output.textContent = !active ? (budget ? 'Valitse hintaraja. Hinnat eivät sisällä postikuluja.' : 'Valitse sopiva vaihtoehto tai rajaa hinnan mukaan.')
       : !visible.length ? 'Tähän hintaan ei löytynyt sopivaa lahjaa. Kokeile toista hintarajaa.'
-      : limit.value ? count + 'Enimmäishinta ' + limit.value + ' €. Hinta koskee itse lahjaa.'
+      : limit.value && !topic ? count + 'Enimmäishinta ' + limit.value + ' €. Hinta koskee itse lahjaa.'
       : count + topic.dataset.hint;
     window.LahjaEvents?.observe();
   }

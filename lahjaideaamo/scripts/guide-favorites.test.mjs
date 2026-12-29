@@ -58,6 +58,24 @@ test('enhancement assets are scoped and the home catalogue/store execute before 
   assert.match(favoriteAssets(plain, 'lahja-teinille'), /guide-favorites.css/);
 });
 
+test('price shortcuts show three different gifts strictly within each threshold', () => {
+  const slug='lahja-alle-20-euroa';
+  const nodes=walk(parseDocument(applyGuideSelection(read(slug),slug,guideSelection(slug))));
+  const cards = new Map(nodes.filter(node => node.attribs?.['data-cents']).map(node => [node.attribs['data-guide-selection'], node]));
+  const lists = nodes.filter(node => node.attribs?.['data-keys']).map(node => node.attribs['data-keys'].split(' '));
+  assert.equal(lists.length, 3);
+  assert.equal(new Set(lists.flat()).size, 9);
+  lists.forEach((keys,i) => {
+    assert.equal(keys.length, 3);
+    for (const key of keys) {
+      const card = cards.get(key);
+      const price = Number(card.attribs['data-cents']);
+      assert.ok(price > 0 && price < [1000,1500,2000][i],key);
+      assert.ok(walk(card).some(n => n.name === 'a' && n.attribs.rel === 'sponsored'), key);
+    }
+  });
+});
+
 test('hobby pickers have priced, distinct and purchasable results for every supported topic and budget', () => {
   for (const slug of ['lahja-pelaajalle','lukijalle','lahja-kahvin-ystavalle','lahja-kalastajalle','retkeilijalle','lahja-lautapelaajalle']) {
     const selection = guideSelection(slug);

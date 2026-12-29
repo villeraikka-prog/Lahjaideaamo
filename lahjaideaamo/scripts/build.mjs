@@ -66,7 +66,7 @@ const editorialIndex = JSON.parse(await readFile(join(root, 'content', 'articles
 const { articles, pendingDeliveries } = publicationPlan(editorialIndex, deliveries);
 if (pendingDeliveries.length) console.log('Holding ' + pendingDeliveries.length + ' external blog deliveries for a separate publication decision.');
 const canonicalPages = new Set([
-  '/', '/blog/', '/yhteislahjan-muistilista.svg', '/musiikinystavalle/yllatyslippu.pdf', ...guides.map(guide => '/' + guide + '/'),
+  '/', '/blog/', '/ystavanpaivakortti/kuorietiketit.pdf', '/yhteislahjan-muistilista.svg', '/musiikinystavalle/yllatyslippu.pdf', ...guides.map(guide => '/' + guide + '/'),
   ...articles.map(article => blogPath(article.slug))
 ]);
 const posts = [];
@@ -177,7 +177,7 @@ if (cloudflare) {
         html = markShopLinks(html);
         const shop = route === '/' || html.includes('data-guide-offer="');
         if (shop) shopPages.set(route, html);
-        if (shop || ['/tulostettava-lahjakortti/', '/valitse-yksi-kolmesta/'].includes(route) ||
+        if (shop || ['/ystavanpaivakortti/', '/lahjakortin-teksti/', '/tulostettava-lahjakortti/', '/valitse-yksi-kolmesta/'].includes(route) ||
             cardTexts.entries.some(entry => route === '/blog/' + entry.article + '/')) {
           const attr = shop ? ' data-shop-page="' + route + '"' : '';
           // The homepage already loads the tracker before app.js initializes the finder.

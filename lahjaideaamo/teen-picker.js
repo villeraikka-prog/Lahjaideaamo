@@ -6,7 +6,7 @@
     const valid = items.filter(item => Number(item.min) <= (age || 13) &&
       (!limit || Number(item.cents) <= 100 * limit) &&
       (topic === 'yllata' || item.topics.split(' ').includes(topic)));
-    valid.sort((a,b) => score(a) - score(b));
+    valid.sort((a,b) => score(a) - score(b) || (limit ? Number(b.cents) - Number(a.cents) : 0));
     if (topic !== 'yllata') return valid;
     // A broad first selection should cover different interests.
     const seen = new Set(), first = [], rest = [];
@@ -28,6 +28,13 @@
   const next = form.querySelector('[data-next]');
   const reset = form.querySelector('[type=reset]');
   const {age, topic, limit} = form.elements;
+  const jump = form.querySelector('[data-age-article]');
+  const reading = document.querySelector('.age-reading');
+  if (reading && jump) {
+    reading.hidden = true;
+    reading.parentElement.removeAttribute('aria-labelledby');
+    reading.parentElement.setAttribute('aria-label', 'Oikopolut teinioppaassa');
+  }
   let offset = 0;
   function show(reason) {
     // Keep the filter and the amount on a card in sync after a timed promotion.
@@ -52,6 +59,11 @@
     next.hidden = choices.length <= 3;
     next.textContent = offset + 3 >= choices.length ? 'Ensimmäiset ideat' : 'Vaihda ideoita';
     reset.hidden = !active;
+    if (jump) {
+      jump.hidden = !years;
+      jump.href = years === 15 ? '#15-vuotiaalle' : '#' + years;
+      jump.textContent = 'Lue vinkit ' + years + '-vuotiaalle';
+    }
     out.textContent = !active ? 'Valitse ikä, kiinnostus tai hintaraja.'
       : !visible.length ? 'Kokeile suurempaa hintarajaa tai toista kiinnostusta.'
       : choices.length === 3 ? 'Kolme sopivaa lahjaa'
@@ -68,20 +80,40 @@
     age.value = value;
     show(reason);
   }
-  form.addEventListener('change', () => show('filter'));
+  function storeAge() {
+    const url = new URL(location.href);
+    if (/^#(1[3-7]|15-vuotiaalle|15-17)$/.test(url.hash)) url.hash = 'lahjaehdotukset';
+    if (age.value) url.searchParams.set('ika', age.value);
+    else url.searchParams.delete('ika');
+    history.replaceState(history.state, '', url);
+  }
+  form.addEventListener('change', event => {
+    if (event.target.name === 'age') {
+      storeAge();
+      window.LahjaEvents?.track('teen_age', {surface:'guide', placement:'teen-' + age.value});
+    }
+    show('filter');
+  });
   form.addEventListener('submit', event => event.preventDefault());
   next.addEventListener('click', () => show('more'));
   form.addEventListener('reset', () => requestAnimationFrame(() => {
+    storeAge();
     show('reset');
     form.querySelector('input').focus({preventScroll:true});
   }));
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-pick-age]');
-    if (link) selectAge(link.dataset.pickAge, 'filter');
+    if (link) { selectAge(link.dataset.pickAge, 'filter'); storeAge(); }
   });
-  const fromGuide = new URLSearchParams(location.search).get('ika');
-  if (/^1[3-7]$/.test(fromGuide)) age.value = fromGuide;
-  show('load');
+  function readAge() {
+    const hashAge = location.hash.match(/^#(1[3-7])(?:-vuotiaalle|-17)?$/)?.[1];
+    const value = hashAge || new URLSearchParams(location.search).get('ika');
+    if (/^1[3-7]$/.test(value)) age.value = value;
+    else for (const radio of form.querySelectorAll('[name=age]')) radio.checked = false;
+    show('load');
+  }
+  window.addEventListener('hashchange', readAge);
+  readAge();
   form.hidden = false;
   window.addEventListener('pageshow', event => { if (event.persisted) show('load'); });
 })();
