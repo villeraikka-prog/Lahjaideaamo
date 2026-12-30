@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {Miniflare, convertV4MiniflareOptions, Response as RuntimeResponse} from 'miniflare';
@@ -136,12 +136,31 @@ test('dated guide responses expire in the real Workers HTMLRewriter runtime', as
     }
   });
 
+  await t.test('every page with a timed link passes through the expiry filter', async () => {
+    const {assets} = JSON.parse(readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'));
+    for (const dir of readdirSync(root, {withFileTypes: true})) {
+      if (!dir.isDirectory() || !/^[a-z0-9-]+$/.test(dir.name)) continue;
+      const file = path.join(root, dir.name, 'index.html');
+      if (!existsSync(file)) continue;
+      const page = fillPartnerOffers(readFileSync(file, 'utf8'), dir.name);
+      if (!page.includes('data-expires-at=')) continue;
+      const route = '/' + dir.name;
+      assert.ok(assets.run_worker_first.includes(route), route);
+      assert.ok(assets.run_worker_first.includes(route + '/*'), route);
+      reset({now: deadline, html: offerHtml(expiresAt)});
+      const response = await fetchGuide(route + '/');
+      assertNoStore(response);
+      assertExpired(await response.text());
+    }
+  });
+
   await t.test('the same campaign window applies on every placement of a partner offer', async () => {
     const catalog = JSON.parse(readFileSync(path.join(root, 'content/partner-offers.json'), 'utf8'));
     const routes = {
       'lahja-kahvin-ystavalle': ['id="maistelu"', ['kahvikaveri-caprisette-parallel']],
       'joululahja-alle-50-euroa': ['id="alle-30"', ['panda-joulupaketti']],
       'joululahja-tyokaverille': ['id="tiimi"', ['panda-joulupaketti']],
+      'joululahja-ystavalle': ['id="yhteinen"', ['labyrinth-pakopeli']],
       'herkkulahja-jouluksi': ['id="herkkukori"', ['panda-joulupaketti']],
       'tarjoukset': ['id="ajankohtaiset"', catalog.map(offer => offer.id)]
     };

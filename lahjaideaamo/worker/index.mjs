@@ -6,6 +6,7 @@ const timedGuidePaths = new Set([
   '/aineeton-joululahja',
   '/joululahja-alle-50-euroa',
   '/joululahja-tyokaverille',
+  '/joululahja-ystavalle',
   '/lahja-kahvin-ystavalle',
   '/herkkulahja-jouluksi',
   '/tarjoukset'
