@@ -256,21 +256,21 @@
       filmikuvausretki: [4, ['Filmikuvausretki Kodak FunSaverilla', 'Anna 27 ruudun kertakäyttökamera ja valitse kolme kuvaushaastetta. Katsokaa retken kuvat yhdessä, kun filmi on kehitetty.', ["esine","elamys"], 'Hinta koskee kameraa. Filmin kehitys ja skannaus valitaan erikseen.', undefined, {
         label: 'Katso Hobby Hallista',
         sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fpuhelimet-alylaitteet-ja-kamerat%2Fkamerat-ja-tarvikkeet%2Fpikakamerat%2Fkodak-48617763-fun-saver-27-kertakayttokamera%3Fid%3D8881722'
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-kodak&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fpuhelimet-alylaitteet-ja-kamerat%2Fkamerat-ja-tarvikkeet%2Fpikakamerat%2Fkodak-48617763-fun-saver-27-kertakayttokamera%3Fid%3D8881722'
       }, undefined, {price: 34.69, checked: '9.12.2026'}]]
     },
     kahvi: {
       mutteripannu: [4, ['Mutteripannu ja italialainen kahviaamu', 'Anna Bialetti Moka Express 3TZ ja sopikaa ensimmäinen aamukahvi yhdessä. Kolme kuppia tarkoittaa pieniä mokkakuppeja.', ["esine"], 'Hinta koskee pannua. Alumiinipannu tarvitsee induktioliedellä sovitinlevyn.', undefined, {
         label: 'Katso Hobby Hallista',
         sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkoti-ja-keittio%2Fruokailuvalineet-ja-keittiotarvikkeet%2Fkahvipannut-ja-teekannut%2Fbialetti-moka-express-3tz%3Fid%3D170923'
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-bialetti&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkoti-ja-keittio%2Fruokailuvalineet-ja-keittiotarvikkeet%2Fkahvipannut-ja-teekannut%2Fbialetti-moka-express-3tz%3Fid%3D170923'
       }, undefined, {price: 32.50, checked: '3.12.2026'}]]
     },
     askartelu: {
       jaateloauto: [4, ['Rolife-jäätelöauto koottavaksi', 'Rakenna puinen jäätelöauto tötterökyltteineen. Sopii lahjaksi, jos saaja nauttii pikkutarkasta puuhasta ja haluaa valmiin mallin hyllyyn.', ["esine"], 'Hinta on koottavan jäätelöauton normaalihinta. Myyjä on BIOM.LV SIA.', undefined, {
         label: 'Katso Hobby Hallista',
         sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Fpalapelit%2Fpuinen-3d-palapeli-beverlysicecreamtruck-robotime-tgs06%3Fid%3D119855071'
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-jaateloauto&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Fpalapelit%2Fpuinen-3d-palapeli-beverlysicecreamtruck-robotime-tgs06%3Fid%3D119855071'
       }, undefined, {price: 49, checked: '2.12.2026'}]]
     }
   };
@@ -302,8 +302,8 @@
       'soitin': [8, ["Ensimmäinen sähkökitara ja pieni vahvistin","Käykää kokeilemassa paria kitaraa ja pientä vahvistinta yhdessä. Kitaran kaulasta huomaa nopeasti, mikä tuntuu omassa kädessä hyvältä.",["esine"],"Katso, mitä soitinpaketti sisältää. Lapselle kannattaa sovittaa kokoa."]]
     },
     kirjat: {
-      'muumiperhe': [2, ["Kolme Muumi-romaania samoissa kansissa", "Muumiperheen tarinassa ovat mukana Taikatalvi, Muumipappa ja meri sekä Muumilaakson marraskuu. Ensimmäisen luvun voitte lukea yhdessä.", ["esine"], "Kirjan tuotehinta oli 12 €. Tarkista tarjolla olevan kirjan kunto ja hinta.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Fmuumiperheen-tarina%2F62a31dd3eaa1ec176c388778", "sponsored": true}, [12, 12]]],
-      'taikatalvi': [1, ["Taikatalvi omistuskortilla", "Tove Janssonin talvinen Muumilaakso sopii myös ääneen luettavaksi. Kirjoita irralliseen korttiin, missä kohtaa sinua itseäsi vähän jännitti.", ["esine"], "Kirjan tuotehinta oli 8 €. Käytettyjen kirjojen hinta ja kunto vaihtelevat.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Ftaikatalvi%2F62a311dfeaa1ec176c37899a", "sponsored": true}, [8, 8]]],
+      'muumiperhe': [2, ["Kolme Muumi-romaania samoissa kansissa", "Muumiperheen tarinassa ovat mukana Taikatalvi, Muumipappa ja meri sekä Muumilaakson marraskuu. Ensimmäisen luvun voitte lukea yhdessä.", ["esine"], "Kirjan tuotehinta oli 12 €. Tarkista tarjolla olevan kirjan kunto ja hinta.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-muumiperhe&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Fmuumiperheen-tarina%2F62a31dd3eaa1ec176c388778", "sponsored": true}, [12, 12]]],
+      'taikatalvi': [1, ["Taikatalvi omistuskortilla", "Tove Janssonin talvinen Muumilaakso sopii myös ääneen luettavaksi. Kirjoita irralliseen korttiin, missä kohtaa sinua itseäsi vähän jännitti.", ["esine"], "Kirjan tuotehinta oli 8 €. Käytettyjen kirjojen hinta ja kunto vaihtelevat.", null, {"label": "Katso Antikvaarista", "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-taikatalvi&r=https%3A%2F%2Fwww.antikvaari.fi%2Fteos%2Ftaikatalvi%2F62a311dfeaa1ec176c37899a", "sponsored": true}, [8, 8]]],
       'lukulaite': [8, ["Lukulaite matkoille","Sadoille kirjoille riittää yksi tasku. Lataa ensimmäiseksi teos, jota saaja on jo odottanut.",["esine"],"Varmista oman kirjakaupan tai kirjastopalvelun tuki."]],
       'sarja': [8, ["Kokonainen sarjakuvasarja omaan hyllyyn","Etsi saajan suosikkisarjan peräkkäiset albumit samassa koossa. Ensimmäisen väliin voi sujauttaa omistuksen.",["esine"],"Pyydä kuva hyllystä, jotta mukana ei tule tuplia."]],
       'kirjamessut': [8, ["Kirjamessureissu yöjunalla tai hotelliyöllä","Rakenna matka yhden kirjailijatapaamisen ympärille ja jätä iltapäivä antikvariaattien pöydille.",["elamys"],"Sovi matkapäivät ja varaa koko porukan liput.","Kutsu tänään"]],
@@ -346,7 +346,7 @@
       'usva': [7, ["Globe Hopen Usva-olkalaukku","Musta olkalaukku kulkee mukana sekä kaupungilla että junassa. Valitse se saajalle, joka ottaa mukaansa muutakin kuin puhelimen.",["esine"],"Tarkista mitat ja hihnan pituus.",null,undefined,[139,150]]]
     },
     kauneus: {
-      'naamio': [3, ["Biodancen neljän kasvonaamion pakkaus", "Sopii aikuiselle, joka käyttää jo kangasnaamioita ja haluaa kokeilla Biodancen hydrogeelinaamiota.", ["esine"], "Tarkista ainesosat, jos saajan iho reagoi hajusteisiin tai kosmetiikkaan.", null, {"label": "Katso Naturellelta", "url": "https://c.trackmytarget.com/?a=mribw2&i=ig5rnu&r=https%3A%2F%2Fnaturelle.fi%2Fproducts%2Fbiodance-bio-collagen-real-deep-mask-4-pack", "sponsored": true}, undefined, {price: 19.90, checked: '3.12.2026'}]],
+      'naamio': [3, ["Biodancen neljän kasvonaamion pakkaus", "Sopii aikuiselle, joka käyttää jo kangasnaamioita ja haluaa kokeilla Biodancen hydrogeelinaamiota.", ["esine"], "Tarkista ainesosat, jos saajan iho reagoi hajusteisiin tai kosmetiikkaan.", null, {"label": "Katso Naturellelta", "url": "https://c.trackmytarget.com/?a=mribw2&i=ig5rnu&ref1=fi-biodance&r=https%3A%2F%2Fnaturelle.fi%2Fproducts%2Fbiodance-bio-collagen-real-deep-mask-4-pack", "sponsored": true}, undefined, {price: 19.90, checked: '3.12.2026'}]],
       'spa': [8, ["Kylpyläyö ja aikaa altailla","Valitse kylpylä sen mukaan, toivooko saaja vesiliukumäkiä vai rauhallista uintia. Anna lahjaksi koko retki yöpymisineen.",["elamys"],"Tarkista altaiden käyttöajat ja mitä huonehintaan sisältyy.","Kutsu tänään"]],
       'kampaus': [8, ["Juhlakampaukset omalle porukalle","Varaa juhlapäivän aamuksi kampaaja kotiin tai ajat vierekkäin liikkeestä. Saaja voi tuoda kuvan toivekampauksestaan.",["elamys"],"Sovi etukäteen osallistujat ja mahdolliset hiuskoristeet.","Kutsu tänään"]],
       'maskipaja': [8, ["Teatterimaskin työpaja","Miltä näyttäisi oma satuhahmo näyttämöllä? Varatkaa maskeeraaja tekemään ja opettamaan hahmolook seurueelle.",["elamys"],"Kysy ikäsuositus ja kerro ihoherkkyyksistä varausta tehdessä.","Kutsu tänään"]],
@@ -360,7 +360,7 @@
       'pelitapahtuma': [8, ["Peliviikonloppu tapahtumassa","Hanki tapahtumaliput ja yöpymispaikka kahdelle. Valitkaa ohjelmasta yksi ohjattu peli etukäteen.",["elamys"],"Tarkista perheohjelma, pelien kieli ja ilmoittautuminen.","Kutsu tänään"]]
     },
     koti: {
-      'krysanteemi': [4, ["LEGO-krysanteemi ikkunalaudalle", "Jos viherkasvit tahtovat unohtua, rakentakaa yhdessä keltainen kukka, joka ei kaipaa vettä. Ruukkukin syntyy palikoista.", ["esine"], "Aikuisten LEGO Botanicals 10368. Hinta on Hobbyhall.fi:n normaalihinta.", null, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2Flego-botanicals-krysanteemi-10368%3Fid%3D13995928", "sponsored": true}, undefined, {price: 36.99, checked: '9.12.2026'}]],
+      'krysanteemi': [4, ["LEGO-krysanteemi ikkunalaudalle", "Jos viherkasvit tahtovat unohtua, rakentakaa yhdessä keltainen kukka, joka ei kaipaa vettä. Ruukkukin syntyy palikoista.", ["esine"], "Aikuisten LEGO Botanicals 10368. Hinta on Hobbyhall.fi:n normaalihinta.", null, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-krysanteemi&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2Flego-botanicals-krysanteemi-10368%3Fid%3D13995928", "sponsored": true}, undefined, {price: 36.99, checked: '9.12.2026'}]],
       'lukusoppi': [8, ["Riipputuoli omaan lukusoppeen","Pehmeään riipputuoliin mahtuvat lukija, kirja ja viltti. Jalustallinen malli sopii myös kotiin, jossa kattoon ei voi porata.",["esine"],"Mittaa jalustan vaatima lattiatila ja tarkista painoraja."]],
       'tahtitaivas': [8, ["Kotiplanetaario pimeisiin iltoihin","Pimentäkää huone ja etsikää katosta yhdessä Otava. Vaihdettavilla tähtikiekoilla näytös vaihtuu illasta toiseen.",["esine"],"Valitse optinen tähtiprojektori ja tarkista huoneen heijastusetäisyys."]],
       'kaiutin': [8, ["Langaton kaiutin lempimusiikille","Jos soittolistat soivat aina puhelimesta, kokeilkaa valittua kaiutinta saajan omalla suosikkikappaleella.",["esine"],"Tarkista liitännät ja äänenvoimakkuuden säätö."]]
@@ -379,7 +379,7 @@
   };
   const premiumCatalog = {
     askartelu: [
-      [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.', undefined, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2F21359-lego-ideas-italian-riviera%3Fid%3D103946675", "sponsored": true}, undefined, {price: 318.99, checked: '2.12.2026'}]],
+      [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.', undefined, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-riviera&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2F21359-lego-ideas-italian-riviera%3Fid%3D103946675", "sponsored": true}, undefined, {price: 318.99, checked: '2.12.2026'}]],
       [8, ['Bambu Lab A1 mini 3D-tulostin', 'Hyvä yhteislahja pienoismallien tai omien pelinappuloiden tekijälle, joka on jo kiinnostunut 3D-suunnittelusta.', ["esine"], 'Varaa filamentille oma budjetti ja varmista, että tulostimelle on sopiva, tuuletettava tila.']],
       [9, ['Oma keramiikkavuoro kaveriporukalle', 'Varatkaa ohjaaja ja työpaja, jolla voi tehdä omat aamukahvimukit tai kokeilla dreijaa.', ["elamys"], 'Kysy ryhmähinta, poltot ja valmiiden töiden nouto.', 'Kutsu tänään']]
     ],
@@ -392,12 +392,12 @@
       [8, ['Samsung HW-B450F -soundbar', 'Jos saaja joutuu leffoissa kelaamaan vuorosanat takaisin, anna äänipalkki ja kutsu ensimmäiseen kotinäytökseen.', ["esine"], 'Tarkista televisiosta HDMI ARC ja varaa bassokaiuttimelle pistorasia.', undefined, {
         label: 'Katso Hobby Hallista',
         sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodinkoneet-ja-kodinelektroniikka%2Faani-ja-videolaitteet%2Fkotiteatterikaiuttimet-ja-soundbarit%2Fsamsung-hw-b450fen%3Fid%3D103945915'
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-samsung&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodinkoneet-ja-kodinelektroniikka%2Faani-ja-videolaitteet%2Fkotiteatterikaiuttimet-ja-soundbarit%2Fsamsung-hw-b450fen%3Fid%3D103945915'
       }, undefined, {price: 189, checked: '3.12.2026'}]],
       [9, ['Anker Nebula Capsule 3 -projektori', 'Järjestäkää mökillä oma elokuvanäytös. Kannettavan projektorin voi ottaa reissulle mukaan, ja kuvaan riittää vaalea seinä.', ["esine"], 'Sopii parhaiten tilaan, jonka saa pimeäksi. Tarkista myös halutun suoratoistopalvelun tuki.', undefined, {
         label: 'Katso Hobby Hallista',
         sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Ftoimistolaitteet-ja-tarvikkeet%2Fprojektorit%2Fprojektori-anker-nebula-capsule-3-dlp-led-portable%3Fid%3D106114687'
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-anker&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Ftoimistolaitteet-ja-tarvikkeet%2Fprojektorit%2Fprojektori-anker-nebula-capsule-3-dlp-led-portable%3Fid%3D106114687'
       }, undefined, {price: 601, checked: '2.12.2026'}]]
     ],
     elamykset: [
@@ -512,7 +512,7 @@
       4: ['Nintendo Switch Sports', 'Haasta saaja keilaukseen tai tennikseen olohuoneessa. Tehkää tulostaulu ja antakaa voittajan valita seuraava laji.', ["esine"], 'Varmista, että saajalla on Switch, kaksi Joy-Con-liikeohjainta ja tilaa pelata television edessä.', undefined, {
         label: 'Katso Hobby Hallista',
         sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Fpelaaminen%2Ftietokone-ja-konsolipelit%2Fvideopeli-nintendo-switch-sports-nintendo-switch-game-preorder%3Fid%3D3733537'
+        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-switchsports&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Fpelaaminen%2Ftietokone-ja-konsolipelit%2Fvideopeli-nintendo-switch-sports-nintendo-switch-game-preorder%3Fid%3D3733537'
       }, undefined, {price: 59, checked: '2.12.2026'}],
       5: ['Ilta pelihallissa', 'Anna ilta pelihallissa ja haastakaa toisenne kolmessa pelissä. Tasapeli ratkaistaan flipperillä.', ["elamys"], 'Katso, ostetaanko hallissa peliaikaa vai maksetaanko kierroksista erikseen.', 'Kutsu tänään'],
       7: ['Osuus toivottuun pelikonsoliin', 'Kootkaa kimppalahja konsoliin, josta saaja on jo puhunut. Merkitkää korttiin summa ja antakaa hänen valita malli.', ["esine"], 'Tarkista ennen ostamista, haluaako saaja levyaseman ja mitä pelejä hän aikoo pelata.']

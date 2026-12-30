@@ -147,7 +147,7 @@ const guideFavoriteIdeas = [
     ],
     "price": "alkaen 10 €",
     "link": {
-      "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti",
+      "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-elamakerta&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti",
       "label": "Katso lahja – Antikvaari",
       "shop": "Antikvaari",
       "sponsored": true,

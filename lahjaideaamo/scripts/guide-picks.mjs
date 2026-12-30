@@ -110,12 +110,13 @@ export function tradeReference(href, slug, key) {
   const query = url.searchParams;
   if (!validKey.test(slug) || !validKey.test(key)) throw Error('Invalid public reference');
   const ref = slug + '--' + key;
-  if (url.pathname === '/c' && query.get('a') === '525413' && query.has('u') &&
-      /^(?:opas-[a-z0-9-]+)?$/.test(query.get('r') ?? 'missing')) {
+  if ((url.pathname === '/c' || url.origin === 'https://tc.tradetracker.net' && url.pathname === '/') &&
+      query.get('a') === '525413' && query.has('u') &&
+      /^(?:(?:opas|fi)-[a-z0-9-]+)?$/.test(query.get('r') ?? 'missing')) {
     return href.replace(/([?&]r=)[^&]*/, '$1' + ref);
   }
   if (url.hostname === 'www.virtasenkauppa.fi' && url.pathname === '/tradetracker/' &&
-      /^25224_12_525413_(?:opas-[a-z0-9-]+)?$/.test(query.get('tt')) && query.has('r')) {
+      /^25224_12_525413_(?:(?:opas|fi)-[a-z0-9-]+)?$/.test(query.get('tt')) && query.has('r')) {
     return href.replace(/([?&]tt=25224_12_525413_)[^&]*/, '$1' + ref);
   }
   return href;
@@ -132,17 +133,15 @@ export function resolveGuidePick(slug, reference) {
   if (slug === 'kuvalahjat' && key === 'lemmikit-3') {
     pick.href = 'https://tatrck.com/h/0Hu30_ch0fye?url=https%3A%2F%2Fwww.yoursurprise.fi%2Fjuoma-astiat%2Fkuvamukit%2Fvalkoinen-muki&s=kuvalahjat-muki&model=CPA';
   }
-  if (slug === 'kuvalahjat' && key === 'askartelu-omakuva' && new URL(pick.href).hostname === 'addrevenue.io') {
-    pick.href += '&clickref=kuvalahjat-omakuva';
-  }
-  if (['kahvi-piirrosmuki','koti-fuzzy','liikunta-reittijuliste'].includes(key) && new URL(pick.href).hostname === 'addrevenue.io') {
-    const ref = 'clickref=' + slug + '-' + key;
-    pick.href = pick.href.includes('&clickref=') ? pick.href.replace(/&clickref=[^&]*/, '&' + ref) : pick.href + '&' + ref;
-  }
   const url = new URL(pick.href);
   if (pick.sponsored === false ? key !== 'musiikki-kiertue-15' || pick.href !== directShirt
     : url.protocol !== 'https:' || !url.search) throw new Error('Invalid guide destination: ' + reference);
-  const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
+  const addrevenue = url.origin === 'https://addrevenue.io' && url.pathname === '/t' &&
+    url.searchParams.get('c') === '3473422' && url.searchParams.get('m') === 'FI' &&
+    url.searchParams.getAll('r').length === 1 && url.searchParams.get('r').startsWith('valitsin-');
+  const ref = slug === 'kuvalahjat' && key === 'askartelu-omakuva' ? 'kuvalahjat-omakuva' : slug + '-' + key;
+  const href = addrevenue ? pick.href.replace(/&r=[^&]*/, '&r=' + ref)
+    : url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
     : tradeReference(pick.href, slug, key);
   return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};
 }

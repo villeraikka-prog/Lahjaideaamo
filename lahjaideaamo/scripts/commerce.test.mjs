@@ -266,13 +266,14 @@ test('photo guide preserves the issued mug subId, origin and sponsored label', (
   assert.equal(link.attribs.rel, 'sponsored');
 });
 
-test('photo guide distinguishes the painting click without changing other placements or the product variant', () => {
+test('painting clicks distinguish the finder and each guide without changing the product variant', () => {
   const key = 'askartelu-omakuva';
   const base = additions[key].url;
   const get = slug => guideSelection(slug).picks.find(p => p.key === key).href;
-  assert.equal(resolveGuidePick('lahja-vanhemmille', 'c:' + key).href, base);
+  assert.equal(new URL(base).searchParams.get('r'), 'valitsin-askartelu-omakuva');
+  assert.equal(resolveGuidePick('lahja-vanhemmille', 'c:' + key).href, base.replace('valitsin-', 'lahja-vanhemmille-'));
   assert.ok(guideSelection('lahja-vanhemmille').picks.some(p => p.key === 'elamykset-lisa-4'));
-  assert.equal(get('kuvalahjat'), base + '&clickref=kuvalahjat-omakuva');
+  assert.equal(get('kuvalahjat'), base.replace('&r=valitsin-askartelu-omakuva', '&r=kuvalahjat-omakuva'));
   assert.equal(new URL(get('kuvalahjat')).searchParams.get('u'), additions[key].sourceUrl);
 });
 

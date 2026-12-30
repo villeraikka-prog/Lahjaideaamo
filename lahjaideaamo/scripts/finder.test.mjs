@@ -405,7 +405,7 @@ test('published additions target existing unlinked IDs and verified network chan
         assert.equal(offer.campaignId, '25224', id);
         assert.equal(url.hostname, 'www.virtasenkauppa.fi', id);
         assert.equal(url.pathname, '/tradetracker/', id);
-        assert.equal(url.searchParams.get('tt'), '25224_12_525413_', id);
+        assert.equal(url.searchParams.get('tt'), '25224_12_525413_fi-' + id, id);
         if (offer.replacesPlaceholder) {
           assert.equal(new URL(url.searchParams.get('r'), 'https://www.virtasenkauppa.fi').href, offer.sourceUrl, id);
         } else {
@@ -598,9 +598,9 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !currentGapFillIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 213);
-  // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
+  // Includes audited product-level click references. IDs, products, prices and other offer fields remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '6c89c8b68370d4fa18f13f9461c0a2e0ae8adde096ccaca412da0de0fc9b3f0a', 'Reviewed historical enrichment records changed');
+    'e49f11ebb79b99e2cc468c2c3502145ecbc39b4f3bb28ddae0d0d05559adde08', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -660,9 +660,9 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 217);
-  // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
+  // Includes audited product-level click references. IDs, products, prices and other offer fields remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '5ecb8b7f752123f9548e1e09cfeb1318e9ff4e2f8481641b53e7170778382ac8', 'Reviewed enrichment records changed');
+    '3fbac2f98d0842e156091162b2ba405ba1efa49ea7ba25560318b81498ab04d8', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1109,7 +1109,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '3a6f298da9cdb1038d6e096e1491fc1360180e8fbffe6c991ce4e73dfcc1248e', 'Reviewed established enrichment records changed');
+    '3264ef4ba812f1ccd7e82e3a63921c55815921bab3d876985fb936cbb3a091c8', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1343,6 +1343,8 @@ test('new finder ideas carry exact, verified offers and enter only their intende
     } else if (offer.network === 'Addrevenue') {
       assert.equal(url.origin + url.pathname, 'https://addrevenue.io/t');
       assert.equal(url.searchParams.get('c'), '3473422');
+      assert.deepEqual(url.searchParams.getAll('r'), [offer.cardId ? 'valitsin-maalaus-' + offer.price : 'valitsin-' + id]);
+      assert.equal(url.searchParams.has('clickref'), false);
       assert.equal(url.searchParams.get('m'), 'FI');
       assert.equal(url.searchParams.get('a'), {'HoopyToys':'987009', 'CoolGift':'988638', 'TeddyPost':'986315', 'ARKIV by Unsolved':'985991', 'Paint By Numbers':'988640'}[offer.shop]);
       assert.equal(url.searchParams.get('u'), offer.sourceUrl);
@@ -1353,7 +1355,7 @@ test('new finder ideas carry exact, verified offers and enter only their intende
       assert.equal(url.searchParams.get('clickref'), 'valitsin-fungo');
       assert.equal(url.searchParams.get('ued'), offer.sourceUrl);
     } else if (offer.network === 'Circlewise' && offer.cardId === 'musiikki-elamakerta') {
-      assert.equal(url.href, 'https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti');
+      assert.equal(url.href, 'https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-elamakerta&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti');
       assert.equal(url.searchParams.get('r'), offer.sourceUrl);
     } else if (offer.network === 'Takeads' && offer.cardId) {
       assert.equal(url.hostname, 'tatrck.com');
@@ -2091,4 +2093,26 @@ test('verified electronic gifts diversify the capped Today selection without los
   const saved=expired.ideasById.get('pelaaminen-labyrinth');
   assert.ok(saved.unavailableSince && !saved.link);
   assert.ok(!expired.ideaPools({interest:'pelaaminen',today:true,budgetMode:'max',budget:150}).targeted.includes(saved));
+});
+
+test('audited FI references keep the original destination fields and identify the selected idea', () => {
+  const refs = new Set();
+  for (const idea of ideasById.values()) {
+    if (!idea.link?.url || idea.unavailableSince || !Object.hasOwn(giftQuality,idea.id)) continue;
+    const url = new URL(idea.link.url), q = url.searchParams;
+    if (url.hostname === 'c.trackmytarget.com') {
+      assert.equal(q.get('i'),'ig5rnu',idea.id);
+      assert.equal(q.getAll('ref1').length,1,idea.id);
+      const ref = q.get('ref1');
+      assert.match(ref,/^(?:fi-|korut-)[a-z0-9-]+$/,idea.id);
+      assert.ok(!refs.has(ref),idea.id);
+      refs.add(ref);
+    }
+    if (q.get('a') === '525413' && q.has('u')) {
+      assert.equal(q.getAll('r').length,1,idea.id);
+      assert.ok(q.get('r'),idea.id);
+      if (q.get('r').startsWith('fi-')) assert.equal(q.get('r'),'fi-'+idea.id);
+    }
+  }
+  assert.equal(refs.size,22);
 });

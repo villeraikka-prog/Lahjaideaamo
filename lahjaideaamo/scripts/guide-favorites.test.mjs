@@ -121,7 +121,7 @@ test('current guide prices and placement references match the checked products',
   assert.equal(lamp.get('clickref'), '18-vuotislahja-fungo');
   assert.ok(lamp.get('ued').endsWith('10015105.html'));
   for (const slug of ['lahja-opettajalle','aitienpaivalahja']) {
-    assert.equal(new URL(find(slug,'kahvi-piirrosmuki').href).searchParams.get('clickref'),slug+'-kahvi-piirrosmuki');
+    assert.equal(new URL(find(slug,'kahvi-piirrosmuki').href).searchParams.get('r'),slug+'-kahvi-piirrosmuki');
   }
 });
 

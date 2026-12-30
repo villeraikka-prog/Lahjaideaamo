@@ -1247,7 +1247,7 @@ const ideaAffiliateLinks = {
   "kahvi-leikkikahvila": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?a=987009&c=3473422&m=FI&u=https%3A%2F%2Fhoopytoys.fi%2Fleikkikoneet-ja-laitteet%2F23890-jabadabado-kahvinkeitin-7332599071837.html&clickref=valitsin-kahvi-leikkikahvila",
+    "url": "https://addrevenue.io/t?a=987009&c=3473422&m=FI&u=https%3A%2F%2Fhoopytoys.fi%2Fleikkikoneet-ja-laitteet%2F23890-jabadabado-kahvinkeitin-7332599071837.html&r=valitsin-kahvi-leikkikahvila",
     "label": "Katso tuote – HoopyToys",
     "shop": "HoopyToys",
     "sponsored": true,
@@ -1365,7 +1365,7 @@ const ideaAffiliateLinks = {
   "kahvi-arvostelu": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?a=988638&c=3473422&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmuki-kuvalla-ja-viidella-tahdella&clickref=valitsin-kahvi-arvostelu",
+    "url": "https://addrevenue.io/t?a=988638&c=3473422&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmuki-kuvalla-ja-viidella-tahdella&r=valitsin-kahvi-arvostelu",
     "label": "Katso tuote – CoolGift",
     "shop": "CoolGift",
     "sponsored": true,
@@ -1426,7 +1426,7 @@ const ideaAffiliateLinks = {
   "kahvi-piirrosmuki": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?a=988638&c=3473422&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmuki-lapsen-piirustuksella&clickref=valitsin-kahvi-piirrosmuki",
+    "url": "https://addrevenue.io/t?a=988638&c=3473422&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmuki-lapsen-piirustuksella&r=valitsin-kahvi-piirrosmuki",
     "label": "Katso tuote – CoolGift",
     "shop": "CoolGift",
     "sponsored": true,
@@ -4571,7 +4571,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Linkki koskee yöreissun majoitusta. Varmista Deluxe King -lemmikkihuoneen saatavuus ja hinta valituille päiville. Lahjakortilla varattaessa lemmikkimaksu veloitetaan erikseen."
   },
   "kahvi-astiasto": {
-    "url": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=&u=%2Fbrand%2F506%2Ftonfisk-design",
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=fi-kahvi-astiasto&u=%2Fbrand%2F506%2Ftonfisk-design",
     "label": "Kannu ja kaksi kuppia: Kokkiman",
     "shop": "Kokkiman",
     "network": "TradeTracker",
@@ -4587,7 +4587,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "koti-3": {
-    "url": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=&u=%2Fproduct%2F9753%2Ftonfisk-design-warm-lattekuppi-valkoinen-40-cl",
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=12&a=525413&r=fi-koti-3&u=%2Fproduct%2F9753%2Ftonfisk-design-warm-lattekuppi-valkoinen-40-cl",
     "label": "Katso WARM-muki: Kokkiman",
     "shop": "Kokkiman",
     "network": "TradeTracker",
@@ -4606,7 +4606,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "kalastus-2": {
-    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fharrastukset-ja-vapaa-aika%2Fkalastus-ja-pilkkiminen%2Fvieheet",
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_fi-kalastus-2&r=%2Fharrastukset-ja-vapaa-aika%2Fkalastus-ja-pilkkiminen%2Fvieheet",
     "label": "Viehevalikoima: Virtasenkauppa",
     "shop": "Virtasenkauppa",
     "network": "TradeTracker",
@@ -4619,7 +4619,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "lautapelit-miniatyyrit": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Fpelaaminen%2Fpelien-oheistuotteet%2Fkill-team-starter-set-for-warhammer-40%3Fid%3D108793042",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-killteam&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Fpelaaminen%2Fpelien-oheistuotteet%2Fkill-team-starter-set-for-warhammer-40%3Fid%3D108793042",
     "label": "Katso Kill Team -aloituspakkaus – Hobby Hall",
     "shop": "Hobby Hall",
     "programId": "5572",
@@ -4673,7 +4673,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "EXIT-pakopeli palapelinä"
   },
   "musiikki-1": {
-    "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Fmusiikki%2Flpt-vinyylilevyt",
+    "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-vinyyli&r=https%3A%2F%2Fwww.antikvaari.fi%2Fmusiikki%2Flpt-vinyylilevyt",
     "label": "Etsi käytetty vinyyli – Antikvaari",
     "shop": "Antikvaari",
     "programId": "5811",
@@ -4687,7 +4687,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "kalastus-4": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fmuut-kalastustarvikkeet%2Fkalaverkko-teleskooppi-varsi-kelluva-35-tuumaa-1%3Fid%3D109518167",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-haavi&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fmuut-kalastustarvikkeet%2Fkalaverkko-teleskooppi-varsi-kelluva-35-tuumaa-1%3Fid%3D109518167",
     "label": "Katso kelluva teleskooppihaavi – Hobby Hall",
     "shop": "Hobby Hall",
     "programId": "5572",
@@ -4706,7 +4706,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "kalastus-ahven": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fvieheet-ja-uistimet%2Ff%2Frapala",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-rapala&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fvieheet-ja-uistimet%2Ff%2Frapala",
     "label": "Valitse Rapalan ahvenvieheet – Hobby Hall",
     "shop": "Hobby Hall",
     "programId": "5572",
@@ -4720,7 +4720,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "liikunta-lumilauta": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Ftalviurheilu%2Flaskettelu%2Flumilaudat",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-lumilauta&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Ftalviurheilu%2Flaskettelu%2Flumilaudat",
     "label": "Lumilaudat ja siteet – Hobby Hall",
     "shop": "Hobby Hall",
     "programId": "5572",
@@ -4735,7 +4735,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "liikunta-pyora": {
-    "url": "https://c.trackmytarget.com/?a=q0k191&i=ig5rnu",
+    "url": "https://c.trackmytarget.com/?a=q0k191&i=ig5rnu&ref1=fi-potkupyora",
     "label": "Katso leg&go Balance Bike 3in1",
     "shop": "leg&go",
     "programId": "4405",
@@ -4753,7 +4753,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "koti-7": {
-    "url": "https://c.trackmytarget.com/?a=txa79v&i=ig5rnu&r=https%3A%2F%2Fdjusie.com%2Ffi%2Fproducts%2Fdoor-to-harmony-art-print",
+    "url": "https://c.trackmytarget.com/?a=txa79v&i=ig5rnu&ref1=fi-kurosenjuliste&r=https%3A%2F%2Fdjusie.com%2Ffi%2Fproducts%2Fdoor-to-harmony-art-print",
     "label": "Katso Door to Harmony -taidejuliste – Djusie",
     "shop": "Djusie",
     "programId": "5601",
@@ -5070,7 +5070,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "kalastus-hyrrakela": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fonkivavat%2Fabu-garcia-fast-attack-casting-setti-10%3Fid%3D96278323",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-abu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fonkivavat%2Fabu-garcia-fast-attack-casting-setti-10%3Fid%3D96278323",
     "label": "Katso Fast Attack -hyrräkelasetti – Hobby Hall",
     "shop": "Hobby Hall",
     "programId": "5572",
@@ -5217,7 +5217,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "29.12.2026"
   },
   "kalastus-rantavirveli": {
-    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fonkivavat%2Fkalastussarja-18-m%3Fid%3D23926153",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-virveli&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Furheilu-ja-vapaa-aika%2Fvapaa-aika%2Fkalastusvalineet%2Fonkivavat%2Fkalastussarja-18-m%3Fid%3D23926153",
     "label": "Katso Sougayilang-kalastussetti – Hobby Hall",
     "shop": "Hobby Hall",
     "programId": "5572",
@@ -5372,7 +5372,7 @@ const ideaAffiliateLinks = {
     }
   },
   "yleinen-0-3": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28139%2Fhukka-saunajoy-hierontakivi",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-yleinen-0-3&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28139%2Fhukka-saunajoy-hierontakivi",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -5411,7 +5411,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "yleinen-0-6": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F2658%2Fihmissusi-valokuvapidike",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-yleinen-0-6&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F2658%2Fihmissusi-valokuvapidike",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -5453,7 +5453,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "yleinen-1-3": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25154%2Ftwister-piknikhuopa-fleece",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-yleinen-1-3&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25154%2Ftwister-piknikhuopa-fleece",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -5537,7 +5537,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "yleinen-2-0": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F21146%2Fmagneettinen-tiimalasi",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-yleinen-2-0&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F21146%2Fmagneettinen-tiimalasi",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -5646,7 +5646,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Spiegelau-lasi omalla kaiverruksella"
   },
   "yleinen-3-4": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F16988%2Fobh-nordica-big-popper-popcorn-laite",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-yleinen-3-4&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F16988%2Fobh-nordica-big-popper-popcorn-laite",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -5883,7 +5883,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "ruoka-leivontapaja": {
-    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F26968%2Fmahtava-3in1-donitsi--cupcake--ja-kakkutikkarikone",
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=fi-ruoka-leivontapaja&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F26968%2Fmahtava-3in1-donitsi--cupcake--ja-kakkutikkarikone",
     "label": "Katso tuote – Kokkiman",
     "shop": "Kokkiman",
     "network": "TradeTracker",
@@ -5922,7 +5922,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "ruoka-lisa-6": {
-    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F15378%2Fcole--mason-kivimortteli-18-cm",
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=fi-ruoka-lisa-6&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F15378%2Fcole--mason-kivimortteli-18-cm",
     "label": "Katso tuote – Kokkiman",
     "shop": "Kokkiman",
     "network": "TradeTracker",
@@ -6000,7 +6000,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "ruoka-premium-2": {
-    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F28579%2Ffiskars-norden-valurautapata-ovaali-5-l",
+    "url": "https://affiliates.kokkiman.com/c?c=22348&m=2577521&a=525413&r=fi-ruoka-premium-2&u=https%3A%2F%2Fwww.kokkiman.com%2Fproduct%2F28579%2Ffiskars-norden-valurautapata-ovaali-5-l",
     "label": "Katso tuote – Kokkiman",
     "shop": "Kokkiman",
     "network": "TradeTracker",
@@ -6202,7 +6202,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "puutarha-5": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F8972%2Foma-kaktus-kasvatuspaketti",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-puutarha-5&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F8972%2Foma-kaktus-kasvatuspaketti",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -6283,7 +6283,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "puutarha-kasvatussetti": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F11008%2Fkasvien-kasvatussetti-insinoorille%3Fvariation_id%3D9507",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-puutarha-kasvatussetti&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F11008%2Fkasvien-kasvatussetti-insinoorille%3Fvariation_id%3D9507",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -6359,7 +6359,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Pääkalloruukku pistokkaalle"
   },
   "puutarha-lisa-3": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F6330%2Fjerikon-ruusu-ihmekasvi",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-puutarha-lisa-3&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F6330%2Fjerikon-ruusu-ihmekasvi",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -6719,7 +6719,7 @@ const ideaAffiliateLinks = {
     "availability": "supplier_orderable"
   },
   "musiikki-3": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25241%2Frakenna-oma-ukulele",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-musiikki-3&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F25241%2Frakenna-oma-ukulele",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -6760,7 +6760,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "musiikki-5": {
-    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28868%2Ftactic-tiskijukka-leffamusaa-lautapeli",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=fi-musiikki-5&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28868%2Ftactic-tiskijukka-leffamusaa-lautapeli",
     "label": "Katso tuote – Lelufantti",
     "shop": "Lelufantti",
     "network": "TradeTracker",
@@ -7003,7 +7003,7 @@ const ideaAffiliateLinks = {
     "availability": "supplier_orderable"
   },
   "kirjat-6": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27954%2Fnakymaton-kirjahylly",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-kirjat-6&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27954%2Fnakymaton-kirjahylly",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -7044,7 +7044,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "kirjat-lisa-0": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29304%2Fliiskattu-kisu-kirjanmerkki",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-kirjat-lisa-0&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29304%2Fliiskattu-kisu-kirjanmerkki",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -7129,7 +7129,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "kirjat-lisa-6": {
-    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28839%2Foppiilo--porahtiko-peppusi-karhu-aanikirja",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=fi-kirjat-lisa-6&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28839%2Foppiilo--porahtiko-peppusi-karhu-aanikirja",
     "label": "Katso tuote – Lelufantti",
     "shop": "Lelufantti",
     "network": "TradeTracker",
@@ -7166,7 +7166,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "korut-0": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28479%2Fgalaksi-rannekoru",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-korut-0&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F28479%2Fgalaksi-rannekoru",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -7207,7 +7207,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "korut-7": {
-    "url": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=&u=%2Fproducts%2Fkide-korvakoru",
+    "url": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=fi-korut-7&u=%2Fproducts%2Fkide-korvakoru",
     "label": "Katso tuote – Havu Watches",
     "shop": "Havu Watches",
     "network": "TradeTracker",
@@ -7288,7 +7288,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "korut-kaiverrus": {
-    "url": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=&u=%2Fproducts%2Faava-38mm",
+    "url": "https://tc.tradetracker.net/?c=35259&m=12&a=525413&r=fi-korut-kaiverrus&u=%2Fproducts%2Faava-38mm",
     "label": "Katso tuote – Havu Watches",
     "shop": "Havu Watches",
     "network": "TradeTracker",
@@ -7817,7 +7817,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "lautapelit-2": {
-    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28989%2Fbrain-games-sea-battle-laivanupotus-lautapeli",
+    "url": "https://affiliates.lelufantti.com/c?c=13367&m=2577523&a=525413&r=fi-lautapelit-2&u=https%3A%2F%2Fwww.lelufantti.com%2Fproduct%2F28989%2Fbrain-games-sea-battle-laivanupotus-lautapeli",
     "label": "Katso tuote – Lelufantti",
     "shop": "Lelufantti",
     "network": "TradeTracker",
@@ -7902,7 +7902,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "lautapelit-lisa-5": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27337%2Fdinner-in-paris---illallinen-pariisissa-lautapeli",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-lautapelit-lisa-5&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F27337%2Fdinner-in-paris---illallinen-pariisissa-lautapeli",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -7988,7 +7988,7 @@ const ideaAffiliateLinks = {
     "availability": "supplier_orderable"
   },
   "askartelu-premium-2": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F26500%2Fimpressionistin-vesivarimaalaussetti",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-askartelu-premium-2&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F26500%2Fimpressionistin-vesivarimaalaussetti",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -8188,7 +8188,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "kalastus-5": {
-    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fpilkkijakkarareppu-35-l-nordland-100939",
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_fi-kalastus-5&r=%2Fpilkkijakkarareppu-35-l-nordland-100939",
     "label": "Katso tuote – Virtasenkauppa",
     "shop": "Virtasenkauppa",
     "network": "TradeTracker",
@@ -8227,7 +8227,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "kalastus-junior": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F14251%2Fperuskalastajan-avokelasetti",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-kalastus-junior&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F14251%2Fperuskalastajan-avokelasetti",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -8267,7 +8267,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "kalastus-jigi": {
-    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Favokelasarja-kossi-kuha-219-cm-10-25-g-kalastajan-kanava-90827",
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_fi-kalastus-jigi&r=%2Favokelasarja-kossi-kuha-219-cm-10-25-g-kalastajan-kanava-90827",
     "label": "Katso tuote – Virtasenkauppa",
     "shop": "Virtasenkauppa",
     "network": "TradeTracker",
@@ -8307,7 +8307,7 @@ const ideaAffiliateLinks = {
     "availability": "supplier_stock"
   },
   "kalastus-perhokurssi": {
-    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fkelluntarengas-airoilla-baddy-scandinavian-tackle-90751",
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_fi-kalastus-perhokurssi&r=%2Fkelluntarengas-airoilla-baddy-scandinavian-tackle-90751",
     "label": "Katso tuote – Virtasenkauppa",
     "shop": "Virtasenkauppa",
     "network": "TradeTracker",
@@ -8346,7 +8346,7 @@ const ideaAffiliateLinks = {
     "availability": "supplier_stock"
   },
   "kalastus-onkisetti": {
-    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29412%2Fkalastajan-selviytymissetti",
+    "url": "https://affiliates.mulletoi.com/c?c=13482&m=2577519&a=525413&r=fi-kalastus-onkisetti&u=https%3A%2F%2Fwww.mulletoi.com%2Fproduct%2F29412%2Fkalastajan-selviytymissetti",
     "label": "Katso tuote – Mulletoi",
     "shop": "Mulletoi",
     "network": "TradeTracker",
@@ -8418,7 +8418,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Uistin omalla kuvalla ja tekstillä"
   },
   "kalastus-lisa-6": {
-    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_&r=%2Fkahluuhousut-saappailla-geko-97600%3Ftuotevaihtoehto%3DG90049-43",
+    "url": "https://www.virtasenkauppa.fi/tradetracker/?tt=25224_12_525413_fi-kalastus-lisa-6&r=%2Fkahluuhousut-saappailla-geko-97600%3Ftuotevaihtoehto%3DG90049-43",
     "label": "Katso tuote – Virtasenkauppa",
     "shop": "Virtasenkauppa",
     "network": "TradeTracker",
@@ -9860,7 +9860,7 @@ const ideaAffiliateLinks = {
   "lautapelit-vaajasalo": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=985991&m=FI&u=https%3A%2F%2Fwww.unsolvedcases.fi%2Fproducts%2Fvaajasalon-murhat%3Fvariant%3D51442278990171",
+    "url": "https://addrevenue.io/t?c=3473422&a=985991&m=FI&u=https%3A%2F%2Fwww.unsolvedcases.fi%2Fproducts%2Fvaajasalon-murhat%3Fvariant%3D51442278990171&r=valitsin-lautapelit-vaajasalo",
     "label": "Katso tuote – ARKIV by Unsolved",
     "shop": "ARKIV by Unsolved",
     "sponsored": true,
@@ -9895,7 +9895,7 @@ const ideaAffiliateLinks = {
   "koti-fuzzy": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=986315&m=FI&u=https%3A%2F%2Fwww.teddypost.fi%2Ftuote%2Fnalle-uniriepu-nimella-fuzzy%2F",
+    "url": "https://addrevenue.io/t?c=3473422&a=986315&m=FI&u=https%3A%2F%2Fwww.teddypost.fi%2Ftuote%2Fnalle-uniriepu-nimella-fuzzy%2F&r=valitsin-koti-fuzzy",
     "label": "Katso tuote – TeddyPost",
     "shop": "TeddyPost",
     "sponsored": true,
@@ -9924,7 +9924,7 @@ const ideaAffiliateLinks = {
   "koti-felix": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=986315&m=FI&u=https%3A%2F%2Fwww.teddypost.fi%2Ftuote%2Fkettu-pehmolelu-nimella-felix%2F",
+    "url": "https://addrevenue.io/t?c=3473422&a=986315&m=FI&u=https%3A%2F%2Fwww.teddypost.fi%2Ftuote%2Fkettu-pehmolelu-nimella-felix%2F&r=valitsin-koti-felix",
     "label": "Katso tuote – TeddyPost",
     "shop": "TeddyPost",
     "sponsored": true,
@@ -9953,7 +9953,7 @@ const ideaAffiliateLinks = {
   "liikunta-reittijuliste": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=988638&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmaraton-ja-pyorareittijuliste-gpx-sta-tai-stravasta",
+    "url": "https://addrevenue.io/t?c=3473422&a=988638&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fmaraton-ja-pyorareittijuliste-gpx-sta-tai-stravasta&r=valitsin-liikunta-reittijuliste",
     "label": "Katso tuote – CoolGift",
     "shop": "CoolGift",
     "sponsored": true,
@@ -9984,7 +9984,7 @@ const ideaAffiliateLinks = {
   "liikunta-reittipalapeli": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=988638&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fpersonoitu-palapeli-pyorareitistasi-tai-maratonista",
+    "url": "https://addrevenue.io/t?c=3473422&a=988638&m=FI&u=https%3A%2F%2Fwww.coolgift.com%2Ffi%2Fpersonoitu-palapeli-pyorareitistasi-tai-maratonista&r=valitsin-liikunta-reittipalapeli",
     "label": "Katso tuote – CoolGift",
     "shop": "CoolGift",
     "sponsored": true,
@@ -12417,7 +12417,7 @@ Object.assign(ideaAffiliateLinks, {
   "askartelu-omakuva": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Fcustom-paint-by-numbers%3Fvariant%3D43677320675558",
+    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Fcustom-paint-by-numbers%3Fvariant%3D43677320675558&r=valitsin-askartelu-omakuva",
     "label": "Katso tuote – Paint By Numbers",
     "shop": "Paint By Numbers",
     "sponsored": true,
@@ -12447,7 +12447,7 @@ Object.assign(ideaAffiliateLinks, {
   "askartelu-revontulet": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Fnorthern-lights-and-pines-numeromaalaus%3Fvariant%3D58977779548485",
+    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Fnorthern-lights-and-pines-numeromaalaus%3Fvariant%3D58977779548485&r=valitsin-askartelu-revontulet",
     "label": "Katso tuote – Paint By Numbers",
     "shop": "Paint By Numbers",
     "sponsored": true,
@@ -12477,7 +12477,7 @@ Object.assign(ideaAffiliateLinks, {
   "lautapelit-kirje": {
     "addToFinder": true,
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=985991&m=FI&u=https%3A%2F%2Fwww.unsolvedcases.fi%2Fproducts%2Fviimeinen-kirje%3Fvariant%3D51442166169947",
+    "url": "https://addrevenue.io/t?c=3473422&a=985991&m=FI&u=https%3A%2F%2Fwww.unsolvedcases.fi%2Fproducts%2Fviimeinen-kirje%3Fvariant%3D51442166169947&r=valitsin-lautapelit-kirje",
     "label": "Katso tuote – ARKIV by Unsolved",
     "shop": "ARKIV by Unsolved",
     "sponsored": true,
@@ -13978,7 +13978,7 @@ const digitalGiftCards = [
       100
     ],
     "network": "Addrevenue",
-    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Flahjakortti&clickref=valitsin-maalaus",
+    "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Flahjakortti&r=valitsin-maalaus",
     "reference": "valitsin-maalaus",
     "sourceUrl": "https://www.paintbynumbers.fi/products/lahjakortti",
     "checkedOn": "20.12.2026",
@@ -14141,7 +14141,7 @@ const digitalGiftCards = [
       10
     ],
     "network": "Circlewise",
-    "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti",
+    "url": "https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-elamakerta&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti",
     "sourceUrl": "https://www.antikvaari.fi/lahjakortti",
     "checkedOn": "2.12.2026",
     "delivery": "Sähköpostiin maksun jälkeen",
@@ -15671,9 +15671,13 @@ for (const card of digitalGiftCards) {
       text = 'Onko pilkkireppu jo nähnyt parhaat päivänsä? Anna Virtasenkaupan kortti ja lupaa lähteä mukaan, kun uusi varuste pääsee ensimmäistä kertaa jäälle.';
     }
 
+    // The paint card uses one destination for three selectable values.
+    const addrevenueCard = card.network === 'Addrevenue' && card.reference;
+    const reference = addrevenueCard ? card.reference + '-' + price : card.reference;
+    const cardUrl = addrevenueCard ? card.url.replace('&r=' + card.reference, '&r=' + reference) : card.url;
     ideaAffiliateLinks[id] = {
       addToFinder: true, cardId: card.id, sampleHref: card.sampleHref, alsoIn: card.id === 'vaatteet-hersecret' && price <= 20 ? ['korut'] : card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
-      url: card.network === 'Direct' ? card.sourceUrl : card.url, sourceUrl: card.sourceUrl, network: card.network, reference: card.reference,
+      url: card.network === 'Direct' ? card.sourceUrl : cardUrl, sourceUrl: card.sourceUrl, network: card.network, reference,
       ...(card.landingScope ? {landingScope: card.landingScope, landingCheckedOn: card.landingCheckedOn} : {}),
       shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Katso lahjakortti ' + price + ' € – HerSecret' :
         (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,
