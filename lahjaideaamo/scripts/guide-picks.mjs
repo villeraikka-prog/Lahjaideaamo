@@ -5,7 +5,7 @@ import {getElementsByTagName} from 'domutils';
 import {parseDocument} from 'htmlparser2';
 import catalog from '../idea-affiliate-links.js';
 import tradeGifts from '../trade-gifts.js';
-import {getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
+import {addrevenueGuideUrl, getPartnerGuideLink, taggedPartnerUrl} from './partner-offers.mjs';
 
 const readJson = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url), 'utf8'));
 const guides = readJson('guide-picks');
@@ -136,11 +136,7 @@ export function resolveGuidePick(slug, reference) {
   const url = new URL(pick.href);
   if (pick.sponsored === false ? key !== 'musiikki-kiertue-15' || pick.href !== directShirt
     : url.protocol !== 'https:' || !url.search) throw new Error('Invalid guide destination: ' + reference);
-  const addrevenue = url.origin === 'https://addrevenue.io' && url.pathname === '/t' &&
-    url.searchParams.get('c') === '3473422' && url.searchParams.get('m') === 'FI' &&
-    url.searchParams.getAll('r').length === 1 && url.searchParams.get('r').startsWith('valitsin-');
-  const ref = slug === 'kuvalahjat' && key === 'askartelu-omakuva' ? 'kuvalahjat-omakuva' : slug + '-' + key;
-  const href = addrevenue ? pick.href.replace(/&r=[^&]*/, '&r=' + ref)
+  const href = url.origin === 'https://addrevenue.io' ? addrevenueGuideUrl(pick.href, slug, key)
     : url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
     : tradeReference(pick.href, slug, key);
   return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};

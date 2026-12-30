@@ -109,7 +109,7 @@ test('Adtraction guide placements use the approved channel, ad and product varia
   }
 });
 
-test('Adtraction links in gift guides identify the guide and placement', () => {
+test('Adtraction and Addrevenue links in gift guides identify the guide and placement', () => {
   for (const slug of guideSlugs) {
     const file = slug + '/index.html';
     const source = readFileSync(path.join(root, file), 'utf8');
@@ -117,6 +117,12 @@ test('Adtraction links in gift guides identify the guide and placement', () => {
     const nodes = walk(parseDocument(applyGuideSelection(offers, slug, guideSelection(slug))));
     for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\//.test(node.attribs?.href || ''))) {
       const url = new URL(link.attribs.href);
+      if (url.origin === 'https://addrevenue.io' && url.pathname === '/t') {
+        const refs = url.searchParams.getAll('r');
+        assert.equal(refs.length, 1, file);
+        assert.ok(refs[0].startsWith(slug + '-'), file + ': ' + refs[0]);
+        assert.equal(link.attribs.rel, 'sponsored', file);
+      }
       if (url.pathname !== '/t/t' || !url.searchParams.has('as')) continue;
       assert.deepEqual(url.searchParams.getAll('epi'), [slug], file + ': ' + url.href);
       const placement = url.searchParams.getAll('epi2');
@@ -275,6 +281,19 @@ test('painting clicks distinguish the finder and each guide without changing the
   assert.ok(guideSelection('lahja-vanhemmille').picks.some(p => p.key === 'elamykset-lisa-4'));
   assert.equal(get('kuvalahjat'), base.replace('&r=valitsin-askartelu-omakuva', '&r=kuvalahjat-omakuva'));
   assert.equal(new URL(get('kuvalahjat')).searchParams.get('u'), additions[key].sourceUrl);
+});
+
+test('catalog markers and inline links keep the approved Addrevenue URL apart from the guide reference', () => {
+  for (const [slug, key] of [
+    ['lahja-koiranomistajalle', 'askartelu-omakuva'],
+    ['lahja-lautapelaajalle', 'lautapelit-vaajasalo'],
+    ['syntymapaivalahja-aikuiselle', 'liikunta-reittipalapeli']
+  ]) {
+    const source = readFileSync(path.join(root, slug, 'index.html'), 'utf8');
+    const matches = walk(parseDocument(fillGiftOffers(source, {slug}))).filter(node =>
+      node.name === 'a' && node.attribs?.href?.startsWith('https://addrevenue.io/t?'));
+    assert.ok(matches.some(node => node.attribs.href === additions[key].url.replace('r=valitsin-', 'r=' + slug + '-')), slug);
+  }
 });
 
 test('the Awin campaign keeps its original publisher, destination and both references', () => {

@@ -51,6 +51,16 @@ export function getPartnerGuideLink(id) {
   return guideLinks[id];
 }
 
+export function addrevenueGuideUrl(href, slug, key) {
+  const url = new URL(href);
+  if (!slug || url.origin !== 'https://addrevenue.io' || url.pathname !== '/t' ||
+      url.searchParams.get('c') !== '3473422' || url.searchParams.get('m') !== 'FI' ||
+      url.searchParams.getAll('r').length !== 1 || !url.searchParams.get('r').startsWith('valitsin-')) return href;
+  if (!validId.test(slug) || !validId.test(key)) throw new Error('Invalid Addrevenue guide reference');
+  const ref = slug === 'kuvalahjat' && key === 'askartelu-omakuva' ? 'kuvalahjat-omakuva' : slug + '-' + key;
+  return href.replace(/([?&]r=)[^&]*/, '$1' + ref);
+}
+
 export function taggedPartnerUrl(trackingUrl, placement, id, network = 'Adtraction') {
   if (network !== 'Adtraction') {
     // Network-issued URLs already include the placement. Never rebuild them as Adtraction links.

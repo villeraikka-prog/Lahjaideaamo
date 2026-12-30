@@ -1,7 +1,7 @@
 import {existsSync} from 'node:fs';
 import catalog from '../idea-affiliate-links.js';
 import offers from '../trade-gifts.js';
-import {taggedPartnerUrl} from './partner-offers.mjs';
+import {addrevenueGuideUrl, taggedPartnerUrl} from './partner-offers.mjs';
 
 const byKey = new Map(offers.map(offer => [offer.key, offer]));
 const euros = new Intl.NumberFormat('fi-FI', {style: 'currency', currency: 'EUR'});
@@ -40,7 +40,8 @@ function catalogOffer(key, slug) {
   if (!existsSync(new URL('..' + offer.image, import.meta.url))) throw new Error('Missing product image: ' + key);
   const url = new URL(offer.url);
   if (url.protocol !== 'https:') throw new Error('Invalid affiliate destination: ' + key);
-  const href = url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(offer.url, slug, key) : offer.url;
+  const href = url.pathname === '/t/t' && url.searchParams.has('as')
+    ? taggedPartnerUrl(offer.url, slug, key) : addrevenueGuideUrl(offer.url, slug, key);
   const title = escape(offer.titleOverride);
   const people = offer.participants === 2 ? ' / 2 henkilöä' : offer.participants === 1 ? ' / henkilö' : '';
   const cost = euros.format(offer.price) + people;
