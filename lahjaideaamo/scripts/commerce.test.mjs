@@ -40,14 +40,10 @@ test('guide and article copy omits shipping charges from gift advice', () => {
   }
 });
 
-// Exact CPA URLs issued for these placements. Never accept arbitrary tracker hosts.
-const guideProducts = {
-  'lahja-neulojalle/index.html': [
-    'https://tatrck.com/h/0Hu30_ch0gIC?url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840&s=opas-neuloja&model=CPA'
-  ],
-};
+// Issued by Circlewise for the knitting guide on the Finnish inventory.
+const yarwoLink = 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=opas-neuloja&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840';
 
-test('untracked game cards link directly to the Finnish products and Yarwo has a direct fallback', () => {
+test('untracked game cards link directly to the Finnish products and Yarwo uses a single tracked product link', () => {
   const games = pages.find(page => page.file === 'lahja-pelaajalle/index.html');
   for (const href of [
     'https://startselect.com/fi-fi/playstation-store-lahjakortti-20/26100',
@@ -58,10 +54,17 @@ test('untracked game cards link directly to the Finnish products and Yarwo has a
     assert.ok(link && !link.attribs.rel?.includes('sponsored'), href);
   }
   const bag = resolveGuidePick('lahja-neulojalle', 'x:yarwo-tree');
-  assert.equal(bag.productPage, new URL(bag.href).searchParams.get('url'));
-  assert.equal(new URL(bag.href).searchParams.get('s'), 'opas-neuloja');
-  assert.equal(new URL(bag.productPage).searchParams.get('id'), '100001840');
-  assert.equal(bag.label, 'Avaa Hobby Hall');
+  assert.equal(bag.href, yarwoLink);
+  assert.equal(bag.productPage, undefined);
+  const target = new URL(new URL(bag.href).searchParams.get('r'));
+  assert.equal(target.host, 'hobbyhall.fi');
+  assert.equal(target.searchParams.get('id'), '100001840');
+  assert.equal(bag.label, 'Katso neulekassi – Hobby Hall');
+  const knit = pages.find(page => page.file === 'lahja-neulojalle/index.html');
+  const links = knit.nodes.filter(node => node.name === 'a' && node.attribs?.href?.includes('100001840'));
+  assert.equal(links.length, 1);
+  assert.equal(links[0].attribs.href, yarwoLink);
+  assert.equal(links[0].attribs.rel, 'sponsored');
 });
 
 test('shopping-option links use an affiliate route with a sponsored disclosure', () => {
@@ -74,7 +77,7 @@ test('shopping-option links use an affiliate route with a sponsored disclosure',
       const url = new URL(href);
       const base = url.pathname === '/t/t' && url.searchParams.has('as') ? href.replace(/&epi2?=[^&]*/g, '') : href;
       const legacyTracking = /trackmytarget\.com|kaalimato\.com\/\?a=|[?&](?:tag|awinaffid)=|[?&]a=525413\b/;
-      assert.ok(verifiedCatalogLinks.has(href) || verifiedCatalogLinks.has(base) || legacyTracking.test(href) || guideProducts[file]?.includes(href), file + ': ' + href);
+      assert.ok(verifiedCatalogLinks.has(href) || verifiedCatalogLinks.has(base) || legacyTracking.test(href), file + ': ' + href);
     }
   }
 });
@@ -194,12 +197,8 @@ test('Takeads guide links retain the issued destination and the approved site or
     assert.ok(link && !link.attribs.rel?.includes('sponsored'), file);
     assert.doesNotMatch(text(link), /mainoslinkki/);
   }
-  const subIds = Object.values(guideProducts).flat().map(url => new URL(url).searchParams.get('s'));
+  const subIds = Object.values(guideLinks).map(url => new URL(url).searchParams.get('s'));
   assert.ok(subIds.every(Boolean) && new Set(subIds).size === subIds.length, 'Takeads needs a distinct subId per guide product');
-  for (const [file, urls] of Object.entries(guideProducts)) {
-    const page = pages.find(page => page.file === file);
-    for (const url of urls) assert.ok(page.nodes.some(node => node.name === 'a' && node.attribs?.href === url), file);
-  }
   const issuedLinks = new Set(Object.values(additions).filter(offer => offer.network === 'Takeads').map(offer => offer.url));
   const issuedLink = guideLinks['lahja-koiranomistajalle/index.html'];
   for (const [file, id] of [['lahja-koiranomistajalle/index.html','lemmikit-3'], ['lahja-kalastajalle/index.html','kalastus-7']]) {
@@ -214,7 +213,7 @@ test('Takeads guide links retain the issued destination and the approved site or
   assert.ok(dogGuide.nodes.some(node => node.name === 'img' && node.attribs.src === '/tuote-yoursurprise-kuvamuki.webp' && /esimerkki/.test(node.attribs.alt)));
   for (const {file, nodes} of pages) for (const link of nodes.filter(node => node.name === 'a' && /^https:\/\/tatrck\.com\//.test(node.attribs?.href || ''))) {
     assert.equal(new URL(link.attribs.href).searchParams.get('model').toLowerCase(), 'cpa', file);
-    assert.ok(guideLinks[file] === link.attribs.href || guideProducts[file]?.includes(link.attribs.href), file);
+    assert.ok(guideLinks[file] === link.attribs.href, file);
     assert.ok(!issuedLinks.has(link.attribs.href), 'Do not reuse finder attribution in ' + file);
     assert.equal(link.attribs.referrerpolicy, 'origin', file);
     assert.match(link.attribs.rel || '', /\bsponsored\b/, file);

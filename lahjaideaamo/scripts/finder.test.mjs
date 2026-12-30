@@ -495,13 +495,13 @@ test('TradeTracker additions price the complete tea gift and preserve category s
   assert.equal(lure.image, undefined);
 });
 
-test('Circlewise fills seven existing gifts with accurate prices, photos and physical gift filters', () => {
+test('Circlewise covers eight established gifts with accurate prices, photos and physical gift filters', () => {
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions).filter(([id]) => !currentGapFillIds.has(id));
   const circlewise = entries.filter(([, offer]) => offer.network === 'Circlewise');
   const exactPrices = {'lautapelit-miniatyyrit': 99.99, 'kalastus-4': 48.32,
-    'liikunta-pyora': 236, 'koti-7': 40};
+    'liikunta-pyora': 236, 'koti-7': 40, 'korut-rumpu': 85.91};
   const categories = ['musiikki-1', 'kalastus-ahven', 'liikunta-lumilauta'];
   assert.deepEqual(circlewise.map(([id]) => id).sort(), [...Object.keys(exactPrices), ...categories].sort());
   assert.equal(establishedIdeas.length, 419);
@@ -540,12 +540,18 @@ test('Circlewise fills seven existing gifts with accurate prices, photos and phy
   assert.ok(!ideaPools({interest: 'koti', budget: 75, type: 'elamys'}).targeted.some(idea => idea.id === artwork.id));
 });
 
-test('Takeads fills existing gifts and preserves all earlier destinations', () => {
+test('Takeads additions and the Circlewise migration preserve all earlier product destinations', () => {
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions).filter(([id]) => !currentGapFillIds.has(id));
-  assert.deepEqual(entries.filter(([, offer]) => offer.network === 'Takeads').map(([id]) => id).sort(), ['lemmikit-3', 'elamykset-lisa-6', 'elamykset-premium-1', 'kalastus-7', 'liikunta-lisa-7', 'elamykset-1', 'korut-rumpu'].sort());
-  const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => offer.network !== 'Takeads'));
+  assert.deepEqual(entries.filter(([, offer]) => offer.network === 'Takeads').map(([id]) => id).sort(), ['lemmikit-3', 'elamykset-lisa-6', 'elamykset-premium-1', 'kalastus-7', 'liikunta-lisa-7', 'elamykset-1'].sort());
+  // The rock tumbler belongs to this batch, but now has a working Circlewise deep link.
+  const rock = sandbox.additions['korut-rumpu'];
+  assert.equal(rock.network, 'Circlewise');
+  assert.equal(rock.landingScope, 'exact-product');
+  assert.equal(rock.url, 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=korut-rumpu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259');
+  assert.equal(new URL(new URL(rock.url).searchParams.get('r')).searchParams.get('id'), rock.sourceSKU);
+  const earlierAdditions = Object.fromEntries(entries.filter(([id, offer]) => offer.network !== 'Takeads' && id !== 'korut-rumpu'));
   assert.equal(Object.keys(earlierAdditions).length, 206);
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
@@ -556,7 +562,7 @@ test('Takeads fills existing gifts and preserves all earlier destinations', () =
   assert.equal(establishedIdeas.filter(idea => idea.link && !currentGapFillIds.has(idea.id)).length, 296);
 
   const merchantHomeOffers = entries.filter(([, offer]) => offer.landingScope === 'merchant-home');
-  assert.equal(merchantHomeOffers.length, 6);
+  assert.equal(merchantHomeOffers.length, 5);
   for (const [id, offer] of merchantHomeOffers) {
     const idea = ideasById.get(id);
     assert.equal(offer.landingCheckedOn, '2026-12-30', id);
@@ -594,7 +600,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'ff9fce296ddeb91d5e1e2d1754fb9288f57b907cbd0062f45e76e9dbe1f0335c', 'Reviewed historical enrichment records changed');
+    '6c89c8b68370d4fa18f13f9461c0a2e0ae8adde096ccaca412da0de0fc9b3f0a', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -656,7 +662,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Reviewed baseline includes approved QA copy, type and image corrections; all offers remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '03736bea68ba77ee726a4a1c5425ad9010a11d4e1b2566216e8592c5a25da2c2', 'Reviewed enrichment records changed');
+    '5ecb8b7f752123f9548e1e09cfeb1318e9ff4e2f8481641b53e7170778382ac8', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1080,6 +1086,16 @@ test('replacement delivery clears old promises and requires evidence for electro
   }
 });
 
+test('Retired shirt stays readable by ID while only its checked replacement is active', () => {
+  const shirt = ideasById.get('liikunta-lisa-4');
+  const replacement = ideasById.get('liikunta-stiga');
+  assert.equal(shirt.unavailableSince, '21.12.2026');
+  assert.ok(replacement.link?.checked && !replacement.unavailableSince);
+  for (const idea of ideasById.values()) {
+    if (!idea.unavailableSince) assert.doesNotMatch(idea.link?.url || '', /fansjerseyhub|awinmid=126139\b/i, idea.id);
+  }
+});
+
 test('Placeholder replacements and approved curations preserve untouched offers and every stable ID', () => {
   assert.equal(placeholderIds.size, 83, 'Every remaining unlinked placeholder must be replaced');
   assert.equal(replacementIds.size, 107);
@@ -1093,7 +1109,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'c2bb4cc98f457a20d012bd5c2f5f59211536705de0f9c74d52dff916fc153b53', 'Reviewed established enrichment records changed');
+    '3a6f298da9cdb1038d6e096e1491fc1360180e8fbffe6c991ce4e73dfcc1248e', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);

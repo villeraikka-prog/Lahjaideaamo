@@ -25,7 +25,7 @@ function tradeOffer(key, placementUrl, article) {
   const action = offer.shop === 'Lehtitukku' ? 'Katso lahjatilaus' : 'Katso tuote';
   return '<div class="guide-shop-offer" data-guide-offer="' + key + '" data-idea-id="' + escape(offer.theme + '-' + key) + '">' +
     '<img src="/tuote-tt-' + key + '.webp" width="640" height="500" loading="lazy" decoding="async" alt="' + title + '">' +
-    '<div><p class="guide-offer-price"><strong>' + title + '</strong><span>' + cost + '</span></p><p>' + escape(offer.text) + '</p>' +
+    '<div><p class="guide-offer-price"><strong>' + title + '</strong> <span>' + cost + '</span></p><p>' + escape(offer.text) + '</p>' +
     '<p class="guide-offer-note">' + escape(offer.note) + '</p><p class="guide-offer-action"><a rel="sponsored" href="' + href + '">' +
     action + ' – ' + shop + ' (mainoslinkki)</a></p><small>Hinta tarkistettu ' + escape(offer.checkedOn || '3.12.2026') + '.</small></div></div>';
 }
@@ -46,7 +46,7 @@ function catalogOffer(key, slug) {
   const cost = euros.format(offer.price) + people;
   return '<div class="guide-shop-offer" data-guide-offer="' + key + '" data-idea-id="' + key + '">' +
     '<img src="' + escape(offer.image) + '" loading="lazy" decoding="async" alt="' + escape(offer.imageAlt || offer.titleOverride) + '">' +
-    '<div><p class="guide-offer-price"><strong>' + title + '</strong><span>' + cost + '</span></p><p>' + escape(offer.textOverride) + '</p>' +
+    '<div><p class="guide-offer-price"><strong>' + title + '</strong> <span>' + cost + '</span></p><p>' + escape(offer.textOverride) + '</p>' +
     '<p class="guide-offer-action"><a href="' + escape(href) + '" rel="sponsored" referrerpolicy="origin" aria-label="' +
     escape(offer.label) + ' (mainoslinkki), ' + title + '">' + escape(offer.label) + ' (mainoslinkki)</a></p>' +
     '<small>Hinta tarkistettu ' + escape(offer.checkedOn) + '.</small></div></div>';

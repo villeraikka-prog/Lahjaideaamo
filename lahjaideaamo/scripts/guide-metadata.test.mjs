@@ -93,12 +93,13 @@ test('gift guides render two or three supported recommendations through the shar
       }
       assert.equal(sponsored.length, 1, slug);
       const [link] = sponsored;
-      const bag = slug === 'lahja-neulojalle' && card.attribs['data-guide-selection'] === 'yarwo-tree';
-      assert.equal(links.length, bag ? 2 : 1, slug);
-      if (bag) {
-        const direct = links.find(a => a !== link);
-        assert.equal(direct.attribs.href, new URL(link.attribs.href).searchParams.get('url'));
-        assert.equal(new URL(direct.attribs.href).hostname, 'hobbyhall.fi');
+      assert.equal(links.length, 1, slug);
+      if (slug === 'lahja-neulojalle' && card.attribs['data-guide-selection'] === 'yarwo-tree') {
+        const tracking = new URL(link.attribs.href);
+        assert.equal(tracking.origin, 'https://c.trackmytarget.com');
+        assert.equal(tracking.searchParams.get('i'), 'ig5rnu');
+        assert.equal(tracking.searchParams.get('ref1'), 'opas-neuloja');
+        assert.equal(new URL(tracking.searchParams.get('r')).searchParams.get('id'), '100001840');
       }
       assert.equal(link.attribs.rel, 'sponsored', slug);
       const url = new URL(link.attribs.href);

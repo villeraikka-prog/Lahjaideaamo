@@ -4946,10 +4946,11 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-30"
   },
   "korut-rumpu": {
-    "url": "https://tatrck.com/h/0Hu30_ch0gIC?model=cpa&s=korut-rumpu&url=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259",
-    "label": "Etsi Hobby Hallista",
+    "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=korut-rumpu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259",
+    "label": "Katso kivirumpu – Hobby Hall",
     "shop": "Hobby Hall",
-    "programId": "173196",
+    "programId": "5572",
+    "programSID": "sp5fj5",
     "matchType": "exact",
     "sourceSKU": "117946259",
     "productTitle": "VEVOR KD-C3022 -kivirumpu, 1,81 kg",
@@ -4957,17 +4958,17 @@ const ideaAffiliateLinks = {
     "image": "/tuote-vevor-kivirumpu.webp",
     "imageAlt": "Hobby Hallin VEVOR KD-C3022 -kivirumpu",
     "titleOverride": "VEVOR KD-C3022 -kivirumpu omille löydöille",
-    "textOverride": "Miltä rantakivet näyttävät kiiltäviksi hiottuina? Tarkista valmistajan ohjeesta, mitkä kivet sopivat rumpuun. Kivet ja hioma-aineet hankitaan erikseen.",
-    "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Kodustaar FI. Linkki avaa Hobby Hallin etusivun. Hae ”VEVOR KD-C3022”.",
+    "textOverride": "Miltä rantakivet näyttävät kiiltäviksi hiottuina? Tarkista valmistajan ohjeesta, mitkä kivet sopivat rumpuun. Kivet ja hioma-aineet hankitaan erikseen. Myyjä on Kodustaar FI.",
+    "noteOverride": "Hinta koskee KD-C3022-rumpua. Hioma-aineet ja hiottavat kivet hankitaan erikseen. Varaa laitteelle paikka, jossa pitkä hionta ei häiritse. Myyjä Hobby Hallissa: Kodustaar FI.",
     "typesOverride": [
       "esine"
     ],
-    "network": "Takeads",
+    "network": "Circlewise",
     "sponsored": true,
     "checked": true,
     "checkedOn": "30.12.2026",
     "modeOverride": null,
-    "landingScope": "merchant-home",
+    "landingScope": "exact-product",
     "landingCheckedOn": "2026-12-30"
   },
   "yleinen-2-7": {

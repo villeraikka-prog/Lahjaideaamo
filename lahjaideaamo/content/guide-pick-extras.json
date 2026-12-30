@@ -117,15 +117,14 @@
   },
   "yarwo-tree": {
     "source": ["lahja-neulojalle", "100001840"],
-    "label": "Avaa Hobby Hall",
-    "productPage": "https://hobbyhall.fi/fi/lapset/koulutarvikkeet/askartelu-ja-kasityotarvikkeet/neulomistarvikkeet/yarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja?id=100001840",
+    "label": "Katso neulekassi – Hobby Hall",
     "shop": "Hobby Hall",
     "image": "opas-yarwo.jpg",
     "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
     "price": "49,44 €",
     "priceDate": "29.12.2026",
     "title": "Yarwo Tree -neulekassi",
-    "text": "Kassi kerille, puikoille ja keskeneräiselle neuleelle. Myyjä on Pro Baltic. Hae koodilla 100001840."
+    "text": "Sukat voi jättää kesken ja nostaa seuraavalla kerralla puikkoineen syliin. Langoille ja puikoille on omat paikkansa. Myyjä on Pro Baltic."
   },
   "clover-merkit": {
     "source": [

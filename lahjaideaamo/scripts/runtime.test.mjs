@@ -1006,9 +1006,21 @@ test('gift type counts include cards unlocked by the filter and disable empty ch
   }
 });
 
+test('the rock tumbler uses a single Circlewise product action in saved lists', () => {
+  const page = boot({query: '?ideat=korut-rumpu#suosikit'});
+  const walk = n => [n, ...(n.children || []).flatMap(walk)];
+  const links = walk(parseDocument(page.get('#favorites-list').innerHTML)).filter(node => node.name === 'a');
+  assert.equal(links.length, 1);
+  assert.equal(links[0].attribs.rel, 'sponsored');
+  const tracked = new URL(links[0].attribs.href);
+  assert.equal(tracked.hostname, 'c.trackmytarget.com');
+  assert.equal(tracked.searchParams.get('ref1'), 'korut-rumpu');
+  assert.equal(new URL(tracked.searchParams.get('r')).searchParams.get('id'), '117946259');
+});
+
 test('storefront redirects keep a separate disclosed action and an exact primary destination in shared lists', () => {
   const walk = n => [n, ...(n.children || []).flatMap(walk)];
-  for (const id of ['korut-rumpu','elamykset-1','elamykset-lisa-6','elamykset-premium-1','liikunta-lisa-7','kalastus-7','vaatteet-hersecret-20']) {
+  for (const id of ['elamykset-1','elamykset-lisa-6','elamykset-premium-1','liikunta-lisa-7','kalastus-7','vaatteet-hersecret-20']) {
     const page = boot({query: '?ideat=' + id + '#suosikit'});
     const nodes = walk(parseDocument(page.get('#favorites-list').innerHTML));
     const links = nodes.filter(node => node.name === 'a');
