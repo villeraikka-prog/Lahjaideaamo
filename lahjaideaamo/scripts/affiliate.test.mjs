@@ -81,6 +81,35 @@ test('inline events identify a link consistently and leave its original destinat
   assert.equal(markShopLinks(output),output);
 });
 
+test('secondary teen recommendations and inline Amazon links have distinct, stable placements', () => {
+  for (const slug of ['lahja-teinille','joululahja-teinille']) {
+    const section = elements(read(slug),'section').find(el => el.attribs.class === 'teen-quick-picks');
+    assert.equal(section.attribs['data-guide-placement'], 'teen-more');
+    const event = {version:1, name:'affiliate_click', page:'/' + slug + '/', idea_id:'elamykset-2', surface:'guide', placement:'teen-more'};
+    assert.ok(validEvent(event));
+    assert.ok(!validEvent({...event, surface:'finder'}));
+    assert.ok(!validEvent({...event, page:'/lahja-pelaajalle/'}));
+  }
+  for (const [slug, id, asin, count] of [
+    ['lukijalle','kirjat-4','B0C3BC4QG2',2], ['lukijalle','askartelu-sakura','B0B1J6W9YD',1],
+    ['lahja-lautapelaajalle','lautapelit-kissaflipperi','B08JKYR39Z',2],
+    ['musiikinystavalle','musiikki-otamatone','B0DLJG3BHD',2], ['lahja-pelaajalle','pelaaminen-dualsense','B08H97WTBL',1]
+  ]) {
+    const links = elements(markShopLinks(read(slug)), 'a').filter(el => el.attribs.href?.includes('/product/' + asin));
+    assert.equal(links.length, count, slug);
+    const placements = new Set();
+    for (const anchor of links) {
+      assert.equal(anchor.attribs['data-idea-id'], id);
+      assert.ok(anchor.attribs['data-guide-offer']);
+      assert.equal(anchor.attribs.href, 'https://www.amazon.de/gp/product/' + asin + '?tag=villeraikka-21&creatorsDisableRedirect=true');
+      let section = anchor;
+      while (section && !section.attribs?.['data-guide-placement']) section = section.parent;
+      placements.add(section?.attribs['data-guide-placement'] || 'inline');
+    }
+    assert.equal(placements.size, count, id);
+  }
+});
+
 test('additional guide views, comparison and placement clicks accept only public dimensions', () => {
   const view={version:1,name:'page_view',page:'/lahja-teinitytolle/',viewport:'compact'};
   const click={...view,name:'affiliate_click',idea_id:'elamykset-2',surface:'guide',placement:'age-17'};

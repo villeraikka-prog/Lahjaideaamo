@@ -22,7 +22,7 @@ const teenInterests = new Set(['yllata','pelaaminen','musiikki','kauneus','liiku
 const teenPlacements = new Set(['teen-any', 'teen-13', 'teen-14', 'teen-15', 'teen-16', 'teen-17']);
 const enums = {
   surface: new Set(['guide', 'finder', 'favorites']),
-  placement: new Set(['quick-picks', 'hobby-picker', 'favorite-compare', ...teenPlacements, 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
+  placement: new Set(['quick-picks', 'teen-more', 'hobby-picker', 'favorite-compare', ...teenPlacements, 'guide-body', 'finder', 'favorites', 'inline', 'comparison', 'age-13', 'age-14', 'age-15', 'age-16', 'age-17']),
   recipient: new Set(['', 'teini', 'lapsi', 'ystava', 'kumppani', 'vanhempi', 'tyokaveri']),
   interest: new Set(['yllata', 'retkeily', 'ruoka', 'musiikki', 'kirjat', 'puutarha', 'korut', 'pelaaminen',
     'liikunta', 'kahvi', 'vaatteet', 'kauneus', 'lautapelit', 'koti', 'lemmikit', 'elamykset', 'kalastus', 'askartelu']),
@@ -78,6 +78,8 @@ export function validEvent(event) {
   }
   if ('today' in event && typeof event.today !== 'boolean') return false;
   if (event.placement === 'quick-picks' && event.page.startsWith('/blog/')) return false;
+  if (event.placement === 'teen-more' && (event.surface !== 'guide' ||
+      !['/lahja-teinille/', '/joululahja-teinille/'].includes(event.page))) return false;
   if (teenPlacements.has(event.placement) && (event.page !== '/lahja-teinille/' || event.surface !== 'guide')) return false;
   if (event.placement === 'favorite-compare' && (event.page !== '/' || event.surface !== 'favorites')) return false;
   if (event.name === 'favorite_compare') {
