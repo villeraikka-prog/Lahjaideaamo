@@ -24,6 +24,7 @@ const curationBatchOneIds = new Set(['yleinen-2-7', 'lautapelit-lisa-1', 'kauneu
 const curationBatchTwoIds = new Set(['lautapelit-lisa-4', 'musiikki-4']);
 const curationBatchThreeIds = new Set(['retkeily-2', 'retkeily-3', 'koti-1', 'puutarha-2', 'liikunta-2', 'lemmikit-4']);
 // 29 Dec: new price evidence, same finder links. Keep guide attribution independent.
+const refreshDec30 = new Set(['kirjat-lisa-0','lautapelit-lisa-5','yleinen-0-3']);
 const reviewedDec29 = new Set(["kahvi-2","kahvi-lisa-5","kahvi-lisa-7","kahvi-lisa-4","kahvi-lemmel","koti-muurla-emalimuki","kahvi-churrot","yleinen-1-4","kahvi-lisa-0","koti-fungo","liikunta-keilarata","retkeily-lasten-retkiopas","elamykset-lastenlauantai","koti-fuzzy","koti-soijakynttila","koti-juustolauta","korut-savikaksikko","ruoka-aeronamnam","lautapelit-lisa-3","lemmikit-alpakat","korut-1","askartelu-paintparty","ruoka-kastehelmi","elamykset-ilmailumuseo","korut-korupaja","korut-lisa-6","koti-aalto18","kahvi-piirrosmuki","koti-5","elamykset-3","ruoka-vohvelit","retkeily-luontoleikki","kahvi-kaakaotikut","kahvi-luoto","elamykset-2","lautapelit-1","kirjat-pakohuonekirja","pelaaminen-iq","askartelu-glow-kristallit","lautapelit-pelipoyta","pelaaminen-lisa-5","kirjat-kuvamerkki","pelaaminen-laser","elamykset-virtuaalilento","askartelu-1","kahvi-paahtimot","askartelu-mustekala","pelaaminen-snes-muki","kirjat-lisa-5","korut-perhoskaulakoru","pelaaminen-3","liikunta-lisa-3","pelaaminen-yoshi-pehmo","pelaaminen-minecraft-vihko","kauneus-kasvomaalaus","kauneus-kampaus","pelaaminen-premium-1","pelaaminen-1","kauneus-lisa-1","kauneus-maskipaja","liikunta-lisa-5","liikunta-siirrettava-frisbeekori","musiikki-0","kahvi-sahkoinen-kahvikortti","musiikki-5","korut-0","musiikki-3","askartelu-premium-2","elamykset-4","pelaaminen-anime-hahmo","liikunta-reaktion","pelaaminen-minicurling","liikunta-tanssipari","liikunta-verkot","liikunta-viikinpadel","pelaaminen-varikuula","pelaaminen-nerf","retkeily-jousi","ruoka-illallinen","retkeily-norpat","liikunta-surffi","kauneus-rovaniemi","kauneus-senvana","pelaaminen-tilan-mysteeri","liikunta-5","liikunta-1","liikunta-reittijuliste","liikunta-6","pelaaminen-trackman","liikunta-luhtajoki","elamykset-lisa-2","kalastus-lisa-3","puutarha-maljakko","elamykset-lisa-4","elamykset-lisa-5","kauneus-malin-goetz-discovery","pelaaminen-kaivos","ruoka-paistoteras","ruoka-pons","askartelu-lasiesine","puutarha-lisa-4"]);
 const decemberRefresh = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","kalastus-lisa-4","puutarha-lisa-0","yleinen-2-4","yleinen-2-2","ruoka-4","ruoka-2","kahvi-lisa-0"]);
 const newCurations = new Set(["kauneus-lisa-1","kauneus-2","retkeily-5","retkeily-lisa-1","lautapelit-1","lautapelit-lisa-3","lautapelit-6","lemmikit-muotokuva","lemmikit-lisa-6","ruoka-4","ruoka-2","kahvi-lisa-0"]);
@@ -74,10 +75,16 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
     assert.equal(ideasById.get(id).unavailableSince, '29.12.2026');
     assert.ok(rows.every(row => !row[3].includes(id) && !row[4].includes(id)));
   }
+  // Cluedo now also fits under 50 €, Seppo moves below 15 €, and the
+  // bookmark comes from a different shop. All other eligible IDs were retained.
+  const bands = id => [...new Set(rows.filter(r => r[3].includes(id) || r[4].includes(id)).map(r => r[1]))].sort((a,b) => a-b);
+  assert.deepEqual(bands('kirjat-lisa-0'), [35,50]);
+  assert.deepEqual(bands('lautapelit-lisa-5'), [50,75]);
+  assert.deepEqual(bands('yleinen-0-3'), [15,50]);
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'faeaca80729a3ad80a71905bb57681c6fbc9165e98639b4adca7d376b48da20e');
+    'ce87c316e37e4ab5d35b5b9198c6a474b2031fb5468e765527bb4a79e1e0a600');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1150,7 +1157,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
     assert.ok(idea.title && idea.text && idea.note, id);
     assert.ok(offer.sourceUrl?.startsWith('https://'), id);
     assert.ok(idea.image && (idea.image.startsWith('/') ? existsSync(new URL('..' + idea.image, import.meta.url)) : new URL(idea.image).protocol === 'https:'), 'Missing verified local image: ' + id);
-    assert.equal(idea.quote.checked, reviewedDec29.has(id) ? '29.12.2026' : id === 'elamykset-lisa-2' ? '16.12.2026' : curationBatchThreeIds.has(id) || decemberRefresh.has(id) ? '15.12.2026' : '9.12.2026', id);
+    assert.equal(idea.quote.checked, refreshDec30.has(id) ? '30.12.2026' : reviewedDec29.has(id) ? '29.12.2026' : id === 'elamykset-lisa-2' ? '16.12.2026' : curationBatchThreeIds.has(id) || decemberRefresh.has(id) ? '15.12.2026' : '9.12.2026', id);
     assert.ok(['exact', 'service'].includes(offer.matchType), 'A replacement must name the purchasable gift: ' + id);
   }
 });
@@ -2115,4 +2122,37 @@ test('audited FI references keep the original destination fields and identify th
     }
   }
   assert.equal(refs.size,22);
+});
+
+test('replacement gifts preserve publisher, product option, price, image and finder references', () => {
+  const cases = [
+    ['kirjat-lisa-0', '110794-3', 15.9, 'tuote-kirjat-mustekala.jpg', /Mustekala/i],
+    ['lautapelit-lisa-5', 'MCF-30523', 44.9, 'tuote-cluedo-kartano.jpg', /Cluedo/],
+    ['yleinen-0-3', 'MCF-31304', 13.9, 'tuote-hukka-seppo.jpg', /Seppo/]
+  ];
+  for (const [id, sku, price, image, name] of cases) {
+    const idea = ideasById.get(id), offer = affiliateAdditions[id];
+    assert.equal(idea.maxPrice,price);
+    assert.equal(idea.budgetCeiling,price);
+    assert.equal(offer.sourceSKU,sku);
+    assert.equal(idea.image,'/'+image);
+    assert.match(idea.title,name);
+    assert.equal(idea.mode,undefined);
+    assert.equal(idea.link.sponsored,true);
+    const q = new URL(idea.link.url).searchParams;
+    if (id === 'kirjat-lisa-0') {
+      assert.equal(q.get('as'),'2135692721');
+      assert.equal(q.get('cupa_sku'),sku);
+      assert.equal(q.get('epi'),'lahjavalitsin');
+      assert.equal(q.get('epi2'),id);
+      assert.equal(q.get('url'),'https://www.partyking.fi/3d-kirjanmerkki-110794.html#110794-3');
+      assert.equal(new URL(idea.link.url).hash,'');
+    } else {
+      assert.equal(q.get('a'),'525413');
+      assert.equal(q.get('c'),'13482');
+      assert.equal(q.get('r'),'fi-'+id);
+      assert.equal(q.get('u'),offer.sourceUrl);
+      assert.ok(offer.sourceUrl.includes('/product/'+sku.slice(4)+'/'));
+    }
+  }
 });

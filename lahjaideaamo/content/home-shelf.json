@@ -12,7 +12,7 @@
   {"guide":"joululahja-teinille","pick":"aksolotli","title":"Aksolotli-valaisin","label":"Minecraft-fanille","contain":true,"tags":[]},
 
   {"guide":"18-vuotislahja","pick":"elamykset-2","title":"Hohtominigolf kahdelle","label":"Treffit radalla","tags":["elamys"]},
-  {"guide":"lukijalle","pick":"kirjat-lisa-0","title":"Liiskattu Kisu -kirjanmerkki","label":"Lukijalle","tags":["alle-20"]},
+  {"guide":"lukijalle","pick":"kirjat-lisa-0","contain":true,"title":"Mustekala kirjan väliin","label":"Lukijalle","tags":["alle-20"]},
   {"guide":"tulostettava-lahjakortti","anchor":"voucher-ideas","price":"Maksuton pohja","seller":"Lahjaideaamo","title":"Kortti ja lupaus","label":"Tee itse","image":"/artikkeli-korttiteksti-720.webp","tags":["alle-20","itse"]},
 
   {"guide":"lahja-ihmiselle-jolla-on-kaikkea","pick":"elamykset-lisa-0","title":"Retki Tytyrin kaivokseen","label":"Elämys Lohjalla","tags":["elamys","alle-20"]},
