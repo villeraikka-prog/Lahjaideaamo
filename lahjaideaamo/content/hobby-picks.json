@@ -169,20 +169,22 @@
     "topics": [
       [
         "Rannalta",
-        "Aloittelijalle sopii valmis setti. Jos vapa on jo tuttu ja mieluinen, mieti mitä rannalta vielä puuttuu.",
+        "Ensimmäiselle reissulle sopii valmis setti. Jos vapa on jo tuttu ja mieluinen, reppu vapauttaa kädet rantapolulla.",
         [
+          "kalastus-junior",
           "kalastus-rantavirveli",
           "kalastus-4",
-          "kalastus-junior",
+          "kalastus-ahven",
           "kalastus-onkisetti",
           "kahvi-lisa-3"
         ]
       ],
       [
         "Veneestä",
-        "Kuhaa jigaavalle löytyy oma setti. Haavissa kannattaa tarkistaa varren pituus suhteessa veneen laitaan.",
+        "Jigeistä saa pienen lahjan, jos kuha tai ahven on mieluisin saalis. Haavia valitessa tarkista varren pituus suhteessa veneen laitaan.",
         [
           "kalastus-jigi",
+          "kalastus-ahven",
           "kalastus-4",
           "kalastus-onkisetti",
           "kahvi-lisa-3"
@@ -200,12 +202,12 @@
       ],
       [
         "Vasta aloittelee",
-        "Anna välineen mukana retkipäivä ja lupaa näyttää, miten pääsee alkuun.",
+        "Sopikaa ensimmäinen retkipäivä ja lupaa näyttää, miten siima solmitaan. Repulle on käyttöä sitten, kun omia välineitä on jo kertynyt.",
         [
           "kalastus-junior",
-          "kalastus-rantavirveli",
           "itaranta",
-          "kalastus-onkisetti"
+          "kalastus-onkisetti",
+          "kalastus-rantavirveli"
         ]
       ],
       [

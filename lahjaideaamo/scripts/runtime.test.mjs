@@ -424,6 +424,18 @@ test('Back to the initial unparameterized page restores the original price-order
   assert.deepEqual(page.state(), initial);
 });
 
+test('the first three physical gifts never put two fishing backpacks side by side', () => {
+  for (const budgetMode of ['max', 'band']) for (const budget of [50, 75]) {
+    const page = boot({query: '?aihe=kalastus&tyyppi=esine&budjettimalli=' + budgetMode + '&budjetti=' + budget});
+    const ids = page.state().lastSelection.slice(0, 3);
+    assert.equal(ids.length, 3);
+    assert.ok(ids.filter(id => id === 'kalastus-5' || id === 'kalastus-rantavirveli').length <= 1);
+    if (budgetMode === 'max') {
+      assert.equal(page.idea(ids[0]).budgetCeiling, budget === 50 ? 39.99 : 74.90);
+    }
+  }
+});
+
 test('maximum-budget results start at the highest eligible prices in the selected theme', async () => {
   for (const budget of [35, 50, 75, 100, 150, 300]) {
     const page = boot({query: '?budjettimalli=max&aihe=askartelu&saaja=ystava&tyyppi=esine&budjetti=' + budget});
@@ -472,7 +484,7 @@ test('history traversal replaces the shared list while keeping personal favorite
   await page.navigate('?ideat=kirjat-4,kirjat-4,unknown#suosikit');
   assert.deepEqual(page.state().sharedIds, ['kirjat-4']);
   assert.deepEqual(page.state().savedIds, ['ruoka-atlas']);
-  assert.match(page.get('#favorites-list').innerHTML, /Pieni lukuvalo/);
+  assert.match(page.get('#favorites-list').innerHTML, /Lukuvalo kirjan kummallekin sivulle/);
   await page.navigate('/#suosikit');
   assert.deepEqual(page.state().sharedIds, []);
   assert.match(page.get('#favorites-list').innerHTML, /Marcato/);

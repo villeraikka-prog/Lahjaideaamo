@@ -81,7 +81,7 @@ test('inline events identify a link consistently and leave its original destinat
   assert.equal(markShopLinks(output),output);
 });
 
-test('secondary teen recommendations and inline Amazon links have distinct, stable placements', () => {
+test('secondary teen recommendations and inline product links have distinct, stable placements', () => {
   for (const slug of ['lahja-teinille','joululahja-teinille']) {
     const section = elements(read(slug),'section').find(el => el.attribs.class === 'teen-quick-picks');
     assert.equal(section.attribs['data-guide-placement'], 'teen-more');
@@ -90,21 +90,27 @@ test('secondary teen recommendations and inline Amazon links have distinct, stab
     assert.ok(!validEvent({...event, surface:'finder'}));
     assert.ok(!validEvent({...event, page:'/lahja-pelaajalle/'}));
   }
-  for (const [slug, id, asin, count] of [
-    ['lukijalle','kirjat-4','B0C3BC4QG2',2], ['lukijalle','askartelu-sakura','B0B1J6W9YD',1],
-    ['lahja-lautapelaajalle','lautapelit-kissaflipperi','B08JKYR39Z',2],
-    ['musiikinystavalle','musiikki-otamatone','B0DLJG3BHD',2], ['lahja-pelaajalle','pelaaminen-dualsense','B08H97WTBL',1]
+  for (const [slug, id, sku, count] of [
+    ['lukijalle','kirjat-4','13851',2], ['lukijalle','askartelu-sakura','117051-1',1],
+    ['lahja-lautapelaajalle','lautapelit-kissaflipperi','2803312',2],
+    ['musiikinystavalle','musiikki-otamatone','26285857',2], ['lahja-pelaajalle','pelaaminen-dualsense','7234546',1]
   ]) {
-    const links = elements(markShopLinks(read(slug)), 'a').filter(el => el.attribs.href?.includes('/product/' + asin));
+    const links = elements(markShopLinks(read(slug)), 'a').filter(el => el.attribs['data-idea-id'] === id);
     assert.equal(links.length, count, slug);
     const placements = new Set();
     for (const anchor of links) {
       assert.equal(anchor.attribs['data-idea-id'], id);
       assert.ok(anchor.attribs['data-guide-offer']);
-      assert.equal(anchor.attribs.href, 'https://www.amazon.de/gp/product/' + asin + '?tag=villeraikka-21&creatorsDisableRedirect=true');
+      const q = new URL(anchor.attribs.href).searchParams;
+      assert.deepEqual(q.getAll('as'), ['2135692721']);
+      assert.deepEqual(q.getAll('cupa_sku'), [sku]);
+      assert.deepEqual(q.getAll('epi'), [slug]);
+      assert.equal(anchor.attribs.rel, 'sponsored');
       let section = anchor;
       while (section && !section.attribs?.['data-guide-placement']) section = section.parent;
-      placements.add(section?.attribs['data-guide-placement'] || 'inline');
+      const placement = section?.attribs['data-guide-placement'] || 'inline';
+      assert.deepEqual(q.getAll('epi2'), [id + (placement === 'quick-picks' ? '-nosto' : '')]);
+      placements.add(placement);
     }
     assert.equal(placements.size, count, id);
   }

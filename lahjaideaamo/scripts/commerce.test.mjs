@@ -14,6 +14,15 @@ const additions = createRequire(import.meta.url)('../idea-affiliate-links.js');
 const verifiedCatalogLinks = new Set(Object.values(additions)
   .filter(offer => offer.checked === true && offer.sponsored === true && typeof offer.url === 'string')
   .map(offer => offer.url));
+// The original finder records are embedded in app.js, outside the enrichment file.
+// Compare the whole tracked URL, omitting only the page/idea reference pair.
+const originalFinder = readFileSync(path.join(root, 'app.js'), 'utf8');
+for (const [, href] of originalFinder.matchAll(/\burl: "(https:\/\/[^"]+\/t\/t\?[^"]+&epi=lahjavalitsin&epi2=[a-z0-9-]+&url=[^"]+)"/g)) {
+  const q = new URL(href).searchParams;
+  assert.equal(q.get('as'), '2135692721');
+  assert.ok(q.get('a') && q.get('cupa_sku') && q.get('fid'));
+  verifiedCatalogLinks.add(href.replace(/&epi2?=[^&]*/g, ''));
+}
 const files = ['index.html', ...readdirSync(root, {withFileTypes: true})
   .filter(entry => entry.isDirectory())
   .map(entry => entry.name + '/index.html')

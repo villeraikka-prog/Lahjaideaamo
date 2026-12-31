@@ -60,7 +60,10 @@
       ['Lukulista ja oma kirjanmerkki', 'Kirjoita kolme kirjavinkkiä, perustele jokainen yhdellä virkkeellä ja leikkaa kartongista kirjanmerkki.', ["itse"], 'Romaaneja kannattaa ehdottaa sen perusteella, mitä saaja lukee nyt.'],
       ['Uusi kirja saajan lempilajista', 'Etsi esimerkiksi dekkarien ystävälle uuden sarjan ensimmäinen osa.', ["esine"], 'Kirjasarjan jatko-osa sopii vain, jos aiemmat osat on luettu.'],
       ['Kirjakaupan lahjakortti', 'Kun lukijalla on aina kirja kesken etkä tiedä, mitkä hän on jo lukenut, anna hänen valita seuraava itse. Kirjoita korttiin yksi oma lukuvinkkisi.', ["kortti"], 'Saajan pitää päästä liikkeeseen tai voida käyttää korttia verkossa.'],
-      ['Pieni lukuvalo', 'Nipistimellä kiinnitettävä valo on kätevä, jos toinen nukkuu vieressä.', ["esine"], 'Pöytälamppu sopii paremmin, jos valo tarvitaan nojatuolin viereen.', undefined, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0C3BC4QG2?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}],
+      ["Lukuvalo kirjan kummallekin sivulle", "Toinen haluaa nukkua ja toisella on enää yksi luku jäljellä. Kiinnitä valo kirjaan ja taivuta kumpikin lamppu oman sivunsa päälle.", ["esine"], "Kaksi erikseen suunnattavaa valoa. Mukana on kolme AAA-paristoa.", undefined, {
+        label: "Katso lukuvalo – SmartaSaker", shop: "SmartaSaker", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://on.smartasaker.fi/t/t?a=1954033026&as=2135692721&t=2&tk=1&cupa_sku=13851&fid=2770&epi=lahjavalitsin&epi2=kirjat-4&url=https%3A%2F%2Fwww.smartasaker.fi%2Ffi%2Flukuvalo-kahdella-valaisimella"
+      }, undefined, {price: 27.25, checked: '31.12.2026'}],
       ['Kirjailijailta kahdelle', 'Poimi kirjafestareilta haastattelu tai keskustelu, jonka aihe kiinnostaa teitä molempia.', ["elamys"], 'Osa tapahtumista vaatii ennakkoilmoittautumisen myös maksuttomiin tilaisuuksiin.'],
       ['Lahjakortti ääni- tai e-kirjoihin', 'Käytä saajan tuttua palvelua, jos hänellä on jo lukulaitteella oma kirjasto.', ["kortti"], 'Osa koodeista käy vain uusille tilaajille.'],
       ['Viikonloppu lukemiseen', 'Varaa yö rauhallisesta majapaikasta. Pakatkaa mukaan se paksu kirja, jonka aloittamiseen ei ole muka koskaan aikaa.', ["elamys"], 'Kysy vapaat päivät ennen sitovaa varausta.']
@@ -253,30 +256,30 @@
       boulderointi: [4, ['Boulderointikokeilu kahdelle', 'Anna kutsu matalille kiipeilyseinille. Aloittakaa helpoimmista reiteistä ja poimikaa lopuksi yksi, jota kokeilette vielä yhdessä.', ["elamys"], 'Kalasataman kahden aikuisen sisäänpääsymaksu 36 €. Vuokrakengät valitaan erikseen. Katso oman salin hinnasto ja perehdytys.', 'Kutsu tänään', undefined, [36, 36]]]
     },
     elamykset: {
-      filmikuvausretki: [4, ['Filmikuvausretki Kodak FunSaverilla', 'Anna 27 ruudun kertakäyttökamera ja valitse kolme kuvaushaastetta. Katsokaa retken kuvat yhdessä, kun filmi on kehitetty.', ["esine","elamys"], 'Hinta koskee kameraa. Filmin kehitys ja skannaus valitaan erikseen.', undefined, {
-        label: 'Katso Hobby Hallista',
-        sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-kodak&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fpuhelimet-alylaitteet-ja-kamerat%2Fkamerat-ja-tarvikkeet%2Fpikakamerat%2Fkodak-48617763-fun-saver-27-kertakayttokamera%3Fid%3D8881722'
-      }, undefined, {price: 34.69, checked: '9.12.2026'}]]
+      filmikuvausretki: [4, ["Filmikuvausretki Kodak FunSaverilla", "Anna 27 ruudun kertakäyttökamera ja kolme tehtävää. Etsikää kotikulmilta hauskin kyltti, hienoin varjo ja paikka, jota kumpikaan ei ole ennen huomannut.", ["esine", "elamys"], "Hinta koskee kameraa. Filmin kehitys ja skannaus hankitaan erikseen.", undefined, {
+        label: "Katso Kodak FunSaver – Proshop", shop: "Proshop", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3237782&fid=2143&epi=lahjavalitsin&epi2=elamykset-filmikuvausretki&url=https%3A%2F%2Fwww.proshop.fi%2FKamerat%2FKODAK-Fun-Saver-Otuc-27E-Disposable-Single-Use-Camera%2F3237782"
+      }, undefined, {price: 22.55, checked: '31.12.2026'}]]
     },
     kahvi: {
-      mutteripannu: [4, ['Mutteripannu ja italialainen kahviaamu', 'Anna Bialetti Moka Express 3TZ ja sopikaa ensimmäinen aamukahvi yhdessä. Kolme kuppia tarkoittaa pieniä mokkakuppeja.', ["esine"], 'Hinta koskee pannua. Alumiinipannu tarvitsee induktioliedellä sovitinlevyn.', undefined, {
-        label: 'Katso Hobby Hallista',
-        sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-bialetti&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkoti-ja-keittio%2Fruokailuvalineet-ja-keittiotarvikkeet%2Fkahvipannut-ja-teekannut%2Fbialetti-moka-express-3tz%3Fid%3D170923'
-      }, undefined, {price: 32.50, checked: '3.12.2026'}]]
+      mutteripannu: [4, ["Bialettin mutteripannu ja hidas aamu", "Lupaa tulla lauantaiaamuna keittämään ensimmäinen pannullinen. Kolmen kupin Moka Expressillä syntyy kolme pientä mokkakahvia. Tarkista, ettei saajalla ole induktioliettä.", ["esine"], "Tavallinen alumiininen Moka Express ei toimi sellaisenaan induktioliedellä.", undefined, {
+        label: "Katso Bialetti Moka Express – Proshop", shop: "Proshop", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2773886&fid=2143&epi=lahjavalitsin&epi2=kahvi-mutteripannu&url=https%3A%2F%2Fwww.proshop.fi%2FKahvi-ja-Espresso%2FBialetti-Moka-Express-3-kupillista%2F2773886"
+      }, undefined, {price: 29.08, checked: '31.12.2026'}]]
     },
     askartelu: {
-      jaateloauto: [4, ['Rolife-jäätelöauto koottavaksi', 'Rakenna puinen jäätelöauto tötterökyltteineen. Sopii lahjaksi, jos saaja nauttii pikkutarkasta puuhasta ja haluaa valmiin mallin hyllyyn.', ["esine"], 'Hinta on koottavan jäätelöauton normaalihinta. Myyjä on BIOM.LV SIA.', undefined, {
-        label: 'Katso Hobby Hallista',
-        sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-jaateloauto&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Fpalapelit%2Fpuinen-3d-palapeli-beverlysicecreamtruck-robotime-tgs06%3Fid%3D119855071'
-      }, undefined, {price: 49, checked: '2.12.2026'}]]
+      jaateloauto: [4, ["Kassakaappi, jonka koodilukko rakennetaan itse", "Anna Ugearsin puinen rakennussarja ja suljettu kirjekuori. Saaja saa avata kuoren vasta, kun kassakaapin lukko toimii. Sujauta sisään vaikka lupaus illallisesta.", ["esine"], "Koottava pienoismalli, jossa on toimiva numerolukko. Hinta koskee rakennussarjaa.", undefined, {
+        label: "Katso kassakaappi – Coolstuff", shop: "Coolstuff", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://go.coolstuff.fi/t/t?a=1487385377&as=2135692721&t=2&tk=1&cupa_sku=15035&fid=413&epi=lahjavalitsin&epi2=askartelu-jaateloauto&url=https%3A%2F%2Fwww.coolstuff.fi%2Flelut-pelit%2Fpalapelit%2F3d-palapeli-kassakaappi-pid-15035"
+      }, undefined, {price: 69.95, checked: '31.12.2026'}]]
     }
   };
   const giftAdditions = {
     pelaaminen: {
-      'dualsense': [4, ["Lataustelakka kahdelle PS5-ohjaimelle", "Jos kakkosohjaimesta loppuu virta aina keilavuoron alussa, Sonyn telakalla molemmat saa lataukseen ilman irtojohtoja.", ["esine"], "Sopii DualSense-ohjaimille. Tarkista hinta ja toimitus.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B08H97WTBL?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]]
+      'dualsense': [4, ["Lataustelakka kahdelle PS5-ohjaimelle", "Jos kakkosohjain on aina tyhjä, jätä molemmat pelin jälkeen Sonyn lataustelakkaan. Ensi kerralla pääsette suoraan uusintaotteluun.", ["esine"], "Telakka on tarkoitettu DualSense-ohjaimille. Ohjaimet eivät kuulu hintaan.", undefined, {
+        label: "Katso lataustelakka – CS Megastore", shop: "CS Megastore", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://go.csmegastore.fi/t/t?a=1811255740&as=2135692721&t=2&tk=1&cupa_sku=7234546&fid=1684&epi=lahjavalitsin&epi2=pelaaminen-dualsense&url=https%3A%2F%2Fwww.csmegastore.fi%2Fi%2F7234546%2Fsony-dualsense-latausasema-latausasema-verkkovirtasovitin-2-l%25c3%25a4ht%25c3%25b6liitint%25c3%25a4-sony-dualsense-playstation-5"
+      }, undefined, {price: 30.43, checked: '31.12.2026'}]]
     },
     kalastus: {
       'rantavirveli': [4, ["IFISH X-Wand ensimmäisiin heittoihin","Kuuden jalan avokelasetti sopii nuorelle, joka haluaa harjoitella virvelöintiä rannalta. Antakaa setin mukana yhteinen ilta vesillä.",["esine"],"Tarkista, että vavan pituus sopii käyttäjän käteen.",null,undefined,[50,65]]],
@@ -298,7 +301,10 @@
       'yleiskone': [9, ["Yleiskone pullaperjantaihin","Jos taikinaa tehdään joka viikko, järjestäkää porukalla kone ja varatkaa ensimmäiselle korvapuustierälle yhteinen iltapäivä.",["esine"],"Kysy keittiön tila ja anna saajan valita väri."]]
     },
     musiikki: {
-      'otamatone': [4, ["Pusheen Otamatone", "Pientä soitinta soitetaan liu’uttamalla sormea varrella ja puristamalla kissan suuta. Ensimmäinen haaste: arvaako toinen melodian?", ["esine"], "Tarkista paristot ja koko ennen tilausta.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0DLJG3BHD?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
+      'otamatone': [4, ["Korg monotron Delay -taskusyntikka", "Liu’uta sormea kosketinnauhalla ja käännä kaikua isommalle. Kumpi saa syntikan kuulostamaan ensin siltä, että avaruusalus nousee ilmaan?", ["esine"], "Soittimessa on oma kaiutin ja kuulokeliitäntä. Sävelkorkeutta ohjataan sormella portaattomasti.", undefined, {
+        label: "Katso Korgin syntikka – CS Megastore", shop: "CS Megastore", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://go.csmegastore.fi/t/t?a=1811255740&as=2135692721&t=2&tk=1&cupa_sku=26285857&fid=1684&epi=lahjavalitsin&epi2=musiikki-otamatone&url=https%3A%2F%2Fwww.csmegastore.fi%2Fi%2F26285857%2Fkorg-monotron-delay-analoginen-nauhasyntetisaattori-viiveell%25c3%25a4"
+      }, undefined, {price: 50.29, checked: '31.12.2026'}]],
       'soitin': [8, ["Ensimmäinen sähkökitara ja pieni vahvistin","Käykää kokeilemassa paria kitaraa ja pientä vahvistinta yhdessä. Kitaran kaulasta huomaa nopeasti, mikä tuntuu omassa kädessä hyvältä.",["esine"],"Katso, mitä soitinpaketti sisältää. Lapselle kannattaa sovittaa kokoa."]]
     },
     kirjat: {
@@ -354,13 +360,19 @@
       'varit': [6, ["Kasvomaalaaja juhliin","Pyydä tekijää opettamaan päivänsankarille yksi kuvio, jonka hän saa itse maalata.",["elamys"],"Varmista kesto, matkakulut ja osallistujien määrä.","Kutsu tänään"]]
     },
     lautapelit: {
-      'kissaflipperi': [3, ["A Game of Cat & Mouth kahdelle", "Avatkaa pelilaatikko pöydälle ja singotkaa palloja magneettitassuilla vastustajan puolelle. Erät ovat lyhyitä ja äänekkäitä.", ["esine"], "Tarkista pakkauksen kieli ja pelin ikäsuositus.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B08JKYR39Z?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
+      'kissaflipperi': [3, ["KLASK kahdelle", "Ohjaa nappulaa magneetilla pelilaudan alta ja yritä saada pallo vastustajan maaliin. Ensimmäinen erä on yleensä harjoitusta. Häviäjän mielestä toinenkin.", ["esine"], "Peli on kahdelle. Tarkista pakkauksen sääntökieli ennen tilaamista.", undefined, {
+        label: "Katso KLASK – Proshop", shop: "Proshop", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=2803312&fid=2143&epi=lahjavalitsin&epi2=lautapelit-kissaflipperi&url=https%3A%2F%2Fwww.proshop.fi%2FLautapelit%2FCompeto-KLASK-lautapeli-PohjoismaaENG%2F2803312"
+      }, undefined, {price: 41.89, checked: '31.12.2026'}]],
       'miniatyyrit': [8, ["Miniatyyripelin kahden armeijan aloituslaatikko","Avatkaa laatikko yhdessä ja jakakaa joukot. Kun viimeinen hahmo on koottu, ensimmäinen vastustaja istuu jo pöydän toisella puolella.",["esine"],"Kysy mitä peliä ja painosta saajan porukka pelaa."]],
       'pelipoyta': [9, ["Pöytälevy keskeneräiselle kampanjalle","Irrallinen pelitaso reunuksineen tekee ruokapöydästä pelipöydän. Se sopii etenkin porukalle, jonka peli jatkuu seuraavana iltana.",["esine"],"Mittaa pöytä sekä säilytyspaikka."]],
       'pelitapahtuma': [8, ["Peliviikonloppu tapahtumassa","Hanki tapahtumaliput ja yöpymispaikka kahdelle. Valitkaa ohjelmasta yksi ohjattu peli etukäteen.",["elamys"],"Tarkista perheohjelma, pelien kieli ja ilmoittautuminen.","Kutsu tänään"]]
     },
     koti: {
-      'krysanteemi': [4, ["LEGO-krysanteemi ikkunalaudalle", "Jos viherkasvit tahtovat unohtua, rakentakaa yhdessä keltainen kukka, joka ei kaipaa vettä. Ruukkukin syntyy palikoista.", ["esine"], "Aikuisten LEGO Botanicals 10368. Hinta on Hobbyhall.fi:n normaalihinta.", null, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-krysanteemi&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2Flego-botanicals-krysanteemi-10368%3Fid%3D13995928", "sponsored": true}, undefined, {price: 36.99, checked: '9.12.2026'}]],
+      'krysanteemi': [4, ["LEGO-krysanteemi ikkunalaudalle", "Jos viherkasvien kastelu tahtoo unohtua, rakentakaa yhdessä oranssi krysanteemi. Kukka, nuput ja ruukku syntyvät kaikki palikoista.", ["esine"], "LEGO Botanicals 10368 on suunnattu aikuisille.", undefined, {
+        label: "Katso LEGO-krysanteemi – CS Megastore", shop: "CS Megastore", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://go.csmegastore.fi/t/t?a=1811255740&as=2135692721&t=2&tk=1&cupa_sku=21061007&fid=1684&epi=lahjavalitsin&epi2=koti-krysanteemi&url=https%3A%2F%2Fwww.csmegastore.fi%2Fi%2F21061007%2Flego-botanicals-10368-krysanteemi"
+      }, undefined, {price: 21.45, checked: '31.12.2026'}]],
       'lukusoppi': [8, ["Riipputuoli omaan lukusoppeen","Pehmeään riipputuoliin mahtuvat lukija, kirja ja viltti. Jalustallinen malli sopii myös kotiin, jossa kattoon ei voi porata.",["esine"],"Mittaa jalustan vaatima lattiatila ja tarkista painoraja."]],
       'tahtitaivas': [8, ["Kotiplanetaario pimeisiin iltoihin","Pimentäkää huone ja etsikää katosta yhdessä Otava. Vaihdettavilla tähtikiekoilla näytös vaihtuu illasta toiseen.",["esine"],"Valitse optinen tähtiprojektori ja tarkista huoneen heijastusetäisyys."]],
       'kaiutin': [8, ["Langaton kaiutin lempimusiikille","Jos soittolistat soivat aina puhelimesta, kokeilkaa valittua kaiutinta saajan omalla suosikkikappaleella.",["esine"],"Tarkista liitännät ja äänenvoimakkuuden säätö."]]
@@ -371,7 +383,10 @@
       'kiipeilypuu': [8, ["Kissan kiipeilypuu ikkunapaikalle","Valitkaa tukeva korkea puu, josta kissa näkee pihalle. Ylätason koko on tärkeä etenkin isolle kissalle.",["esine"],"Kysy lattiatila ja kiinnityslupa kodin aikuiselta."]]
     },
     askartelu: {
-      'sakura': [5, ["Rolifen pieni raitiovaunukatu kirjahyllyyn", "Sakura Densya -pienoismallissa kootaan japanilainen katu lyhtyineen ja kirsikankukkineen. Valmis katu sujahtaa kahden kirjan väliin.", ["esine"], "Sopii pitkistä rakennusprojekteista pitävälle. Tarkista ikäsuositus.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B0B1J6W9YD?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
+      'sakura': [5, ["Pieni musiikkisalonki kirjahyllyyn", "Siirrä kahta kirjaa vähän erilleen, niin väliin mahtuu kokonainen huone pianoineen. European Melodyn 278 osassa riittää näperreltävää useaksi illaksi.", ["esine"], "Ohjeet ovat englanniksi. Kokoamiseen tarvitaan liimaa ja valoa varten kaksi AA-paristoa.", undefined, {
+        label: "Katso pienoishuone – Partyking", shop: "Partyking", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://ion.partyking.fi/t/t?a=1954025330&as=2135692721&t=2&tk=1&cupa_sku=117051-1&fid=2751&epi=lahjavalitsin&epi2=askartelu-sakura&url=https%3A%2F%2Fwww.partyking.fi%2Fdiy-book-nook-european-melody-soittorasiakirja-117051.html"
+      }, undefined, {price: 69.9, checked: '31.12.2026'}]],
       'clover': [2, ["Cloverin avattavat silmukkamerkit", "Kolmen koon merkeillä neuloja merkitsee kerroksen alun tai hihan kavennukset. Suljettava merkki käy myös virkkaukseen.", ["esine"], "Valitse setti, jos saaja tekee töitä usealla langanpaksuudella.", null, {"label": "Katso Amazon.de-kaupasta", "url": "https://www.amazon.de/gp/product/B01N32JYNT?tag=villeraikka-21&creatorsDisableRedirect=true", "sponsored": true}]],
       'kudonta': [8, ["Pöytäkangaspuut ja ensimmäinen loimi","Saaja pääsee tekemään oman huivin väri väriltä. Anna mukaan ensimmäisen työn langat ja ilta alkuun pääsemiseen.",["esine"],"Valitse leveys tekijän ja pöydän mukaan."]],
       'animaatio': [8, ["Stop motion -studio omille hahmoille","Kokoa kuvausteline, kaksi säädettävää valoa ja muovailuvärit. Ensimmäinen elokuva voi olla yhden minuutin takaa-ajo keittiönpöydällä.",["esine"],"Tarkista kuvaussovelluksen ja laitteen yhteensopivuus."]]
@@ -379,7 +394,10 @@
   };
   const premiumCatalog = {
     askartelu: [
-      [8, ['LEGO Italian Riviera rakennusprojektiksi', 'Aikuisille suunnatussa setissä rakentuu kokonainen italialainen rantakylä jäätelökauppoineen. Sopii hänelle, joka jättää keskeneräisen pienoismallin pöydälle vielä seuraavaksikin illaksi.', ["esine"], 'Setissä on 3 251 osaa. Varaa valmiille kylälle noin 34 × 31 cm tilaa.', undefined, {"label": "Katso Hobby Hallista", "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-riviera&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Flelut-yli-3-vuotiaille-lapsille%2Flegot-ja-rakennuslelut%2F21359-lego-ideas-italian-riviera%3Fid%3D103946675", "sponsored": true}, undefined, {price: 318.99, checked: '2.12.2026'}]],
+      [8, ["LEGO Italian Riviera rakennusprojektiksi", "Aloitetaanko jäätelökaupasta vai kylän portaista? Italian Rivieran 3 251 palikasta riittää kahdelle tekemistä useaksi illaksi.", ["esine"], "LEGO Ideas 21359 on suunnattu aikuisille.", undefined, {
+        label: "Katso LEGO Italian Riviera – Proshop", shop: "Proshop", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3340406&fid=2143&epi=lahjavalitsin&epi2=askartelu-premium-0&url=https%3A%2F%2Fwww.proshop.fi%2FLEGO%2FLEGO-Ideas-21359-Italian-Riviera%2F3340406"
+      }, undefined, {price: 239.99, checked: '31.12.2026'}]],
       [8, ['Bambu Lab A1 mini 3D-tulostin', 'Hyvä yhteislahja pienoismallien tai omien pelinappuloiden tekijälle, joka on jo kiinnostunut 3D-suunnittelusta.', ["esine"], 'Varaa filamentille oma budjetti ja varmista, että tulostimelle on sopiva, tuuletettava tila.']],
       [9, ['Oma keramiikkavuoro kaveriporukalle', 'Varatkaa ohjaaja ja työpaja, jolla voi tehdä omat aamukahvimukit tai kokeilla dreijaa.', ["elamys"], 'Kysy ryhmähinta, poltot ja valmiiden töiden nouto.', 'Kutsu tänään']]
     ],
@@ -389,16 +407,14 @@
       [8, ['Pelihalli tunniksi omalle porukalle', 'Varatkaa retropelipaikka tai ajosimulaattorit ja sopikaa lyhyt turnaus, jossa kaikkien ei tarvitse tuntea samoja pelejä.', ["elamys"], 'Pyydä hinta koko porukalle ja tarkista, montako pelipaikkaa varaukseen kuuluu.', 'Kutsu tänään']]
     ],
     koti: [
-      [8, ['Samsung HW-B450F -soundbar', 'Jos saaja joutuu leffoissa kelaamaan vuorosanat takaisin, anna äänipalkki ja kutsu ensimmäiseen kotinäytökseen.', ["esine"], 'Tarkista televisiosta HDMI ARC ja varaa bassokaiuttimelle pistorasia.', undefined, {
-        label: 'Katso Hobby Hallista',
-        sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-samsung&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodinkoneet-ja-kodinelektroniikka%2Faani-ja-videolaitteet%2Fkotiteatterikaiuttimet-ja-soundbarit%2Fsamsung-hw-b450fen%3Fid%3D103945915'
-      }, undefined, {price: 189, checked: '3.12.2026'}]],
-      [9, ['Anker Nebula Capsule 3 -projektori', 'Järjestäkää mökillä oma elokuvanäytös. Kannettavan projektorin voi ottaa reissulle mukaan, ja kuvaan riittää vaalea seinä.', ["esine"], 'Sopii parhaiten tilaan, jonka saa pimeäksi. Tarkista myös halutun suoratoistopalvelun tuki.', undefined, {
-        label: 'Katso Hobby Hallista',
-        sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-anker&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Ftoimistolaitteet-ja-tarvikkeet%2Fprojektorit%2Fprojektori-anker-nebula-capsule-3-dlp-led-portable%3Fid%3D106114687'
-      }, undefined, {price: 601, checked: '2.12.2026'}]]
+      [8, ["Samsung HW-B450F -soundbar", "Jos leffailta katkeaa vähän väliä kysymykseen ”mitä se sanoi?”, anna äänipalkki ja lupa valita ensimmäinen elokuva.", ["esine"], "Samsung HW-B450F/EN. Tarkista television ääniliitäntä ja varaa erilliselle bassokaiuttimelle tilaa.", undefined, {
+        label: "Katso Samsungin soundbar – CS Megastore", shop: "CS Megastore", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://go.csmegastore.fi/t/t?a=1811255740&as=2135692721&t=2&tk=1&cupa_sku=24544223&fid=1684&epi=lahjavalitsin&epi2=koti-premium-0&url=https%3A%2F%2Fwww.csmegastore.fi%2Fi%2F24544223%2Fsamsung-hw-b450f-en-soundbar-2-1-kanavainen-bluetooth-musta"
+      }, undefined, {price: 164.1, checked: '31.12.2026'}]],
+      [9, ["Anker Nebula Capsule 3 -projektori", "Tehkää mökin vaaleasta seinästä elokuvakangas ja antakaa ensi-iltaan kaksi käsin kirjoitettua lippua. Pienen projektorin saa mukaan myös seuraavalle reissulle.", ["esine"], "Full HD -projektori sopii parhaiten huoneeseen, jonka saa pimeäksi.", undefined, {
+        label: "Katso Nebula Capsule 3 – Proshop", shop: "Proshop", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://track.adtraction.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3240906&fid=2143&epi=lahjavalitsin&epi2=koti-premium-1&url=https%3A%2F%2Fwww.proshop.fi%2FProjektori%2FAnker-Projektori-Capsule-3-1920-x-1080-200-ANSI-lumens%2F3240906"
+      }, undefined, {price: 599, checked: '31.12.2026'}]]
     ],
     elamykset: [
       [9, ['Kaksi yötä hotellissa ja liput iltaohjelmaan', 'Yhdistä majoitus keikkaan tai esitykseen, jonka saaja todella haluaa nähdä. Jätä seuraava aamu vapaaksi.', ["elamys"], 'Varmista ohjelman päivä ja hotellin peruutusehdot ennen ostoa.', 'Kutsu tänään']],
@@ -509,11 +525,10 @@
     pelaaminen: {
       0: ['Kotiturnaus tutussa pelissä', 'Piirrä ottelukaavio ja kaiverra pahviseen kiertopokaaliin pelin nimi. Ensimmäinen mestari saa nimensä pokaalin kylkeen.', ["itse","elamys"], 'Sopikaa lyhyet erät, niin seuraavan vuoro tulee pian.', 'Itse tehty'],
       2: ['Sohvapeli kahdelle', 'Valitse peli, jossa selvitätte kentän samalla sohvalla. Peli-ilta alkaa siitä, että ojennat saajalle ykkösohjaimen.', ["esine"], 'Etsi pelin tiedoista paikallinen kaksinpeli. Pelkkä verkkomoninpeli ei riitä.', 'Sähköinen'],
-      4: ['Nintendo Switch Sports', 'Haasta saaja keilaukseen tai tennikseen olohuoneessa. Tehkää tulostaulu ja antakaa voittajan valita seuraava laji.', ["esine"], 'Varmista, että saajalla on Switch, kaksi Joy-Con-liikeohjainta ja tilaa pelata television edessä.', undefined, {
-        label: 'Katso Hobby Hallista',
-        sponsored: true,
-        url: 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=fi-switchsports&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Ftietokoneet-ja-pelaaminen%2Fpelaaminen%2Ftietokone-ja-konsolipelit%2Fvideopeli-nintendo-switch-sports-nintendo-switch-game-preorder%3Fid%3D3733537'
-      }, undefined, {price: 59, checked: '2.12.2026'}],
+      4: ["Super Mario Party Jamboree Switchille", "Kutsu porukka koolle ja varaa kaikille oma ohjain. Jamboreessa minipelien mestari ei välttämättä ole se, jolla on lopussa eniten tähtiä.", ["esine"], "Nintendo Switchin peliversio. Osa minipeleistä vaatii Joy-Con-liikeohjaimet.", undefined, {
+        label: "Katso Super Mario Party Jamboree – CS Megastore", shop: "CS Megastore", sponsored: true, checked: true, matchType: 'exact', checkedOn: '31.12.2026',
+        url: "https://go.csmegastore.fi/t/t?a=1811255740&as=2135692721&t=2&tk=1&cupa_sku=21032177&fid=1684&epi=lahjavalitsin&epi2=pelaaminen-lisa-4&url=https%3A%2F%2Fwww.csmegastore.fi%2Fi%2F21032177%2Fnintendo-super-mario-party-jamboree-peli-nintendo-switch-uk4"
+      }, undefined, {price: 53.7, checked: '31.12.2026'}],
       5: ['Ilta pelihallissa', 'Anna ilta pelihallissa ja haastakaa toisenne kolmessa pelissä. Tasapeli ratkaistaan flipperillä.', ["elamys"], 'Katso, ostetaanko hallissa peliaikaa vai maksetaanko kierroksista erikseen.', 'Kutsu tänään'],
       7: ['Osuus toivottuun pelikonsoliin', 'Kootkaa kimppalahja konsoliin, josta saaja on jo puhunut. Merkitkää korttiin summa ja antakaa hänen valita malli.', ["esine"], 'Tarkista ennen ostamista, haluaako saaja levyaseman ja mitä pelejä hän aikoo pelata.']
     },
@@ -1122,13 +1137,13 @@
     lemmikit: ['retkeily'], elamykset: ['musiikki', 'liikunta'], askartelu: ['korut', 'koti']
   };
   const adultPicks = new Set(['liikunta-suppilauta', 'kahvi-espressobaari', 'vaatteet-saunatakki', 'lemmikit-kissapuu', 'korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
-  const childPicks = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'liikunta-puistokiekko', 'pelaaminen-minecraftjuliste', 'kalastus-itaranta', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'pelaaminen-aksolotli', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-rantavirveli', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
+  const childPicks = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'liikunta-puistokiekko', 'pelaaminen-minecraftjuliste', 'kalastus-itaranta', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'pelaaminen-aksolotli', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
   const olderPicks = new Set(['retkeily-lintukiikarit', 'korut-sormus', 'kauneus-peilipoyta', 'ruoka-farkkuessu', 'lautapelit-koronapeli', 'elamykset-retkihuopa', 'vaatteet-mangapinssit', 'puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
   const forChildren = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'liikunta-pyora', 'kirjat-kuvakirjat', 'kahvi-teekutsut']);
-  const forYoungAnglers = new Set(['kalastus-rantavirveli', 'kalastus-junior']);
+  const forYoungAnglers = new Set(['kalastus-junior']);
   const unsuitableForChildren = new Set([
     'kahvi-mutteripannu', 'kahvi-2', 'kahvi-4', 'kahvi-6', 'kahvi-keramiikka', 'kahvi-lisa-4', 'kahvi-lisa-6',
     'kahvi-lisa-2', 'kahvi-lisa-3', 'kahvi-lisa-5', 'kahvi-lisa-7', 'kahvi-7', 'kahvi-iltapaivatee', 'kahvi-5',
@@ -1138,7 +1153,7 @@
     ['pelaaminen-0', 'peli-ilta'], ['pelaaminen-lisa-0', 'peli-ilta'],
     ['pelaaminen-minecraftjuliste', 'minecraft'], ['pelaaminen-minecraft-vihko', 'minecraft'],
     ['kalastus-ahven', 'vieheet'], ['kalastus-2', 'vieheet'],
-    ['kalastus-junior', 'virvelisetti'], ['kalastus-rantavirveli', 'virvelisetti'],
+    ['kalastus-5', 'kalastusreppu'], ['kalastus-rantavirveli', 'kalastusreppu'],
     ['pelaaminen-1', 'pelisaldo'], ['pelaaminen-3', 'pelisaldo'],
     ['lautapelit-7', 'peliviikonloppu'], ['lautapelit-lisa-7', 'peliviikonloppu'],
     ['kahvi-7', 'baristakurssi'], ['kahvi-lisa-7', 'baristakurssi']
@@ -1638,7 +1653,7 @@
     ['lautapelit-7', 'lautapelit-lisa-7'], ['kalastus-2', 'kalastus-ahven'],
     ['lemmikit-kiipeilypuu', 'lemmikit-kissapuu'], ['liikunta-3', 'liikunta-boulderointi'],
     ['ruoka-lisa-4', 'yleinen-2-6'], ['kauneus-6', 'kauneus-kampaus'],
-    ['kahvi-5', 'kahvi-lisa-2']
+    ['kahvi-5', 'kahvi-lisa-2'], ['kalastus-rantavirveli', 'kalastus-5']
   ]);
   const conceptKey = idea => {
     const id = overlappingIdeas.get(idea.id) || idea.id;
@@ -2153,21 +2168,21 @@
   // Only actual product photographs use the tuote- prefix. Other photos illustrate the activity.
   const productDetails = {
     ...Object.fromEntries(shopOffers.map(offer => [offer.theme + '-' + offer.key, [offer.brand, 'tuote-tt-' + offer.key]])),
-    'askartelu-jaateloauto': ['Rolife', 'tuote-qa-askartelu-jaateloauto'], 'askartelu-sakura': ['Rolife', 'tuote-qa-askartelu-sakura'],
-    'askartelu-clover': ['Clover', 'tuote-qa-askartelu-clover'], 'askartelu-premium-0': ['LEGO', 'tuote-qa-askartelu-premium-0'],
-    'kalastus-rantavirveli': ['IFISH', 'tuote-qa-kalastus-rantavirveli'], 'kalastus-ahven': ['Rapala', 'vieheet'],
-    'kalastus-junior': ['Abu Garcia', 'tuote-qa-kalastus-junior'], 'kalastus-hyrrakela': ['Abu Garcia', 'tuote-qa-kalastus-hyrrakela'],
+    'askartelu-jaateloauto': ["Ugears", "tuote-ugears-kassakaappi", "Puusta koottu Ugears-kassakaappi ja pyöreä numerolukko"], 'askartelu-sakura': ["European Melody", "tuote-european-melody", "Kirjojen väliin koottava valaistu musiikkisalonki pianoineen"],
+    'askartelu-clover': ['Clover', 'tuote-qa-askartelu-clover'], 'askartelu-premium-0': ["LEGO Ideas", "tuote-qa-askartelu-premium-0", "Italian Rivieran rantakylä LEGO-palikoista"],
+    'kalastus-rantavirveli': ["Zebco", "tuote-zebco-trophy-reppu"], 'kalastus-ahven': ["Kuntokauppa", "tuote-ahven-kuha-jigit"],
+    'kalastus-junior': ['Abu Garcia', 'tuote-qa-kalastus-junior'], 'kalastus-hyrrakela': ["Lew’s", "tuote-lews-kvd-elite"],
     'kalastus-onkisetti': ['Jasu', 'tuote-qa-kalastus-onkisetti'], 'kalastus-perhokurssi': ['Kymi Fishing', 'kela'],
     'kalastus-1': ['', 'rantapolku'],
     'kalastus-jigi': ['Kalastusretket Joensuu', 'vene'], 'kalastus-valoa': ['Nitecore', 'tuote-tt-nu21'],
     'retkeily-4': ['Nitecore', 'tuote-tt-nu21'], 'vaatteet-usva': ["Globe Hope", "tuote-qa-globe-hope-usva"],
-    'elamykset-filmikuvausretki': ['Kodak', 'tuote-funsaver'], 'kahvi-mutteripannu': ['Bialetti', 'tuote-moka'],
-    'kirjat-4': ["Gritin", "tuote-qa-gritin"], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
-    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ["Otamatone", "tuote-qa-otamatone"],
-    'pelaaminen-lisa-4': ["Nintendo", "tuote-qa-nintendo-switch-sports"], 'pelaaminen-dualsense': ["Sony", "tuote-qa-dualsense"],
-    'pelaaminen-premium-1': ['Logitech', 'tuote-g29'], 'koti-premium-0': ["Samsung", "tuote-qa-samsung-hw-b450f"],
-    'koti-premium-1': ["Anker Nebula", "tuote-qa-nebula-capsule-3"], 'koti-krysanteemi': ["LEGO Botanicals", "tuote-qa-lego-10368"],
-    'kauneus-naamio': ["Biodance", "tuote-qa-biodance-4pack"], 'lautapelit-kissaflipperi': ["Exploding Kittens", "tuote-qa-cat-and-mouth"],
+    'elamykset-filmikuvausretki': ["Kodak", "tuote-funsaver", "Kodak FunSaver -kertakäyttökamera"], 'kahvi-mutteripannu': ["Bialetti", "tuote-bialetti-moka-3", "Alumiininen Bialetti Moka Express kolmen mokkakupin koossa"],
+    'kirjat-4': ["SmartaSaker", "tuote-kaksiosainen-lukuvalo", "Kirjaan kiinnitetty kaksivartinen lukuvalo valaisee aukeaman"], 'kirjat-taikatalvi': ['Tove Jansson', 'kirjat'],
+    'kirjat-muumiperhe': ['Tove Jansson', 'kirjat'], 'musiikki-otamatone': ["Korg", "tuote-korg-monotron-delay", "Musta Korg monotron Delay, oranssit säätimet ja kosketinnauha"],
+    'pelaaminen-lisa-4': ["Nintendo", "tuote-mario-party-jamboree", "Super Mario Party Jamboree -pelikotelo Nintendo Switchille"], 'pelaaminen-dualsense': ["Sony", "tuote-qa-dualsense", "Sonyn mustavalkoinen DualSense-latausasema"],
+    'pelaaminen-premium-1': ['Logitech', 'tuote-g29'], 'koti-premium-0': ["Samsung", "tuote-qa-samsung-hw-b450f", "Samsungin äänipalkki ja erillinen bassokaiutin"],
+    'koti-premium-1': ["Anker Nebula", "tuote-qa-nebula-capsule-3", "Musta sylinterinmuotoinen Nebula Capsule 3 -projektori"], 'koti-krysanteemi': ["LEGO Botanicals", "tuote-qa-lego-10368", "Oranssi LEGO-krysanteemi vihreässä ruukussa"],
+    'kauneus-naamio': ["Biodance", "tuote-qa-biodance-4pack"], 'lautapelit-kissaflipperi': ["KLASK", "tuote-klask-kaksinpeli", "KLASK-pelin sininen pelilauta, magneetit ja keltainen pallo"],
     'liikunta-pyora': ["leg&go", "tuote-qa-legandgo-3in1"], 'liikunta-boulderointi': ['KiipeilyAreena', 'rantapolku'],
     'ruoka-atlas': ["Marcato", "tuote-qa-atlas"], 'korut-sydan': ["Kalevala", "tuote-qa-kalevala"],
     'puutarha-kasvatussetti': ["Helsieni", "tuote-qa-helsieni"], 'lemmikit-muotokuva': ['KOTKAS', 'koira']
@@ -2315,7 +2330,6 @@
     "askartelu-lisa-2": "thread",
     "askartelu-5": "pot",
     "askartelu-lisa-4": "print",
-    "askartelu-animaatio": "movie",
     "askartelu-lisa-6": "flame",
     "kalastus-2": "fish",
     "ruoka-lisa-4": "cheese"
@@ -2328,10 +2342,10 @@
   }
 
   function cardMedia(idea, linkImage = true) {
-    const [originalBrand, key] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
+    const [originalBrand, key, productAlt] = productDetails[idea.id] || ['', subjectPhotos.find(([pattern]) => pattern.test(idea.title))?.[1] || themePhoto[idea.id.split('-')[0]] || 'paketti'];
     const brand = idea.link?.matchType ? (idea.link.shop || '') : originalBrand;
     if (idea.textOnly) return {brand, html: ''};
-    const scene = idea.id === 'askartelu-kudonta' ? 'kortti-lanka' : !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
+    const scene = !productDetails[idea.id] && scenePhotos.find(([pattern]) => pattern.test(idea.title))?.[1];
     const photo = scene || (key.startsWith('tuote-') ? key : 'kortti-' + key);
     // Keep the sketch distinct from Roihu's product photo.
     const illustration = !idea.image && idea.id === 'korut-3' ? {
@@ -2358,7 +2372,7 @@
     const fallbackPhoto = fallbackPhotos[idea.id] ||
       (key.startsWith('tuote-') ? 'kortti-' + (themePhoto[idea.id.split('-')[0]] || 'paketti') : photo);
     const fallback = idea.image ? ' data-fallback-src="/' + fallbackPhoto + '.webp"' : '';
-    const imageAlt = (illustration?.alt || idea.imageAlt || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const imageAlt = (illustration?.alt || idea.imageAlt || (!idea.image && productAlt) || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     const img = '<img class="card-photo' + (productPhoto ? ' card-photo--product' : '') + '" src="' + imageSrc + '"' + responsive + fallback +
       ' width="' + (delivery?.width || 506) + '" height="' + (delivery?.height || 405) + '" loading="lazy" decoding="async" alt="' + imageAlt + '">';
     // The picture can show an item to use the credit on. The main button

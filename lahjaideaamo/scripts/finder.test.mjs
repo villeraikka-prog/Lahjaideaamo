@@ -58,7 +58,7 @@ const recipients = ['', ...Object.keys(recipientLabels)];
 const budgets = Object.keys(budgetLabels).map(Number);
 const sameConcept = new Map([
   ['kalastus-ahven', 'lures'], ['kalastus-2', 'lures'],
-  ['kalastus-junior', 'fishing-set'], ['kalastus-rantavirveli', 'fishing-set'],
+  ['kalastus-5', 'fishing-backpack'], ['kalastus-rantavirveli', 'fishing-backpack'],
   ['pelaaminen-1', 'game-credit'], ['pelaaminen-3', 'game-credit'],
   ['lautapelit-7', 'board-game-weekend'], ['lautapelit-lisa-7', 'board-game-weekend'],
   ['kahvi-7', 'barista-course'], ['kahvi-lisa-7', 'barista-course']
@@ -81,10 +81,17 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   assert.deepEqual(bands('kirjat-lisa-0'), [35,50]);
   assert.deepEqual(bands('lautapelit-lisa-5'), [50,75]);
   assert.deepEqual(bands('yleinen-0-3'), [15,50]);
+  assert.deepEqual(bands('kirjat-4'), [35,50]);
+  assert.deepEqual(bands('lautapelit-kissaflipperi'), [50,75]);
+  assert.deepEqual(bands('pelaaminen-dualsense'), [35,50]);
+  assert.deepEqual(bands('askartelu-jaateloauto'), [75]);
+  assert.deepEqual(bands('kalastus-4'), [75]);
+  assert.deepEqual(bands('kalastus-rantavirveli'), [50,75]);
+  assert.deepEqual(bands('koti-krysanteemi'), [35,50]);
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'ce87c316e37e4ab5d35b5b9198c6a474b2031fb5468e765527bb4a79e1e0a600');
+    'fc50db2166a7b8085b82c6df6ab65eea6e9079a41d5d927d5dd0569e8e3b389a');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -502,19 +509,18 @@ test('TradeTracker additions price the complete tea gift and preserve category s
   assert.equal(lure.image, undefined);
 });
 
-test('Circlewise covers eight established gifts with accurate prices, photos and physical gift filters', () => {
+test('Circlewise covers four established gifts with accurate prices, photos and physical gift filters', () => {
   const sandbox = {};
   vm.runInNewContext(additionsSource + '\nglobalThis.additions = ideaAffiliateLinks;', sandbox);
   const entries = Object.entries(sandbox.additions).filter(([id]) => !currentGapFillIds.has(id));
   const circlewise = entries.filter(([, offer]) => offer.network === 'Circlewise');
-  const exactPrices = {'lautapelit-miniatyyrit': 99.99, 'kalastus-4': 48.32,
-    'liikunta-pyora': 236, 'koti-7': 40, 'korut-rumpu': 85.91};
-  const categories = ['musiikki-1', 'kalastus-ahven', 'liikunta-lumilauta'];
+  const exactPrices = {'liikunta-pyora': 236, 'koti-7': 40, 'korut-rumpu': 85.91};
+  const categories = ['musiikki-1'];
   assert.deepEqual(circlewise.map(([id]) => id).sort(), [...Object.keys(exactPrices), ...categories].sort());
   assert.equal(establishedIdeas.length, 419);
 
   const earlierAdditions = Object.fromEntries(entries.filter(([, offer]) => !['Circlewise', 'Takeads'].includes(offer.network)));
-  assert.equal(Object.keys(earlierAdditions).length, 199);
+  assert.equal(Object.keys(earlierAdditions).length, 203);
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   for (const [id, idea] of prior.ideasById) {
     if (idea.link) assert.equal(ideasById.get(id).link.url, idea.link.url, 'Earlier affiliate destination changed: ' + id);
@@ -607,7 +613,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.equal(Object.keys(earlierAdditions).length, 213);
   // Includes audited product-level click references. IDs, products, prices and other offer fields remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'e49f11ebb79b99e2cc468c2c3502145ecbc39b4f3bb28ddae0d0d05559adde08', 'Reviewed historical enrichment records changed');
+    '750a15ade70690221ed924d1cbf0fe423d3940d3739d63949b68a8dcfe4f4528', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -618,7 +624,7 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   assert.deepEqual(entries.filter(([id]) => stageOneIds.has(id)).map(([id]) => id).sort(), [...stageOneIds].sort());
 
   for (const [id, price, tier] of [
-    ['vaatteet-lisa-5', 52, 2], ['elamykset-5', 22.95, 1], ['kalastus-hyrrakela', 210.33, 4]
+    ['vaatteet-lisa-5', 52, 2], ['elamykset-5', 22.95, 1], ['kalastus-hyrrakela', 169.99, 4]
   ]) {
     const idea = ideasById.get(id);
     assert.equal(prior.ideasById.get(id).link, undefined, id);
@@ -644,9 +650,10 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   }
   assert.ok(ideaPools({interest: 'elamykset', budget: 35}).targeted.some(idea => idea.id === theatre.id));
   const fishing = ideasById.get('kalastus-hyrrakela');
-  assert.match(fishing.title, /Fast Attack/);
+  assert.match(fishing.title, /KVD Elite/);
+  assert.match(fishing.text, /kampi on vasemmalla/);
   assert.doesNotMatch(fishing.title + ' ' + fishing.text, /MAX X/);
-  assert.equal(fishing.image, '/tuote-fast-attack-hyrrakelasetti.webp');
+  assert.equal(fishing.image, '/tuote-lews-kvd-elite.webp');
   assert.ok(existsSync(new URL('..' + fishing.image, import.meta.url)));
   assert.ok(!ideaPools({interest: 'kalastus', budget: 150}).targeted.some(idea => idea.id === fishing.id));
   assert.ok(ideaPools({interest: 'kalastus', budget: 300}).targeted.some(idea => idea.id === fishing.id));
@@ -669,7 +676,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.equal(Object.keys(earlierAdditions).length, 217);
   // Includes audited product-level click references. IDs, products, prices and other offer fields remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '3fbac2f98d0842e156091162b2ba405ba1efa49ea7ba25560318b81498ab04d8', 'Reviewed enrichment records changed');
+    '65b57c42334ee8ec5f2f5670f2f79582aebf79d105bdeb0c8267a3c187186db4', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -682,7 +689,7 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
 
   for (const [id, price, budget] of [
     ['korut-lisa-6', 169, 300], ['kauneus-varit', 295, 300], ['koti-lisa-4', 105, 150],
-    ['elamykset-2', 20, 35], ['elamykset-3', 70, 75], ['kalastus-rantavirveli', 52.88, 75],
+    ['elamykset-2', 20, 35], ['elamykset-3', 70, 75], ['kalastus-rantavirveli', 39.99, 50],
     ['musiikki-lisa-6', 400, 300], ['kahvi-lisa-5', 57.52, 75], ['korut-6', 98, 150],
     ['kahvi-lisa-7', 250, 300], ['liikunta-valmennus', 240, 300]
   ]) {
@@ -715,9 +722,9 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   assert.match(brunch.link.label, /^Valitse brunssilahjakortti/);
   assert.match(brunch.note, /Valitse lahjakorttikaupasta Sunnuntaibrunssi kahdelle hengelle/);
   const fishing = ideasById.get('kalastus-rantavirveli');
-  assert.match(fishing.title, /Sougayilang/);
+  assert.match(fishing.title, /Kalastusreppu/);
   assert.doesNotMatch(fishing.title, /IFISH/);
-  assert.match(fishing.text, /avokela, siima ja viehetarvikkeet/);
+  assert.match(fishing.text, /Zebcon repun vieherasiaan/);
   assert.equal(fishing.mode, undefined);
   const studio = ideasById.get('musiikki-lisa-6');
   assert.match(studio.note, /neljän tunnin session yhdelle/);
@@ -842,7 +849,9 @@ test('gift shopping actions go to external stores, Hobby Hall links retain their
       assert.equal(idea.link.sponsored, true);
     }
   }
-  assert.equal(new URL(new URL(ideasById.get('askartelu-jaateloauto').link.url).searchParams.get('r')).searchParams.get('id'), '119855071');
+  const model = new URL(ideasById.get('askartelu-jaateloauto').link.url).searchParams;
+  assert.equal(model.get('url'), 'https://www.coolstuff.fi/lelut-pelit/palapelit/3d-palapeli-kassakaappi-pid-15035');
+  assert.equal(model.get('epi2'), 'askartelu-jaateloauto');
 });
 
 test('ideas without a verified affiliate destination keep their identity without a shopping link', () => {
@@ -1116,7 +1125,7 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '3264ef4ba812f1ccd7e82e3a63921c55815921bab3d876985fb936cbb3a091c8', 'Reviewed established enrichment records changed');
+    '9b7855e6b95f8b1cbb410bfb516b2d4fea331301427bc2b6ad0b617af81b6dd5', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1610,14 +1619,14 @@ test('postage never changes product budget eligibility or the guide price', () =
   } finally { if (originalPostage === undefined) delete offer.postage; else offer.postage = originalPostage; }
 });
 
-test('explicit product prices determine the correct budget band and use ordinary Hobby Hall prices', () => {
+test('explicit product prices determine the correct budget band and use verified ordinary prices', () => {
   const prices = {
     'retkeily-4': 39.95, 'kalastus-valoa': 39.95, 'kalastus-junior': 24.99,
     'kirjat-taikatalvi': 8, 'kirjat-muumiperhe': 12, 'liikunta-pyora': 236,
-    'elamykset-filmikuvausretki': 34.69, 'kahvi-mutteripannu': 32.5,
-    'askartelu-jaateloauto': 49, 'koti-krysanteemi': 36.99,
-    'askartelu-premium-0': 318.99, 'koti-premium-0': 189,
-    'koti-premium-1': 601, 'pelaaminen-lisa-4': 59,
+    'elamykset-filmikuvausretki': 22.55, 'kahvi-mutteripannu': 29.08,
+    'askartelu-jaateloauto': 69.95, 'koti-krysanteemi': 21.45,
+    'askartelu-premium-0': 239.99, 'koti-premium-0': 164.1,
+    'koti-premium-1': 599, 'pelaaminen-lisa-4': 53.7,
     'elamykset-retkihuopa': 42.9, 'puutarha-kasvatussetti': 29, 'kauneus-naamio': 19.90
   };
   for (const [id, price] of Object.entries(prices)) {
@@ -1636,7 +1645,8 @@ test('explicit product prices determine the correct budget band and use ordinary
   assert.ok(eligible('kahvi', 35).includes('kahvi-mutteripannu'));
   assert.ok(eligible('elamykset', 35).includes('elamykset-filmikuvausretki'));
   assert.ok(!eligible('elamykset', 15).includes('elamykset-filmikuvausretki'));
-  assert.ok(eligible('askartelu', 50).includes('askartelu-jaateloauto'));
+  assert.ok(!eligible('askartelu', 50).includes('askartelu-jaateloauto'));
+  assert.ok(eligible('askartelu', 75).includes('askartelu-jaateloauto'));
   assert.ok(!eligible('pelaaminen', 50).includes('pelaaminen-lisa-4'));
 });
 test('an unavailable gift stays identifiable in an old list and leaves new recommendations', () => {
@@ -2121,7 +2131,7 @@ test('audited FI references keep the original destination fields and identify th
       if (q.get('r').startsWith('fi-')) assert.equal(q.get('r'),'fi-'+idea.id);
     }
   }
-  assert.equal(refs.size,22);
+  assert.equal(refs.size,8);
 });
 
 test('replacement gifts preserve publisher, product option, price, image and finder references', () => {
@@ -2154,5 +2164,59 @@ test('replacement gifts preserve publisher, product option, price, image and fin
       assert.equal(q.get('u'),offer.sourceUrl);
       assert.ok(offer.sourceUrl.includes('/product/'+sku.slice(4)+'/'));
     }
+  }
+});
+
+
+test('reviewed products keep the FI publisher, exact SKU, price, image and finder placement', () => {
+  const products = [
+    ['askartelu-sakura', '1954025330', '2751', '117051-1', 69.9, 'tuote-european-melody.webp', 'https://www.partyking.fi/diy-book-nook-european-melody-soittorasiakirja-117051.html'],
+    ['kirjat-4', '1954033026', '2770', '13851', 27.25, 'tuote-kaksiosainen-lukuvalo.webp', 'https://www.smartasaker.fi/fi/lukuvalo-kahdella-valaisimella'],
+    ['lautapelit-kissaflipperi', '1875158455', '2143', '2803312', 41.89, 'tuote-klask-kaksinpeli.webp', 'https://www.proshop.fi/Lautapelit/Competo-KLASK-lautapeli-PohjoismaaENG/2803312'],
+    ['musiikki-otamatone', '1811255740', '1684', '26285857', 50.29, 'tuote-korg-monotron-delay.webp', 'https://www.csmegastore.fi/i/26285857/korg-monotron-delay-analoginen-nauhasyntetisaattori-viiveell%c3%a4'],
+    ['pelaaminen-dualsense', '1811255740', '1684', '7234546', 30.43, 'tuote-qa-dualsense.webp', 'https://www.csmegastore.fi/i/7234546/sony-dualsense-latausasema-latausasema-verkkovirtasovitin-2-l%c3%a4ht%c3%b6liitint%c3%a4-sony-dualsense-playstation-5'],
+    ['askartelu-jaateloauto', '1487385377', '413', '15035', 69.95, 'tuote-ugears-kassakaappi.webp', 'https://www.coolstuff.fi/lelut-pelit/palapelit/3d-palapeli-kassakaappi-pid-15035'],
+    ['askartelu-premium-0', '1875158455', '2143', '3340406', 239.99, 'tuote-qa-askartelu-premium-0.webp', 'https://www.proshop.fi/LEGO/LEGO-Ideas-21359-Italian-Riviera/3340406'],
+    ['elamykset-filmikuvausretki', '1875158455', '2143', '3237782', 22.55, 'tuote-funsaver.webp', 'https://www.proshop.fi/Kamerat/KODAK-Fun-Saver-Otuc-27E-Disposable-Single-Use-Camera/3237782'],
+    ['kahvi-mutteripannu', '1875158455', '2143', '2773886', 29.08, 'tuote-bialetti-moka-3.webp', 'https://www.proshop.fi/Kahvi-ja-Espresso/Bialetti-Moka-Express-3-kupillista/2773886'],
+    ['kalastus-4', '1771796858', '1532', '1010474', 62.99, 'tuote-fox-rage-speedflow.webp', 'https://www.kuntokauppa.fi/fox-rage-speedflow-ii-compact-haavi'],
+    ['kalastus-ahven', '1771796858', '1532', '1005887', 24.99, 'tuote-ahven-kuha-jigit.webp', 'https://www.kuntokauppa.fi/-jigilajitema-ahven--kuha'],
+    ['kalastus-hyrrakela', '1771796858', '1532', '1007068', 169.99, 'tuote-lews-kvd-elite.webp', 'https://www.kuntokauppa.fi/lews-kvd-elite-hyrrakela-vasen'],
+    ['kalastus-rantavirveli', '1771796858', '1532', '1006212', 39.99, 'tuote-zebco-trophy-reppu.webp', 'https://www.kuntokauppa.fi/trophy-rucksack-and-box-23l'],
+    ['koti-krysanteemi', '1811255740', '1684', '21061007', 21.45, 'tuote-qa-lego-10368.webp', 'https://www.csmegastore.fi/i/21061007/lego-botanicals-10368-krysanteemi'],
+    ['koti-premium-0', '1811255740', '1684', '24544223', 164.1, 'tuote-qa-samsung-hw-b450f.webp', 'https://www.csmegastore.fi/i/24544223/samsung-hw-b450f-en-soundbar-2-1-kanavainen-bluetooth-musta'],
+    ['koti-premium-1', '1875158455', '2143', '3240906', 599, 'tuote-qa-nebula-capsule-3.webp', 'https://www.proshop.fi/Projektori/Anker-Projektori-Capsule-3-1920-x-1080-200-ANSI-lumens/3240906'],
+    ['lautapelit-miniatyyrit', '1875158455', '2143', '3017636', 116.51, 'tuote-heroquest-peruspeli.webp', 'https://www.proshop.fi/Lautapelit/Avalon-Hill-HeroQuest-English/3017636'],
+    ['liikunta-lumilauta', '1487384753', '481', '10272277', 238.9, 'tuote-k2-tree-splitter.webp', 'https://www.jollyroom.fi/urheilu/talviurheilu/lumilautailu/1785004_k2-tree-splitter-lumilauta'],
+    ['pelaaminen-lisa-4', '1811255740', '1684', '21032177', 53.7, 'tuote-mario-party-jamboree.webp', 'https://www.csmegastore.fi/i/21032177/nintendo-super-mario-party-jamboree-peli-nintendo-switch-uk4'],
+    ['askartelu-kudonta', '1811255740', '1684', '7167806', 181.12, 'tuote-cricut-joy-kortit.webp', 'https://www.csmegastore.fi/i/7167806/cricut-joy-leikkauskone'],
+    ['askartelu-animaatio', '1875158455', '2143', '3229501', 189.03, 'tuote-joby-gorillapod-mobile.webp', 'https://www.proshop.fi/Kamerajalustat/Joby-Vloggkit-Smartphone-GorillaPod/3229501']
+  ];
+  const photos = new Set();
+  for (const [id, ad, feed, sku, price, image, target] of products) {
+    const gift = ideasById.get(id);
+    assert.equal(gift.mode, undefined, id);
+    assert.equal(gift.link.sponsored, true, id);
+    assert.equal(gift.link.matchType, 'exact', id);
+    assert.equal(gift.budgetCeiling, price, id);
+    const link = new URL(gift.link.url);
+    assert.equal(link.protocol, 'https:');
+    assert.equal(link.pathname, '/t/t');
+    assert.equal(link.hash, '');
+    for (const [name, value] of Object.entries({as: '2135692721', t: '2', tk: '1', a: ad,
+      fid: feed, cupa_sku: sku, epi: 'lahjavalitsin', epi2: id, url: target})) {
+      assert.deepEqual(link.searchParams.getAll(name), [value], id + ' ' + name);
+    }
+    const media = cardMedia(gift, false);
+    assert.equal(media.source, '/' + image, id);
+    assert.ok(existsSync(new URL('../' + image, import.meta.url)), id);
+    assert.match(media.html, /alt="[^"]+"/, id);
+    photos.add(media.source);
+  }
+  assert.equal(photos.size, products.length);
+  for (const budgetMode of ['band', 'max']) for (const budget of [50, 75]) {
+    const first = ideaPools({interest:'kalastus', budget, budgetMode}).targeted.slice(0, 3);
+    assert.equal(first.length, 3);
+    assert.ok(first.filter(x => ['kalastus-5', 'kalastus-rantavirveli'].includes(x.id)).length <= 1);
   }
 });
