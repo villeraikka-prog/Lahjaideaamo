@@ -14040,6 +14040,11 @@ const digitalGiftCards = [
     "url": "https://addrevenue.io/t?c=3473422&a=988640&m=FI&u=https%3A%2F%2Fwww.paintbynumbers.fi%2Fproducts%2Flahjakortti&r=valitsin-maalaus",
     "reference": "valitsin-maalaus",
     "sourceUrl": "https://www.paintbynumbers.fi/products/lahjakortti",
+    "variantIds": {
+      "25": "41039243772085",
+      "50": "41039243804853",
+      "100": "41039243837621"
+    },
     "checkedOn": "20.12.2026",
     "delivery": "Koodi sähköpostiin heti maksun jälkeen",
     "title": "Maalausilta numero kerrallaan",
@@ -15730,13 +15735,18 @@ for (const card of digitalGiftCards) {
       text = 'Onko pilkkireppu jo nähnyt parhaat päivänsä? Anna Virtasenkaupan kortti ja lupaa lähteä mukaan, kun uusi varuste pääsee ensimmäistä kertaa jäälle.';
     }
 
-    // The paint card uses one destination for three selectable values.
+    // The shop preselects €25 unless the link includes the chosen denomination.
     const addrevenueCard = card.network === 'Addrevenue' && card.reference;
     const reference = addrevenueCard ? card.reference + '-' + price : card.reference;
-    const cardUrl = addrevenueCard ? card.url.replace('&r=' + card.reference, '&r=' + reference) : card.url;
+    const variant = card.variantIds?.[price];
+    const sourceUrl = variant ? card.sourceUrl + '?variant=' + variant : card.sourceUrl;
+    const cardUrl = addrevenueCard
+      ? card.url.replace('&u=' + encodeURIComponent(card.sourceUrl), '&u=' + encodeURIComponent(sourceUrl))
+        .replace('&r=' + card.reference, '&r=' + reference)
+      : card.url;
     ideaAffiliateLinks[id] = {
       addToFinder: true, cardId: card.id, sampleHref: card.sampleHref, alsoIn: card.id === 'vaatteet-hersecret' && price <= 20 ? ['korut'] : card.alsoIn, guideHref: card.guideHref, deliveryLabel: card.delivery,
-      url: card.network === 'Direct' ? card.sourceUrl : cardUrl, sourceUrl: card.sourceUrl, network: card.network, reference,
+      url: card.network === 'Direct' ? sourceUrl : cardUrl, sourceUrl, network: card.network, reference,
       ...(card.landingScope ? {landingScope: card.landingScope, landingCheckedOn: card.landingCheckedOn} : {}),
       shop: card.shop, label: card.id === 'vaatteet-hersecret' ? 'Katso lahjakortti ' + price + ' € – HerSecret' :
         (card.caption ? price + ' € lahjakortti' : 'Valitse ' + price + ' €') + ' – ' + card.shop,

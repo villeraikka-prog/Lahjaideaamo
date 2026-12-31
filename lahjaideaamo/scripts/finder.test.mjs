@@ -1364,6 +1364,11 @@ test('new finder ideas carry exact, verified offers and enter only their intende
       assert.equal(url.searchParams.get('m'), 'FI');
       assert.equal(url.searchParams.get('a'), {'HoopyToys':'987009', 'CoolGift':'988638', 'TeddyPost':'986315', 'ARKIV by Unsolved':'985991', 'Paint By Numbers':'988640'}[offer.shop]);
       assert.equal(url.searchParams.get('u'), offer.sourceUrl);
+      if (offer.cardId === 'askartelu-numerot') {
+        const variant = {25:'41039243772085', 50:'41039243804853', 100:'41039243837621'}[offer.price];
+        assert.ok(variant, id);
+        assert.deepEqual(url.searchParams.getAll('u'), ['https://www.paintbynumbers.fi/products/lahjakortti?variant=' + variant], id);
+      }
     } else if (offer.network === 'Awin') {
       assert.equal(url.origin + url.pathname, 'https://www.awin1.com/cread.php');
       assert.equal(url.searchParams.get('awinaffid'), '3170904');
