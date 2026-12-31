@@ -91,7 +91,7 @@ test('legacy price-band searches retain the reviewed ordered candidate lists', (
   // Every ordered main and surprise candidate across the reviewed 756 band searches.
   assert.equal(rows.length, 756);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
-    'fc50db2166a7b8085b82c6df6ab65eea6e9079a41d5d927d5dd0569e8e3b389a');
+    '8e55dac29ebc401d875c9a47d1d4b113a7008a8db4bcd6378b7104164cd1fa11');
 });
 
 test('maximum budgets include their exact boundary and reject unknown or excessive whole-gift prices', () => {
@@ -1378,6 +1378,14 @@ test('new finder ideas carry exact, verified offers and enter only their intende
     } else if (offer.network === 'Circlewise' && offer.cardId === 'musiikki-elamakerta') {
       assert.equal(url.href, 'https://c.trackmytarget.com/?a=xhqz1l&i=ig5rnu&ref1=fi-elamakerta&r=https%3A%2F%2Fwww.antikvaari.fi%2Flahjakortti');
       assert.equal(url.searchParams.get('r'), offer.sourceUrl);
+    } else if (offer.network === 'Takeads' && id === 'korut-kivisetti') {
+      assert.equal(url.origin + url.pathname, 'https://tatrck.com/h/0Hu30_ch0nKf');
+      assert.equal(offer.programId, '202025');
+      assert.equal(offer.sourceSKU, 'TTU78-1-XX');
+      assert.equal(offer.sourceUrl, 'https://www.shopping4net.fi/Leikkikalut/Leikkikalut/Radio-ohjattavat/DISCOVERY-tieteellinen-kivien-kiillotuskone.htm');
+      assert.deepEqual(url.searchParams.getAll('s'), ['valitsin-korut-kivisetti']);
+      assert.deepEqual(url.searchParams.getAll('url'), [offer.sourceUrl]);
+      assert.equal(url.searchParams.get('model'), 'CPA');
     } else if (offer.network === 'Takeads' && offer.cardId) {
       assert.equal(url.hostname, 'tatrck.com');
       assert.equal(url.searchParams.get('model'), 'CPA');
@@ -1409,6 +1417,35 @@ test('new finder ideas carry exact, verified offers and enter only their intende
       assert.equal(items.filter(item => item === idea).length, Number([primary, ...(offer.alsoIn || [])].includes(interest)), id + '/' + interest);
     }
   }
+});
+
+test('starter stones suit young collectors, and two tumblers never compete in one search', () => {
+  const starter = 'korut-kivisetti', polisher = 'korut-rumpu';
+  const gift = ideasById.get(starter);
+  assert.equal(gift.minAge, 8);
+  assert.equal(gift.budgetCeiling, 54.91);
+  assert.equal(gift.image, '/tuote-discovery-kivirumpu.webp');
+  const ids = (recipient, budget, budgetMode = 'max', today = false) => {
+    const pools = ideaPools({interest: 'korut', recipient, budget, budgetMode, today, type: 'esine'});
+    return [...pools.targeted, ...pools.other].map(item => item.id);
+  };
+  for (const recipient of recipients) for (const budgetMode of ['band', 'max']) {
+    for (const budget of budgetMode === 'band' ? budgets : [15,20,35,50,75,100,150,300]) {
+      const row = ids(recipient, budget, budgetMode);
+      assert.ok(!(row.includes(starter) && row.includes(polisher)));
+      if (recipient === 'lapsi') assert.ok(!row.includes(polisher));
+      if (recipient && !['lapsi','teini'].includes(recipient)) assert.ok(!row.includes(starter));
+      assert.ok(!ids(recipient, budget, budgetMode, true).some(id => id === starter || id === polisher));
+    }
+  }
+  assert.ok(!ids('lapsi', 50).includes(starter));
+  assert.ok(ids('lapsi', 75, 'band').includes(starter));
+  assert.ok(ids('lapsi', 100).includes(starter));
+  assert.ok(!ids('lapsi', 150, 'band').includes(starter));
+  assert.ok(ids('teini', 75).includes(starter));
+  assert.ok(ids('teini', 100).includes(polisher));
+  assert.ok(ids('', 100).includes(polisher));
+  assert.ok(ids('ystava', 150, 'band').includes(polisher));
 });
 
 test('reviewed maximum searches keep three different gifts and photos in price order', () => {

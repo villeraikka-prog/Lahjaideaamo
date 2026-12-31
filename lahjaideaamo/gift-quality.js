@@ -259,6 +259,7 @@ const giftQualityMap = {
   "korut-sydan": { score: 4, family: "ear-cuff", concept: "nonpiercing-ear-cuff" },
   "korut-kivihionta": { score: 5, family: "stone-polishing-experience", concept: "spectrolite-find-and-polish-for-two" },
   "korut-kaiverrus": { score: 4, family: "watch", concept: "wood-quartz-watch" },
+  "korut-kivisetti": { score: 4, family: "rock-tumbler", concept: "home-rock-tumbler" },
   "korut-rumpu": { score: 4, family: "rock-tumbler", concept: "home-rock-tumbler" },
   "korut-roihu": { score: 4, family: "wood-earrings", concept: "wood-dangle-earrings" },
   "korut-korpikello": { score: 5, family: "watch", concept: "wood-automatic-watch" },

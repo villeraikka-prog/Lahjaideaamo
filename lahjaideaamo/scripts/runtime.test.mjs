@@ -1018,6 +1018,19 @@ test('gift type counts include cards unlocked by the filter and disable empty ch
   }
 });
 
+test('saved starter kit and workshop drum keep separate products, disclosures and networks', () => {
+  const page = boot({query: '?ideat=korut-kivisetti,korut-rumpu#suosikit'});
+  const walk = n => [n, ...(n.children || []).flatMap(walk)];
+  const links = walk(parseDocument(page.get('#favorites-list').innerHTML)).filter(node => node.name === 'a');
+  assert.equal(links.length, 2);
+  assert.ok(links.every(link => link.attribs.rel === 'sponsored'));
+  const urls = links.map(link => new URL(link.attribs.href));
+  const discovery = urls.find(url => url.hostname === 'tatrck.com');
+  assert.equal(discovery.searchParams.get('s'), 'valitsin-korut-kivisetti');
+  assert.equal(new URL(discovery.searchParams.get('url')).hostname, 'www.shopping4net.fi');
+  assert.equal(urls.find(url => url.hostname === 'c.trackmytarget.com').searchParams.get('ref1'), 'korut-rumpu');
+});
+
 test('the rock tumbler uses a single Circlewise product action in saved lists', () => {
   const page = boot({query: '?ideat=korut-rumpu#suosikit'});
   const walk = n => [n, ...(n.children || []).flatMap(walk)];

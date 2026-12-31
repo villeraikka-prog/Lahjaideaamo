@@ -5005,6 +5005,44 @@ const ideaAffiliateLinks = {
     "landingScope": "merchant-home",
     "landingCheckedOn": "2026-12-30"
   },
+  "korut-kivisetti": {
+    "addToFinder": true,
+    "network": "Takeads",
+    "shop": "Shopping4net",
+    "programId": "202025",
+    "url": "https://tatrck.com/h/0Hu30_ch0nKf?url=https%3A%2F%2Fwww.shopping4net.fi%2FLeikkikalut%2FLeikkikalut%2FRadio-ohjattavat%2FDISCOVERY-tieteellinen-kivien-kiillotuskone.htm&s=valitsin-korut-kivisetti&model=CPA",
+    "sourceUrl": "https://www.shopping4net.fi/Leikkikalut/Leikkikalut/Radio-ohjattavat/DISCOVERY-tieteellinen-kivien-kiillotuskone.htm",
+    "sourceSKU": "TTU78-1-XX",
+    "productTitle": "Discovery Rock Tumbler",
+    "reference": "valitsin-korut-kivisetti",
+    "label": "Katso kivirumpu – Shopping4net",
+    "matchType": "exact",
+    "priceScope": "whole-gift",
+    "price": 54.91,
+    "modeOverride": null,
+    "sponsored": true,
+    "checked": true,
+    "checkedOn": "31.12.2026",
+    "titleOverride": "Kivet kiiltäviksi omalla kivirummulla",
+    "textOverride": "Kuvatkaa kivet ennen hiontaa. Tunnistatteko ne vielä kiiltävinä? Discoveryn kivirummun mukana tulee kiviä ja kiillotusainetta. 8-vuotiaasta alkaen.",
+    "noteOverride": "Varaa rummulle paikka, jossa pitkä hionta ei häiritse. Ensimmäiset kivet ovat mukana pakkauksessa.",
+    "typesOverride": [
+      "esine"
+    ],
+    "recipients": [
+      "lapsi",
+      "teini"
+    ],
+    "preferredRecipients": [
+      "lapsi"
+    ],
+    "minAge": 8,
+    "giftFamily": "rock-tumbler",
+    "image": "/tuote-discovery-kivirumpu.webp",
+    "imageAlt": "Discoveryn sinivalkoinen kivirumpu, kivet ja kiillotusaine.",
+    "imageCaption": "Tuotekuva",
+    "imageSource": "https://www.shopping4net.fi/Common/PCCs/Products/Grpx/T4Net/Img-TTU78-1-XX_1-large.jpg"
+  },
   "korut-rumpu": {
     "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=korut-rumpu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259",
     "label": "Katso kivirumpu – Hobby Hall",

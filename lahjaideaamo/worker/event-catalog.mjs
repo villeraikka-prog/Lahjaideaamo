@@ -272,6 +272,7 @@ export const eventIdeaIds = [
   "korut-hopeapaja",
   "korut-kaiverrus",
   "korut-kivihionta",
+  "korut-kivisetti",
   "korut-korpikello",
   "korut-korukolmikko",
   "korut-korupaja",

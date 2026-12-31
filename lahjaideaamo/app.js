@@ -1138,7 +1138,7 @@
   };
   const adultPicks = new Set(['liikunta-suppilauta', 'kahvi-espressobaari', 'vaatteet-saunatakki', 'lemmikit-kissapuu', 'korut-korpikello', 'kalastus-pilkkiteltta', 'liikunta-brunssi', 'lautapelit-horror', 'lautapelit-pullo', 'pelaaminen-sonic', 'koti-kukka', 'askartelu-premium-0', 'koti-krysanteemi', 'kauneus-naamio']);
   const childPicks = new Set(['lautapelit-piirrajaarvaa', 'askartelu-vesimaalaus', 'liikunta-puistokiekko', 'pelaaminen-minecraftjuliste', 'kalastus-itaranta', 'elamykset-aarteenetsinta', 'musiikki-mikrofoni', 'pelaaminen-aksolotli', 'retkeily-kaleidoskooppi', 'askartelu-brio', 'askartelu-jungle', 'elamykset-taika', 'kirjat-aku', 'askartelu-safari', 'liikunta-pyora', 'kalastus-junior', 'kalastus-onkisetti', 'kahvi-rooibos', 'kahvi-teekutsut', 'kahvi-kaakaobaari', 'kahvi-keramiikka']);
-  const olderPicks = new Set(['retkeily-lintukiikarit', 'korut-sormus', 'kauneus-peilipoyta', 'ruoka-farkkuessu', 'lautapelit-koronapeli', 'elamykset-retkihuopa', 'vaatteet-mangapinssit', 'puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
+  const olderPicks = new Set(['korut-rumpu', 'retkeily-lintukiikarit', 'korut-sormus', 'kauneus-peilipoyta', 'ruoka-farkkuessu', 'lautapelit-koronapeli', 'elamykset-retkihuopa', 'vaatteet-mangapinssit', 'puutarha-pontto', 'koti-durin', 'pelaaminen-zelda', 'korut-roihu', 'vaatteet-visarusetti', 'askartelu-aalto', 'retkeily-nokipannu', 'kahvi-siirapit', 'ruoka-pizza', 'ruoka-fondue', 'koti-episodi', 'liikunta-fillari', 'musiikki-soundi', 'puutarha-4', 'askartelu-premium-1',
     'kirjat-7', 'vaatteet-lisa-5', 'kahvi-mutteripannu', 'kahvi-lisa-4', 'kahvi-6',
     'kahvi-lisa-6', 'askartelu-jaateloauto', 'askartelu-sakura', 'koti-premium-0', 'koti-premium-1',
     'kauneus-6', 'kauneus-5', 'kauneus-lisa-3', 'ruoka-premium-0', 'ruoka-premium-2']);
@@ -1298,6 +1298,7 @@
       // Choose the larger package only when it survived the same filters.
       const ids = new Set(results.map(item => item.id));
       return results.filter(item =>
+        (item.id !== 'korut-kivisetti' || !ids.has('korut-rumpu')) &&
         (item.id !== 'kahvi-paahtimot' || !ids.has('kahvi-lisa-5')) &&
         (item.id !== 'pelaaminen-flipperi' || !ids.has('pelaaminen-lisa-5')) &&
         (item.id !== 'elamykset-virtuaalilento' || !ids.has('elamykset-lisa-4')) &&
