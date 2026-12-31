@@ -28,8 +28,10 @@ export function markShopLinks(html) {
 }
 
 // Rebuilt from the final rendered HTML, including articles and standalone links.
-export async function writeEventCatalog(root, pages) {
+export async function writeEventCatalog(root, pages, guideFavorites) {
   const ids = new Set([...Object.keys(quality), ...offers.map(offer => offer.theme + '-' + offer.key)]);
+  // Readers can still open and follow a saved gift after a guide rotates its picks.
+  for (const {id} of guideFavorites) ids.add(id);
   for (const html of pages.values()) {
     for (const [, id] of html.matchAll(/data-idea-id="([^"]+)"/g)) if (key.test(id)) ids.add(id);
     for (const [, id] of html.matchAll(/data-guide-offer="([^"]+)"/g)) {

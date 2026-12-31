@@ -49,10 +49,11 @@ test('guide and article copy omits shipping charges from gift advice', () => {
   }
 });
 
-// Issued by Circlewise for the knitting guide on the Finnish inventory.
-const yarwoLink = 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=opas-neuloja&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840';
+// Exact Adtraction feed URL for the guide-only item, with the nested URL encoded.
+const bowlLink = 'https://on.smartasaker.fi/t/t?a=1954033026&as=2135692721&t=2&tk=1&cupa_sku=13058&fid=2770&url=https%3A%2F%2Fwww.smartasaker.fi%2Ffi%2Fpuinen-lankakulho';
+verifiedCatalogLinks.add(bowlLink);
 
-test('untracked game cards link directly to the Finnish products and Yarwo uses a single tracked product link', () => {
+test('untracked game cards link directly to the Finnish products', () => {
   const games = pages.find(page => page.file === 'lahja-pelaajalle/index.html');
   for (const href of [
     'https://startselect.com/fi-fi/playstation-store-lahjakortti-20/26100',
@@ -62,18 +63,22 @@ test('untracked game cards link directly to the Finnish products and Yarwo uses 
     const link = games.nodes.find(node => node.name === 'a' && node.attribs?.href === href);
     assert.ok(link && !link.attribs.rel?.includes('sponsored'), href);
   }
-  const bag = resolveGuidePick('lahja-neulojalle', 'x:yarwo-tree');
-  assert.equal(bag.href, yarwoLink);
-  assert.equal(bag.productPage, undefined);
-  const target = new URL(new URL(bag.href).searchParams.get('r'));
-  assert.equal(target.host, 'hobbyhall.fi');
-  assert.equal(target.searchParams.get('id'), '100001840');
-  assert.equal(bag.label, 'Katso neulekassi – Hobby Hall');
-  const knit = pages.find(page => page.file === 'lahja-neulojalle/index.html');
-  const links = knit.nodes.filter(node => node.name === 'a' && node.attribs?.href?.includes('100001840'));
+});
+
+test('the yarn bowl uses distinct guide and inline references for the same Finnish item', () => {
+  const slug = 'lahja-neulojalle';
+  const bowl = resolveGuidePick(slug, 'x:lankakulho');
+  assert.equal(bowl.href, taggedPartnerUrl(bowlLink, slug, 'lankakulho'));
+  assert.equal(bowl.price, '42,74 €');
+  assert.equal(bowl.image, '/tuote-puinen-lankakulho.webp');
+  const knit = pages.find(page => page.file === slug + '/index.html');
+  const links = knit.nodes.filter(node => node.name === 'a' && node.attribs?.href?.includes('cupa_sku=13058&'));
   assert.equal(links.length, 1);
-  assert.equal(links[0].attribs.href, yarwoLink);
+  assert.equal(links[0].attribs.href, taggedPartnerUrl(bowlLink, slug, 'lankakulho-tekstissa'));
   assert.equal(links[0].attribs.rel, 'sponsored');
+  const legacy = createRequire(import.meta.url)('../content/guide-favorites.json').ideas.find(x => x.id === 'guide-pick-yarwo-tree');
+  assert.equal(legacy.title, 'Yarwo Tree -neulekassi');
+  assert.equal(legacy.link.url, 'https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=opas-neuloja&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840');
 });
 
 test('shopping-option links use an affiliate route with a sponsored disclosure', () => {

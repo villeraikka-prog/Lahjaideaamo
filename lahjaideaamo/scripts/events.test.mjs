@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import {Miniflare, convertV4MiniflareOptions, Response as RuntimeResponse} from 'miniflare';
 import {collectEvent, validEvent} from '../worker/events.mjs';
 import cardTexts from '../card-texts.js';
+import savedIdeas from '../guide-favorites-catalog.js';
 
 const origin = 'https://lahjaideaamo.fi';
 const event = {version: 1, name: 'affiliate_click', page: '/lahja-teinille/',
@@ -14,6 +15,12 @@ const event = {version: 1, name: 'affiliate_click', page: '/lahja-teinille/',
 const request = (body = event, init = {}) => new Request(origin + '/api/events', {
   method: 'POST', headers: {origin, 'content-type': 'application/json', 'sec-fetch-site': 'same-origin'},
   body: JSON.stringify(body), ...init
+});
+
+test('saved guide gifts retain click tracking even after a guide changes', () => {
+  const click = {...event, page: '/', surface: 'favorites', placement: 'favorites'};
+  for (const {id} of savedIdeas) assert.ok(validEvent({...click, idea_id: id}), id);
+  assert.equal(validEvent({...click, idea_id: 'guide-pick-unknown-gift'}), false);
 });
 
 test('group gift tools count only the action on the matching page, never the entered data', () => {

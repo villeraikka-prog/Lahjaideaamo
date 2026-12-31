@@ -118,6 +118,26 @@
         "sponsored": true,
         "matchType": "exact"
       }
+    },
+    {
+      "id": "guide-pick-yarwo-tree",
+      "title": "Yarwo Tree -neulekassi",
+      "text": "Sukat voi jättää kesken ja nostaa seuraavalla kerralla puikkoineen syliin. Langoille ja puikoille on omat paikkansa. Myyjä on Pro Baltic.",
+      "image": "/opas-yarwo.jpg",
+      "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
+      "imageCaption": "Tuotekuva",
+      "types": [
+        "esine"
+      ],
+      "price": "49,44 €",
+      "maxPrice": 49.44,
+      "link": {
+        "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=opas-neuloja&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840",
+        "label": "Katso neulekassi – Hobby Hall",
+        "shop": "Hobby Hall",
+        "sponsored": true,
+        "matchType": "exact"
+      }
     }
   ]
 }

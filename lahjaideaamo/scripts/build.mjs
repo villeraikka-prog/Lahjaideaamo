@@ -212,7 +212,7 @@ if (cloudflare) {
     if (anchors.has(to) && !anchors.get(to).has(id)) throw Error('Broken anchor ' + from + ' -> ' + to + '#' + id);
   }
 }
-await writeEventCatalog(root, shopPages);
+await writeEventCatalog(root, shopPages, guideFavoriteIdeas);
 if (cloudflare) {
   const {checkRelease} = await import('./release-check.mjs');
   await checkRelease();

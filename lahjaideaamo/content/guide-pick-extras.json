@@ -115,16 +115,16 @@
     "text": "Pienet 13 cm:n sakset mahtuvat ompelu- tai neulepussiin ja sopivat langanpäiden katkaisuun. Tarkista kätisyys.",
     "label": "Katso ompelusakset – Proshop"
   },
-  "yarwo-tree": {
-    "source": ["lahja-neulojalle", "100001840"],
-    "label": "Katso neulekassi – Hobby Hall",
-    "shop": "Hobby Hall",
-    "image": "opas-yarwo.jpg",
-    "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
-    "price": "49,44 €",
-    "priceDate": "29.12.2026",
-    "title": "Yarwo Tree -neulekassi",
-    "text": "Sukat voi jättää kesken ja nostaa seuraavalla kerralla puikkoineen syliin. Langoille ja puikoille on omat paikkansa. Myyjä on Pro Baltic."
+  "lankakulho": {
+    "source": ["lahja-neulojalle", "cupa_sku=13058&"],
+    "label": "Katso lankakulho – SmartaSaker",
+    "shop": "SmartaSaker",
+    "image": "tuote-puinen-lankakulho.webp",
+    "imageAlt": "Punainen lankakerä mäntypuisessa kulhossa. Lanka kulkee reunan kierteestä.",
+    "price": "42,74 €",
+    "priceDate": "31.12.2026",
+    "title": "Puinen lankakulho",
+    "text": "Mahtuuko nojatuolin viereen halkaisijaltaan 15-senttinen kulho? Pakkaa mukaan kerä sukkalankaa saajan lempivärissä."
   },
   "clover-merkit": {
     "source": [

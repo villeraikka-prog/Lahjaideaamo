@@ -94,12 +94,12 @@ test('gift guides render two or three supported recommendations through the shar
       assert.equal(sponsored.length, 1, slug);
       const [link] = sponsored;
       assert.equal(links.length, 1, slug);
-      if (slug === 'lahja-neulojalle' && card.attribs['data-guide-selection'] === 'yarwo-tree') {
+      if (slug === 'lahja-neulojalle' && card.attribs['data-guide-selection'] === 'lankakulho') {
         const tracking = new URL(link.attribs.href);
-        assert.equal(tracking.origin, 'https://c.trackmytarget.com');
-        assert.equal(tracking.searchParams.get('i'), 'ig5rnu');
-        assert.equal(tracking.searchParams.get('ref1'), 'opas-neuloja');
-        assert.equal(new URL(tracking.searchParams.get('r')).searchParams.get('id'), '100001840');
+        assert.equal(tracking.origin, 'https://on.smartasaker.fi');
+        assert.equal(tracking.searchParams.get('as'), '2135692721');
+        assert.equal(tracking.searchParams.get('cupa_sku'), '13058');
+        assert.equal(tracking.searchParams.get('url'), 'https://www.smartasaker.fi/fi/puinen-lankakulho');
       }
       assert.equal(link.attribs.rel, 'sponsored', slug);
       const url = new URL(link.attribs.href);

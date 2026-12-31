@@ -116,6 +116,26 @@ const guideFavoriteIdeas = [
     }
   },
   {
+    "id": "guide-pick-yarwo-tree",
+    "title": "Yarwo Tree -neulekassi",
+    "text": "Sukat voi jättää kesken ja nostaa seuraavalla kerralla puikkoineen syliin. Langoille ja puikoille on omat paikkansa. Myyjä on Pro Baltic.",
+    "image": "/opas-yarwo.jpg",
+    "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
+    "imageCaption": "Tuotekuva",
+    "types": [
+      "esine"
+    ],
+    "price": "49,44 €",
+    "maxPrice": 49.44,
+    "link": {
+      "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=opas-neuloja&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840",
+      "label": "Katso neulekassi – Hobby Hall",
+      "shop": "Hobby Hall",
+      "sponsored": true,
+      "matchType": "exact"
+    }
+  },
+  {
     "id": "guide-pick-kuvapalapeli",
     "title": "Palapeli omasta valokuvasta",
     "text": "Valitse kuva yhteisestä reissusta tai juhlapäivästä. 120 palan palapelin mukana tulee painettu mallikuva yhteistä kokoamishetkeä varten.",
@@ -233,21 +253,21 @@ const guideFavoriteIdeas = [
     }
   },
   {
-    "id": "guide-pick-yarwo-tree",
-    "title": "Yarwo Tree -neulekassi",
-    "text": "Sukat voi jättää kesken ja nostaa seuraavalla kerralla puikkoineen syliin. Langoille ja puikoille on omat paikkansa. Myyjä on Pro Baltic.",
-    "image": "/opas-yarwo.jpg",
-    "imageAlt": "Yarwon puukuvioinen Tree-neulekassi ja pieni vetoketjupussi",
+    "id": "guide-pick-lankakulho",
+    "title": "Puinen lankakulho",
+    "text": "Mahtuuko nojatuolin viereen halkaisijaltaan 15-senttinen kulho? Pakkaa mukaan kerä sukkalankaa saajan lempivärissä.",
+    "image": "/tuote-puinen-lankakulho.webp",
+    "imageAlt": "Punainen lankakerä mäntypuisessa kulhossa. Lanka kulkee reunan kierteestä.",
     "imageCaption": "Tuotekuva",
     "types": [
       "esine"
     ],
-    "price": "49,44 €",
-    "maxPrice": 49.44,
+    "price": "42,74 €",
+    "maxPrice": 42.74,
     "link": {
-      "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=opas-neuloja&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Flapset%2Fkoulutarvikkeet%2Faskartelu-ja-kasityotarvikkeet%2Fneulomistarvikkeet%2Fyarwo-villalaukku-neulekassi-matkoille-kasilaukku-virkkauslangalle-ja%3Fid%3D100001840",
-      "label": "Katso neulekassi – Hobby Hall",
-      "shop": "Hobby Hall",
+      "url": "https://on.smartasaker.fi/t/t?a=1954033026&as=2135692721&t=2&tk=1&cupa_sku=13058&fid=2770&epi=suosikit&epi2=lankakulho&url=https%3A%2F%2Fwww.smartasaker.fi%2Ffi%2Fpuinen-lankakulho",
+      "label": "Katso lankakulho – SmartaSaker",
+      "shop": "SmartaSaker",
       "sponsored": true,
       "matchType": "exact"
     }
