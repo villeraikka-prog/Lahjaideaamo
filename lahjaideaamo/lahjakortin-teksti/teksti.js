@@ -1,6 +1,19 @@
 const el = id => document.getElementById(id);
 const input = document.querySelector('.studio-controls');
-const status = document.querySelector('[role=status]');
+const status = el('text-status');
+const manual = el('manual-copy');
+const combined = el('combined-text');
+function resetManualCopy() {
+  manual.hidden = true;
+  combined.value = '';
+}
+function selectText(text, note) {
+  manual.hidden = false;
+  combined.value = text;
+  status.textContent = note;
+  combined.focus();
+  combined.select();
+}
 const output = el('message'), promise = el('promise');
 const options = [
   ['illallinen', 'Minä varaan pöydän. Sinä saat valita ravintolan.', 'Tällä kertaa kumpikaan meistä ei tiskaa. Minä varaan pöydän.'],
@@ -14,6 +27,7 @@ let edited = false, started = false;
 function track(name) { window.LahjaEvents?.track(name); }
 function start() { if (!started) { started = true; track('tool_start'); } }
 function compose() {
+  resetManualCopy();
   const who = el('who').selectedIndex, kind = el('what').selectedIndex, tone = el('tone').selectedIndex;
   el('other').hidden = kind !== 5;
   if (edited) { status.textContent = 'Säilytin muokkauksesi. Valitse Muodosta uusi teksti, jos haluat korvata viestin.'; return; }
@@ -26,7 +40,7 @@ function compose() {
   status.textContent = '';
 }
 input.addEventListener('input', () => { start(); compose(); });
-for (const field of [output, promise]) field.addEventListener('input', () => { start(); edited = true; status.textContent = ''; });
+for (const field of [output, promise]) field.addEventListener('input', () => { start(); edited = true; resetManualCopy(); status.textContent = ''; });
 el('fresh').onclick = () => { start(); edited = false; compose(); status.textContent = 'Teksti päivitetty.'; };
 function values() {
   start();
@@ -40,21 +54,29 @@ function values() {
 el('copy').onclick = async () => {
   const v = values();
   if (!v) return;
+  const text = v.gift + '\n' + v.message;
+  const stillCurrent = () => v.gift === promise.value.trim() && v.message === output.value.trim();
   try {
-    await navigator.clipboard.writeText(v.gift + '\n' + v.message);
-    status.textContent = 'Lahja ja viesti kopioitu.';
-    track('text_copy');
+    await navigator.clipboard.writeText(text);
   } catch {
-    output.select();
-    status.textContent = 'Kopioi valittu viesti käsin.';
+    if (stillCurrent()) selectText(text, 'Automaattinen kopiointi ei onnistunut. Kopioi valittu teksti käsin.');
+    return;
   }
+  if (stillCurrent()) {
+    resetManualCopy();
+    status.textContent = 'Lahja ja viesti kopioitu.';
+  }
+  track('text_copy');
 };
 el('open').onclick = () => {
   const v = values();
   if (!v) return;
   try {
     sessionStorage.setItem('lahja-siirto', JSON.stringify({...v, expires: Date.now()+60000}));
-  } catch { status.textContent = 'Selain esti siirron. Kopioi teksti ja avaa lahjakorttipohja valikosta.'; return; }
+  } catch {
+    selectText(v.gift + '\n' + v.message, 'Selain esti siirron. Kopioi valittu teksti ja avaa lahjakorttipohja valikosta.');
+    return;
+  }
   track('text_transfer');
   location.assign('/tulostettava-lahjakortti/?siirto=1#voucher-editor');
 };

@@ -1,0 +1,794 @@
+[
+  {
+    "id": "yleinen-2-2",
+    "src": "https://cdn.coolstuff.com/pub_images/large/24336_01.jpg?timestamp=1779329665",
+    "sourceSha256": "14ad9de4ed979fd1c34f691952898c72c1547fd8191e99454031c310220ced60",
+    "sourceBytes": 62551,
+    "variants": [
+      {
+        "file": "responsive-partner-yleinen-2-2-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 11146,
+        "sha256": "55ef398e96e96f332979093932d3fddf8445e577476e2d16fe9adeb706df7fe2"
+      },
+      {
+        "file": "responsive-partner-yleinen-2-2-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 62004,
+        "sha256": "0d484ebe86d7f178df1c3def21cf894434e04e3ad52a9dbeda0d2688de71849d"
+      }
+    ]
+  },
+  {
+    "id": "yleinen-2-4",
+    "src": "https://cdn.coolstuff.com/pub_images/large/21920_01.jpg?timestamp=1730200339",
+    "sourceSha256": "1466f140fb2c468c5c5352b93e7298283bed428174b0c23b8bde040a43d13c45",
+    "sourceBytes": 38634,
+    "variants": [
+      {
+        "file": "responsive-partner-yleinen-2-4-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 5396,
+        "sha256": "3f580f869659f3a3e61c5f31921ccb73eeff5afc80efe4befe60bce0f88740fa"
+      },
+      {
+        "file": "responsive-partner-yleinen-2-4-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 30568,
+        "sha256": "449e600c891ae45e0f3a5944d3b4ce585a81186a8fe4003e8f665431d9cdb1ca"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-3",
+    "src": "https://younameit.fi/wp-content/uploads/2022/06/nimi-vaalea-kuksa-1.png",
+    "sourceSha256": "02e56173f655764e2df461bcd7f1da949006a50b38f98f5cdac9081423dc565d",
+    "sourceBytes": 604342,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-3-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 7508,
+        "sha256": "293ac502408cdf8b7ec2ee2bb203644bcdd0684ea0db7abfc2e3f83d9638712f"
+      },
+      {
+        "file": "responsive-partner-retkeily-3-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 33570,
+        "sha256": "e905b3f704ef1cda25c3bcdc1c617747badc271e21d31d348b361e7fc1e1df9a"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-5",
+    "src": "https://scandinavianoutdoor.imgix.net/dynamic/productimages/sizes/full/bc57bd0a-4d56-48fc-84e4-e632a3fe5494.jpeg?w=1200&fit=max&fm=jpg&auto=compress&bg=ffffff",
+    "sourceSha256": "1f670c8f9a005ff0b8b48343bcb194f1ec0390f765edb968aad2ed3cd6d1ac5d",
+    "sourceBytes": 50591,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-5-228.webp",
+        "width": 228,
+        "height": 115,
+        "size": 3582,
+        "sha256": "7dd2827128d7a517a2460ec31f79eb7347c19b216307b738d5aface5e5ce684f"
+      },
+      {
+        "file": "responsive-partner-retkeily-5-680.webp",
+        "width": 680,
+        "height": 344,
+        "size": 19382,
+        "sha256": "d1c0b41d0124434ead6d38ea890a83c3608ded29b1b833b9915b8b2c25d2aaff"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-6",
+    "src": "https://media.partioaitta.fi/detail/5637948856_a_skule_28_fjaellraeven_24.jpg",
+    "sourceSha256": "d45a69a90748eaa84c00f5e0e4f309b8e0900cbb46ab75fae925294596c2ec3b",
+    "sourceBytes": 51009,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-6-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 4444,
+        "sha256": "e8c7290d55223706f8f871373a0346877cd48934f93590c4f3a8a377534b67bd"
+      },
+      {
+        "file": "responsive-partner-retkeily-6-600.webp",
+        "width": 600,
+        "height": 600,
+        "size": 23864,
+        "sha256": "013e53d8b42cbd5591fa68e5075744a7024a04ed8ddc4ab4155aa1f0f7f022e6"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-7",
+    "src": "https://media.partioaitta.fi/detail/2400000828297_a_nanowave_45_reg_marmot_110.jpg",
+    "sourceSha256": "1155670bfb7939f62ec79133d5ae53bc072365bbe3e69caec12cd2e80f8efb57",
+    "sourceBytes": 21931,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-7-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 1954,
+        "sha256": "4d822a7641c5d6c1dc3684dd1ab935cef04b011a0a4c225b93c5f1be9fbfbd02"
+      },
+      {
+        "file": "responsive-partner-retkeily-7-600.webp",
+        "width": 600,
+        "height": 600,
+        "size": 7052,
+        "sha256": "754840eeda9c2b1f08651511acab56bf1ad006cb1fd08083b8ee4549f7e2344f"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-makuupussi",
+    "src": "https://media.partioaitta.fi/detail/2400001358731_a_viking_600_170cm_warmpeace_110.jpg",
+    "sourceSha256": "fd9ab70a4a69bef049021a795f50aa65723ae30fa617c386ae3756251fec33ef",
+    "sourceBytes": 38268,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-makuupussi-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 3414,
+        "sha256": "70eae3ef8888a58c659befdfae7f73d84e43a46d59a3d42cdc7a5915cacba016"
+      },
+      {
+        "file": "responsive-partner-retkeily-makuupussi-600.webp",
+        "width": 600,
+        "height": 600,
+        "size": 17512,
+        "sha256": "9923c8b1bf36dc84714da6e8bfb10454d4acf4d2d88721eba8ad6f1db2df416c"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-lisa-1",
+    "src": "https://www.lelufantti.com/tuotekuvat/Lasten-Kenttamikroskooppi-20-x-40-x-Zoom-1-2.jpg",
+    "sourceSha256": "0aed44bc7a02655a0b53ce81fe6e58dfe80b3c5e3dd23b028def7a7a809cee6c",
+    "sourceBytes": 14506,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-lisa-1-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 1738,
+        "sha256": "d49a2df623f074e5b44a4cec613836271bc936b36ef23f1e03a162affd36a82f"
+      },
+      {
+        "file": "responsive-partner-retkeily-lisa-1-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 6858,
+        "sha256": "04e933110a6bfe90d6ffeafce5b723964b06f8fdcc295743707b5775a6532a5f"
+      }
+    ]
+  },
+  {
+    "id": "retkeily-premium-1",
+    "src": "https://media.partioaitta.fi/detail/5637531472_drpciph_abisko_lite_2_fjaellraeven_24.jpg",
+    "sourceSha256": "cfac01d8dcc1ced0941ea8bb79c1ffc54bed7de7d412e1cf2aef6256a20702ac",
+    "sourceBytes": 29540,
+    "variants": [
+      {
+        "file": "responsive-partner-retkeily-premium-1-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 2440,
+        "sha256": "e69c9874ed6714f33af05156d4189e5ff9004aa791320749b591fc09fd66e5e4"
+      },
+      {
+        "file": "responsive-partner-retkeily-premium-1-600.webp",
+        "width": 600,
+        "height": 600,
+        "size": 11244,
+        "sha256": "26d90ca9a922b764fa1e089b2a41a839dcb936f5ce741077be30e80004e2b9aa"
+      }
+    ]
+  },
+  {
+    "id": "ruoka-2",
+    "src": "https://cdn.coolstuff.com/pub_images/large/24246_02.jpg?timestamp=1796125378",
+    "sourceSha256": "b483fd969e0d5daacbf4137f74d7f3b675b12ba0a8f72359720cb2a4aa8b6487",
+    "sourceBytes": 102805,
+    "variants": [
+      {
+        "file": "responsive-partner-ruoka-2-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 9138,
+        "sha256": "6bd6d5f693c87105145209b664428358c3c5dc04f0f2e46c5316d095e8032805"
+      },
+      {
+        "file": "responsive-partner-ruoka-2-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 45676,
+        "sha256": "d8cee7a99fa0f96704de3af8cd9c34f9f0bd37c3f02938d05ea5d9b5e04ec44d"
+      }
+    ]
+  },
+  {
+    "id": "ruoka-4",
+    "src": "https://www.mulletoi.com/tuotekuvat/raclette-ja-gourmet-setti-2-hengelle-400-w-3.jpg",
+    "sourceSha256": "b6f353b71d13bf838d36deeb64391a2eef3dddbe6f163191dfd10ba1cff3c4f2",
+    "sourceBytes": 47218,
+    "variants": [
+      {
+        "file": "responsive-partner-ruoka-4-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 3920,
+        "sha256": "c1797c578e25c3e139e428972b84ff44d05a1bfc548468afc149a1cf83d363f7"
+      },
+      {
+        "file": "responsive-partner-ruoka-4-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 18798,
+        "sha256": "e442e9721ac812ccf06c3571f50fa816c86a0dd0403135d531cac92fd4871c0b"
+      }
+    ]
+  },
+  {
+    "id": "puutarha-2",
+    "src": "https://www.nordicnest.fi/assets/blobs/bloomingville-fatin-jalusta-harmaa-38x18-cm/672691-01_01_ProductImageMain-2c08d6d398.png?preset=medium&dpr=2",
+    "sourceSha256": "a4feadd564e864b1cd9da3840920ed27bcc8fb32e47c58f5db8fb53f9a26f5fe",
+    "sourceBytes": 337136,
+    "variants": [
+      {
+        "file": "responsive-partner-puutarha-2-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 3918,
+        "sha256": "1011a9ef7f56c92c3275cfb41ccba9bb8707c89f7b30e88a046dc21e514171a4"
+      },
+      {
+        "file": "responsive-partner-puutarha-2-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 40122,
+        "sha256": "fdd59abd6af3791562a659fa3c1e85b67ef4cc0b7d59a0d8d4534fd818ae0744"
+      }
+    ]
+  },
+  {
+    "id": "puutarha-lisa-0",
+    "src": "https://cdn.coolstuff.com/pub_images/large/18255_01.jpg?timestamp=1629471704",
+    "sourceSha256": "0712b2e71379e0a5e635b61332442991154eb08a5cd81a6738a528ddbd8d8e8b",
+    "sourceBytes": 34345,
+    "variants": [
+      {
+        "file": "responsive-partner-puutarha-lisa-0-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 8014,
+        "sha256": "be7f9e05bc7b587b2ac6b0f9579b7b04a0c728d01c7c9ac4eed44d092624abe2"
+      },
+      {
+        "file": "responsive-partner-puutarha-lisa-0-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 31434,
+        "sha256": "0c13655121071ab8a45c720fb3144f51428e2cdbb9ad6f92c2f26894459cb104"
+      }
+    ]
+  },
+  {
+    "id": "kahvi-lisa-0",
+    "src": "https://cdn.coolstuff.com/pub_images/large/24560_01.jpg?timestamp=1790614752",
+    "sourceSha256": "ec6b6e7f3c824d38a4e05e9ed2b1a5869b11d0a353220f5f7e6431571fc86b94",
+    "sourceBytes": 28590,
+    "variants": [
+      {
+        "file": "responsive-partner-kahvi-lisa-0-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 7278,
+        "sha256": "ed28b9e298141795a46e447f339c8665862b80adfac9f5c523a721441e5c9ff2"
+      },
+      {
+        "file": "responsive-partner-kahvi-lisa-0-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 27784,
+        "sha256": "0d5aa73f18f867f318f9816446145054cc16eca0187e36078be99046d7c38e56"
+      }
+    ]
+  },
+  {
+    "id": "kahvi-lisa-4",
+    "src": "https://img.kavosdraugas.lt/8e16688f-137e-46bf-bff7-f29e64a63d84/560x560/sorsoscaleminiupd1png.jpg",
+    "sourceSha256": "7ab3af19899a39b1f8b13da0e66b25beb4fee47e05fb44f900e2c29e3cc26329",
+    "sourceBytes": 19464,
+    "variants": [
+      {
+        "file": "responsive-partner-kahvi-lisa-4-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 1684,
+        "sha256": "0f71e14091eddd71a99b3b3ec49e5f9c0af498c5161ca56806104fae8146fd36"
+      },
+      {
+        "file": "responsive-partner-kahvi-lisa-4-560.webp",
+        "width": 560,
+        "height": 560,
+        "size": 5362,
+        "sha256": "a01e29528079a832ebce5d2d7383675b1499c8c49d5d7ae9657c93a3b2bd37a5"
+      }
+    ]
+  },
+  {
+    "id": "vaatteet-1",
+    "src": "https://cdn.shopify.com/s/files/1/2293/7935/files/4fe70393a33745e3a399b1d5694f5f63F_AW26_FW87_Socks_Elefantti_FW87001-435_Malva.png?v=1782981640",
+    "sourceSha256": "ffec86c2e9f9a23cd6bfc79739d24f4be87e28a1d8d0d648738819af43d9dd73",
+    "sourceBytes": 313848,
+    "variants": [
+      {
+        "file": "responsive-partner-vaatteet-1-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 8406,
+        "sha256": "1839ed543e5d94e0f2ac20b378d630756f56955cbe0e7d6285d4ddde32045930"
+      },
+      {
+        "file": "responsive-partner-vaatteet-1-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 45548,
+        "sha256": "fb0ed56aabc1758da8e8610d871d958177134bd9c0196311e686dc80f6342edf"
+      }
+    ]
+  },
+  {
+    "id": "vaatteet-3",
+    "src": "https://scandinavianoutdoor.imgix.net/dynamic/productimages/sizes/full/2998b948-b120-4a62-af28-9a7f3e068020.jpeg?auto=format%2Ccompress&blend=efefef&blend-mode=multiply&fit=max&h=960&trim=auto&trim-sd=1&w=960",
+    "sourceSha256": "cfb8eeb375f415d421ce495e3a89cff110f25f256969cec34a8d8ea24f3dcc8f",
+    "sourceBytes": 3934,
+    "variants": [
+      {
+        "file": "responsive-partner-vaatteet-3-222.webp",
+        "width": 222,
+        "height": 228,
+        "size": 2570,
+        "sha256": "b5010cb1be5959111eabf7d6105249275994e968987d0c1ec0cf01d382ea6678"
+      },
+      {
+        "file": "responsive-partner-vaatteet-3-512.webp",
+        "width": 512,
+        "height": 526,
+        "size": 4758,
+        "sha256": "fad9b60ea7a7d70907c1213c565f09ff74ba5e87b4847a05fae9bc3766124075"
+      }
+    ]
+  },
+  {
+    "id": "vaatteet-4",
+    "src": "https://cdn.shopify.com/s/files/1/2293/7935/files/be2ace47d01e4d43aa10a94006b69e9aF_AW25_FM10_Pyjama_Palma_FM10001-961_Black-Blue_square.png?v=1757332858",
+    "sourceSha256": "26b9fd0cd0d4abcf6321afa48284b68a3d0665f383cc9f1ec2bacfd60167392f",
+    "sourceBytes": 227484,
+    "variants": [
+      {
+        "file": "responsive-partner-vaatteet-4-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 6866,
+        "sha256": "8c7e30c2ab11455c53d56494046ddd71f6d2b984a5d2e7dfaf2f8c79cf88c9b0"
+      },
+      {
+        "file": "responsive-partner-vaatteet-4-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 39788,
+        "sha256": "904cfdcb8b07aebd0c9145b54f1a1c47d4df3dd9c2be517259a7dac8e25eb170"
+      }
+    ]
+  },
+  {
+    "id": "vaatteet-6",
+    "src": "https://cdn.shopify.com/s/files/1/2293/7935/files/79e7b3025d8c4d4fbfce24e3e1eac3548604-1724754063.png?v=1733884739",
+    "sourceSha256": "e9ce893b3cc47f8d5e9ac64d39e1e0fb3a242ca15eed589318addc0180d091fa",
+    "sourceBytes": 195109,
+    "variants": [
+      {
+        "file": "responsive-partner-vaatteet-6-125.webp",
+        "width": 125,
+        "height": 228,
+        "size": 3692,
+        "sha256": "96ea0ba9da3eb65d90b9cfefe100788d7425d8f304c87f5a1174afca131e7ff3"
+      },
+      {
+        "file": "responsive-partner-vaatteet-6-373.webp",
+        "width": 373,
+        "height": 680,
+        "size": 27428,
+        "sha256": "68b009b07680c34d45a1f19f5618b069db0ead081d40c5fadf6dcc1e603f44e5"
+      }
+    ]
+  },
+  {
+    "id": "kauneus-2",
+    "src": "https://www.lelufantti.com/tuotekuvat/hape-kampaamoleikki-2.jpg",
+    "sourceSha256": "a9f91f0a9441428f6c87485eff5bfeb75f5bb2f1427473b42d777bf16a533fa9",
+    "sourceBytes": 68256,
+    "variants": [
+      {
+        "file": "responsive-partner-kauneus-2-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 7856,
+        "sha256": "626ab9909edb0f29422fa1d2fcd53e0b1bc33e28a323f6bdd93b6a539828e995"
+      },
+      {
+        "file": "responsive-partner-kauneus-2-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 34062,
+        "sha256": "7afc012d1d204db881b62d38e95be4d782a3d4abb05f1317f8cdd75fa1dd43a9"
+      }
+    ]
+  },
+  {
+    "id": "kauneus-lisa-2",
+    "src": "https://www.beautycos.fi/media/catalog/product/cache/8efd3cae959d0a03e34c84971f51b8c2/a/a/aaaa63e3b1c98aa322f5af9bda8d3255c311856d_Yves_Saint_Laurent_Mini_Set_G_aaaa_1707314396.jpg",
+    "sourceSha256": "1c13ee786c8b8c70ced801b1f2ca3833da42405dc17914e7e96ebc8478c20183",
+    "sourceBytes": 14471,
+    "variants": [
+      {
+        "file": "responsive-partner-kauneus-lisa-2-182.webp",
+        "width": 182,
+        "height": 228,
+        "size": 2564,
+        "sha256": "72c165845df60bf5cf25985d896d3a9d61f5b5a8bdd82787b1f43160c399f9c8"
+      },
+      {
+        "file": "responsive-partner-kauneus-lisa-2-480.webp",
+        "width": 480,
+        "height": 600,
+        "size": 10650,
+        "sha256": "1e40f1dcbceb245d56f56c0e41b68e3d8a048270d077564759bf28a24521f51e"
+      }
+    ]
+  },
+  {
+    "id": "lautapelit-6",
+    "src": "https://cdn.coolstuff.com/pub_images/large/21293_01.jpg?timestamp=1717063068",
+    "sourceSha256": "187a07888b50a1eaa535f74022a4c2cf027daada2c8001e3fa62e30257417bda",
+    "sourceBytes": 45904,
+    "variants": [
+      {
+        "file": "responsive-partner-lautapelit-6-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 9960,
+        "sha256": "639ebfe03ea439063e2ff6bb992d2ebe19be838e00c7ef7e0ba072fdc2790c52"
+      },
+      {
+        "file": "responsive-partner-lautapelit-6-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 45484,
+        "sha256": "96da0adc20416d833fdfdf678103745eaba455248e90f8f4ac472d2fe1a0d2c7"
+      }
+    ]
+  },
+  {
+    "id": "lautapelit-lisa-3",
+    "src": "https://cdn.coolstuff.com/pub_images/large/18530_01.jpg?timestamp=1629471704",
+    "sourceSha256": "62b8dec21c4db78d68742e95f9a3753968e29cb9edfb5d2048c25e8995884cc2",
+    "sourceBytes": 80961,
+    "variants": [
+      {
+        "file": "responsive-partner-lautapelit-lisa-3-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 13798,
+        "sha256": "45510443299d46e3ef4df64dc190e189071d286f07fc6b6de7c4ee36a322201c"
+      },
+      {
+        "file": "responsive-partner-lautapelit-lisa-3-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 75136,
+        "sha256": "608806d3412be3436014c980150d76ec24b64e47e1ab19d29d173fd3953a7dcd"
+      }
+    ]
+  },
+  {
+    "id": "koti-1",
+    "src": "https://www.nordicnest.fi/assets/blobs/hay-column-candleholder-kynttilalyhty-l-128-cm-bordeaux/645323-01_1_ProductImageMain-86e5667096.png?preset=medium&dpr=2",
+    "sourceSha256": "7b8d3e7c5a3c7d8283043146f322ae7f8e1def7b4bd0750d4987c6f309ea2a94",
+    "sourceBytes": 30552,
+    "variants": [
+      {
+        "file": "responsive-partner-koti-1-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 2186,
+        "sha256": "4d6a02a33ce163e8c103dcacc322ee7dbe1c276df9b21fbf95cfc4f8a62b5cce"
+      },
+      {
+        "file": "responsive-partner-koti-1-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 8560,
+        "sha256": "5e14166ca2c0650b9f2aee96c0e15be9495d9c14330428b3da5565d6d5af5de0"
+      }
+    ]
+  },
+  {
+    "id": "koti-2",
+    "src": "https://cdn.shopify.com/s/files/1/2293/7935/files/CKT__0004_Curves2copy_1.png?v=1791178164",
+    "sourceSha256": "09793eed7a1954938ebc091ccb0be3106147257bd52a71f63a766b301d260c21",
+    "sourceBytes": 77738,
+    "variants": [
+      {
+        "file": "responsive-partner-koti-2-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 8454,
+        "sha256": "6aaad746f394781d61a6916fc955986360b10702b5e74b8ce70e8a70601ede5a"
+      },
+      {
+        "file": "responsive-partner-koti-2-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 29734,
+        "sha256": "e24dd545559926b708a2ff1aa2ab7f2764018ea4aa3556a4cad60c59824613c7"
+      }
+    ]
+  },
+  {
+    "id": "koti-3",
+    "src": "https://www.kokkiman.com/tuotekuvat/1200x1200/tonfisk-design-warm-lattekuppi-valkoinen-40-cl-3.jpg",
+    "sourceSha256": "4f691bbd41b814d41da2ef840ae90915ecf82e3b4e67466f59e20bf70b6a87a9",
+    "sourceBytes": 15457,
+    "variants": [
+      {
+        "file": "responsive-partner-koti-3-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 1884,
+        "sha256": "ee8f0349a325cb81153242009ca2b473fa04b9ca2ecb6e1bbaa176cf58eea219"
+      },
+      {
+        "file": "responsive-partner-koti-3-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 9094,
+        "sha256": "7d793f48596710edfb6d9e77b2f56d3e4018b7d2504b428fd41606d3688ce702"
+      }
+    ]
+  },
+  {
+    "id": "koti-4",
+    "src": "https://cdn.shopify.com/s/files/1/2293/7935/files/d8102e9b813e4b9c965ced07a0fbd74fF_AW26_Spot_the_Dog_Feeling_1_97543319-0ce9-4290-80fc-2588f530e7cc.png?v=1792584313",
+    "sourceSha256": "3e7cbd295ea2248d84a81c3b7d9fc0df55a1f5c8f221544a2298d48f86b9d38a",
+    "sourceBytes": 255498,
+    "variants": [
+      {
+        "file": "responsive-partner-koti-4-152.webp",
+        "width": 152,
+        "height": 228,
+        "size": 7934,
+        "sha256": "536a8422ef187cae4933d84ff424c6ede4cf74747d1aec0dfa3d040b65002a38"
+      },
+      {
+        "file": "responsive-partner-koti-4-454.webp",
+        "width": 454,
+        "height": 680,
+        "size": 43082,
+        "sha256": "669f22e612cc22e0cc706794665558c1918e19ed3b2626c7a830b844ab5a3ea9"
+      }
+    ]
+  },
+  {
+    "id": "lemmikit-4",
+    "src": "https://cdn.coolstuff.com/pub_images/large/19426_01.jpg?timestamp=1664805154",
+    "sourceSha256": "ff5c7e1929c6e85789596159c69dda7128e6a156a033d23e03e513afb60e33ce",
+    "sourceBytes": 46645,
+    "variants": [
+      {
+        "file": "responsive-partner-lemmikit-4-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 8780,
+        "sha256": "5f056c56700cca6f29955e9ee2b4511f89ab9339e17a4f8cc83ea14d2464480f"
+      },
+      {
+        "file": "responsive-partner-lemmikit-4-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 42556,
+        "sha256": "bb2101356877d4d994ee13b6b4f01b847093c17de2bd8d49737042b007ce5d54"
+      }
+    ]
+  },
+  {
+    "id": "lemmikit-muotokuva",
+    "src": "https://cdn.coolstuff.com/pub_images/large/24753_01.jpg?timestamp=1776439545",
+    "sourceSha256": "827ea45291733f570dbe25ec2fad6e2daa3d4948b4306ebca7d8712ed8321cae",
+    "sourceBytes": 25183,
+    "variants": [
+      {
+        "file": "responsive-partner-lemmikit-muotokuva-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 7856,
+        "sha256": "17af5671d7dc63db593808d071b847e3ca638a48113b4416b3a18e5060b7f37f"
+      },
+      {
+        "file": "responsive-partner-lemmikit-muotokuva-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 24548,
+        "sha256": "1e67728f89b756a136cdd2a8b171bb7e3a5062c941f937b62e6d5999d74e0b81"
+      }
+    ]
+  },
+  {
+    "id": "lemmikit-lisa-6",
+    "src": "https://cdn.coolstuff.com/pub_images/large/19648_01.jpg?timestamp=1674483912",
+    "sourceSha256": "3f1ef0b33890e138507886c2a5debc8cbb3dacbbaf2ccdf07e747bac8d064599",
+    "sourceBytes": 32157,
+    "variants": [
+      {
+        "file": "responsive-partner-lemmikit-lisa-6-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 4964,
+        "sha256": "a537a1ff41ae305fe77ed13a80cb526b9594e075af31ae473f0fe2ebe2bb2741"
+      },
+      {
+        "file": "responsive-partner-lemmikit-lisa-6-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 29004,
+        "sha256": "28311fe68c62c4bccef950fe71b93536744aefa47cb825bacbd16ddddfa05923"
+      }
+    ]
+  },
+  {
+    "id": "kalastus-6",
+    "src": "https://media.partioaitta.fi/detail/400003131494_a_rockcraft_wool_pullover_royal_robbins_1.jpg",
+    "sourceSha256": "736e2a5ab92d57f68535eb06c34ab9cee6d233e1b00c4d952099dc685b4d14f6",
+    "sourceBytes": 85370,
+    "variants": [
+      {
+        "file": "responsive-partner-kalastus-6-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 6034,
+        "sha256": "b52a4d432f4093795622a4d9493873e75c0a6cf69310bb7e283e0f2634065869"
+      },
+      {
+        "file": "responsive-partner-kalastus-6-600.webp",
+        "width": 600,
+        "height": 600,
+        "size": 56130,
+        "sha256": "440487049c708b5272a8bec3fe7f73c3bb3e03cdc2979643a12896d463464784"
+      }
+    ]
+  },
+  {
+    "id": "kalastus-lisa-4",
+    "src": "https://younameit.fi/wp-content/uploads/2025/08/viehe-papalle.png",
+    "sourceSha256": "95979ef6c9a0b2aa71702739009a9ab1932e620ef7a2241deef034039b7cf55e",
+    "sourceBytes": 61552,
+    "variants": [
+      {
+        "file": "responsive-partner-kalastus-lisa-4-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 10752,
+        "sha256": "bcccb9a4274cb342bd2b941ebae898506f50075d29eb4565bc73d261f95e079b"
+      },
+      {
+        "file": "responsive-partner-kalastus-lisa-4-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 50206,
+        "sha256": "cdd4183967d5f10681e19bce731509e5dcb331a56946dda99bd182a436d1fda3"
+      }
+    ]
+  },
+  {
+    "id": "kauneus-luomivaripuikot",
+    "src": "https://images.matas.dk/trs/w890/encode/194250125092_20261104180106.jpg",
+    "sourceSha256": "a2321fd8868f89371962a08630101002b86dc7abd6ec9785a257b1d73cacb49c",
+    "sourceBytes": 53784,
+    "variants": [
+      {
+        "file": "responsive-partner-kauneus-luomivaripuikot-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 4160,
+        "sha256": "1b20ea383d9ab3d10571bc540e2ebe0e7763ee0448a35481b9eb186e63c4e11e"
+      },
+      {
+        "file": "responsive-partner-kauneus-luomivaripuikot-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 30026,
+        "sha256": "58893700e442d6c104e503baab555ed9d79f0ab9783df0889527d37b818d1051"
+      }
+    ]
+  },
+  {
+    "id": "koti-cornhole",
+    "src": "https://cdn.coolstuff.com/pub_images/large/17851_011.jpg?timestamp=1630322909",
+    "sourceSha256": "c6c0df9ad4eab44befe3267e0f192a54bf6d6736981ce160b0f3ca60dc473858",
+    "sourceBytes": 147560,
+    "variants": [
+      {
+        "file": "responsive-partner-koti-cornhole-228.webp",
+        "width": 228,
+        "height": 171,
+        "size": 15764,
+        "sha256": "661d352b67640e948015e34820d596edd7ee948502c7c5e196a4a84262fd1bf9"
+      },
+      {
+        "file": "responsive-partner-koti-cornhole-680.webp",
+        "width": 680,
+        "height": 510,
+        "size": 108034,
+        "sha256": "382d89c133c7a5bac20cb55448ecfb1361c8a7ce321b36807d526b51db873eb6"
+      }
+    ]
+  },
+  {
+    "id": "korut-sushi-kello",
+    "src": "https://www.kulta-center.com/media/catalog/product/t/u/tuotekuva_-_2026-11-04t090838.972.jpg",
+    "sourceSha256": "d753d574c05d014db8794e7b4aa4d26191cc514c13287c45a963874938d85c45",
+    "sourceBytes": 86046,
+    "variants": [
+      {
+        "file": "responsive-partner-korut-sushi-kello-228.webp",
+        "width": 228,
+        "height": 228,
+        "size": 6472,
+        "sha256": "61ef1d1a612515a121ed3c60832a89fad4ef39ba005eb87b5906a1f8788875ec"
+      },
+      {
+        "file": "responsive-partner-korut-sushi-kello-680.webp",
+        "width": 680,
+        "height": 680,
+        "size": 27874,
+        "sha256": "4e38e711f79fc3edcdebbb9b3ce3a64516c3e7781f994a2b1cf0342917eeab9c"
+      }
+    ]
+  },
+  {
+    "id": "pelaaminen-anime-hahmo",
+    "src": "https://cdn.shopify.com/s/files/1/0606/3679/0836/products/x-gsc12734.jpg?v=1690533028",
+    "sourceSha256": "ccaccbc37b117b1711783f1667a31632a084e48a89da812e2b9153c9767e5a1b",
+    "sourceBytes": 53910,
+    "variants": [
+      {
+        "file": "responsive-partner-pelaaminen-anime-hahmo-126.webp",
+        "width": 126,
+        "height": 228,
+        "size": 7098,
+        "sha256": "2e52a3776e9a2f998dfdc948e9484947a2cc08981c1fc8b7b3a5790a4a86c51f"
+      },
+      {
+        "file": "responsive-partner-pelaaminen-anime-hahmo-377.webp",
+        "width": 377,
+        "height": 680,
+        "size": 31702,
+        "sha256": "df09b3ac11cce947b75ca9014b5a82c6a6ba5449daf4e6b949403cb6a5637af6"
+      }
+    ]
+  }
+]

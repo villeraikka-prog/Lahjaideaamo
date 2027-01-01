@@ -836,7 +836,7 @@ test('a newly linked service displays its current merchant and price while keepi
   const page = boot({query: '?aihe=liikunta&budjetti=35&ideat=liikunta-boulderointi#tulokset', affiliateAdditions});
   const results = page.get('#idea-results').innerHTML;
   const saved = page.get('#favorites-list').innerHTML;
-  assert.match(results, /Testikauppa · Palveluvaihtoehto/);
+  assert.match(results, /Testikauppa · Palvelu(?=<)/);
   assert.doesNotMatch(results, /KiipeilyAreena/);
   assert.match(saved, /25,00 €/);
   assert.doesNotMatch(results, /Riihimäki, vuokrakengät sisältyvät/);
@@ -1059,4 +1059,17 @@ test('storefront redirects keep a separate disclosed action and an exact primary
     assert.equal(links[0].attribs.href, target.searchParams.get('url'), id);
     assert.equal(links[0].attribs.rel, undefined, id);
   }
+});
+
+test('personal invitations have the editor as the main action and no supply ad in saved or shared cards', () => {
+  const page = boot({query:'?aihe=vaatteet&tyyppi=aineeton&budjetti=15&ideat=vaatteet-lisa-0#tulokset'});
+  const saved = page.get('#favorites-list').innerHTML;
+  assert.ok(page.idea('vaatteet-lisa-0').link.url.includes('partioaitta'));
+  assert.match(saved, /kutsu=vaatteet-lisa-0#voucher-editor/);
+  assert.doesNotMatch(saved, /partioaitta|19,95|sponsored|Mainoslinkki/i);
+  assert.equal(page.get('#favorites-disclosure').hidden,true);
+  const items = page.get('#idea-results').innerHTML.split('<article').filter(s=>s.includes('data-idea-id="vaatteet-lisa-0"'));
+  assert.equal(items.length,1);
+  assert.match(items[0],/Muokkaa lahjakorttia/);
+  assert.doesNotMatch(items[0],/sponsored|Partioaitta|Tee kortti tälle lahjalle|19,95/);
 });

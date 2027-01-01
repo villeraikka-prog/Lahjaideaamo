@@ -4404,7 +4404,10 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026",
     "price": 14.5,
     "productTitle": "Globe Hope Terra Mini Korvakorut Ruskea",
-    "titleOverride": "Korvakorut kotimaiselta tekijältä"
+    "titleOverride": "Globe Hopen Terra Mini -korvakorut",
+    "image": "/tuote-globe-hope-terra-mini.jpg",
+    "imageAlt": "Ruskeat, pyöreät Globe Hope Terra Mini -nappikorvakorut",
+    "imageCaption": "Tuotekuva"
   },
   "kalastus-lisa-3": {
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3455203&fid=2143&url=https://www.proshop.fi/Pyoeraetarvikkeet/Rockbros-Polarized-Cycling-Glasses-with-UV-Protection-and-Corrective-Insert-14120008006-Gray-Lenses-Black/3455203",
@@ -4570,7 +4573,7 @@ const ideaAffiliateLinks = {
     "productTitle": "MM Tongue Drum",
     "price": 34.9,
     "titleOverride": "MM Tongue Drum -kielirumpu",
-    "textOverride": "Kahdeksansävelisellä kielirummulla voi kokeilla omia melodioita tai seurata mukana tulevaa sävelmävihkoa. Setissä ovat kapulat, sormisoittimet ja kantopussi.",
+    "textOverride": "Kahdeksasta sävelestä saa jo oman kappaleen. Kokeile ensin kapuloilla ja sitten sormisoittimilla, miltä sama sävelmä kuulostaa. Mukana on sävelmävihko ja kantopussi.",
     "noteOverride": "Rumpu on 16 × 16 × 8 cm ja painaa 520 g. Mukana on kaksi kapulaa, neljä sormiin tulevaa soittopalikkaa, tarrat, sävelmävihko ja kantopussi. Vihkon kieltä, virityksen sävellajia ja valmistajan numeroikäsuositusta ei ole vahvistettu kerätyssä aineistossa. Rajaus teineihin ja aikuisiin on toimituksellinen.",
     "label": "Katso kielirumpu Partykingillä",
     "typesOverride": [
@@ -5140,7 +5143,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Teatteri Tuikkeen Kotiopettajattaren romaani -sokkoteatterin esittelykuva",
     "imageCaption": "Esityksen kuva",
     "titleOverride": "Sokkoteatteri-ilta Teatteri Tuikkeessa Helsingissä",
-    "textOverride": "Anna teatterin ja kirjallisuuden ystävälle pääsy Kotiopettajattaren romaani -sokkoteatteriin. Suomenkielinen esitys koetaan silmät peitettyinä, ja lahjakortti on yhdelle aikuiselle. Näytöksiä 12.3.–3.4.2027.",
+    "textOverride": "Miltä Kotiopettajattaren romaani kuulostaa, kun näyttämöä ei näe? Kortti käy yhdelle aikuiselle suomenkieliseen esitykseen, jota seurataan silmät peitettyinä. Näytökset 12.3.–3.4.2027.",
     "noteOverride": "Noin tunnin esitys aikuisille Helsingissä. Näytöksiä 12.3.–3.4.2027: tarkista vapaa esitysaika ennen ostamista. Kortti käy vain tähän esitykseen eikä ole vaihdettavissa toiseen. Kampanjahinta, normaalihinta 27 €.",
     "minAge": 18,
     "network": "Adtraction",
@@ -5430,8 +5433,8 @@ const ideaAffiliateLinks = {
     "image": "/elamys-iisigolf-valmennus.webp",
     "imageAlt": "Iisigolfin valmennuspalvelun esittelykuva Espoon tiloista",
     "imageCaption": "Palvelun kuva",
-    "titleOverride": "Kolme golfvalmennustuntia",
-    "textOverride": "Anna golfharrastajalle kolme henkilökohtaisesti sovitettua valmennustuntia Iisigolfin simulaattorissa Espoossa. Ostakaa kolme 60 minuutin lahjakorttia ja sopikaa ajat valmentajan kanssa.",
+    "titleOverride": "Kolme golfvalmennustuntia Espoossa",
+    "textOverride": "Mikä lyönti kaipaa eniten harjoitusta? Iisigolfin simulaattorissa siihen ehtii palata useamman kerran. Osta kolme 60 minuutin lahjakorttia.",
     "noteOverride": "3 × 80 € = 240 €. Simulaattori ja valmentaja sisältyvät; ota omat mailat. Yli 6-vuotiaalle yksin, yli 4-vuotiaalle vanhemman kanssa. Sopikaa kolme erillistä valmennusaikaa.",
     "participants": 1,
     "quantity": 3,
@@ -5877,7 +5880,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Helinox Chair Zero High-Back -retkituoli",
     "price": 179.95,
     "titleOverride": "Helinox Chair Zero High-Back -retkituoli",
-    "textOverride": "Korkeaselkänojainen, kokoon taittuva retkituoli taukopaikalle tai leiriin. Musta tuoli on lahja retkeilijälle, joka arvostaa omaa istumapaikkaa.",
+    "textOverride": "Taukopaikan ainoa kuiva kanto on jo varattu. Onneksi repusta saa esiin oman tuolin, jossa voi nojata kunnolla taakse.",
     "noteOverride": "Valmistajan ilmoittama enimmäiskuorma on 120 kg.",
     "typesOverride": [
       "esine"
@@ -14647,7 +14650,7 @@ Object.assign(ideaAffiliateLinks, {
     "sourceUrl": "https://offerilla.com/tuote/minicurling-ammuntasimulaattori-tai-boulebar-pelit-bowler-turku/",
     "price": 12,
     "titleOverride": "Minicurlingia Turussa",
-    "textOverride": "Kuka saa kiven lähimmäksi keskustaa? Bowlerin pöydän ääreen mahtuu 2–8 pelaajaa tunniksi ma–to. Varaa viimeistään kaksi viikkoa ennen kortin vanhenemista.",
+    "textOverride": "Kuka liu’uttaa kiven lähimmäksi keskustaa? Bowlerin pöytä on 2–8 pelaajan käytössä tunnin ma–to. Varaa vuoro viimeistään kaksi viikkoa ennen kortin vanhenemista.",
     "noteOverride": "Tunti 2–8 pelaajalle ma–to. Varaa vähintään kaksi viikkoa ennen kortin vanhenemista.",
     "typesOverride": [
       "kortti",

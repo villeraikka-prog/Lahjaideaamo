@@ -1,4 +1,9 @@
 {
+  "yleinen-1-4": {
+    "catalog": "yleinen-1-4",
+    "title": "Sushi Go! -korttipeli",
+    "text": "Valitse yksi kortti ja anna loput vieruskaverille. Ehtiikö toinen napata viimeisen vanukkaan? Pöytään mahtuu 2–5 pelaajaa."
+  },
   "kalastus-syottivene": {
     "catalog": "kalastus-syottivene"
   },
@@ -63,10 +68,11 @@
     "sourceOfferKey": "partyking-oma-kuva-palapeli"
   },
   "scandic-lahjakortti": {
-    "source": [
-      "sahkoinen-lahjakortti",
-      "awinaffid=3170904"
-    ],
+    "issuedLinks": {
+      "sahkoinen-lahjakortti": "https://www.awin1.com/cread.php?awinmid=21885&awinaffid=3170904&campaign=&clickref=sahkoinen-lahjakortti&clickref2=scandic-kortti&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fwww.scandichotels.com%2Ffi%2Ftarjoukset%2Flahjakortti&platform=pl",
+      "vuosipaivalahja": "https://www.awin1.com/cread.php?awinmid=21885&awinaffid=3170904&campaign=&clickref=vuosipaivalahja&clickref2=scandic-kortti&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fwww.scandichotels.com%2Ffi%2Ftarjoukset%2Flahjakortti&platform=pl",
+      "suosikit": "https://www.awin1.com/cread.php?awinmid=21885&awinaffid=3170904&campaign=&clickref=suosikit&clickref2=scandic-kortti&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fwww.scandichotels.com%2Ffi%2Ftarjoukset%2Flahjakortti&platform=pl"
+    },
     "shop": "Scandic",
     "image": "artikkeli-kirjekuori-720.webp",
     "imageAlt": "Kirjekuori valmiina lahjatervehdykseen",
@@ -128,7 +134,7 @@
   },
   "clover-merkit": {
     "source": [
-      "lahja-neulojalle",
+      "lahja-kasityoharrastajalle",
       "B01N32JYNT"
     ],
     "shop": "Amazon.de",
@@ -239,6 +245,12 @@
     "catalog": "elamykset-ilmailumuseo",
     "text": "Osta aikuisen pääsylippu lahjaksi ja lähetä se päivänsankarille syntymäpäivätervehdyksen mukana. Ilmailumuseossa pääsee kiertämään vanhojen lentokoneiden keskellä Vantaalla.",
     "note": "Valitse sähköinen lahjakortti. Museokäynti sovitaan myöhemmäksi. Tarkista maksutavan vaikutus toimitusaikaan."
+  },
+  "pelaaminen-lisa-2": {
+    "catalog": "pelaaminen-lisa-2",
+    "title": "Overcooked! 2 Nintendo Switchille",
+    "text": "Yrittäkää saada illalliset pöytään samassa keittiössä. Pelin voi pelata yhdessä yhdellä Switchillä.",
+    "note": "Latauskoodi tulee postitse pakkauksessa."
   },
   "pelaaminen-lisa-5": {
     "catalog": "pelaaminen-lisa-5",

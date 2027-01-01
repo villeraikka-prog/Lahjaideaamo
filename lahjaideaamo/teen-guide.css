@@ -47,6 +47,7 @@
 }
 @media (min-width: 1000px) {
   .guide-main.teen-guide .teen-pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .guide-main.teen-guide .teen-pick-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-main.teen-guide .teen-pick { display: flex; flex-direction: column; }
   .guide-main.teen-guide .teen-pick-photo { height: 150px; aspect-ratio: auto; }
   .guide-main.teen-guide .teen-pick-heading { flex: 0 0 auto; }
@@ -150,15 +151,35 @@
   .teen-picker fieldset { grid-column: 1/-1; }
   .teen-actions { gap: 4px 14px; }
 }
-@media (max-width: 540px) {
-  .teen-actions output { flex-basis: 100%; }
-  .teen-picker { grid-template-columns: 1fr; gap: 10px; }
-  .teen-picker > label { display: grid; grid-template-columns: 38% minmax(0,1fr); align-items: center; font-size: .88rem; }
-  .teen-picker select { margin-top: 0; }
+.teen-actions[hidden], .teen-actions a[hidden] {display:none}
+.teen-actions a:not([hidden]) {display:inline-flex; align-items:center; min-height:44px; font-weight:650}
+.teen-picker:has(.teen-actions[hidden]) {row-gap:10px}
+.teen-guide .guide-selection:has(.teen-picker:not([hidden])) > h2 {
+  /* Preserve the heading and the target of existing #lahjaehdotukset links. */
+  position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; margin:0;
 }
-@media (max-width: 389px) {
-  .teen-picker > label { grid-template-columns: minmax(0,1fr); gap: 4px; }
-  .teen-years { gap: 4px; }
-  .teen-years span { font-size: .92rem; }
+.teen-guide .teen-picker input[type=radio] {inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.teen-guide .guide-selection-card {scroll-margin-top:calc(var(--age-top, 72px) + 10px)}
+@media (max-width: 640px) {
+  .guide-main.teen-guide .guide-selection {margin-top:16px; padding-top:0}
+  .teen-guide .teen-picker {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:10px; padding:14px; margin-bottom:14px}
+  .teen-picker > label, .teen-picker legend {font-size:.9rem}
+  .teen-picker select {margin-top:5px; padding:6px; min-height:46px; text-overflow:ellipsis}
+  .teen-years {gap:5px; margin-top:5px}
+  .teen-years span {font-size:.94rem; min-height:44px}
+  .teen-actions {font-size:.875rem; padding-top:6px; gap:0 12px}
+  .teen-actions output {flex-basis:100%}
+  .teen-actions button {font-size:.88rem}
+  .guide-main.teen-guide .guide-edition-hero > div .guide-intro {max-width:34ch}
+}
+@media (max-width: 360px) {
+  .teen-guide .teen-picker {padding:10px; gap:8px}
+  .teen-years {gap:4px}
 }
 @media print { .teen-picker, .teen-more { display:none; } }
+
+/* Even the narrowest four-column layout keeps the shop links on one line. */
+@media screen and (min-width:1000px) and (max-width:1210px) {
+  .guide-main.teen-guide .teen-pick-action > span { min-height:3em; }
+  .guide-main.teen-guide .teen-pick-action a { padding-inline:8px; }
+}

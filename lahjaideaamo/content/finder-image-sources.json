@@ -1,0 +1,203 @@
+{
+  "date": "2027-01-01",
+  "merchants": [
+    {
+      "id": "korut-3",
+      "url": "https://ivalo.com/fi/collections/globe-hope/products/terra-mini-korvakorut-ruskea",
+      "asset": "https://ivalo.com/cdn/shop/files/7637456aa808931f471b5cda8471ba9e.webp?v=1787041386",
+      "file": "tuote-globe-hope-terra-mini.jpg",
+      "sha256": "806d3b57da6fac1190ce97580427781bfc71f21442a3e06b3dc5ba375d5cd943"
+    }
+  ],
+  "illustrations": {
+    "repository": "Presentklok + Cadeauvonk",
+    "source": "locales/sv-SE/published/",
+    "files": [
+      {
+        "id": "yleinen-0-4",
+        "file": "kuvitus-aarrejahti.webp",
+        "source": "media/scene-22-23.webp"
+      },
+      {
+        "id": "yleinen-0-5",
+        "file": "kuvitus-pelikortit.webp",
+        "source": "media/scene-21-23.webp"
+      },
+      {
+        "id": "yleinen-0-7",
+        "file": "kuvitus-pikkuleivat.webp",
+        "source": "media/scene-54-23.webp"
+      },
+      {
+        "id": "yleinen-1-1",
+        "file": "kuvitus-herkkulahja.webp",
+        "source": "media/scene-25-23.webp"
+      },
+      {
+        "id": "yleinen-1-2",
+        "file": "kuvitus-aamupala.webp",
+        "source": "media/scene-26-23.webp"
+      },
+      {
+        "id": "yleinen-1-6",
+        "file": "kuvitus-muistivihko.webp",
+        "source": "media/scene-43-23.webp"
+      },
+      {
+        "id": "yleinen-2-1",
+        "file": "kuvitus-evaskori.webp",
+        "source": "media/scene-36-23.webp"
+      },
+      {
+        "id": "yleinen-3-1",
+        "file": "kuvitus-miniloma.webp",
+        "source": "media/scene-81-23.webp"
+      },
+      {
+        "id": "yleinen-3-2",
+        "file": "kuvitus-lahjakortti.webp",
+        "source": "media/scene-98-23.webp"
+      },
+      {
+        "id": "yleinen-3-7",
+        "file": "kuvitus-dreija.webp",
+        "source": "media/scene-11-23.webp"
+      },
+      {
+        "id": "yleinen-4-4",
+        "file": "kuvitus-pulma.webp",
+        "source": "media/scene-95-23.webp"
+      },
+      {
+        "id": "yleinen-4-5",
+        "file": "kuvitus-kaupunkiloma.webp",
+        "source": "media/scene-31-23.webp"
+      },
+      {
+        "id": "yleinen-4-6",
+        "file": "kuvitus-taidevedos.webp",
+        "source": "media/scene-68-23.webp"
+      },
+      {
+        "id": "yleinen-4-7",
+        "file": "kuvitus-festarit.webp",
+        "source": "media/scene-35-23.webp"
+      },
+      {
+        "id": "retkeily-1",
+        "file": "kuvitus-retkikahvi.webp",
+        "source": "media/scene-37-23.webp"
+      },
+      {
+        "id": "ruoka-1",
+        "file": "kuvitus-aamupullat.webp",
+        "source": "media/scene-97-23.webp"
+      },
+      {
+        "id": "musiikki-lisa-0",
+        "file": "kuvitus-keikkakuvat.webp",
+        "source": "media/scene-34-23.webp"
+      },
+      {
+        "id": "musiikki-premium-0",
+        "file": "kuvitus-keikka.webp",
+        "source": "media/scene-83-23.webp"
+      },
+      {
+        "id": "kirjat-7",
+        "file": "kuvitus-lukuloma.webp",
+        "source": "media/scene-42-23.webp"
+      },
+      {
+        "id": "kirjat-muumiperhe",
+        "file": "kuvitus-romaanit.webp",
+        "source": "media/scene-79-23.webp"
+      },
+      {
+        "id": "puutarha-3",
+        "file": "kuvitus-saviruukku.webp",
+        "source": "media/scene-84-23.webp"
+      },
+      {
+        "id": "pelaaminen-0",
+        "file": "kuvitus-kaksinpeli.webp",
+        "source": "media/scene-72-23.webp"
+      },
+      {
+        "id": "pelaaminen-2",
+        "file": "kuvitus-pelikonsoli.webp",
+        "source": "media/scene-71-23.webp"
+      },
+      {
+        "id": "pelaaminen-lisa-0",
+        "file": "kuvitus-kotikisat.webp",
+        "source": "media/scene-41-23.webp"
+      },
+      {
+        "id": "liikunta-0",
+        "file": "kuvitus-lenkkipolku.webp",
+        "source": "media/scene-45-23.webp"
+      },
+      {
+        "id": "kahvi-1",
+        "file": "kuvitus-kahvi.webp",
+        "source": "media/scene-24-23.webp"
+      },
+      {
+        "id": "kahvi-lisa-2",
+        "file": "kuvitus-maistelu.webp",
+        "source": "media/scene-x2-23.webp"
+      },
+      {
+        "id": "kahvi-teekutsut",
+        "file": "kuvitus-teekutsut.webp",
+        "source": "media/scene-x3-23.webp"
+      },
+      {
+        "id": "vaatteet-lenkkarit",
+        "file": "kuvitus-tennarit.webp",
+        "source": "media/scene-46-23.webp"
+      },
+      {
+        "id": "vaatteet-lisa-0",
+        "file": "kuvitus-korjaus.webp",
+        "source": "media/scene-14-23.webp"
+      },
+      {
+        "id": "kauneus-5",
+        "file": "kuvitus-hoitola.webp",
+        "source": "media/scene-17-23.webp"
+      },
+      {
+        "id": "kauneus-6",
+        "file": "kuvitus-kampaus.webp",
+        "source": "media/scene-16-23.webp"
+      },
+      {
+        "id": "kauneus-7",
+        "file": "kuvitus-kylpyla.webp",
+        "source": "media/scene-93-23.webp"
+      },
+      {
+        "id": "lemmikit-0",
+        "file": "kuvitus-koiranherkut.webp",
+        "source": "media/scene-87-23.webp"
+      },
+      {
+        "id": "lemmikit-lisa-5",
+        "file": "kuvitus-lemmikkikuva.webp",
+        "source": "media/scene-99-23.webp"
+      },
+      {
+        "id": "askartelu-lisa-2",
+        "file": "kuvitus-paikkaus.webp",
+        "source": "media/scene-94-23.webp"
+      },
+      {
+        "id": "koti-lisa-1",
+        "file": "kuvitus-kotiseutu.webp",
+        "source": "media/scene-47-23.webp"
+      }
+    ]
+  }
+}

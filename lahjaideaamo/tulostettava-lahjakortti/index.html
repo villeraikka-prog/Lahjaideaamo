@@ -56,8 +56,8 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tulostettava lahjakorttipohja</span></nav>
     <header class="guide-hero">
       <h1>Tulostettava lahjakorttipohja</h1>
-      <p>Valitse kahdeksasta pohjasta ja tallenna kortti PDF:nä tai kuvana puhelimeen. Jos kirjoitat mieluummin käsin, lataa tyhjä A4-pohja. Kaikki pohjat ovat ilmaisia, eikä tiliä tarvita.</p>
-      <div class="voucher-looks" id="voucher-looks" role="group" aria-label="Valitse pohja ja siirry täyttämään korttia" hidden>
+      <p>Valitse ilmainen pohja. Kirjoita kortti tässä tai täytä se käsin. Saat valmiin kortin PDF:nä tai kuvana ilman kirjautumista.</p>
+      <div class="voucher-looks" id="voucher-looks" role="group" aria-label="Valitse lahjakorttipohja" hidden>
         <button type="button" data-template="hetki"><img src="esikatselu-yhteinen-hetki.webp" alt="" width="360" height="511">Yhteinen hetki</button>
         <button type="button" data-template="syntymapaiva"><img src="esikatselu-syntymapaiva.webp" alt="" width="360" height="511">Syntymäpäivä</button>
         <button type="button" data-template="joulu"><img src="esikatselu-joulu.webp" alt="" width="360" height="511">Joulu</button>
@@ -68,9 +68,9 @@
         <button type="button" data-template="lapset"><img src="esikatselu-lapset.webp" alt="" width="360" height="511">Seikkailu</button>
       </div>
       <div class="voucher-actions" id="lataa-pdf">
-        <a class="guide-cta" href="lahjakorttipohja-a4.pdf" download>Lataa tyhjä A4-pohja (PDF)</a>
-        <a class="guide-cta voucher-start-edit" id="voucher-edit-link" href="#voucher-editor" hidden>Täytä oma kortti</a>
-        <a class="voucher-edit-link" href="#voucher-ideas">Valmiit lahjakorttitekstit</a>
+        <a class="guide-cta voucher-start-edit" id="voucher-edit-link" href="#voucher-editor" hidden>Täytä kortti</a>
+        <a class="guide-cta voucher-blank" id="voucher-blank" href="lahjakorttipohja-a4.pdf" download>Lataa tyhjä PDF</a>
+        <a class="voucher-edit-link" href="#voucher-ideas">21 valmista tekstiä</a>
       </div>
     </header>
     <div class="voucher-workspace">
@@ -91,7 +91,7 @@
         <option value="syntymapaiva">Syntymäpäivä</option>
         <option value="hetki" selected>Yhteinen hetki</option>
       </select>
-      <p id="voucher-template-help">Voit vaihtaa ilmettä myös kirjoittamisen jälkeen. Omat tekstisi säilyvät.</p>
+      <p id="voucher-template-help">Voit vaihtaa pohjaa. Tekstisi säilyy.</p>
         </div>
       </div>
       <p id="voucher-template-status" class="sr-only" role="status" aria-live="polite"></p>
@@ -113,13 +113,13 @@
         <label>Lahjan antaja <input id="voucher-from" maxlength="48"></label>
       </div>
       <label>Lahja <input id="voucher-gift" maxlength="64" placeholder="Esim. yhteinen retkipäivä" aria-describedby="voucher-gift-help"></label>
-      <p id="voucher-gift-help">Kirjoita halutessasi, mitä lahjaksi annat. Voit jättää kohdan myös käsin täytettäväksi.</p>
+      <p id="voucher-gift-help">Voit jättää kentän tyhjäksi ja kirjoittaa lahjan käsin.</p>
       <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="4" maxlength="240" aria-describedby="voucher-message-help voucher-message-count voucher-format-note"></textarea></label>
       <div class="voucher-message-help"><p id="voucher-message-help">Enintään 240 merkkiä. Pitkä teksti pienenee kortissa.</p><output id="voucher-message-count" for="voucher-message">0 / 240</output></div>
       <p id="voucher-format-note" class="sr-only" role="status" aria-live="polite"></p>
       <button id="voucher-clear" class="voucher-secondary" type="button" hidden>Tyhjennä tekstit</button>
       <a class="voucher-preview-link" href="#voucher-preview">Katso valmis kortti <span aria-hidden="true">↓</span></a>
-      <p>Voit lähettää kortin viestinä, kun lataat sen kuvana. Tekstisi käsitellään vain tässä selaimessa.</p>
+      <p>Tekstisi pysyy tässä selaimessa. Tallenna kortti ennen kuin suljet sivun.</p>
     </form>
     <div class="voucher-output">
     <section class="voucher-preview" id="voucher-preview" tabindex="-1" data-template="hetki" aria-labelledby="preview-title">
@@ -219,9 +219,9 @@
     </section>
     <!-- tool-picks -->
     <section class="voucher-help" aria-labelledby="kolme-lahjaa">
-      <h2 id="kolme-lahjaa">Haluatko antaa saajan päättää?</h2>
-      <p>Kirjoita samalle kortille kolme ehdotusta, joista saaja valitsee yhden. <a href="/valitse-yksi-kolmesta/">Tee Valitse yksi kolmesta -lahjakortti</a>.</p>
-      <p class="shop-handoff">Haluatko antaa oman kortin mukana myös ostettavan lahjan? <a data-compare-link href="/sahkoinen-lahjakortti/#vertaile">Vertaa sähköisiä lahjakortteja →</a></p>
+      <h2 id="kolme-lahjaa">Anna saajan valita</h2>
+      <p>Leffailta, brunssi vai retki? <a href="/valitse-yksi-kolmesta/">Tee kortti kolmella vaihtoehdolla</a> ja anna saajan valita niistä yksi.</p>
+      <p class="shop-handoff">Jos haluat ostaa lahjakortin ja lähettää sen sähköpostilla, <a data-compare-link href="/sahkoinen-lahjakortti/#vertaile">vertaa sähköisiä lahjakortteja</a>.</p>
     </section>
     <section class="voucher-templates" aria-labelledby="voucher-templates-title">
       <h2 id="voucher-templates-title">Kaikki kahdeksan lahjakorttipohjaa PDF-muodossa</h2>
@@ -305,7 +305,6 @@
       <h2>Katso myös</h2>
       <ul class="guide-related">
           <li><a href="../aineeton-lahja/">Aineettomat lahjat ja yhteinen tekeminen</a></li>
-          <li><a href="../sahkoinen-lahjakortti/">Ostettavat sähköiset lahjakortit</a></li>
           <li><a href="../aineeton-joululahja/">Aineettomat joululahjat</a></li>
           <li><a href="../viime-hetken-lahja/">Viime hetken lahjat</a></li>
           <li><a href="../syntymapaivalahja-aikuiselle/">Lahja aikuisen syntymäpäivään</a></li>

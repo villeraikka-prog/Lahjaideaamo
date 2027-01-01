@@ -283,7 +283,32 @@
     }
   ].map(entry => Object.freeze(entry));
   const byId = new Map(entries.map(entry => [entry.id, entry]));
+  // Public, editable wording for gifts that call for an invitation rather than supplies.
+  const invitations = new Map([
+    ['yleinen-0-0', {template: 'klassinen', gift: 'Kolme hetkeä, jotka muistan', text: 'Muistan, kun tapasimme. Muistan myös sen kerran, kun nauroimme vedet silmissä. Kolmas muisto on minulle kaikkein tärkein.'}],
+    ['yleinen-0-1', {template: 'hetki', gift: 'Kahvit kahdelle ulkona', text: 'Minä pakkaan termarin ja etsin meille maisemapaikan. Sinä saat valita, kävelläänkö sinne suoraan vai pienen mutkan kautta.'}],
+    ['yleinen-0-4', {template: 'lapset', gift: 'Aarrejahti kotona', text: 'Kolme vihjettä, yksi aarre. Etsi ensimmäinen vihje sieltä, missä sukat odottavat pariaan.'}],
+    ['yleinen-0-5', {template: 'hetki', gift: 'Peli-ilta kirjaston aarteilla', text: 'Käydään valitsemassa kirjastosta peli, jota kumpikaan meistä ei tunne. Minä tuon naposteltavat ja luen säännöt ääneen.'}],
+    ['yleinen-1-2', {template: 'kahdelle', gift: 'Aamupala valmiina', text: 'Saat nukkua pitkään. Minä katan pöydän ja herätän sinut vasta, kun kaikki on valmista. Tiskitkin ovat minun.'}],
+    ['yleinen-2-1', {template: 'elamys', gift: 'Retki uuteen paikkaan', text: 'Lähdetään paikkaan, jossa kumpikaan ei ole käynyt. Minä järjestän kyydin ja pakkaan eväät. Paljastan määränpään vasta matkalla.'}],
+    ['retkeily-lisa-0', {template: 'lapset', gift: 'Aarrekartta lähimetsään', text: 'Piirrän sinulle kartan ja piilotan metsään kolme vihjettä. Viimeiseltä rastilta löydät kirjeen, jonka kirjoitin sinulle.'}],
+    ['musiikki-lisa-0', {template: 'klassinen', gift: 'Kolme keikkaa, kolme muistoa', text: 'Olen koonnut tähän meille tärkeät keikat. Jätin viimeisen sivun tyhjäksi. Mihin lähdetään seuraavaksi?'}],
+    ['kirjat-1', {template: 'klassinen', gift: 'Kolme kirjaa juuri sinulle', text: 'Näitä lukiessani ajattelin sinua. Kirjoitin jokaisen nimen viereen, miksi valitsin sen. Oma kirjanmerkki kulkee mukana.'}],
+    ['puutarha-0', {template: 'klassinen', gift: 'Siemeniä ensi kevääksi', text: 'Otin sinulle talteen siemeniä omasta puutarhastani. Kun ensimmäiset taimet näkyvät, tulen mielelläni katsomaan.'}],
+    ['puutarha-omenapuu', {template: 'hetki', gift: 'Meidän omenapuumme', text: 'Valitaan keväällä yhdessä omenapuu. Minä hankin taimen ja kaivan kuopan. Ensimmäisen omenan saat sinä.'}],
+    ['pelaaminen-0', {template: 'elamys', gift: 'Peli-ilta kahdelle', text: 'Varaan illan meille ja tartun toiseen ohjaimeen. Sinä valitset pelin, minä tuon eväät. Häviäjä saa pyytää uusinnan.'}],
+    ['pelaaminen-lisa-0', {template: 'elamys', gift: 'Omat kotikisat', text: 'Valitse peli ja kutsu porukka koolle. Minä teen ottelukaavion ja kiertopokaalin. Kenen nimi siihen kirjoitetaan ensimmäisenä?'}],
+    ['liikunta-0', {template: 'hetki', gift: 'Uusi lenkki ja kahvit', text: 'Suunnittelen meille uuden reitin ja tarjoan kahvit maalissa. Vauhdin saat päättää sinä.'}],
+    ['vaatteet-lisa-0', {template: 'klassinen', gift: 'Lempivaatteesi huoltoilta', text: 'Valitse lempivaate, joka kaipaa pientä huoltoa. Minä ompelen napin paikalleen tai poistan nukan. Sovitaan yhdessä, mitä vaate tarvitsee.'}],
+    ['kauneus-0', {template: 'hetki', gift: 'Vapaa ilta kotikylpylässä', text: 'Laitan musiikin soimaan, haudutan teetä ja teen sinulle jalkakylvyn. Sinulle jää yksi tehtävä. Nosta jalat veteen.'}],
+    ['lautapelit-0', {template: 'hetki', gift: 'Pelipäivä porukalla', text: 'Minä järjestän pöydän, naposteltavat ja illan ensimmäisen pelin. Kerro, ketkä pyydetään mukaan.'}],
+    ['lautapelit-lisa-0', {template: 'elamys', gift: 'Tietovisa meidän porukalle', text: 'Teen kymmenen kysymystä meidän yhteisistä kommelluksistamme. Väärästäkin vastauksesta saa pisteen, jos tarina on tarpeeksi hyvä.'}],
+    ['elamykset-0', {template: 'kahdelle', gift: 'Iltaretki auringonlaskuun', text: 'Olen katsonut meille paikan, jossa aurinko laskee suoraan eteen. Otan mukaan eväät ja jotain lämmintä juotavaa.'}],
+    ['kalastus-0', {template: 'lapset', gift: 'Oman järven kalabingo', text: 'Kuusi kalaa ja ensimmäinen yhteinen kalaretki. Merkitään korttiin päivän saalis. Jos kala ei syö, syödään me.'}],
+    ['kalastus-lisa-0', {template: 'klassinen', gift: 'Meidän saalispäiväkirjamme', text: 'Piirsin ensimmäiselle sivulle mökkirannan ja merkitsin hyvän ottipaikan. Muistathan kirjata myös sen isoimman, joka pääsi karkuun.'}]
+  ]);
   const api = Object.freeze({
+    invitation(id) { return invitations.get(id) || null; },
     entries: Object.freeze(entries),
     get(id) { return typeof id === 'string' ? byId.get(id) || null : null; }
   });

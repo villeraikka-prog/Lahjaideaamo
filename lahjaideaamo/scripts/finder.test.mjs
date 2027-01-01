@@ -611,9 +611,9 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !currentGapFillIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 213);
-  // Includes audited product-level click references. IDs, products, prices and other offer fields remain pinned.
+  // Includes the reviewed Terra Mini image and January copy. IDs, references and prices remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '750a15ade70690221ed924d1cbf0fe423d3940d3739d63949b68a8dcfe4f4528', 'Reviewed historical enrichment records changed');
+    '595ddf45fa34c370a931dfc0c251fd374182963c15933796475332bc51dbd175', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -674,9 +674,9 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 217);
-  // Includes audited product-level click references. IDs, products, prices and other offer fields remain pinned.
+  // Includes the reviewed Terra Mini image and January copy. IDs, references and prices remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '65b57c42334ee8ec5f2f5670f2f79582aebf79d105bdeb0c8267a3c187186db4', 'Reviewed enrichment records changed');
+    '5c4ffa601da0bdfe8f301f9a5ac9955b92128b24cbfbb42c230fe9184476144c', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1119,13 +1119,14 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   // Full records, including IDs and URLs, pinned to the approved 2026-12-09 batch metadata.
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(curatedAdditions))).digest('hex'),
     'c0b97a670b803f0d52d0d9eb9f6a2c3a4b3caa055594e169e7100392836d4bae', 'Approved batch-one offers changed');
+  // 1 Jan. Copy edits to musiikki-4 and elamykset-5. Pin full records, including prices and tracking.
   const batchTwoAdditions = Object.fromEntries([...curationBatchTwoIds].map(id => [id, affiliateAdditions[id]]));
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(batchTwoAdditions))).digest('hex'),
-    '7da8a96179da641a0796206fc7b3a4e2511b508c353fca1e55cd318876c1dd67', 'Approved batch-two offers changed');
+    '7ddbbd9b4cfa46c2ad36e75627c2871726cb74382840d6125ffcb4048672fb60', 'Approved batch-two offers changed');
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '9b7855e6b95f8b1cbb410bfb516b2d4fea331301427bc2b6ad0b617af81b6dd5', 'Reviewed established enrichment records changed');
+    'fb0888f100f2e3c35be20013f4568c17c96386c96a08465c85fcbe14563eabed', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1326,6 +1327,20 @@ test('general discovery varies shops and topics after every rotation without los
     const ordered = discoveryOrder(original, offset);
     assert.equal(new Set(ordered.slice(0, 4).map(merchantKey)).size, 4);
     assert.deepEqual([...ordered].map(idea => idea.id).sort(), original.map(idea => idea.id).sort());
+  }
+});
+
+test('surprises do not repeat the featured destination under a different tracking reference', () => {
+  for (const [main, duplicate] of [
+    ['askartelu-lasiesine', 'askartelu-lisa-6'], ['ruoka-lisa-4', 'kahvi-teekutsut']
+  ]) {
+    const first = ideasById.get(main);
+    const other = ideasById.get(duplicate);
+    assert.notEqual(first.link.url, other.link.url);
+    assert.equal(new URL(first.link.url).searchParams.get('url'), new URL(other.link.url).searchParams.get('url'));
+    assert.equal(surpriseChoices([other], [first]).length, 0);
+    const distinct = sampleIdea('test-different-gift', 'Other');
+    assert.deepEqual([...surpriseChoices([other, distinct], [first])], [distinct]);
   }
 });
 
@@ -2087,6 +2102,23 @@ test('recipient openings keep all choices and vary the first relevant gift', () 
     assert.ok(leaders.size >= 3, interest + ': different readers deserve different options');
   }
   assert.ok(unique.size >= 67);
+});
+
+test('recipient picks stay within reach of the best fitting price in normal capped searches', () => {
+  const {recipientOpening} = loadFinder();
+  for (const interest of Object.keys(themedIdeas)) {
+    for (const recipient of Object.keys(recipientLabels)) {
+      for (const budget of [15, 20, 35, 50, 75, 100, 150, 300]) {
+        const input = {budget, budgetMode:'max', recipient, interest, today:false, type:''};
+        const {targeted} = ideaPools(input);
+        const sorted = [...targeted].sort((a,b) => b.budgetCeiling - a.budgetCeiling);
+        const shown = openingIdeas(recipientOpening(sorted, input), 3, false, false);
+        assert.equal(shown.length, 3);
+        assert.ok(shown.some(x => x.budgetCeiling >= sorted[0].budgetCeiling * .65),
+          [interest, recipient, budget].join('/'));
+      }
+    }
+  }
 });
 
 test('each recipient has three options per topic in capped same-day and object searches', () => {

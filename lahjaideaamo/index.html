@@ -50,7 +50,7 @@
         <div class="finder-layout">
           <div class="finder-copy">
             <h1 id="hero-title">Mitä hänelle lahjaksi?</h1>
-            <p data-ordinary class="finder-intro">Valitse saaja ja budjetti. Saat ideoita tavaroista yhteisiin hetkiin.</p>
+            <p data-ordinary class="finder-intro">Valitse saaja ja budjetti. Voit rajata ideoita myös harrastuksen mukaan.</p>
             <a hidden data-advent class="eve-link" href="/viime-hetken-lahja/"><strong>Vielä ehdit jouluksi</strong> 12 ideaa ilman postia <span aria-hidden="true">→</span></a>
           </div>
           <form id="gift-form" aria-label="Lahjavalitsin" hidden>
@@ -110,7 +110,7 @@
           <img src="/retkikahvit.webp" srcset="/retkikahvit-small.webp 440w, /retkikahvit.webp 640w" sizes="(max-width: 600px) 96px, (max-width: 980px) 32vw, 625px" width="640" height="318" alt="" fetchpriority="high" decoding="async">
           <div class="home-feature-copy">
             <h2>Retkikahvit kahdelle</h2>
-            <p>Pakkaa kahvit ja pullat reppuun. Vie hänet yhteiselle retkelle.</p>
+            <p>Sinä tuot pullat ja termarikahvit. Hän saa valita maiseman.</p>
             <span class="home-feature-arrow" aria-hidden="true">→</span>
           </div>
         </a><!-- home-feature:end -->
@@ -140,7 +140,7 @@
         </section>
         <nav class="home-shortcuts" id="ideapolut" aria-label="Lahjaoppaiden pikalinkit">
           <a data-quick-gift href="/lahja-tanaan/">Lahja tänään</a>
-          <a id="default-guide" data-ordinary href="/lahjaoppaat/">Selaa lahjaoppaita</a>
+          <a id="default-guide" data-ordinary href="/tulostettava-lahjakortti/">Tee lahjakortti</a>
           <a data-valentine href="/ystavanpaivalahja/" hidden>Ystävänpäivälahjat</a>
           <a id="seasonal-guide" data-advent href="/joululahjaideat/" hidden>Joululahjat</a>
           <a href="/lahja-alle-20-euroa/">Alle 20 €</a>
@@ -154,12 +154,12 @@
           <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p><p id="results-count"></p></div>
           <div class="results-links"><a href="#gift-recipient">Rajaa lahjoja</a><a id="nav-favorites" href="#suosikit" hidden>Suosikit</a></div>
         </div>
+        <p id="result-disclosure" class="commercial-note" hidden>Ideoissa on mainoslinkkejä. Jos ostat niiden kautta, Lahjaideaamo voi saada palkkion.</p>
+        <div id="idea-results"></div>
         <div class="result-empty" id="result-empty" hidden>
           <p></p>
           <div id="recovery-actions"></div>
         </div>
-        <p id="result-disclosure" class="commercial-note" hidden>Ideoissa on mainoslinkkejä. Jos ostat niiden kautta, Lahjaideaamo voi saada palkkion.</p>
-        <div id="idea-results"></div>
         <p class="today-note" id="today-note" hidden>Kutsun voit antaa heti ja sopia päivän myöhemmin. Jos tarvitset lahjan heti, valitse Elämyslahjoissa eLahja ja maksa verkkopankissa. Laskulla kortti lähtee vasta, kun maksu näkyy perillä. Tarkista muista kaupoista toimitus- tai noutoaika.</p>
         <p class="price-note" id="price-note">Hinnat ovat arvioita.</p>
         <div class="browse-tools" id="browse-tools" hidden>
@@ -221,16 +221,16 @@
     <section class="wrap home-discovery" aria-labelledby="discovery-title">
       <div class="home-section-heading"><div><h2 id="discovery-title">Mikä saa hänet innostumaan?</h2></div><div class="home-discovery-links"><a class="text-link" href="/lahja-teinille/">Lahja 13–17-vuotiaalle</a><a class="text-link" href="/lahjaoppaat/">Selaa kaikkia oppaita</a></div></div>
       <div class="discovery-grid">
-        <a class="discovery-card" href="/lahja-kahvin-ystavalle/"><div class="discovery-photo"><img src="/kortti-kuppi.webp" srcset="/kortti-kuppi-small.webp 320w, /kortti-kuppi.webp 412w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="412" height="412" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Kahvihetkien ystävälle</strong><span>Pieni tauko, suuri ilo.</span></span></a>
-        <a class="discovery-card" href="/retkeilijalle/"><div class="discovery-photo"><img src="/kortti-rantapolku.webp" srcset="/kortti-rantapolku-small.webp 320w, /kortti-rantapolku.webp 506w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="506" height="506" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Luontoon kaipaavalle</strong><span>Uusia yhteisiä polkuja.</span></span></a>
-        <a class="discovery-card" href="/lukijalle/"><div class="discovery-photo"><img src="/kortti-kirjat.webp" srcset="/kortti-kirjat-small.webp 320w, /kortti-kirjat.webp 412w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="412" height="412" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Tarinoihin uppoutuvalle</strong><span>Aikaa vielä yhdelle luvulle.</span></span></a>
-        <a class="discovery-card" href="/kokkaajalle/"><div class="discovery-photo"><img src="/kortti-keittio.webp" srcset="/kortti-keittio-small.webp 320w, /kortti-keittio.webp 506w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="506" height="506" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Keittiössä viihtyvälle</strong><span>Hyvää yhdessä tehtynä.</span></span></a>
+        <a class="discovery-card" href="/lahja-kahvin-ystavalle/"><div class="discovery-photo"><img src="/kortti-kuppi.webp" srcset="/kortti-kuppi-small.webp 320w, /kortti-kuppi.webp 412w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="412" height="412" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Kahvihetkien ystävälle</strong><span>Kahvivaaka vai pienpaahtimon papuja?</span></span></a>
+        <a class="discovery-card" href="/retkeilijalle/"><div class="discovery-photo"><img src="/kortti-rantapolku.webp" srcset="/kortti-rantapolku-small.webp 320w, /kortti-rantapolku.webp 506w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="506" height="506" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Luontoon kaipaavalle</strong><span>Päiväretkelle tai pitkälle vaellukselle.</span></span></a>
+        <a class="discovery-card" href="/lukijalle/"><div class="discovery-photo"><img src="/kortti-kirjat.webp" srcset="/kortti-kirjat-small.webp 320w, /kortti-kirjat.webp 412w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="412" height="412" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Lukijalle</strong><span>Kirjanmerkistä kirjansidontaan.</span></span></a>
+        <a class="discovery-card" href="/kokkaajalle/"><div class="discovery-photo"><img src="/kortti-keittio.webp" srcset="/kortti-keittio-small.webp 320w, /kortti-keittio.webp 506w" sizes="(max-width: 760px) calc((100vw - 56px) / 2), (max-width: 1360px) calc((100vw - 146px) / 4), 304px" width="506" height="506" alt="" loading="lazy"></div><span class="discovery-caption"><strong>Keittiössä viihtyvälle</strong><span>Kokeilkaa yhdessä dumplingien tekoa.</span></span></a>
       </div>
     </section>
 
     <section class="wrap home-finishing" aria-labelledby="finishing-title">
-      <div class="finishing-copy"><svg class="finishing-ribbon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 24C9 24 6 14 12 10s12 5 12 14Zm0 0c15 0 18-10 12-14s-12 5-12 14ZM24 24 13 42M24 24l11 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="finishing-title">Ajatus tekee lahjan.</h2><p>Yhteinen hetki, itse kirjoitettu viesti tai lupaus tulevasta. Viimeistele lahjasi omannäköiseksi.</p><a class="button button-primary" href="/tulostettava-lahjakortti/">Tee oma lahjakortti</a></div>
-      <div class="finishing-links"><a href="/aineeton-lahja/"><span>Läsnäoloa, aikaa ja elämyksiä</span><strong>Anna jotain, mitä ei voi paketoida.</strong></a><a href="/yhteislahjalaskuri/"><span>Yhdessä vähän enemmän</span><strong>Jaa yhteislahjan kulut helposti.</strong></a><a href="/blog/"><span>Inspiraatiota lahjahetkiin</span><strong>Löydä sanat ja pienet ideat.</strong></a></div>
+      <div class="finishing-copy"><svg class="finishing-ribbon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 24C9 24 6 14 12 10s12 5 12 14Zm0 0c15 0 18-10 12-14s-12 5-12 14ZM24 24 13 42M24 24l11 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="finishing-title">Mitä lupaisit hänelle?</h2><p>”Minä teen sunnuntaiaamiaisen. Sinä saat nukkua pitkään.” Kirjoita oma lupauksesi korttiin.</p><a class="button button-primary" href="/tulostettava-lahjakortti/">Tee oma lahjakortti</a></div>
+      <div class="finishing-links"><a href="/aineeton-lahja/"><span>Aineettomat lahjat</span><strong>Sopikaa päivä, jolloin toteutatte idean.</strong></a><a href="/yhteislahjalaskuri/"><span>Yhteislahjalaskuri</span><strong>Laske, paljonko kukin maksaa.</strong></a><a href="/blog/"><span>Artikkelit</span><strong>Mitä kirjoittaa korttiin, jos lahja myöhästyy?</strong></a></div>
     </section>
   </main>
   <!-- site-footer -->

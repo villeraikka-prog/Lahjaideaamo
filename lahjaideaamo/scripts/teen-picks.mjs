@@ -4,18 +4,18 @@ import {pickFavoriteId} from './guide-favorites.mjs';
 // Each entry is reviewed for teens. The preferred age is an editorial ranking
 // signal, never permission to bypass the catalogue's minimum age or budget.
 const topics = {
-  yllata: 'En tiedä vielä',
+  yllata: 'Kaikki',
   pelaaminen: 'Videopelit',
   musiikki: 'Musiikki',
   kauneus: 'Kauneus ja tyyli',
-  liikunta: 'Liikunta ja urheilu',
-  askartelu: 'Luova tekeminen',
-  lautapelit: 'Kavereiden kanssa'
+  liikunta: 'Liikunta',
+  askartelu: 'Käsillä tekeminen',
+  lautapelit: 'Kaveriporukka'
 };
 const choices = [
   ['c:kahvi-kaakaotikut', 13, 'lautapelit', 'Kutsu kaverit kaakaolle. Jokainen saa sekoittaa oman suklaatikkunsa kuumaan maitoon.'],
-  ['c:lautapelit-1', 14, 'lautapelit', 'Kolmen suora kahdelle. Isolla nappulalla voi peittää pienemmän, joten peli kääntyy yhdellä siirrolla.'],
-  ['c:kirjat-pakohuonekirja', 13, 'askartelu lautapelit', 'Käytetystä kirjasta saa ohjeet oman pakohuoneen rakentamiseen. Sopii arvoitusten keksijälle.'],
+  ['c:lautapelit-1', 14, 'lautapelit', 'Isolla nappulalla voi peittää pienemmän. Muistatko, minkä alle omasi jäi?'],
+  ['c:kirjat-pakohuonekirja', 13, 'askartelu lautapelit', 'Käytetyn kirjan ohjeilla nuori voi rakentaa oman pakohuoneen. Kaverit saavat ratkoa arvoitukset.'],
   ['c:kauneus-kasvomaalaus', 15, 'kauneus askartelu', 'Piirtäkää paperille kaksi hahmoa ja kokeilkaa, miten ne saa loihdittua kaverin kasvoille.'],
   ['x:sol-de-janeiro-cheirosa', 15, 'kauneus', 'Kolme pientä vartalosuihketta. Valitse tämä, jos nuori on toivonut juuri Cheirosan tuoksuja.'],
   ['c:pelaaminen-minecraft-vihko', 13, 'pelaaminen', 'Minecraftin rakentajalle vihko, johon voi luonnostella seuraavan tukikohdan.'],
@@ -33,7 +33,7 @@ const choices = [
   ['c:korut-0', 13, 'kauneus', 'Luonnonkivihelmien värit mukailevat aurinkokunnan planeettoja. Tarkista rannekorun koko.'],
   ['c:kauneus-lisa-1', 14, 'kauneus', 'Kolme kiiltävää hiusdonitsia. Pujota yksi paketin ympärille lahjanaruksi.'],
   ['c:kauneus-maskipaja', 15, 'kauneus', 'Viisi meikkivälinettä, joista kolme on siveltimiä. Meikit hankitaan erikseen.'],
-  ['c:korut-perhoskaulakoru', 16, 'kauneus', 'Hopeinen perhonen hänelle, joka käyttää siroja riipuksia. Tarkista ketjun pituus.'],
+  ['c:korut-perhoskaulakoru', 16, 'kauneus', 'Jos nuori käyttää jo siroja koruja, vertaa ketjun pituutta hänen lempikoruunsa.'],
   ['c:kauneus-kampaus', 17, 'kauneus', 'Kuumailmaharja hiusten kuivaamiseen ja muotoiluun. Kysy ensin, millaista harjaa hän on toivonut.'],
   ['t:puistokiekko', 13, 'liikunta', 'Kevyt lahja puistopeleihin. Kiekon heittelyyn riittää avoin nurmikenttä.'],
   ['c:liikunta-siirrettava-frisbeekori', 14, 'liikunta', 'Siirrettävä kori ja kiekot oman pihan puttauskisoihin.'],
@@ -80,7 +80,7 @@ export function teenSelection(slug, picks, resolve, parsePrice) {
         '<label><input type="radio" name="age" value="' + n + '"><span>' + n + ' v</span></label>').join('')}</div></fieldset>
       <label>Kiinnostus<select name="topic">${Object.entries(topics).map(([key,label]) =>
         '<option value="' + key + '">' + label + '</option>').join('')}</select></label>
-      <label>Enimmäishinta<select name="limit"><option value="">Ei rajaa</option>${[20,30,50,100].map(n =>
+      <label>Enintään<select name="limit"><option value="">Ei rajaa</option>${[20,30,50,100].map(n =>
         '<option value="' + n + '">' + n + ' €</option>').join('')}</select></label>
       <div class="teen-actions"><output aria-live="polite"></output>
       <a data-age-article hidden></a>

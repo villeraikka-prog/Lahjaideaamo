@@ -6,6 +6,7 @@ import {createRequire} from 'node:module';
 import path from 'node:path';
 import {parseDocument} from 'htmlparser2';
 import {fillGiftOffers} from './gift-offers.mjs';
+import {fillHomeShelf} from './home-shelf.mjs';
 import {applyGuideSelection, guideSelection, resolveGuidePick} from './guide-picks.mjs';
 import {fillPartnerOffers, taggedPartnerUrl} from './partner-offers.mjs';
 
@@ -326,4 +327,124 @@ test('the Awin campaign keeps its original publisher, destination and both refer
   }
   assert.throws(() => validate(href + '&awinaffid=1'));
   assert.throws(() => validate(href.replace('www.awin1.com', 'other.example')));
+});
+
+test('gift shelf cards keep their image, price and the correct guide destination', () => {
+  const shelf=fillHomeShelf('<!-- home-shelf-first --><!-- home-shelf-more -->');
+  const cards=walk(parseDocument(shelf)).filter(n=>n.name==='article');
+  const entries=JSON.parse(readFileSync(path.join(root, 'content/home-shelf.json'), 'utf8'));
+  assert.equal(cards.length,entries.length);
+  const pictures=new Set();
+  for(const [i,entry] of entries.entries()) {
+    const nodes=walk(cards[i]);
+    const href=nodes.find(n=>n.name==='a').attribs.href;
+    const image=nodes.find(n=>n.name==='img').attribs.src;
+    const guide=pages.find(p=>p.file===entry.guide+'/index.html');
+    assert(guide,href);
+    assert(!pictures.has(image),'Repeated gift shelf image: '+image);
+    pictures.add(image);
+    const target=entry.anchor || 'lahjaehdotus-'+entry.pick;
+    assert.equal(href,'/'+entry.guide+'/#'+target);
+    if(entry.pick) {
+      const idea=guideSelection(entry.guide).picks.find(x=>x.key===entry.pick);
+      assert(idea,href);
+      if(idea.shop)assert(text(cards[i]).includes(idea.shop),href);
+      if(idea.price)assert(text(cards[i]).includes(idea.price),href);
+      continue;
+    }
+    const item=guide.nodes.find(n=>n.attribs?.id===target);
+    assert(item,href);
+    if(target==='sakura-densya') {
+      const link=walk(item).find(n=>n.attribs?.['data-idea-id']==='askartelu-sakura');
+      assert(link?.attribs.rel.includes('sponsored'));
+      assert.equal(new URL(link.attribs.href).searchParams.get('cupa_sku'),'117051-1');
+      assert(text(link).includes(entry.seller) && text(item).includes(entry.price));
+      assert(text(item).includes('European Melody') && entry.image.includes('european-melody'));
+      assert(originalFinder.includes('cupa_sku=117051-1') && originalFinder.includes('European Melody'));
+    } else if(target==='pelihalli') {
+      const arcade=guide.nodes.find(n=>n.attribs?.['data-guide-offer']==='arcade-two');
+      assert(arcade && text(arcade).includes(entry.seller));
+      assert(text(arcade).includes(entry.price.replace('hlö','henkilöä')));
+      assert(walk(arcade).some(n=>n.name==='img' && n.attribs.src===entry.image));
+    }
+  }
+});
+
+test('Scandic links distinguish the guide, comparison, and saved list without changing the product', () => {
+  const targets = new Set();
+  const verify = (href, page, id) => {
+    const url = new URL(href);
+    assert.equal(url.origin + url.pathname, 'https://www.awin1.com/cread.php');
+    for (const [k,v] of [['awinaffid','3170904'],['awinmid','21885'],['clickref',page],['clickref2',id],
+      ['ued','https://www.scandichotels.com/fi/tarjoukset/lahjakortti']]) assert.deepEqual(url.searchParams.getAll(k), [v]);
+    assert.ok(!targets.has(href));
+    targets.add(href);
+  };
+  for (const [page, section] of [['sahkoinen-lahjakortti','scandic-vertailu'], ['haalahja','scandic-hotelliyo'], ['lahja-kahdelle','scandic-kylpylayo']]) {
+    const links = pages.find(p => p.file === page + '/index.html').nodes.filter(x=>x.name==='a' && x.attribs.href?.includes('awinmid=21885'));
+    assert.equal(links.length,1);
+    assert.match(links[0].attribs.rel,/\bsponsored\b/);
+    verify(links[0].attribs.href,page,section);
+  }
+  for(const slug of ['sahkoinen-lahjakortti','vuosipaivalahja']){
+    const pick=resolveGuidePick(slug,'x:scandic-lahjakortti');
+    verify(pick.href,slug,'scandic-kortti');
+    if(slug==='vuosipaivalahja')verify(pick.originalHref,'suosikit','scandic-kortti');
+  }
+  assert.equal(targets.size,6);
+});
+
+test('the chocolate gift has an article reference and repeated product CTAs point to their card', () => {
+  const slug='mita-vieda-kylaan-kukkien-sijaan';
+  const markup=readFileSync(path.join(root,'content',slug+'.html'),'utf8');
+  const candy=walk(parseDocument(markup)).filter(n=>n.name==='a' && n.attribs.href?.includes('cupa_sku=grmaster&'));
+  assert.equal(candy.length,1);
+  const url=new URL(candy[0].attribs.href);
+  for(const [key,value] of [['as','2135692721'],['a','1893886429'],['epi',slug],['epi2','laurence-suklaa'],
+    ['url','https://www.kahvikaveri.fi/p/suklaa-lahjapakkauksessa-laurence-choco-master-pieces-3-x-80-g/']]){
+    assert.deepEqual(url.searchParams.getAll(key),[value]);
+  }
+  assert.match(candy[0].attribs.rel,/\bsponsored\b/);
+  for (const [page,key] of [['lahja-neulojalle','clover-merkit'],['lahja-mokkeilijalle','yleinen-0-3']]){
+    const pick=guideSelection(page).picks.find(p=>p.key===key);
+    assert.ok(pick);
+    const source=readFileSync(path.join(root,page,'index.html'),'utf8');
+    const nodes=walk(parseDocument(applyGuideSelection(source,page,guideSelection(page))));
+    assert.equal(nodes.filter(n=>n.name==='a' && n.attribs.href===pick.href).length,1);
+    assert.ok(nodes.some(n=>n.name==='a' && n.attribs.href==='#lahjaehdotus-'+key));
+    assert.ok(nodes.some(n=>n.attribs?.id==='lahjaehdotus-'+key));
+  }
+});
+
+test('guide openings do not recycle the same pair or show three gifts from one merchant', () => {
+  const starts = new Map();
+  for (const slug of guideSlugs) {
+    const {picks}=guideSelection(slug);
+    const shops=picks.map(x => x.shop?.trim().toLowerCase()).filter(Boolean);
+    if (shops.length === 3) assert.ok(new Set(shops).size > 1, slug);
+    for (let i=0; i<picks.length; i++) {
+      for (const other of picks.slice(i+1)) {
+        const pair=[picks[i].key,other.key].sort().join('/');
+        assert.ok(!starts.has(pair), slug+' / '+starts.get(pair)+' · '+pair);
+        starts.set(pair,slug);
+      }
+    }
+  }
+});
+
+test('guide descriptions give a distinct tip even for the same product', () => {
+  const tips = new Map();
+  for (const slug of guideSlugs) {
+    const source = readFileSync(path.join(root, slug, 'index.html'), 'utf8');
+    const offers = fillPartnerOffers(fillGiftOffers(source, {slug}), slug);
+    const html = applyGuideSelection(offers, slug, guideSelection(slug));
+    const sections = walk(parseDocument(html)).filter(n => n.attribs?.class === 'guide-selection-details');
+    assert.ok(sections.length >= 2, slug);
+    for (const section of sections) {
+      const description = section.children.find(n => n.name === 'p');
+      const tip = description?.children.filter(n => n.type === 'text').map(n => n.data).join(' ').trim().replace(/\s+/g,' ');
+      assert.ok(tip && !tips.has(tip), slug+' / '+tips.get(tip));
+      tips.set(tip,slug);
+    }
+  }
 });

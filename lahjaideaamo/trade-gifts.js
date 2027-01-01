@@ -245,7 +245,7 @@ const tradeGiftOffers = (() => {
       shop: "HAVU",
       brand: "HAVU",
       title: "Koivuiset Roihu-korvakorut",
-      text: "Pieni liekki erottuu hiusten alta. Hyvä lahja hänelle, joka käyttää riippuvia korvakoruja myös arkena.",
+      text: "Liekit heilahtavat näkyviin, kun hiukset pyyhkäisee korvan taakse. Roihun puuosa on suomalaista koivuvaneria.",
       note: "Puuosa on suomalaista koivuvaneria ja metalliosat sterlinghopeaa. Tarvitsee korvalävistykset.",
       url: "https://www.havuwatches.com/products/roihu-korvakoru",
       price: 32
@@ -533,7 +533,7 @@ const tradeGiftOffers = (() => {
       shop: "Virtasenkauppa",
       brand: "Kraft & Dele",
       title: "Kotibaristan ensimmäinen espressokeitin",
-      text: "Lupaa tulla ensimmäisen cappuccinon koemaistajaksi. KD4291:llä kahviharrastaja pääsee harjoittelemaan sekä espresson valmistusta että maidon vaahdottamista.",
+      text: "Lupaa tulla ensimmäisen cappuccinon koemaistajaksi. Tällä keittimellä saa sekä espresson kuppiin että maidon vaahdoksi.",
       note: "Kysy, haluaako saaja valmistaa kahvinsa käsin. Varaa keittimen viereen paikka kahville ja maitokannulle.",
       url: "https://www.virtasenkauppa.fi/espressokeitin-maidonvaahdottimella-kraft-dele-102595",
       price: 99.9

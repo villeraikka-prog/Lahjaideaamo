@@ -38,6 +38,7 @@
         "Nintendo",
         "Tarkista Nintendo-tilin maa ja valuutta ennen eShop-kortin ostoa. Yoshi-pehmon kanssa niistä ei tarvitse välittää.",
         [
+          "pelaaminen-lisa-2",
           "pelaaminen-yoshi-pehmo",
           "pelaaminen-snes-muki",
           "pelaaminen-iq",
@@ -176,7 +177,8 @@
           "kalastus-4",
           "kalastus-ahven",
           "kalastus-onkisetti",
-          "kahvi-lisa-3"
+          "kahvi-lisa-3",
+          "kalastus-syottivene"
         ]
       ],
       [
@@ -212,8 +214,9 @@
       ],
       [
         "En tiedä",
-        "Kalakaverille voi luvata kahvit tai tarjoutua laittamaan ruokaa päivän saaliista.",
+        "Jos välineistä ei ole puhetta, valitse yhteinen muisto vieheen kylkeen tai lupaa valmistaa illallinen päivän saaliista.",
         [
+          "kalastus-lisa-4",
           "kalastus-keittokirja",
           "kalastus-onkisetti",
           "kahvi-lisa-3",

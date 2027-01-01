@@ -12,9 +12,14 @@
   }
   const preview = document.querySelector('#voucher-preview');
   if (preview) {
+    // Don't add a second, unrelated gift to an invitation opened from the finder.
+    if (document.querySelector('#voucher-editor[data-invitation]')) return;
     const update = () => {
       for (const card of cards) card.hidden = card.dataset.design !== preview.dataset.template;
-      panel.hidden = cards.every(card => card.hidden);
+      const selected = cards.find(card => !card.hidden);
+      const example = panel.querySelector('.tool-example');
+      if (example) example.textContent = selected ? '”' + selected.dataset.example + '”' : '';
+      panel.hidden = !selected;
     };
     new MutationObserver(update).observe(preview,{attributeFilter:['data-template']});
     update();

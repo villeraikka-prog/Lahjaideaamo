@@ -483,5 +483,138 @@
         "bytes": 72788
       }
     ]
+  },
+  {
+    "source": "tuote-lautapelit-muumikimble.webp",
+    "sourceBytes": 442650,
+    "sourceSha256": "054fd328af90d0a247e63f724d5e132d7916afda155582f64601328bd6a63c40",
+    "variants": [
+      {
+        "file": "responsive-tuote-lautapelit-muumikimble-320.webp",
+        "bytes": 18676
+      },
+      {
+        "file": "responsive-tuote-lautapelit-muumikimble-640.webp",
+        "bytes": 52658
+      },
+      {
+        "file": "responsive-tuote-lautapelit-muumikimble-960.webp",
+        "bytes": 91782
+      }
+    ]
+  },
+  {
+    "source": "tuote-pelaaminen-iq.webp",
+    "sourceBytes": 350022,
+    "sourceSha256": "144f718aa202fcc1da6bdc6cb18736d434d20c3afe0113b40fee36664ea59ce5",
+    "variants": [
+      {
+        "file": "responsive-tuote-pelaaminen-iq-320.webp",
+        "bytes": 20488
+      },
+      {
+        "file": "responsive-tuote-pelaaminen-iq-640.webp",
+        "bytes": 50174
+      },
+      {
+        "file": "responsive-tuote-pelaaminen-iq-960.webp",
+        "bytes": 82680
+      }
+    ]
+  },
+  {
+    "source": "tuote-liikunta-luhtajoki.webp",
+    "sourceBytes": 349766,
+    "sourceSha256": "91fe97af9d00cb5feae3edc1432b8de714d90c725b437d89c08cb0414bb42e97",
+    "variants": [
+      {
+        "file": "responsive-tuote-liikunta-luhtajoki-320.webp",
+        "bytes": 11240
+      },
+      {
+        "file": "responsive-tuote-liikunta-luhtajoki-640.webp",
+        "bytes": 39674
+      },
+      {
+        "file": "responsive-tuote-liikunta-luhtajoki-960.webp",
+        "bytes": 92318
+      }
+    ]
+  },
+  {
+    "source": "tarjous-elodie.jpg",
+    "sourceBytes": 325413,
+    "sourceSha256": "5d907154d939f3ebd58e0a668949761948bdb76c2583c2e6d727120eeebedb38",
+    "variants": [
+      {
+        "file": "responsive-tarjous-elodie-320.webp",
+        "bytes": 11104
+      },
+      {
+        "file": "responsive-tarjous-elodie-640.webp",
+        "bytes": 49818
+      },
+      {
+        "file": "responsive-tarjous-elodie-960.webp",
+        "bytes": 111784
+      }
+    ]
+  },
+  {
+    "source": "tuote-pelaaminen-varikuula.webp",
+    "sourceBytes": 315834,
+    "sourceSha256": "5f45be15ecb0146481f227327854b79aceb648f16f211ec16b2b76d16665f2f1",
+    "variants": [
+      {
+        "file": "responsive-tuote-pelaaminen-varikuula-320.webp",
+        "bytes": 27062
+      },
+      {
+        "file": "responsive-tuote-pelaaminen-varikuula-640.webp",
+        "bytes": 98942
+      },
+      {
+        "file": "responsive-tuote-pelaaminen-varikuula-960.webp",
+        "bytes": 184784
+      }
+    ]
+  },
+  {
+    "source": "tuote-kahvi-churrot.webp",
+    "sourceBytes": 311358,
+    "sourceSha256": "8ced26aa1797cfbb43bc01b4f58da763a5931f83d7a6024666ef8968afff6bbe",
+    "variants": [
+      {
+        "file": "responsive-tuote-kahvi-churrot-320.webp",
+        "bytes": 15676
+      },
+      {
+        "file": "responsive-tuote-kahvi-churrot-640.webp",
+        "bytes": 53974
+      },
+      {
+        "file": "responsive-tuote-kahvi-churrot-960.webp",
+        "bytes": 103358
+      }
+    ]
+  },
+  {
+    "source": "tuote-retkeily-koydet.webp",
+    "sourceBytes": 265548,
+    "sourceSha256": "f3244468e795bcd657eb70b0f70ce3969224c7b8ecc39e46282403d9e485e034",
+    "variants": [
+      {
+        "file": "responsive-tuote-retkeily-koydet-320.webp",
+        "bytes": 39198
+      },
+      {
+        "file": "responsive-tuote-retkeily-koydet-640.webp",
+        "bytes": 127368
+      },
+      {
+        "file": "responsive-tuote-retkeily-koydet-760.webp",
+        "bytes": 197148
+      }
+    ]
   }
 ]

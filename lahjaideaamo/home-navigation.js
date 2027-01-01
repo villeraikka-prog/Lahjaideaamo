@@ -116,7 +116,7 @@
   sizeHomeMenu();
 })();
 
-// A return route on long guides, outside the reading flow.
+// Keep the return control in the header, clear of the guide and its actions.
 (() => {
   const title = document.querySelectorAll('.guide-main .guide-hero h1')[0];
   if (!title || !document.querySelector('.guide-main .guide-selection, .guide-main .guide-shortcuts')) return;
@@ -126,9 +126,12 @@
   up.textContent = '↑';
   up.setAttribute('aria-label', 'Takaisin oppaan alkuun');
   up.hidden = true;
-  document.body.append(up);
+  const logo = document.querySelector('.site-header .home-wordmark');
+  if (!logo) return;
+  logo.after(up);
   function update() {
-    up.hidden = window.scrollY < window.innerHeight * 1.8;
+    const hidden = window.scrollY < window.innerHeight * 1.8;
+    if (hidden !== up.hidden) up.hidden = hidden;
   }
   up.addEventListener('click', () => {
     title.tabIndex = -1;

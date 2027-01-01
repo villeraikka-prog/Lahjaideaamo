@@ -72,6 +72,10 @@ test('gift guides render two or three supported recommendations through the shar
     const header = getElementsByTagName('header', dom).find(el => /guide-edition-hero/.test(el.attribs.class || ''));
     assert.equal(getElementsByTagName('h1', header.children).length, 1, slug);
     const cards = getElementsByTagName('article', dom).filter(el => el.attribs['data-guide-selection']);
+    const imageKey = src => src.replace(/-small\./, '.');
+    const cardPhotos = cards.map(card => imageKey(getElementsByTagName('img', card.children)[0].attribs.src));
+    assert.equal(new Set(cardPhotos).size, cards.length, 'Repeated suggestion image: ' + slug);
+    assert.ok(!cardPhotos.includes(imageKey(selection.cover)), 'Cover repeats inside the guide: ' + slug);
     const visible = cards.filter(el => !Object.hasOwn(el.attribs, 'hidden'));
     assert.ok(visible.length === 2 || visible.length === 3, slug);
     assert.deepEqual(visible.map(el => el.attribs['data-guide-selection']), selection.picks.map(p => p.key));
@@ -117,7 +121,7 @@ test('gift guides render two or three supported recommendations through the shar
 test('guide shortcuts lead directly to unique sections before any product cards', () => {
   for (const [slug, targets] of [
     ['viime-hetken-lahja', ['kotoa', 'kaupasta', 'sahkoiset', 'lahjaehdotukset', 'postitus']],
-    ['lahja-teinille', ['13', '14', '15-vuotiaalle', '16', '17', 'budjetti', 'lahjakortti', 'lahjaehdotukset']],
+    ['lahja-teinille', ['13', '14', '15-vuotiaalle', '16', '17', 'budjetti', 'lahjakortti', 'oppaan-sisalto']],
     ['lahja-teinipojalle', ['13', '14', '15', '16', '17', 'valintakortti', 'joulu', 'lahjaehdotukset']],
     ['lahja-teinitytolle', ['13', '14', '15', '16', '17', 'valintakortti', 'joulu', 'lahjaehdotukset']],
     ['joululahja-teinille', ['13-14', '14-vuotiaalle', '15-17', '16-vuotiaalle', '17-vuotiaalle', 'valintakortti',
@@ -133,7 +137,7 @@ test('guide shortcuts lead directly to unique sections before any product cards'
     assert.equal(getElementsByTagName('p', hero.children)
       .filter(p => p.attribs.class?.includes('commercial-note')).length, 1, slug);
     assert.ok(result.indexOf('class="guide-shortcuts"') < result.indexOf('data-guide-placement="quick-picks"'));
-    for (const target of [...targets, 'oppaan-sisalto']) {
+    for (const target of new Set([...targets, 'oppaan-sisalto', 'lahjaehdotukset'])) {
       assert.equal(result.split('id="' + target + '"').length, 2, slug + '#' + target);
     }
     if (slug === 'lahja-teinille') {
@@ -162,4 +166,15 @@ test('other guides keep the shared two-link cover', () => {
   const [hero] = getElementsByTagName('header', dom);
   assert.deepEqual(getElementsByTagName('a', hero.children).map(a => a.attribs.href),
     ['#lahjaehdotukset', '#oppaan-sisalto']);
+});
+
+test('legacy guide breadcrumbs still take readers straight to the guide index', () => {
+  for (const slug of ['lukijalle', 'kokkaajalle', 'retkeilijalle', 'musiikinystavalle', 'puutarhurille', 'lahja-ihmiselle-jolla-on-kaikkea']) {
+    const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+    const nav = getElementsByTagName('nav', parseDocument(source).children).find(el => el.attribs.class === 'guide-trail');
+    const links = getElementsByTagName('a', nav.children).map(el => new URL(el.attribs.href, origin + '/' + slug + '/').href);
+    const crumbs = blocks(source).find(node => node['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(links, [origin + '/', origin + '/lahjaoppaat/'], slug);
+    assert.deepEqual(crumbs.map(x => x.item), [...links, origin + '/' + slug + '/'], slug);
+  }
 });

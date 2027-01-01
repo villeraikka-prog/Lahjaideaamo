@@ -99,7 +99,9 @@ function extraPick(key) {
   const config = Object.hasOwn(extras, key) ? extras[key] : null;
   if (!config) throw new Error('Unknown editorial guide selection: ' + key);
   if (config.catalog) return catalogPick(config.catalog, config);
-  const href = config.partner ? getPartnerGuideLink(config.partner).trackingUrl : sourceHref(config.source);
+  // Use the full issued URLs. A saved guide pick is a separate placement.
+  const href = config.issuedLinks ? config.issuedLinks.suosikit
+    : config.partner ? getPartnerGuideLink(config.partner).trackingUrl : sourceHref(config.source);
   return {...config, href, label: config.label || 'Katso lahja – ' + config.shop};
 }
 
@@ -136,7 +138,9 @@ export function resolveGuidePick(slug, reference) {
   const url = new URL(pick.href);
   if (pick.sponsored === false ? key !== 'musiikki-kiertue-15' || pick.href !== directShirt
     : url.protocol !== 'https:' || !url.search) throw new Error('Invalid guide destination: ' + reference);
-  const href = url.origin === 'https://addrevenue.io' ? addrevenueGuideUrl(pick.href, slug, key)
+  if (pick.issuedLinks && !Object.hasOwn(pick.issuedLinks, slug)) throw Error('Missing issued link for ' + slug + '/' + key);
+  const href = pick.issuedLinks ? pick.issuedLinks[slug]
+    : url.origin === 'https://addrevenue.io' ? addrevenueGuideUrl(pick.href, slug, key)
     : url.pathname === '/t/t' && url.searchParams.has('as') ? taggedPartnerUrl(pick.href, slug, key)
     : tradeReference(pick.href, slug, key);
   return {...pick, key, reference, image: imagePath(pick.image), href, originalHref: pick.href};

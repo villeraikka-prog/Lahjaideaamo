@@ -486,6 +486,139 @@ const giftImageVariants = {
       ]
     ]
   },
+  "/tuote-lautapelit-muumikimble.webp": {
+    "src": "/responsive-tuote-lautapelit-muumikimble-640.webp",
+    "width": 2744,
+    "height": 3659,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-lautapelit-muumikimble-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-lautapelit-muumikimble-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tuote-lautapelit-muumikimble-960.webp"
+      ]
+    ]
+  },
+  "/tuote-pelaaminen-iq.webp": {
+    "src": "/responsive-tuote-pelaaminen-iq-640.webp",
+    "width": 2744,
+    "height": 3659,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-pelaaminen-iq-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-pelaaminen-iq-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tuote-pelaaminen-iq-960.webp"
+      ]
+    ]
+  },
+  "/tuote-liikunta-luhtajoki.webp": {
+    "src": "/responsive-tuote-liikunta-luhtajoki-640.webp",
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-liikunta-luhtajoki-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-liikunta-luhtajoki-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tuote-liikunta-luhtajoki-960.webp"
+      ]
+    ]
+  },
+  "/tarjous-elodie.jpg": {
+    "src": "/responsive-tarjous-elodie-640.webp",
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      [
+        320,
+        "/responsive-tarjous-elodie-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tarjous-elodie-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tarjous-elodie-960.webp"
+      ]
+    ]
+  },
+  "/tuote-pelaaminen-varikuula.webp": {
+    "src": "/responsive-tuote-pelaaminen-varikuula-640.webp",
+    "width": 980,
+    "height": 653,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-pelaaminen-varikuula-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-pelaaminen-varikuula-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tuote-pelaaminen-varikuula-960.webp"
+      ]
+    ]
+  },
+  "/tuote-kahvi-churrot.webp": {
+    "src": "/responsive-tuote-kahvi-churrot-640.webp",
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-kahvi-churrot-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-kahvi-churrot-640.webp"
+      ],
+      [
+        960,
+        "/responsive-tuote-kahvi-churrot-960.webp"
+      ]
+    ]
+  },
+  "/tuote-retkeily-koydet.webp": {
+    "src": "/responsive-tuote-retkeily-koydet-640.webp",
+    "width": 760,
+    "height": 760,
+    "variants": [
+      [
+        320,
+        "/responsive-tuote-retkeily-koydet-320.webp"
+      ],
+      [
+        640,
+        "/responsive-tuote-retkeily-koydet-640.webp"
+      ],
+      [
+        760,
+        "/responsive-tuote-retkeily-koydet-760.webp"
+      ]
+    ]
+  },
   "/tuote-qa-helsieni.webp": {
     "src": "/tuote-qa-helsieni-medium.webp",
     "width": 900,
@@ -577,6 +710,546 @@ const giftImageVariants = {
       [
         640,
         "/opas-ikuri-arcade-tampere.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/24336_01.jpg?timestamp=1779329665": {
+    "src": "/responsive-partner-yleinen-2-2-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-yleinen-2-2-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-yleinen-2-2-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/21920_01.jpg?timestamp=1730200339": {
+    "src": "/responsive-partner-yleinen-2-4-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-yleinen-2-4-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-yleinen-2-4-680.webp"
+      ]
+    ]
+  },
+  "https://younameit.fi/wp-content/uploads/2022/06/nimi-vaalea-kuksa-1.png": {
+    "src": "/responsive-partner-retkeily-3-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-3-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-retkeily-3-680.webp"
+      ]
+    ]
+  },
+  "https://scandinavianoutdoor.imgix.net/dynamic/productimages/sizes/full/bc57bd0a-4d56-48fc-84e4-e632a3fe5494.jpeg?w=1200&fit=max&fm=jpg&auto=compress&bg=ffffff": {
+    "src": "/responsive-partner-retkeily-5-680.webp",
+    "width": 680,
+    "height": 344,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-5-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-retkeily-5-680.webp"
+      ]
+    ]
+  },
+  "https://media.partioaitta.fi/detail/5637948856_a_skule_28_fjaellraeven_24.jpg": {
+    "src": "/responsive-partner-retkeily-6-600.webp",
+    "width": 600,
+    "height": 600,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-6-228.webp"
+      ],
+      [
+        600,
+        "/responsive-partner-retkeily-6-600.webp"
+      ]
+    ]
+  },
+  "https://media.partioaitta.fi/detail/2400000828297_a_nanowave_45_reg_marmot_110.jpg": {
+    "src": "/responsive-partner-retkeily-7-600.webp",
+    "width": 600,
+    "height": 600,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-7-228.webp"
+      ],
+      [
+        600,
+        "/responsive-partner-retkeily-7-600.webp"
+      ]
+    ]
+  },
+  "https://media.partioaitta.fi/detail/2400001358731_a_viking_600_170cm_warmpeace_110.jpg": {
+    "src": "/responsive-partner-retkeily-makuupussi-600.webp",
+    "width": 600,
+    "height": 600,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-makuupussi-228.webp"
+      ],
+      [
+        600,
+        "/responsive-partner-retkeily-makuupussi-600.webp"
+      ]
+    ]
+  },
+  "https://www.lelufantti.com/tuotekuvat/Lasten-Kenttamikroskooppi-20-x-40-x-Zoom-1-2.jpg": {
+    "src": "/responsive-partner-retkeily-lisa-1-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-lisa-1-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-retkeily-lisa-1-680.webp"
+      ]
+    ]
+  },
+  "https://media.partioaitta.fi/detail/5637531472_drpciph_abisko_lite_2_fjaellraeven_24.jpg": {
+    "src": "/responsive-partner-retkeily-premium-1-600.webp",
+    "width": 600,
+    "height": 600,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-retkeily-premium-1-228.webp"
+      ],
+      [
+        600,
+        "/responsive-partner-retkeily-premium-1-600.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/24246_02.jpg?timestamp=1796125378": {
+    "src": "/responsive-partner-ruoka-2-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-ruoka-2-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-ruoka-2-680.webp"
+      ]
+    ]
+  },
+  "https://www.mulletoi.com/tuotekuvat/raclette-ja-gourmet-setti-2-hengelle-400-w-3.jpg": {
+    "src": "/responsive-partner-ruoka-4-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-ruoka-4-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-ruoka-4-680.webp"
+      ]
+    ]
+  },
+  "https://www.nordicnest.fi/assets/blobs/bloomingville-fatin-jalusta-harmaa-38x18-cm/672691-01_01_ProductImageMain-2c08d6d398.png?preset=medium&dpr=2": {
+    "src": "/responsive-partner-puutarha-2-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-puutarha-2-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-puutarha-2-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/18255_01.jpg?timestamp=1629471704": {
+    "src": "/responsive-partner-puutarha-lisa-0-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-puutarha-lisa-0-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-puutarha-lisa-0-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/24560_01.jpg?timestamp=1790614752": {
+    "src": "/responsive-partner-kahvi-lisa-0-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-kahvi-lisa-0-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-kahvi-lisa-0-680.webp"
+      ]
+    ]
+  },
+  "https://img.kavosdraugas.lt/8e16688f-137e-46bf-bff7-f29e64a63d84/560x560/sorsoscaleminiupd1png.jpg": {
+    "src": "/responsive-partner-kahvi-lisa-4-560.webp",
+    "width": 560,
+    "height": 560,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-kahvi-lisa-4-228.webp"
+      ],
+      [
+        560,
+        "/responsive-partner-kahvi-lisa-4-560.webp"
+      ]
+    ]
+  },
+  "https://cdn.shopify.com/s/files/1/2293/7935/files/4fe70393a33745e3a399b1d5694f5f63F_AW26_FW87_Socks_Elefantti_FW87001-435_Malva.png?v=1782981640": {
+    "src": "/responsive-partner-vaatteet-1-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-vaatteet-1-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-vaatteet-1-680.webp"
+      ]
+    ]
+  },
+  "https://scandinavianoutdoor.imgix.net/dynamic/productimages/sizes/full/2998b948-b120-4a62-af28-9a7f3e068020.jpeg?auto=format%2Ccompress&blend=efefef&blend-mode=multiply&fit=max&h=960&trim=auto&trim-sd=1&w=960": {
+    "src": "/responsive-partner-vaatteet-3-512.webp",
+    "width": 512,
+    "height": 526,
+    "variants": [
+      [
+        222,
+        "/responsive-partner-vaatteet-3-222.webp"
+      ],
+      [
+        512,
+        "/responsive-partner-vaatteet-3-512.webp"
+      ]
+    ]
+  },
+  "https://cdn.shopify.com/s/files/1/2293/7935/files/be2ace47d01e4d43aa10a94006b69e9aF_AW25_FM10_Pyjama_Palma_FM10001-961_Black-Blue_square.png?v=1757332858": {
+    "src": "/responsive-partner-vaatteet-4-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-vaatteet-4-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-vaatteet-4-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.shopify.com/s/files/1/2293/7935/files/79e7b3025d8c4d4fbfce24e3e1eac3548604-1724754063.png?v=1733884739": {
+    "src": "/responsive-partner-vaatteet-6-373.webp",
+    "width": 373,
+    "height": 680,
+    "variants": [
+      [
+        125,
+        "/responsive-partner-vaatteet-6-125.webp"
+      ],
+      [
+        373,
+        "/responsive-partner-vaatteet-6-373.webp"
+      ]
+    ]
+  },
+  "https://www.lelufantti.com/tuotekuvat/hape-kampaamoleikki-2.jpg": {
+    "src": "/responsive-partner-kauneus-2-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-kauneus-2-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-kauneus-2-680.webp"
+      ]
+    ]
+  },
+  "https://www.beautycos.fi/media/catalog/product/cache/8efd3cae959d0a03e34c84971f51b8c2/a/a/aaaa63e3b1c98aa322f5af9bda8d3255c311856d_Yves_Saint_Laurent_Mini_Set_G_aaaa_1707314396.jpg": {
+    "src": "/responsive-partner-kauneus-lisa-2-480.webp",
+    "width": 480,
+    "height": 600,
+    "variants": [
+      [
+        182,
+        "/responsive-partner-kauneus-lisa-2-182.webp"
+      ],
+      [
+        480,
+        "/responsive-partner-kauneus-lisa-2-480.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/21293_01.jpg?timestamp=1717063068": {
+    "src": "/responsive-partner-lautapelit-6-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-lautapelit-6-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-lautapelit-6-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/18530_01.jpg?timestamp=1629471704": {
+    "src": "/responsive-partner-lautapelit-lisa-3-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-lautapelit-lisa-3-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-lautapelit-lisa-3-680.webp"
+      ]
+    ]
+  },
+  "https://www.nordicnest.fi/assets/blobs/hay-column-candleholder-kynttilalyhty-l-128-cm-bordeaux/645323-01_1_ProductImageMain-86e5667096.png?preset=medium&dpr=2": {
+    "src": "/responsive-partner-koti-1-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-koti-1-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-koti-1-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.shopify.com/s/files/1/2293/7935/files/CKT__0004_Curves2copy_1.png?v=1791178164": {
+    "src": "/responsive-partner-koti-2-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-koti-2-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-koti-2-680.webp"
+      ]
+    ]
+  },
+  "https://www.kokkiman.com/tuotekuvat/1200x1200/tonfisk-design-warm-lattekuppi-valkoinen-40-cl-3.jpg": {
+    "src": "/responsive-partner-koti-3-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-koti-3-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-koti-3-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.shopify.com/s/files/1/2293/7935/files/d8102e9b813e4b9c965ced07a0fbd74fF_AW26_Spot_the_Dog_Feeling_1_97543319-0ce9-4290-80fc-2588f530e7cc.png?v=1792584313": {
+    "src": "/responsive-partner-koti-4-454.webp",
+    "width": 454,
+    "height": 680,
+    "variants": [
+      [
+        152,
+        "/responsive-partner-koti-4-152.webp"
+      ],
+      [
+        454,
+        "/responsive-partner-koti-4-454.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/19426_01.jpg?timestamp=1664805154": {
+    "src": "/responsive-partner-lemmikit-4-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-lemmikit-4-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-lemmikit-4-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/24753_01.jpg?timestamp=1776439545": {
+    "src": "/responsive-partner-lemmikit-muotokuva-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-lemmikit-muotokuva-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-lemmikit-muotokuva-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/19648_01.jpg?timestamp=1674483912": {
+    "src": "/responsive-partner-lemmikit-lisa-6-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-lemmikit-lisa-6-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-lemmikit-lisa-6-680.webp"
+      ]
+    ]
+  },
+  "https://media.partioaitta.fi/detail/400003131494_a_rockcraft_wool_pullover_royal_robbins_1.jpg": {
+    "src": "/responsive-partner-kalastus-6-600.webp",
+    "width": 600,
+    "height": 600,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-kalastus-6-228.webp"
+      ],
+      [
+        600,
+        "/responsive-partner-kalastus-6-600.webp"
+      ]
+    ]
+  },
+  "https://younameit.fi/wp-content/uploads/2025/08/viehe-papalle.png": {
+    "src": "/responsive-partner-kalastus-lisa-4-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-kalastus-lisa-4-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-kalastus-lisa-4-680.webp"
+      ]
+    ]
+  },
+  "https://images.matas.dk/trs/w890/encode/194250125092_20261104180106.jpg": {
+    "src": "/responsive-partner-kauneus-luomivaripuikot-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-kauneus-luomivaripuikot-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-kauneus-luomivaripuikot-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.coolstuff.com/pub_images/large/17851_011.jpg?timestamp=1630322909": {
+    "src": "/responsive-partner-koti-cornhole-680.webp",
+    "width": 680,
+    "height": 510,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-koti-cornhole-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-koti-cornhole-680.webp"
+      ]
+    ]
+  },
+  "https://www.kulta-center.com/media/catalog/product/t/u/tuotekuva_-_2026-11-04t090838.972.jpg": {
+    "src": "/responsive-partner-korut-sushi-kello-680.webp",
+    "width": 680,
+    "height": 680,
+    "variants": [
+      [
+        228,
+        "/responsive-partner-korut-sushi-kello-228.webp"
+      ],
+      [
+        680,
+        "/responsive-partner-korut-sushi-kello-680.webp"
+      ]
+    ]
+  },
+  "https://cdn.shopify.com/s/files/1/0606/3679/0836/products/x-gsc12734.jpg?v=1690533028": {
+    "src": "/responsive-partner-pelaaminen-anime-hahmo-377.webp",
+    "width": 377,
+    "height": 680,
+    "variants": [
+      [
+        126,
+        "/responsive-partner-pelaaminen-anime-hahmo-126.webp"
+      ],
+      [
+        377,
+        "/responsive-partner-pelaaminen-anime-hahmo-377.webp"
       ]
     ]
   }

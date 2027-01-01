@@ -19,12 +19,13 @@
     "pelaaminen-jarvenpaa": "Uskallatteko astua pimeään laboratorioon vai lähdettekö kadonneen tutkijan jäljille? Exitcenterin kortti käy 4–6 hengelle ma–la kahden kuukauden ajan.",
     "liikunta-viikinpadel": "Tunnin kenttävuoro Viikissä neljälle. Tarkista tarjousvuorojen ajat. Mailavuokra on 5 € kappaleelta, pallot maksavat erikseen. Kortti käy kaksi kuukautta.",
     "pelaaminen-tilan-mysteeri": "Turun Tortinmäessä juhlien vieraslista ei täsmää. Mysteerin voi ratkaista yksinkin, jos uskaltaa. Peli sopii 1–4 pelaajalle.",
-    "pelaaminen-nerf": "Kootkaa Keravalle kymmenen yli 8-vuotiasta pelaajaa ja jakautukaa joukkueisiin. Tunnin aikana ehditte kokeilla, kummalta lipunryöstö sujuu paremmin."
+    "pelaaminen-nerf": "Kootkaa Keravalle kymmenen yli 8-vuotiasta pelaajaa ja jakautukaa joukkueisiin. Tunnin aikana ehditte kokeilla, kummalta lipunryöstö sujuu paremmin.",
+    "liikunta-tanssipari": "Kumpi teistä oppii askeleet ensin? Kokeilkaa vaikka katutanssia WDA Studiossa. Hinta on kahdelta ja tunti kestää 50 minuuttia. Valitkaa omalle ikäryhmällenne sopiva tunti."
   },
   "lahja-leipojalle": {
     "ruoka-nimiesiliina": "Onko perheessä joku, jonka korvapuusteja tilataan joka juhlaan? Kirjauta mustaan esiliinaan hänen kotileipomonsa nimi.",
     "ruoka-muumitalo": "Kenestä tulee Muumitalon rakennusmestari? Anna muotit ja lupaa tulla talkoisiin. Koristelussa saa sitten käyttää koko karkkikaapin.",
-    "ruoka-kastehelmi": "Leipooko hän joka vuosi muiden synttärikakut? Tällä kertaa sinä leivot ja hän saa pitää myös jalallisen lasivadin. Halkaisija 31,5 cm."
+    "reseptivihkot": "Pyydä suvun pullamestarilta ohje ja leivo se kerran läpi hänen kanssaan. Merkitse vihkoon, paljonko ”sopivasti jauhoja” tällä kertaa tarkoitti. Kaksi muuta vihkoa jäävät uusille resepteille."
   },
   "kuvalahjat": {
     "lemmikit-3": "Valitse lähikuva, jossa lemmikillä on se tuttu kerjäävä katse. Valkoiseen 325 ml:n mukiin mahtuu myös lyhyt teksti. Tarjoushinta, normaalisti 12,99 €.",
@@ -71,9 +72,9 @@
     "retkeily-kultaa": "Pakkaa kuoreen pieni kivi ja kutsu kesäksi Lappiin. Kahdelle aikuiselle ja kahdelle 4–12-vuotiaalle kuuluu kaksi yötä aamiaisineen, opastettu kullanhuuhdonta ja käynti Kultamuseossa."
   },
   "aineeton-lahja": {
-    "pelaaminen-lisa-5": "Kumpi on flipperimestari? Tampereen Ikuri Arcadessa voitte kisata myös vanhoissa videopeleissä.",
     "retkeily-norpat": "Lähtekää kahdestaan Puumalasta vesille. Kahvi tai tee ja pulla kuuluvat retkeen. Norppa päättää itse, näyttäytyykö se.",
-    "korut-korupaja": "Lappeenrannassa vanhasta napista voi syntyä koru kahdessa tunnissa. Pajamaksu kattaa yhden osallistujan. Ikäraja on yli 7 vuotta. Alle 16-vuotias tarvitsee aikuisen mukaan."
+    "korut-korupaja": "Lappeenrannassa vanhasta napista voi syntyä koru kahdessa tunnissa. Pajamaksu kattaa yhden osallistujan. Ikäraja on yli 7 vuotta. Alle 16-vuotias tarvitsee aikuisen mukaan.",
+    "elamykset-3": "Jos olette jo puoli vuotta puhuneet siitä, että ”pitäisi nähdä”, anna sunnuntaibrunssi kahdelle Naantalin Kylpylässä. Ehdota kortissa kahta sunnuntaita ja lupaa hoitaa pöytävaraus."
   },
   "aitienpaivalahja": {
     "elamykset-3": "Kutsu äiti sunnuntaibrunssille Naantalin Kylpylän Le Soleiliin. Pöytään istutte tällä kertaa vain te kaksi.",
@@ -91,7 +92,7 @@
   "herkkulahja-jouluksi": {
     "yleinen-1-7": "Kolme 80 gramman levyä joulupöytään. Maistelkaa suklaat sokkona ennen kuin paljastatte kääreet.",
     "ruoka-3": "Päärynä ja suklaa maustavat italialaisen joululeivän. Leikkaa 750 gramman panettonesta paksut viipaleet jouluaamun kahville.",
-    "kahvi-kaakaotikut": "Kuudesta vaniljasuklaatikusta saa kuusi kupillista kaakaota. Kuumenna maito ja sekoita tikkua mukissa, kunnes suklaa on sulanut."
+    "ruoka-prinsessalakritsi": "Vie purkki sille, joka kahvipöydässä aina tarjoutuu leikkaamaan prinsessakakun. Vihreän kuoren alta paljastuu suolalakritsia, valkosuklaata ja vadelmaa."
   },
   "isanpaivalahja": {
     "nokipannu": "Isä saa valita tulipaikan, sinä tuot pullat ja keität kahvit. Puolentoista litran pannusta riittää santsikupillisetkin.",
@@ -170,18 +171,21 @@
   },
   "lahja-7-vuotiaalle": {
     "askartelu-kuumailmapallot": "Maalatkaa kuumailmapallot ja ripustakaa ne yhdessä lastenhuoneeseen. Synttärisankari saa päättää, minne lähdetään ensimmäisellä lennolla. Ikäsuositus 5+.",
-    "piirrajaarvaa": "Arvaako ekaluokkalainen polkupyörän jo renkaasta? Tacticin pelissä saa arvata kesken piirroksen."
+    "aku": "Sopikaa lehtipäivälle lukuhetki. Lapsi lukee Akun puhekuplat ja sinä esität muita hahmoja. Miltä hermostunut Roope-setä mahtaa kuulostaa?"
   },
   "lahja-alle-20-euroa": {
     "lautapelit-2": "Pieneen pakettiin mahtuu kokonainen meritaistelu kahdelle. Piilottakaa laivat ruudukkoon ja yrittäkää arvata toistenne koordinaatit.",
     "koti-muurla-emalimuki": "Vihreän Boys-mukin tilavuus on 2,5 dl. Jos budjettiin jää pari euroa, sujauta mukaan saajan lempiteetä.",
-    "kauneus-depend-crystal-nail-art": "Lakka, päällyslakka, tarrat ja koristeet yhdessä. Kokeilkaa eri kuvioita vuorotellen."
+    "kauneus-depend-crystal-nail-art": "Lakka, päällyslakka, tarrat ja koristeet yhdessä. Kokeilkaa eri kuvioita vuorotellen.",
+    "kirjat-kuvamerkki": "Kympistä jää viisi senttiä yli. Sujauta kuvallinen kirjanmerkki lempikirjasi väliin juuri siihen kohtaan, jonka haluaisit ystäväsi lukevan."
   },
   "lahja-alle-50-euroa": {
     "lautapelit-pelipoyta": "Yhdellä pelillä saa tekemistä koko seurueelle. Matkalla El Doradoon jokainen rakentaa omaa korttipakkaansa ja etsii nopeinta reittiä maaliin.",
     "askartelu-paintparty": "Kahden tunnin ohjattu maalausilta yhdelle. Välineet kuuluvat hintaan. Alaikäinen tarvitsee aikuisen mukaan.",
     "korut-1": "Matkakorurasia hänelle, joka etsii hotellihuoneesta aina sitä toista korvakorua.",
-    "ruoka-aeronamnam": "Kaksi pasta-annosta Pyhtäällä. Yhteishinta mahtuu kolmeenkymppiin, juomat ostatte erikseen."
+    "ruoka-aeronamnam": "Kaksi pasta-annosta Pyhtäällä. Yhteishinta mahtuu kolmeenkymppiin, juomat ostatte erikseen.",
+    "koti-juustolauta": "Keksi teidän kahden juustobaarille nimi ja kaiverruta se lautaan. Mukana tulee juustoveitsiä. Juustot voitte valita myöhemmin yhdessä.",
+    "kahvi-2": "Litraisesta pannusta riittää kahvia koko aamupöydälle. Viidestäkympistä jää vielä kymppi kahviin. Pyydä paahtimolta pressopannulle sopiva karkea jauhatus."
   },
   "lahja-jalkapallofanille": {
     "goal-suomi": "Määräaikaisen futislehden tilauksen voi paljastaa ottelun puoliajalla. Kirjoita korttiin oma veikkauksesi lopputuloksesta.",
@@ -194,13 +198,15 @@
   },
   "lahja-kahdelle": {
     "elamykset-2": "Kumpi laskee lyönnit? Hyvinkäällä pelaatte 15 hohtoväylää. Välineet kuuluvat hintaan.",
-    "liikunta-tanssipari": "Valitkaa Espoon WDA Studiolta laji, jota kumpikaan ei ole kokeillut. Tunti kestää 50 minuuttia. Tarkistakaa ikäryhmä ennen varausta.",
-    "retkeily-jousi": "Kumpi osuu tauluun ja kumpi meloo suoraan? Varatkaa Marttilaan kaksi tuntia touko–syyskuussa. Hintaan kuuluvat molempien kokeilut."
+    "retkeily-jousi": "Kumpi osuu tauluun ja kumpi meloo suoraan? Varatkaa Marttilaan kaksi tuntia touko–syyskuussa. Hintaan kuuluvat molempien kokeilut.",
+    "kahvi-churrot": "Helsingin Jätkäsaaressa kahvien kanssa saa jaettavaksi kuusi churroa. Kolme kummallekin, jos jako menee reilusti. Lahjakortti käy kolme kuukautta kahvilan keittiön aukioloaikoina."
   },
   "lahja-kahvin-ystavalle": {
-    "kahvi-lisa-5": "Neljä 200 gramman pussia kahdessa kuukaudessa. Pienpaahtimoiden kahvit saa papuina tai omalle keittimelle jauhettuina. Tilaus päättyy itsestään.",
+    "kahvi-lisa-5": "Posti tuo kahden kuukauden aikana neljä 200 gramman pussia pienpaahtimoiden kahvia. Saaja valitsee pavut tai omalle keittimelleen sopivan jauhatuksen. Tilaus päättyy itsestään.",
     "kahvi-sahkoinen-kahvikortti": "Jos et tiedä, onko kotona myllyä, jätä jauhatus kahvinjuojan päätettäväksi. Sähköisen kortin arvo on 20 euroa. Tarkista toimitusaika.",
-    "nokipannu": "Milloin joitte viimeksi kahvit nuotiolla? Puolentoista litran pannulla keität kahvit koko seurueelle. Muista pannujauhatus."
+    "nokipannu": "Milloin joitte viimeksi kahvit nuotiolla? Puolentoista litran pannulla keität kahvit koko seurueelle. Muista pannujauhatus.",
+    "kahvi-lemmel": "Vie mökille paketti tummaa pannukahvia. Kirjoita kylkeen aamu-uniselle ystävälle pieni lupaus. ”Huomenna minä keitän ensimmäiset kahvit.”",
+    "kahvi-lisa-4": "Jos ystäväsi punnitsee jo pavut, kysy, mahtuuko vanha vaaka kupin kanssa espressokoneen alle. Pienen vaa’an juju on, että sillä voi punnita myös kuppiin valuvan kahvin."
   },
   "lahja-kalastajalle": {
     "kalastus-keittokirja": "Jos et tiedä, millä hän kalastaa, tiedät ehkä, mitä hän kokkaa. Merkitse kirjaan resepti, jonka lupaat tehdä seuraavasta saaliista. Käytetty kirja vuodelta 2000.",
@@ -208,7 +214,9 @@
     "kahvi-lisa-3": "Vapa toisessa kädessä, kahvi toisessa. Mukin saa auki yhdellä kädellä ja kotona sen voi laittaa tiskikoneeseen.",
     "itaranta": "Ensimmäiselle pilkkireissulle lähtevän ei tarvitse opetella solmuja heti aamusta. Korkkikahvaiseen vapaan on kiinnitetty siima ja pystypilkki.",
     "kalastus-5": "Kun kesäkalastaja innostuu pilkistä, ensimmäisiä hankintoja on istuin. Tässä 35 litran repussa kulkevat myös varusteet ja saalis.",
-    "nokipannu": "Parhaasta kalapaikasta ei hiiskuta, mutta kahville voi kutsua muutkin. Puolentoista litran pannusta riittää koko venekunnalle."
+    "nokipannu": "Parhaasta kalapaikasta ei hiiskuta, mutta kahville voi kutsua muutkin. Puolentoista litran pannusta riittää koko venekunnalle.",
+    "kalastus-lisa-4": "Valitse uistimen kylkeen kuva yhteiseltä kalareissulta ja lisää järven nimi. Kalan pituudesta ei tarvitse päästä yksimielisyyteen.",
+    "kalastus-rantavirveli": "Rannanvaihto on helpompaa, kun toinen käsi jää vapaaksi. Kätke repun mukana tulevaan vieherasiaan kartta ja merkitse siihen seuraava yhteinen kalapaikka."
   },
   "lahja-kasityoharrastajalle": {
     "askartelu-2": "Anna värejä omien mallien luonnosteluun. Samasta kuviosta voi maalata kolme väriversiota ennen kuin ostaa ensimmäistäkään lankakerää.",
@@ -253,6 +261,7 @@
     "kahvi-piirrosmuki": "Miltä opettaja näyttää lapsen silmin? Anna lapsen piirtää kuva ja teetä siitä muki. Kysy ensin, onko luokalla jo yhteinen lahja."
   },
   "lahja-pelaajalle": {
+    "pelaaminen-lisa-2": "Toinen pilkkoo, toinen paistaa. Kumpi ehtii tiskata ennen seuraavaa tilausta? Tätä kokkauspeliä voitte pelata samalla sohvalla.",
     "pelaaminen-lisa-5": "Kumman nimi päätyy pistelistan kärkeen? Ikuri Arcadessa Tampereella on flippereitä ja videopelejä.",
     "pelit": "Lukeeko hän peliarviot vielä lopputekstien jälkeen? Tilaus on määräaikainen.",
     "pelaaminen-3": "Boba Fett ottaa ohjaimen vahdittavakseen pelin jälkeen. Telineeseen voi nostaa myös puhelimen.",
@@ -262,8 +271,8 @@
   },
   "lahja-pilkkijalle": {
     "itaranta": "Korkkikahvaisessa vavassa on siima ja pystypilkki valmiina. Lähde mukaan näyttämään, miten pilkkiä uitetaan.",
-    "kalastus-5": "Nordlandin 35 litran repussa on oma säiliö saaliille. Pehmustetulle istuimelle pääsee istahtamaan heti avannon äärellä.",
-    "pilkkiteltta": "Jos samalla avannolla viihdytään tuntikausia, tuulensuojasta on iloa. Telttaan mahtuu kolme pilkkijää."
+    "pilkkiteltta": "Jos samalla avannolla viihdytään tuntikausia, tuulensuojasta on iloa. Telttaan mahtuu kolme pilkkijää.",
+    "vaatteet-paanu": "Jos pilkkijä vetää tuulella hupun päähän, iso tupsu jää helposti tielle. Paanussa on sileä laki ja leveä käänne korvien suojaksi."
   },
   "lahja-poikaystavalle": {
     "lemmikit-alpakat": "Kirjoita korttiin, että treffeille tulee kolmaskin. Yyterin arkipäiväretkeen kannattaa varata kolme tuntia, joista puolitoista patikoidaan alpakoiden kanssa. Molemmilla pitää olla tapaturmavakuutus.",
@@ -311,7 +320,8 @@
     "urheiluhieronta": "Jos treenikaveri on toivonut hierontaa, tästä saa 50 minuutin ajan Helsinkiin. Hän voi sovittaa käynnin omaan harjoituskalenteriinsa.",
     "liikunta-viikinpadel": "Kun porukasta puuttuu aina se neljäs pelaaja, hoida sekä kenttä että nelikko paikalle. Viikin tuntihinta koskee valittuja vuoroja. Mailavuokra 5 € kappaleelta, pallot erikseen.",
     "liikunta-siirrettava-frisbeekori": "Montako puttia menee sisään omenapuun luota? Siirrettävä kori kulkee pihalta mökille. Paketissa on putteri, lähestymiskiekko ja draiveri.",
-    "liikunta-lisa-5": "Luistelija saa treenata potkuaan kotona myös sulan maan aikaan. Mittaa ensin, mahtuuko liukulauta lattialle."
+    "liikunta-lisa-5": "Luistelija saa treenata potkuaan kotona myös sulan maan aikaan. Mittaa ensin, mahtuuko liukulauta lattialle.",
+    "retkeily-jousi": "Kumpi osuu lähemmäs napakymppiä? Lähde treenikaverin kanssa Marttilaan ampumaan jousella ja melomaan Paimionjoelle. Kahden tunnin retkiä järjestetään toukokuusta syyskuuhun."
   },
   "lahja-vanhemmille": {
     "elamykset-3": "Vanhemmille sunnuntai valmiissa pöydässä. Brunssi kahdelle Naantalin Kylpylän Le Soleilissa.",
@@ -366,7 +376,8 @@
   },
   "rippilahja": {
     "elamykset-2": "Nuori saa valita pelikaverinsa. Hyvinkäällä hintaan kuuluu 15 hohtoväylää ja välineet kahdelle.",
-    "korut-korupaja": "Lappeenrannassa nuori saa tehdä korun itse. Hinta on yhdelle. Pajassa 7–15-vuotias tarvitsee aikuisen mukaan."
+    "korut-korupaja": "Lappeenrannassa nuori saa tehdä korun itse. Hinta on yhdelle. Pajassa 7–15-vuotias tarvitsee aikuisen mukaan.",
+    "korut-perhoskaulakoru": "Jos rippiristi tulee jo kummilta, siro perhonen voi olla nuoren oma arkikoru. Kysy ensin, pitääkö hän violetista ja minkä pituista ketjua hän käyttää."
   },
   "ristiaislahja": {
     "pehmopupu": "Varmista vanhemmilta, miten nimi kirjoitetaan. Nimikirjonta 30 cm:n pupuun kuuluu hintaan.",
@@ -381,7 +392,8 @@
   },
   "tupaantuliaislahja": {
     "ruoka-vohvelit": "Tarjoa ensimmäinen brunssi uudessa kodissa. Jos saaja haluaa vohveliraudan, lupaa samalla hoitaa taikina ja tiskit.",
-    "koti-juustolauta": "Kaiverruta juustolautaan uuden kodin lempinimi. Juustot voi tuoda erikseen sitten, kun jääkaappi on päällä."
+    "koti-juustolauta": "Kaiverruta juustolautaan uuden kodin lempinimi. Juustot voi tuoda erikseen sitten, kun jääkaappi on päällä.",
+    "koti-soijakynttila": "Miltä uudessa kodissa tuoksuu? Lappeenrannassa uusi asukas saa sekoittaa soijakynttilään mieleisensä tuoksun. Kahden tunnin pajan hinta sisältää tarvikkeet yhdelle."
   },
   "valmistujaislahja": {
     "koti-aalto18": "Vie 18-senttinen Aalto-maljakko jo aamulla. Päivän ensimmäinen ruusu saa saman tien paikan.",

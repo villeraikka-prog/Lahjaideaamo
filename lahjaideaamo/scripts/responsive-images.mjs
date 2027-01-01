@@ -21,7 +21,7 @@ export function responsiveImage(source, sizes = guideImageSizes) {
 export function fillResponsiveImages(html) {
   return html.replace(/<img\b[^>]*>/gi, tag => {
     const source = tag.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2];
-    const image = responsiveImage(source);
+    const image = responsiveImage(source?.replaceAll('&amp;', '&'));
     // Keep existing hero/illustration treatments outside this targeted batch.
     if (!image || !image.src.startsWith('/responsive-')) return tag;
     // Author-provided sizes describe special layouts (e.g. editorial covers).

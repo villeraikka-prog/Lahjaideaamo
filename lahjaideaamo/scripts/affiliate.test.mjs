@@ -91,9 +91,9 @@ test('secondary teen recommendations and inline product links have distinct, sta
     assert.ok(!validEvent({...event, page:'/lahja-pelaajalle/'}));
   }
   for (const [slug, id, sku, count] of [
-    ['lukijalle','kirjat-4','13851',2], ['lukijalle','askartelu-sakura','117051-1',1],
-    ['lahja-lautapelaajalle','lautapelit-kissaflipperi','2803312',2],
-    ['musiikinystavalle','musiikki-otamatone','26285857',2], ['lahja-pelaajalle','pelaaminen-dualsense','7234546',1]
+    ['lukijalle','kirjat-4','13851',1], ['lukijalle','askartelu-sakura','117051-1',1],
+    ['lahja-lautapelaajalle','lautapelit-kissaflipperi','2803312',1],
+    ['musiikinystavalle','musiikki-otamatone','26285857',1], ['lahja-pelaajalle','pelaaminen-dualsense','7234546',1]
   ]) {
     const links = elements(markShopLinks(read(slug)), 'a').filter(el => el.attribs['data-idea-id'] === id);
     assert.equal(links.length, count, slug);
@@ -129,4 +129,16 @@ test('additional guide views, comparison and placement clicks accept only public
   for (const bad of [{...view,page:'/unknown/'},{...view,idea_id:'elamykset-2'},
     {...view,page:'/lahja-teinitytolle/?nimi=Aino'},{...view,name:'compare_open'},
     {...click,placement:'age-private'},{...click,href:'https://example.org/'}]) assert.ok(!validEvent(bad));
+});
+
+test('guide shortcuts lead to the explanation before the one tracked link', () => {
+  for (const [slug, id] of [['lukijalle', 'lukuvalo'], ['musiikinystavalle', 'otamatone'], ['lahja-lautapelaajalle', 'kissaflipperi']]) {
+    const source = read(slug);
+    const quick = elements(source, 'section').find(el => el.attribs.class === 'guide-picks');
+    assert.ok(quick, slug);
+    const links = elements(source, 'a').filter(el => el.attribs.href === '#' + id);
+    assert.ok(links.some(link => link.parent.parent.parent.attribs?.class === 'guide-picks'), slug);
+    assert.ok(links.every(link => !link.attribs.rel?.includes('sponsored')), slug);
+    assert.ok(source.includes('id="' + id + '"'));
+  }
 });

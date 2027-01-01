@@ -1,6 +1,7 @@
 .choice-page [hidden] { display: none !important; }
 .choice-page .choice-main { padding: clamp(18px, 3vw, 40px) 0 56px; max-width: 1160px; }
-.choice-main .guide-trail { margin: 0 0 20px; }
+.choice-main .guide-trail { margin: 0 0 20px; align-items: center; }
+.choice-main .guide-trail a { display: inline-flex; min-height: 32px; align-items: center; }
 .choice-main h1 { font: 800 clamp(2.15rem, 4vw, 3.75rem)/1.12 var(--display); letter-spacing: -.05em; margin: 0; }
 .choice-main .choice-deck { margin: 14px 0 28px; max-width: 64ch; font-size: clamp(1rem, 1.65vw, 1.18rem); line-height: 1.6; }
 .choice-main .choice-studio { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); gap: clamp(24px, 5vw, 76px); }

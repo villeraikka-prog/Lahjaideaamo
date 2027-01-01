@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {parseDocument} from 'htmlparser2';
 import {fillGiftOffers} from './gift-offers.mjs';
 import {fillGuideFavorites, favoriteAssets, guideFavoriteIdeas} from './guide-favorites.mjs';
-import {guideSelection, applyGuideSelection, tradeReference} from './guide-picks.mjs';
+import {guideSelection, applyGuideSelection, tradeReference, resolveGuidePick} from './guide-picks.mjs';
+import {insertChoices} from './shop-choices.mjs';
 import shortlist from '../teen-picker.js';
 import quality from '../gift-quality.js';
 
@@ -12,7 +13,7 @@ const read = slug => readFileSync(new URL('../' + slug + '/index.html', import.m
 const walk = node => [node, ...(node.children || []).flatMap(walk)];
 
 test('all quick picks and product cards receive working hidden-until-enhanced controls', () => {
-  for (const [slug, count] of [['lahja-teinille', 10], ['joululahja-teinille', 8], ['lahja-teinipojalle', 5]]) {
+  for (const [slug, count] of [['lahja-teinille', 6], ['joululahja-teinille', 7], ['lahja-teinipojalle', 5]]) {
     const source = fillGiftOffers(read(slug));
     const result = fillGuideFavorites(source, slug);
     const nodes = walk(parseDocument(result));
@@ -228,5 +229,27 @@ test('each known gaming device has one matching gift card row, with its own help
   for (const row of rows) {
     assert.ok(row.attribs.id);
     assert.ok(walk(row).some(n => n.name === 'a' && n.attribs.href.startsWith('https://') && !n.attribs.rel));
+  }
+});
+
+test('teen closing picks are new choices, with the right photo, price, link and save ID', () => {
+  for (const [slug, ids] of [['lahja-teinille', ['lautapelit-kuvapakka', 'askartelu-revontulet']],
+                          ['joululahja-teinille', ['askartelu-hedelmasaippua', 'musiikki-4']]]) {
+    const html = insertChoices(fillGuideFavorites(fillGiftOffers(read(slug), {slug}), slug), slug);
+    const nodes = walk(parseDocument(html));
+    const key = card => card.attribs['data-idea-id'];
+    const cards = nodes.filter(node => node.attribs?.['data-idea-id']);
+    const last = nodes.find(node => node.attribs?.['data-guide-placement'] === 'teen-more');
+    const end = walk(last).filter(node => node.attribs?.['data-idea-id']);
+    assert.equal(end.length, slug === 'lahja-teinille' ? 2 : 4);
+    for (const card of end) assert.equal(cards.filter(node => key(node) === key(card)).length, 1, key(card));
+    for (const id of ids) {
+      const offer = resolveGuidePick(slug, 'c:' + id);
+      const parts = walk(cards.find(node => key(node) === id));
+      assert.ok(parts.some(node => node.name === 'button' && node.attribs['data-favorite-id'] === id));
+      assert.ok(parts.some(node => node.name === 'a' && node.attribs.href === offer.href && node.attribs.rel === 'sponsored'));
+      assert.ok(parts.some(node => node.name === 'img' && node.attribs.src === offer.image));
+      assert.ok(parts.some(node => node.type === 'text' && node.data === offer.price));
+    }
   }
 });

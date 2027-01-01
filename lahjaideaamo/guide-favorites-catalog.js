@@ -205,7 +205,7 @@ const guideFavoriteIdeas = [
     ],
     "price": "Tarkista hinta kaupasta",
     "link": {
-      "url": "https://www.awin1.com/cread.php?awinmid=21885&awinaffid=3170904&ued=https%3A%2F%2Fwww.scandichotels.com%2Ffi%2Ftarjoukset%2Flahjakortti",
+      "url": "https://www.awin1.com/cread.php?awinmid=21885&awinaffid=3170904&campaign=&clickref=suosikit&clickref2=scandic-kortti&clickref3=&clickref4=&clickref5=&clickref6=&ued=https%3A%2F%2Fwww.scandichotels.com%2Ffi%2Ftarjoukset%2Flahjakortti&platform=pl",
       "label": "Katso hotellilahjakortit – Scandic",
       "shop": "Scandic",
       "sponsored": true,

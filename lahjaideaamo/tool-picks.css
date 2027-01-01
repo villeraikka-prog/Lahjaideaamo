@@ -19,3 +19,7 @@
 .split-panel ~ .tool-picks b {font-variant-numeric:tabular-nums; color:#3039aa}
 
 .guide-main .split-panel ~ .tool-picks h2 {margin-top:0; font-size:clamp(1.2rem,3vw,1.5rem)}
+
+.tool-picks .tool-example {color:#212744;font-size:1.04rem;line-height:1.55;margin:10px 0}
+.tool-picks .tool-example + p {margin-bottom:10px}
+.tool-picks a[data-design]:focus-visible {outline:3px solid #2939b2;outline-offset:3px}

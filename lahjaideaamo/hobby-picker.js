@@ -22,7 +22,33 @@
     return +cents;
   }
 
-  function update() {
+  const alternatives = document.createElement('div');
+  alternatives.className = 'filter-options';
+  form.append(alternatives);
+  function suggest(label, select) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      select();
+      form.dispatchEvent(new Event('change', {bubbles:true}));
+      output.tabIndex = -1;
+      output.focus({preventScroll:true});
+      output.scrollIntoView({block:'nearest'});
+    });
+    alternatives.append(button);
+  }
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'button hobby-more';
+  more.hidden = true;
+  grid.id ||= 'oppaan-lahjat';
+  more.setAttribute('aria-controls', grid.id);
+  grid.after(more);
+  let expanded = false;
+
+  function update({targetCard, keepExpanded = false} = {}) {
+    if (!keepExpanded) expanded = false;
     const topic = form.querySelector('input:checked');
     if (platformLink) {
       let selected;
@@ -46,12 +72,23 @@
       label.textContent = people ? euros.format(cost(card)/100) + suffix : labels.get(card);
     }
     const pool = topic ? topic.dataset.keys.split(' ').map(key => catalog.get(key)) : cards;
-    const matches = active ? pool.filter(card =>
-      (!people || (people >= +card.dataset.min && people <= +card.dataset.max)) &&
-      (!limit.value || cost(card) <= Number(limit.value) * 100)) : initial;
-    const visible = active && form.hasAttribute('data-show-matches')
-      ? [...matches].sort((a, b) => cost(a) - cost(b))
-      : matches.slice(0, 3);
+    const suitable = card => !people || (people >= +card.dataset.min && people <= +card.dataset.max);
+    const inBudget = card => !limit.value || cost(card) <= Number(limit.value) * 100;
+    const matches = active ? pool.filter(card => suitable(card) && inBudget(card)) : initial;
+    // The local experience table deliberately lists every match, cheapest first.
+    if (limit.value && !party) matches.sort((a,b) => cost(b) - cost(a));
+    const showAll = active && form.hasAttribute('data-show-matches');
+    // Keep the three hand-picked ideas first when no filters are selected.
+    const results = !active && !party
+      ? [...initial, ...cards.filter(card => !initial.includes(card))]
+      : matches;
+    const canExpand = !showAll && results.length > 3;
+    if (targetCard) expanded = results.indexOf(targetCard) >= 3;
+    const visible = showAll ? [...matches].sort((a,b) => cost(a) - cost(b))
+      : expanded ? results : results.slice(0,3);
+    more.hidden = !canExpand;
+    more.setAttribute('aria-expanded', String(canExpand && expanded));
+    more.textContent = !canExpand ? '' : expanded ? 'Näytä vain kolme ensimmäistä' : 'Näytä loput (' + (results.length - 3) + ')';
     for (const card of cards) card.hidden = !visible.includes(card);
     // Keep reading and keyboard order identical to the editorial order.
     grid.prepend(...visible);
@@ -60,14 +97,52 @@
     reset.disabled = !active;
     const count = visible.length === 1 ? 'Yksi ehdotus. ' : visible.length + ' ehdotusta. ';
     const budget = form.hasAttribute('data-budget');
-    output.textContent = !active ? (party ? 'Valitse ryhmän koko, niin näet yhteishinnan. Voit rajata myös paikkakunnan.' : budget ? (form.hasAttribute('data-bands') ? 'Jokainen hintaväli näyttää eri lahjat. Hinnat ilman toimituskuluja.' : 'Valitse hintaraja. Hinnat eivät sisällä postikuluja.') : 'Valitse sopiva vaihtoehto tai rajaa hinnan mukaan.')
-      : party && !visible.length ? 'Ei osumia näillä valinnoilla. Kokeile muita paikkakuntia tai muuta rajausta.'
+    output.parentElement.hidden = !active && !budget && !party;
+    alternatives.replaceChildren();
+    let noMatch = '';
+    if (!matches.length) {
+      // Preserve the actual number of participants. A local gift for two is not a gift for six.
+      const here = pool.filter(suitable);
+      const cheapest = Math.min(...here.map(cost));
+      const other = cards.filter(card => suitable(card) && inBudget(card));
+      if (!here.length) {
+        noMatch = 'Tältä paikkakunnalta ei löytynyt elämystä ' + people + ' hengelle.';
+      } else {
+        const amount = euros.format(cheapest / 100);
+        noMatch = party && people ? 'Edullisin vaihtoehto ' + people + ' hengelle maksaa ' + amount + '.' :
+          'Edullisin näistä lahjoista maksaa ' + amount + '.';
+      }
+      if (topic && other.length && pool.length < cards.length) {
+        suggest(party ? (limit.value ? 'Kaikki paikkakunnat tällä budjetilla' : 'Kaikki paikkakunnat') : 'Kaikki aiheet tällä budjetilla', () => { topic.checked = false; });
+      }
+      if (limit.value && here.length && !budget) {
+        const next = [...limit.options].find(option => option.value && Number(option.value) * 100 >= cheapest);
+        suggest(next ? 'Nosta raja ' + next.value + ' euroon' : 'Poista hintaraja', () => { limit.value = next?.value || ''; });
+      } else if (party && topic && !other.length && !here.length) {
+        const lowest = Math.min(...cards.filter(suitable).map(cost));
+        if (Number.isFinite(lowest)) {
+          noMatch += ' Muilla paikkakunnilla hinnat alkavat ' + euros.format(lowest / 100).replace(/\s*€$/, '') + ' eurosta.';
+          suggest('Kaikki paikkakunnat ilman hintarajaa', () => { topic.checked = false; limit.value = ''; });
+        }
+      }
+    }
+    output.textContent = !active ? (party ? 'Valitse ryhmän koko, niin näet yhteishinnan. Voit rajata myös paikkakunnan.' : budget ? (form.hasAttribute('data-bands') ? 'Eri lahjat jokaisessa hintaluokassa. Hinnat ilman toimituskuluja.' : 'Valitse hintaraja. Hinnat eivät sisällä postikuluja.') : '')
+      : !visible.length ? noMatch
       : party ? count + (people ? 'Hinta koko ryhmälle.' : 'Valitse osallistujamäärä, niin näet koko ryhmän hinnan.') + (topic ? ' ' + topic.dataset.hint : '') + (people && visible.some(card => card.dataset.rate === 'shoes') ? ' Kenkävuokra on mukana hinnassa.' : '')
-      : !visible.length ? 'Tähän hintaan ei löytynyt sopivaa lahjaa. Kokeile toista hintarajaa.'
       : limit.value && !topic ? count + 'Enimmäishinta ' + limit.value + ' €. Hinta koskee itse lahjaa.'
       : count + topic.dataset.hint;
     window.LahjaEvents?.observe();
   }
+  more.addEventListener('click', () => {
+    expanded = !expanded;
+    update({keepExpanded:true});
+    const focus = expanded ? grid.children[3] : grid;
+    if (focus) {
+      focus.tabIndex = -1;
+      focus.focus({preventScroll:true});
+      focus.scrollIntoView({block:'start'});
+    }
+  });
   form.addEventListener('change', () => {
     update();
     if (party) window.LahjaEvents?.track('experience_filter');
@@ -79,23 +154,24 @@
       form.querySelector('input').focus({preventScroll:true});
     });
   });
-  // A link in the article may point to a default pick after filtering.
+  // Jump directly to an idea, including a match below the first three.
   function followTarget() {
     const card = document.getElementById(location.hash.slice(1));
     if (!cards.includes(card) || !card.hidden) return;
-    if (initial.includes(card)) form.reset();
-    else {
-      const option = [...form.querySelectorAll('input[data-keys]')].find(input =>
-        input.dataset.keys.split(' ').includes(card.dataset.guideSelection));
-      if (!option) return;
-      option.checked = true;
-      if (party) party.value = '';
-      limit.value = '';
-      update();
-    }
+    const options = [...form.querySelectorAll('input[data-keys]')];
+    const option = !initial.includes(card) && options.find(input =>
+      input.dataset.keys.split(' ').includes(card.dataset.guideSelection));
+    options.forEach(input => { input.checked = input === option; });
+    if (party) party.value = '';
+    limit.value = '';
+    update({targetCard:card});
     requestAnimationFrame(() => card.scrollIntoView({block:'start'}));
   }
   window.addEventListener('hashchange', followTarget);
+  section.closest('main')?.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !location.hash) return;
+    if (event.target.closest('a')?.getAttribute('href') === location.hash) followTarget();
+  });
   window.addEventListener('pageshow', () => { update(); followTarget(); });
   update();
   form.hidden = false;

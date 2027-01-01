@@ -241,14 +241,15 @@ body.home-page .home-gift-shelf {
 
 .voucher-editor .preview-open, dialog.mobile-preview:not([open]) { display:none }
 @media screen and (max-width:999px) {
-  .voucher-page .voucher-editor .preview-open {
-    display:block; position:sticky; top:82px; z-index:3;
-    justify-self:center; border:none; border-radius:24px; padding:10px 20px; min-height:46px;
-    color:white; background:#3441bd; box-shadow:0 4px 16px #20265130;
+  .voucher-editor .editor-heading {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  .voucher-editor .editor-heading .preview-open {
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:8px 12px; min-height:44px; margin:0; border:1px solid #bac3eb;
+    border-radius:12px; color:#3039aa; background:#f3f5ff; font-size:.875rem; line-height:1.3;
   }
-  .voucher-editor :is(input,textarea,select,button) { scroll-margin-block:148px 18px }
+  .voucher-editor .editor-heading .preview-open:is(:hover,:focus-visible) {background:#e5e9ff}
+  .voucher-editor :is(input,textarea,select,button) {scroll-margin-block:96px 18px}
   .voucher-editor:has(.preview-open) .voucher-preview-link {display:none}
-  .voucher-editor .preview-open {width:100%}
 }
 @media screen {
   html:has(dialog.mobile-preview[open]) {overflow:hidden}
@@ -288,3 +289,101 @@ body.home-page .home-gift-shelf {
   .home-page #idea-results .result-bottom .shop-home { grid-area: 3 / 1 / 4 / -1; }
   .home-page #idea-results .shop-home a { display: inline-block; padding-block: 6px; }
 }
+
+/* Directory: keep search, topics and a complete featured guide in reach on a phone. */
+@media screen {
+  .guide-main .hub-heading h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .guide-main .hub-heading { margin: 14px 0 20px; }
+  .guide-main .hub-heading p { max-width: 46ch; text-wrap: pretty; }
+  .guide-main .hub-features { grid-auto-rows: 1fr; }
+  .guide-main .hub-features .hub-lead { grid-row: span 2; }
+  .guide-main .guide-search { margin: 16px 0 10px; }
+  .guide-count:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; }
+  .guide-age-match { display: inline-flex; min-height: 44px; align-items: center; color: #3039aa; text-underline-offset: .22em; }
+  .guide-main .hub-section h2[id] { scroll-margin-top: 110px; }
+  .guide-main .hub-caption h2 { text-wrap: balance; }
+  .guide-main .guide-chips button:focus-visible,
+  .guide-main .guide-age-match:focus-visible { outline: 3px solid #29338c; outline-offset: 3px; }
+}
+@media screen and (max-width: 900px) {
+  .guide-main .hub-heading p { margin: 8px 0 0; line-height: 1.48; }
+  .guide-main .hub-heading { margin-bottom: 12px; }
+  .guide-main .hub-nav.guide-chips { gap: 6px; margin-bottom: 14px; }
+  .guide-main .hub-nav.guide-chips button { padding: 6px 12px; }
+  .guide-main .hub-features { grid-auto-rows: auto; }
+  .guide-main .hub-features .hub-lead { grid-column: 1 / -1; grid-row: auto; }
+}
+@media screen and (max-width: 640px) {
+  .guide-main .hub-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .guide-main .hub-features .hub-side { display: flex; flex-direction: column; min-height: 0; }
+  .guide-main .hub-features .hub-side img { position: static; width: 100%; aspect-ratio: 2.35; height: auto; object-fit: cover; }
+  .guide-main .hub-features .hub-side .hub-caption { flex: 1; display: flex; align-items: center; padding: 12px; }
+  .guide-main .hub-features .hub-side h2 { margin: 0; font-size: 1rem; line-height: 1.3; }
+  .guide-main .hub-features .hub-side .hub-caption :is(p,span) { display: none; }
+  .guide-main .hub-lead .hub-caption { position: relative; padding: 16px 44px 18px 18px; }
+  .guide-main .hub-lead .hub-caption p { margin-top: 6px; line-height: 1.48; }
+  .guide-main .hub-lead .hub-caption span { position: absolute; inset: 14px 16px auto auto; margin: 0; }
+}
+@media screen and (max-width: 375px) {
+  .guide-main .hub-nav.guide-chips button { padding-inline: 9px; font-size: 13px; }
+}
+@media screen {
+  .guide-main .february-links:not([hidden]) { display: flex; margin: 0 0 14px; gap: 10px; }
+  .guide-main .february-links a { padding-inline: 12px; font-size: .875rem; }
+  .guide-main .guide-count:not(:empty) ~ .february-links { display: none; }
+}
+
+/* Keep the purchase, disclosure and two secondary actions together. */
+@media screen and (min-width:601px) {
+  .home-page #idea-results .result-card:not(.with-plan) .result-bottom {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+    gap:4px 8px; min-width:0; width:100%; box-sizing:border-box;
+  }
+  .home-page #idea-results .result-bottom > :is(.shopping-option,.approved-offer-cta,.partner-item,.shop-home,.shuffle-button) {
+    grid-column:1/-1;
+  }
+  .home-page #idea-results .result-bottom :is(.partner-item,.approved-offer-cta) a {
+    min-height:60px; padding-block:8px;
+  }
+  .home-page #idea-results .result-bottom .result-voucher-link {
+    justify-self:start; justify-content:start; text-align:left; font-size:13px;
+    min-height:44px; margin:0; padding:6px 0; line-height:1.35;
+  }
+  .home-page #idea-results .result-card:not(.with-plan) .save-idea[aria-label] {
+    justify-self:end; min-height:44px; margin:0; padding:6px 10px;
+    border-radius:12px; color:#3039aa; background:#eeeffc; font-size:13px;
+  }
+  .home-page #idea-results .result-card:not(.with-plan) .save-idea[aria-pressed=true] {
+    background:#3039aa; color:white;
+  }
+  .home-page #idea-results .result-card:not(.with-plan) .save-idea[aria-pressed=true]::before {
+    filter:brightness(0) invert(1);
+  }
+  .home-page #idea-results .result-bottom :is(.shopping-option,.approved-offer-cta,.partner-item) small:last-child {
+    text-align:left; display:block; font-size:12px;
+  }
+}
+
+/* An invitation already opens the editor. Its note uses the same slot as
+   a disclosure; the save action stays in the same place across a row. */
+@media screen and (min-width:601px){
+  .home-page #idea-results .result-bottom:has(.own-invitation)::before {
+    content:""; height:44px; order:0;
+  }
+  .home-page #idea-results .result-bottom .own-invitation { order:-1 }
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  .home-page #idea-results .result-bottom:has(.own-invitation)::before {display:none}
+  .home-page #idea-results .result-bottom .own-invitation + .save-idea[aria-label] {grid-column:2}
+}
+@media screen and (max-width:600px){
+  .home-page #idea-results .result-bottom .own-invitation small {grid-column:1/-1; text-align:left}
+}
+
+.voucher-editor .voucher-other-texts {min-width:0; margin:0; padding:0; border:0}
+.voucher-editor .voucher-other-texts summary {
+  cursor:pointer; padding:10px 0; min-height:44px; color:var(--primary, #3344bc);
+  font-size:.94rem; font-weight:650;
+}
+.voucher-other-texts .voucher-shortcuts {margin-top:10px}
+dialog.mobile-preview #voucher-export-actions:has(#voucher-share[hidden]) #voucher-download-pdf {grid-column:1/-1}

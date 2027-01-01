@@ -25,12 +25,12 @@ export function comparison(slug, selection) {
       filter: ` data-saaja="${who}" data-aihe="${topic}" data-laji="${kind}" data-toimitus="${delivery}" data-raja="${cost}"`};
   });
   return {...selection, picks, controls: `<div class="compare-start" id="vertaile">
-    <h2 id="lahjaehdotukset">Vertaa sähköisiä lahjakortteja</h2>
-    <p>Haluatko sujauttaa kortin kuoreen? Valitse toimitustavaksi ”Tulostettava”. Jos lahjan pitää tulla perille tänään, tarkista lähetysaika vielä kassalla.</p>
+    <h2 id="lahjaehdotukset">Valitse sähköinen lahjakortti</h2>
+    <p>Kiire? Tarkista ennen maksua, milloin kortti saapuu ja kenen sähköpostiin.</p>
     <div class="delivery-options" hidden role="group" aria-label="Toimituksen pikavalinnat">
-      <button type="button" data-deliver="tanaan">Tarvitsen tänään</button>
-      <button type="button" data-deliver="saajalle">Suoraan saajalle</button>
-      <button type="button" data-deliver="tulosta">Tulostan itse</button>
+      <button type="button" data-deliver="tanaan">Tänään</button>
+      <button type="button" data-deliver="saajalle">Saajalle</button>
+      <button type="button" data-deliver="tulosta">Tulostettava</button>
     </div>
     <form class="gift-filters" aria-label="Rajaa lahjakortteja" hidden>
       <label>Kenelle?
@@ -39,6 +39,9 @@ export function comparison(slug, selection) {
       <label>Budjetti
         <select name="raja"><option value="">Ei ylärajaa</option><option value="10">Enintään 10 €</option><option value="20">Enintään 20 €</option><option value="30">Enintään 30 €</option><option value="50">Enintään 50 €</option></select>
       </label>
+      <details class="compare-more">
+        <summary>Lisää rajauksia<span></span></summary>
+        <div class="compare-fields">
       <label>Kiinnostus
         <select name="aihe"><option value="">Kaikki aiheet</option><option value="musiikki">Musiikki ja kiertuepaidat</option><option value="kirjat">Kirjat</option><option value="kahvi">Kahvi</option><option value="matka">Matkailu</option><option value="pelit">Pelit</option><option value="kauneus">Ihonhoito</option></select>
       </label>
@@ -48,11 +51,14 @@ export function comparison(slug, selection) {
       <label>Toimitus
         <select name="toimitus"><option value="">Kaikki tavat</option><option value="tanaan">Tänään</option><option value="itselle">Minulle</option><option value="saajalle">Suoraan saajalle</option><option value="tulosta">Tulostettava</option></select>
       </label>
+        </div>
+      </details>
       <div class="compare-result"><output aria-live="polite" aria-atomic="true"></output><button type="reset">Tyhjennä rajaukset</button></div>
       <div class="compare-share"><button type="button">Kopioi vertailulinkki</button>
         <span role="status"></span><input aria-label="Vertailulinkki" readonly hidden></div>
-      <small>Budjetti perustuu halvimpaan esillä olevaan vaihtoehtoon. Valitse ”Tänään”, jos haluat nähdä myös muutamassa tunnissa lähetettävät kortit.</small>
+      <small class="compare-hint" hidden>Budjettiraja koskee kortin pienintä summaa. Toimitus tänään voi kestää muutaman tunnin.</small>
     </form>
-    <p class="compare-empty" hidden>Yksikään näistä lahjoista ei täytä kaikkia ehtoja. Poista jokin rajaus tai <a href="#vertailu">katso muut toimitustavat</a>.</p>
+    <div class="compare-empty" hidden><span>Näillä valinnoilla ei löytynyt korttia.</span>
+      <div class="filter-options"></div><a href="#vertailu">Katso muut toimitustavat</a></div>
   </div>`};
 }

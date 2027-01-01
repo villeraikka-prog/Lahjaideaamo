@@ -35,6 +35,7 @@
     itse: 'Varaa aikaa ja tarkista tarvikkeet.'
   };
   function reminder(idea, type) {
+    if (tools.ownInvitation(idea)) return 'Saat muokata valmista tekstiä. Kortin tekeminen on ilmaista.';
     if (idea.unavailableSince) return 'Poistunut valikoimasta.';
     if (idea.link?.priceScope === 'component' || idea.link?.matchType === 'supplies') return 'Linkistä saa vain osan lahjan tarvikkeista.';
     if (idea.link?.matchType === 'category') return 'Kaupassa on useita vaihtoehtoja. Tarkista valitsemasi tuotteen hinta.';
@@ -62,7 +63,7 @@
     for (const [label, value] of [
       ['Hinta', idea.unavailableSince ? 'Ei hintaa' : idea.price || 'Ei tiedossa'],
       ['Lahjatyyppi', kind],
-      ['Kenelle', tips[idea.id]?.[0] || idea.text],
+      [tips[idea.id] ? 'Kenelle' : 'Lahjaidea', tips[idea.id]?.[0] || idea.text],
       ['Huomioi', reminder(idea,type)]
     ]) {
       const row = el('div');
@@ -71,7 +72,7 @@
     }
     const buy = el('div');
     if (!idea.unavailableSince && idea.link) {
-      if (idea.link.shop) buy.append(el('strong',idea.link.shop));
+      if (idea.link.shop && !tools.ownInvitation(idea)) buy.append(el('strong',idea.link.shop));
       buy.insertAdjacentHTML('beforeend', tools.ideaLink(idea));
     }
     box.append(buy);

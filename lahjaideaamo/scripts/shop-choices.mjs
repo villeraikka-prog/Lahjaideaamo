@@ -8,6 +8,10 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 // are resolved together from the same checked catalogue entry as the finder.
 const choices = {
   'lahja-teinille': {
+    loppu: [
+      ['lautapelit-kuvapakka', 'Kaveriporukan peli-iltaan', 'Pelikortit omilla kuvilla', 'Kuka porukasta sopisi jokeriksi? Teetä pakka yhteisistä kuvista ja jaa ensimmäinen käsi jo synttäreillä.'],
+      ['askartelu-revontulet', 'Kun tekee mieli maalata', 'Revontulet numeroiden mukaan', 'Taivas syntyy väri kerrallaan. Pieni 20 × 20 cm:n taulu mahtuu kuivumaan kirjahyllyyn, vaikka kirjoituspöydällä olisi jo tungosta.']
+    ],
     14: [
       ['kirjat-lisa-5', 'Omille tarinoille', 'Kolme Moleskine-vihkoa', 'Kirjoita ensimmäiselle sivulle teidän oma sisäpiirivitsinne. Jätä kaksi muuta vihkoa nuoren omille jutuille.'],
       ['kahvi-lisa-0', 'Kuvaajalle', 'Suklaakamera', 'Jos nuori kuvaa kaiken ennen kuin syö, tässä on hänelle sopiva herkku. Tästä kamerasta ei jää edes muistikorttia.']
@@ -40,10 +44,11 @@ const choices = {
     ]
   },
   'joululahja-teinille': {
+    loppu: [['askartelu-hedelmasaippua', 'Joululoman askarteluun', 'Hedelmäsaippuat omin käsin', 'Pakkauksessa on saippuamassaa, väriä ja muotteja. Ensimmäisen onnistuneen saippuan voi pujauttaa mukana tulevaan lahjapussiin.']],
     16: [['musiikki-5', 'Loman peli-iltaan', 'Tiskijukka Leffamusaa', 'Kuka perheessä tunnistaa eniten elokuvasävelmiä? Musiikkipeliä voi pelata kaksin tai jopa kahdeksan hengen porukalla.']],
     17: [
       ['retkeily-retkikassi', 'Lomamatkalle', 'Viikonloppulaukku', 'Pakkaa laukkuun itse tehty retkikutsu. Nuori voi päättää kohteen, kun sovitte ensin matkabudjetin.'],
-      ['musiikki-3', 'Soittajalle', 'Itse koottava ukulele', 'Kootkaa soitin joululomalla ja opetelkaa yhdessä ensimmäinen sointu. Puupintaan voi maalata oman kuvion.']
+      ['musiikki-4', 'Soittamisesta innostuneelle', 'Kahdeksan sävelen kielirumpu', 'Montako säveltä joululaulusta pitää soittaa ennen kuin joku tunnistaa sen? Rummun mukana saat kapulat ja sävelmävihkon.']
     ]
   },
   '18-vuotislahja': {
@@ -73,6 +78,15 @@ export function insertChoices(html, slug) {
     const cards = items.map(([id, context, title, copy]) => {
       const offer = resolveGuidePick(slug, 'c:' + id);
       if (!titles[id] || !offer.shop || !offer.priceDate) throw new Error('Incomplete shop choice: ' + id);
+      if (section === 'loppu') {
+        return `<article class="teen-pick" data-guide-offer="${id}" data-idea-id="${id}" data-favorite-id="${id}">
+          <img class="teen-pick-photo" src="${escape(offer.image)}" loading="lazy" decoding="async" alt="${escape(offer.imageAlt || title)}">
+          <div class="teen-pick-heading"><p class="teen-pick-context">${escape(context)}</p><h3>${escape(title)}</h3><p class="teen-pick-price">${escape(offer.price)}</p></div>
+          <p class="teen-pick-reason">${escape(copy)}</p>
+          <div class="teen-pick-action"><a href="${escape(offer.href)}" rel="sponsored" referrerpolicy="origin" aria-label="${escape(title + ' – ' + offer.shop + ' (mainoslinkki)')}">Katso · ${escape(offer.shop)}</a><span>Mainoslinkki · Hinta ${escape(offer.priceDate)}</span></div>
+          ${favoriteControl(id, title)}
+        </article>`;
+      }
       return `<article class="shop-choice" data-guide-offer="${id}" data-idea-id="${id}" data-favorite-id="${id}">
         <div class="shop-photo"><img loading="lazy" decoding="async" sizes="(max-width: 640px) 100px, 160px" src="${escape(offer.image)}" alt="${escape(offer.imageAlt || title)}"></div>
         <div class="shop-title"><span>${escape(context)}</span><h3>${escape(title)}</h3>
@@ -83,7 +97,7 @@ export function insertChoices(html, slug) {
         ${favoriteControl(id, title)}
       </article>`;
     });
-    html = html.replace(marker, () => '<div class="shop-choices" data-guide-placement="' + placement + '">' + cards.join('\n') + '</div>');
+    html = html.replace(marker, () => section === 'loppu' ? cards.join('\n') : '<div class="shop-choices" data-guide-placement="' + placement + '">' + cards.join('\n') + '</div>');
   }
   if (html.includes('<!-- gift-choice:')) throw new Error('Unused choice slot: ' + slug);
   return html;

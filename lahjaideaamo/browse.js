@@ -16,13 +16,36 @@
   function index(nav) {
     const normalize = value => value.toLocaleLowerCase(language).normalize('NFD')
       .replace(/\p{M}/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
+    const ageWord = { fi: /^(?:v|vuotta|vuotia\w*|vuotis\w*)$/, sv: /^ar(?:ing\w*|s\w*)?$/, nl: /^ja(?:ar|ri\w*)$/ }[language];
+    const filler = { fi: ['lahja', 'lahjaksi', 'lahjat'], sv: ['en', 'ett', 'till', 'for', 'present'], nl: ['een', 'cadeau', 'voor', 'van'] }[language];
+    const number = word => /^\d+$/.test(word);
+    function query(value) {
+      const parts = normalize(value.replaceAll('€', ' euro ')).replace(/(\d)([a-z])/g, '$1 $2').split(' ').filter(Boolean);
+      const age = parts.find((word, i) => number(word) && ageWord.test(parts[i + 1] || ''));
+      const useful = parts.filter(word => !filler.includes(word));
+      const words = (useful.length ? useful : parts).filter((word, i, list) => !(age && list[i - 1] === age && ageWord.test(word)))
+        .map(word => /^(?:e|euro\w*)$/.test(word) ? 'euro' : word === 'kronor' ? 'kr' : word);
+      return { words, age };
+    }
+
+    // Deep-link to the age section of the first matching teen guide, including gender-specific guides.
+    function ageLink(link, year) {
+      const general = /\/(lahja-teinille|present-till-tonaring|cadeau-voor-tiener)\/$/.test(link.pathname);
+      const hash = language === 'nl' ? 'leeftijd-' + year
+        : language === 'sv' && general ? ['tretton', 'fjorton', 'femton', 'sexton', 'sjutton'][Number(year) - 13]
+        : language === 'fi' && general && year === '15' ? '15-vuotiaalle' : year;
+      const label = { fi: 'Katso vinkit ' + year + '-vuotiaalle', sv: 'Se tips för ' + year + '-åringar', nl: 'Bekijk tips voor ' + year + '-jarigen' }[language];
+      const jump = element('a', label + ' →', 'guide-age-match');
+      jump.href = link.pathname + '#' + hash;
+      return jump;
+    }
     const groups = Array.from(document.querySelectorAll('.hub-index .hub-section'), section => {
       const id = section.getAttribute('aria-labelledby');
       const items = Array.from(section.querySelectorAll('.hub-list li'), li => {
-        const links = Array.from(li.querySelectorAll('a'), a => a.getAttribute('href'));
-        const teen = links.some(url => /lahja-teini|present-till-tonar|cadeau-voor-tiener/.test(url));
-        const years = teen ? '13 14 15 16 17 ' + { fi: 'vuotiaalle', sv: 'tonåring år', nl: 'tiener jaar' }[language] : '';
-        return { li, terms: normalize([li.textContent, ...links, years].join(' ')) };
+        const link = li.querySelector('a');
+        const ageList = (li.dataset.ages || '').split(' ').filter(Boolean);
+        const terms = normalize([link?.pathname, li.textContent, li.dataset.keywords, ...ageList].join(' '));
+        return { li, link, terms, ageList, tokens: terms.split(' ') };
       });
       return { section, id, items };
     });
@@ -54,33 +77,42 @@
       button.type = 'button';
       button.value = key;
       button.addEventListener('click', () => {
-        active = key;
+        if (!key) input.value = '';
+        active = key === active ? '' : key;
         update();
       });
       return button;
     });
     nav.replaceChildren(...buttons);
     nav.classList.add('guide-chips');
-    const highlights = document.querySelectorAll('.hub-extra, .hub-features, .hub-shelf');
+    const highlights = document.querySelectorAll('.hub-features, .hub-shelf');
     function update() {
-      const words = normalize(input.value).replace(/(\d)([a-z])/g, '$1 $2').split(' ').filter(Boolean);
+      const { words, age } = query(input.value);
+      const year = words.find(word => /^1[3-7]$/.test(word));
+      let jump;
       const filtered = Boolean(active || words.length);
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.value === active)));
       highlights.forEach(node => { node.hidden = filtered; });
-      reset.hidden = !filtered;
-      let total = 0, visible = 0;
+      reset.hidden = !(filtered || input.value);
+      let visible = 0;
       for (const {section, id, items} of groups) {
         const selected = !active || active === id || families[active]?.includes(id);
         let matches = 0;
-        for (const {li, terms} of items) {
-          li.hidden = !selected || !words.every(word => (/^\d+$/.test(word) ? terms.split(' ').includes(word) : terms.includes(word)));
-          if (!li.hidden) matches++;
+        for (const {li, link, terms, ageList, tokens} of items) {
+          const fits = (!age || ageList.includes(age)) && words.every(word => number(word)
+            ? tokens.includes(word) : terms.includes(word));
+          li.hidden = !selected || !fits;
+          if (!li.hidden) {
+            matches++;
+            if (!jump && year && ageList.includes(year)) jump = ageLink(link, year);
+          }
         }
         section.hidden = !matches;
-        total += items.length;
         visible += matches;
       }
-      count.textContent = !filtered ? '' : visible ? visible + ' / ' + total : empty;
+      const unit = { fi: ['osuma', 'osumaa'], sv: ['träff', 'träffar'], nl: ['resultaat', 'resultaten'] }[language];
+      count.textContent = !filtered ? '' : visible ? visible + ' ' + unit[Number(visible > 1)] : empty;
+      if (jump) count.append(' ', jump);
     }
     function clearFilters() {
       input.value = '';
@@ -89,6 +121,12 @@
     }
     reset.addEventListener('click', () => { clearFilters(); input.focus(); });
     input.addEventListener('input', update);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && (active || input.value)) {
+        event.preventDefault();
+        clearFilters();
+      }
+    });
     window.addEventListener('pageshow', update);
     window.addEventListener('hashchange', () => {
       const target = document.getElementById(location.hash.slice(1));
@@ -181,15 +219,13 @@
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'preview-open';
-  trigger.textContent = 'Esikatsele korttia';
+  trigger.textContent = 'Esikatselu';
   trigger.setAttribute('aria-haspopup', 'dialog');
-  editor.querySelector('h2').after(trigger);
-  const header = document.querySelector('.site-header');
-  if (header && window.ResizeObserver) {
-    new ResizeObserver(() => {
-      trigger.style.top = (header.offsetHeight + 6) + 'px';
-    }).observe(header);
-  }
+  const heading = editor.querySelector('h2');
+  const row = document.createElement('div');
+  row.className = 'editor-heading';
+  heading.before(row);
+  row.append(heading, trigger);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'mobile-preview';

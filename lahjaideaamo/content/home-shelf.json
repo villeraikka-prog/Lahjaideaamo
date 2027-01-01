@@ -1,9 +1,9 @@
 [
-  {"guide":"lukijalle","anchor":"sakura-densya","seller":"Amazon.de","title":"Pienoiskatu kirjahyllyyn","label":"Koottava lahja","image":"/tuote-qa-askartelu-sakura.webp","tags":["itse"]},
+  {"guide":"lukijalle","anchor":"sakura-densya","price":"69,90 €","seller":"Partyking","title":"Musiikkisalonki kirjahyllyyn","label":"Kokoa itse","image":"/tuote-european-melody.webp","tags":["itse"]},
   {"guide":"lahja-pelaajalle","anchor":"pelihalli","price":"24 € / 2 hlö","seller":"Elämyslahjat","title":"Ilta pelihallissa","label":"Elämys Tampereella","image":"/opas-ikuri-arcade-tampere.webp","tags":["elamys"]},
-  {"guide":"joululahja-alle-20-euroa","pick":"pelaaminen-snes-muki","label":"Retropelaajalle","contain":true,"tags":["alle-20"]},
-
   {"guide":"lahja-10-vuotiaalle","pick":"askartelu-glow-kristallit","title":"Kasvata hohtavia kiteitä","label":"Pienelle tutkijalle","tags":["alle-20","itse"]},
+
+  {"guide":"tupaantuliaislahja","pick":"koti-juustolauta","title":"Juustolauta kaiverruksella","label":"Uuteen kotiin","contain":true,"tags":[]},
   {"guide":"lahja-koiranomistajalle","pick":"lemmikit-koirapakopeli","title":"Pakohuone koiran kanssa","label":"Elämys Turussa","tags":["elamys"]},
   {"guide":"joululahja-puolisolle","pick":"fondue","label":"Herkkuilta kotona","contain":true,"tags":[]},
 
@@ -17,11 +17,11 @@
 
   {"guide":"lahja-ihmiselle-jolla-on-kaikkea","pick":"elamykset-lisa-0","title":"Retki Tytyrin kaivokseen","label":"Elämys Lohjalla","tags":["elamys","alle-20"]},
   {"guide":"joululahja-teinille","pick":"musiikki-3","title":"Ukulele koottavaksi","label":"Soittajalle","image":"/tuote-ukulele-koottava-640.webp","tags":["itse"]},
-  {"guide":"lahja-teinitytolle","pick":"kauneus-kasvomaalaus","label":"Kasvomaalarille","contain":true,"tags":["alle-20","itse"]},
+  {"guide":"lahja-teinitytolle","pick":"kauneus-kasvomaalaus","title":"Grimas-kasvomaalit","label":"Naamiaisilta","contain":true,"tags":["alle-20","itse"]},
 
-  {"guide":"joululahja-lapselle","pick":"kaleidoskooppi","title":"Kaleidoskooppi pienelle tutkijalle","label":"Lapselle","contain":true,"tags":["alle-20"]},
+  {"guide":"joululahja-lapselle","pick":"kaleidoskooppi","title":"Täytettävä kaleidoskooppi","label":"Pienelle tutkijalle","contain":true,"tags":["alle-20"]},
   {"guide":"lahja-ystavalle","pick":"askartelu-paintparty","title":"Ohjattu maalausilta","label":"Elämys taiteilijalle","tags":["elamys"]},
-  {"guide":"tupaantuliaislahja","pick":"koti-juustolauta","title":"Juustolauta kaiverruksella","label":"Uuteen kotiin","contain":true,"tags":[]},
+  {"guide":"joululahja-alle-20-euroa","pick":"pelaaminen-snes-muki","title":"SNES-ohjainmuki","label":"Retropelaajalle","contain":true,"tags":["alle-20"]},
 
   {"guide":"syntymapaivalahja-aikuiselle","pick":"kauneus-malin-goetz-discovery","title":"Tuoksujen sokkotesti","label":"Kuusi tuoksua","contain":true,"tags":[]},
   {"guide":"lahja-vanhemmille","pick":"elamykset-3","label":"Elämys Naantalissa","tags":["elamys"]},

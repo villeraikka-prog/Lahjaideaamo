@@ -169,7 +169,7 @@
 
   .guide-main .guide-cta:hover { background: #2939b8; color: #fff; }
   .guide-main .guide-jumps { gap: 8px 24px; margin-block: 20px 28px; font-size: .875rem; }
-  .guide-main .guide-jumps a { min-height: 44px; }
+  .guide-main .guide-jumps a { display: inline-flex; align-items: center; min-height: 44px; min-width: 32px; }
 
   .guide-main .guide-faq { margin-top: 48px; border: 0; }
   .guide-main .guide-faq details { margin-bottom: 10px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -535,7 +535,7 @@
     width: 100%;
     height: 100%;
     min-height: 0;
-    max-height: 420px;
+    max-height: none;
     aspect-ratio: 16 / 10;
     object-fit: cover;
   }
@@ -769,13 +769,26 @@
 
 /* Shared tool controls and card details */
 @media screen {
-  .guide-return:not([hidden]) {
-    display:grid; place-items:center; position:fixed; z-index:8; right:12px;
-    bottom:calc(12px + env(safe-area-inset-bottom)); width:44px; height:44px; padding:0;
+  .site-header .guide-return:not([hidden]) {
+    display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0;
     border-radius:50%; border:1px solid #c9cde6; background:#fff; color:#3039aa;
-    box-shadow:0 3px 14px #15183422; font:600 23px/1 system-ui; cursor:pointer;
+    font:600 23px/1 system-ui; cursor:pointer;
   }
-  body:has(dialog[open]) .guide-return {display:none}
+  .site-header .guide-return:hover { background:#ebeefb; border-color:#9ca6e3; }
+  @media (max-width:1050px) {
+    .site-header .guide-return:not([hidden]) { margin-inline-start:auto; }
+    .guide-return:not([hidden]) + .nav-favorites { margin-inline-start:0; }
+  }
+  @media (max-width:411px) {
+    .site-header .topbar:has(.guide-return:not([hidden])) { gap:0 5px; }
+    .site-header .guide-return:not([hidden]) + .nav-favorites a { padding-inline:6px; gap:4px; }
+    .site-header .guide-return:not([hidden]) ~ #home-menu { min-width:56px; padding-inline:8px; }
+  }
+  @media (max-width:365px) {
+    .site-header .topbar:has(.guide-return:not([hidden])) { width:calc(100% - 20px); gap:0 4px; }
+    .site-header .home-wordmark:has(+ .guide-return:not([hidden])) { font-size:16px; gap:4px; }
+  }
+  body:has(dialog[open]) .site-header .guide-return {display:none}
   .guide-return:focus-visible, :is(.split-panel,.split-suggestions,.voucher-workspace,#home-shelf-grid,#home-shelf-filters,.guide-selection) :is(a,button,input,textarea,select):focus-visible {
     outline:3px solid #243596; outline-offset:3px; box-shadow:0 0 0 3px white;
   }

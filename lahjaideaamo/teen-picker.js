@@ -48,7 +48,7 @@
     const years = Number(age.value), cap = Number(limit.value);
     const active = Boolean(years || cap || topic.value !== 'yllata' || reason === 'more');
     const choices = active ? shortlist(all, years, topic.value, cap) : initial;
-    offset = reason === 'more' && offset + 3 < choices.length ? offset + 3 : 0;
+    if (reason !== 'link') offset = reason === 'more' && offset + 3 < choices.length ? offset + 3 : 0;
     const visible = choices.slice(offset,offset + 3);
     const placement = active ? 'teen-' + (years || 'any') : 'quick-picks';
     section.dataset.guidePlacement = placement;
@@ -64,12 +64,12 @@
       jump.href = years === 15 ? '#15-vuotiaalle' : '#' + years;
       jump.textContent = 'Lue vinkit ' + years + '-vuotiaalle';
     }
-    out.textContent = !active ? 'Valitse ikä, kiinnostus tai hintaraja.'
-      : !visible.length ? 'Kokeile suurempaa hintarajaa tai toista kiinnostusta.'
-      : choices.length === 3 ? 'Kolme sopivaa lahjaa'
-      : 'Näytetään ' + (offset + 1) + (visible.length > 1 ? '–' + (offset + visible.length) : '') +
-        ' / ' + choices.length + (choices.length === 1 ? ' lahja' : ' lahjaa');
-    if (active && reason !== 'load') {
+    out.parentElement.hidden = !active;
+    out.textContent = !active ? ''
+      : !visible.length ? 'Ei osumia. Kokeile toista kiinnostusta tai nosta hintarajaa.'
+      : choices.length <= 3 ? choices.length + (choices.length === 1 ? ' lahja' : ' lahjaa')
+      : 'Lahjat ' + (offset + 1) + (visible.length > 1 ? '–' + (offset + visible.length) : '') + ' / ' + choices.length;
+    if (active && reason !== 'load' && reason !== 'link') {
       window.LahjaEvents?.track('teen_results', {surface:'guide', placement, interest:topic.value,
         ...(cap ? {budget:cap} : {}), matched_count:choices.length, shown_count:visible.length, reason});
     }
@@ -111,6 +111,20 @@
     if (/^1[3-7]$/.test(value)) age.value = value;
     else for (const radio of form.querySelectorAll('[name=age]')) radio.checked = false;
     show('load');
+    // A saved link can point at an idea outside the current three results.
+    const target = all.find(item => item.card.id && '#' + item.card.id === location.hash);
+    if (target && target.card.hidden) {
+      age.value = target.best;
+      topic.value = target.topics.split(' ')[0];
+      limit.value = '';
+      const ranked = shortlist(all, Number(age.value), topic.value, 0);
+      const index = ranked.indexOf(target);
+      if (index >= 0) {
+        offset = 3 * Math.floor(index / 3);
+        show('link');
+        target.card.scrollIntoView({block:'start'});
+      }
+    }
   }
   window.addEventListener('hashchange', readAge);
   readAge();

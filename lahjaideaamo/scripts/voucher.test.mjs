@@ -466,3 +466,65 @@ test('browsing examples and clearing a card preserve a recoverable draft and the
   assert.equal(page['voucher-preview'].dataset.template, 'illallinen');
   assert.equal(page['voucher-revert'].hidden, true);
 });
+
+test('every printable template has one matching example and a distinct labelled gift link', async () => {
+  const {toolPicks} = await import('./tool-picks.mjs');
+  const content = toolPicks('tulostettava-lahjakortti');
+  const templates = Array.from(html.matchAll(/<button type="button" data-template="([^"]+)"/g), m => m[1]);
+  const pdfLinks = Array.from(html.matchAll(/class="voucher-template-select" data-template="([^"]+)"/g), m => m[1]);
+  assert.deepEqual(pdfLinks.sort(), [...templates].sort());
+  const cards = Array.from(content.matchAll(/<a hidden data-design="([^"]+)" data-example="([^"]+)"[^>]+href="([^"]+)" rel="sponsored"[^>]*>[\s\S]*?<img [^>]*src="([^"]+)"/g));
+  assert.equal(templates.length, 8);
+  assert.deepEqual(cards.map(m => m[1]).sort(), templates.sort());
+  for (const index of [2,3,4]) assert.equal(new Set(cards.map(m => m[index])).size, templates.length);
+  assert.match(content, /Mainoslinkki/);
+});
+
+test('personal invitations use only matching public wording and can be edited without losing the template', () => {
+  const finder = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const ids = [...finder.match(/const invitationIds = new Set\(\[([\s\S]+?)\]\)/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
+  assert.ok(ids.length >= 20);
+  for (const id of ids) {
+    const invitation = cardTexts.invitation(id);
+    assert.ok(invitation?.text && invitation.text.length <= layoutApi.limits.message, id);
+    assert.ok(invitation.gift && invitation.gift.length <= layoutApi.limits.gift);
+    const {elements} = voucherPage('?kutsu='+id,{hash:'#voucher-editor'});
+    assert.equal(elements['voucher-message'].value,invitation.text);
+    assert.equal(elements['voucher-gift'].value,invitation.gift);
+    assert.equal(elements['voucher-preview'].dataset.template,invitation.template);
+    assert.equal(elements['voucher-editor'].dataset.invitation,'true');
+  }
+  for(const key of ['__proto__','foreign','constructor']) {
+    assert.equal(voucherPage('?kutsu='+key).elements['voucher-message'].value,'');
+  }
+});
+
+test('manual copy keeps the gift and message together and discards stale text', async () => {
+  const page = readFileSync(new URL('../lahjakortin-teksti/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<textarea id="combined-text"[^>]+readonly/);
+  const fields = Object.fromEntries([...page.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, element(id)]));
+  for (const id of ['who', 'what', 'tone']) fields[id].selectedIndex = 0;
+  fields.what.value = 'Yhteinen illallinen';
+  fields['combined-text'].select = function () { this.selected = this.value; };
+  const nav = {};
+  vm.runInNewContext(readFileSync(new URL('../lahjakortin-teksti/teksti.js', import.meta.url), 'utf8'), {
+    window: {}, navigator: nav,
+    document: { getElementById: id => fields[id], querySelector: () => element() },
+    sessionStorage: { setItem() { throw new Error('Storage disabled'); } }
+  });
+  const expected = 'Yhteinen illallinen\n' + fields.message.value;
+  await fields.copy.onclick();
+  assert.equal(fields['combined-text'].selected, expected);
+  assert.equal(fields['manual-copy'].hidden, false);
+  fields.message.value = 'Tulen hakemaan sinut seitsemältä.';
+  fields.message.dispatch('input');
+  assert.equal(fields['manual-copy'].hidden, true);
+  assert.equal(fields['combined-text'].value, '');
+  fields.open.onclick();
+  assert.equal(fields['combined-text'].selected, fields.promise.value + '\n' + fields.message.value);
+  let copied;
+  nav.clipboard = { async writeText(value) { copied = value; } };
+  await fields.copy.onclick();
+  assert.equal(copied, fields['combined-text'].selected);
+  assert.equal(fields['manual-copy'].hidden, true);
+});

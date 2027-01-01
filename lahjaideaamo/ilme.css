@@ -250,7 +250,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-discovery-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 
 /* Keep a gift's details and main action visible together. */
-.home-page .results { padding-top: 52px; }
+.home-page .results { padding-top: 52px; scroll-margin-top: 64px; }
 .home-page .results-heading { display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 0; border: 0; }
 .home-page .results-heading h2 { margin: 0; font: 600 clamp(29px, 3vw, 39px)/1.16 var(--display); letter-spacing: -.045em; }
 #results-count { margin: 4px 0 0; color: var(--ink); font-size: .875rem; font-weight: 700; }
@@ -597,7 +597,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .result-card .card-photo--product[src="/tuote-tt-fillari.webp"] { scale: 1.1; }
 
 @media screen and (min-width: 601px) {
-  .home-page .result-card .shopping-option a { min-height:68px; }
+  .home-page .result-card .shopping-option a { min-height:60px; padding-block:8px; }
 }
 /* The surprise occupies a separate track even after expanding the next three. */
 @media screen and (min-width: 1051px) {
@@ -665,10 +665,10 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   border: 1px solid var(--line); border-radius: 14px; background: #fff;
   overflow-wrap: anywhere; scroll-snap-align: start;
 }
-.compare-grid > article > div { padding: 13px 16px; border-top: 1px solid var(--line); }
+.compare-grid > article > div { min-width: 0; padding: 13px 16px; border-top: 1px solid var(--line); }
 .compare-grid > article .compare-intro { border-top: 0; }
 .compare-grid h4 { font: 760 1.14rem/1.28 var(--display); letter-spacing: -.025em; margin: 10px 0 0; }
-.compare-grid .card-media { width: 100%; height: 128px; background: white; }
+.compare-grid .card-media { margin: 0; min-width: 0; width: 100%; height: 128px; background: white; }
 .compare-grid .card-media img { width: 100%; height: 100%; object-fit: contain; }
 .compare-grid .photo-caption { font-size: .7rem; }
 .compare-grid strong { font: 700 .83rem/1.4 var(--sans); color: #414663; }
@@ -800,4 +800,40 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 @media (max-width:640px) {
   .teen-guide .guide-edition-hero > img {display:none}
   .teen-guide .guide-edition-hero {display:block}
+}
+
+/* Keep shop actions level when a row contains both direct and sponsored links. */
+@media screen and (min-width:601px) {
+  .home-page .result-bottom .shopping-option:not(:has(small)):not(:has(+ .shop-home))::after {
+    content:""; display:block; font-size:11px; height:1lh; margin-top:6px;
+  }
+}
+
+/* Separate the optional store front from the direct product action. */
+.home-page .shop-home { display:block; font-size:.8125rem; line-height:1.45; }
+.home-page .shop-home a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:3px; }
+.home-page .result-bottom .shop-home { text-align:center; }
+.home-page .shop-home a:focus-visible { outline:3px solid var(--accent-deep); outline-offset:2px; }
+@media screen and (max-width:600px) {
+  .home-page .result-bottom .shop-home { grid-column:1/-1; }
+}
+
+.home-page #idea-results:empty {display:none}
+.home-page #result-empty {
+  background:#eef4ef; margin:16px 0; padding:16px;
+  color:#183e35; border:1px solid #d5e4d9; border-radius:14px;
+}
+.home-page #result-empty p {font-size:15px; line-height:1.48}
+.home-page #recovery-actions button {
+  min-height:44px; max-width:100%; min-width:0; margin:0;
+  padding:10px 14px; border:1px solid #b5cebd; border-radius:9px;
+  background:#fff; color:#1b493d; text-decoration:none; text-align:left;
+  font-size:14px; line-height:1.35; font-weight:700; white-space:normal;
+}
+.home-page #recovery-actions button:is(:hover,:focus-visible) {background:#dcece0; border-color:#275f50}
+.home-page #recovery-actions button:focus-visible,
+.home-page #results-title:focus-visible {outline:2px solid #3743ca; outline-offset:3px; border-radius:6px}
+@media (max-width:600px){
+  .home-page #result-empty {padding:14px}
+  .home-page #recovery-actions button {width:100%}
 }

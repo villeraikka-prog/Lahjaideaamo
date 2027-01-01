@@ -39,7 +39,10 @@
         <h2 id="ehdotus">Lahjakortin teksti</h2>
         <label>Lahja<input id="promise" maxlength="64"></label>
         <label>Viesti<textarea id="message" rows="6" maxlength="240"></textarea></label>
-        <p role="status"></p>
+        <p role="status" id="text-status"></p>
+        <label id="manual-copy" hidden>Kopioi lahja ja viesti
+          <textarea id="combined-text" rows="5" readonly aria-describedby="text-status"></textarea>
+        </label>
         <div class="studio-actions"><button type="button" id="copy">Kopioi teksti</button><button type="button" id="open" class="studio-primary">Vie lahjakorttiin</button></div>
         <small>Voit vielä vaihtaa pohjaa ja lisätä nimet ennen latausta. Viestisi pysyy tässä selaimessa.</small>
       </section>

@@ -4,6 +4,7 @@
   const print = document.querySelector('#voucher-print');
   const previewCard = document.querySelector('#voucher-preview');
   const templatePicker = document.querySelector('#voucher-template');
+  const blankDownload = document.querySelector('#voucher-blank');
   const templateThumb = document.querySelector('#voucher-template-thumb');
   const templateThumbnails = {joulu: 'esikatselu-joulu.webp', syntymapaiva: 'esikatselu-syntymapaiva.webp', hetki: 'esikatselu-yhteinen-hetki.webp'};
   const templateStatus = document.querySelector('#voucher-template-status');
@@ -205,6 +206,14 @@
     const key = templates.has(value) ? value : 'hetki';
     const template = templates.get(key);
     templatePicker.value = key;
+    if (blankDownload) {
+      const current = Array.from(templateButtons).find(button => button.dataset.template === key);
+      const pdf = current?.closest('.voucher-template')?.querySelector('a[download]');
+      if (pdf) {
+        blankDownload.href = pdf.href;
+        blankDownload.setAttribute('aria-label', 'Lataa tyhjä PDF – ' + template.label);
+      }
+    }
     previewCard.dataset.template = key;
     paperArt.src = template.artwork;
     if (templateThumb) templateThumb.src = templateThumbnails[key] || 'esikatselu-' + key + '.webp';
@@ -223,8 +232,6 @@
   if (looks) {
     for (const button of looks.children) button.addEventListener('click', () => {
       selectTemplate(button.dataset.template, true);
-      editor.focus({preventScroll:true});
-      editor.scrollIntoView({block:'start'});
     });
     looks.hidden = false;
   }
@@ -336,10 +343,18 @@
   window.addEventListener('beforeprint', updatePreview);
   const textId = params.get('teksti');
   const publicText = textId ? window.LahjaCardTexts?.get(textId) : null;
+  const invitation = !textId && !preset && !selectedGift && window.LahjaCardTexts?.invitation?.(params.get('kutsu'));
   const usableText = publicText && typeof publicText.text === 'string' &&
     publicText.text.length <= layoutApi.limits.message && templates.has(publicText.template);
-  selectTemplate(templates.has(params.get('pohja')) ? params.get('pohja') : usableText ? publicText.template : presetTemplate);
-  if (usableText) {
+  selectTemplate(templates.has(params.get('pohja')) ? params.get('pohja') : usableText ? publicText.template : invitation?.template || presetTemplate);
+  if (invitation) {
+    editor.dataset.invitation = 'true';
+    example.value = '';
+    gift.value = invitation.gift;
+    message.value = invitation.text;
+    presetStatus.textContent = 'Lisäsimme lahjan ja viestiehdotuksen. Muokkaa ne omannäköisiksi.';
+    updatePreview();
+  } else if (usableText) {
     example.value = '';
     message.value = publicText.text;
     presetStatus.textContent = 'Valmis korttiteksti on lisätty viestiin. Voit muokata sitä ja lisätä oman lahjasi.';
@@ -371,6 +386,17 @@
       presetStatus.textContent = 'Viesti on kortissa. Lisää halutessasi nimet.';
     } catch { presetStatus.textContent = 'Viestiä ei löytynyt. Voit palata kirjoitusapuun ja tuoda sen uudelleen.'; }
     history.replaceState(null, '', location.pathname + '#voucher-editor');
+  }
+  // Keep the text the visitor just picked in view, including on narrow screens.
+  if ((gift.value || message.value) && example.parentElement === editor && shortcuts) {
+    const otherTexts = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Vaihda valmista tekstiä';
+    otherTexts.className = 'voucher-other-texts';
+    const exampleLabel = editor.querySelector('label[for="voucher-example"]');
+    editor.insertBefore(otherTexts, exampleLabel);
+    otherTexts.append(summary, exampleLabel, example, shortcuts);
+    formatNote.after(editor.querySelector('.voucher-names'));
   }
   editor.hidden = false;
   const outputControls = document.querySelector('.voucher-output-controls');
