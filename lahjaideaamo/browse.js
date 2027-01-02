@@ -244,11 +244,29 @@
     dialog.close();
     restore();
   }
-  trigger.addEventListener('click', () => {
+  function showPreview() {
     dialog.append(output);
     dialog.showModal();
     dialog.scrollTop = 0;
-  });
+  }
+  trigger.addEventListener('click', showPreview);
+  // Keep the link as a jump to the inline card on desktop and without dialog support.
+  const next = editor.querySelector('.voucher-next .voucher-preview-link');
+  if (next) {
+    const mobile = matchMedia('(max-width: 999px)');
+    function syncPreviewLink() {
+      if (mobile.matches) next.setAttribute('aria-haspopup', 'dialog');
+      else next.removeAttribute('aria-haspopup');
+    }
+    syncPreviewLink();
+    mobile.addEventListener('change', syncPreviewLink);
+    next.addEventListener('click', event => {
+      if (!mobile.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      next.focus({preventScroll: true});
+      showPreview();
+    });
+  }
   close.addEventListener('click', dismiss);
   dialog.addEventListener('close', () => { if (!dialog.open) restore(); });
   output.querySelector('.voucher-edit-link')?.addEventListener('click', () => {

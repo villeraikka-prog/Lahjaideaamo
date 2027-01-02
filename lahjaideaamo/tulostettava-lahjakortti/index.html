@@ -56,10 +56,11 @@
     <nav class="guide-trail" aria-label="Sijainti sivustolla"><a href="../">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Tulostettava lahjakorttipohja</span></nav>
     <header class="guide-hero">
       <h1>Tulostettava lahjakorttipohja</h1>
-      <p>Valitse ilmainen pohja. Kirjoita kortti tässä tai täytä se käsin. Saat valmiin kortin PDF:nä tai kuvana ilman kirjautumista.</p>
+      <p>Tee ilmainen lahjakortti PDF:nä tai kuvana. Voit myös tulostaa tyhjän pohjan ja täyttää sen käsin.</p>
+      <h2 class="voucher-step" id="voucher-first" hidden><span>1</span>Valitse pohja</h2>
       <div class="voucher-looks" id="voucher-looks" role="group" aria-label="Valitse lahjakorttipohja" hidden>
         <button type="button" data-template="hetki"><img src="esikatselu-yhteinen-hetki.webp" alt="" width="360" height="511">Yhteinen hetki</button>
-        <button type="button" data-template="syntymapaiva"><img src="esikatselu-syntymapaiva.webp" alt="" width="360" height="511">Syntymäpäivä</button>
+        <button type="button" data-template="syntymapaiva" aria-label="Syntymäpäivä"><img src="esikatselu-syntymapaiva.webp" alt="" width="360" height="511">Syntymä&shy;päivä</button>
         <button type="button" data-template="joulu"><img src="esikatselu-joulu.webp" alt="" width="360" height="511">Joulu</button>
         <button type="button" data-template="klassinen"><img src="esikatselu-klassinen.webp" alt="" width="360" height="511">Klassinen</button>
         <button type="button" data-template="illallinen"><img src="esikatselu-illallinen.webp" alt="" width="360" height="511">Illallinen</button>
@@ -75,25 +76,27 @@
     </header>
     <div class="voucher-workspace">
     <form class="voucher-editor" id="voucher-editor" aria-labelledby="editor-title" tabindex="-1" hidden>
-      <h2 id="editor-title">Täytä lahjakortti</h2>
+      <h2 class="voucher-step" id="editor-title"><span>2</span>Kirjoita kortti</h2>
       <p id="voucher-preset-status" role="status" aria-live="polite"></p>
-      <div class="voucher-template-picker">
-        <img id="voucher-template-thumb" src="esikatselu-yhteinen-hetki.webp" alt="" width="360" height="511" loading="lazy">
-        <div>
-      <label for="voucher-template">Kortin ilme</label>
-      <select id="voucher-template" aria-describedby="voucher-template-help">
-        <option value="klassinen">Klassinen</option>
-        <option value="illallinen">Illallinen</option>
-        <option value="elamys">Elämyslippu</option>
-        <option value="kahdelle">Kahdelle</option>
-        <option value="lapset">Seikkailu</option>
-        <option value="joulu">Joulu</option>
-        <option value="syntymapaiva">Syntymäpäivä</option>
-        <option value="hetki" selected>Yhteinen hetki</option>
-      </select>
-      <p id="voucher-template-help">Voit vaihtaa pohjaa. Tekstisi säilyy.</p>
-        </div>
-      </div>
+      <details class="voucher-template-picker" id="voucher-change">
+        <summary>
+          <img id="voucher-template-thumb" src="esikatselu-yhteinen-hetki.webp" alt="" width="360" height="511" loading="lazy">
+          <span id="voucher-current">Yhteinen hetki</span>
+          <span>Vaihda pohjaa</span>
+        </summary>
+        <label class="sr-only" for="voucher-template">Kortin ilme</label>
+        <select id="voucher-template" aria-describedby="voucher-template-help">
+          <option value="klassinen">Klassinen</option>
+          <option value="illallinen">Illallinen</option>
+          <option value="elamys">Elämyslippu</option>
+          <option value="kahdelle">Kahdelle</option>
+          <option value="lapset">Seikkailu</option>
+          <option value="joulu">Joulu</option>
+          <option value="syntymapaiva">Syntymäpäivä</option>
+          <option value="hetki" selected>Yhteinen hetki</option>
+        </select>
+        <p id="voucher-template-help">Tekstisi säilyy, kun vaihdat pohjaa.</p>
+      </details>
       <p id="voucher-template-status" class="sr-only" role="status" aria-live="polite"></p>
       <label for="voucher-example">Valmis teksti avuksi</label>
       <select id="voucher-example">
@@ -117,11 +120,14 @@
       <label>Viesti ja päiväehdotus <textarea id="voucher-message" rows="4" maxlength="240" aria-describedby="voucher-message-help voucher-message-count voucher-format-note"></textarea></label>
       <div class="voucher-message-help"><p id="voucher-message-help">Enintään 240 merkkiä. Pitkä teksti pienenee kortissa.</p><output id="voucher-message-count" for="voucher-message">0 / 240</output></div>
       <p id="voucher-format-note" class="sr-only" role="status" aria-live="polite"></p>
-      <button id="voucher-clear" class="voucher-secondary" type="button" hidden>Tyhjennä tekstit</button>
-      <a class="voucher-preview-link" href="#voucher-preview">Katso valmis kortti <span aria-hidden="true">↓</span></a>
-      <p>Tekstisi pysyy tässä selaimessa. Tallenna kortti ennen kuin suljet sivun.</p>
+      <div class="voucher-next">
+        <a class="voucher-preview-link" href="#voucher-preview">Esikatselu ja lataus</a>
+        <button id="voucher-clear" class="voucher-secondary" type="button" hidden>Tyhjennä tekstit</button>
+      </div>
+      <p>Tekstisi pysyy tässä selaimessa. Lataa kortti ennen kuin suljet sivun.</p>
     </form>
     <div class="voucher-output">
+      <h2 class="voucher-step" id="voucher-last" hidden><span>3</span>Tarkista ja lataa</h2>
     <section class="voucher-preview" id="voucher-preview" tabindex="-1" data-template="hetki" aria-labelledby="preview-title">
       <img class="voucher-paper-art" id="voucher-paper-art" src="pohja-hetki.svg" width="1480" height="2100" alt="" aria-hidden="true">
       <header class="voucher-heading">
@@ -140,13 +146,13 @@
     </section>
       <div class="voucher-output-controls" hidden>
       <div class="voucher-export-actions" id="voucher-export-actions" role="group" aria-label="Lataa tai tulosta kortti">
-        <button class="guide-cta" type="button" id="voucher-download-pdf">Lataa oma kortti (PDF)</button>
+        <button class="guide-cta" type="button" id="voucher-download-pdf">Lataa PDF</button>
         <button class="voucher-secondary" type="button" id="voucher-print">Tulosta kortti</button>
-        <button class="voucher-secondary" type="button" id="voucher-download-png">Lataa kuvana (PNG)</button>
+        <button class="voucher-secondary" type="button" id="voucher-download-png">Lataa kuva (PNG)</button>
         <button class="voucher-secondary" type="button" id="voucher-share" hidden>Jaa kortti kuvana</button>
       </div>
       <p id="voucher-export-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p>PDF-tiedostossa on yksi A4-arkki ja leikkausmerkit. Voit myös tulostaa kortin suoraan selaimesta.</p>
+      <p>Tulosta PDF A4-arkille ja leikkaa kortti merkkien mukaan. Kuvan voit lähettää viestinä.</p>
       <a class="voucher-edit-link" href="#voucher-editor">Palaa muokkaamaan korttia</a>
       </div>
     </div>

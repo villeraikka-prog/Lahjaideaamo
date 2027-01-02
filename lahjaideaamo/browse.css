@@ -259,7 +259,7 @@ body.home-page .home-gift-shelf {
   }
   .voucher-editor .editor-heading .preview-open:is(:hover,:focus-visible) {background:#e5e9ff}
   .voucher-editor :is(input,textarea,select,button) {scroll-margin-block:96px 18px}
-  .voucher-editor:has(.preview-open) .voucher-preview-link {display:none}
+  .voucher-editor:has(.preview-open) > .voucher-preview-link {display:none}
 }
 @media screen {
   html:has(dialog.mobile-preview[open]) {overflow:hidden}

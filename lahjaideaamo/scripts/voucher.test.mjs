@@ -44,7 +44,7 @@ function element(id = '') {
 }
 
 function voucherPage(search = '', { decode, fontsReady, loadExporter, hash = '' } = {}) {
-  const ids = ['voucher-clear', 'voucher-undo', 'voucher-revert', 'voucher-editor', 'voucher-example', 'voucher-print', 'voucher-gift', 'voucher-message',
+  const ids = ['voucher-current', 'voucher-clear', 'voucher-undo', 'voucher-revert', 'voucher-editor', 'voucher-example', 'voucher-print', 'voucher-gift', 'voucher-message',
     'voucher-to', 'voucher-from', 'preview-gift', 'preview-message', 'preview-to', 'preview-from',
     'preview-title', 'voucher-edit-link', 'voucher-format-note', 'voucher-preview', 'voucher-template',
     'voucher-template-status', 'voucher-paper-art', 'preview-occasion', 'voucher-message-count',
@@ -78,7 +78,11 @@ function voucherPage(search = '', { decode, fontsReady, loadExporter, hash = '' 
   vm.runInNewContext(source.replace(/\bimport\(/g, '__loadVoucherExporter('), {
     document: {
       querySelector(selector) { return elements[selector.slice(1)]; },
-      querySelectorAll(selector) { return selector === '#voucher-examples dt' ? terms : buttons; },
+      querySelectorAll(selector) {
+        if (selector === '#voucher-examples dt') return terms;
+        if (selector === '.voucher-template-select') return buttons;
+        return [];
+      },
       createElement(tag) {
         if (tag === 'canvas') return { getContext: () => measureContext };
         const node = element();
@@ -209,6 +213,7 @@ test('appearance changes retain every entered field and the chosen text preset',
     button.dispatch('click');
     const theme = button.dataset.template;
     assert.equal(page['voucher-template'].value, theme);
+    assert.equal(page['voucher-current'].textContent, layoutApi.templates[theme].label);
     assert.equal(page['voucher-preview'].dataset.template, theme);
     assert.equal(page['voucher-paper-art'].src, 'pohja-' + theme + '.svg');
     assert.equal(page['voucher-example'].value, preset);
@@ -225,6 +230,20 @@ test('appearance changes retain every entered field and the chosen text preset',
   assert.equal(page['voucher-message'].value, input.message);
 });
 
+test('the three steps share a single editor, preview and download group', () => {
+  const steps = [...html.matchAll(/<h2 class="voucher-step" id="([^"]+)"[^>]*><span>(\d)<\/span>/g)];
+  assert.deepEqual(steps.map(m => [m[1], m[2]]), [['voucher-first', '1'], ['editor-title', '2'], ['voucher-last', '3']]);
+  for (const id of ['voucher-looks', 'voucher-editor', 'voucher-preview', 'voucher-export-actions']) {
+    assert.equal(html.split('id="' + id + '"').length, 2);
+  }
+  assert.ok(html.indexOf('id="voucher-export-actions"') < html.indexOf('id="voucher-examples"'));
+  const {elements} = voucherPage('?pohja=elamys');
+  assert.equal(elements['voucher-current'].textContent, 'Elämyslippu');
+  elements['voucher-template'].value = 'lapset';
+  elements['voucher-template'].dispatch('change');
+  assert.equal(elements['voucher-current'].textContent, 'Seikkailu');
+});
+
 test('all 21 examples appear once under matching headings in the page and the picker', () => {
   const { elements: page } = voucherPage();
   const groups = page['voucher-example'].children;
@@ -239,7 +258,7 @@ test('all 21 examples appear once under matching headings in the page and the pi
     assert.ok(html.includes('<span>' + label + '</span><small>' + children.length +
       (children.length === 1 ? ' teksti' : ' tekstiä') + '</small>'));
   }
-  assert.match(html, /href="#voucher-preview">Katso valmis kortti/);
+  assert.match(html, /href="#voucher-preview">Esikatselu ja lataus/);
   assert.match(html, /id="voucher-preview" tabindex="-1"/);
 });
 

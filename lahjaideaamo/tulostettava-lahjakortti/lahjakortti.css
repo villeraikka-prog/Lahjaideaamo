@@ -199,8 +199,7 @@
 .voucher-output-controls p { max-width: 60ch; }
 .voucher-output-controls p:empty { display: none; }
 .voucher-output .voucher-export-actions button { min-height: 44px; margin-block: 0; }
-.voucher-template-picker { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
-.voucher-template-picker img { display: block; width: clamp(52px, 13vw, 82px); height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.voucher-template-picker { min-width: 0; }
 #voucher-template-help { margin-top: 6px; }
 @media screen and (min-width: 860px) {
   .voucher-workspace { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -301,14 +300,14 @@
   .voucher-page .guide-main > .guide-hero:has(.voucher-actions) { padding-block:clamp(12px,2vw,26px) 20px; margin-block:0 20px; }
   .voucher-page .guide-main > .guide-hero:has(.voucher-actions) h1 { margin:0; font-size:clamp(1.875rem,4.2vw,3.625rem); line-height:1.1; text-wrap:balance; }
   .voucher-page .guide-main > .guide-hero:has(.voucher-actions) > p { font-size:1rem; line-height:1.5; max-width:76ch; margin:10px 0 16px; }
-  .voucher-page .voucher-looks:not([hidden]) { margin-block:0; }
+  .voucher-page .voucher-looks:not([hidden]) { margin-block:0; grid-auto-rows:1fr; }
   .voucher-page .voucher-looks button { position:relative; transition:border-color .15s,background-color .15s; }
   .voucher-page .voucher-looks button[aria-pressed=true]::after {
     content:''; position:absolute; inset:5px 5px auto auto; width:20px; height:20px;
     background:#3542c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
     border-radius:50%; box-shadow:0 0 0 2px white;
   }
-  .voucher-page .voucher-looks button:focus-visible, S .voucher-actions :focus-visible { outline:3px solid #202743; outline-offset:3px; }
+  .voucher-page .voucher-looks button:focus-visible, .voucher-page .voucher-actions :focus-visible { outline:3px solid #202743; outline-offset:3px; }
   .voucher-page .guide-hero .voucher-actions {display:flex;align-items:center;gap:12px 20px;margin-top:16px;flex-direction:row}
   .voucher-page .guide-hero .voucher-actions .guide-cta:not([hidden]) {display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;margin:0;padding:10px 18px;border:1px solid #3845cc;border-radius:10px;font:inherit;font-weight:750;font-size:.9375rem;line-height:1.3;text-decoration:none;cursor:pointer;background:#3845cc;color:white}
   .voucher-page .guide-hero .voucher-actions .guide-cta:not([hidden]):is(:hover,:focus-visible) {background:#27339f;color:white}
@@ -319,6 +318,9 @@
   .voucher-page .voucher-editor {scroll-margin-top:100px}
   .voucher-page .voucher-editor .editor-heading h2 {margin:0}
   .voucher-page .voucher-editor #voucher-template-help {font-size:.875rem;line-height:1.45}
+}
+@media screen and (max-width:380px) {
+  .voucher-page .voucher-looks button {letter-spacing:-.025em; hyphens:manual}
 }
 @media screen and (min-width:1000px) {
   .voucher-page .voucher-looks img {max-height:clamp(96px,9vw,132px); width:auto; max-width:82%;object-fit:contain}
@@ -331,4 +333,69 @@
   .voucher-page .voucher-editor:not([hidden]) {padding:16px;gap:12px}
   .voucher-page .voucher-editor .editor-heading h2 {font-size:clamp(1.125rem,5vw,1.375rem);letter-spacing:-.03em}
   .voucher-page .voucher-looks button[aria-pressed=true]::after {width:17px;height:17px;top:3px;right:3px}
+}
+
+/* Only the screen controls change. The same A5 artwork is used for print and export. */
+@media screen {
+  .voucher-page .guide-main .voucher-step:not([hidden]) {
+    display:flex; align-items:center; gap:10px; text-align:left;
+    margin:0 0 14px; color:var(--ink); letter-spacing:-.03em;
+    font:700 clamp(1.16rem,2vw,1.45rem)/1.25 var(--display);
+  }
+  .voucher-page .voucher-step span {
+    display:grid; place-items:center; flex:none; width:1.75rem; height:1.75rem;
+    color:#3039aa; background:#e9ecff; border-radius:50%;
+    font:750 .94rem/1 var(--sans); letter-spacing:0;
+  }
+  .voucher-page .guide-main .voucher-editor #editor-title {margin:0}
+  .voucher-page .voucher-editor :is(#voucher-preset-status:empty, #voucher-format-note:empty) {display:none}
+  .voucher-page .voucher-editor .voucher-template-picker {
+    margin:0; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:#f8f9fd;
+  }
+  .voucher-template-picker summary {
+    display:flex; align-items:center; gap:10px; padding:8px 0; min-height:48px;
+    font-size:.875rem; line-height:1.35; font-weight:650; list-style:none; cursor:pointer;
+  }
+  .voucher-template-picker summary::-webkit-details-marker {display:none}
+  .voucher-template-picker summary img {width:26px;height:auto; border:1px solid var(--line);border-radius:3px}
+  .voucher-template-picker summary span:last-child {margin-left:auto; color:#3039aa; text-align:right}
+  .voucher-template-picker summary::after {
+    content:''; flex:none; width:7px; height:7px; margin-right:3px;
+    border:solid #3039aa; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg);
+  }
+  .voucher-page .voucher-template-picker summary span {min-width:0; overflow-wrap:anywhere}
+  .voucher-template-picker[open] summary::after {transform:translateY(2px) rotate(225deg)}
+  .voucher-template-picker summary:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+  .voucher-editor .voucher-next {display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap}
+  .voucher-editor .voucher-next .voucher-preview-link {flex:1 1 auto; font-size:.9375rem}
+  .voucher-editor .voucher-next #voucher-clear {margin:0}
+  .voucher-page .guide-main #voucher-preview {scroll-margin-top:155px}
+  .voucher-page .voucher-output #voucher-last {justify-content:center}
+  .voucher-page .voucher-output-controls {text-align:center; margin-inline:auto}
+  .voucher-page .voucher-output-controls p {margin:10px auto 0}
+  .voucher-output .voucher-export-actions {justify-content:center}
+  .voucher-output .voucher-export-actions button {cursor:pointer; font:650 .9375rem/1.35 var(--sans); justify-content:center}
+  .voucher-page .voucher-output #voucher-download-pdf {font-weight:750}
+  .voucher-page .voucher-editor:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+  .voucher-page .voucher-editor .voucher-template-picker[open] {padding-bottom:10px}
+  .voucher-page .guide-main dialog.mobile-preview .voucher-output #voucher-preview {
+    width:min(100%, 360px); margin:0 auto 16px;
+  }
+}
+@media screen and (min-width:860px) {
+  .voucher-workspace > .voucher-output {padding-top:calc(clamp(24px, 3vw, 36px) + 1px)}
+  .voucher-workspace > .voucher-output #voucher-preview {margin-bottom:20px}
+}
+@media screen and (max-width:859px) {
+  .voucher-workspace > .voucher-output {padding-top:24px}
+}
+@media screen and (max-width:600px) {
+  .voucher-page .guide-main .voucher-step:not([hidden]) {font-size:clamp(1rem, 5vw, 1.125rem); gap:8px}
+  .voucher-page .voucher-editor .voucher-next {flex-direction:column; align-items:stretch}
+  .voucher-page .voucher-editor .voucher-template-picker {padding-inline:8px}
+  .voucher-template-picker summary {font-size:.8125rem; gap:7px}
+  .voucher-page .voucher-editor .editor-heading .preview-open {padding-inline:9px}
+  .voucher-page .voucher-output .voucher-export-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .voucher-page .voucher-output .voucher-export-actions:has(#voucher-share[hidden]) #voucher-download-pdf {grid-column:1/-1}
+  .voucher-page .voucher-output .voucher-export-actions button {font-size:.875rem; padding:8px; height:100%}
 }

@@ -5,6 +5,7 @@
   const previewCard = document.querySelector('#voucher-preview');
   const templatePicker = document.querySelector('#voucher-template');
   const blankDownload = document.querySelector('#voucher-blank');
+  const currentName = document.querySelector('#voucher-current');
   const templateThumb = document.querySelector('#voucher-template-thumb');
   const templateThumbnails = {joulu: 'esikatselu-joulu.webp', syntymapaiva: 'esikatselu-syntymapaiva.webp', hetki: 'esikatselu-yhteinen-hetki.webp'};
   const templateStatus = document.querySelector('#voucher-template-status');
@@ -206,6 +207,7 @@
     const key = templates.has(value) ? value : 'hetki';
     const template = templates.get(key);
     templatePicker.value = key;
+    if (currentName) currentName.textContent = template.label;
     if (blankDownload) {
       const current = Array.from(templateButtons).find(button => button.dataset.template === key);
       const pdf = current?.closest('.voucher-template')?.querySelector('a[download]');
@@ -239,7 +241,10 @@
   for (const button of templateButtons) {
     button.addEventListener('click', () => {
       selectTemplate(button.dataset.template, true);
-      templatePicker.focus();
+      // Return from the PDF library without opening a second picker.
+      const summary = document.querySelector('#voucher-change summary');
+      (summary || templatePicker).focus({preventScroll: true});
+      editor.scrollIntoView?.({block: 'start'});
     });
     button.hidden = false;
   }
@@ -398,6 +403,7 @@
     otherTexts.append(summary, exampleLabel, example, shortcuts);
     formatNote.after(editor.querySelector('.voucher-names'));
   }
+  for (const step of document.querySelectorAll('.voucher-step[hidden]')) step.hidden = false;
   editor.hidden = false;
   const outputControls = document.querySelector('.voucher-output-controls');
   if (outputControls) outputControls.hidden = false;
