@@ -998,6 +998,21 @@
   const finderSection = document.querySelector('#valitsin');
   const finderGuide = document.querySelector('#finder-guide');
   const results = document.querySelector('#tulokset');
+  const hero = document.querySelector('.home-hero');
+  const shelf = document.querySelector('#home-shelf');
+  const shortcuts = document.querySelector('#ideapolut');
+  let shelfBelowResults = false;
+
+  // Move the existing shelf so its category, page and handlers survive a search.
+  function placeShelf(afterSearch) {
+    if (afterSearch === shelfBelowResults) return;
+    shelfBelowResults = afterSearch;
+    hero.dataset.search = String(afterSearch);
+    if (afterSearch) results.after(shelf, shortcuts);
+    else hero.append(shelf, shortcuts);
+    document.querySelector('#home-shelf-title').textContent = afterSearch ? 'Selaa myös muita ideoita' : 'Lahjahylly';
+    document.querySelector('#home-shelf-note').hidden = !afterSearch;
+  }
   const grid = document.querySelector('#idea-results');
   const title = document.querySelector('#results-title');
   const kicker = document.querySelector('#results-kicker');
@@ -1030,6 +1045,8 @@
   const favoritesNote = document.querySelector('#favorites-note');
   const favoritesList = document.querySelector('#favorites-list');
   const favoritesStatus = document.querySelector('#favorites-status');
+  const saveFeedback = document.querySelector('#save-feedback');
+  let saveFeedbackTimer;
   const copyFavorites = document.querySelector('#copy-favorites');
   const favoritesFallback = document.querySelector('#favorites-fallback');
   const favoritesLink = document.querySelector('#favorites-link');
@@ -2129,6 +2146,12 @@
       restoreFavorite.focus({preventScroll: true});
     }
     favoritesStatus.textContent = idea.title + (saved ? ' tallennettu suosikkeihin.' : ' poistettu suosikeista.');
+    clearTimeout(saveFeedbackTimer);
+    saveFeedback.hidden = !saved;
+    if (saved) {
+      saveFeedback.textContent = canStore ? 'Tallennettu suosikkeihin' : 'Lisätty tämän välilehden suosikkeihin';
+      saveFeedbackTimer = setTimeout(() => { saveFeedback.hidden = true; }, 2000);
+    }
     window.LahjaEvents?.track(saved ? 'gift_save' : 'gift_remove', {
       idea_id: idea.id, surface: saveSurface, placement: saveSurface
     });
@@ -2509,7 +2532,9 @@
     else if (interest === 'yllata') title.textContent = type ? 'Lahjaideoita eri harrastuksiin' : 'Lahjaideoita sinulle';
     else title.textContent = 'Lahjaideoita ' + catalog[interest].audience;
     const interestLabel = (recipient || !ideaCount) && interest !== 'yllata' && form.elements.interest.selectedOptions[0].textContent;
-    kicker.textContent = [interestLabel, budgetLabel(selection), typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
+    const recipientLabel = !ideaCount || (!recipient && interest === 'yllata')
+      ? form.elements.recipient.selectedOptions[0].textContent : '';
+    kicker.textContent = [recipientLabel, interestLabel, budgetLabel(selection), typeLabels[type], today && 'Tänään'].filter(Boolean).join(' · ');
     const guide = interestGuides[interest] || (!hasCategory && budgetMode !== 'max' && budgetGuides[budget]);
     finderGuide.hidden = !guide;
     if (guide) {
@@ -2649,6 +2674,7 @@
     expandedCount = 0;
     if (compactFinder.matches && selection.interest !== 'yllata') extraFilters.open = true;
     showTypeCounts();
+    placeShelf(true);
     render(reason === 'recovery' ? 'recovery' : 'filter');
     const url = selectionUrl();
     url.hash = 'tulokset';
@@ -2666,6 +2692,7 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     trackFinderStart();
+    placeShelf(true);
     title.focus({preventScroll: true});
     results.scrollIntoView();
   });
@@ -2790,6 +2817,8 @@
   });
   function restoreFinderFromUrl(initial = false) {
     const params = new URLSearchParams(location.search);
+    placeShelf(location.hash === '#tulokset' ||
+      ['saaja', 'aihe', 'budjetti', 'budjettimalli', 'tyyppi', 'tanaan', 'vaihto', 'maara'].some(key => params.has(key)));
     const queryInterest = params.get('aihe');
     const interest = Object.hasOwn(catalog, queryInterest) ? queryInterest : 'yllata';
     const queryBudget = Number(params.get('budjetti'));
@@ -2827,6 +2856,7 @@
 
   function restoreHistoryState() {
     if (location.search !== renderedSearch) restoreFinderFromUrl();
+    else if (location.hash === '#tulokset') placeShelf(true);
     const opening = location.hash === '#suosikit';
     if (opening !== favoritesOpened) {
       favoritesOpened = opening;

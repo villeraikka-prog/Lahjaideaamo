@@ -4,7 +4,7 @@ import {responsiveImage} from './responsive-images.mjs';
 
 const entries = JSON.parse(readFileSync(new URL('../content/home-shelf.json', import.meta.url), 'utf8'));
 const tags = new Set(['elamys', 'alle-20', 'itse']);
-const sizes = '(max-width: 600px) calc((100vw - 72px) / 2), (max-width: 980px) calc((100vw - 104px) / 3), 400px';
+const sizes = '(max-width: 600px) clamp(78px, 24vw, 110px), (max-width: 980px) calc((100vw - 104px) / 3), 400px';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 export function fillHomeShelf(html) {
@@ -26,7 +26,7 @@ export function fillHomeShelf(html) {
     const price = pick?.price || entry.price;
     const seller = pick?.shop || entry.seller;
     const shopLine = seller ? '<small class="shelf-shop">' +
-      escape(price || 'Hinta kaupassa') + ' · ' + escape(seller) + '</small>' : '';
+      '<strong>' + escape(price || 'Hinta kaupassa') + '</strong> · ' + escape(seller) + '</small>' : '';
     const variants = photo ? ' srcset="' + escape(photo.srcset) + '" sizes="' + escape(photo.sizes) + '"' +
       ' width="' + photo.width + '" height="' + photo.height + '"' : '';
     return '<article data-shelf-tags="' + escape(entry.tags.join(' ')) + '">\n' +

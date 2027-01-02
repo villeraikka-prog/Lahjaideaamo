@@ -114,11 +114,12 @@
             <span class="home-feature-arrow" aria-hidden="true">→</span>
           </div>
         </a><!-- home-feature:end -->
-        <section class="home-gift-shelf" aria-labelledby="home-shelf-title">
+        <section id="home-shelf" class="home-gift-shelf" aria-labelledby="home-shelf-title">
           <div class="home-shelf-heading">
-            <h2 id="home-shelf-title">Poimi lahja</h2>
+            <h2 id="home-shelf-title">Lahjahylly</h2>
             <button type="button" class="home-shelf-next" id="home-shelf-next" aria-controls="home-shelf-grid" hidden>Seuraavat 3</button>
           </div>
+          <p id="home-shelf-note" hidden>Poimintoja eri hintaluokista ilman hakusi rajauksia.</p>
           <div id="home-shelf-filters" class="home-shelf-filters" role="group" aria-label="Rajaa lahjahyllyn ideoita" hidden>
             <button type="button" data-shelf-filter="kaikki" aria-pressed="true">Kaikki</button>
             <button type="button" data-shelf-filter="elamys" aria-pressed="false">Elämykset</button>
@@ -152,7 +153,7 @@
       <section class="results" id="tulokset" aria-labelledby="results-title" hidden>
         <div class="results-heading">
           <div><h2 id="results-title" tabindex="-1">Lahjaideat</h2><p id="results-kicker"></p><p id="results-count"></p></div>
-          <div class="results-links"><a href="#gift-recipient">Rajaa lahjoja</a><a id="nav-favorites" href="#suosikit" hidden>Suosikit</a></div>
+          <div class="results-links"><a href="#gift-recipient">Muuta hakua</a><a id="nav-favorites" href="#suosikit" hidden>Suosikit</a></div>
         </div>
         <p id="result-disclosure" class="commercial-note" hidden>Ideoissa on mainoslinkkejä. Jos ostat niiden kautta, Lahjaideaamo voi saada palkkion.</p>
         <div id="idea-results"></div>
@@ -215,6 +216,7 @@
         <button type="button" class="tool-link" id="restore-favorite">Peru poisto</button>
         <button type="button" class="close-restore" aria-label="Sulje ilmoitus">×</button>
       </div>
+      <p id="save-feedback" aria-hidden="true" hidden>Tallennettu suosikkeihin</p>
       <p class="sr-only" id="favorites-status" role="status"></p>
     </div>
 

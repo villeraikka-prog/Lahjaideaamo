@@ -109,7 +109,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .home-shortcuts a:hover { color: var(--accent); border-color: var(--accent); }
 .home-page .home-shortcuts #seasonal-guide { background: var(--lavender); border-color: var(--lavender); }
 
-/* Curated ideas between the finder and its results. */
+/* Show the finder on its own once the shelf moves below the results. */
+.home-page .home-hero[data-search="true"] { grid-template-areas: 'copy feature' 'form feature'; }
+@media (max-width:980px) {
+  .home-page .home-hero[data-search="true"] { grid-template-areas: 'copy' 'form'; }
+}
+.home-page .results + .home-gift-shelf { margin-top: clamp(24px, 4vw, 48px); }
+.home-page .results + .home-gift-shelf + .home-shortcuts { margin-top: 12px; }
 .home-gift-shelf {
   --shelf-ink: #233b30;
   --shelf-muted: #4a6054;
@@ -232,14 +238,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   .home-shelf-guides { font-size: 11px; }
   .home-shelf-filters { gap: 5px; }
   .home-shelf-filters button { padding-inline: 8px; font-size: 11px; }
-  .home-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .home-shelf-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .home-shelf-grid > :last-child:nth-child(odd) .home-shelf-card {
+  .home-shelf-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .home-shelf-card {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: clamp(78px, 24vw, 110px) minmax(0, 1fr);
+    gap: clamp(9px, 3vw, 16px);
     align-items: center;
   }
-  .home-shelf-card img { height: clamp(108px, 29vw, 163px); }
   .home-shelf-caption { padding: 7px 6px; min-height: 59px; }
   .home-shelf-caption p { font-size: 10px; }
   .home-shelf-caption > span { width: 20px; height: 20px; font-size: 11px; }
@@ -253,9 +258,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .home-page .results { padding-top: 52px; scroll-margin-top: 64px; }
 .home-page .results-heading { display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 0; border: 0; }
 .home-page .results-heading h2 { margin: 0; font: 600 clamp(29px, 3vw, 39px)/1.16 var(--display); letter-spacing: -.045em; }
-#results-count { margin: 4px 0 0; color: var(--ink); font-size: .875rem; font-weight: 700; }
+#results-count { margin: 4px 0 0; color: var(--muted); font-size: .8125rem; font-weight: 500; }
 #results-count:empty { display: none; }
-#results-kicker { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+#results-kicker { margin: 10px 0 0; color: var(--ink); font-size: 14px; font-weight: 650; }
 .results-links { display: flex; gap: 18px; font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 600; }
 .results-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .home-page .commercial-note { max-width: none; margin: 16px 0 22px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -514,12 +519,34 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+#save-feedback {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: white;
+  font: 600 14px/1.4 var(--sans);
+  text-align: center;
+  pointer-events: none;
+}
+/* The header and the end of the list already link to favourites here. */
+@media screen and (max-width: 980px) {
+  .home-page #nav-favorites { display: none; }
+}
+
 /* Keep secondary actions close to the gift on narrow screens. */
 @media screen and (max-width: 600px) {
   .home-page .results-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 6px; }
   .home-page .results-heading > div:first-child { display:contents; }
   .home-page .results-heading h2 { grid-column:1/-1; max-width:none; font-size:26px; text-wrap:balance; }
-  .home-page .results-links { grid-area:2/2/4/3; flex-direction:column; gap:0; align-items:end; }
+  .home-page .results-links { grid-area:2/2/4/3; }
   .home-page #results-kicker { margin:5px 0 0; }
   .home-page #results-count { margin:0; }
   .home-page #result-disclosure { margin:10px 0 12px; }
@@ -622,11 +649,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 @media (max-width:600px) {
   .home-shelf-next { font-size:13px; padding-inline:8px; }
   .home-shelf-heading h2 { font-size:clamp(21px,5.7vw,28px); }
-  .home-shelf-caption { min-height:76px; }
   .home-shelf-caption p { font-size:11px; }
 }
 @media (max-width:365px) {
-  .home-shelf-caption { min-height:92px; }
   .home-shelf-caption h3 { font-size:13px; }
   .home-shelf-next { font-size:12px; }
   .shelf-footer { font-size:12px; gap:8px; }
@@ -718,12 +743,17 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .eve-link:hover strong { text-decoration: underline; }
 .eve-link span { margin-left: auto; }
 @media (max-width: 380px) { .eve-link strong { width: 100%; } }
-/* Allow an extra line on compact multi-column cards. */
+/* Reserve room for wrapping on narrower shelves, without clipping enlarged text. */
 @media screen and (min-width:601px) {
-  .home-shelf-caption { min-height: max(71px, calc(34px + clamp(32.5px, 3.83vw, 46.5px))); }
+  .home-shelf-caption { min-height: max(75px, calc(34px + clamp(32.5px, 3.83vw, 46.5px))); }
+}
+@media screen and (min-width:601px) and (max-width:1023px) {
+  .home-shelf-caption { min-height: 96px; }
 }
 @media screen and (min-width:601px) and (max-width:760px) {
-  .home-shelf-caption { min-height:88px; }
+  .home-shelf-caption { min-height: 108px; }
+}
+@media screen and (min-width:601px) and (max-width:760px) {
   .home-page .result-card .shopping-option a { min-height:88px; }
 }
 @media screen and (min-width:1051px) and (max-width:1150px) {

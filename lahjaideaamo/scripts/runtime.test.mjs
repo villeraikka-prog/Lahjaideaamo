@@ -147,6 +147,7 @@ function boot({query = '', store = new Map(), storage = {}, withOffers = true, w
   const sandbox = {
     document, location, localStorage, URL, URLSearchParams, Date,
     requestAnimationFrame: callback => callback(),
+    setTimeout() {}, clearTimeout() {},
     window: {matchMedia(query) {
       return {matches: query === '(max-width: 1050px)' && compactNavigation, addEventListener() {}};
     }, addEventListener(name, callback) {
@@ -238,7 +239,9 @@ test('finder saving still works if the shared-store script fails to load', async
   const page = boot({withSharedFavorites: false});
   await page.save('askartelu-astro');
   assert.deepEqual(page.state().savedIds, ['askartelu-astro']);
+  assert.equal(page.get('#save-feedback').hidden, false);
   await page.save('askartelu-astro');
+  assert.equal(page.get('#save-feedback').hidden, true);
   assert.deepEqual(page.state().savedIds, []);
 });
 
@@ -316,12 +319,28 @@ test('maximum-budget sharing, reload and history preserve filters and the ordere
   assert.equal(page.historyCalls.length, writes, 'History traversal must not create new history entries');
 });
 
+test('the general shelf follows submitted and shared searches, including the default budget', async () => {
+  const page = boot({query: '?utm_source=test'});
+  const shelfTitle = page.get('#home-shelf-title');
+  const original = page.state();
+  await page.form.emit('submit');
+  assert.equal(shelfTitle.textContent, 'Selaa myös muita ideoita');
+  assert.equal(page.get('#home-shelf-note').hidden, false);
+  assert.deepEqual(page.state(), original);
+  await page.navigate('https://lahjaideaamo.fi/');
+  assert.equal(shelfTitle.textContent, 'Lahjahylly');
+  assert.equal(page.get('#home-shelf-note').hidden, true);
+  await page.navigate('https://lahjaideaamo.fi/?budjetti=20&budjettimalli=max#tulokset');
+  assert.equal(page.get('#home-shelf-note').hidden, false);
+  assert.equal(page.get('#results-kicker').textContent, 'Kenelle tahansa · Enintään 20 €');
+});
+
 test('the 50-euro maximum includes exactly 50 while its old URL retains strictly-under-50 results', () => {
   for (const mode of ['band', 'max']) {
     const page = boot({query: '?aihe=yllata&budjetti=50' + (mode === 'max' ? '&budjettimalli=max' : '')});
     const candidates = page.finder().matchingIds.map(id => page.idea(id));
     assert.ok(candidates.every(idea => mode === 'max' ? idea.budgetCeiling <= 50 : idea.maxPrice < 50));
-    assert.equal(page.get('#results-kicker').textContent, mode === 'max' ? 'Enintään 50 €' : 'Alle 50 €');
+    assert.equal(page.get('#results-kicker').textContent, mode === 'max' ? 'Kenelle tahansa · Enintään 50 €' : 'Kenelle tahansa · Alle 50 €');
   }
 });
 
