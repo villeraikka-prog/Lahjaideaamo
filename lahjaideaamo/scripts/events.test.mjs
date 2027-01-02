@@ -23,8 +23,9 @@ test('saved guide gifts retain click tracking even after a guide changes', () =>
   assert.equal(validEvent({...click, idea_id: 'guide-pick-unknown-gift'}), false);
 });
 
-test('group gift tools count only the action on the matching page, never the entered data', () => {
-  for (const [name, page] of [['experience_filter','/elamyslahjat/'], ['split_result','/yhteislahjalaskuri/']]) {
+test('guide filters and group gift tools count only the action on the matching page, never the entered data', () => {
+  for (const [name, page] of [['kids_filter','/lahja-lapselle/'], ['kids_filter','/lahja-10-vuotiaalle/'],
+    ['kids_filter','/lahja-7-vuotiaalle/'], ['experience_filter','/elamyslahjat/'], ['split_result','/yhteislahjalaskuri/']]) {
     const action = {version:1, name, page, viewport:'compact'};
     assert.ok(validEvent(action));
     for (const extra of [{page:'/'}, {budget:50}, {party:5}, {total:199}, {idea_id:'elamykset-2'}]) {

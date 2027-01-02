@@ -22,7 +22,7 @@
   const sourceGuide = new URLSearchParams(location.search).get('opas');
   const fields = new Set(['idea_id', 'surface', 'placement', 'recipient', 'interest', 'budget', 'budget_mode',
     'type', 'today', 'matched_count', 'shown_count', 'reason']);
-  const events = new Set([...Object.values(studioPages).flat(), 'split_result', 'experience_filter', 'page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+  const events = new Set([...Object.values(studioPages).flat(), 'kids_filter', 'split_result', 'experience_filter', 'page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
     'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
   const cardEvents = new Set(['card_text_copy', 'card_text_open']);
   let finder = {};
@@ -39,6 +39,8 @@
       // Only a fixed action and the layout class travel with studio events.
     } else if (name === 'split_result') {
       if (page !== '/yhteislahjalaskuri/') return;
+    } else if (name === 'kids_filter') {
+      if (!['/lahja-lapselle/','/lahja-7-vuotiaalle/','/lahja-10-vuotiaalle/'].includes(page)) return;
     } else if (name === 'experience_filter') {
       if (page !== '/elamyslahjat/') return;
     } else if (name === 'page_view') {

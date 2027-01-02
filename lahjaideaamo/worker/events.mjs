@@ -11,7 +11,7 @@ const studioPages = {
 const pages = new Set([...Object.keys(studioPages), ...giftPages, voucherPage, choicePage, ...Object.values(eventCardTexts)]);
 const guideSlugs = new Set([...giftPages].filter(page => page !== '/').map(page => page.slice(1, -1)));
 const ideas = new Set(eventIdeaIds);
-const names = new Set([...Object.values(studioPages).flat(), 'split_result', 'experience_filter', 'page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
+const names = new Set([...Object.values(studioPages).flat(), 'kids_filter', 'split_result', 'experience_filter', 'page_view', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open', 'gift_view', 'affiliate_click', 'guide_finder_open', 'finder_results',
   'gift_save', 'gift_remove', 'favorites_share', 'finder_start', 'finder_first_result_view', 'voucher_preview', 'voucher_export', 'card_text_copy', 'card_text_open']);
 const fields = new Set(['version', 'name', 'page', 'source_guide', 'idea_id', 'surface', 'placement',
   'recipient', 'interest', 'budget', 'budget_mode', 'type', 'today', 'matched_count', 'shown_count', 'reason',
@@ -38,6 +38,10 @@ export function validEvent(event) {
       Object.keys(event).some(key => !fields.has(key)) || event.version !== 1 ||
       !names.has(event.name) || !pages.has(event.page)) return false;
   if ('viewport' in event && !['compact', 'wide'].includes(event.viewport)) return false;
+  if (event.name === 'kids_filter') {
+    return ['/lahja-lapselle/','/lahja-7-vuotiaalle/','/lahja-10-vuotiaalle/'].includes(event.page) &&
+      Object.keys(event).every(k => ['version','name','page','viewport'].includes(k));
+  }
   if (event.name === 'experience_filter' || event.name === 'split_result') {
     const path = event.name === 'experience_filter' ? '/elamyslahjat/' : '/yhteislahjalaskuri/';
     return event.page === path && Object.keys(event).every(k => ['version','name','page','viewport'].includes(k));

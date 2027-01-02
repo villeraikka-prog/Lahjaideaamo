@@ -1,3 +1,4 @@
+import {childSelection, childExtras} from './child-picks.mjs';
 import {teenSelection} from './teen-picks.mjs';
 import {favoriteControl, pickFavoriteId} from './guide-favorites.mjs';
 import {existsSync, readFileSync} from 'node:fs';
@@ -296,8 +297,8 @@ function withoutRepeatedCards(html, picks) {
 
 export function applyGuideSelection(html, slug, {cover, picks, controls}) {
   const picker = slug === 'lahja-teinille' ? teenSelection(slug, picks, resolveGuidePick, parsePrice)
-    : Object.hasOwn(hobbies, slug) || slug === 'lahja-alle-20-euroa' ? hobbySelection(slug, picks) : null;
-  html = withoutRepeatedCards(html, picks);
+    : Object.hasOwn(hobbies, slug) || slug === 'lahja-alle-20-euroa' ? hobbySelection(slug, picks) : childSelection(slug, picks, resolveGuidePick, parsePrice);
+  html = withoutRepeatedCards(html, picker?.children ? picker.items : picks);
   const hero = /<header\b[^>]*class="[^"]*\bguide-hero\b[^"]*"[^>]*>([\s\S]*?)<\/header>/;
   const intro = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
   if (!hero.test(html) || !intro || !html.includes('class="guide-content"')) {
@@ -322,6 +323,6 @@ export function applyGuideSelection(html, slug, {cover, picks, controls}) {
       '<section class="guide-selection" aria-labelledby="lahjaehdotukset" data-guide-placement="quick-picks">' +
       (picker?.controls || controls || '<h2 id="lahjaehdotukset">Lahjaehdotukset</h2>') +
       '<div class="guide-selection-grid" data-count="' + picks.length + '">' +
-      (picker?.items || picks).map(pick => renderPick(pick, slug)).join('\n') + '</div></section>';
+      (picker?.items || picks).map(pick => renderPick(pick, slug)).join('\n') + '</div>' + (picker?.children ? childExtras : '') + '</section>';
   });
 }

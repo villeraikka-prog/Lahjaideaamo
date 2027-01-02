@@ -1,0 +1,18 @@
+.guide-selection .kids-picker:not([hidden]) {
+  display:grid; grid-template-columns:1fr 1fr 2fr; gap: .75rem 1rem;
+  padding:1rem; margin:1rem 0; border-radius:18px; background:#edf3ee; color:#202641;
+}
+.kids-picker label { display:grid; gap:.3rem; min-width:0; font-size:.91rem; font-weight:700 }
+.kids-picker select { box-sizing:border-box; width:100%; min-width:0; min-height:46px; border:1px solid #cbd6d1; background-color:white; color:inherit; border-radius:10px; font:inherit; font-size:1rem; font-weight:500; padding:.45rem .5rem }
+.kids-picker div { display:flex; align-items:center; justify-content:space-between; gap:.5rem; grid-column:1/-1; font-size:.9rem }
+.kids-picker button, .guide-selection .kids-more { appearance:none; cursor:pointer; font:inherit; color:#373cb6; background:transparent; border:0; min-height:44px; padding:.4rem; font-weight:700; text-decoration:underline; text-underline-offset:.2em }
+.kids-picker button { flex-shrink:0 }
+.guide-selection .kids-more { display:block; margin:.6rem auto }
+.guide-selection .kids-tip { font-size:1rem; line-height:1.55; margin:1rem 0; padding:1rem 1.2rem; background:#f2f2fc; color:#242743; border-radius:16px }
+.guide-selection .kids-tip a { color:#373cb6; text-underline-offset:.2em; font-weight:650 }
+.guide-selection:has(.kids-picker) .guide-selection-grid, .guide-selection [data-kid] { scroll-margin-top:115px }
+.guide-selection .kids-picker[hidden],.guide-selection .kids-tip[hidden],.guide-selection .kids-more[hidden],.guide-selection [data-kid][hidden],.guide-selection .guide-selection-grid[hidden] {display:none!important}
+@media(max-width:720px) {
+  .guide-selection .kids-picker:not([hidden]) {grid-template-columns:1fr 1fr; gap:.45rem .6rem; padding:.8rem .85rem .35rem}
+  .kids-picker label:nth-of-type(3) {grid-column:1/-1}
+}

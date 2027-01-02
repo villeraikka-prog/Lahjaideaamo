@@ -1,7 +1,7 @@
 [
   {"guide":"lukijalle","anchor":"sakura-densya","price":"69,90 €","seller":"Partyking","title":"Musiikkisalonki kirjahyllyyn","label":"Kokoa itse","image":"/tuote-european-melody.webp","tags":["itse"]},
   {"guide":"lahja-pelaajalle","anchor":"pelihalli","price":"24 € / 2 hlö","seller":"Elämyslahjat","title":"Ilta pelihallissa","label":"Elämys Tampereella","image":"/opas-ikuri-arcade-tampere.webp","tags":["elamys"]},
-  {"guide":"lahja-10-vuotiaalle","pick":"askartelu-glow-kristallit","title":"Kasvata hohtavia kiteitä","label":"Pienelle tutkijalle","tags":["alle-20","itse"]},
+  {"guide":"lahja-10-vuotiaalle","pick":"askartelu-mustekala","title":"Kokoa mustekalarobotti","label":"Pienelle tutkijalle","tags":["alle-20","itse"]},
 
   {"guide":"tupaantuliaislahja","pick":"koti-juustolauta","title":"Juustolauta kaiverruksella","label":"Uuteen kotiin","contain":true,"tags":[]},
   {"guide":"lahja-koiranomistajalle","pick":"lemmikit-koirapakopeli","title":"Pakohuone koiran kanssa","label":"Elämys Turussa","tags":["elamys"]},

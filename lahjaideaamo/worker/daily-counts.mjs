@@ -1,7 +1,7 @@
 // Private Worker binding only. Store counters, never requests, raw events or IDs of visitors.
 const metrics = new Set(['page_view', 'gift_view', 'affiliate_click', 'gift_save', 'gift_remove', 'teen_age', 'teen_results', 'favorite_compare', 'compare_open',
   'finder_start','finder_results','finder_first_result_view','voucher_preview','voucher_export',
-  'experience_filter','split_result','card_text_copy','card_text_open','tool_start','card_png','card_pdf','card_send','text_copy','text_transfer']);
+  'kids_filter','experience_filter','split_result','card_text_copy','card_text_open','tool_start','card_png','card_pdf','card_send','text_copy','text_transfer']);
 const dayMs = 86400000;
 const day = ms => new Date(ms).toISOString().slice(0, 10);
 

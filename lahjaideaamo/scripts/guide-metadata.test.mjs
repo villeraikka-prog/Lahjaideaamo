@@ -80,7 +80,7 @@ test('gift guides render two or three supported recommendations through the shar
     assert.ok(visible.length === 2 || visible.length === 3, slug);
     assert.deepEqual(visible.map(el => el.attribs['data-guide-selection']), selection.picks.map(p => p.key));
     for (const card of cards.filter(el => !visible.includes(el))) {
-      assert.ok(card.attribs['data-cents'] && /class="(?:hobby|teen)-picker"/.test(result), slug);
+      assert.ok(card.attribs['data-cents'] && /class="(?:hobby|teen|kids)-picker"/.test(result), slug);
     }
     for (const card of cards) {
       assert.equal(card.attribs['data-guide-offer'], card.attribs['data-guide-selection'], slug);
@@ -176,5 +176,24 @@ test('legacy guide breadcrumbs still take readers straight to the guide index', 
     const crumbs = blocks(source).find(node => node['@type'] === 'BreadcrumbList').itemListElement;
     assert.deepEqual(links, [origin + '/', origin + '/lahjaoppaat/'], slug);
     assert.deepEqual(crumbs.map(x => x.item), [...links, origin + '/' + slug + '/'], slug);
+  }
+});
+
+test('children’s guides preselect the right ages and keep budgets tied to real products', () => {
+  for (const [slug, age] of [['lahja-lapselle', 0], ['lahja-7-vuotiaalle', 7], ['lahja-10-vuotiaalle', 10]]) {
+    const source = readFileSync(new URL('../' + slug + '/index.html', import.meta.url), 'utf8');
+    const dom = parseDocument(applyGuideSelection(source, slug, guideSelection(slug))).children;
+    const form = getElementsByTagName('form', dom).find(n => n.attribs.class === 'kids-picker');
+    assert.equal(Number(form.attribs['data-age']), age);
+    const cards = getElementsByTagName('article', dom).filter(n => n.attribs['data-kid']);
+    for (const {attribs: d} of cards) {
+      assert.ok(+d['data-cents'] > 0 && +d['data-min-age'] <= +d['data-max-age']);
+      if (age && !('hidden' in d)) assert.ok(+d['data-min-age'] <= age && age <= +d['data-max-age']);
+    }
+    for (let a = 6; a <= 11; a++) {
+      const fits = cards.filter(({attribs: d}) => +d['data-min-age'] <= a && a <= +d['data-max-age']);
+      assert.ok(fits.some(c => +c.attribs['data-cents'] <= 1000 && c.attribs['data-kid'].includes('unsure')));
+      assert.ok(new Set(fits.map(c => c.attribs['data-family'])).size >= 3);
+    }
   }
 });
