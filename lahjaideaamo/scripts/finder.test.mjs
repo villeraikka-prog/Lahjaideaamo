@@ -65,6 +65,18 @@ const sameConcept = new Map([
 ]);
 const conceptOf = idea => idea.giftFamily || (!idea.recipients && sameConcept.get(idea.id)) || idea.id;
 
+test('finder details belong to reviewed offers and distinguish a venue from online delivery', () => {
+  for (const [id, offer] of Object.entries(catalogueOffers)) {
+    if (!offer.finderDetail) continue;
+    assert.equal(ideasById.get(id)?.finderDetail, offer.finderDetail, id);
+    assert.ok(offer.checked && offer.finderDetail.trim() && offer.finderDetail.length <= 48, id);
+  }
+  assert.equal(ideasById.get('koti-5').finderDetail, 'Espoo · Opetus englanniksi');
+  assert.equal(ideasById.get('korut-puusormus').finderDetail, 'Verkkokurssi · Omat välineet');
+  assert.equal(ideasById.get('liikunta-keilarata').finderDetail, 'Kenkävuokra erikseen');
+  assert.equal(ideasById.get('korut-6').finderDetail, undefined, 'Where a product was made is not its venue');
+});
+
 test('legacy price-band searches retain the reviewed ordered candidate lists', () => {
   const rows = [];
   for (const interest of ['yllata', ...Object.keys(themedIdeas)]) for (const budget of budgets) for (const recipient of recipients) {
@@ -611,9 +623,9 @@ test('stage-one gap filling preserves all prior offers and prices the selected s
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !currentGapFillIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 213);
-  // Includes the reviewed Terra Mini image and January copy. IDs, references and prices remain pinned.
+  // Includes reviewed finder details and copy. IDs, references and prices remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '595ddf45fa34c370a931dfc0c251fd374182963c15933796475332bc51dbd175', 'Reviewed historical enrichment records changed');
+    '585b59c195181709eead2886a81ff5456a6fc89fda5e626c9fd0c30ca8a0af6d', 'Reviewed historical enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -674,9 +686,9 @@ test('stage-three gap filling preserves prior offers and prices complete, explic
   const entries = Object.entries(sandbox.additions);
   const earlierAdditions = Object.fromEntries(entries.filter(([id]) => !stageThreeIds.has(id) && !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 217);
-  // Includes the reviewed Terra Mini image and January copy. IDs, references and prices remain pinned.
+  // Includes reviewed finder details and copy. IDs, references and prices remain pinned.
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    '5c4ffa601da0bdfe8f301f9a5ac9955b92128b24cbfbb42c230fe9184476144c', 'Reviewed enrichment records changed');
+    '58ca73b9d2b321bcde8db365bc3bbcb8d471ba7964321f23165b3f001579f4c8', 'Reviewed enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);
@@ -1119,14 +1131,14 @@ test('Placeholder replacements and approved curations preserve untouched offers 
   // Full records, including IDs and URLs, pinned to the approved 2026-12-09 batch metadata.
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(curatedAdditions))).digest('hex'),
     'c0b97a670b803f0d52d0d9eb9f6a2c3a4b3caa055594e169e7100392836d4bae', 'Approved batch-one offers changed');
-  // 1 Jan. Copy edits to musiikki-4 and elamykset-5. Pin full records, including prices and tracking.
+  // Pin the full records including the revised tongue drum description, prices and tracking.
   const batchTwoAdditions = Object.fromEntries([...curationBatchTwoIds].map(id => [id, affiliateAdditions[id]]));
   assert.equal(createHash('sha256').update(JSON.stringify(sortedObjectFields(batchTwoAdditions))).digest('hex'),
-    '7ddbbd9b4cfa46c2ad36e75627c2871726cb74382840d6125ffcb4048672fb60', 'Approved batch-two offers changed');
+    '35e0a6a273b4c21d531629330c2f7cd93ca974e32ea9148fd18435a92fa8e2bc', 'Approved batch-two offers changed');
   const earlierAdditions = Object.fromEntries(Object.entries(affiliateAdditions).filter(([id]) => !replacementIds.has(id)));
   assert.equal(Object.keys(earlierAdditions).length, 228);
   assert.equal(createHash('sha256').update(JSON.stringify(earlierAdditions)).digest('hex'),
-    'fb0888f100f2e3c35be20013f4568c17c96386c96a08465c85fcbe14563eabed', 'Reviewed established enrichment records changed');
+    '54dd784f8524ef96faf8d36686af462055ec6ff00a6ac9458f2e2ccc5324d37b', 'Reviewed established enrichment records changed');
   const prior = loadFinder([offersSource, 'const ideaAffiliateLinks = ' + JSON.stringify(earlierAdditions) + ';', appSource].join('\n'));
   assert.equal(prior.ideasById.size, 419);
   assert.deepEqual(establishedIdeas.map(idea => idea.id), [...prior.ideasById.keys()]);

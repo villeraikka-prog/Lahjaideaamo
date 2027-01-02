@@ -843,6 +843,22 @@ test('Takeads keeps the approved origin referrer on product-image and CTA links 
   for (const link of unrelated) assert.equal(link.attribs.referrerpolicy, undefined);
 });
 
+test('a venue replaces generic service copy without changing the merchant, link or delivery conditions', () => {
+  const page = boot({query: '?budjetti=20&budjettimalli=max#tulokset'});
+  const results = page.get('#idea-results').innerHTML;
+  const bloom = page.idea('puutarha-bloom');
+  const label = '<strong>Helsinki tai Espoo</strong> · Elämyslahjat';
+  assert.ok(results.includes(label));
+  assert.ok(results.indexOf(label) < results.indexOf(bloom.text));
+  assert.match(results, /<strong>Hyvinkää<\/strong> · Elämyslahjat/);
+  assert.ok(results.includes(bloom.link.url.replaceAll('&', '&amp;')));
+  assert.doesNotMatch(results, /delivery-tag/);
+  const sameDay = boot({query: '?aihe=elamykset&budjetti=20&budjettimalli=max&tanaan=1&maara=50'});
+  const cards = sameDay.get('#idea-results').innerHTML;
+  assert.match(cards, /<strong>Hyvinkää<\/strong> · Elämyslahjat<span class="delivery-tag">eLahja sähköpostiin maksun jälkeen<\/span>/);
+  assert.match(cards, /<strong>Helsinki<\/strong> · Elämyslahjat<span class="delivery-tag">Tarkista sähköinen toimitus<\/span>/);
+});
+
 test('a newly linked service displays its current merchant and price while keeping its note internal', () => {
   const affiliateAdditions = {
     'liikunta-boulderointi': {

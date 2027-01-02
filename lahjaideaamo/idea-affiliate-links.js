@@ -258,6 +258,7 @@ const ideaAffiliateLinks = {
     "minAge": 5
   },
   "kirjat-lukuretki": {
+    "finderDetail": "Äänikirjat ja e-kirjat",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-lukuretki&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Faanikirja-1kk-30-tuntia-neljalle-profiilille%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/aanikirja-1kk-30-tuntia-neljalle-profiilille/",
     "price": 12.99,
@@ -308,6 +309,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "elamykset-virtuaalilento": {
+    "finderDetail": "Helsinki · Ikäraja 5 vuotta",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-virtuaalilento&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvirtuaali-elokuva-elaemys%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/virtuaali-elokuva-elaemys/",
     "price": 11.7,
@@ -350,6 +352,7 @@ const ideaAffiliateLinks = {
     "minAge": 5
   },
   "liikunta-pikkugolf": {
+    "finderDetail": "Espoo",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-pikkugolf&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fseikkailupuisto-huippu-minigolf-lapselle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/seikkailupuisto-huippu-minigolf-lapselle/",
     "price": 7.0,
@@ -387,6 +390,7 @@ const ideaAffiliateLinks = {
     "minAge": 5
   },
   "retkeily-katrilli": {
+    "finderDetail": "Lastenlippu",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-katrilli&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fmaisemaristeily-punkaharjulla-harjumaisemissa-lapselle-savonlinna%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/maisemaristeily-punkaharjulla-harjumaisemissa-lapselle-savonlinna/",
     "price": 14.0,
@@ -423,6 +427,7 @@ const ideaAffiliateLinks = {
     "operator": "Blue Lake Cruises"
   },
   "kirjat-nextory": {
+    "finderDetail": "Äänikirjat ja e-kirjat",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/aanikirja-1kk-rajatonta-yhdelle/",
     "productTitle": "Rajattomasti äänikirjasovelluksen luku- ja kuunteluaikaa yhdelle - 1 kk | Online",
     "price": 26.99,
@@ -549,6 +554,7 @@ const ideaAffiliateLinks = {
     "minAge": 8
   },
   "kahvi-paahtimot": {
+    "finderDetail": "Kahvia postitse",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/slurp-kahvielaemys-1kk/",
     "productTitle": "SLURP-kahvielämys 1 kuukausi | Online",
     "price": 28.76,
@@ -672,6 +678,7 @@ const ideaAffiliateLinks = {
     "operator": "WDA Studio"
   },
   "korut-puusormus": {
+    "finderDetail": "Verkkokurssi · Omat välineet",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/puusormuksen-teko-verkkokurssi/",
     "productTitle": "Tee itse puusormus -verkkokurssi | Online",
     "price": 99.0,
@@ -803,6 +810,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "lautapelit-exite": {
+    "finderDetail": "Helsinki",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/elaemys-peli-kahdelle/",
     "productTitle": "Elämyspeli kahdelle | Helsinki",
     "price": 110.0,
@@ -847,6 +855,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "puutarha-maljakko": {
+    "finderDetail": "Helsinki tai Espoo",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lahjakortti-50-kukkakauppaan/",
     "productTitle": "50€ lahjakortti kukkakauppaan | Espoo | Helsinki",
     "price": 50.0,
@@ -931,6 +940,7 @@ const ideaAffiliateLinks = {
     "minAge": 8
   },
   "retkeily-jousi": {
+    "finderDetail": "Marttila",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/melonta-jousiammunta-2lle/",
     "productTitle": "Melonta- ja jousiammuntaretki kahdelle | Marttila",
     "price": 85.0,
@@ -974,6 +984,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "liikunta-jousikisa": {
+    "finderDetail": "Nurmijärvi",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/jousiammunta-ammunta-aktiviteetit/",
     "productTitle": "Robin Hood -päivä ryhmälle | Nurmijärvi",
     "price": 300.0,
@@ -1014,6 +1025,7 @@ const ideaAffiliateLinks = {
     "operator": "Vauhtifarmi"
   },
   "askartelu-kangaspuut": {
+    "finderDetail": "Verkkokurssi · Omat kangaspuut",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/5-viikossa-kangaspuiden-taitajaksi-verkkokurssi/",
     "productTitle": "5 viikossa kangaspuiden taitajaksi | Verkkokurssi",
     "price": 267.0,
@@ -2009,7 +2021,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "askartelu-1": {
-    "textOverride": "Neljä väriä uuteen piirustusprojektiin. POSCA PC-1M -maalitussit ovat pieni lahja kuvittamisesta ja askartelusta pitävälle.",
+    "textOverride": "Piirtääkö hän vihkon reunat täyteen pieniä hahmoja? Anna neljä maalitussia ja pyydä ensimmäinen piirros kortin kääntöpuolelle.",
     "titleOverride": "POSCA PC-1M -maalitussit, 4 väriä",
     "url": "https://go.adt242.com/t/t?a=1875158455&as=2135692721&t=2&tk=1&cupa_sku=3393321&fid=2143&url=https://www.proshop.fi/Kirjoitus-ja-piirustustarvikkeet/POSCA-PC-1M-Paint-Marker-Set-4-eri-vaeriae/3393321",
     "label": "Erikoiskynät: POSCA PC-1M, 4 väriä — Proshop",
@@ -2998,6 +3010,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Suklaakamera kahvipöytään"
   },
   "elamykset-6": {
+    "finderDetail": "Fiskars",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fyhteinen-lasiesine-rakkaudella%2F",
     "label": "Lasinpuhallus kahdelle, yhteinen esine – Fiskars – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -3009,6 +3022,7 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift"
   },
   "askartelu-lisa-6": {
+    "finderDetail": "Fiskars",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fbianco-blu-n-lasinpuhalluskurssi%2F",
     "label": "Lasinpuhalluskokeilu – Fiskars – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -3121,6 +3135,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Oma lemmikki T-paidassa"
   },
   "kauneus-spa": {
+    "finderDetail": "Iisalmi",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flempeae-kylpylaeloma-spa-hotel-runnilla-kahdelle-iisalmi%2F",
     "label": "Kylpyläloma kahdelle – Iisalmi – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -3143,6 +3158,7 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift"
   },
   "kalastus-premium-0": {
+    "finderDetail": "Saimaa",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fjigi-kalastus-saimaa-6h%2F",
     "label": "Kalastuspäivä 1–3 hengelle, 6 h – Saimaa – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -3223,6 +3239,7 @@ const ideaAffiliateLinks = {
     "textOverride": "Kuka huomaa ensimmäisen vihjeen? Kootkaa kolmikko ja ratkokaa arvoituksia vanhassa bunkkerissa Luumäellä."
   },
   "ruoka-7": {
+    "finderDetail": "Helsinki",
     "noteOverride": "Ravintola Caverna, Helsinki. Tarkista juomien hinnat ja varaa pöytä erikseen.",
     "textOverride": "Viettäkää yhteinen illallinen Ravintola Cavernassa Helsingissä. Lahja kattaa iltabuffetin kahdelle.",
     "titleOverride": "Cavernan iltabuffet kahdelle",
@@ -3280,6 +3297,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "yleinen-4-7": {
+    "finderDetail": "Liput erikseen",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Floma%2Floma-2-3-yota%2F",
     "label": "Majoitus festivaaliviikonlopulle – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -3911,6 +3929,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "lemmikit-5": {
+    "finderDetail": "Pääkaupunkiseutu",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkuvamuistoja-valokuvaus%2F",
     "label": "Lemmikkikuvaus, noin 60 min – pääkaupunkiseutu – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -3923,7 +3942,8 @@ const ideaAffiliateLinks = {
     "noteOverride": "Sovi kuvauspaikka etukäteen. Valmiiden paperivedosten sisältymistä ei luvata."
   },
   "koti-5": {
-    "textOverride": "Varatkaa yhteinen keramiikkapaja Espoossa ja tehkää kumpikin oma muki tai maljakko. Opetus on englanniksi. Alle 18-vuotias osallistuu aikuisen kanssa, ja lapsen on oltava vähintään 7-vuotias.",
+    "finderDetail": "Espoo · Opetus englanniksi",
+    "textOverride": "Tehkää toisillenne mukit tai maljakot Espoon keramiikkapajassa. Opetus on englanniksi. Osallistujan pitää olla vähintään 7-vuotias. Alle 18-vuotias tulee aikuisen kanssa.",
     "titleOverride": "Keramiikkapaja kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkeraamikan-maistiaiskurssi-espoo-kahdelle%2F",
     "label": "Keramiikkapaja kahdelle, 2 h – Espoo – Elämyslahjat",
@@ -3944,6 +3964,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Keramiikkapajassa tehty pieni kuppi"
   },
   "elamykset-lisa-5": {
+    "finderDetail": "Helsinki",
     "textOverride": "Kokeilkaa salsaa tunnin yksityisopetuksessa Helsingissä. Sama lahja kattaa 1–4 osallistujaa, joten mukaan voi ottaa pienen porukan.",
     "titleOverride": "Salsan yksityistunti 1–4 hengelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fsalsan-yksityistunti-salsa-academy%2F",
@@ -4016,6 +4037,7 @@ const ideaAffiliateLinks = {
     "textOverride": "SÖLV-pajassa saaja muotoilee sormuksensa vahamallin, jonka kultasepät valavat ja viimeistelevät myöhemmin hopeasormukseksi. Helsingin työpaja on yhdelle, pääosin englanniksi ja vähintään 14-vuotiaille."
   },
   "musiikki-lisa-4": {
+    "finderDetail": "2 × 45 min",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fonline-akateemiset-laulutunti%2F",
     "label": "Laulun aloituspaketti yhdelle: 2 × 45 min – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -4052,6 +4074,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Alle 14-vuotiaat aikuisen valvonnassa. Itsevarmistavilla seinillä painoraja on 25–125 kg."
   },
   "liikunta-boulderointi": {
+    "finderDetail": "Riihimäki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkiipeily-elaemys-boulderointi%2F",
     "label": "Boulderointi 1–4 hengelle vuokrakenkineen – Riihimäki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -4064,6 +4087,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Riihimäen Rocklandsin 1–4 hengen käynti vuokrakenkineen. Varmista salilta aloittelijan perehdytys; erillistä ohjattua tuntia ei luvata."
   },
   "liikunta-5": {
+    "finderDetail": "Helsinki",
     "textOverride": "Jos treenikaveri on puhunut hierontaan menosta jo monta viikkoa, tässä pieni sysäys. Lahjaan kuuluu 50 minuutin urheiluhieronta Helsingissä.",
     "titleOverride": "Urheiluhieronta yhdelle, 50 min",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Furheiluhieronta-50min%2F",
@@ -4078,6 +4102,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Anna saajan varata hänelle sopiva aika. Paketti on yhdelle."
   },
   "liikunta-7": {
+    "finderDetail": "Helsinki tai etänä",
     "textOverride": "60 minuutin tapaaminen personal trainerin kanssa saajan oman harjoittelun tueksi. Tapaaminen järjestetään Helsingissä tai etänä, ja tavoite sovitaan valmentajan kanssa.",
     "titleOverride": "Personal trainer -tapaaminen, 60 min",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fyksittaeinen-personal-trainer-tapaaminen-uusimaa%2F",
@@ -4092,6 +4117,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Sopikaa tapaamisen tavoite ja toteutustapa valmentajan kanssa. Tämä on personal trainer -palvelu; tietyn muun urheilulajin erikoisvalmennusta ei luvata."
   },
   "yleinen-1-5": {
+    "finderDetail": "Sipoo",
     "textOverride": "Viettäkää kahden tunnin saunaretki Sipoonjoen perinnesaunalla Sipoossa. Lahja sisältää kaksi paikkaa savusaunan yleisellä vuorolla.",
     "titleOverride": "Savusaunan yleinen vuoro kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fsipoonjoen-perinnesauna-savusauna-kahdelle%2F",
@@ -4106,6 +4132,7 @@ const ideaAffiliateLinks = {
     "price": 58
   },
   "yleinen-3-5": {
+    "finderDetail": "Rovaniemi",
     "titleOverride": "Ohjattu melontaretki kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkanootti-keski-yo%2F",
     "label": "Ohjattu kanoottiretki kahdelle, noin 3 h – Rovaniemi – Elämyslahjat",
@@ -4120,6 +4147,7 @@ const ideaAffiliateLinks = {
     "textOverride": "Lähtekää kahdestaan ohjatulle kanoottiretkelle Rovaniemelle. Melonnan perusteista alkava retki järjestetään kesä–elokuussa englanniksi osana ryhmää."
   },
   "kauneus-lisa-6": {
+    "finderDetail": "Pääkaupunkiseutu",
     "textOverride": "Sekoittakaa ja pullottakaa omat tuoksut pääkaupunkiseudun parfyyminvalmistuspajassa. Lahja sisältää kaksi osallistujapaikkaa, ja ohjaus on englanniksi.",
     "titleOverride": "Oman tuoksun suunnittelupaja kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fparfyymi-workshop%2F",
@@ -4141,6 +4169,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Tuoksun valmistusta työpajassa"
   },
   "korut-kivihionta": {
+    "finderDetail": "Ylämaa",
     "titleOverride": "Kivihiontapäivä kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fjalokivien-valmistuksen-tarina%2F",
     "label": "Spektroliitin hiontapäivä kahdelle – Ylämaa – Elämyslahjat",
@@ -4155,6 +4184,7 @@ const ideaAffiliateLinks = {
     "textOverride": "Etsikää Ylämaan louhokselta omat spektroliitit ja työstäkää niistä korut oppaan avulla. Kahden hengen kivihiontapäivä järjestetään lumettomana aikana."
   },
   "askartelu-5": {
+    "finderDetail": "Lahti",
     "textOverride": "Tehkää yhdessä keramiikkaa Lahdessa 2–6 hengen ryhmässä. Lahja kattaa kaksi kurssipaikkaa, ja työt noudetaan myöhemmin. Alle 14-vuotias osallistuu huoltajan kanssa.",
     "titleOverride": "Keramiikan käsinrakennuskurssi kahdelle",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkeramiikkakurssi-1-kasinrakennus%2F",
@@ -4169,6 +4199,7 @@ const ideaAffiliateLinks = {
     "noteOverride": "Varaa kaksi paikkaa samalle kurssille. Ryhmässä on 2–6 osallistujaa; tämä ei ole yksityispaja. Alle 14-vuotias osallistuu huoltajan kanssa. Työt valmistuvat myöhemmin noudettaviksi."
   },
   "kahvi-teesalonki": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Ffeeniksin-kakkubrunssi-2lle%2F",
     "label": "Kakkubrunssi ja kahvi tai tee kahdelle – Helsinki – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -4179,7 +4210,7 @@ const ideaAffiliateLinks = {
     "priceScope": "whole-gift",
     "price": 70,
     "noteOverride": "Tarjolla valikoituina tapahtumapäivinä; varmista tuleva päivämäärä ennen ostoa. Vegaanisia ja gluteenittomia vaihtoehtoja on rajoitetusti. Tämä on kakkubuffet, eikä erillistä juhlakakkutilausta luvata.",
-    "textOverride": "Varaa yhteinen hetki kahdelle teen ja kakkujen äärelle. Feeniksin vaihtoehdossa valitaan maisteltavaa kakkubuffetista."
+    "textOverride": "Kun kumpikaan ei osaa päättää, minkä kakun ottaisi, vie ystävä Feeniksin kakkubrunssille. Kahdelle kuuluu kahvi tai tee. Tarkista tapahtumapäivät."
   },
   "kahvi-lisa-4": {
     "url": "https://on.kahvikaveri.fi/t/t?a=1893886429&as=2135692721&t=2&tk=1&cupa_sku=SorsoScaleMini&fid=2378&url=https://www.kahvikaveri.fi/p/sorso-smart-mini-kahvivaaka-musta/",
@@ -4573,7 +4604,7 @@ const ideaAffiliateLinks = {
     "productTitle": "MM Tongue Drum",
     "price": 34.9,
     "titleOverride": "MM Tongue Drum -kielirumpu",
-    "textOverride": "Kahdeksasta sävelestä saa jo oman kappaleen. Kokeile ensin kapuloilla ja sitten sormisoittimilla, miltä sama sävelmä kuulostaa. Mukana on sävelmävihko ja kantopussi.",
+    "textOverride": "Kahdeksalla sävelellä pääsee alkuun ilman nuotinlukutaitoa. Kokeilkaa samaa sävelmää kapuloilla ja sormin. Mukana on sävelmävihko ja kantopussi.",
     "noteOverride": "Rumpu on 16 × 16 × 8 cm ja painaa 520 g. Mukana on kaksi kapulaa, neljä sormiin tulevaa soittopalikkaa, tarrat, sävelmävihko ja kantopussi. Vihkon kieltä, virityksen sävellajia ja valmistajan numeroikäsuositusta ei ole vahvistettu kerätyssä aineistossa. Rajaus teineihin ja aikuisiin on toimituksellinen.",
     "label": "Katso kielirumpu Partykingillä",
     "typesOverride": [
@@ -4864,6 +4895,7 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-30"
   },
   "elamykset-lisa-6": {
+    "finderDetail": "Helsinki · Opastus englanniksi",
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=elamykset-lisa-6&url=https%3A%2F%2Fwww.getyourguide.com%2Fhelsinki-l13%2Fhelsinki-kallio-foodie-walking-tour-with-drinks-t1178484%2F",
     "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
@@ -4893,6 +4925,7 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-30"
   },
   "elamykset-premium-1": {
+    "finderDetail": "Rovaniemi",
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=elamykset-premium-1&url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frunning-with-the-pack-5km-husky-ride-and-a-kennel-tour-t462648%2F",
     "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
@@ -4922,6 +4955,7 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-30"
   },
   "kalastus-7": {
+    "finderDetail": "Rovaniemi · Opastus englanniksi",
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=kalastus-7&url=https%3A%2F%2Fwww.getyourguide.com%2Frovaniemi-l2653%2Frovaniemi-summer-autumn-fishing-tour-in-lapland-bbq-t1494187%2F",
     "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
@@ -4951,6 +4985,7 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-30"
   },
   "liikunta-lisa-7": {
+    "finderDetail": "Nuuksio",
     "url": "https://tatrck.com/h/0Hu30_ch0Utt?model=cpa&s=liikunta-lisa-7&url=https%3A%2F%2Fwww.getyourguide.com%2Ffi-fi%2Fhelsinki-l13%2Fnuuksion-kansallispuisto-nuuksio-opastettu-melontaretki-t967270%2F",
     "label": "Etsi GetYourGuidesta",
     "shop": "GetYourGuide",
@@ -4980,6 +5015,7 @@ const ideaAffiliateLinks = {
     "landingCheckedOn": "2026-12-30"
   },
   "elamykset-1": {
+    "finderDetail": "Helsinki · Lautta erikseen",
     "url": "https://tatrck.com/h/0Hu30_ch0dRl?model=cpa&s=elamykset-1&url=https%3A%2F%2Fwww.klook.com%2Factivity%2F138531-suomenlinna-museum-ticket-in-helsinki%2F",
     "label": "Etsi Klookista",
     "shop": "Klook",
@@ -5047,6 +5083,7 @@ const ideaAffiliateLinks = {
     "imageSource": "https://www.shopping4net.fi/Common/PCCs/Products/Grpx/T4Net/Img-TTU78-1-XX_1-large.jpg"
   },
   "korut-rumpu": {
+    "finderDetail": "Kivet ja hioma-aineet erikseen",
     "url": "https://c.trackmytarget.com/?a=zd3ca3&i=ig5rnu&ref1=korut-rumpu&r=https%3A%2F%2Fhobbyhall.fi%2Ffi%2Fkodin-remontointi%2Ftyokalut%2Fkasityokalut%2Fkivien-kiillotuskone-vevor-kd-c3022-181-kg%3Fid%3D117946259",
     "label": "Katso kivirumpu – Hobby Hall",
     "shop": "Hobby Hall",
@@ -5196,6 +5233,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "korut-lisa-6": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fhopeasormustyoepaja-soelv-helsinki-yhdelle1%2F",
     "label": "Katso SÖLV-hopeasormustyöpaja – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -5224,6 +5262,7 @@ const ideaAffiliateLinks = {
     }
   },
   "kauneus-varit": {
+    "finderDetail": "Uusimaa",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkasvomaalaukset-10-20-lle%2F",
     "label": "Katso kasvomaalaaja juhliin – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -5270,6 +5309,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "elamykset-2": {
+    "finderDetail": "Hyvinkää",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fhohtominigolf-hyvinkaa%2F",
     "label": "Katso hohtominigolf kahdelle – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -5282,7 +5322,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Hyvinkään hohtominigolf-tuotteen kuva valaistuista minigolfväylistä",
     "imageCaption": "Palvelun kuva",
     "titleOverride": "Hohtominigolfkierros kahdelle",
-    "textOverride": "Haasta kaveri Hyvinkään hohtominigolfiin. Kahden hengen lahjaan kuuluu 15 valaistua väylää ja pelivälineet.",
+    "textOverride": "Kumpi selviää 15 hohtavasta väylästä vähemmillä lyönneillä? Hintaan kuuluvat kierros ja välineet kahdelle.",
     "noteOverride": "Yksi kierros kahdelle, noin tunti. Rata ei ole esteetön. Mahdollinen uusintakierros sovitaan erikseen.",
     "participants": 2,
     "network": "Adtraction",
@@ -5296,6 +5336,7 @@ const ideaAffiliateLinks = {
     }
   },
   "elamykset-3": {
+    "finderDetail": "Naantali",
     "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-3&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop%2Fcategory%2Fravintolapalvelut",
     "label": "Valitse brunssilahjakortti – Naantalin Kylpylä",
     "shop": "Naantalin Kylpylä",
@@ -5308,7 +5349,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Naantalin Kylpylän brunssilahjakortin esittelykuva ravintolasta",
     "imageCaption": "Palvelun kuva",
     "titleOverride": "Sunnuntaibrunssi kahdelle",
-    "textOverride": "Anna yhteinen sunnuntaibrunssi Naantalin Kylpylän Le Soleil -ravintolassa. Lahjakortti sisältää brunssin kahdelle.",
+    "textOverride": "Kutsu ystävä sunnuntaibrunssille Naantalin Kylpylän Le Soleil -ravintolaan. Kortti kattaa brunssin kahdelle.",
     "noteOverride": "Valitse lahjakorttikaupasta Sunnuntaibrunssi kahdelle hengelle. Lahjakortti on voimassa 12 kuukautta, aattoja ja juhlapyhiä lukuun ottamatta.",
     "participants": 2,
     "landingScope": "gift-shop-selection",
@@ -5343,6 +5384,7 @@ const ideaAffiliateLinks = {
     "modeOverride": null
   },
   "musiikki-lisa-6": {
+    "finderDetail": "Espoo",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fsynttari-karaoke-paketti%2F",
     "label": "Katso Jiffelin studioelämys – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -5355,7 +5397,7 @@ const ideaAffiliateLinks = {
     "imageAlt": "Jiffelin studioelämyksen esittelykuva mikrofonista ja äänityslaitteista",
     "imageCaption": "Palvelun kuva",
     "titleOverride": "Oma lauluesitys äänitysstudiossa",
-    "textOverride": "Laula oma versiosi suosikkikappaleesta Jiffelin studiossa Espoossa. Ammattilainen ohjaa äänitystä, miksaa ja masteroi esityksen; valmiin kappaleen saa tiedostona tai CD:llä.",
+    "textOverride": "Minkä kappaleen hän laulaa aina autossa? Jiffelin studiossa Espoossa hän saa äänittää oman versionsa. Ammattilainen ohjaa, miksaa ja masteroi. Kappaleen saa tiedostona tai CD:llä.",
     "noteOverride": "400 € sisältää neljän tunnin session yhdelle laulajalle. Tausta saadaan studiosta tai toimitetaan etukäteen; mukana voi olla kannustusjoukkoja.",
     "participants": 1,
     "network": "Adtraction",
@@ -5446,6 +5488,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "9.12.2026"
   },
   "kahvi-lisa-7": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fbaristan-taidot-helsinki-kahdelle%2F",
     "label": "Katso baristakurssi kahdelle – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -6503,6 +6546,7 @@ const ideaAffiliateLinks = {
     "availability": "in_stock"
   },
   "puutarha-lisa-4": {
+    "finderDetail": "Linnunruoka erikseen",
     "matchType": "exact",
     "priceScope": "whole-gift",
     "replacesPlaceholder": true,
@@ -6793,7 +6837,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Suzuki Harpmaster -huuliharppu C-vireessä",
     "price": 28.87,
     "titleOverride": "Suzuki Harpmaster -huuliharppu C-vireessä",
-    "textOverride": "Kymmenreikäinen huuliharppu ensimmäisten melodioiden tai tuttujen blueskuvioiden harjoitteluun. Mukana tulee säilytyskotelo.",
+    "textOverride": "Ensimmäinen riffi mahtuu takataskuun. Kymmenreikäisellä huuliharpulla voi tapailla tuttuja säveliä tai kokeilla bluesia. Mukana on kotelo.",
     "noteOverride": "C-vireinen diatoninen malli. Tilattavissa tukkurilta; kaupan toimitusarvio on 8–12 arkipäivää.",
     "typesOverride": [
       "esine"
@@ -6835,7 +6879,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Ukulele koottavaksi omin käsin",
     "price": 39.9,
     "titleOverride": "Ukulele koottavaksi omin käsin",
-    "textOverride": "Rakennussarjasta syntyy oma ukulele. Puupinnan voi jättää sellaiseksi tai koristella saajan maun mukaan.",
+    "textOverride": "Soittajalle, joka viihtyy myös verstaalla. Kootkaa ukulele yhdessä ja koristelkaa se vaikka oman bändin logolla. Maalit hankitaan erikseen.",
     "noteOverride": "Pakkaus sisältää soittimen puuosat ja kielet. Soitin kootaan itse; mahdolliset koristelumaalit hankitaan erikseen.",
     "typesOverride": [
       "esine"
@@ -7609,7 +7653,7 @@ const ideaAffiliateLinks = {
     "productTitle": "Ruskea kashmirpipo viileisiin päiviin",
     "price": 49.99,
     "titleOverride": "Ruskea kashmirpipo viileisiin päiviin",
-    "textOverride": "Lindexin neulottu pipo on kokonaan kashmiria. Rauhallinen ruskea sävy on helppo yhdistää saajan talvitakkiin ja huiviin.",
+    "textOverride": "Hänelle, joka kulkee koko talven samassa lempipipossa. Lindexin ruskea pipo on kokonaan kashmiria.",
     "noteOverride": "Aikuisten asuste, mitat noin 20 × 23 cm. Tarkista saajan värimieltymys ja noudata materiaalin hoito-ohjetta.",
     "typesOverride": [
       "esine"
@@ -8557,6 +8601,7 @@ const ideaAffiliateLinks = {
     "availability": "selected_variants_in_stock"
   },
   "elamykset-4": {
+    "finderDetail": "Vantaa · Vähintään 135 cm",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkarting-ajo-aikuinen%2F",
     "label": "Katso lahjakortti – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -8601,6 +8646,7 @@ const ideaAffiliateLinks = {
     "availability": "bookable_gift_voucher"
   },
   "elamykset-lisa-0": {
+    "finderDetail": "Lohja",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaasylippu-tytyriin-lohja%2F",
     "label": "Katso lahjakortti – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -8691,6 +8737,7 @@ const ideaAffiliateLinks = {
     "availability": "purchasable_gift_voucher"
   },
   "elamykset-lisa-2": {
+    "finderDetail": "Naantali",
     "url": "https://dot.naantalispa.fi/t/t?a=1542329288&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-lisa-2&url=https%3A%2F%2Flahjakortti.naantalispa.fi%2Fshop%2Fcategory%2Fdayspa",
     "label": "Katso lahjakortti – Naantalin Kylpylä",
     "shop": "Naantalin Kylpylä",
@@ -8737,6 +8784,7 @@ const ideaAffiliateLinks = {
     "availability": "purchasable_gift_voucher"
   },
   "elamykset-lisa-4": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvirtuaali-elokuva-elaemys-perheelle%2F",
     "label": "Katso lahjakortti – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -8780,6 +8828,7 @@ const ideaAffiliateLinks = {
     "availability": "bookable_gift_voucher"
   },
   "elamykset-lisa-7": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Ffamily-kids-escape%2F",
     "label": "Katso lahjakortti – Elämyslahjat",
     "shop": "Elämyslahjat",
@@ -9413,7 +9462,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "29.12.2026",
     "sourceUrl": "https://www.kahvikaveri.fi/p/elektroninen-kahvikaverin-lahjakortti-20-e/",
     "titleOverride": "KahviKaverin sähköinen lahjakortti, 20 €",
-    "textOverride": "Anna kahvin ystävälle mahdollisuus valita uusi paahto tai omaan keittimeen sopiva jauhatus. Valitse 20 euron sähköinen lahjakortti. Tarkista toimitusaika tilatessa.",
+    "textOverride": "Kutsu ystävä sunnuntaikahville. Hän saa valita kortilla mieleisensä pavut tai keittimeen sopivan jauhatuksen, sinä tuot pullat. Tarkista toimitusaika tilatessa.",
     "noteOverride": "Valitse sähköinen 20 euron lahjakortti.",
     "price": 20,
     "typesOverride": [
@@ -9480,6 +9529,7 @@ const ideaAffiliateLinks = {
     }
   },
   "elamykset-lastenlauantai": {
+    "finderDetail": "Helsinki",
     "addToFinder": true,
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=elamykset-lastenlauantai&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flasten-lauantai-teatteresitys%2F",
     "label": "Katso lasten teatterilippu — Elämyslahjat",
@@ -9514,6 +9564,7 @@ const ideaAffiliateLinks = {
     }
   },
   "askartelu-paintparty": {
+    "finderDetail": "Useita paikkakuntia",
     "addToFinder": true,
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-paintparty&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaint-party-teerenpeli%2F",
     "label": "Katso maalausilta — Elämyslahjat",
@@ -9524,7 +9575,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "29.12.2026",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paint-party-teerenpeli/",
     "titleOverride": "Ohjattu Paint&Party-maalausilta yhdelle",
-    "textOverride": "Kahden tunnin maalausillassa syntyy oma taulu ohjaajan tuella. Yhden hengen lippu kattaa maalaustarvikkeet. Valitse saajalle sopiva paikkakunta ja tapahtumapäivä.",
+    "textOverride": "Milloin hän viimeksi maalasi ihan huvikseen? Kahden tunnin ohjattu ilta yhdelle sisältää maalaustarvikkeet. Tarkista paikkakunta ja päivä.",
     "noteOverride": "Sähköinen lahjakortti. Hinta on normaalihinta. Tarkista tapahtumapäivät palveluntarjoajalta.",
     "price": 49.99,
     "typesOverride": [
@@ -10190,6 +10241,7 @@ const ideaAffiliateLinks = {
     }
   },
   "korut-liekki": {
+    "finderDetail": "Varmista osoite",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=korut-liekki&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flasihelmikurssi-pori-yhdelle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lasihelmikurssi-pori-yhdelle/",
     "price": 65.0,
@@ -10225,6 +10277,7 @@ const ideaAffiliateLinks = {
     "giftFamily": "jewelry-workshop"
   },
   "korut-liekkipari": {
+    "finderDetail": "Varmista osoite",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=korut-liekkipari&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flasihelmikurssi-pori-kahdelle-copy%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lasihelmikurssi-pori-kahdelle-copy/",
     "price": 130.0,
@@ -10262,6 +10315,7 @@ const ideaAffiliateLinks = {
     "operator": "Liekki Studio"
   },
   "korut-korukolmikko": {
+    "finderDetail": "Lappeenranta",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=korut-korukolmikko&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkorutyopaja-uniikkikustom%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/korutyopaja-uniikkikustom/",
     "price": 105,
@@ -10300,6 +10354,7 @@ const ideaAffiliateLinks = {
     "operator": "Uniikki Kustom"
   },
   "koti-savipari": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=koti-savipari&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkeramiikkakurssi-lapsi-ja-aikuinen-clayhem-helsinki%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/keramiikkakurssi-lapsi-ja-aikuinen-clayhem-helsinki/",
     "price": 117.0,
@@ -10340,6 +10395,7 @@ const ideaAffiliateLinks = {
     "operator": "Clayhem"
   },
   "kahvi-sarvikota": {
+    "finderDetail": "Mäntsälä",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-sarvikota&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fsuurkanoottiretki-elamyksen-taika%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/suurkanoottiretki-elamyksen-taika/",
     "price": 550.0,
@@ -10376,6 +10432,7 @@ const ideaAffiliateLinks = {
     "operator": "Elämyksen taika"
   },
   "ruoka-runnihovi": {
+    "finderDetail": "Iisalmi",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-runnihovi&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Frunnin-mysteeri-illallinen%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/runnin-mysteeri-illallinen/",
     "price": 356,
@@ -10411,6 +10468,7 @@ const ideaAffiliateLinks = {
     "giftFamily": "history-dinner"
   },
   "vaatteet-tekstiilimaalaus": {
+    "finderDetail": "Tampere",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=vaatteet-tekstiilimaalaus&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Ftekstiilimaalauskurssi-olkkari%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/tekstiilimaalauskurssi-olkkari/",
     "price": 450.0,
@@ -10447,6 +10505,7 @@ const ideaAffiliateLinks = {
     "minAge": 11
   },
   "lemmikit-landella": {
+    "finderDetail": "Kälviä",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-landella&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fmajoitus-elainten-ymparoimana-3lle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/majoitus-elainten-ymparoimana-3lle/",
     "price": 399.0,
@@ -10484,6 +10543,7 @@ const ideaAffiliateLinks = {
     "operator": "Erican eläimet"
   },
   "lemmikit-issikat": {
+    "finderDetail": "Pertunmaa",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-issikat&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fyksityinen-ratsastus-era-erika-3h-2lle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/yksityinen-ratsastus-era-erika-3h-2lle/",
     "price": 190.0,
@@ -10521,6 +10581,7 @@ const ideaAffiliateLinks = {
     "operator": "Erä-Erika"
   },
   "lemmikit-tallikaverit": {
+    "finderDetail": "Kylmälä",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-tallikaverit&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fponien-hoito-ja-kasittely%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/ponien-hoito-ja-kasittely/",
     "price": 198,
@@ -10557,6 +10618,7 @@ const ideaAffiliateLinks = {
     "operator": "Palmun Ratsutalli"
   },
   "kirjat-satukausi": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-satukausi&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fliput-nukketeatteri-sampoon%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/liput-nukketeatteri-sampoon/",
     "price": 105,
@@ -10592,6 +10654,7 @@ const ideaAffiliateLinks = {
     "giftFamily": "story-theatre"
   },
   "kirjat-omatarina": {
+    "finderDetail": "Etänä",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kirjat-omatarina&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkirjoittamisen-voima-ohjattu-kirjoitushetki-120-1%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/kirjoittamisen-voima-ohjattu-kirjoitushetki-120-1/",
     "price": 76.5,
@@ -10670,6 +10733,7 @@ const ideaAffiliateLinks = {
     "operator": "Sael Studios"
   },
   "lemmikit-alpakat": {
+    "finderDetail": "Pori",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-alpakat&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Falpakka-yyteri-arki%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/alpakka-yyteri-arki/",
     "price": 190.0,
@@ -10711,6 +10775,7 @@ const ideaAffiliateLinks = {
     "operator": "Wuthering Heights"
   },
   "kahvi-luoto": {
+    "finderDetail": "Savonlinna",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-luoto&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaivakahvit-luodolla%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paivakahvit-luodolla/",
     "price": 78.0,
@@ -10753,6 +10818,7 @@ const ideaAffiliateLinks = {
     "operator": "Luonnon kutsu"
   },
   "kahvi-retkikunta": {
+    "finderDetail": "Savonlinna",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=kahvi-retkikunta&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaivakahvit-luodolla-ryhmalle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paivakahvit-luodolla-ryhmalle/",
     "price": 315.0,
@@ -10795,6 +10861,7 @@ const ideaAffiliateLinks = {
     "operator": "Luonnon kutsu"
   },
   "korut-korupaja-duo": {
+    "finderDetail": "Lappeenranta",
     "addToFinder": true,
     "typesOverride": [
       "elamys",
@@ -10831,6 +10898,7 @@ const ideaAffiliateLinks = {
     "giftFamily": "jewelry-workshop"
   },
   "lemmikit-koirakoulu": {
+    "finderDetail": "Verkkokurssi",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=lemmikit-koirakoulu&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fkoirakoulun-verkkokurssien-lahjakortti%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/koirakoulun-verkkokurssien-lahjakortti/",
     "price": 49.9,
@@ -10996,6 +11064,7 @@ const ideaAffiliateLinks = {
     "operator": "LakelandGTE"
   },
   "askartelu-akryylikaato": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=askartelu-akryylikaato&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fakryylikaato-lapsen-kanssa-helsinki%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/akryylikaato-lapsen-kanssa-helsinki/",
     "price": 66.0,
@@ -11084,6 +11153,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "retkeily-luontopako": {
+    "finderDetail": "Pääkaupunkiseutu",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-luontopako&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fluontopakopeli-2-8-lle-helsinki-espoo-vantaa-nature%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/luontopakopeli-2-8-lle-helsinki-espoo-vantaa-nature/",
     "price": 300.0,
@@ -11129,6 +11199,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "pelaaminen-kaivos": {
+    "finderDetail": "Lohja",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=pelaaminen-kaivos&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpaasylippu-ja-pakopeli-tytyriin-4lle-lohja%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/paasylippu-ja-pakopeli-tytyriin-4lle-lohja/",
     "price": 200.0,
@@ -11254,6 +11325,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "puutarha-tonttu": {
+    "finderDetail": "Helsinki",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-tonttu&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpuutarhatonttukurssi%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/puutarhatonttukurssi/",
     "price": 149.0,
@@ -11299,6 +11371,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "puutarha-bloom": {
+    "finderDetail": "Helsinki tai Espoo",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=puutarha-bloom&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Flahjakortti-20-kukkakauppaan%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/lahjakortti-20-kukkakauppaan/",
     "price": 20.0,
@@ -11324,7 +11397,7 @@ const ideaAffiliateLinks = {
     "checkedOn": "20.12.2026",
     "priceScope": "whole-gift",
     "titleOverride": "Kukkakauppatreffit ja 20 € kukkiin",
-    "textOverride": "Lähtekää yhdessä Bloomiin Helsinkiin tai Espooseen. Saaja valitsee kukat, sinä kannat kimpun kotiin. Lahjakortti käy Bloomin myymälöissä.",
+    "textOverride": "Kutsu ystävä kukkakauppaan. Anna hänen valita kimppuun lempikukkansa ja vie hänet sen jälkeen vaikka kahville. Lahjakortti käy Bloomin myymälöissä.",
     "noteOverride": "20€ lahjakortti kukkakauppaan | Espoo | Helsinki.",
     "image": "/tuote-puutarha-bloom.webp",
     "imageAlt": "Vaaleanpunaisia kukkia valkoisessa maljakossa.",
@@ -11338,6 +11411,7 @@ const ideaAffiliateLinks = {
     "giftFamily": "florist-credit"
   },
   "ruoka-villiyrtit": {
+    "finderDetail": "Pääkaupunkiseutu",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=ruoka-villiyrtit&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fvilliyrttiretki-ryhmalle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/villiyrttiretki-ryhmalle/",
     "price": 500.0,
@@ -11652,6 +11726,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "liikunta-lastenmaa": {
+    "finderDetail": "Lappeenranta",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-lastenmaa&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fatrenaalin-seikkailupuisto-lastenmaa%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/atrenaalin-seikkailupuisto-lastenmaa/",
     "price": 14.0,
@@ -11733,6 +11808,7 @@ const ideaAffiliateLinks = {
     "minAge": 13
   },
   "liikunta-verkot": {
+    "finderDetail": "Espoo",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=liikunta-verkot&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fseikkailupuisto-huippu-verkkoseikkailu-kahdelle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/seikkailupuisto-huippu-verkkoseikkailu-kahdelle/",
     "price": 30.0,
@@ -11777,6 +11853,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "retkeily-atreenalin": {
+    "finderDetail": "Lappeenranta",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-atreenalin&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fatrenaalin-seikkailupuisto-aikuinen%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/atrenaalin-seikkailupuisto-aikuinen/",
     "price": 29.0,
@@ -11855,6 +11932,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "retkeily-veijari": {
+    "finderDetail": "Kolkanlahti",
     "url": "https://id.elamyslahjat.fi/t/t?a=2048058240&as=2135692721&t=2&tk=1&epi=lahjavalitsin&epi2=retkeily-veijari&url=https%3A%2F%2Fwww.elamyslahjat.fi%2Flahjat%2Fpuuhapuisto-veijari-perheelle%2F",
     "sourceUrl": "https://www.elamyslahjat.fi/lahjat/puuhapuisto-veijari-perheelle/",
     "price": 85.0,
@@ -11929,6 +12007,7 @@ const ideaAffiliateLinks = {
     ]
   },
   "lemmikit-taitoa-tassuihin": {
+    "finderDetail": "Verkkokurssi",
     "addToFinder": true,
     "typesOverride": [
       "kortti",
@@ -12009,6 +12088,7 @@ const ideaAffiliateLinks = {
     }
   },
   "puutarha-kukkaseppele": {
+    "finderDetail": "Lappeenranta",
     "addToFinder": true,
     "typesOverride": [
       "elamys",
@@ -12053,6 +12133,7 @@ const ideaAffiliateLinks = {
     "minAge": 8
   },
   "retkeily-nuuksio": {
+    "finderDetail": "Lähtö Helsingistä",
     "addToFinder": true,
     "typesOverride": [
       "elamys",
@@ -12090,6 +12171,7 @@ const ideaAffiliateLinks = {
     }
   },
   "retkeily-karhukoju": {
+    "finderDetail": "Suomussalmi",
     "addToFinder": true,
     "typesOverride": [
       "elamys",
@@ -12127,6 +12209,7 @@ const ideaAffiliateLinks = {
     }
   },
   "retkeily-hiiden-aarre": {
+    "finderDetail": "Orivesi",
     "addToFinder": true,
     "typesOverride": [
       "elamys",
@@ -12238,6 +12321,7 @@ const ideaAffiliateLinks = {
     }
   },
   "kirjat-kirjoitushetki": {
+    "finderDetail": "Etänä",
     "addToFinder": true,
     "typesOverride": [
       "elamys",
@@ -14680,6 +14764,7 @@ Object.assign(ideaAffiliateLinks, {
     ]
   },
   "liikunta-viikinpadel": {
+    "finderDetail": "Välineet erikseen",
     "addToFinder": true,
     "network": "Adtraction",
     "shop": "Offerilla",
@@ -15603,6 +15688,7 @@ Object.assign(ideaAffiliateLinks, {
     ]
   },
   "liikunta-keilarata": {
+    "finderDetail": "Kenkävuokra erikseen",
     "addToFinder": true,
     "network": "Adtraction",
     "shop": "Offerilla",

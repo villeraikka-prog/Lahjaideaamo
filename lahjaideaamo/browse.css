@@ -230,7 +230,8 @@ body.home-page .home-gift-shelf {
 .home-page :is(#idea-results,#favorites-list) .card-media.editorial-scene img {object-fit:cover; padding:0}
 .home-page #idea-results .result-copy h3 {letter-spacing:-.025em; line-height:1.24; overflow-wrap:anywhere}
 .home-page #idea-results .result-copy .card-price {color:#3543bd; font-weight:750; line-height:1.3}
-.home-page #idea-results .result-copy .result-label {color:#50566b; line-height:1.45; margin-top:3px}
+.home-page #idea-results .result-copy .result-label {color:#50566b; line-height:1.45; margin-top:3px; max-width:100%; overflow-wrap:anywhere}
+.home-page #idea-results .result-label strong {font-weight:700; color:#20483a}
 .home-page #idea-results .result-story p {line-height:1.5}
 @media (max-width:600px) {
  .home-page #idea-results .result-copy h3 {font-size:17px}

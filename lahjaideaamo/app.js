@@ -41,7 +41,7 @@
       ['Chiliöljy tai erikoismauste', 'Rapearakenteinen chiliöljy sopii nuudeleille. Savustettu paprika tuo vaihtelua uuniperunoihin.', ["syotava"], 'Tulisuuden lisäksi ainesosilla on väliä. Chiliöljyssä voi olla seesamia tai pähkinää.'],
       ['Lähituottajan herkkukassi', 'Poimi samalta torilta jotain suolaista, makeaa ja yksi uusi maku.', ["syotava"], 'Kylmät tuotteet kannattaa antaa suoraan jääkaappiin.'],
       ['Keittokirja ja mauste ensimmäiseen reseptiin', 'Etsi saajan lempikeittiöstä kirja ja sujauta mukaan esimerkiksi sumakkipussi tai purkki misoa.', ["esine"], 'Ruokavalio ratkaisee, montako reseptiä kirjasta päätyy kokeiluun.'],
-      ['Kokkausilta kotona', 'Suunnittele ruoka, käy kaupassa ja tee yhdessä vaikka tuorepastaa. Hoida illan päätteeksi tiskit.', ["elamys"], 'Kysy ruokavalio ennen kauppareissua.'],
+      ['Kokkausilta kotona', 'Kutsu ystävä tekemään tuorepastaa. Hanki ainekset etukäteen ja lupaa hoitaa tiskit. Se viimeinen kohta kannattaa kirjoittaa korttiinkin.', ["elamys"], 'Kysy ruokavalio ennen kauppareissua.'],
       ['Maisteluilta', 'Suklaata, juustoa vai kahvia? Valitse maistelu, jossa pääsee vertaamaan saman herkun eri laatuja. Tarkista, onko hinta yhdelle vai kahdelle.', ["elamys"], 'Vertaa, maksetaanko hinta yhdestä osallistujasta vai kahdesta.'],
       ['Illallinen ravintolassa', 'Valitse ravintola, jonka ruokalistasta saaja on jo puhunut. Lahjakortilla päivän voi sopia myöhemmin.', ["elamys"], 'Selvitä, kattaako summa ruoan lisäksi juomat tai mahdollisen maistelumenun.']
     ]},
@@ -164,7 +164,7 @@
       ['Koirametsä tai käynti kissakahvilassa', 'Varaa metsävuoro koiralle, joka nauttii vapaana juoksemisesta, tai vie kissafani kahville.', ["elamys"], 'Kissakahvilaan ei yleensä viedä omaa lemmikkiä. Katso paikan säännöt.'],
       ['Muki tai avaimenperä lemmikin kuvalla', 'Jos saaja näyttää mielellään kuvia lemmikistään, poimi hänen suosikkiotoksensa. Lähikuva, jossa silmät erottuvat, toimii myös pienessä avaimenperässä.', ["esine"], 'Pienessä tuotteessa kaukaa otettu kuva jää helposti epäselväksi.'],
       ['Talutin tai aktivointilelu', 'Taluttimen pitää istua omistajan käteen. Aktivointilelu valitaan eläimen koon ja leikkitavan mukaan.', ["esine"], 'Kysy omistajalta, minkälaisia välineitä he käyttävät jo.'],
-      ['Kuvaushetki lemmikille', 'Tutussa puistossa tai kotona eläin voi olla kuvaajan kanssa rennompi.', ["elamys"], 'Pitäkää taukoja ja antakaa omistajan päättää, milloin kuvaus lopetetaan.'],
+      ['Kuvaushetki lemmikille', 'Missä lemmikki unohtaa kameran? Ehdota kuvaajalle tuttua puistoa tai kotisohvaa ja varaa lempilelu mukaan.', ["elamys"], 'Pitäkää taukoja ja antakaa omistajan päättää, milloin kuvaus lopetetaan.'],
       ['Peti tai ulkoiluvaruste lemmikille', 'Tarkkaile, nukkuuko eläin kerällä vai pitkällään. Se auttaa pedin valinnassa.', ["esine"], 'Valjaat on syytä sovittaa ja mitata eläimen päällä.'],
       ['Yö Naantalissa lemmikin kanssa', 'Anna ystävälle ja hänen lemmikilleen yhteinen yö Naantalin Kylpylässä. Kysy lemmikkihuonetta jo varatessa. Lahjakortilla maksettaessa lemmikkimaksu veloitetaan erikseen.', ["elamys"], 'Kysy huoneen lemmikkiehdoista ennen varausta.']
     ]},
@@ -175,7 +175,7 @@
       ['Sunnuntaibrunssi kahdelle', 'Anna sunnuntaiaamu, jolloin kumpikaan ei keitä kahvia. Valitse paikka, jonka aamiaiselle hän on halunnut mennä.', ["elamys"], 'Katso kahden brunssin hinta ennen kuin lupaat tarjota molemmat.'],
       ['Tuorepastakurssi', 'Pastasta innostuneelle yksi ilta taikinan ja kaulimen ääressä. Pyydä jälkikäteen kutsu ensimmäiselle koti-illalliselle.', ["elamys"], 'Katso, kuuluvatko raaka-aineet kurssimaksuun.'],
       ['Ilta teatterissa', 'Tutki lähiteatterin ohjelmaa ja poimi näytelmä saajan maun mukaan.', ["elamys"], 'Varmista päivä ja paluukyyti ennen ostamista.'],
-      ['Lasinpuhalluskokeilu kahdelle', 'Sopikaa, millaisen esineen haluaisitte tehdä ja mitä pajalla saa kokeilla itse.', ["elamys"], 'Tarkista paikkojen määrä, ikäraja ja valmiiden töiden nouto.'],
+      ['Lasinpuhalluskokeilu kahdelle', 'Minkä värisen lasiesineen tekisitte yhdessä? Lahjaan kuuluu yksi yhteinen työ. Sopikaa pajan kanssa, milloin sen voi noutaa.', ["elamys"], 'Tarkista paikkojen määrä, ikäraja ja valmiiden töiden nouto.'],
       ['Hotelliyö omassa kaupungissa', 'Yhdenkin yön voi käyttää niin, että kävelette illalliselle ja nukutte aamulla pitkään.', ["elamys"], 'Kysy sopiva yö ja tarkista, kuuluuko aamiainen hintaan.']
     ]},
     kalastus: {audience:'kalastajalle', items:[
@@ -253,7 +253,7 @@
   ];
   const comparedCatalog = {
     liikunta: {
-      boulderointi: [4, ['Boulderointikokeilu kahdelle', 'Anna kutsu matalille kiipeilyseinille. Aloittakaa helpoimmista reiteistä ja poimikaa lopuksi yksi, jota kokeilette vielä yhdessä.', ["elamys"], 'Kalasataman kahden aikuisen sisäänpääsymaksu 36 €. Vuokrakengät valitaan erikseen. Katso oman salin hinnasto ja perehdytys.', 'Kutsu tänään', undefined, [36, 36]]]
+      boulderointi: [4, ['Boulderointikokeilu kahdelle', 'Kumpi keksii reitin ylös ensin? Kokeilkaa matalaa kiipeilyseinää ilman köysiä. Vuokrakengät kuuluvat hintaan.', ["elamys"], 'Kalasataman kahden aikuisen sisäänpääsymaksu 36 €. Vuokrakengät valitaan erikseen. Katso oman salin hinnasto ja perehdytys.', 'Kutsu tänään', undefined, [36, 36]]]
     },
     elamykset: {
       filmikuvausretki: [4, ["Filmikuvausretki Kodak FunSaverilla", "Anna 27 ruudun kertakäyttökamera ja kolme tehtävää. Etsikää kotikulmilta hauskin kyltti, hienoin varjo ja paikka, jota kumpikaan ei ole ennen huomannut.", ["esine", "elamys"], "Hinta koskee kameraa. Filmin kehitys ja skannaus hankitaan erikseen.", undefined, {
@@ -353,7 +353,7 @@
     },
     kauneus: {
       'naamio': [3, ["Biodancen neljän kasvonaamion pakkaus", "Sopii aikuiselle, joka käyttää jo kangasnaamioita ja haluaa kokeilla Biodancen hydrogeelinaamiota.", ["esine"], "Tarkista ainesosat, jos saajan iho reagoi hajusteisiin tai kosmetiikkaan.", null, {"label": "Katso Naturellelta", "url": "https://c.trackmytarget.com/?a=mribw2&i=ig5rnu&ref1=fi-biodance&r=https%3A%2F%2Fnaturelle.fi%2Fproducts%2Fbiodance-bio-collagen-real-deep-mask-4-pack", "sponsored": true}, undefined, {price: 19.90, checked: '3.12.2026'}]],
-      'spa': [8, ["Kylpyläyö ja aikaa altailla","Valitse kylpylä sen mukaan, toivooko saaja vesiliukumäkiä vai rauhallista uintia. Anna lahjaksi koko retki yöpymisineen.",["elamys"],"Tarkista altaiden käyttöajat ja mitä huonehintaan sisältyy.","Kutsu tänään"]],
+      'spa': [8, ["Kylpyläyö ja aikaa altailla","Varatkaa yö kahdelle Runnin kylpylässä ja jättäkää ilta vapaaksi. Tarkista altaiden aukioloajat ja mitä huonehintaan kuuluu.",["elamys"],"Tarkista altaiden käyttöajat ja mitä huonehintaan sisältyy.","Kutsu tänään"]],
       'kampaus': [8, ["Juhlakampaukset omalle porukalle","Varaa juhlapäivän aamuksi kampaaja kotiin tai ajat vierekkäin liikkeestä. Saaja voi tuoda kuvan toivekampauksestaan.",["elamys"],"Sovi etukäteen osallistujat ja mahdolliset hiuskoristeet.","Kutsu tänään"]],
       'maskipaja': [8, ["Teatterimaskin työpaja","Miltä näyttäisi oma satuhahmo näyttämöllä? Varatkaa maskeeraaja tekemään ja opettamaan hahmolook seurueelle.",["elamys"],"Kysy ikäsuositus ja kerro ihoherkkyyksistä varausta tehdessä.","Kutsu tänään"]],
       'letit': [4, ["Letitysilta ja uudet hiusnauhat","Opetelkaa tekemään kalanruoto ja kruunuletti. Pakkaa mukaan hiusnauhoja lempiväreissä ja leveä harja.",["esine"],"Sopii saajalle, joka itse tykkää laittaa hiuksia."]],
@@ -446,7 +446,7 @@
       ['Vedenpitävä karttatasku', 'Paperikartan voi taittaa taskuun niin, että päivän reitti näkyy molemmin puolin.', ["esine"], 'Mittaa kartta taitettuna ja tarkista sulkimen tiiviys.', 'Nouto, jos saatavilla'],
       ['Kuivapussi vaihtovaatteille', 'Päiväretkelle riittää tilaa kuiville sukille ja paidalle. Pidemmälle reissulle voi valita suuremman pussin.', ["esine"], 'Liian iso pussi vie pienessä repussa turhaan tilaa.'],
       ['Kattila retkikeittimeen', 'Kun saaja kokkaa usein kahdelle, hieman leveämpi kattila voi olla kätevä.', ["esine"], 'Kattilan on istuttava tukevasti juuri hänen keittimeensä.'],
-      ['Kompassiretki kartan kanssa', 'Merkitse rastit tutulle ulkoilualueelle ja tehkää niistä oma pieni suunnistusrata.', ["elamys"], 'Harjoitelkaa reitillä, jolta on helppo palata lähtöpaikalle.', 'Kutsu tänään'],
+      ['Kompassiretki kartan kanssa', 'Merkitse tutulle polulle kolme rastia ja anna saajalle kartta ja kompassi. Viimeisellä rastilla odottavat eväät.', ["elamys"], 'Harjoitelkaa reitillä, jolta on helppo palata lähtöpaikalle.', 'Kutsu tänään'],
       ['Vaellussauvat', 'Kokoon taittuvat sauvat on helpompi kiinnittää reppuun silloin, kun kädet tarvitaan muuhun.', ["esine"], 'Tarkista säädetty pituus ja sommat, jos saaja retkeilee lumessa.'],
       ['Yö varaustuvassa', 'Valitse tupa, johon pääsette kohtuullisen matkan päästä, ja ehdota kortissa kahta viikonloppua.', ["elamys"], 'Selvitä varauskäytäntö ja mitä omia yöpymistarvikkeita tuvassa tarvitaan.', 'Kutsu tänään']
     ],
@@ -498,9 +498,9 @@
       4: ['Juustolautanen pienjuustolasta', 'Pyydä juustotiskiltä kolme erilaista juustoa ja valitse mukaan hillo tai rapeaa leipää. Järjestä maistelu yhdessä, jos saaja pitää yllätysmauista.', ["syotava"], 'Kysy ruokavaliot ja pakkaa kylmää tarvitsevat juustot kylmälaukkuun.', 'Nouto, jos saatavilla']
     },
     musiikki: {
-      0: ['Pikkuvihko keikkakuvista', 'Taita A4-paperi vihkoksi ja lisää omat kuvat tai muistot kolmelta keikalta.', ["itse"], 'Kirjoita kuvien viereen myös päivät ja paikat, jos muistat ne.', 'Itse tehty'],
+      0: ['Pikkuvihko keikkakuvista', 'Taita paperista pieni kiertuevihko. Liimaa mukaan kuvat kolmelta yhteiseltä keikalta ja kirjoita viereen, mikä biisi soi päässä kotimatkalla.', ["itse"], 'Kirjoita kuvien viereen myös päivät ja paikat, jos muistat ne.', 'Itse tehty'],
       3: ['Paita lempibändin kiertueelta', 'Muistaako hän vielä ensimmäisen keikkansa biisijärjestyksenkin? Etsi bändin kaupasta paita juuri siltä kiertueelta.', ["esine"], 'Mallien koot vaihtelevat. Vertaa mittoja saajan tuttuun paitaan.', 'Nouto, jos saatavilla'],
-      4: ['Ensimmäinen laulutunti', 'Lahja sille, joka hyräilee aina ja on sanonut haluavansa kokeilla laulutuntia.', ["elamys"], 'Varaa alkeiskerta opettajalle, joka ottaa myös kertakävijöitä.', 'Kutsu tänään'],
+      4: ['Ensimmäinen laulutunti', 'Jos ystävä on haaveillut laulutunneista, anna hänelle kaksi 45 minuutin tuntia. Opetuspaikan hän sopii opettajan kanssa.', ["elamys"], 'Varaa alkeiskerta opettajalle, joka ottaa myös kertakävijöitä.', 'Kutsu tänään'],
       6: ['Oma kappale äänitysstudiossa', 'Tarjoa studiotunti saajalle, jolla on valmis kappale tai halu äänittää oma versio suosikistaan.', ["elamys"], 'Kysy, sisältyykö tuntiin äänittäjä ja saako valmiin tiedoston mukaan.', 'Kutsu tänään']
     },
     kirjat: {
@@ -534,7 +534,7 @@
     },
     vaatteet: {
       0: ['Lempivaatteelle huoltoilta', 'Anna hänen valita vaate, joka jää aina kaappiin puuttuvan napin tai nukan takia. Lupaa laittaa se taas käyttökuntoon.', ["aineeton"], 'Noudata pesuohjetta ja kysy lupa ennen käsittelyä.', 'Kutsu tänään'],
-      3: ['Itse kirjailtu kangaskassi', 'Valitse tukeva kassi ja kirjaile siihen saajan nimikirjaimet tai pieni kuva.', ["itse"], 'Pese ja silitä kassi ennen kirjontaa, jos kangas kutistuu pesussa.', 'Itse tehty'],
+      3: ['Itse kirjailtu kangaskassi', 'Kirjaile kassiin jotain, mistä tunnistaisit ystäväsi kaukaa. Vaikka se keltainen polkupyörä, jolla hän ajaa joka paikkaan.', ["itse"], 'Pese ja silitä kassi ennen kirjontaa, jos kangas kutistuu pesussa.', 'Itse tehty'],
       5: ['Lempikengät takaisin käyttöön', 'Tarjoa kuluneen parin huolto suutarilla, kun omistaja kertoo, mikä kengissä haittaa.', ["aineeton"], 'Pyydä arvio työn hinnasta ennen korjauksen tilaamista.', 'Kutsu tänään'],
       6: ['Vintage-aarre hänen valitsemaltaan vuosikymmeneltä', 'Anna budjetti yhteen löytöön ja kiertäkää yhdessä liikkeet, joista saaja on puhunut.', ["elamys","esine"], 'Kysy, haluaako hän metsästää esimerkiksi nahkatakkia, juhlamekkoa vai bändipaitaa.', 'Kutsu tänään']
     },
@@ -567,7 +567,7 @@
       0: ['Vapaa iltapäivä kesken olevalle työlle', 'Tarjoudu hoitamaan iltaruoka tai kauppareissu, jotta saaja saa viimeistellä oman projektinsa rauhassa.', ["aineeton"], 'Sopikaa aika, jolloin saaja haluaa oikeasti tehdä käsitöitä.', 'Kutsu tänään'],
       2: ['Tarvikkeet näkyvään paikkaukseen', 'Pakkaa paikkauslankaa, neula ja tilkku, jolla voi peittää reiän tarkoituksella näkyvästi.', ["esine"], 'Valitse langan paksuus vaatteen materiaalin mukaan.', 'Nouto, jos saatavilla'],
       4: ['Linopainannan aloituspakkaus', 'Paketilla voi painaa ensimmäiset kortit tai pienet vedokset omasta kuviosta.', ["esine"], 'Katso, ovatko laatta, väri, tela ja työkalut kaikki mukana.', 'Nouto, jos saatavilla'],
-      6: ['Lasinpuhalluskokeilu', 'Anna paikka ohjattuun kokeiluun, jossa saaja pääsee osallistumaan oman lasiesineensä valmistukseen.', ["elamys"], 'Tarkista, mitä osallistuja pääsee tekemään itse ja milloin työ on noudettavissa.', 'Kutsu tänään']
+      6: ['Lasinpuhalluskokeilu', 'Lahja sille, joka jäisi lasipajan ikkunaan koko päiväksi. Tällä kertaa hän pääsee itse mukaan tekemään lasiesinettä.', ["elamys"], 'Tarkista, mitä osallistuja pääsee tekemään itse ja milloin työ on noudettavissa.', 'Kutsu tänään']
     }
   };
 
@@ -802,6 +802,11 @@
     if (addToFinder) idea = makeIdea([offer.titleOverride, offer.textOverride, offer.typesOverride, offer.noteOverride], id, 0);
     idea.link = {url: offer.url, label: offer.label, sponsored: offer.sponsored, checked: true,
       shop: offer.shop, matchType: offer.matchType, checkedOn: offer.checkedOn};
+    // Only show a reviewed detail on the offer it belongs to. Never infer a venue
+    // from the merchant's address, the place of manufacture or internal notes.
+    if (typeof offer.finderDetail === 'string' && /^[\p{L}0-9 ,·×-]{1,48}$/u.test(offer.finderDetail)) {
+      idea.finderDetail = offer.finderDetail;
+    }
     // Takeads may correctly attribute the visit but drop the product on redirect.
     if (offer.landingScope === 'merchant-home' && offer.network === 'Takeads') {
       const tracker = new URL(offer.url);
@@ -2264,6 +2269,31 @@
     if (idea.link) return typeLabels[idea.types[0]];
     return ideaLabels[idea.types[0]];
   }
+  function resultLabel(idea, brand, today) {
+    const kind = ideaKind(idea);
+    if (ownInvitation(idea)) return kind;
+
+    // The card can arrive by email even when the experience is local.
+    // Keep the full payment and timing conditions in same-day searches.
+    let detail = idea.finderDetail;
+    const electronic = idea.mode === 'Sähköinen';
+    if (!today && !detail && electronic && idea.deliveryLabel) {
+      if (idea.cardId) detail = 'Sähköinen lahjakortti';
+      else if (idea.deliveryLabel.includes('sähköpostiin')) detail = 'Kortti sähköpostiin';
+    }
+    const fallback = kind === 'Tuote' && brand ? '' : kind;
+    const label = detail
+      ? '<strong>' + detail + '</strong>' + (brand ? ' · ' + brand : '')
+      : [brand, fallback].filter(Boolean).join(' · ');
+    if (!today || !idea.mode) return label;
+
+    let delivery = idea.mode;
+    if (electronic) delivery = idea.deliveryLabel || 'Tarkista sähköinen toimitus';
+    if (idea.mode === 'Kutsu tänään') delivery = 'Anna kutsuna';
+    if (idea.mode === 'Itse tehty') delivery = 'Tee itse';
+    return label + '<span class="delivery-tag">' + delivery + '</span>';
+  }
+
   const fallbackPhotos = {
     'lautapelit-lisa-6': 'kortti-peli-ilta',
     'kalastus-lisa-3': 'opas-kuvitus-ajolasit',
@@ -2545,11 +2575,7 @@
     grid.innerHTML = lastSelection.map((idea, index) => {
       const isSurprise = idea.id === surprise?.id && (giftQuality[idea.id]?.score || 3) >= 3;
       const media = cardMedia(idea);
-      const occasion = idea.mode === 'Sähköinen' ? (idea.deliveryLabel || 'Tarkista sähköinen toimitus') : idea.mode;
-      const kind = ideaKind(idea);
-      const label = [media.brand, kind === 'Tuote' && media.brand ? '' : kind].filter(Boolean).join(' · ');
-      const delivery = today && occasion && !ownInvitation(idea) ? '<span class="delivery-tag">' +
-        (occasion === 'Kutsu tänään' ? 'Anna kutsuna' : occasion === 'Itse tehty' ? 'Tee itse' : occasion) + '</span>' : '';
+      const label = resultLabel(idea, media.brand, today);
       const isLead = index === 0 && hasCategory && targeted.length > 1;
       const topic = catalog[idea.id.split('-')[0]];
       const pickedForRecipient = recipientIdeas[recipient]?.includes(idea) || (recipient === 'lapsi' && isChildPick(idea));
@@ -2561,7 +2587,7 @@
           (flag ? '<p class="result-flag">' + flag + '</p>' : '') +
           '<h3 tabindex="-1">' + idea.title + '</h3>' +
           '<span class="card-price">' + idea.price + '</span>' +
-          '<p class="result-label">' + label + delivery + '</p></div>' + media.html +
+          '<p class="result-label">' + label + '</p></div>' + media.html +
         '<div class="result-story">' +
           (isSurprise && hasCategory && topic ? '<p class="surprise-source">Poiminta ' + topic.audience + '</p>' : '') +
           '<p>' + idea.text + '</p></div>' +
